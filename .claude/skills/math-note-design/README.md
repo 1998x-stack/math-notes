@@ -270,7 +270,7 @@ python scripts/export.py output/alevel.html --out output/alevel-png
 
 以 180px 信息流缩略图检查主题识别，以 360px 手机预览检查正文与公式，以原始尺寸检查几何和裁切。避免阴影堆叠、无意义容器和为了塞满文字而缩小字体。上述为项目设计参数，不是平台强制规范。
 
-公式采用受限、无命名空间的原生 MathML 子集；图形由 [scripts/figures.py](scripts/figures.py) 生成确定性 SVG。当前八种预设：`projection`、`negative-projection`、`quadratic`、`restricted-quadratic`、`derivative`、`fraction-bar`、`triangle-angles`、`triangle-question`。预设含特定几何参数，不能替代任意题目图形；应扩展生成器而非通过视觉猜测改变数学关系。
+公式采用受限、无命名空间的原生 MathML 子集；图形由 [scripts/figures.py](scripts/figures.py) 生成确定性 SVG。当前十五种预设：`projection`、`negative-projection`、`quadratic`、`restricted-quadratic`、`derivative`、`fraction-bar`、`triangle-angles`、`triangle-question`，以及本地兼容扩展（同一 4.0.0 标识，非上游新版本）的 `object-pairing-3-2`、`object-pairing-2-5`、`number-bond-5`、`number-bond-6`、`number-bond-7`、`number-bond-6-question`、`number-bond-7-question`。预设含特定几何参数，不能替代任意题目图形；应扩展生成器而非通过视觉猜测改变数学关系。小学计数/分合图的精确对象数、连线数、整体与部分和、问号标签及答案泄漏限制见 [math-accuracy](references/math-accuracy.md) 与 [content-contract](references/content-contract.md)。
 
 ## 工作流
 
