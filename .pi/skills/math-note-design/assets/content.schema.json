@@ -1,0 +1,269 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Math Note Design deck",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "series",
+    "cards"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "series": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 70
+    },
+    "footer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Legacy tagline (retained as footer tooltip); platform brand is always visible."
+    },
+    "theme": {
+      "$ref": "#/$defs/theme"
+    },
+    "cards": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 30,
+      "items": {
+        "$ref": "#/$defs/card"
+      }
+    },
+    "mode": {
+      "enum": [
+        "editorial",
+        "student-feed",
+        "parent-feed",
+        "classroom"
+      ]
+    },
+    "goal": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "platform": {
+      "enum": [
+        "xiaohongshu",
+        "douyin"
+      ],
+      "default": "xiaohongshu"
+    },
+    "stage": {
+      "enum": [
+        "primary",
+        "middle-school",
+        "high-school",
+        "a-level"
+      ],
+      "default": "high-school"
+    },
+    "language": {
+      "enum": [
+        "zh-CN",
+        "en",
+        "en-GB"
+      ],
+      "default": "zh-CN"
+    },
+    "content_type": {
+      "enum": [
+        "notes",
+        "exercise"
+      ],
+      "default": "notes"
+    },
+    "curriculum": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    }
+  },
+  "$defs": {
+    "theme": {
+      "enum": [
+        "academic",
+        "morandi",
+        "matcha",
+        "lavender",
+        "chalkboard",
+        "dark-tech",
+        "textbook",
+        "bauhaus"
+      ]
+    },
+    "math": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 6000,
+      "description": "Restricted, namespace-free MathML, validated by build.py"
+    },
+    "block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "text"
+          ]
+        },
+        {
+          "required": [
+            "math"
+          ]
+        }
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "math": {
+          "$ref": "#/$defs/math"
+        },
+        "tone": {
+          "enum": [
+            "neutral",
+            "accent",
+            "secondary"
+          ]
+        },
+        "role": {
+          "enum": [
+            "neutral",
+            "wrong",
+            "correct"
+          ]
+        }
+      }
+    },
+    "card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "layout"
+      ],
+      "dependentRequired": {
+        "caption": [
+          "figure"
+        ],
+        "cue": [
+          "takeaway"
+        ]
+      },
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 55
+        },
+        "layout": {
+          "enum": [
+            "cover",
+            "concept",
+            "derivation",
+            "comparison",
+            "methods",
+            "map",
+            "summary",
+            "visual"
+          ]
+        },
+        "theme": {
+          "$ref": "#/$defs/theme"
+        },
+        "eyebrow": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "lead": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "formula": {
+          "$ref": "#/$defs/math"
+        },
+        "figure": {
+          "enum": [
+            "projection",
+            "quadratic",
+            "derivative",
+            "negative-projection",
+            "restricted-quadratic",
+            "fraction-bar",
+            "triangle-angles",
+            "triangle-question"
+          ]
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "blocks": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "takeaway": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "purpose": {
+          "enum": [
+            "hook",
+            "explain",
+            "example",
+            "practice",
+            "answer",
+            "recap",
+            "diagnosis",
+            "action"
+          ]
+        },
+        "cue": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "question_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "answer_to": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      }
+    }
+  }
+}
