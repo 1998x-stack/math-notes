@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S2-C02-003",
+  "fingerprint": "62244b498d9be85d7ac61a011ef51180b781c71a8f92130d6932f182bcf3ee08",
+  "call_id": "9256deef12f0499eaa7ab6afc0af740d",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "488039b64d80f99cf7abcd1e60f553e0fc1c85e78c0b5b1c97c94589c7794f6c",
+  "image_sha256": [],
+  "usage": {
+    "input": 24710,
+    "output": 15403,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14743,
+    "totalTokens": 40113
+  },
+  "outcome": "completed",
+  "output_sha256": "1d021eb7ba6351d7765f3fee02cc0923f343cf5e776ef65a17b11b7871045cd1",
+  "completed_at": "2026-12-03T22:47:03.564068+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "Both languages state the takeaway '向右加1，向下加10；反向减' / 'Right adds 1; down adds 10; reverse subtracts' without the boundary condition. In a 1–100 ten-column chart this fails at the right edge (10 has no right neighbour; the next row starts at 11) and bottom row (91+10=101 is outside). Add 'when the neighbour exists inside the chart' or restrict the rule to interior cells such as 35."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck narrows 百数表 to horizontal and vertical patterns only; the source description explicitly includes 斜着看. Add a diagonal card/example (e.g., 12, 23, 34 increase by 11 down-right) or explicitly re-scope the note and update the title/goal. As written, the selected topic is incompletely covered."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Neither deck contains an actual hundred chart or highlighted row/column/diagonal figure. For Grade 1 the spatial row/column relation is the core representation; the current abstract number lists are correct but insufficiently concrete. Add a deterministic hundred-chart figure (10×10 or an exact excerpt) with highlighted cells and use it on the explanation and practice pages."
+      }
+    ],
+    "evidence": [
+      "Page 2: 23,24,25 all have tens digit 2; 3,13,23 all have ones digit 3. Correct in a standard 1–100 ten-column chart.",
+      "Page 3: 35 has orthogonal neighbours 34,36,25,45; 36=35+1 and 45=35+10 are correct for this interior cell. The unqualified takeaway is the defect, not the 35 example.",
+      "Pages 4–5: 47 has neighbours 46,48,37,57; 46=47−1, 48=47+1, 37=47−10, 57=47+10, all inside 1–100. The answer matches the practice and is not leaked on page 4.",
+      "Both languages match card-by-card on the checked numbers, directions, answers, question/answer pairing and purpose; no mathematical content is lost in translation for these examples.",
+      "Source scope check: topic description includes 横着看, 竖着看 and 斜着看; the deck contains only row and column patterns and no diagonal card.",
+      "Figure check: neither deck contains a figure field or a rendered hundred chart; row/column/diagonal positions are described verbally only."
+    ]
+  }
+}
