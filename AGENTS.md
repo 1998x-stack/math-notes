@@ -1,7 +1,7 @@
 # AGENTS.md · Math Notes repository contract
 
 ## Scope
-- Use .pi/skills/math-note-design/SKILL.md (actual singular "note"; local v4.0.0 with updated WeChat branding) for every requested note. Read its relevant references, content schema, branding and stage rules. Do not invent another renderer or modify either Skill mirror as part of ordinary note creation. The local v4.0.0 with updated WeChat branding profiles support WeChat with neutral project branding; both mirrors must remain identical.
+- Use .pi/skills/math-note-design/SKILL.md (actual singular "note"; local v4.0.0 with updated WeChat branding) for every requested note. Read its relevant references, content schema, branding and stage rules. Do not invent another renderer or modify either Skill mirror as part of ordinary note creation. The main-branch `profiles.json` is the authoritative brand source; WeChat is 上海初高中数学直通车 / emptyandbetter, not neutral project branding. Both mirrors must remain identical.
 - A catalog import, site design, or maintenance request is not permission to mass-generate notes or publish to social media. Generate exactly the selected knowledge point and requested variants. Do not mark unreviewed content published.
 - Read README.md, schemas/topic.schema.json, schemas/publication.schema.json and the relevant source row before changes.
 

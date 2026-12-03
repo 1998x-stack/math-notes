@@ -10,9 +10,17 @@ document.addEventListener("DOMContentLoaded",()=>{
     for(const el of items){const ok=words.every(w=>el.dataset.search.includes(w))&&(!stage.value||el.dataset.stage===stage.value)&&(!grade.value||el.dataset.grade===grade.value)&&(!domain.value||el.dataset.domain===domain.value)&&(!status.value||el.dataset.status===status.value);el.hidden=!ok;if(ok)shown++;}
     count.textContent="显示 "+shown+" / "+items.length+" 个知识点";
   }
-  form.addEventListener("input",filter);form.addEventListener("change",filter);
-  form.addEventListener("submit",e=>{e.preventDefault();filter();});
-  form.addEventListener("reset",()=>setTimeout(filter,0));filter();
+  function updateUrl(){
+    const u=new URL(location.href);
+    for(const el of [q,stage,grade,domain,status]){if(el.value)u.searchParams.set(el.id,el.value);else u.searchParams.delete(el.id);}
+    history.replaceState(null,"",u);
+  }
+  const onFilter=()=>{filter();updateUrl();};
+  form.addEventListener("input",onFilter);form.addEventListener("change",onFilter);
+  form.addEventListener("submit",e=>{e.preventDefault();onFilter();});
+  form.addEventListener("reset",()=>setTimeout(onFilter,0));
+  window.addEventListener("popstate",()=>{const p=new URLSearchParams(location.search);for(const el of [q,stage,grade,domain,status])el.value=p.get(el.id)||"";filter();});
+  filter();
 });
 
 document.addEventListener("DOMContentLoaded",()=>{
