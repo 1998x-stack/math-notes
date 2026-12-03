@@ -1,0 +1,60 @@
+{
+  "status": "targeted_corrections_not_full_topic_review",
+  "records": [
+    {
+      "id": "ALE-S1-C02-02",
+      "status": "targeted_correction",
+      "reason": "限制重复元素排列公式",
+      "conditions": "n=Σnᵢ，组内不可区分且排列无额外位置约束。",
+      "counterexample": "AAB 的无约束排列数为3；若首位必须是B，则只有 BAA 一种。",
+      "before_formulas": [
+        "含 n₁,…,nₖ 个重复元素的排列数=n!/(n₁!⋯nₖ!)"
+      ],
+      "after_formulas": [
+        "n!/(n₁!⋯nₖ!)（n=Σnᵢ，nᵢ为非负整数，组内不可区分，线性无额外限制排列）"
+      ]
+    },
+    {
+      "id": "ALE-S1-C04-04",
+      "status": "targeted_correction",
+      "reason": "明确边界概率",
+      "conditions": "独立重复且成功率固定；0<p<1；p=1单独处理。",
+      "counterexample": "p=0 时永不成功，不能使用1/p作为有限期望。",
+      "before_formulas": [
+        "X~Geo(p)：P(X=r)=p(1−p)ʳ⁻¹（r=1,2,…；0<p≤1），E(X)=1/p"
+      ],
+      "after_formulas": [
+        "X~Geo(p)：P(X=r)=p(1−p)^(r−1)（r=1,2,…，0<p<1）；E(X)=1/p",
+        "p=1：P(X=1)=1，P(X>1)=0"
+      ]
+    },
+    {
+      "id": "ALE-S1-C03-03",
+      "status": "targeted_correction",
+      "reason": "区分集合互斥与零概率",
+      "conditions": "独立的乘积定义无须正概率；条件概率判据需要正分母。",
+      "counterexample": "掷公平骰子，A={1}, B={2}，交集为空，但0≠1/36。",
+      "before_formulas": [
+        "独立：P(A∩B)=P(A)P(B)；互斥：P(A∩B)=0"
+      ],
+      "after_formulas": [
+        "独立 ⇔ P(A∩B)=P(A)P(B)",
+        "互斥 ⇔ A∩B=∅（事件集合意义）；互斥 ⇒ P(A∩B)=0"
+      ]
+    },
+    {
+      "id": "ALE-S2-C01-04",
+      "status": "targeted_correction",
+      "reason": "明确近似而非恒等",
+      "conditions": "λ充分大，整数边界连续性修正。",
+      "counterexample": "X~Po(1) 时 P(X=0)=e⁻¹；正态近似对如此小的 λ 不可靠。",
+      "before_formulas": [
+        "Po(λ)≈N(λ,λ)（λ>15 左右并用连续性修正）"
+      ],
+      "after_formulas": [
+        "Po(λ)≈N(λ,λ)（λ充分大；9709 常用考纲判据 λ>15；使用连续性修正）",
+        "P(X≤k)≈Φ((k+0.5−λ)/√λ)（λ>0，整数k≥0，近似条件满足）"
+      ]
+    }
+  ]
+}
