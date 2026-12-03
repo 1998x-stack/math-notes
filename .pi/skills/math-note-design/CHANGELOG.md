@@ -5,6 +5,12 @@
 - Expand browser matrix to 3 platforms; preserve original 576-case JSON and write future runs to `platform-matrix-current.json`. See `evals/wechat-regression.md` for the executed regression summary.
 - Sync main and v4.0.0; no change to the version identifier, no automatic posting or Official Account/Channels claim.
 
+# 4.0.0 — local compatibility extension (same version identifier; not a new upstream release)
+
+- Add seven deterministic primary figure presets to the existing `figures.py` registry: `object-pairing-3-2`, `object-pairing-2-5`, `number-bond-5`, `number-bond-6`, `number-bond-7`, `number-bond-6-question`, `number-bond-7-question`.
+- Extend the existing `figure` schema enum, closed English localisation and geometry/count tests. Question variants keep `?` as the unknown part label and do not print the numeric answer in SVG text/title/aria; the counting sticks remain countable.
+- Preserve owner profiles, typography contracts, MathML allowlist, existing figure outputs and publication state. This is a local documented compatibility extension, not an upstream release or publication claim.
+
 # 4.0.0
 
 - Exact platform branding on every card; default Xiaohongshu, explicit Douyin, English account name retained as registered.
