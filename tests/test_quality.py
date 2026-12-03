@@ -35,12 +35,12 @@ class QualityRegression(unittest.TestCase):
         complex_geo=self.byid["SEN-G11-S2-C13-002"]
         complex_div=self.byid["SEN-G11-S2-C13-003"]
         frequency=self.byid["JUN-G08-S2-C23-004"]
-        self.assertIn("z=0",complex_geo.description)
-        self.assertIn("a≠0",complex_geo.description)
-        self.assertIn("象限",complex_geo.description)
-        self.assertIn("c²+d²>0",complex_div.description)
-        self.assertIn("相互独立",frequency.description)
-        self.assertIn("有限次",frequency.description)
+        self.assertIn("z=0",complex_geo["description"])
+        self.assertIn("a≠0",complex_geo["description"])
+        self.assertIn("象限",complex_geo["description"])
+        self.assertIn("c²+d²>0",complex_div["description"])
+        self.assertIn("相互独立",frequency["description"])
+        self.assertIn("有限次",frequency["description"])
 
     def test_derived_exports_match(self):
         views(self.rows)
