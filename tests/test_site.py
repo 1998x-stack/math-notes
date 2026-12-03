@@ -1,0 +1,72 @@
+import hashlib, json, re, sys, unittest, zipfile
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit, unquote
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"tools"))
+from catalog import load, views, group
+from build_site import read_cards, key, unit_id
+SITE=ROOT/"_site"
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__();self.links=[]
+    def handle_starttag(self,tag,attrs):
+        for k,v in attrs:
+            if k in {"href","src"} and v:self.links.append(v)
+class TestLibrary(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.rows=load();cls.stats=json.loads((SITE/"data/stats.json").read_text(encoding="utf-8"))
+    def test_catalog(self):
+        views(self.rows)
+        self.assertEqual(len(self.rows),len({r["id"] for r in self.rows}))
+        self.assertGreaterEqual(len(self.rows),661)
+        self.assertEqual(self.stats["topics"],len(self.rows))
+    def test_pages(self):
+        self.assertEqual(len(list((SITE/"topics").glob("*/index.html"))),len(self.rows))
+        self.assertEqual(len(list((SITE/"units").glob("*/index.html"))),len({key(r) for r in self.rows}))
+        for path in ["index.html","catalog/index.html","dashboard/index.html","examples/index.html","404.html"]:
+            self.assertTrue((SITE/path).is_file(),path)
+        for r in self.rows:
+            p=SITE/"topics"/r["id"]/"index.html"
+            self.assertTrue(p.is_file())
+            self.assertIn(r["id"],p.read_text(encoding="utf-8"))
+    def test_internal_links(self):
+        failures=[]
+        for p in SITE.rglob("*.html"):
+            if p.name=="note.html":continue
+            parser=Links();parser.feed(p.read_text(encoding="utf-8"))
+            for v in parser.links:
+                url=urlsplit(v)
+                if url.scheme or url.netloc or not url.path:continue
+                target=(p.parent/unquote(url.path)).resolve()
+                if not target.is_relative_to(SITE.resolve()) or not target.exists():
+                    failures.append((str(p.relative_to(SITE)),v))
+        self.assertFalse(failures,failures[:20])
+    def test_png_zip(self):
+        demo=production=0
+        for p in (SITE/"downloads").rglob("manifest.json"):
+            m=json.loads(p.read_text(encoding="utf-8"))
+            names=read_cards(p.parent,m)
+            with zipfile.ZipFile(p.parent/"images.zip") as z:
+                self.assertEqual(z.namelist(),names)
+                for n in names:self.assertEqual(z.read(n),(p.parent/n).read_bytes())
+            if p.relative_to(SITE).parts[1]=="demo":demo+=len(names)
+            else:production+=len(names)
+        self.assertEqual(demo,self.stats["demo_images"])
+        self.assertEqual(production,self.stats["published_images"])
+    def test_download_guard(self):
+        import tempfile, shutil
+        source=SITE/"downloads/demo/primary-fractions"
+        with tempfile.TemporaryDirectory() as tmp:
+            dst=Path(tmp)/"bad";shutil.copytree(source,dst)
+            m=json.loads((dst/"manifest.json").read_text())
+            (dst/"card-01.png").write_bytes(b"not PNG")
+            with self.assertRaises(ValueError):read_cards(dst,m)
+    def test_statistics(self):
+        s=self.stats
+        self.assertEqual(sum(x["total"] for x in s["by_stage"].values()),s["topics"])
+        self.assertEqual(sum(x["total"] for x in s["by_domain"].values()),s["topics"])
+        self.assertLessEqual(s["published_topics"],s["published_variants"])
+        self.assertEqual(s["published_topics"],sum(x["published"] for x in s["by_stage"].values()))
+if __name__=="__main__":unittest.main()
