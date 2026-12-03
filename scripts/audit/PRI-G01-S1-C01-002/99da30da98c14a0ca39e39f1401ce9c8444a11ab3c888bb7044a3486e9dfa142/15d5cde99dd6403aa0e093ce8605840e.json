@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S1-C01-002",
+  "fingerprint": "99da30da98c14a0ca39e39f1401ce9c8444a11ab3c888bb7044a3486e9dfa142",
+  "call_id": "15d5cde99dd6403aa0e093ce8605840e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6feef573fe63ddad6fababf95a87b9c4d490cdd8f6cb5970428a568269f99053",
+  "image_sha256": [],
+  "usage": {
+    "input": 25941,
+    "output": 22466,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21525,
+    "totalTokens": 48407
+  },
+  "outcome": "completed",
+  "output_sha256": "4dec16e8aad455af687e9f14166082521bfa42a36046d54da0fc55512d01d8e4",
+  "completed_at": "2026-12-03T17:43:31.435583+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P0",
+        "message": "English cover and goal call the range 'Digits 0–10' / 'digits go 0 to 10'. 10 is not a digit; digits are 0–9. Rename to 'Numbers 0–10' or 'Numerals 0–10' and reserve 'digit' for 0–9."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English card 4 mistranslates the Chinese lead '继续按笔顺写：' as 'Keep each digit in its cell.' It also calls 5–10 'each digit', but 10 is a two-digit number. Correct to e.g. 'Continue in stroke order: 5–10; keep each number in its cell' and specify how 1 and 0 share the intended cell."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English 'Start' block renders '尺子从0开始量，它是起点' as 'The 0 mark is where counting starts.' This changes measuring from 0 on a ruler into counting from 0. Use e.g. 'We measure from the 0 mark on a ruler; it is the starting point.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English stroke-order prose (cards 3–4) is under-specified and not equivalent to the Chinese: '2 curve, slant, line' drops '上弯、斜下、横'; '5 line, bend...' drops '竖弯'; '9 upper loop, down' drops '下竖'; card 3 also omits '不出格' (stay inside the cell). Restore precise directions/orientations or add a stroke-order figure."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Both languages teach 日字格 writing only in prose; no 日字格/stroke-order figure or grid is present. For a primary writing objective, add a deterministic 日字格 and digit-stroke figure, or label the deck as a text-only draft rather than a complete writing lesson."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The independent practice checks only the meaning of 0 (empty box), while the stated goal also requires writing 0–10 in 日字格 with stroke order. Add a writing/tracing check with sample feedback, or narrow the goal so the assessed objective matches the practice."
+      }
+    ],
+    "evidence": [
+      "Re-solved both languages: empty plate/box with no apples/balls = 0; ruler sequence 0,1,2,3 is correct; practice q1 answer is 0 and its successor is 1; no arithmetic contradiction found.",
+      "English page 1: 'Digits 0–10' is false under standard terminology; 10 is written with two digits, 1 and 0. English page 4 repeats the digit/number confusion in 'Keep each digit in its cell' for 5–10.",
+      "Chinese page 2 says the ruler is measured from 0; English page 2 says counting starts at the 0 mark. These are related but not sentence-equivalent teaching claims.",
+      "English pages 3–4 omit directional/vertical details present in Chinese stroke descriptions (e.g. 竖弯 -> 'bend', 上圈下竖 -> 'upper loop, down'), making the writing procedure ambiguous for primary learners.",
+      "Neither bundle contains a figure field for 日字格, empty box, ruler, or digit strokes; page 2 has only the formula 0. The writing goal is therefore not visually modeled.",
+      "Source metadata matches the topic scope (0 as none/start; writing 0–10 in 日字格), and the simple counting claims were independently checked; this is not an endorsement of the unreviewed source row."
+    ]
+  }
+}
