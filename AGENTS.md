@@ -38,3 +38,5 @@
 - Junior depth integration: 45 new topics, 284 junior records (81 supplements), 1032 catalog records at integration. Retain main IDs and the ID map in data/research/2026-12-03/junior-merge-reconciliation.json; preserve P0 formula evidence.
 
 - Primary depth integration: 43 new topics, 82 primary supplements, 1075 catalog records at integration. See data/research/primary-depth-2026-12-03/merge-reconciliation.json for ID reallocation.
+
+- Senior depth integration: 63 additional domestic senior topics, 126 senior supplements, 1138 total records at integration. Preserve P0 evidence; see data/research/2026-12-03/senior-merge-reconciliation.json.
