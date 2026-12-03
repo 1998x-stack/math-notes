@@ -1,0 +1,113 @@
+﻿id,title,title_en,stage,grade,grade_label,term,term_label,chapter,unit,kind,domain,description,formulas,related_terms,aliases,related_topic_ids,prerequisite_ids,successor_ids,prerequisite_candidates,dependency_status,classification_status,source,math_review_status,notes_status,schema_version,legacy_manim_elements
+"ALE-P1-C01-01","因式分解法解二次方程","Solving quadratic equations by factorisation","senior","","A-Level P1","","","","Quadratics（二次方程与二次函数）","a_level","functions","# P1 1.1 Mathematical specification / 数学契约
+
+- Course identification: **A-Level | Pure Mathematics 1 (P1)**, Chapter 1, §1.1.
+- Textbook basis: user-supplied Cambridge *Pure Mathematics 1 Coursebook* (2018), physical PDF pp. 15–18 (printed pp. 3–6). The book's §1.1 reinforces factorisation, rearrangement to `ax²+bx+c=0`, the zero-product rule and checking solutions. The video uses a separately created example `x²−5x+6=0`, not an exact reproduction of textbook worked examples.
+- Audience: learner with elementary polynomial expansion, integers and linear equations.
+- Domain: solve the example over **real numbers**; the integer-pair search is an example method, not a universal method for all real quadratics.
+
+| claim | assumptions/domain | justification | edge case/counterexample | executable check |
+|---|---|---|---|---|
+| `x²−5x+6 = (x−2)(x−3)` | all real x | distributivity: `x²−3x−2x+6` | identity remains true for x<3 even though rectangular-strip diagram ceases to be literal | `test_math.py`, coefficients and sample x |
+| Area model: `x²−2x−3x+6=(x−2)(x−3)` | literal geometric strips only for x≥3 | remove width-2 and height-3 strips from square of side x; add overlap `2×3` once | negative strip lengths for x<3; don't use diagram as geometric proof there | `square_partition`, boundary x=3 and counterexamples x<3 |
+| `(x−2)(x−3)=0 ⇒ x=2 or x=3` | x real, ordinary multiplication | zero-product property in integral domain ℝ | do not divide by x−2; at x=2 it equals zero | roots/check_solutions and explicit x=2 substitution |
+| Graph of y=(x−2)(x−3) crosses x axis at 2,3 | Cartesian graph of continuous polynomial | f(x)=0 iff a graph point has y=0 | axis is a visualization, not a substitute for algebraic reasoning | roots, vertex value -1/4, sample signs |
+| `2x²−10x+12=0` has the same roots | 2≠0 | divide whole equation by 2, then apply identical factorisation | zero coefficient division not permitted | expansion test plus plug roots |
+
+Visuals: original area partition for `x=5`; graph derived directly from `math_model.f`; zero-product branches; original exercise; common invalid cancellation warning.
+No copyrighted textbook diagram, external brand mark or third-party audio is included. 'A-Level · P1' is a text course identifier, not a reproduction of an awarding body's logo.
+","[]","[]","[]","[]","[]","[""ALE-P1-C01-02"",""ALE-P1-C01-04""]","[]","editorial_proposal","proposed","{""repo"":""1998x-stack/manim_math"",""commit"":""313f1c0b2265640651795ec4ea65b91886c6ffb3"",""path"":""高中/A-Level/P1/01-Quadratics/01-factorisation/math_spec.md"",""row"":null,""url"":""https://github.com/1998x-stack/manim_math/blob/313f1c0b2265640651795ec4ea65b91886c6ffb3/%E9%AB%98%E4%B8%AD/A-Level/P1/01-Quadratics/01-factorisation/math_spec.md"",""kind"":""a_level_math_spec_markdown"",""state"":""scene_present"",""topic_directory"":""高中/A-Level/P1/01-Quadratics/01-factorisation""}","not_reviewed","pending","2","[]"
+"ALE-P1-C01-02","配方法","Completing the square","senior","","A-Level P1","","","","Quadratics（二次方程与二次函数）","a_level","functions","# Mathematical contract — A-Level P1 §1.2 Completing the square
+
+Basis: Cambridge International AS & A Level Mathematics, Pure Mathematics 1 (2018), §1.2 (printed pp. 6–9; PDF pp. 18–21). The coursebook introduces reverse expansion of a perfect square, first factoring a non-unit leading coefficient, solving quadratics including surd answers, and matching coefficients. Our animation uses **original examples** rather than reproducing textbook worked examples.
+
+## Claims, domains and proof
+
+1. **Universal identity:** for real `a,b,c,x`, `a != 0`, `ax²+bx+c = a(x+b/(2a))² + c - b²/(4a)`. Expand the right side: `ax²+bx+b²/(4a)+c-b²/(4a)`. No division by zero allowed. The special case `x²+6x+5=(x+3)²-4` holds for all real `x`.
+2. **Exact solutions:** for real `x`, `x²+6x+5=0 ⇔ (x+3)²=4 ⇔ x+3=±2 ⇔ x=-5 or -1`. Both roots satisfy the original equation. **Do not drop the minus square-root branch.**
+3. **Literal tile diagram:** at the single illustrative value `x=2`, base 2×2 has 4 cells, two 2×3 strips have 6 cells each, 3×3 corner has 5 filled cells and 4 unfilled cells. Hence 21 filled cells = 25 total minus 4 unfilled. Diagram is an illustration at positive integral dimensions; it is NOT a proof that the rectangle decomposition remains a physical area argument for negative `x`. The algebraic identity is universal via expansion.
+4. **Graph:** `y=(x+3)²-4` has vertex `(-3,-4)` and axis `x=-3`, global minimum `-4` over real numbers; its x-intercepts are `-5` and `-1`. The plotted curve uses the identical polynomial in the real plotting interval `[-6,0]`; numerical screen sampling is only illustrative.
+5. **Non-monic case:** `2x²-8x+3=2(x-2)²-5`, so the factor `2` multiplies `-4` before adding 3. More generally `a(x-h)²+k` has global minimum `k` if `a>0`, maximum `k` if `a<0`, for `x∈R`. This is an extension using original examples; do not misrepresent as a reproduction of §1.2 examples.
+6. **Zero-real-root case:** for real `x`, `x²+2x+5=(x+1)²+4>0`, so the equation `x²+2x+5=0` has no **real** solution (not “no solution” in the complex numbers).
+7. **Practice:** `x²-4x-1=0 ⇔ (x-2)²=5 ⇔ x=2±√5`. Both real answers retained in exact radical form.
+
+## Tests and uncertainty
+
+Independent pure-Python `test_math.py` checks the stated identities on negative/integer/fractional samples, a non-unit and negative leading coefficient, invalid `a=0`, literal tile counts/invalid dimensions, roots and vertex, and a positive-definite example. Those finite tests are regression evidence; proof is the expansion and square non-negativity above. Runtime layout, final video, TeX compilation, font coverage, subtitle timing and audio are **not verified** until actual Manim render and frame inspection.
+","[]","[]","[]","[]","[""ALE-P1-C01-01""]","[""ALE-P1-C01-03"",""ALE-P1-C01-06""]","[]","editorial_proposal","proposed","{""repo"":""1998x-stack/manim_math"",""commit"":""313f1c0b2265640651795ec4ea65b91886c6ffb3"",""path"":""高中/A-Level/P1/01-Quadratics/02-completing-the-square/math_spec.md"",""row"":null,""url"":""https://github.com/1998x-stack/manim_math/blob/313f1c0b2265640651795ec4ea65b91886c6ffb3/%E9%AB%98%E4%B8%AD/A-Level/P1/01-Quadratics/02-completing-the-square/math_spec.md"",""kind"":""a_level_math_spec_markdown"",""state"":""scene_present"",""topic_directory"":""高中/A-Level/P1/01-Quadratics/02-completing-the-square""}","not_reviewed","pending","2","[]"
+"ALE-P1-C01-03","二次方程求根公式","The quadratic formula","senior","","A-Level P1","","","","Quadratics（二次方程与二次函数）","a_level","functions","# A-Level P1 §1.3 — Mathematical contract
+
+**Source and scope:** Cambridge International AS & A Level Mathematics, Pure Mathematics 1 (2018), §1.3, textbook page 10 (PDF page 22). Source sequence: state formula for `ax²+bx+c=0`, assume `a≠0`, derive by completing the square, substitute coefficients, present answers to requested significant figures. All animated examples, tiling and figure layout in this project are original rather than reproductions of textbook pages.
+
+| Claim / visual | Assumptions and domain | Justification | Edge case / independent test |
+| --- | --- | --- | --- |
+| The quadratic formula `x=(-b±√(b²−4ac))/(2a)` solves `ax²+bx+c=0` over reals when `Δ≥0` | Real `a,b,c`; `a≠0`; `Δ=b²−4ac≥0` | Divide by `a`; add `(b/2a)²`; obtain `(x+b/2a)²=Δ/(4a²)`; taking both square-root branches yields the formula. `±√Δ/(2a)` is a valid *unordered* pair even if `a<0`. | `a=0` must be rejected; `Δ<0` has no real roots (complex roots are outside this animation). |
+| Number of *distinct real* roots is 2, 1, or 0 according as `Δ>0`, `Δ=0`, or `Δ<0` | Real coefficients, `a≠0` | The square-root term is positive, zero, or nonreal respectively. | `Δ=0` is **one double root**, not two distinct x-intercepts. |
+| Completing-square area model: `x²+2dx+d²=(x+d)²` | Illustrative tiling uses nonnegative *integer* x,d; x=d=2 in shot 3. | 2×2 block + two 2×2 strips + 2×2 corner = 4×4 square. General algebraic identity follows from expansion for all real x,d, not from this finite tiling alone. | Negative x/d cannot be represented by ordinary positive unit tiles. `test_geometry_tile_counts_and_domain`. |
+| Original worked example `2x²−2x−1=0` has `Δ=12` and `x=(1±√3)/2` | Real x | Substitute a=2,b=−2,c=−1 and simplify `√12=2√3`. | Distinct real roots; x≈1.37 and x≈−0.366 (3 significant figures). `test_exact_example_claims`, `test_rounded_example_is_3sf`. |
+| The graph of `y=2x²−2x−1` has vertex `(1/2,−3/2)` and x-intercepts at worked example roots | Real x | Complete square `2(x−1/2)²−3/2`; set y=0; graph plotted from the same coefficient model. | Both root x-values are in plotted x-range. `test_exact_example_claims`. |
+| Discriminant family `(x−1)²−k=0` has `Δ=4k` | Real k, real x | Expand x²−2x+(1−k); roots 1±√k only for k≥0. | k=1: 2 roots; k=0: tangent, 1 double root; k=−1: 0 real roots. `test_root_count_and_repeated_root`. |
+| Original practice `3x²+2x−2=0` has exact solutions `x=(-1±√7)/3` | Real x | Δ=4+24=28, `√28=2√7`. | `test_practice_radicals_and_residual`. |
+
+**Geometry and graph boundaries:** The 4×4 tile diagram has only illustrative lengths; mathematical proof is independent of tiles. All three discriminant-state curves use a fixed nondegenerate plot interval `[-0.48,2.48]`, and each visible root marker is calculated from the current `k` tracker. Do not infer a general symbolic identity solely from one diagram or numeric sampling.
+
+**Rounding:** Report surds before decimals; rounding is an approximation rather than an equality. The source textbook §1.3 also uses an example to three significant figures, but the example here is an original one.
+","[]","[]","[]","[]","[""ALE-P1-C01-02""]","[""ALE-P1-C01-05""]","[]","editorial_proposal","proposed","{""repo"":""1998x-stack/manim_math"",""commit"":""313f1c0b2265640651795ec4ea65b91886c6ffb3"",""path"":""高中/A-Level/P1/01-Quadratics/03-quadratic-formula/math_spec.md"",""row"":null,""url"":""https://github.com/1998x-stack/manim_math/blob/313f1c0b2265640651795ec4ea65b91886c6ffb3/%E9%AB%98%E4%B8%AD/A-Level/P1/01-Quadratics/03-quadratic-formula/math_spec.md"",""kind"":""a_level_math_spec_markdown"",""state"":""scene_present"",""topic_directory"":""高中/A-Level/P1/01-Quadratics/03-quadratic-formula""}","not_reviewed","pending","2","[]"
+"ALE-P1-C01-04","一次与二次联立方程组","Solving simultaneous equations (one linear and one quadratic)","senior","","A-Level P1","","","","Quadratics（二次方程与二次函数）","a_level","functions","# Mathematical contract — Cambridge P1 §1.4
+
+**Primary source:** user's Cambridge International AS & A Level Mathematics: Pure Mathematics 1 Coursebook (2018), §1.4, printed pp. 11–12 (PDF pp. 23–24); practice problems follow on printed pp. 13–14. Source covers solving one linear and one quadratic equation by substitution; a solution is a common intersection (an ordered pair). It also notes that the substitution method extends beyond parabola graphs to general quadratic curves. **All examples and graph designs in this package are original**, not reproduced textbook exercises.
+
+## Claims, assumptions, domains and verification
+
+| Claim / visual | Assumptions, domain and justification | Edge case / test |
+|---|---|---|
+| A pair `(x,y)` is a solution iff it satisfies both equations | Both are real-variable equations. At a graphical intersection, y-values agree at the same x; in algebra, substitute the linear equation into the quadratic, then back-substitute. | `test_both_equations_checked`; x alone is not the full answer. |
+| `y=x²−2x+1` and `y=x+1` meet at `(0,1)` and `(3,4)` | Equal y implies `x²−3x=x(x−3)=0`; back-substitution yields the two ordered pairs. | `test_elimination`, `test_two_exact_points`. |
+| For `y=x²−2x+1` and `y=x+k`, discriminant is `5+4k` | Substitution yields `x²−3x+(1−k)=0`. Real intersections number 2 / 1 / 0 according to discriminant >0 / =0 / <0. | k=1: `(0,1),(3,4)`; k=−5/4: `(3/2,1/4)`; k=−2: no real intersection; `test_line_sweep_classification`. Do **not** label intermediate animation frames with endpoints' k values. |
+| A line and a circle may also be solved using substitution | `x²+y²=5` and `y=x+1` yield `2x²+2x−4=0`, hence x=−2 or 1, points `(−2,−1)` and `(1,2)`. `r²=5>0`. | `test_circle_conic`, `test_domain_errors`. Plot via actual `Axes.c2p`, with equal x/y axis scale to draw a true circle. |
+| Original practice `y=x²−2x+2`, `y=2x−1` has solutions `(1,1)` and `(3,5)` | Substitute to get `x²−4x+3=0=(x−1)(x−3)`. | `test_practice` plus direct substitution. |
+| Real points with nonsquare discriminants may be approximated numerically | Float values used only for the geometric graph / nonperfect discriminant calculations; an exact root is preserved as a Fraction when possible. | `test_non_square_discriminant`; finite numerical tests do not constitute an algebraic proof. |
+
+## Layout / geometry contract
+
+Main parabola axes span x∈[−1,4], y∈[−3.5,9]; visible main curve samples only x∈[−.75,3.75], so y remains ∈[0,7.57]. Line family x∈[−.75,3.75], k∈[−2,1], so line y remains ∈[−2.75,4.75]. All highlighted dots and dynamic graphs derive from the same `math_model.py` dataset and the same `Axes.c2p` transform. Circle graph uses equal screen-units-per-coordinate for both axes. Registered visible objects must fit x∈[−4,4], y∈[−7,7] at explicit checkpoints; inspect intermediate frames separately.
+
+**Limits:** A vertical line (`x=constant`) cannot be written as `y=mx+k`; solve by substituting the known x instead. More general conics can require discriminant/domain checks. Any squared rearrangement must be verified in the original equations. No textbook page images or audio are included.
+","[]","[]","[]","[]","[""ALE-P1-C01-01""]","[]","[]","editorial_proposal","proposed","{""repo"":""1998x-stack/manim_math"",""commit"":""313f1c0b2265640651795ec4ea65b91886c6ffb3"",""path"":""高中/A-Level/P1/01-Quadratics/04-linear-quadratic-simultaneous/math_spec.md"",""row"":null,""url"":""https://github.com/1998x-stack/manim_math/blob/313f1c0b2265640651795ec4ea65b91886c6ffb3/%E9%AB%98%E4%B8%AD/A-Level/P1/01-Quadratics/04-linear-quadratic-simultaneous/math_spec.md"",""kind"":""a_level_math_spec_markdown"",""state"":""scene_present"",""topic_directory"":""高中/A-Level/P1/01-Quadratics/04-linear-quadratic-simultaneous""}","not_reviewed","pending","2","[]"
+"ALE-P1-C01-05","较复杂的二次方程","Solving more complex quadratic equations","senior","","A-Level P1","","","","Quadratics（二次方程与二次函数）","a_level","functions","# Mathematics specification — P1 §1.5
+
+**Source boundary:** Cambridge International AS & A Level Mathematics, Pure Mathematics 1 (2018), §1.5, printed pp. 15–16 (PDF pp. 27–28), introduces equations quadratic in a function of x, such as even powers, radicals and exponentials. This project's figures, text, worked equations and challenges are original supplemental material, not textbook excerpts. This specification is not a claim that the textbook requires every supplemental visualization.
+
+## Mathematical claim / assumptions / proof / edge / executable test
+
+| Claim | Assumptions and domain | Justification and representative edge case | Test |
+| --- | --- | --- | --- |
+| `A*g(x)^2 + B*g(x) + C=0` becomes `A*t^2+B*t+C=0` with `t=g(x)` | `A != 0`, real x in domain of g | Substitution is an equivalence only if each solved t is mapped back through g on its actual range. Arbitrary roots t are **not** automatically valid x. | `test_main_four_roots`, `test_negative_t_not_in_range_of_square` |
+| `x^4-5x^2+4=0` has x roots `-2,-1,1,2` | `x` real, `t=x^2>=0` | `t^2-5t+4=(t-1)(t-4)`. Both t roots 1 and 4 are in [0,∞). Each positive t has exactly two real preimages ±sqrt(t). All four give residual zero. | `test_main_intermediate_roots`, `test_main_four_roots` |
+| x² maps t=0 to exactly one root x=0, positive t to two, negative t to none | real x | Square nonnegativity and unique nonnegative square root; repeated t roots do not multiply distinct x roots. | `test_zero_has_one_preimage`, `test_repeated_root_has_two_preimages_not_four` |
+| Graph `y=x^4-5x^2+4` crosses x-axis at these four roots | shown domain x in [-2.15,2.15], y from -3 to 5.3 | The plot uses the identical model function as the unit tests, x-intercept dots at returned roots, not independently hard-coded alternate formulas. Axis viewport includes all plotted values in chosen interval. The plot numerically illustrates but is not proof. | `test_main_four_roots` + actual preview frame inspection pending |
+| `x-5sqrt(x)+6=0` has x=4 or 9 | real `x>=0`, `t=sqrt(x)>=0` | `(t-2)(t-3)=0`, then x=t²; both satisfy the original. Negative t must be rejected. | `test_sqrt_example_and_original_equation` |
+| `3^(2x)-10*3^x+9=0` has x=0 or 2 | real x, `t=3^x>0` | `(t-1)(t-9)=0`, `3^x=1,9`; roots x=0,2. t=0 and negative t are impossible. | `test_power_example_and_range` |
+| `x^4-x²-6=0` has x=±sqrt(3) only | `t=x²>=0` | t=3 or -2; reject -2. The unrejected solutions satisfy original. | `test_practice_filters_negative_intermediate_root` |
+| Independent challenge `x⁴-10x²+9=0` has ±1 and ±3 | real x | t=1 or 9, both positive; all four returned solutions checked in the original equation. | `test_new_independent_challenge` |
+
+`quadratic_roots` handles no real t roots, zero discriminant and rejects zero leading coefficient; floating point tolerance is for numerical display/test support, not symbolic proof. During rendering, actual Manim Mobject positions, TeX/CJK font, animation-time state and frame bounds must still be inspected; static tests cannot certify any of these.
+","[]","[]","[]","[]","[""ALE-P1-C01-03""]","[]","[]","editorial_proposal","proposed","{""repo"":""1998x-stack/manim_math"",""commit"":""313f1c0b2265640651795ec4ea65b91886c6ffb3"",""path"":""高中/A-Level/P1/01-Quadratics/05-complex-quadratic-equations/math_spec.md"",""row"":null,""url"":""https://github.com/1998x-stack/manim_math/blob/313f1c0b2265640651795ec4ea65b91886c6ffb3/%E9%AB%98%E4%B8%AD/A-Level/P1/01-Quadratics/05-complex-quadratic-equations/math_spec.md"",""kind"":""a_level_math_spec_markdown"",""state"":""scene_present"",""topic_directory"":""高中/A-Level/P1/01-Quadratics/05-complex-quadratic-equations""}","not_reviewed","pending","2","[]"
+"ALE-P1-C01-06","二次函数的最大值与最小值","Maximum and minimum values of a quadratic function","senior","","A-Level P1","","","","Quadratics（二次方程与二次函数）","a_level","functions","# Math specification · P1 §1.6 Maximum and minimum values of a quadratic function
+
+Source scope: *Cambridge International AS & A Level Mathematics: Pure Mathematics 1* (2018), §1.6, printed pp. 17–20 / PDF pp. 29–32. Source covers parabola orientation, vertex, symmetry axis, x/y intercepts, graph sketching, and completed-square form. All animation examples and labels here are newly written and are not reproduced textbook exercises.
+
+| claim | assumptions / domain | mathematical justification | edge case / counterexample | model/test/visual |
+|---|---|---|---|---|
+| `f(x)=ax²+bx+c=a(x-h)²+k`, `h=-b/(2a)`, `k=c-b²/(4a)` | real coefficients, `a != 0`, `x in R` | expand and compare coefficients, or complete square | `a=0`: linear/constant, no parabolic vertex | `Quadratic.h`, `.k`, `.verify_vertex_identity`, shot 5 |
+| parabola has global min `k` at `x=h` if `a>0` and global max `k` if `a<0` | real `x`, nonzero `a` | `(x-h)² >= 0`, multiply by sign of `a` | no global maximum for `a>0`, no global minimum for `a<0` on `R` | `.kind`, shots 1, 2, 6 |
+| axis `x=h`; symmetric pairs `f(h-d)=f(h+d)` | real `h,d` | both are `ad²+k` | domain restriction may exclude symmetric mate | `.value`, tests, shots 3–4 |
+| `f=x²-4x+1=(x-2)²-3`, vertex `(2,-3)`, `f(1)=f(3)=-2`, zeros `2±sqrt(3)`, y intercept `(0,1)` | real `x` | square completion and zero equation | roots labeled exactly, render dots from the same model's numeric roots | `UP`, `.roots()`, shots 2,4,7 |
+| `g=-x²+6x-5=4-(x-3)²`, max 4 at x=3, zeros x=1,5, y intercept -5 | real `x` | completed square + substitution | do not confuse maximum value 4 with maximizer x=3 | `DOWN`, shot 6 |
+| `f` on `[3,4]` has min -2 at x=3 and max 1 at x=4 | closed interval, same `f` as above | vertex `x=2` excluded; endpoint comparison | global vertex formula is not automatically constrained-interval answer | `.interval_extrema`, shot 8 |
+| practice `q=-x²+4x+1=5-(x-2)²`, max 5 at x=2 | real `x` | square completion | for `a=0`, reject quadratic model | `PRACTICE`, shot 9 |
+
+The transformed-graph segment in shot 3 is a visual demonstration of `y=(x-h)²+k` for tracker values; its vertex and symmetry line derive from the SAME trackers. Static graph roots and key point values come from `math_model.py`. Numeric tracing alone does not prove the general formulas; shot 5 presents the algebraic derivation. The restricted-domain shot is an ORIGINAL extension, not an assertion that the textbook §1.6 requires interval optimization.
+
+Visualization contract: portrait logical 9×16; conservative safe bbox x ∈ [-4,4], y ∈ [-7,7]; course brand always visible; Chinese `Text`, formulas `MathTex`. No audio, third-party illustrations, or textbook page scans. A custom fixed-state `checkpoint` checks object presence and bbox only at explicit points; it does not replace the Skill runtime_probe, static AST audit, live render, or frame review.
+","[]","[]","[]","[]","[""ALE-P1-C01-02""]","[]","[]","editorial_proposal","proposed","{""repo"":""1998x-stack/manim_math"",""commit"":""313f1c0b2265640651795ec4ea65b91886c6ffb3"",""path"":""高中/A-Level/P1/01-Quadratics/06-quadratic-extrema/math_spec.md"",""row"":null,""url"":""https://github.com/1998x-stack/manim_math/blob/313f1c0b2265640651795ec4ea65b91886c6ffb3/%E9%AB%98%E4%B8%AD/A-Level/P1/01-Quadratics/06-quadratic-extrema/math_spec.md"",""kind"":""a_level_math_spec_markdown"",""state"":""scene_present"",""topic_directory"":""高中/A-Level/P1/01-Quadratics/06-quadratic-extrema""}","not_reviewed","pending","2","[]"
