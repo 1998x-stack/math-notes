@@ -1,0 +1,70 @@
+name: Math Notes build and Pages
+on:
+  pull_request:
+  push:
+    branches: [main, 'feat/knowledge-library-pages']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: math-notes-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate knowledge catalog
+        run: python tools/catalog.py
+      - name: Verify topic workspaces and six edition slots
+        run: python tools/scaffold.py
+      - name: Skill unit tests
+        run: python -m unittest discover -s .pi/skills/math-note-design/evals -v
+      - name: Build static library and image ZIPs
+        run: python tools/build_site.py
+      - name: Verify links, assets, statistics and schema
+        run: python -m unittest discover -s tests -v
+      - name: Install browser
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Browser smoke tests
+        run: |
+          python tests/browser_smoke.py
+          python tests/skill_wechat_smoke.py
+          python tests/edition_matrix_smoke.py
+      - name: Upload browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-screenshots
+          path: browser-artifacts/
+          if-no-files-found: ignore
+      - name: Upload static preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: math-notes-preview
+          path: _site/
+          include-hidden-files: true
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
