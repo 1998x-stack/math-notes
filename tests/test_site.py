@@ -77,6 +77,11 @@ class TestLibrary(unittest.TestCase):
         self.assertLessEqual(s["published_topics"],s["published_variants"])
         self.assertEqual(s["published_topics"],sum(x["published"] for x in s["by_stage"].values()))
         self.assertEqual(s["planned_variant_slots"],len(self.rows)*6)
+        outlines=[r for r in self.rows if r["source"].get("description_origin")=="editorial_outline"]
+        self.assertGreaterEqual(len(outlines),106)
+        self.assertTrue(all(r["description"] and r["source"]["original_description"] is None for r in outlines))
+        self.assertEqual(s["editorial_outlines"],len(outlines))
+        self.assertEqual(s["missing_descriptions"],sum(not r["description"] for r in self.rows))
         self.assertEqual(sum(s["published_by_language"].values()),s["published_variants"])
         self.assertEqual(sum(s["published_by_platform"].values()),s["published_variants"])
 if __name__=="__main__":unittest.main()

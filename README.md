@@ -20,7 +20,7 @@
 
 **本次复核后：740 条（661 条原始记录 + 79 条补充，32 条领域纠错）。** [数据复核报告](data/review-report.json) · [后续缺口清单](data/review-backlog.json)。新增 11 小学、8 初中、35 高中、25 A-Level P1；补充课程年级未核定，不冒充原教材章节。
 
-初始知识点来自 [manim_math 固定版本](https://github.com/1998x-stack/manim_math/tree/313f1c0b2265640651795ec4ea65b91886c6ffb3)，导入前的 [完整目录](https://github.com/1998x-stack/manim_math/tree/53e651f6dcf0e4606845a03988f0a9dd2f0a382d/math-notes/catalog)。目录记录不等于完成笔记：106 项奥数规划缺详细描述，全部保留 null，不虚构。六年级小学和初中两套课程均保留。原始数学描述未进行全量审核；参考资料和历史视频的未归类候选不纳入这 661 条。未来可以扩展微积分、A-Level 其他模块等；新增并非覆盖原数据。
+初始知识点来自 [manim_math 固定版本](https://github.com/1998x-stack/manim_math/tree/313f1c0b2265640651795ec4ea65b91886c6ffb3)，导入前的 [完整目录](https://github.com/1998x-stack/manim_math/tree/53e651f6dcf0e4606845a03988f0a9dd2f0a382d/math-notes/catalog)。目录记录不等于完成笔记：106 项奥数规划原本缺详细描述，现已补写独立教学提纲，保留 source.original_description=null 与 source.description_origin=editorial_outline，未冒充原始描述。所有提纲均待独立数学审核。六年级小学和初中两套课程均保留。原始数学描述未进行全量审核；参考资料和历史视频的未归类候选不纳入这 661 条。未来可继续扩展 A-Level 其他模块、奥数与研究专题；新增并非覆盖原数据。
 
 ## 2. 信息架构
 
@@ -83,12 +83,12 @@ math-notes/
 | id, title, title_en | 稳定 ID 与中英标题 |
 | stage, grade, term, chapter, unit, kind | 原始课程定位与专题体系 |
 | domain, classification_status | 主领域及分类审核状态；初始归类均为 proposed |
-| description, formulas, aliases, related_terms | 原始知识内容与关联词 |
+| description, formulas, aliases, related_terms | 原始内容或明确标注的编辑提纲与关联词 |
 | prerequisite_ids, successor_ids | 明确录入的前置/后继 ID；双向一致、无环 |
 | prerequisite_candidates | 原文关联词精确匹配候选；不能当作已验证依赖 |
 | related_topic_ids | 同名或跨专题关联，不代表先修 |
 | dependency_status | unreviewed / editorial_proposal / reviewed |
-| source | 仓库、固定 commit、路径、行号、URL、来源类型与状态 |
+| source | 仓库或来源机构、固定 commit（外部课标为 null）、路径、行号、URL、来源类型与状态；编辑提纲保留 original_description |
 | math_review_status | 原始知识内容审核状态 |
 | notes_status | 初始目录固定 pending；实际生产状态从独立 publication 清单派生 |
 
@@ -131,7 +131,7 @@ python tools/build_site.py
 python -m unittest discover -s tests -v
 ```
 
-如尚未安装 Skill 导出依赖：`pip install -r .pi/skills/math-note-design/requirements.txt`，再安装 Chromium。Skill 源自 [math-notes-design-skill v4.1.0 (本仓库扩展；上游 v4.0.0)](https://github.com/1998x-stack/math-notes-design-skill/tree/v4.0.0)，固定来源 commit `5aa198bfee63280cacee58fe7d8bfc16335d9d44`，本仓库将双镜像同步扩展到 v4.1.0，增加中性微信页脚，不修改原有示例作品。
+如尚未安装 Skill 导出依赖：`pip install -r .pi/skills/math-note-design/requirements.txt`，再安装 Chromium。Skill 源自 [math-notes-design-skill 上游 v4.0.0](https://github.com/1998x-stack/math-notes-design-skill/tree/v4.0.0)，固定来源 commit `5aa198bfee63280cacee58fe7d8bfc16335d9d44`，本仓库将双镜像同步扩展到 v4.1.0，增加中性微信页脚，不修改原有示例作品。
 
 出版清单：[publication schema](schemas/publication.schema.json)。状态 draft → reviewing → published；发布要求数学与视觉复核均 pass、审核证据文件、真实 HTML、内容 JSON、PASS 的 Skill manifest、PNG 顺序/尺寸/SHA256 全部一致。构建自动生成 ZIP（不提交重复图片 ZIP），只复制发布版本和显式示例。源 Skill 的 PASS 仅代表已有自动布局检查，不等于独立数学审核。真实发布后才计入仪表盘。
 
@@ -152,3 +152,7 @@ python -m unittest discover -s tests -v
 物理目录采用学段→课程/年级→专题→稳定 ID→语言→平台；学科领域通过 data/views/by-domain 及网站索引导航，避免因分类纠错移动作品。专题名称若改变，需显式迁移文件，稳定 ID 和发布 URL 不变。740 个知识点目录 × 6 槽位 = 4440 个实际 Git 占位目录，.gitkeep 和 README 不计入草稿或发布数。`python tools/scaffold.py --write` 支持后续增量创建，生成网站 `data/note-paths.json` 可供自动任务查找物理目录。
 
 新增课标参考记录 source.commit=null，source.kind=editorial_syllabus_extension，链接真实标准；原始 Git 来源保持固定 commit。此类记录是编辑规划而非逐条官方课标映射，完整课标覆盖尚未验证。A-Level 当前优先 P1，后续 P2/P3/Mechanics/S1/S2 见 backlog。
+
+### 奥数提纲与版本验收
+
+740 条目录现均有描述或编辑提纲；其中 106 条为补写的奥数教学提纲、79 条为新增补充知识点，均待逐条数学审核，不代表原仓库存在对应动画或当前已出版。正式笔记生成时应独立验证公式、补充示例、教学目标、条件及反例。`data/review-report.json` 保存来源缺口、分类修正及扩充数量。新增的六版本浏览/下载集成测试使用 Skill 实际渲染的中英文样例生成临时 PNG 与 ZIP，检查各选项对应资产，测试完成后删除临时文件，不计为正式笔记。

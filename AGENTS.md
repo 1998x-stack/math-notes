@@ -12,7 +12,7 @@
 - python tools/catalog.py --write-views and python tools/scaffold.py --write after catalog edits, then python tools/catalog.py. Update import report only for a new migration, not ordinary append.
 
 ## Note production (one topic per task)
-1. Locate ID, source, audience, prerequisites, mathematical conditions; preserve original problem. Check existing the directory from tools/catalog.py note_dir(topic) variants; avoid duplicate.
+1. Locate ID, source, audience, prerequisites, mathematical conditions; preserve original problem. Check existing variants in the directory returned by tools/catalog.py note_dir(topic); avoid duplicates.
 2. Resolve platform, stage, language, content type and audience mode as required by Skill. Use precise mathematics, independent solution, exact diagram geometry, appropriate practice/feedback and owner footer. Author content.json under notes/<stage>/<track>/<unit>/<ID>/<language>/<platform>/ (e.g. zh-CN/xiaohongshu). Validate with Skill communication.py and build.py.
 3. Export real PNG using Skill export.py to png/; do not fabricate screenshots, hashes, manifests, proofs, test results or user feedback. Review every card at phone size and full size; document mathematical checks and concrete visual fixes in review.md. If cannot render, leave draft/reviewing.
 4. publication.json is the sole production status. To mark published: real content.json, note.html, png/manifest.json PASS, exact ordered PNG files, review.math=pass, review.visual=pass, review.evidence points to review.md, skill_version and published_at. No social publishing implied.
@@ -27,4 +27,4 @@
 ## Edition slots
 - Default browser and production edition: zh-CN / xiaohongshu. Six slots: zh-CN/en × xiaohongshu/douyin/wechat. Only create requested editions; a placeholder is not a draft. English en-GB maps to en directory. Use variant_id(platform,language) and note_dir(topic). Never silently substitute another edition for browsing/download. No WeChat account ID until owner supplies it; use neutral project branding.
 - For curriculum supplements, use kind=supplement, grade=null unless exact edition and grade verified, source.kind=editorial_syllabus_extension, source.commit=null and allowed real curriculum URL. Record provenance and do not imply complete official coverage.
-- The planned catalog has 740 records, including 79 additions. Preserve 106 unresolved source descriptions as null until researched.
+- The planned catalog has 740 records, including 79 additions. 106 Olympiad plans now have independently authored editorial outlines. Preserve source.original_description=null, source.description_origin=editorial_outline and the source's planned status; do not mistake the outlines for source text or independently verified mathematics.

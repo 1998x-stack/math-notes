@@ -68,6 +68,8 @@ def load():
             require(isinstance(r["prerequisite_candidates"], list) and all(isinstance(x, dict) and isinstance(x.get("id"), str) and x.get("reason") for x in r["prerequisite_candidates"]), f"{r['id']}: candidate structure")
             source = r["source"]
             require(isinstance(source, dict) and all(source.get(k) for k in ("repo","path","url","kind","state")) and "commit" in source, f"{r['id']}: source")
+            if source.get("description_origin")=="editorial_outline":
+                require(r["kind"]=="olympiad" and source["state"]=="planned" and "original_description" in source and source["original_description"] is None and source.get("outline_status") in {"proposed","reviewed"} and bool(r["description"]),f"{r['id']}: editorial outline provenance")
             if source["kind"]=="editorial_syllabus_extension":
                 require(source["commit"] is None and source["url"] in SOURCE_URLS and source["state"]=="planned",f"{r['id']}: editorial source")
                 require(r["kind"] in {"supplement","a_level"} and r["grade"] is None,f"{r['id']}: do not guess grade")
