@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S1-C03-001",
+  "fingerprint": "8ff917992735803ec98cee7a64fe8c8a4a471f1ab1616d65951bf3e0bf1359e9",
+  "call_id": "e1b787c37a6f48cd8bdf57cd97f4efb3",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "91ca6f589135225d2230bff81699fd361b336700364e0312e969b72e7af6508f",
+  "image_sha256": [],
+  "usage": {
+    "input": 24680,
+    "output": 21952,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21445,
+    "totalTokens": 46632
+  },
+  "outcome": "completed",
+  "output_sha256": "22ccbdecafe7a89434b7ee9c0fe9a5cd8ced319ab96909a1900c62b4ef5c8d7c",
+  "completed_at": "2026-12-03T17:49:18.071371+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English title 'Pencil case: count and pair' drops the mathematical objects from zh-CN '文具盒：数面配对面'. It should explicitly say what is counted and paired, e.g. 'Pencil case: count faces, pair opposite faces'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English title 'Try it: 3 pairs' and cue 'Point first' lose the explicit independent/self-directed instruction in zh-CN '独立试做' and '先自己指'. Revise to e.g. 'Try it yourself: 3 pairs of opposite faces' and 'Point them out yourself first'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English title 'Answer: 3 opposite pairs' is ambiguous and nonstandard for grade 1. Use 'Answer: 3 pairs of opposite faces' so the referent 'faces' is explicit."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English block title 'Matched?' is not equivalent to zh-CN '答对了吗' and is awkward as a self-check. Use a clear self-check prompt such as 'Did you get it right?' or 'Correct?'."
+      }
+    ],
+    "evidence": [
+      "zh-CN page 2: verified the mathematical claims: a cuboid has 6 faces, named top/bottom, front/back, left/right, and each opposite pair is congruent. No false statement found.",
+      "zh-CN pages 3-5: verified the worked example counts 6 faces and pairs the 3 opposite pairs; practice q1 asks for 3 pairs without revealing the answer; page 5 answer_to q1 gives the three correct pairs and the non-adjacency check.",
+      "en page 2: the English mathematical content matches zh-CN: 6 flat faces and 3 pairs of opposite faces, all mathematically correct.",
+      "en pages 3-5: sentence-by-sentence comparison found the listed title and cue changes reduce specificity and the independent-practice framing relative to zh-CN; no mathematical falsehood was found.",
+      "en page 4: confirmed the practice page does not leak the answer; the corresponding answer appears on en page 5."
+    ]
+  }
+}
