@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S1-C02-004",
+  "fingerprint": "a35c48cca741ab04e7b4bfcc39c6d5269c0faae0af33ce0409684595847c8f76",
+  "call_id": "013508dfc9e54a619d51b165a9c2976f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "1412eb4676bb68840c6f1477202493530365ec2abc6778b23ffadfcc3dcb2606",
+  "image_sha256": [],
+  "usage": {
+    "input": 23962,
+    "output": 10724,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10222,
+    "totalTokens": 34686
+  },
+  "outcome": "completed",
+  "output_sha256": "b35eceb44ec89f68570e72804891f43abefe0f3a8fa986920028a4d1f8511440",
+  "completed_at": "2026-12-03T11:13:55.204424+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The practice lead/cue says '先想0表示什么，再算' / 'Think what 0 means, then calculate' and '先看0' / 'See 0 first' for all three items, but 7−7 has no 0 operand; it requires recognizing two equal numbers. Revise the lead/cue to cover both cases, e.g. '看0，或看两个数是否相同' / 'Look at 0, or check whether the two numbers are the same', or split 7−7 into a separate item with its own cue."
+      }
+    ],
+    "evidence": [
+      "Page 1: cover uses 5+0; re-solving gives 5, consistent with zero meaning 'none' and with the later identity a+0=a; no equation is asserted on the cover.",
+      "Page 2: a+0=a; substituting a=5 gives 5+0=5; correct additive identity, no increase.",
+      "Page 3: a−0=a; substituting a=5 gives 5−0=5; correct, nothing removed.",
+      "Page 4: a−a=0; substituting a=5 gives 5−5=0; correct, all five removed; a=0 also gives 0−0=0.",
+      "Page 5: all practice items re-solved independently: 7+0=7, 7−0=7, 7−7=0; answers are not disclosed on this page; the only defect is the cue/lead not covering 7−7.",
+      "Page 6: answer formula 7+0=7, 7−0=7, 7−7=0 matches page 5 and is linked by answer_to q1; explanation '加0、减0不变；减自己得0' / 'Add 0 or subtract 0: same. A number minus itself: 0' is correct.",
+      "Deck-level: both languages use the same numbers, rules, and answer sequence; examples stay within 10; no SVG figures are used, so no diagram geometry to verify; no invented exam provenance or source claim appears in the cards."
+    ]
+  }
+}
