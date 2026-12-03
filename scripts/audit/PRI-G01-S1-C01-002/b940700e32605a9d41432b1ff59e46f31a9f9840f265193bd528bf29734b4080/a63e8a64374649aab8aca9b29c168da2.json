@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S1-C01-002",
+  "fingerprint": "b940700e32605a9d41432b1ff59e46f31a9f9840f265193bd528bf29734b4080",
+  "call_id": "a63e8a64374649aab8aca9b29c168da2",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "bfdfa11a06d9d9f9a27bb2d5024dbda416d89e3e6379510f528b3b3e8a1ef29d",
+  "image_sha256": [],
+  "usage": {
+    "input": 24186,
+    "output": 18434,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17778,
+    "totalTokens": 42620
+  },
+  "outcome": "completed",
+  "output_sha256": "aaa96d66f618c1845602372b2b77be3affbfe9190dddad8a412e7464157471ef",
+  "completed_at": "2026-12-03T10:50:45.819069+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Both editions set the goal 'write 0, 5, 8 and 10' and page 3 tells the learner to copy '照范字按笔顺' / 'follow the model and stroke order' in 日字格, but no 日字格, model digits, or stroke-order paths are rendered. The English block title 'Order' also weakens '笔顺' (stroke order) and its text omits '按笔顺'. The writing instruction is therefore unexecutable and the English version is not pedagogically equivalent. Add exact stroke-order/trace models for 0, 5, 8 and 10 in 日字格 with an equivalent English label, and use 'Stroke order' in English, or narrow the goal and claim to recognition/sequence only."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Both editions tell the learner to '先看形状，数一数圈' / 'Look at the shapes and count the loops', but no 0 or 8 shapes are rendered; the page only states their descriptions in prose. The English also drops '相连/connected' from the 8 description, so 'two loops, one above the other' can denote separate loops. Add a simple 0/8 figure (and optionally 6/9) and restore 'connected/joined' in English, or rewrite the lead to avoid directing attention to absent shapes."
+      }
+    ],
+    "evidence": [
+      "Page 2: sequence 0,1,2,3,4,5,6,7,8,9,10 has 11 terms; '0 means none' is correct; the ruler-zero statement is a measurement-origin convention and introduces no calculation error.",
+      "Page 3: zh-CN and en both require writing 0,5,8,10; the page contains only prose and no figure, grid, or stroke path; the page 6 practice does not assess writing; en 'Order' is not equivalent to zh-CN '笔顺'.",
+      "Page 4: 0 is one closed loop; 8 is two connected loops; the zh-CN/en shape distinction is mathematically acceptable, but the en text omits 'connected' and no figure is present.",
+      "Page 5: 3 balls, all removed, leaves 0; 3→0 is correct in both editions.",
+      "Page 6: empty box answer is B=0; after 4 answer is A=5; no answer is displayed before page 7.",
+      "Page 7: answers 0 and 5 match page 6; explanations 'no balls write 0' and '4,5' are correct; question_id and answer_to both equal empty-box-1.",
+      "Translation check: pages 1,2,5,6,7 preserve the same mathematics and answers; pages 3 and 4 contain the specific equivalence defects noted above."
+    ]
+  }
+}
