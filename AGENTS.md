@@ -36,3 +36,5 @@
 - P0 audit: before writing a note, consult targeted math correction evidence and run tools/p0_audit.py as needed. Use Shanghai crosswalk candidates only as research leads; retain original canonical grade/term/chapter and verify exact edition before teaching as current. Formula triage flags and editorial prerequisite edges are not complete mathematical verification. Do not use candidate or related edges in the DAG.
 
 - Junior depth integration: 45 new topics, 284 junior records (81 supplements), 1032 catalog records at integration. Retain main IDs and the ID map in data/research/2026-12-03/junior-merge-reconciliation.json; preserve P0 formula evidence.
+
+- Primary depth integration: 43 new topics, 82 primary supplements, 1075 catalog records at integration. See data/research/primary-depth-2026-12-03/merge-reconciliation.json for ID reallocation.
