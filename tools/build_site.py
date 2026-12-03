@@ -1,0 +1,211 @@
+#!/usr/bin/env python3
+"""Build an offline, data-driven GitHub Pages library; no remote fonts or CDN."""
+from __future__ import annotations
+import argparse, hashlib, html, json, os, re, shutil, struct, zipfile
+from collections import defaultdict, Counter
+from pathlib import Path
+from datetime import date
+from catalog import ROOT, DATA, TAX, load, views, group, require
+SKILL = ROOT / ".pi/skills/math-note-design"
+STAGES = TAX["stages"]
+DOMAINS = TAX["domains"]
+KIND = {"curriculum":"正式课程","olympiad":"奥数拓展","a_level":"A-Level","exploration":"数学探索"}
+PLATFORM = {"xiaohongshu":"小红书","douyin":"抖音"}
+def esc(x): return html.escape(str(x if x is not None else ""), quote=True)
+def jsread(path): return json.loads(path.read_text(encoding="utf-8"))
+def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
+def grade(r): return r["grade_label"] or STAGES[r["stage"]]
+def key(r): return (group(r),r["term"],r["chapter"],r["unit"])
+def unit_id(k): return hashlib.sha256(json.dumps(k,ensure_ascii=False).encode()).hexdigest()[:16]
+def route_topic(r): return "topics/"+r["id"]+"/index.html"
+def route_grade(g): return "grades/"+g+"/index.html"
+def route_unit(k): return "units/"+unit_id(k)+"/index.html"
+def route_domain(d): return "domains/"+d+"/index.html"
+def relative(page,target): return os.path.relpath(target,Path(page).parent.as_posix()).replace(os.sep,"/")
+def link(page,target,label,cls=""):
+    return f'<a class="{esc(cls)}" href="{esc(relative(page,target))}">{esc(label)}</a>'
+def pct(a,b): return round(100*a/b,1) if b else 0
+def read_cards(folder, manifest):
+    require(manifest.get("status")=="PASS",f"{folder}: export manifest not PASS")
+    pages=manifest.get("pages",[]); files=manifest.get("files",[])
+    require(pages and len(files)==len(pages) and all(not p.get("errors") for p in pages),f"{folder}: export errors/count mismatch")
+    require(type(manifest.get("width")) is int and type(manifest.get("height")) is int,f"{folder}: dimensions missing")
+    names=[]
+    for i,f in enumerate(files,1):
+        name=f"card-{i:02d}.png"
+        require(f.get("name")==name and pages[i-1].get("page")==i,f"{folder}: page order")
+        p=folder/name
+        require(p.is_file() and not p.is_symlink(),f"{folder}: missing {name}")
+        b=p.read_bytes()
+        require(b.startswith(b"\x89PNG\r\n\x1a\n") and b[12:16]==b"IHDR",f"{p}: PNG header")
+        require(struct.unpack(">II",b[16:24])==(manifest["width"],manifest["height"]),f"{p}: size mismatch")
+        require(sha(p)==f.get("sha256"),f"{p}: hash mismatch")
+        names.append(name)
+    require({p.name for p in folder.glob("*.png")}==set(names),f"{folder}: stale or unexpected PNG")
+    return names
+def package(out, route, folder, html_file, metadata):
+    manifest=jsread(folder/"manifest.json"); names=read_cards(folder,manifest)
+    target=out/route
+    target.mkdir(parents=True,exist_ok=True)
+    shutil.copyfile(html_file,target/"note.html")
+    shutil.copyfile(folder/"manifest.json",target/"manifest.json")
+    for name in names: shutil.copyfile(folder/name,target/name)
+    with zipfile.ZipFile(target/"images.zip","w",compression=zipfile.ZIP_DEFLATED) as z:
+        for name in names:
+            info=zipfile.ZipInfo(name,date_time=(1980,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED
+            z.writestr(info,(target/name).read_bytes())
+    return {**metadata,"route":route,"files":names,"width":manifest["width"],"height":manifest["height"]}
+def publications(out, byid):
+    published=defaultdict(list); work=Counter(); variants=[]
+    seen=set()
+    for path in sorted((ROOT/"notes").glob("*/*/publication.json")):
+        require(not path.is_symlink(),f"{path}: symlink")
+        x=jsread(path); folder=path.parent; rid=folder.parent.name; variant=folder.name
+        require(x.get("schema_version")==1 and rid in byid and x.get("topic_id")==rid and x.get("variant")==variant and re.fullmatch(r"[a-z0-9][a-z0-9-]*",variant),f"{path}: identity mismatch")
+        require((rid,variant) not in seen,f"{path}: duplicate variant");seen.add((rid,variant))
+        require(x.get("platform") in PLATFORM and x.get("language") in {"zh-CN","en","en-GB"} and isinstance(x.get("title"),str) and x["title"].strip(),f"{path}: profile")
+        state=x.get("status");require(state in {"draft","reviewing","published"},f"{path}: status")
+        work[state]+=1
+        variants.append({"topic_id":rid,"variant":variant,"status":state})
+        if state!="published":continue
+        review=x.get("review",{})
+        require(review.get("math")==review.get("visual")=="pass" and isinstance(review.get("evidence"),str),f"{path}: review evidence")
+        evidence=folder/review["evidence"]
+        require(evidence.resolve().is_relative_to(folder.resolve()) and evidence.is_file() and evidence.stat().st_size>0,f"{path}: review evidence missing")
+        require(x.get("skill_version"),f"{path}: skill version missing")
+        date.fromisoformat(x["published_at"])
+        require((folder/"content.json").is_file() and (folder/"note.html").is_file(),f"{path}: missing skill deliverables")
+        content=jsread(folder/"content.json");require(isinstance(content,dict),f"{path}: content JSON")
+        route="downloads/"+rid+"/"+variant
+        asset=package(out,route,folder/"png",folder/"note.html",x)
+        published[rid].append(asset)
+    return published,work,variants
+def demos(out):
+    # Reuse previously rendered skill examples as clearly labelled sample assets.
+    rendered=SKILL/"examples/rendered"; results=[]
+    for slug,title in [("primary-fractions","小学 · 分数入门"),("middle-school-angles","初中 · 角的关系"),("dot-product","高中 · 向量数量积"),("a-level-differentiation-en","A-Level · Differentiation")]:
+        results.append(package(out,"downloads/demo/"+slug,rendered/slug,rendered/(slug+".html"),{"title":title,"variant":slug,"status":"demo","platform":None,"language":None}))
+    return results
+def page_shell(page,title,desc,body,section="",bread=""):
+    nav=[("index.html","首页","home"),("catalog/index.html","知识库","catalog"),("dashboard/index.html","仪表盘","dashboard"),("examples/index.html","设计示例","examples")]
+    links="".join(f'<a href="{esc(relative(page,p))}"'+(' aria-current="page"' if section==s else '')+f'>{esc(label)}</a>' for p,label,s in nav)
+    return f'''<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{esc(desc[:180])}"><title>{esc(title)} · Math Notes</title><link rel="stylesheet" href="{esc(relative(page,"assets/library.css"))}"><script defer src="{esc(relative(page,"assets/library.js"))}"></script></head>
+<body><a class="skip" href="#main">跳至内容</a><header class="site-header"><div class="header-inner"><a class="brand" href="{esc(relative(page,"index.html"))}"><span class="brand-mark">∑</span><span>Math Notes<small>数学知识图书馆</small></span></a><nav aria-label="主导航">{links}<a href="https://github.com/1998x-stack/math-notes">GitHub ↗</a></nav></div></header><main id="main" class="wrap">{bread}{body}</main><footer class="site-footer"><div class="wrap footer-inner"><span>Math Notes · 数学知识图书馆</span><span>知识条目 ≠ 已发布笔记 · 来源可追溯 · <a href="https://github.com/1998x-stack/math-notes">开源仓库</a></span></div></footer></body></html>'''
+def write(out,page,title,desc,body,section="",bread=""):
+    p=out/page;p.parent.mkdir(parents=True,exist_ok=True)
+    p.write_text(page_shell(page,title,desc,body,section,bread),encoding="utf-8")
+def breadcrumb(page,parts):
+    return '<nav class="breadcrumbs" aria-label="面包屑">'+link(page,"index.html","首页")+"".join(" / "+(link(page,p,label) if p else esc(label)) for label,p in parts)+'</nav>'
+def head(kicker,title,subtitle):
+    return f'<section class="page-intro"><p class="eyebrow">{esc(kicker)}</p><h1>{esc(title)}</h1><p class="lede">{esc(subtitle)}</p></section>'
+def metric(label,value,note=""):
+    return f'<div class="metric"><span>{esc(label)}</span><strong>{esc(value)}</strong><small>{esc(note)}</small></div>'
+def progress(done,total):
+    return f'<div class="progress" role="progressbar" aria-label="笔记覆盖率" aria-valuenow="{pct(done,total)}" aria-valuemin="0" aria-valuemax="100"><span style="width:{pct(done,total)}%"></span></div>'
+def item(page,r,pub):
+    state="已发布" if r["id"] in pub else "待创作"
+    search=" ".join([r["id"],r["title"],r.get("title_en") or "",r["unit"],grade(r),DOMAINS[r["domain"]],*r["aliases"],*r["related_terms"]])
+    return f'<article class="topic-row" data-topic data-search="{esc(search.lower())}" data-stage="{esc(r["stage"])}" data-domain="{esc(r["domain"])}" data-status="{esc("published" if r["id"] in pub else "pending")}"><div><span class="overline">{esc(grade(r))} · {esc(DOMAINS[r["domain"]])}</span><h3>{link(page,route_topic(r),r["title"])}</h3><p>{esc(r["unit"])} · <code>{esc(r["id"])}</code></p></div><span class="status {"ready" if r["id"] in pub else ""}">{state}</span></article>'
+def topic_list(page,rows,pub):
+    return '<div class="topic-list">'+''.join(item(page,r,pub) for r in rows)+'</div>'
+def group_card(page,target,title,sub,rr,pub):
+    n=len(rr);done=sum(r["id"] in pub for r in rr)
+    return f'<article class="group-card"><p class="eyebrow">{esc(sub)}</p><h3>{link(page,target,title)}</h3><div class="card-numbers"><strong>{n}</strong><span>知识点 · {done} 已发布</span></div>{progress(done,n)}</article>'
+def assets_gallery(page,asset):
+    route=asset["route"]; name=asset["title"]
+    gallery=[]
+    for i,f in enumerate(asset["files"],1):
+        target=route+"/"+f; href=esc(relative(page,target))
+        gallery.append(f'<figure class="image-card"><a href="{href}" target="_blank" rel="noopener"><img loading="lazy" width="{asset["width"]}" height="{asset["height"]}" src="{href}" alt="{esc(name)} 第{i}页"></a><figcaption><span>第 {i:02d} 页</span><a href="{href}" download="{esc(f)}">下载 PNG ↓</a></figcaption></figure>')
+    z=esc(relative(page,route+"/images.zip"))
+    return f'<section class="deck"><div class="section-head"><div><p class="eyebrow">{esc("Skill 既有示例 · 不计入发布统计" if asset["status"]=="demo" else PLATFORM.get(asset["platform"],"")+" · "+asset["language"])}</p><h2>{esc(name)}</h2><p>{len(gallery)} 张 · {asset["width"]} × {asset["height"]} PNG</p></div><div class="actions">{link(page,route+"/note.html","阅读 HTML","secondary")}<a class="button" href="{z}" download>全部 PNG · ZIP ↓</a></div></div><div class="image-grid">{"".join(gallery)}</div></section>'
+def table_rows(page, groups, routes, pub):
+    lines=[]
+    for name,rr in groups.items():
+        d=sum(r["id"] in pub for r in rr);n=len(rr)
+        lines.append(f'<tr><th scope="row">{link(page,routes[name],name)}</th><td>{n}</td><td>{d}</td><td>{n-d}</td><td><div class="table-progress">{progress(d,n)}<span>{pct(d,n)}%</span></div></td></tr>')
+    return '<div class="table-scroll"><table><thead><tr><th>分类</th><th>知识点</th><th>已发布</th><th>待创作</th><th>覆盖率</th></tr></thead><tbody>'+''.join(lines)+'</tbody></table></div>'
+def filter_ui():
+    def options(items):return ''.join(f'<option value="{esc(k)}">{esc(v)}</option>' for k,v in items.items())
+    return '<form class="filters" id="filters"><label>搜索<input id="q" type="search" placeholder="标题 / 关键词 / ID" autocomplete="off"></label><label>学段<select id="stage"><option value="">全部</option>'+options(STAGES)+'</select></label><label>领域<select id="domain"><option value="">全部</option>'+options(DOMAINS)+'</select></label><label>笔记状态<select id="status"><option value="">全部</option><option value="published">已发布</option><option value="pending">待创作</option></select></label><button type="reset" class="secondary">重置</button></form><p class="muted" id="match-count" aria-live="polite"></p><noscript>搜索与筛选需要 JavaScript；所有知识点仍可浏览。</noscript>'
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument("--out",type=Path,default=ROOT/"_site");a=parser.parse_args()
+    out=a.out.resolve()
+    require(out==ROOT/"_site" or (out.parent==ROOT and out.name.startswith("_site-")), "output must be _site or _site-* in repository root")
+    rows=load();views(rows);byid={r["id"]:r for r in rows}
+    if out.exists():shutil.rmtree(out)
+    out.mkdir();(out/"assets").mkdir();(out/".nojekyll").touch()
+    for name in ["library.css","library.js"]:shutil.copyfile(ROOT/"site"/name,out/"assets"/name)
+    pub,work,variants=publications(out,byid);examples=demos(out)
+    grades,domains,units,stages=defaultdict(list),defaultdict(list),defaultdict(list),defaultdict(list)
+    for r in rows:
+        grades[group(r)].append(r);domains[r["domain"]].append(r);units[key(r)].append(r);stages[r["stage"]].append(r)
+    done=len(pub); variant_count=sum(len(x) for x in pub.values()); images=sum(len(a["files"]) for v in pub.values() for a in v)
+    home="index.html"
+    hero=f'<section class="hero"><div><p class="eyebrow">THE MATHEMATICS LIBRARY / 01</p><h1>把数学，<br>学成一张<span>知识网络。</span></h1><p class="lede">从数数到抽象代数，从几何直觉到严格推导。按年级或领域探索知识点，逐步积累可阅读、可下载的数学笔记。</p><div class="actions">{link(home,"catalog/index.html","探索知识库 →","button")}{link(home,"dashboard/index.html","查看建设进度","secondary")}</div></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 420 300" role="presentation"><defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#c9d8d5" stroke-width="1"/></pattern></defs><rect width="420" height="300" fill="url(#grid)"/><path d="M30 250H390M90 20V280" stroke="#527b7a" stroke-width="1.5"/><path d="M35 244Q180 9 365 244" fill="none" stroke="#11766f" stroke-width="3"/><circle cx="200" cy="128" r="82" fill="none" stroke="#c18450" stroke-width="2"/><path d="M118 128L260 70L255 189Z" fill="#fff8e9" fill-opacity=".65" stroke="#142c38" stroke-width="2"/><circle cx="118" cy="128" r="5" fill="#11766f"/><circle cx="260" cy="70" r="5" fill="#11766f"/><circle cx="255" cy="189" r="5" fill="#11766f"/><text x="300" y="53" fill="#142c38" font-size="20" font-family="Georgia">f(x)</text><text x="104" y="268" fill="#142c38" font-size="14" font-family="Georgia">0</text></svg><p>数 · 形 · 关系 · 证明</p></div></section>'
+    stats='<div class="metrics">'+metric("知识点",len(rows),"来源已归档")+metric("已发布知识点",done,f"{pct(done,len(rows))}% 覆盖")+metric("笔记版本",variant_count,"语言 / 平台独立")+metric("可下载图片",images,"不含示例")+'</div>'
+    stage_cards=''.join(group_card(home,"stages/"+s+"/index.html",STAGES[s],"学段 / "+s,stages[s],pub) for s in STAGES if s in stages)
+    domain_cards=''.join(group_card(home,route_domain(d),DOMAINS[d],"数学领域",domains[d],pub) for d in DOMAINS if d in domains)
+    grade_cards=''.join(group_card(home,route_grade(g),grade(rr[0]),STAGES[rr[0]["stage"]]+" / "+g,rr,pub) for g,rr in grades.items())
+    example_section='<section class="section"><div class="section-head"><div><p class="eyebrow">DESIGN SYSTEM</p><h2>笔记设计与下载示例</h2><p>复用现有 Skill 的四套作品；不表示对应知识点已经发布。</p></div>'+link(home,"examples/index.html","全部示例 →","secondary")+'</div><div class="preview-grid">'+''.join(f'<a href="{esc(relative(home,"examples/index.html"))}" class="preview"><img loading="lazy" src="{esc(relative(home,x["route"]+"/"+x["files"][0]))}" width="{x["width"]}" height="{x["height"]}" alt="{esc(x["title"])}"><span>{esc(x["title"])}</span></a>' for x in examples)+'</div></section>'
+    body=hero+stats+'<section class="section"><div class="section-head"><div><p class="eyebrow">01 / LEARN BY STAGE</p><h2>按学段学习</h2></div></div><div class="grid four">'+stage_cards+'</div></section><section class="section"><div class="section-head"><div><p class="eyebrow">02 / KNOWLEDGE DOMAINS</p><h2>按数学领域探索</h2></div></div><div class="grid four">'+domain_cards+'</div></section><section class="section"><div class="section-head"><div><p class="eyebrow">03 / CURRICULUM</p><h2>年级与课程体系</h2><p>小学、初中六年级保留原仓库的独立编排。</p></div></div><div class="grid four">'+grade_cards+'</div></section>'+example_section
+    write(out,home,"首页","按年级与领域探索数学知识点",body,"home")
+    page="catalog/index.html"
+    write(out,page,"知识库","搜索全部知识点",head("CATALOG",f"知识库 / {len(rows)} 个知识点","按标题、关联词、领域、学段及发布状态筛选。知识点描述为原始来源，尚需数学审核。")+filter_ui()+topic_list(page,rows,pub),"catalog",breadcrumb(page,[("知识库",None)]))
+    for s,rr in stages.items():
+        page="stages/"+s+"/index.html"
+        cards=''.join(group_card(page,route_grade(g),grade(grows[0]),g,grows,pub) for g,grows in grades.items() if grows[0]["stage"]==s)
+        write(out,page,STAGES[s],STAGES[s]+"课程",head("LEARNING PATH",STAGES[s],f"{len(rr)} 个知识点 · 选择年级或拓展体系。")+'<div class="grid three">'+cards+'</div>',"catalog",breadcrumb(page,[(STAGES[s],None)]))
+    for g,rr in grades.items():
+        page=route_grade(g); cards=''.join(group_card(page,route_unit(k),k[3],f"{k[1] or '专题'} / {k[2] or '拓展'}",v,pub) for k,v in units.items() if k[0]==g)
+        write(out,page,grade(rr[0]),"按教材专题浏览",head("CURRICULUM / "+g,grade(rr[0]),f'{len(rr)} 个知识点 · 从章节进入专题，再进入独立知识点。')+'<div class="grid three">'+cards+'</div>',"catalog",breadcrumb(page,[(STAGES[rr[0]["stage"]],"stages/"+rr[0]["stage"]+"/index.html"),(grade(rr[0]),None)]))
+    for d,rr in domains.items():
+        page=route_domain(d)
+        cards=''.join(group_card(page,route_grade(g),grade(v[0]),STAGES[v[0]["stage"]], [r for r in v if r["domain"]==d],pub) for g,v in grades.items() if any(r["domain"]==d for r in v))
+        grouped=defaultdict(list)
+        for r in rr:grouped[key(r)].append(r)
+        unitcards=''.join(group_card(page,route_unit(k),k[3],grade(v[0]),v,pub) for k,v in grouped.items())
+        write(out,page,DOMAINS[d],"跨年级领域知识点",head("MATHEMATICAL DOMAIN / "+d,DOMAINS[d],f"{len(rr)} 个知识点 · 领域分类为初始建议，后续可持续校正。")+'<div class="grid three">'+cards+'</div><section class="section"><h2>相关专题</h2><div class="grid three">'+unitcards+'</div></section><section class="section"><h2>知识点清单</h2>'+topic_list(page,rr,pub)+'</section>',"catalog",breadcrumb(page,[(DOMAINS[d],None)]))
+    for k,rr in units.items():
+        page=route_unit(k);g=k[0];r=rr[0];d=sum(x["id"] in pub for x in rr)
+        cards='<div class="metrics compact">'+metric("知识点",len(rr))+metric("已发布",d)+metric("待创作",len(rr)-d)+'</div>'
+        write(out,page,k[3],"专题知识点",head("CHAPTER / "+g,k[3],f"{grade(r)} · {r['term_label'] or '独立专题'} · 按课程顺序学习，实际依赖以知识点页为准。")+cards+progress(d,len(rr))+'<section class="section"><h2>专题知识路线</h2>'+topic_list(page,rr,pub)+'</section>',"catalog",breadcrumb(page,[(STAGES[r["stage"]],"stages/"+r["stage"]+"/index.html"),(grade(r),route_grade(g)),(k[3],None)]))
+    def related(page,ids):
+        if not ids:return '<p class="muted">尚未建立关系；不代表没有前置要求。</p>'
+        return '<ul class="related">'+''.join(f'<li>{link(page,route_topic(byid[rid]),byid[rid]["title"])}<small>{esc(grade(byid[rid]))} · {esc(rid)}</small></li>' for rid in ids)+'</ul>'
+    for r in rows:
+        rid=r["id"];page=route_topic(r);k=key(r);done=rid in pub
+        source=r["source"]
+        # Raw source text only: escape markdown/HTML and preserve line breaks.
+        desc=r["description"] or "原始课程规划暂未提供详细描述；待逐个创作时补充、验证。"
+        formula=''.join(f'<li><code>{esc(f)}</code></li>' for f in r["formulas"]) or '<li>暂无原始公式记录</li>'
+        terms=''.join(f'<span class="tag">{esc(t)}</span>' for t in r["related_terms"]) or '<span class="muted">暂无原始关联词</span>'
+        pending='<section class="empty"><p class="eyebrow">NOTES / PENDING</p><h2>笔记尚未发布</h2><p>此页是知识点资料与学习路线。完成独立数学验证、Skill 渲染、PNG 与视觉审核后，将自动出现下载入口。</p></section>'
+        decks=''.join(assets_gallery(page,x) for x in pub.get(rid,[])) if done else pending
+        candidates=[x["id"] for x in r["prerequisite_candidates"] if x["id"] not in r["prerequisite_ids"]]
+        status={"reviewed":"已审核","editorial_proposal":"编辑建议，待复核","unreviewed":"尚未审核"}[r["dependency_status"]]
+        body=head("KNOWLEDGE POINT / "+rid,r["title"]," · ".join([grade(r),r["unit"],DOMAINS[r["domain"]],KIND[r["kind"]]]))+f'<div class="topic-layout"><div><section class="paper"><div class="section-head"><h2>核心知识</h2><span class="status {"ready" if done else ""}">{"已发布笔记" if done else "待创作"}</span></div><p class="muted">原始资料 / 数学内容审核：{esc(r["math_review_status"])}</p><div class="source-text">{esc(desc)}</div><h3>原始公式</h3><ul class="formulas">{formula}</ul><h3>关联词</h3><div class="tags">{terms}</div></section>{decks}</div><aside><section class="paper"><p class="eyebrow">LEARNING GRAPH</p><h2>学习关系</h2><p class="muted">{esc(status)}</p><h3>前置知识点</h3>{related(page,r["prerequisite_ids"])}<h3>后继知识点</h3>{related(page,r["successor_ids"])}<h3>待审核前置候选</h3>{related(page,candidates)}<h3>同名 / 相关条目</h3>{related(page,r["related_topic_ids"])}</section><section class="paper"><h2>出处与版本</h2><p class="source-path">{esc(source["path"])}</p><p><a href="{esc(source["url"])}" rel="noopener">原始 GitHub 文件 ↗</a></p><p><code>{esc(source["commit"][:12])}</code></p><p class="muted">{esc(source["kind"])} · {esc(source["state"])}</p></section></aside></div>'
+        write(out,page,r["title"],desc,body,"catalog",breadcrumb(page,[(STAGES[r["stage"]],"stages/"+r["stage"]+"/index.html"),(grade(r),route_grade(group(r))),(r["unit"],route_unit(k)),(r["title"],None)]))
+    page="dashboard/index.html"
+    stage_names={STAGES[s]:rr for s,rr in stages.items()};stage_routes={STAGES[s]:"stages/"+s+"/index.html" for s in stages}
+    domain_names={DOMAINS[d]:rr for d,rr in domains.items()};domain_routes={DOMAINS[d]:route_domain(d) for d in domains}
+    grade_names={STAGES[rr[0]["stage"]]+" / "+grade(rr[0])+" ("+g.split("/")[-1]+")":rr for g,rr in grades.items()};grade_routes={STAGES[rr[0]["stage"]]+" / "+grade(rr[0])+" ("+g.split("/")[-1]+")":route_grade(g) for g,rr in grades.items()}
+    edge_count=sum(len(r["prerequisite_ids"]) for r in rows);candidate_count=sum(len(r["prerequisite_candidates"]) for r in rows)
+    metrics='<div class="metrics">'+metric("总知识点",len(rows))+metric("知识点覆盖率",str(pct(done,len(rows)))+"%",f"{done} / {len(rows)}")+metric("已发布版本",variant_count)+metric("已发布 PNG",images)+metric("草稿版本",work["draft"])+metric("审核中版本",work["reviewing"])+metric("无详细描述",sum(not r["description"] for r in rows))+metric("前置候选",candidate_count,f"另有 {edge_count} 条明确录入关系")+'</div>'
+    body=head("PRODUCTION DASHBOARD","建设仪表盘","基于实际仓库数据与通过校验的发布清单生成；不收集访问量或下载量，也不把示例计入生产进度。")+metrics+'<section class="section"><h2>学段完成率</h2>'+table_rows(page,stage_names,stage_routes,pub)+'</section><section class="section"><h2>领域分布与完成率</h2>'+table_rows(page,domain_names,domain_routes,pub)+'</section><section class="section"><h2>年级与课程体系</h2>'+table_rows(page,grade_names,grade_routes,pub)+'</section><section class="section"><h2>数据出口</h2><p>CSV 与 JSONL 为知识点数据，不包含图片。</p><div class="actions">'+link(page,"data/knowledge_points.jsonl","全部 JSONL","button")+link(page,"data/knowledge_points.csv","全部 CSV","secondary")+link(page,"data/stats.json","机器可读统计","secondary")+'</div></section>'
+    write(out,page,"仪表盘","实时构建时统计",body,"dashboard",breadcrumb(page,[("仪表盘",None)]))
+    page="examples/index.html"
+    write(out,page,"设计示例","已有 Skill 作品和 PNG ZIP 下载",head("DESIGN GALLERY","笔记设计示例","以下为仓库原有 Skill 的已渲染示例；用于验证网页、单张 PNG 与 ZIP 的交付路径，不属于正式发布笔记。")+''.join(assets_gallery(page,x) for x in examples),"examples",breadcrumb(page,[("设计示例",None)]))
+    from catalog import jsonl,csv_text
+    data=out/"data";data.mkdir()
+    (data/"knowledge_points.jsonl").write_text(jsonl(rows),encoding="utf-8")
+    (data/"knowledge_points.csv").write_bytes(csv_text(rows).encode("utf-8"))
+    shutil.copytree(DATA/"views",data/"views")
+    shutil.copytree(DATA/"topics",data/"by-grade-jsonl")
+    shutil.copyfile(DATA/"taxonomy.json",data/"taxonomy.json")
+    stats={"topics":len(rows),"published_topics":done,"published_variants":variant_count,"published_images":images,"draft_variants":work["draft"],"reviewing_variants":work["reviewing"],"demo_decks":len(examples),"demo_images":sum(len(x["files"]) for x in examples),"units":len(units),"domains":len(domains),"grade_groups":len(grades),"dependency_edges":edge_count,"prerequisite_candidates":candidate_count,"by_stage":{s:{"total":len(rr),"published":sum(r["id"] in pub for r in rr)} for s,rr in stages.items()},"by_domain":{d:{"total":len(rr),"published":sum(r["id"] in pub for r in rr)} for d,rr in domains.items()}}
+    (data/"stats.json").write_text(json.dumps(stats,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    write(out,"404.html","页面未找到","返回数学知识库",head("404","这个页面还没有找到","请回到知识库，按标题或知识点 ID 搜索。")+link("404.html","catalog/index.html","返回知识库","button"))
+    print(json.dumps(stats,ensure_ascii=False))
+if __name__=="__main__":main()
