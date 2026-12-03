@@ -9,4 +9,8 @@
 - Cambridge 9709 2026–2027 v5 第22页明确包含简单反常积分；保留该 P1 候选专题。
 - 保留全部原 source、note 路径、先修边、数学审核及发布状态。新增参考为编辑内容而非原始来源引文，详见 audit.json 的变更 ID 和字段。
 
-运行 `python tools/catalog_quality.py --output _p0_audit/catalog-quality.json` 生成当前完整性与候选缺口清单。结构校验和参考字段补全不代表数学全量独立审核；仍需逐条验证公式、反例、教材版本与先修依据。522 个历史课程英文标题尚待翻译，918 个孤立依赖节点须按证据逐条核查。
+运行 `python tools/catalog_quality.py --output _p0_audit/catalog-quality.json` 生成当前完整性与候选缺口清单。结构校验和参考字段补全不代表数学全量独立审核；仍需逐条验证公式、反例、教材版本与先修依据。第一轮结束时 522 个历史课程英文标题尚待翻译，918 个孤立依赖节点须按证据逐条核查。
+ 
+## 双语补齐与模型边界复核
+
+后续补齐全部522个课程英文标题，并明确找次品和电话通知模型的适用前提、反例及最优次数。全库英文标题缺口为0。参见 [bilingual-audit.json](bilingual-audit.json)；原 audit.json 作为历史快照保留。

@@ -25,7 +25,7 @@ class UnifiedCatalogQuality(unittest.TestCase):
         self.assertEqual(len(self.rows) - report["baseline_count"], report["added"])
 
     def test_reference_completeness(self):
-        for field in ("descriptions", "formula_or_property_references", "related_terms"):
+        for field in ("descriptions", "formula_or_property_references", "related_terms", "english_titles"):
             self.assertEqual(self.summary["missing"][field], [], field)
         for r in self.rows:
             self.assertEqual(r["notes_status"], "pending")
@@ -46,6 +46,15 @@ class UnifiedCatalogQuality(unittest.TestCase):
         self.assertIn("标准主持人规则", " ".join(self.byid["EXT-EXP-monty-hall"]["formulas"]))
         self.assertIn("σ>0", " ".join(self.byid["SUP-SEN-028"]["formulas"]))
         self.assertIn("p=0或1", " ".join(self.byid["SUP-SEN-026"]["formulas"]))
+
+    def test_primary_model_boundaries(self):
+        weighing = self.byid["PRI-G05-S2-C06-002"]
+        self.assertIn("已知其偏轻或偏重", weighing["description"])
+        self.assertIn("偏差方向未知", weighing["description"])
+        self.assertIn("⌈log₃ n⌉", " ".join(weighing["formulas"]))
+        phone = self.byid["PRI-G05-S2-C06-003"]
+        self.assertIn("下一分钟", phone["description"])
+        self.assertIn("⌈log₂(n+1)⌉", " ".join(phone["formulas"]))
 
 if __name__ == "__main__":
     unittest.main()

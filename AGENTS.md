@@ -42,3 +42,5 @@
 - Senior depth integration: 63 additional domestic senior topics, 126 senior supplements, 1138 total records at integration. Preserve P0 evidence; see data/research/2026-12-03/senior-merge-reconciliation.json.
 
 - Run `python tools/catalog_quality.py` after catalog changes. Formula references can be a precise property or worked example for conceptual topics; do not invent a universal equation. Maintain nonempty descriptions and relevant terms. Keep same-title source tracks distinct and do not infer prerequisites. The unified audit is editorial enrichment, not independent certification.
+
+- Bilingual catalog completion: preserve both Chinese and English titles; check `python tools/catalog_quality.py` and the unified regression tests. Keep source, paths, and review flags intact. Weighing and telephone-model boundary evidence is recorded in `data/research/unified-2026-12-03/bilingual-audit.json`.
