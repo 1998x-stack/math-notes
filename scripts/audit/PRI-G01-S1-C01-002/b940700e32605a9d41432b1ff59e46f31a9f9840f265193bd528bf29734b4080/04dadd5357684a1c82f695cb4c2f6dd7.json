@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S1-C01-002",
+  "fingerprint": "b940700e32605a9d41432b1ff59e46f31a9f9840f265193bd528bf29734b4080",
+  "call_id": "04dadd5357684a1c82f695cb4c2f6dd7",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "03d375bba541761fddc6f9d2858a2e8710eda26e286ed9c7d35ca66d960bcf1d",
+  "image_sha256": [],
+  "usage": {
+    "input": 23847,
+    "output": 9603,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9154,
+    "totalTokens": 33450
+  },
+  "outcome": "completed",
+  "output_sha256": "3acd6a36adb566f3e4b6780fc86807e2ee7fe38662278fb88a5b052f4560aacb",
+  "completed_at": "2026-12-03T10:46:00.047422+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Page 3 gives an underspecified and non-equivalent stroke-order instruction. Chinese says “0一笔围成圆圈；8从上方起笔，连续画两圈”, while English says “0: one closed loop; 8: start at the top, make two loops.” The English loses the explicit one-stroke statement for 0, neither version specifies the exact start point/direction for 8, and no 日字格/stroke diagram is provided. For a Grade 1 objective to describe strokes for 0 and 8, standard stroke order cannot be verified. Replace with exact start point/direction and a labelled grid/arrow diagram, or narrow the objective and remove the stroke-order claim."
+      }
+    ],
+    "evidence": [
+      "Page 2: the listed sequence 0,1,2,3,4,5,6,7,8,9,10 is contiguous; “0 means none” and ruler-0-as-start statements are consistent with the supplied topic description.",
+      "Page 4: 3 balls all removed leaves 0; the equation 3→0 is correct in both languages.",
+      "Page 5: empty box → 0 and successor of 4 → 5; the choices and prompt are consistent.",
+      "Page 6: the answer page gives exactly 0 and 5 with matching reasons, and page 5 does not leak the answers.",
+      "Page 3 comparison: Chinese “0一笔围成圆圈” vs English “0: one closed loop”; Chinese “8从上方起笔，连续画两圈” vs English “8: start at the top, make two loops.” The English drops “one stroke” for 0, and both versions lack the precise 8 start point/direction and a stroke-order diagram.",
+      "Pages 1–6: no other mathematical answer or translation mismatch found in the reviewed text; no figures are present, so only text claims could be checked."
+    ]
+  }
+}
