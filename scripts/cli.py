@@ -1,7 +1,7 @@
 """Local command entrypoint. Run from repository root: python -m scripts.cli."""
 import argparse, concurrent.futures, contextlib, json, os, shutil, sys
 from pathlib import Path
-from .core import HERE,STATE,ROOT,SKILL,config,plan,guard_dest,read,Blocked,Retryable
+from .core import HERE,STATE,ROOT,SKILL,config,plan,guard_dest,edition_packets,read,Blocked,Retryable
 from . import queue_db as db
 from .pi_runtime import Pi
 from .workflow import execute
@@ -44,7 +44,8 @@ def doctor(c,models):
     import catalog
     rows=catalog.load()
     catalog.views(rows)
-    for p in plan(c): guard_dest(p)
+    for p in plan(c):
+        for e in edition_packets(p): guard_dest(e)
     # Browser smoke: launch real Chromium, no generation or repo writes.
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=shutil.which("chromium") or shutil.which("google-chrome"),headless=True)
@@ -65,10 +66,7 @@ def parser():
         select.add_argument("--all",action="store_true")
         select.add_argument("--topic")
         select.add_argument("--stage",choices=["primary","junior","senior","cross-level"])
-        a.add_argument("--all-editions",action="store_true")
         a.add_argument("--limit",type=int)
-        a.add_argument("--language",choices=["zh-CN","en","en-GB"])
-        a.add_argument("--platform",choices=["xiaohongshu","douyin","wechat"])
         a.add_argument("--dry-run",action="store_true")
         if name=="run":
             a.add_argument("--concurrency",type=int,choices=[1,2])
@@ -82,18 +80,19 @@ def main(argv=None):
     a=parser().parse_args(argv); c=config(a.config)
     if a.cmd=="doctor": doctor(c,a.models); return 0
     if a.cmd in ("plan","run"):
-        for k in ("language","platform","concurrency"):
+        for k in ("concurrency",):
             v=getattr(a,k,None)
             if v is not None: c[k]=v
-        packets=plan(c,a.topic,a.stage,a.all_editions)
+        packets=plan(c,a.topic,a.stage)
         if a.limit is not None:
             if a.limit<1: raise ValueError("limit must be positive")
             packets=packets[:a.limit]
         if a.cmd=="plan" or a.dry_run:
-            print(json.dumps({"count":len(packets),"jobs":[{"key":p["key"],"dest":p["dest"],"fingerprint":p["fingerprint"]} for p in packets]},ensure_ascii=False,indent=2))
+            print(json.dumps({"topics":len(packets),"editions":6*len(packets),"jobs":[{"key":p["key"],"editions":p["editions"],"fingerprint":p["fingerprint"]} for p in packets]},ensure_ascii=False,indent=2))
             return 0
         with controller_lock():
             pi=doctor(c,a.models)
+            pi.cleanup_orphans()
             with contextlib.closing(db.connect()) as conn:
                 db.enqueue(conn,packets); db.recover(conn)
             allowed={p["key"] for p in packets}
@@ -112,7 +111,7 @@ def main(argv=None):
         return 0
     if a.cmd=="inspect":
         with contextlib.closing(db.connect()) as conn:
-            rows=[dict(r) for r in conn.execute("SELECT * FROM jobs WHERE key LIKE ?",(a.topic+":%",))]
+            rows=[dict(r) for r in conn.execute("SELECT * FROM jobs WHERE key=?", (a.topic,))]
         print(json.dumps(rows,ensure_ascii=False,indent=2)); return 0
 
 if __name__=="__main__":

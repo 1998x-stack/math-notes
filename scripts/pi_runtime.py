@@ -1,12 +1,14 @@
 """Pi process adapter. No repo mount, no shell/tool execution by the model."""
-import json, os, re, shutil, subprocess, tempfile, uuid
+import json, os, re, shutil, subprocess, tempfile, uuid, time, hashlib
 from pathlib import Path
 from .core import HERE, SKILL, STATE, ROOT, Blocked, Retryable
 
 CONTAINER_SKILL="/task/.pi/skills/math-note-design"
-FLAGS=["--no-session","--no-extensions","--no-mcp","--no-skills","--no-context-files","--no-prompt-templates","--no-tools"]
+FLAGS=["--no-session","--no-extensions","--no-skills","--no-context-files","--no-prompt-templates","--no-tools"]
+LABEL="mathnotes.runner="+hashlib.sha256(str(ROOT).encode()).hexdigest()[:24]
+MAX_EVENTS=64*1024*1024
 
-def parse_events(raw):
+def parse_events(raw, expected_model=None):
     """Use the last completed assistant message, never thinking/tool text."""
     final=None
     for line in raw.split("\n"):
@@ -22,6 +24,10 @@ def parse_events(raw):
                 if m.get("role")=="assistant":
                     final=m; break
     if not final: raise Retryable("no completed Pi assistant message")
+    if expected_model:
+        provider,model=expected_model.split("/",1)
+        if final.get("provider")!=provider or final.get("model")!=model: raise Retryable("Pi response model identity mismatch or absent")
+    if any(b.get("type") in ("toolCall","tool_use") for b in final.get("content",[])): raise Retryable("unexpected tool call")
     if final.get("stopReason") in ("error","aborted","length","toolUse"):
         raise Retryable("Pi stopReason="+str(final["stopReason"]))
     s="".join(b.get("text","") for b in final.get("content",[]) if b.get("type")=="text").strip()
@@ -38,6 +44,7 @@ class Pi:
         self.models=Path(models).expanduser().resolve()
         if not self.models.is_file(): raise Blocked("provide a minimal Pi models.json with iagent/standard")
         self.validate_models()
+        self.flags=list(FLAGS)
 
     def validate_models(self):
         from .core import read
@@ -53,11 +60,13 @@ class Pi:
         if key and (not isinstance(key,str) or key not in self.c["credential_env"]):
             raise Blocked("use a named API-key environment variable in models.json, not literal credentials or shell commands")
         # Do not send other providers or configuration into a task.
-        self.model_config={"providers":{"iagent":provider}}
+        self.model_config={"providers":{"iagent":{**provider,"models":[model]}}}
 
     def docker(self, temp, name, network=None):
         c=self.c
-        cmd=["docker","run","--rm","--name",name,"--init","--read-only","--cap-drop","ALL",
+        if c["network"]=="host" or c["network"].startswith("container:"): raise Blocked("host/container network prohibited")
+        if any("," in str(x) for x in (temp,SKILL)): raise Blocked("Docker mount path cannot contain comma")
+        cmd=["docker","run","--rm","--name",name,"--label",LABEL,"--init","--read-only","--cap-drop","ALL",
              "--security-opt","no-new-privileges","--pids-limit","128","--memory","2g",
              "--network",network or c["network"],"--tmpfs","/tmp:rw,nosuid,nodev,size=256m",
              "--tmpfs","/agent:rw,nosuid,nodev,size=32m",
@@ -95,23 +104,47 @@ class Pi:
             command=self.docker(t,name)+["sh","-c",
                 'cp /task/input/models.json /agent/models.json; exec pi "$@"',
                 "pi", "--model",self.c["model"],"--thinking",self.c["thinking"],
-                "--mode","json","-p",*FLAGS,"--skill",CONTAINER_SKILL+"/SKILL.md",
+                "--mode","json","-p",*self.flags,"--skill",CONTAINER_SKILL+"/SKILL.md",
                 *args,"Follow the supplied role instructions. Return exactly one JSON object."]
-            try:
-                p=subprocess.run(command,capture_output=True,text=True,encoding="utf-8",errors="replace",timeout=self.c["timeout"])
-            except subprocess.TimeoutExpired as e:
-                raise Retryable("Pi timeout") from e
-            finally:
-                subprocess.run(["docker","rm","-f",name],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=20,check=False)
             ident=role+"-"+uuid.uuid4().hex[:10]
-            (logdir/(ident+".jsonl")).write_text(p.stdout,encoding="utf-8")
-            # Do not persist raw stderr, which may contain provider credentials.
-            if p.returncode: raise Retryable("Pi process failed (exit "+str(p.returncode)+"); inspect local provider/CLI setup")
-            result, usage=parse_events(p.stdout)
+            logfile=logdir/(ident+".jsonl")
+            # Stream events directly to disk; enforce wall clock and output cap.
+            # Raw stderr is not saved because a provider can print credentials.
+            process=None
+            try:
+                with logfile.open("wb") as stream:
+                    process=subprocess.Popen(command,stdout=stream,stderr=subprocess.DEVNULL,stdin=subprocess.DEVNULL)
+                    deadline=time.monotonic()+self.c["timeout"]
+                    while process.poll() is None:
+                        if time.monotonic()>=deadline: raise Retryable("Pi timeout")
+                        if logfile.stat().st_size>MAX_EVENTS: raise Retryable("Pi event output exceeded cap")
+                        time.sleep(.25)
+                    if process.returncode: raise Retryable("Pi process failed (exit "+str(process.returncode)+"); inspect local provider/CLI setup")
+                if logfile.stat().st_size>MAX_EVENTS: raise Retryable("Pi event output exceeded cap")
+            finally:
+                if process is not None and process.poll() is None:
+                    process.kill(); process.wait(timeout=10)
+                self.remove_container(name)
+            result,usage=parse_events(logfile.read_text(encoding="utf-8",errors="replace"),self.c["model"])
             atomic_json(logdir/(ident+".usage.json"),usage)
             return result
 
+    def remove_container(self,name):
+        # --rm may already have removed the container; inspect any failed removal.
+        r=subprocess.run(["docker","rm","-f",name],capture_output=True,text=True,timeout=20)
+        if r.returncode and "No such container" not in r.stderr and "No such object" not in r.stderr:
+            raise Blocked("could not confirm container removal; stop controller and inspect Docker")
+
+    def cleanup_orphans(self):
+        # Only controller for this checkout may invoke cleanup, under its flock.
+        p=subprocess.run(["docker","ps","-aq","--filter","label="+LABEL],capture_output=True,text=True,timeout=20,check=True)
+        for name in p.stdout.split():
+            if not re.fullmatch(r"[0-9a-f]{12,64}",name): raise Blocked("unexpected Docker container ID")
+            self.remove_container(name)
+
     def doctor(self):
+        if not all(os.environ.get(v) for v in self.c["credential_env"]):
+            raise Blocked("missing configured API-key environment variable")
         with tempfile.TemporaryDirectory() as d:
             from .core import atomic_json
             t=Path(d); atomic_json(t/"models.json",self.model_config)
@@ -121,8 +154,12 @@ class Pi:
             try:
                 p=subprocess.run(cmd,capture_output=True,text=True,timeout=60)
             finally:
-                subprocess.run(["docker","rm","-f",n],capture_output=True,timeout=20,check=False)
-            if p.returncode or not all(x in p.stdout for x in ("--skill","--no-tools","--no-mcp","--thinking","--mode","standard")):
-                raise Blocked("Pi doctor failed: image/CLI/model registry incompatible")
-            if not all(v in os.environ for v in self.c["credential_env"]):
-                raise Blocked("missing configured API-key environment variable")
+                self.remove_container(n)
+            required=FLAGS+["--skill","--thinking","--mode","--model","--list-models"]
+            missing=[f for f in required if f not in p.stdout]
+            if p.returncode or missing or not re.search(r"\biagent\b[^\n]*\bstandard\b",p.stdout):
+                raise Blocked("Pi doctor failed: image/CLI/model registry incompatible; missing flags="+str(missing))
+            # Older Pi releases have no MCP subsystem; with a clean agent dir,
+            # no extensions and no tools, absence of --no-mcp is safe.
+            if "--no-mcp" in p.stdout: self.flags.append("--no-mcp")
+            print("Pi CLI:",p.stdout.splitlines()[0],flush=True)

@@ -16,7 +16,8 @@ def connect(path=DB):
 
 def enqueue(c, packets):
     with c:
-        for n,p in enumerate(packets):
+        offset=c.execute("SELECT COALESCE(MAX(position),-1)+1 FROM jobs").fetchone()[0]
+        for n,p in enumerate(packets,offset):
             old=c.execute("SELECT fingerprint,status FROM jobs WHERE key=?",(p["key"],)).fetchone()
             if old:
                 if old["fingerprint"]!=p["fingerprint"]:

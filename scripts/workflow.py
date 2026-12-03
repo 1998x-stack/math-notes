@@ -2,14 +2,18 @@
 import json, re, shutil, subprocess, sys
 from pathlib import Path
 from .core import (ROOT,HERE,STATE,SKILL,Blocked,Retryable,read,sha,atomic_json,
-                   guard_dest,inventory,promote,skill_digest)
+                   guard_dest,inventory,promote_bundle,assert_current,edition_packets,digest)
 from .queue_db import update
+from .bundle import derive, validate_bundle
 
 def run_tool(cmd,timeout):
     try:
-        p=subprocess.run(cmd,cwd=SKILL,capture_output=True,text=True,encoding="utf-8",errors="replace",timeout=timeout)
+        p=subprocess.run(cmd,cwd=SKILL,capture_output=True,text=True,encoding="utf-8",errors="replace",timeout=timeout,env={**__import__("os").environ,"PYTHONDONTWRITEBYTECODE":"1"})
     except subprocess.TimeoutExpired as e: raise Retryable("Skill subprocess timeout") from e
-    if p.returncode: raise ValueError((p.stdout+"\n"+p.stderr)[-12000:])
+    if p.returncode:
+        detail=(p.stdout+"\n"+p.stderr)[-12000:]
+        if any(x in detail for x in ("ModuleNotFoundError","Executable doesn\x27t exist","TargetClosedError","BrowserType.launch","No space left on device")): raise Retryable("Skill runtime: "+detail)
+        raise ValueError(detail)
     return p.stdout
 
 def validate_deck(deck,packet):
@@ -67,41 +71,81 @@ def check_review(r,pages,visual=False):
         raise Blocked("visual reviewer did not attest to every page")
     return r
 
-def review_visual(pi,packet,deck,pages,work):
+def cached_call(pi,role,payload,work,images=()):
+    cache=work/"reviews"/(role+"-"+digest({"payload":payload,"images":[sha(p) for p in images]})+".json")
+    if cache.exists(): return read(cache)
+    result=pi.call(role,payload,work/"logs",images)
+    # Do not cache malformed reviews; validate before caller commits the checkpoint.
+    return result,cache
+
+def math_review(pi,packet,bundle,work):
+    count=len(bundle["zh-CN"]["cards"])
+    payload={"task":packet,"bundle":bundle}
+    got=cached_call(pi,"review_math",payload,work)
+    r,cache=got if isinstance(got,tuple) else (got,None)
+    check_review(r,count)
+    if r["verdict"]=="pass" and (r.get("checked_languages")!=["zh-CN","en"] or r.get("checked_pages")!=list(range(1,count+1))):
+        raise Retryable("math reviewer did not attest to all pages and languages")
+    if cache: atomic_json(cache,r)
+    return r
+
+def review_visual(pi,packet,deck,pages,work,variant):
     from PIL import Image
-    # Full size and phone-size in one session per page, avoiding provider image-count limits.
     results=[]
     for i,p in enumerate(pages,1):
-        thumb=work/f"phone-{i:02d}.png"
+        thumb=work/"thumbs"/variant/f"phone-{i:02d}.png"
+        thumb.parent.mkdir(parents=True,exist_ok=True)
         with Image.open(p) as im:
-            im.thumbnail((360,480))
-            im.save(thumb)
-        r=pi.call("review_visual",{"task":packet,"card":deck["cards"][i-1],"page_mapping":[i],
-                   "instruction":"Inspect this one page only; seen_pages must be ["+str(i)+"] (global page index)."},
-                  work/"logs",[p,thumb])
-        # Validate global page numbers and attestation separately for per-page review.
+            im.thumbnail((360,480)); im.save(thumb)
+        payload={"task":packet,"edition":variant,"card":deck["cards"][i-1],"page":i,
+                 "instruction":"Inspect the two attached images of this single page. Use global page index."}
+        got=cached_call(pi,"review_visual",payload,work,[p,thumb])
+        r,cache=got if isinstance(got,tuple) else (got,None)
         r=check_review(r,len(pages))
-        if r["verdict"]=="pass" and r.get("seen_pages")!=[i]: raise Blocked("visual reviewer missing page "+str(i))
+        if r["verdict"]=="pass" and (r.get("seen_pages")!=[i] or r.get("edition")!=variant):
+            raise Retryable("visual reviewer missing edition/page "+variant+":"+str(i))
+        if cache: atomic_json(cache,r)
         results.append(r)
+        # Fail early on defects, repair both languages before more visual calls.
+        if r["verdict"]!="pass": break
     verdict="blocked" if any(r["verdict"]=="blocked" for r in results) else "needs_fix" if any(r["verdict"]=="needs_fix" for r in results) else "pass"
     return {"verdict":verdict,"issues":[x for r in results for x in r["issues"]],
             "evidence":[x for r in results for x in r["evidence"]],"pages":results}
 
+def render_cached(deck,ep,out,c,work):
+    marker=work/"renders"/(ep["variant"]+".json")
+    if marker.exists() and out.exists():
+        record=read(marker)
+        if record.get("deck_hash")==digest(deck) and record.get("inventory")==inventory(out):
+            try:
+                pages=check_assets(out)
+                if read(out/"content.json")==deck and read(out/"png/manifest.json")["scale"]==c["scale"]: return pages
+            except (ValueError,KeyError,OSError): pass
+    pages=render(deck,ep,out,c)
+    atomic_json(marker,{"deck_hash":digest(deck),"inventory":inventory(out)})
+    return pages
+
+def sealed_inventory(packet,ready):
+    return {e["variant"]:inventory(ready/e["variant"]) for e in edition_packets(packet)}
+
 def execute(conn,packet,c,pi):
-    key=packet["key"]; dest=guard_dest(packet)
-    work=STATE/"work"/key.replace(":","__")/packet["fingerprint"]
+    key=packet["key"]
+    assert_current(packet)
+    editions=edition_packets(packet)
+    for e in editions: guard_dest(e)
+    work=STATE/"work"/key/packet["fingerprint"]
     work.mkdir(parents=True,exist_ok=True)
-    out=work/"ready"; seal=work/"seal.json"; cp=work/"checkpoint.json"
-    if skill_digest()!=packet["skill_hash"]: raise Blocked("Skill or prompts changed since planning")
+    ready=work/"ready"; seal=work/"seal.json"; cp=work/"checkpoint.json"
     if seal.exists():
-        if inventory(out)!=read(seal): raise Blocked("sealed artifacts changed")
-        check_assets(out)
+        if sealed_inventory(packet,ready)!=read(seal): raise Blocked("sealed bundle changed")
+        for e in editions: check_assets(ready/e["variant"])
         update(conn,key,"PROMOTING")
-        promote(packet,out)
+        promote_bundle(packet,ready)
         return "VERIFIED" if c["visual"]=="agent" else "MANUAL_REVIEW"
-    # Existing edition is protected; only a sealed promotion may resume partial writes.
-    if any(p.name!=".gitkeep" for p in dest.iterdir()):
-        raise Blocked("edition already contains files; no overwrite")
+    # Protect all six slots before generation. Only sealed promotion may resume writes.
+    for e in editions:
+        if any(p.name!=".gitkeep" for p in guard_dest(e).iterdir()):
+            raise Blocked("existing edition "+e["variant"]+"; no overwrite of any slot")
     state=read(cp) if cp.exists() else {"round":0,"candidate":None,"feedback":None}
     while state["round"]<=c["repair_rounds"]:
         candidate=state.get("candidate")
@@ -112,51 +156,62 @@ def execute(conn,packet,c,pi):
             if "blocked" in candidate: raise Blocked(str(candidate["blocked"])[:2000])
             state["candidate"]=candidate; atomic_json(cp,state)
         update(conn,key,"RENDERING")
+        active="bilingual"
         try:
-            pages=render(candidate,packet,out,c)
+            decks=derive(candidate,packet)
+            # Verify all six real PNG decks before any final review or repository write.
+            page_map={}
+            for e in editions:
+                active=e["variant"]
+                page_map[active]=render_cached(decks[active],e,ready/active,c,work)
         except (ValueError,KeyError,TypeError) as e:
-            feedback={"gate":"render","error":str(e)}
+            feedback={"gate":"render_or_consistency","edition":active,"error":str(e)}
         except Exception as e:
-            # jsonschema validation errors are not infrastructure errors.
             import jsonschema
-            if isinstance(e,jsonschema.ValidationError): feedback={"gate":"schema","error":e.message}
+            if isinstance(e,jsonschema.ValidationError): feedback={"gate":"schema","edition":active,"error":e.message}
             else: raise
         else:
             update(conn,key,"REVIEWING")
-            math=check_review(pi.call("review_math",{"task":packet,"deck":candidate},work/"logs"),len(pages))
+            math=math_review(pi,packet,candidate,work)
             atomic_json(work/"math-review.json",math)
-            if math["verdict"]=="blocked": raise Blocked("math reviewer blocked; see review JSON")
+            if math["verdict"]=="blocked": raise Blocked("bilingual math reviewer blocked; see review JSON")
             if math["verdict"]=="needs_fix": feedback={"gate":"math","review":math}
             else:
-                visual=review_visual(pi,packet,candidate,pages,work) if c["visual"]=="agent" else {"verdict":"pending","issues":[],"evidence":["NOT_RUN: human visual review required"]}
-                atomic_json(work/"visual-review.json",visual)
-                if visual["verdict"]=="blocked": raise Blocked("visual reviewer blocked; see review JSON")
-                if visual["verdict"]=="needs_fix": feedback={"gate":"visual","review":visual}
-                else:
-                    if skill_digest()!=packet["skill_hash"]: raise Blocked("Skill changed during generation")
-                    q=packet["routing"]
-                    # Existing publication schema only has pass/pending, no machine-only status.
-                    # Never misrepresent automated review as human editorial approval.
-                    (out/"review.md").write_text(
-                        "# Automated review (human final approval NOT_RUN)\n\n"
-                        +"Topic: "+packet["topic_id"]+"\n\nFingerprint: "+packet["fingerprint"]
-                        +"\n\n## Independent math agent\n\n"+json.dumps(math,ensure_ascii=False,indent=2)
-                        +"\n\n## Visual review\n\n"+json.dumps(visual,ensure_ascii=False,indent=2)
-                        +"\n\n## Limits\n\nAgent review is not a human proof or platform test. "
-                        +"All publication review fields remain pending until an editor confirms them.\n",
-                        encoding="utf-8")
-                    import re
+                visuals={}
+                feedback=None
+                for e in editions:
+                    v=e["variant"]
+                    visual=review_visual(pi,packet,decks[v],page_map[v],work,v) if c["visual"]=="agent" else {"verdict":"pending","issues":[],"evidence":["NOT_RUN: human visual review required"]}
+                    visuals[v]=visual
+                    atomic_json(work/"visual-reviews.json",visuals)
+                    if visual["verdict"]=="blocked": raise Blocked("visual reviewer blocked "+v)
+                    if visual["verdict"]=="needs_fix":
+                        feedback={"gate":"visual","edition":v,"review":visual}; break
+                if feedback is None:
+                    assert_current(packet)
                     version=re.search(r"version:\s*['\"]?([0-9.]+)",(SKILL/"SKILL.md").read_text(encoding="utf-8"))
                     if not version: raise Blocked("Skill version missing")
-                    atomic_json(out/"publication.json",{"schema_version":1,"topic_id":packet["topic_id"],
-                      "variant":packet["variant"],"title":candidate["title"],"platform":q["platform"],
-                      "language":q["language"],"status":"reviewing","skill_version":version.group(1),
-                      "review":{"math":"pending","visual":"pending","evidence":"review.md"}})
                     import jsonschema
-                    jsonschema.Draft202012Validator(read(ROOT/"schemas/publication.schema.json")).validate(read(out/"publication.json"))
-                    check_assets(out); atomic_json(seal,inventory(out))
+                    schema=jsonschema.Draft202012Validator(read(ROOT/"schemas/publication.schema.json"))
+                    for e in editions:
+                        v=e["variant"]; out=ready/v; q=e["routing"]
+                        (out/"review.md").write_text(
+                            "# Automated bilingual bundle review (human approval NOT_RUN)\n\n"
+                            +"Topic: "+packet["topic_id"]+"\n\nEdition: "+v+"\n\nFingerprint: "+packet["fingerprint"]
+                            +"\n\nBilingual bundle hash: "+digest(candidate)
+                            +"\n\n## Independent math agent (both languages)\n\n"+json.dumps(math,ensure_ascii=False,indent=2)
+                            +"\n\n## Visual review (this edition)\n\n"+json.dumps(visuals[v],ensure_ascii=False,indent=2)
+                            +"\n\n## Limits\n\nAgent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.\n",
+                            encoding="utf-8")
+                        pub={"schema_version":1,"topic_id":packet["topic_id"],"variant":v,"title":decks[v]["title"],
+                             "platform":q["platform"],"language":q["language"],"status":"reviewing","skill_version":version.group(1),
+                             "review":{"math":"pending","visual":"pending","evidence":"review.md"}}
+                        schema.validate(pub); atomic_json(out/"publication.json",pub)
+                        check_assets(out)
+                    # One seal for all six editions; no slot is promoted before it exists.
+                    atomic_json(seal,sealed_inventory(packet,ready))
                     update(conn,key,"PROMOTING")
-                    promote(packet,out)
+                    promote_bundle(packet,ready)
                     return "VERIFIED" if c["visual"]=="agent" else "MANUAL_REVIEW"
         state={"round":state["round"]+1,"candidate":None,"previous":candidate,"feedback":feedback}
         atomic_json(cp,state)
