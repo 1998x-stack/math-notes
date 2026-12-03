@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S2-C02-002",
+  "fingerprint": "0cc83f0c66e604143ab2bcd7542d0fbeea2a1f74e99d9757183c7aad9c7c8538",
+  "call_id": "611f0be32d21447b821b0dd7cabe6951",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "8366acb777cf68a48aa09b514e5ccdaf1aac339d23fe0b22294bab5eb6160ba8",
+  "image_sha256": [],
+  "usage": {
+    "input": 25121,
+    "output": 12252,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11648,
+    "totalTokens": 37373
+  },
+  "outcome": "completed",
+  "output_sha256": "e4dbbfbacd5e6ca5962d1e96867d112ff95c771552e30bc50a7d8d94f1d2d723",
+  "completed_at": "2026-12-03T22:43:57.156023+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Source-scope gap: the topic description requires recognizing hundreds, tens and ones on a counter ('在计数器上明确百位、十位、个位'), but the deck's goal explicitly limits to two-digit numbers and never introduces the hundreds place or 100. Add a card using 100/a counter with hundreds, tens and ones, or document an approved narrower scope."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Pedagogical/figure gap: the worked example refers to '十位3颗 … 个位2颗' / 'Tens: 3 beads … ones: 2 beads' but no counter or bead diagram is present. For Grade 1, add an exact counter diagram showing 3 tens beads and 2 ones beads, or remove the bead wording and use a shown concrete representation."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English wording 'Tens 2 means 2 tens; ones 3 means 3 ones' is nonstandard and can obscure that 2/3 are the digits in the tens/ones places. Use 'The 2 in the tens place means 2 tens; the 3 in the ones place means 3 ones.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: 23 = 2×10 + 3×1 = 20 + 3 = 23; the tens digit 2 has value 20 and the ones digit 3 has value 3. Correct in both languages.",
+      "Page 3: 32 = 3×10 + 2×1 = 30 + 2 = 32; the digit 2 is in the ones place, value 2. Correctly contrasts with the 2 in 23.",
+      "Pages 4-5: practice asks for 45 and does not print the answer; page 5 gives 45 = 4×10 + 5×1 = 40 + 5 = 45. The answer is correct and immediately follows; question_id 'place-value-45' and answer_to 'place-value-45' match.",
+      "English pages 2-5 use the same numbers and decompositions (23, 32, 45) as the Chinese deck; no numerical translation mismatch found.",
+      "No figure fields are present. Page 3's bead language has no corresponding counter/bead figure, and the deck never shows a hundreds place or 100 despite the source description's counter/hundreds requirement.",
+      "Difficulty is appropriate for Grade 1 two-digit place value; no domain, endpoint, or equality-condition issues arise in these examples. The identified issues are scope/pedagogical and translation clarity, not arithmetic errors."
+    ]
+  }
+}
