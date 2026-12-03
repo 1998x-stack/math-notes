@@ -81,7 +81,7 @@ class TestLibrary(unittest.TestCase):
         self.assertEqual(html.count("<math"),raw.count("<math"))
         self.assertTrue((SITE/"assets/note-reader.js").is_file())
         self.assertTrue((SITE/"assets/note-reader.css").is_file())
-        self.assertIn('href="../../../examples/index.html"',html)
+        self.assertIn('data-reader-back="../../../examples/index.html"',html)
     def test_minimal_home_and_corner_dashboards(self):
         html=(SITE/"index.html").read_text(encoding="utf-8")
         self.assertEqual(html.count('class="home-choice '),2)
