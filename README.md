@@ -18,13 +18,13 @@
 | 独立数学探索 | 19 |
 | **合计** | **661（原始导入）** |
 
-**本次复核后：852 条（661 条原始记录 + 191 条补充，33 条领域纠错）。** [数据复核报告](data/review-report.json) · [后续缺口清单](data/review-backlog.json)。新增 11 小学、8 初中、35 高中、137 A-Level 教学拆分；补充课程年级未核定，不冒充原教材章节。
+**当前规划知识库：934 条（661 条原始导入 + 273 条编辑增补）。** 此前 852 条基线扩充了 82 条（小学/初中/高中各 24 条，跨学段 10 条），并为现有 143 条 A-Level 9709 编辑候选补全公式参考和关联词；历史 33 条领域纠错仍保留。新增均为编辑拆分/补充，不代表教学出版社或考试局逐条核定。 [数据复核报告](data/review-report.json) · [后续缺口清单](data/review-backlog.json)。累积新增：小学 35、初中 32、高中 59、跨学段 10、A-Level 137；补充课程年级未核定，不冒充原教材章节。
 
 初始知识点来自 [manim_math 固定版本](https://github.com/1998x-stack/manim_math/tree/313f1c0b2265640651795ec4ea65b91886c6ffb3)，导入前的 [完整目录](https://github.com/1998x-stack/manim_math/tree/53e651f6dcf0e4606845a03988f0a9dd2f0a382d/math-notes/catalog)。目录记录不等于完成笔记：106 项奥数规划原本缺详细描述，现已补写独立教学提纲，保留 source.original_description=null 与 source.description_origin=editorial_outline，未冒充原始描述。所有提纲均待独立数学审核。六年级小学和初中两套课程均保留。A-Level 9709 当前拟拆分 143 个教学条目（P1 31、P2 20、P3 36、Mechanics 18、S1 18、S2 20），课程体系按 [Cambridge 2026–2027 syllabus](https://www.cambridgeinternational.org/Images/697427-2026-2027-syllabus.pdf) 划分，非教材原文或已审核成品。原始数学描述未进行全量审核；参考资料和历史视频的未归类候选不纳入这 661 条。A-Level 的 P1 / P2 / P3 / Mechanics / Statistics 1 / Statistics 2 已建考纲对应知识点占位，但均须教学与数学复核；仍可继续扩展奥数与研究专题；新增并非覆盖原数据。
 
 ## 2. 信息架构
 
-- **首页**：数学编辑式视觉风格、学段入口、领域地图、年级与课程体系、作品预览。
+- **首页**：仅保留“按知识点”与“按学段/年级”两条主要入口；左上角示例看板、右上角数据仪表盘独立打开。
 - **知识库**：全文标题/关联词/ID 搜索、学段/年级/领域/发布状态筛选；静态链接支持直接访问。
 - **学段 → 年级 → 专题 → 知识点**：教材纵向路线；**领域 → 年级 → 专题 → 知识点**：交叉筛选独立页面，仅显示当前领域的年级知识点。
 - **知识点页面**：原始描述、公式、关联词、前置和后继关系、来源版本、独立的已审核笔记版本。未知关系显示未建立，不假设没有先修知识。
@@ -48,7 +48,8 @@ math-notes/
 │   │   ├── junior/g06.jsonl … g09.jsonl
 │   │   ├── senior/g10.jsonl … g12.jsonl
 │   │   ├── senior/a-level.jsonl
-│   │   └── */exploration.jsonl
+│   │   ├── */exploration.jsonl
+│   │   └── */supplement.jsonl        # 含跨学段新的综合实践专题
 │   └── views/
 │       ├── by-grade/                 # 自动生成 CSV
 │       └── by-domain/                # 自动生成 JSONL + CSV
@@ -149,16 +150,26 @@ python -m unittest discover -s tests -v
 
 每个知识点固定两个语言槽位 `zh-CN`、`en`（英文作品可用 en 或 en-GB），每个语言下有 `xiaohongshu`、`douyin`、`wechat`。默认中文/小红书。可通过 `?language=en&platform=wechat` 直接打开所选版本；无成品时明确显示待制作，不回退到别的平台或语言。发布清单 variant 统一 `xhs-zh-cn` / `xhs-en` / `douyin-zh-cn` / `douyin-en` / `wechat-zh-cn` / `wechat-en`；每槽位只允许一个活动版本。微信页脚使用 `.pi/skills/math-note-design/assets/profiles.json` 中的所有者提供身份：微信 · 上海初高中数学直通车 · ID: emptyandbetter；不暗示已验证公众号或视频号。所有 PNG 保持原 Skill 的 3:4 设计默认，非平台上传规格承诺。
 
-物理目录采用学段→课程/年级→专题→稳定 ID→语言→平台；学科领域通过 data/views/by-domain 及网站索引导航，避免因分类纠错移动作品。专题名称若改变，需显式迁移文件，稳定 ID 和发布 URL 不变。852 个知识点目录 × 6 槽位 = 5,112 个实际 Git 占位目录，.gitkeep 和 README 不计入草稿或发布数。`python tools/scaffold.py --write` 支持后续增量创建，生成网站 `data/note-paths.json` 可供自动任务查找物理目录。
+物理目录采用学段→课程/年级→专题→稳定 ID→语言→平台；学科领域通过 data/views/by-domain 及网站索引导航，避免因分类纠错移动作品。专题名称若改变，需显式迁移文件，稳定 ID 和发布 URL 不变。934 个知识点目录 × 6 槽位 = 5,604 个实际 Git 占位目录，.gitkeep 和 README 不计入草稿或发布数。`python tools/scaffold.py --write` 支持后续增量创建，生成网站 `data/note-paths.json` 可供自动任务查找物理目录。
 
 新增课标参考记录 source.commit=null，source.kind=editorial_syllabus_extension，链接真实标准；原始 Git 来源保持固定 commit。此类记录是编辑规划而非逐条官方课标映射，完整课标覆盖尚未验证。A-Level P1、P2、P3、Mechanics、S1、S2 的教学条目已建立（共 143 条），但考纲细则、先修关系及数学内容仍在待审核清单中。
 
 ### 奥数提纲与版本验收
 
-852 条目录现均有描述或编辑提纲；其中 106 条为补写的奥数教学提纲、191 条为新增补充知识点，均待逐条数学审核，不代表原仓库存在对应动画或当前已出版。正式笔记生成时应独立验证公式、补充示例、教学目标、条件及反例。`data/review-report.json` 保存来源缺口、分类修正及扩充数量。新增的六版本浏览/下载集成测试使用 Skill 实际渲染的中英文样例生成临时 PNG 与 ZIP，检查各选项对应资产，测试完成后删除临时文件，不计为正式笔记。
+934 条目录现均有描述或编辑提纲；其中 106 条为补写的奥数教学提纲、累计 273 条为编辑增补的知识点，均待逐条数学审核，不代表原仓库存在对应动画或当前已出版。正式笔记生成时应独立验证公式、补充示例、教学目标、条件及反例。`data/review-report.json` 保存来源缺口、分类修正及扩充数量。新增的六版本浏览/下载集成测试使用 Skill 实际渲染的中英文样例生成临时 PNG 与 ZIP，检查各选项对应资产，测试完成后删除临时文件，不计为正式笔记。
 
 ## 9. 简洁首页与 HTML 阅读器
 
 首页只保留两个主要跳转区域：**按知识点浏览**（打开全库搜索、领域和关系资料）与**按学段/年级**（小学、初中、高中、A-Level、小学奥数、跨学段探索；进入后再按实际年级/模块选择）。左上角“示例看板”与右上角“数据仪表盘”在新标签页独立打开，中央 Math Notes 标识返回首页。原有目录与稳定知识点 URL 不变。
 
 示例及通过发布校验的 Math Notes HTML 在网站的 downloads 下各 note.html 中启用阅读模式：**左/右翻页按钮、键盘方向键、Home/End、手机横向滑动**；阅读页通过 ?page=2 定位卡片，按可视区域宽高等比例缩放 1080×1440 的 3:4 页面，以适配常见手机与桌面窗口。访问链接仍是 note.html；原始 Skill 渲染 HTML、数学 MathML/SVG、PNG 校验、ZIP 顺序与出版状态不被覆盖。禁用 JavaScript 时回退为原始纵向卡片布局。
+
+## 10. 2026-12-03 课程标准复核与增量知识层级
+
+本次基于 [教育部义务教育数学课程标准（2022年版）](https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html)、[上海市教委 2026 年秋季中小学教学用书目录](https://edu.sh.gov.cn/xxgk2_zdgz_jcjy_04/20260810/339e915d906842caaf98736d562df96a.html)、[普通高中数学课标 2020 年修订版](https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html)和 [Cambridge 9709 2026–2027 考纲](https://www.cambridgeinternational.org/Images/697427-2026-2027-syllabus.pdf)建立课程范围参考。**2025 年高中数学课标日常修订版已出现，本站尚未完成逐条对照更新**，不得将 2020 年引用解释为最新版本认证。
+
+新建 `data/topics/cross-level/supplement.jsonl`，并增补小学 24、初中 24、高中 24、跨学段 10 条主题。每条包含中文/英文标题、独立说明、公式或可操作的数量关系、相关术语和来源，分别形成 `notes/<stage>/supplement/<unit>/<ID>/zh-CN|en/<platform>/` 结构。三大平台为小红书、抖音、微信；占位文件不等于已出版作品。所有新增记录的 `grade`、`term`、`chapter` 为 null，明确是跨教材版本的**编辑候选**。
+
+2026 年上海教材目录反映“五·四学制”等本地课程安排；已有小学六年级与初中六年级条目分别保留其来源历史，不凭同名自动去重或合并，也**不将小学六年级机械归入上海 5+4 学制**。在完成教材版本映射前，应按 `stage` / `kind` / 原始固定来源区分同名知识点。
+
+A-Level P1/P2/P3/M1/S1/S2 共 143 条的 `formulas` 与 `related_terms` 现均非空，公式为便于后续教学核验的**编辑参考**，未独立完成全部证明、适用条件验证、考题范围复核或发布审核。参见 [本次研究记录](data/research/2026-12-03/README.md)、[更新后的审查汇总](data/review-report.json)与 [继续处理清单](data/review-backlog.json)。保留 `data/import-report.json` 的原始 661 条历史快照。
