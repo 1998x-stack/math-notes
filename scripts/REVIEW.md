@@ -24,8 +24,21 @@
 
 ## 未验证及后续风险
 
-- 本次无法从当前运行环境直接克隆 GitHub（DNS 不可用）。从 GitHub connector 逐字转录并核对旧版 73b04bd 的 core.py、bundle.py、queue_db.py Git Blob SHA，在隔离的最小两知识点 catalog/schema fixture 中运行 5 项重点测试，全部通过（规划、结构与数学差异拦截、队列争抢、冲突预检/中断恢复、资产越界）。此结果不等于完整仓库测试；随后新增 signed token、HTML 和缩略图比较检查，需本地复测。没有执行 Docker build、Pi API 或真实视觉审核。需本地 doctor + unittest + 单条实际生成，成功后再批量。
+- 本次无法从当前运行环境直接克隆 GitHub（DNS 不可用），但通过 GitHub connector 逐字转录并逐一核对最终 6 个主要 Python 模块（core.py、bundle.py、queue_db.py、workflow.py、pi_runtime.py、cli.py）和 default.json 的 Git Blob SHA。全部主要 Python 模块 py_compile 成功；在隔离的两知识点 catalog/schema fixture 上 5 项核心测试 + 2 项 workflow 测试通过，额外 signed/full-width 数字 token、CLI dry-run（2 topics/12 editions；limit 1 为 1 topic/6 editions）、Pi JSONL parser、受限 Docker 命令与模型 registry fixture 检查通过。模拟 Pi/renderer 全流程验证整组修复、六版本写入、封存重跑无模型调用、非 footer HTML 差异拦截。这些是源码级/fixture 检查，不是真实 Skill 渲染、全库单元测试、Docker build、Pi API 或真实视觉审核。需本地 doctor + unittest + 单条实际生成，成功后再批量。
 - Pi 版本、iagent 注册方式、high thinking 实际行为、图片附件传递及 provider 上下文/输出 token 上限仍需实测。npm 未锁定版本，可通过 build arg 固定；默认 visual agent 无真实图片支持则拒绝运行。
 - 仅静态结构不证明翻译语义、数学证明或图形正确。自动 Reviewer 是代理审查，保留人工审核。现有 Skill SVG 预设不足时阻塞，不自动改 Skill。
 - 全六版本逐页视觉可能产生较多调用，未实测真实成本。断点缓存只在输入/图片哈希一致时复用。每个平台 CSS 由原 Skill 控制，不保证中英像素级相同。
 - Docker bridge 不提供严格外网出口控制；在可信本机和镜像上运行，可配置限制出口的网络。文件提交逐文件原子、六目录非原子事务，seal 负责恢复。用户不能在运行时并行手工改写同一 checkout。
+
+### 离线核对（最终代码）
+
+| 模块 | Git Blob SHA（与隔离测试源码完全一致） |
+|---|---|
+| core.py | baca1a1ef5cbe8efdc94b9aab32b26e68c3cd584 |
+| bundle.py | 392a0c1e26ca1b4fd5a149a69a558f677542f094 |
+| queue_db.py | ccbf832f9798ef949216faf4444341ceaeadd1de |
+| workflow.py | 258b619def0c8d8d3f41576c78a244bb9609c9c7 |
+| pi_runtime.py | 55d4f822a9dba2b95188fd5a1e0b0097a5382d45 |
+| cli.py | 9843131fbd2d283a45c3beaa5518d8f2513bf44c |
+
+未使用用户真实 API key，未生成正式笔记，未修改 notes/data/Skill。fixture 测试中的图片、审核和清单均明确为模拟测试资产，不可用于正式发布。
