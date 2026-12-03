@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S1-C02-001",
+  "fingerprint": "f9583da0bb94566f5318cc97122ab2b80c564a6594bf487fd006e59e876f57fc",
+  "call_id": "90d4168288404c19aa9beb65016130eb",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "17acc1bf1ba37bc7cf0873456028c8a8bf3ba9530e7bbd39acc32c8186eba3d2",
+  "image_sha256": [],
+  "usage": {
+    "input": 23347,
+    "output": 14918,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14372,
+    "totalTokens": 38265
+  },
+  "outcome": "completed",
+  "output_sha256": "ba3fe4116b40ab5baef46d3b457c318ee238adf508fde3b08b650498f8473eb6",
+  "completed_at": "2026-12-03T11:00:04.752531+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The feedback check “数一数：3、2，共5个。” / “Count: 3, 2; 5 in total.” is not a valid count of five objects; it lists the two addends rather than a one-to-one count or a count-on sequence. Replace with “从3接着数2个：4、5，一共5个。” / “Count on from 3: 4, 5. There are 5 altogether,” or list 1–5."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English “Write a sum.” is not equivalent to “会写加法算式。” and conflicts with the deck goal “write an addition sentence”; “sum” normally denotes the result. Change to “Write an addition sentence.”"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The English practice lead “Left: 3, right: 2. How many?” omits the Chinese referents “左手3个，右手2个” (left hand/right hand and the counted objects), making the story ambiguous for grade 1. Change to “Left hand: 3 balloons; right hand: 2 balloons. How many altogether?” and translate “先想” as “Think first,” not “First.”"
+      }
+    ],
+    "evidence": [
+      "Checked zh-CN and en pages 1–5. Page 3: 2+1=3 verified; left-hand 2 balloons plus right-hand 1 balloon gives 3. Page 4: 3+2=5 verified, no answer shown before the paired page 5; question_id PRI-G01-S1-C02-001-q1 matches answer_to on page 5.",
+      "Page 2: the terms addend/addend/sum correctly match 加数/加数/和; 2 and 1 are the addends and 3 is the sum in the worked example.",
+      "Page 5: the final answer 5 is correct, but the stated check is mathematically misleading in both languages; see issue.",
+      "Translation check: pages 2 and 3 are mathematically equivalent across languages; page 1 “sum” vs “加法算式” and page 4 omitted hand/object referents are translation defects. No figures, diagrams, or unsupported exam provenance are present; all sums stay within 10 and fit the grade-1 joining-addition scope."
+    ]
+  }
+}
