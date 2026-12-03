@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S1-C03-003",
+  "fingerprint": "39b337022a8bb73e718246512a43ab4a6cb62671ff1b2a0e3ac04b6bcd75d03c",
+  "call_id": "db614fdfac04479b9c5e80ca042d0fbf",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "5c6721effde4e870ca07444066c1488c9d56a9b7613347871cffb7bafcac308a",
+  "image_sha256": [],
+  "usage": {
+    "input": 24967,
+    "output": 9403,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 8809,
+    "totalTokens": 34370
+  },
+  "outcome": "completed",
+  "output_sha256": "a0c103238ad70ed4b359c59356f194188547f67e458d6f5bba028c21cd4b73f1",
+  "completed_at": "2026-12-03T18:42:59.069551+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "The example says “推：它会滚动” / “push: it rolls” without stating that the tea tin must be lying on its curved side. An upright tea tin pushed horizontally will slide or tip, not roll. Add the condition: lay the tin on its side so the curved surface touches the table, then push perpendicular to its axis."
+      },
+      {
+        "page": 5,
+        "severity": "P0",
+        "message": "The practice fixes side contact but not the cylinder’s axis orientation or push direction. If the axis points front-back, pushing “forward” along the axis makes the cylinder slide rather than roll. Specify an axis direction and push perpendicular to it, and make the answer on page 6 state that condition."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English MathML concatenates <mn>2</mn> and <mtext>circular bases</mtext> without spacing, likely rendering “2circular bases”. Add a space or mspace so the visible formula reads “2 circular bases”."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English MathML concatenates <mn>1</mn> and <mtext>curved side surface</mtext> without spacing, likely rendering “1curved side surface”. Add a space or mspace so the visible formula reads “1 curved side surface”."
+      }
+    ],
+    "evidence": [
+      "p1–p3: independently verified the primary model: a right circular cylinder has exactly two congruent parallel circular bases and one curved lateral surface; the 2/1 counts are correct.",
+      "p4: for an upright tea tin, a horizontal push at the base produces sliding/tipping, not rolling; rolling requires the tin to lie on its curved side and be pushed perpendicular to its axis.",
+      "p5 direction check: let the cylinder axis be the x-axis. A push in the +y direction rolls it; a push in the +x direction slides it. “Forward” alone does not select one, so the answer is underdetermined.",
+      "p5–p6: question_id “cylinder-roll-1” matches answer_to “cylinder-roll-1”, and feedback immediately follows the practice, but page 6 inherits the missing push-direction condition.",
+      "p2–p3 English formula check: adjacent MathML token elements would visibly concatenate as “2circular bases” and “1curved side surface” unless spacing is added.",
+      "Translation check: zh-CN and en are card-for-card equivalent in goal, sequence, definitions, example, practice, and answer; no mathematical translation drift was found beyond the noted conditions and spacing."
+    ]
+  }
+}
