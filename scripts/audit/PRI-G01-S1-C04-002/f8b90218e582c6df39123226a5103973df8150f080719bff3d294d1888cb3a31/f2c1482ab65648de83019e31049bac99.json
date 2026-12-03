@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S1-C04-002",
+  "fingerprint": "f8b90218e582c6df39123226a5103973df8150f080719bff3d294d1888cb3a31",
+  "call_id": "f2c1482ab65648de83019e31049bac99",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "05b92aa863400ac667c69b1be6bc3f3ee28f62b4e737769cbb281c93345f04de",
+  "image_sha256": [],
+  "usage": {
+    "input": 25574,
+    "output": 15638,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14951,
+    "totalTokens": 41212
+  },
+  "outcome": "completed",
+  "output_sha256": "f562350b6a6baef90c88b451120d40bd052681a1e5c438f166c172785eb2149a",
+  "completed_at": "2026-12-03T21:29:47.073730+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P0",
+        "message": "The independent-practice card repeats the immediately preceding solved example 13=13, and its hint ('两个数一样吗？' / 'Are the two numbers the same?') signals the equality answer. The answer is therefore already available before the learner attempts the item. Replace it with an unseen pair requiring a real choice among >, <, and = (e.g., 17 and 14, or 9 and 12), remove the answer-signaling hint, and keep the answer only on page 6."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The only practice item checks equality; it does not assess > or <, although the goal and examples include all three symbols. Add at least one unseen greater-than or less-than comparison, or a mixed set, so the practice covers the stated skill."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The explanation uses 'right/left' and 'farther right' as the ordering model but shows no number line or ruler. For Grade 1 this spatial claim is not concretely grounded, and the cited topic says to use a ruler. Add an accurate 10–20 number line/ruler with labelled ticks for 10, 12, 15, 18, or rephrase the explanation to the counting sequence without unshown spatial assumptions."
+      }
+    ],
+    "evidence": [
+      "Checked zh-CN and en cards 1–6; the equations and answers match across languages: 10<11<12<13, 12>10, 15<18, 13=13.",
+      "Page 2: 10<11<12<13 is true; 12>10 is true. The left-to-right claim is valid for a conventional number line, but no number line/ruler is displayed.",
+      "Page 3: 15<18 is true; 15 is left of 18 in the standard order, and the point of '<' faces 15, the smaller number.",
+      "Page 4: 13=13 is true; both sides are the same numeral. The English 'same size' corresponds to '同样大' and does not change the equality.",
+      "Pages 5–6: the practice 13__13 has the correct answer =, but it is identical to the page-4 worked example and the hint asks whether the numbers are the same, so it is not an independent unseen check.",
+      "Goal includes >, <, and =, but the only practice item checks =; no independent item tests > or <.",
+      "No figures are present, so there is no SVG geometry to verify; the source's ruler representation is not used.",
+      "English instructional prose is sentence-by-sentence equivalent for the mathematical content checked; no contradictory equation or answer was found."
+    ]
+  }
+}
