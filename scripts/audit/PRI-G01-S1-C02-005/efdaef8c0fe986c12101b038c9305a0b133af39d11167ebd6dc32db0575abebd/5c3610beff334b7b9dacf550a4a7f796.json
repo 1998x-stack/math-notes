@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S1-C02-005",
+  "fingerprint": "efdaef8c0fe986c12101b038c9305a0b133af39d11167ebd6dc32db0575abebd",
+  "call_id": "5c3610beff334b7b9dacf550a4a7f796",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "8796b74df7d03cf468388fe21b75a4e9d811db6caeb3e0bc670f6d838f7a4780",
+  "image_sha256": [],
+  "usage": {
+    "input": 23711,
+    "output": 16247,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15680,
+    "totalTokens": 39958
+  },
+  "outcome": "completed",
+  "output_sha256": "3cb771317aa65b3045a6390181ef99b43844cc6c3e55f4308af0934e5ecb2af4",
+  "completed_at": "2026-12-03T11:20:25.557750+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Both decks omit a mixed addition–subtraction chain. They only model 2+3+1=6 (all addition) and 5−2−1=2 (all subtraction), while the topic/source scope and cover promise 加减混合 and list 5+2−3=4; the source bird example 2+3−1=4 was changed to all-addition 2+3+1=6. Add a worked example and/or paired practice/answer for a mixed chain, e.g. 5+2−3: 5+2=7, 7−3=4."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The summary overgeneralizes the rule. Chinese says '混合' instead of '加减混合'; English says 'Chains all go left to right,' which is false for general chains or mixed operations. Change to '连加、连减、加减混合都从左往右' and 'Addition and subtraction chains go left to right.'"
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Chain operations' and eyebrow 'within 10' do not preserve the Chinese scope '连加、连减、加减混合' / '10以内加减法' and can be read as any chained operations within 10. Use 'Chained addition and subtraction' / 'Add/subtract chains' and clarify 'within 10: addition and subtraction'."
+      }
+    ],
+    "evidence": [
+      "zh-CN/en p2: 2+3+1 = (2+3)+1 = 5+1 = 6; correct.",
+      "zh-CN/en p3-p4: 5−2−1 = (5−2)−1 = 3−1 = 2; p4 answer_to q1 matches p3 question_id q1; correct.",
+      "Source scope: topic formulas include 5+2−3=4; compute (5+2)−3=7−3=4. This mixed form is absent from both decks. Source bird example 2+3−1=4 was changed to 2+3+1=6.",
+      "No figure/SVG fields are present in either deck, so no diagram geometry claims were checked; all arithmetic is within 0–10 and grade-1 appropriate.",
+      "Translation check: p2-p4 formulas and step calculations are mathematically equivalent; p1 title and p5 summary are not scope-equivalent (flagged)."
+    ]
+  }
+}
