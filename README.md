@@ -4,7 +4,7 @@
 
 **项目网站（GitHub Pages 部署后）**：https://1998x-stack.github.io/math-notes/  
 **知识库**： [JSONL 原始分片](data/topics/) · [CSV / 领域索引](data/views/) · [导入报告](data/import-report.json) · [数据契约](schemas/topic.schema.json)  
-**生成 Skill**： [Pi math-note-design v4.1.0 (本仓库扩展；上游 v4.0.0)](.pi/skills/math-note-design/SKILL.md) · [Claude 镜像](.claude/skills/math-note-design/SKILL.md)
+**生成 Skill**： [Pi math-note-design v4.0.0（含最新微信品牌配置）](.pi/skills/math-note-design/SKILL.md) · [Claude 镜像](.claude/skills/math-note-design/SKILL.md)
 
 ## 1. 愿景与初始数据
 
@@ -18,9 +18,9 @@
 | 独立数学探索 | 19 |
 | **合计** | **661（原始导入）** |
 
-**本次复核后：740 条（661 条原始记录 + 79 条补充，32 条领域纠错）。** [数据复核报告](data/review-report.json) · [后续缺口清单](data/review-backlog.json)。新增 11 小学、8 初中、35 高中、25 A-Level P1；补充课程年级未核定，不冒充原教材章节。
+**本次复核后：850 条（661 条原始记录 + 189 条补充，33 条领域纠错）。** [数据复核报告](data/review-report.json) · [后续缺口清单](data/review-backlog.json)。新增 11 小学、8 初中、35 高中、135 A-Level 教学拆分；补充课程年级未核定，不冒充原教材章节。
 
-初始知识点来自 [manim_math 固定版本](https://github.com/1998x-stack/manim_math/tree/313f1c0b2265640651795ec4ea65b91886c6ffb3)，导入前的 [完整目录](https://github.com/1998x-stack/manim_math/tree/53e651f6dcf0e4606845a03988f0a9dd2f0a382d/math-notes/catalog)。目录记录不等于完成笔记：106 项奥数规划原本缺详细描述，现已补写独立教学提纲，保留 source.original_description=null 与 source.description_origin=editorial_outline，未冒充原始描述。所有提纲均待独立数学审核。六年级小学和初中两套课程均保留。原始数学描述未进行全量审核；参考资料和历史视频的未归类候选不纳入这 661 条。未来可继续扩展 A-Level 其他模块、奥数与研究专题；新增并非覆盖原数据。
+初始知识点来自 [manim_math 固定版本](https://github.com/1998x-stack/manim_math/tree/313f1c0b2265640651795ec4ea65b91886c6ffb3)，导入前的 [完整目录](https://github.com/1998x-stack/manim_math/tree/53e651f6dcf0e4606845a03988f0a9dd2f0a382d/math-notes/catalog)。目录记录不等于完成笔记：106 项奥数规划原本缺详细描述，现已补写独立教学提纲，保留 source.original_description=null 与 source.description_origin=editorial_outline，未冒充原始描述。所有提纲均待独立数学审核。六年级小学和初中两套课程均保留。A-Level 9709 当前拟拆分 141 个教学条目（P1 31、P2 20、P3 34、Mechanics 18、S1 18、S2 20），课程体系按 [Cambridge 2026–2027 syllabus](https://www.cambridgeinternational.org/Images/697427-2026-2027-syllabus.pdf) 划分，非教材原文或已审核成品。原始数学描述未进行全量审核；参考资料和历史视频的未归类候选不纳入这 661 条。A-Level 的 P1 / P2 / P3 / Mechanics / Statistics 1 / Statistics 2 已建考纲对应知识点占位，但均须教学与数学复核；仍可继续扩展奥数与研究专题；新增并非覆盖原数据。
 
 ## 2. 信息架构
 

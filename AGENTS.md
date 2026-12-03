@@ -1,7 +1,7 @@
 # AGENTS.md · Math Notes repository contract
 
 ## Scope
-- Use .pi/skills/math-note-design/SKILL.md (actual singular "note"; local v4.1.0) for every requested note. Read its relevant references, content schema, branding and stage rules. Do not invent another renderer or modify either Skill mirror as part of ordinary note creation. The local v4.1.0 profiles support WeChat with neutral project branding; both mirrors must remain identical.
+- Use .pi/skills/math-note-design/SKILL.md (actual singular "note"; local v4.0.0 with updated WeChat branding) for every requested note. Read its relevant references, content schema, branding and stage rules. Do not invent another renderer or modify either Skill mirror as part of ordinary note creation. The local v4.0.0 with updated WeChat branding profiles support WeChat with neutral project branding; both mirrors must remain identical.
 - A catalog import, site design, or maintenance request is not permission to mass-generate notes or publish to social media. Generate exactly the selected knowledge point and requested variants. Do not mark unreviewed content published.
 - Read README.md, schemas/topic.schema.json, schemas/publication.schema.json and the relevant source row before changes.
 
@@ -25,6 +25,6 @@
 - On changing routes or theme, verify desktop/mobile, 404, search/filters, individual PNG and ZIP contents. Keep site shell separate from Skill-generated HTML and branding.
 
 ## Edition slots
-- Default browser and production edition: zh-CN / xiaohongshu. Six slots: zh-CN/en × xiaohongshu/douyin/wechat. Only create requested editions; a placeholder is not a draft. English en-GB maps to en directory. Use variant_id(platform,language) and note_dir(topic). Never silently substitute another edition for browsing/download. No WeChat account ID until owner supplies it; use neutral project branding.
+- Default browser and production edition: zh-CN / xiaohongshu. Six slots: zh-CN/en × xiaohongshu/douyin/wechat. Only create requested editions; a placeholder is not a draft. English en-GB maps to en directory. Use variant_id(platform,language) and note_dir(topic). Never silently substitute another edition for browsing/download. For WeChat use owner-supplied 上海初高中数学直通车 / emptyandbetter from the main-branch Skill profile; do not claim official verification.
 - For curriculum supplements, use kind=supplement, grade=null unless exact edition and grade verified, source.kind=editorial_syllabus_extension, source.commit=null and allowed real curriculum URL. Record provenance and do not imply complete official coverage.
-- The planned catalog has 740 records, including 79 additions. 106 Olympiad plans now have independently authored editorial outlines. Preserve source.original_description=null, source.description_origin=editorial_outline and the source's planned status; do not mistake the outlines for source text or independently verified mathematics.
+- The planned catalog has 850 records, including 189 additions. 106 Olympiad plans now have independently authored editorial outlines. Preserve source.original_description=null, source.description_origin=editorial_outline and the source's planned status; do not mistake the outlines for source text or independently verified mathematics.

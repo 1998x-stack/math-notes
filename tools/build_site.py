@@ -25,7 +25,7 @@ def route_domain_grade(d,g): return "domains/"+d+"/"+g+"/index.html"
 def group_title(g,rr):
     track=g.split("/")[-1]
     if track=="olympiad":return "小学奥数"
-    if track=="a-level":return "A-Level P1"
+    if track=="a-level":return "Cambridge A-Level 9709"
     if track=="exploration":return STAGES[rr[0]["stage"]]+" · 独立探索"
     if track=="supplement":return STAGES[rr[0]["stage"]]+" · 课程补充"
     return grade(rr[0])
