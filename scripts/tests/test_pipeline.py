@@ -2,7 +2,7 @@ import json, tempfile, unittest, concurrent.futures
 from copy import deepcopy
 from pathlib import Path
 from unittest.mock import patch
-from scripts import core, queue_db
+from scripts import core, queue_db, sync
 from scripts.bundle import derive, structural, math_signature, numeric_tokens
 from scripts.pi_runtime import parse_events
 from scripts.workflow import check_review, execute, check_platform_bodies
@@ -75,11 +75,13 @@ class Tests(unittest.TestCase):
             with self.assertRaises(ValueError): queue_db.enqueue(c,[{"key":"a","fingerprint":"changed"}])
             c.close()
     def test_json_events(self):
-        event={"type":"message_end","message":{"role":"assistant","provider":"iagent","model":"standard","stopReason":"stop","content":[{"type":"thinking","thinking":"ignore"},{"type":"text","text":"{\"ok\":true}"}]}}
-        self.assertEqual(parse_events(json.dumps(event),"iagent/standard")[0],{"ok":True})
-        with self.assertRaises(core.Retryable): parse_events(json.dumps(event),"other/model")
+        event={"type":"message_end","message":{"role":"assistant","provider":"iagent","model":"iagent/standard","stopReason":"stop","content":[{"type":"thinking","thinking":"ignore"},{"type":"text","text":"{\"ok\":true}"}]}}
+        self.assertEqual(parse_events(json.dumps(event),"iagent/iagent/standard")[0],{"ok":True})
+        with self.assertRaises(core.UnsafeRuntime): parse_events(json.dumps(event),"other/model")
         event["message"]["stopReason"]="length"
-        with self.assertRaises(core.Retryable): parse_events(json.dumps(event))
+        event["message"]["usage"]={"input":10,"output":32768,"reasoning":200}
+        with self.assertRaises(core.LengthFailure) as raised: parse_events(json.dumps(event))
+        self.assertEqual(raised.exception.usage["output"],32768)
     def test_review_fail_closed(self):
         with self.assertRaises(core.Retryable): check_review({"verdict":"pass","issues":[],"evidence":[]},2)
         with self.assertRaises(core.Blocked): check_review({"verdict":"pass","issues":[],"evidence":["checked"],"seen_pages":[1]},2,True)
@@ -169,6 +171,19 @@ class Tests(unittest.TestCase):
                         self.assertEqual(pub["review"]["math"],"pending")
                     roles=list(pi.roles)
                     self.assertEqual(execute(conn,p,c,pi),"VERIFIED")
+                    self.assertEqual(pi.roles,roles)
+                    # Same-fingerprint sync must preserve a partial sealed promotion and let
+                    # execute's normal seal resume complete it, not block unknown assets.
+                    last=dests[p["editions"][-1]["variant"]]
+                    (last/"publication.json").unlink()
+                    queue_db.update(conn,p["key"],"PROMOTING")
+                    with patch("scripts.sync.STATE",root/"state"):
+                        report=sync.reconcile(conn,[p],refresh=True)
+                    self.assertEqual(report["blocked"],[])
+                    self.assertEqual(conn.execute("SELECT status FROM jobs WHERE key=?",(p["key"],)).fetchone()[0],"PROMOTING")
+                    queue_db.recover(conn)
+                    self.assertEqual(execute(conn,p,c,pi),"VERIFIED")
+                    self.assertTrue((last/"publication.json").is_file())
                     self.assertEqual(pi.roles,roles)
             finally: conn.close()
 

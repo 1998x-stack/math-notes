@@ -80,7 +80,7 @@ class QualityRegression(unittest.TestCase):
 
     def test_a_level_routes_and_unchanged_topics(self):
         alevel=[r for r in self.rows if r["kind"]=="a_level"]
-        self.assertEqual(len(alevel),143)
+        self.assertGreaterEqual(len(alevel),180)
         self.assertTrue((SITE/"a-level/index.html").is_file())
         for code in ["p1","p2","p3","m1","s1","s2"]:
             file=SITE/f"a-level/{code}/index.html"

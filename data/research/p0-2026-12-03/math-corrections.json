@@ -1,0 +1,281 @@
+{
+  "status": "targeted_corrections_not_full_topic_review",
+  "records": [
+    {
+      "id": "PRI-G04-S1-C04-003",
+      "status": "targeted_correction",
+      "reason": "补齐零除数与整数余数语义",
+      "conditions": "b≠0；改变除数时 n≠0；整数除法须区分商与余数。",
+      "counterexample": "7÷3 的整数商为2余1；14÷6为2余2，余数并不保持不变。",
+      "before_formulas": [
+        "a ÷ b = c, 则 (a×n) ÷ b = c×n",
+        "a ÷ b = c, 则 a ÷ (b×n) = c÷n",
+        "a ÷ b = (a×n) ÷ (b×n)",
+        "360 ÷ 40 = 36 ÷ 4 = 9"
+      ],
+      "after_formulas": [
+        "a ÷ b = c（b≠0），则 (a×n) ÷ b = c×n",
+        "a ÷ b = c（b≠0，n≠0），则 a ÷ (b×n) = c÷n",
+        "a ÷ b = (a×n) ÷ (b×n)（b≠0，n≠0）",
+        "360 ÷ 40 = 36 ÷ 4 = 9"
+      ]
+    },
+    {
+      "id": "JUN-G06-S1-C02-008",
+      "status": "targeted_correction",
+      "reason": "分数除法限制",
+      "conditions": "b,c,d≠0。",
+      "counterexample": "1/2 ÷ 0/3 无定义。",
+      "before_formulas": [
+        "a/b ÷ c/d = a/b × d/c = (a×d)/(b×c)",
+        "a × 1/a = 1（a ≠ 0）"
+      ],
+      "after_formulas": [
+        "a/b ÷ c/d = a/b × d/c = (a×d)/(b×c)（b,c,d≠0）",
+        "a × 1/a = 1（a ≠ 0）"
+      ]
+    },
+    {
+      "id": "JUN-G07-S1-C10-002",
+      "status": "targeted_correction",
+      "reason": "分式定义域",
+      "conditions": "原分母及乘除因子在代入值处非零。",
+      "counterexample": "1/2=(x)/(2x) 仅在 x≠0 时成立。",
+      "before_formulas": [
+        "A/B = (A×C)/(B×C)（C ≠ 0）",
+        "A/B = (A÷C)/(B÷C)（C ≠ 0，且能整除）"
+      ],
+      "after_formulas": [
+        "A/B = (A×C)/(B×C)（B≠0，C≠0）",
+        "A/B = (A÷C)/(B÷C)（B≠0，C≠0，且整式可约分）"
+      ]
+    },
+    {
+      "id": "JUN-G07-S1-C10-003",
+      "status": "targeted_correction",
+      "reason": "约分后定义域不可扩大",
+      "conditions": "x≠−1；所有原分母非零限制保留。",
+      "counterexample": "x=−1 时右式为−2，但左式无定义。",
+      "before_formulas": [
+        "(x²-1)/(x+1) = ((x+1)(x-1))/(x+1) = x-1",
+        "约分需要因式分解"
+      ],
+      "after_formulas": [
+        "(x²−1)/(x+1)=((x+1)(x−1))/(x+1)=x−1（x≠−1）",
+        "约分需要因式分解；保留原分母非零条件"
+      ]
+    },
+    {
+      "id": "JUN-G07-S1-C10-005",
+      "status": "targeted_correction",
+      "reason": "乘除法定义域",
+      "conditions": "B,D≠0；除法另需 C≠0。",
+      "counterexample": "1/x ÷ (1/x)=1 只在 x≠0 时成立。",
+      "before_formulas": [
+        "(A/B) × (C/D) = (AC)/(BD)",
+        "(A/B) ÷ (C/D) = (A/B) × (D/C) = (AD)/(BC)"
+      ],
+      "after_formulas": [
+        "(A/B) × (C/D) = AC/(BD)（B,D≠0）",
+        "(A/B) ÷ (C/D) = AD/(BC)（B,C,D≠0）"
+      ]
+    },
+    {
+      "id": "SEN-G10-S1-C02-003",
+      "status": "targeted_correction",
+      "reason": "标根法的适用边界",
+      "conditions": "原表达式有定义，g(x)≠0；奇偶规则针对实多项式因子的重数。",
+      "counterexample": "(x−1)/(x−1)≥0 的解为 x≠1，不是全体实数。",
+      "before_formulas": [
+        "f(x)/g(x) > 0 ⟺ f(x)·g(x) > 0",
+        "f(x)/g(x) ≥ 0 ⟺ f(x)·g(x) ≥ 0 且 g(x) ≠ 0",
+        "数轴标根法：奇穿偶不穿"
+      ],
+      "after_formulas": [
+        "f(x)/g(x)>0 ⇔ f(x)g(x)>0（原表达式均有定义）",
+        "f(x)/g(x)≥0 ⇔ f(x)g(x)≥0 且 g(x)≠0",
+        "多项式因子：奇重根变号，偶重根不变号；原分母零点一律排除"
+      ]
+    },
+    {
+      "id": "SEN-G10-S1-C02-005",
+      "status": "targeted_correction",
+      "reason": "各条不等式分别注明范围",
+      "conditions": "AM–GM: a,b≥0；四均值链 a,b>0；等号 a=b。",
+      "counterexample": "a=b=−1 时 (a+b)/2=−1<√(ab)=1；a=0 时调和平均数原式含1/0。",
+      "before_formulas": [
+        "(a + b)/2 ≥ √(ab) (a,b > 0)",
+        "a + b ≥ 2√(ab)",
+        "ab ≤ (a + b)²/4",
+        "a²+ b² ≥ 2ab",
+        "a/b + b/a ≥ 2 (a,b同号)",
+        "√((a² + b²)/2) ≥ (a + b)/2 ≥ √(ab) ≥ 2/(1/a + 1/b)"
+      ],
+      "after_formulas": [
+        "(a+b)/2≥√(ab)（a,b≥0；等号当且仅当 a=b）",
+        "a+b≥2√(ab)（a,b≥0）",
+        "ab≤(a+b)²/4（a,b∈R）",
+        "a²+b²≥2ab（a,b∈R）",
+        "a/b+b/a≥2（ab>0）",
+        "√((a²+b²)/2)≥(a+b)/2≥√(ab)≥2/(1/a+1/b)（a,b>0）"
+      ]
+    },
+    {
+      "id": "SEN-G10-S1-C04-002",
+      "status": "targeted_correction",
+      "reason": "限制实指数幂运算",
+      "conditions": "实指数运算取正底数；零次幂、负整数幂要求底数非零。",
+      "counterexample": "((-1)²)^(1/2)=1，但 (-1)^(2×1/2)=−1。",
+      "before_formulas": [
+        "aᵐ · aⁿ = a^(m+n)",
+        "aᵐ / aⁿ = a^(m-n)",
+        "(aᵐ)ⁿ = a^(mn)",
+        "(ab)ⁿ = aⁿ · bⁿ",
+        "a^(m/n) = ⁿ√(aᵐ)",
+        "a⁰ = 1 (a ≠ 0)",
+        "a⁻ⁿ = 1/aⁿ"
+      ],
+      "after_formulas": [
+        "aᵐaⁿ=a^(m+n)（a>0，m,n∈R）",
+        "aᵐ/aⁿ=a^(m−n)（a>0，m,n∈R）",
+        "(aᵐ)ⁿ=a^(mn)（a>0，m,n∈R）",
+        "(ab)ⁿ=aⁿbⁿ（a,b>0，n∈R）",
+        "a^(m/n)=ⁿ√(aᵐ)（a>0，m∈Z，n∈Z，n≥2）",
+        "a⁰=1（a≠0）",
+        "a⁻ⁿ=1/aⁿ（a≠0，n 为正整数）"
+      ]
+    },
+    {
+      "id": "SEN-G10-S2-C04-001",
+      "status": "targeted_correction",
+      "reason": "补齐对数展开与换底范围",
+      "conditions": "合法底数；每个真数独立为正。",
+      "counterexample": "log₂((-2)(-2))=2，但 log₂(-2)+log₂(-2) 在实数域无定义。",
+      "before_formulas": [
+        "aˣ = N ⟺ x = log_a N",
+        "a^(log_a N) = N",
+        "log_a aⁿ = n",
+        "log_a 1 = 0",
+        "log_a a = 1",
+        "log_a(MN) = log_a M + log_a N",
+        "log_a(M/N) = log_a M - log_a N",
+        "log_a Mⁿ = n log_a M",
+        "换底公式：log_a b = (log_c b)/(log_c a)"
+      ],
+      "after_formulas": [
+        "aˣ=N ⇔ x=log_a N（a>0，a≠1，N>0，x∈R）",
+        "a^(log_a N)=N（a>0，a≠1，N>0）",
+        "log_a aⁿ=n（a>0，a≠1，n∈R）",
+        "log_a 1=0；log_a a=1（a>0，a≠1）",
+        "log_a(MN)=log_a M+log_a N（a>0，a≠1，M,N>0）",
+        "log_a(M/N)=log_a M−log_a N（a>0，a≠1，M,N>0）",
+        "log_a Mⁿ=n log_a M（a>0，a≠1，M>0，n∈R）",
+        "log_a b=log_c b/log_c a（a,c>0，a,c≠1，b>0）"
+      ]
+    },
+    {
+      "id": "SEN-G11-S1-C07-003",
+      "status": "targeted_correction",
+      "reason": "下标错误与负公比",
+      "conditions": "a₁,q≠0；下标为正整数；等比中项 ab>0。",
+      "counterexample": "1,−2,4 为公比−2的等比数列，三项并非同号。",
+      "before_formulas": [
+        "aₙ₊₁ / aₙ = q (公比, q ≠ 0)",
+        "aₙ = a₁ · q^(n-1)",
+        "q ≠ 1: Sₙ = a₁(1 - qⁿ)/(1 - q)",
+        "q = 1: Sₙ = na₁",
+        "等比中项：G² = ab",
+        "m + n = p + q ⇒ aₘ · aₙ = aₚ · aₓ",
+        "|q| < 1: S_∞ = a₁/(1-q)"
+      ],
+      "after_formulas": [
+        "aₙ₊₁/aₙ=q（a₁≠0，q≠0）",
+        "aₙ=a₁q^(n−1)（n≥1）",
+        "q≠1：Sₙ=a₁(1−qⁿ)/(1−q)",
+        "q=1：Sₙ=na₁",
+        "等比中项：G²=ab（a,G,b 均非零）",
+        "m+n=p+r ⇒ aₘaₙ=aₚaᵣ（m,n,p,r 为正整数）",
+        "|q|<1：S∞=a₁/(1−q)"
+      ]
+    },
+    {
+      "id": "SEN-G11-S1-C07-007",
+      "status": "targeted_correction",
+      "reason": "区分项数列极限与级数收敛",
+      "conditions": "非零首项时收敛当且仅当 |q|<1。",
+      "counterexample": "1,1,1,… 的项数列收敛至1，但级数部分和为n，发散。",
+      "before_formulas": [
+        "|q| < 1: S_∞ = a₁/(1-q)",
+        "|q| < 1: lim qⁿ = 0",
+        "|q| ≥ 1: 级数发散",
+        "0.999... = 9/10 · 1/(1-1/10) = 1",
+        "循环小数 0.ȧ = a/9"
+      ],
+      "after_formulas": [
+        "|q|<1：S∞=a₁/(1−q)",
+        "|q|<1：lim qⁿ=0",
+        "a₁≠0 且 |q|≥1：级数发散",
+        "0.999...= (9/10)/(1−1/10)=1",
+        "0.ȧ=a/9（a 为0至9的整数数字）"
+      ]
+    },
+    {
+      "id": "SEN-G11-S2-C11-004",
+      "status": "targeted_correction",
+      "reason": "修复夹角公式符号",
+      "conditions": "两个非退化直线；斜率公式另要求斜率存在且分母非零。",
+      "counterexample": "k₁=2,k₂=−2：原式为−4/3，不可能是锐角的正切；正确值4/3。",
+      "before_formulas": [
+        "垂直：k₁ · k₂ = -1",
+        "一般式垂直：A₁A₂ + B₁B₂ = 0",
+        "夹角：tan θ = |k₁ - k₂|/(1 + k₁k₂)",
+        "θ ∈ [0, π/2]"
+      ],
+      "after_formulas": [
+        "两斜率存在时垂直：k₁k₂=−1",
+        "一般式垂直：A₁A₂+B₁B₂=0（两法向量非零）",
+        "夹角：tan θ=|(k₁−k₂)/(1+k₁k₂)|（两斜率存在且 k₁k₂≠−1）",
+        "cos θ=|A₁A₂+B₁B₂|/(√(A₁²+B₁²)√(A₂²+B₂²))",
+        "θ∈[0,π/2]；垂直时 θ=π/2"
+      ]
+    },
+    {
+      "id": "SEN-G11-S2-C11-005",
+      "status": "targeted_correction",
+      "reason": "补齐垂足及平行线归一条件",
+      "conditions": "法向量非零；平行线系数须归一为相同。",
+      "counterexample": "x−1=0 与 2x−6=0 相距2；不先统一系数会得到错误结果。",
+      "before_formulas": [
+        "d = |Ax₀ + By₀ + C|/√(A² + B²)",
+        "平行线距离：d = |C₁ - C₂|/√(A² + B²)",
+        "垂足坐标公式"
+      ],
+      "after_formulas": [
+        "d=|Ax₀+By₀+C|/√(A²+B²)（A²+B²>0）",
+        "同一非零法向量表示的平行线距离：d=|C₁−C₂|/√(A²+B²)",
+        "垂足 H=(x₀−A t,y₀−B t)，t=(Ax₀+By₀+C)/(A²+B²)"
+      ]
+    },
+    {
+      "id": "SEN-G12-S2-C17-005",
+      "status": "targeted_correction",
+      "reason": "条件概率、全概率及二项模型条件",
+      "conditions": "P(B)>0 才定义 P(A|B)；全概率分割；二项试验独立同成功率。",
+      "counterexample": "P(B)=0 时 A 与 B 满足乘积独立定义，但 P(A|B) 无定义。",
+      "before_formulas": [
+        "条件概率：P(A|B) = P(AB)/P(B)",
+        "乘法公式：P(AB) = P(A)·P(B|A)",
+        "独立事件：P(AB) = P(A)·P(B)",
+        "n次独立重复：P(X=k) = C(n,k)p^k(1-p)^(n-k)",
+        "全概率公式：P(A) = ΣP(Bᵢ)P(A|Bᵢ)"
+      ],
+      "after_formulas": [
+        "P(A|B)=P(A∩B)/P(B)（P(B)>0）",
+        "P(A∩B)=P(A)P(B|A)（P(A)>0）",
+        "独立 ⇔ P(A∩B)=P(A)P(B)",
+        "X~B(n,p)：P(X=k)=C(n,k)p^k(1−p)^(n−k)（n次独立同成功率p的伯努利试验，0<p<1，k=0,…,n；p=0,1 为退化分布）",
+        "全概率：P(A)=ΣP(Bᵢ)P(A|Bᵢ)（Bᵢ 两两互斥且覆盖样本空间，P(Bᵢ)>0）"
+      ]
+    }
+  ]
+}

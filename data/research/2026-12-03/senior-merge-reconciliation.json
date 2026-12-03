@@ -1,0 +1,867 @@
+{
+  "pr": 9,
+  "original_head": "e1e06e347827681586f6a1d2e4191b5b1a7a6a23",
+  "base": "9775efa31301a7e4d3b6dd63a3111868a2de0cd4",
+  "id_reallocation": {
+    "SUP-SEN-060": "SUP-SEN-123",
+    "SUP-SEN-061": "SUP-SEN-124",
+    "SUP-SEN-062": "SUP-SEN-125",
+    "SUP-SEN-063": "SUP-SEN-126"
+  },
+  "field_conflicts": [
+    {
+      "id": "SEN-G10-S1-C02-003",
+      "field": "description",
+      "main": "分式不等式形如f(x)/g(x)>0（或<0等）。解法要点：①不能直接交叉相乘（不知道g(x)的正负）；②将不等式化为标准形式，移项通分使一边为0；③转化为f(x)·g(x)>0（乘以g(x)²恒正）或用「数轴标根法」求解。注意分母不能为0的限制条件。\n\n条件与边界：标根法仅对可分解成相应实因子的表达式使用；通分、约分和乘以平方均要保留原定义域。",
+      "branch": "先排除分母零点，再乘以分母平方将问题化为乘积符号；因子根的奇偶重数决定是否变号，分母零点始终排除。",
+      "resolution": "retain main P0 correction with explicit conditions and evidence"
+    },
+    {
+      "id": "SEN-G10-S1-C02-003",
+      "field": "formulas",
+      "main": [
+        "f(x)/g(x)>0 ⇔ f(x)g(x)>0（原表达式均有定义）",
+        "f(x)/g(x)≥0 ⇔ f(x)g(x)≥0 且 g(x)≠0",
+        "多项式因子：奇重根变号，偶重根不变号；原分母零点一律排除"
+      ],
+      "branch": [
+        "g(x)≠0 时 f(x)/g(x)>0 ⇔ f(x)g(x)>0",
+        "f(x)/g(x)≥0 ⇔ f(x)g(x)≥0 且 g(x)≠0"
+      ],
+      "resolution": "retain main P0 correction with explicit conditions and evidence"
+    },
+    {
+      "id": "SEN-G10-S1-C02-005",
+      "field": "description",
+      "main": "基本不等式：对于正实数a,b，有(a+b)/2≥√(ab)，即算术平均数≥几何平均数，当且仅当a=b时取等号。应用条件「一正二定三相等」：①各项为正；②和或积为定值；③能取到等号。常用变形：a+b≥2√(ab)，ab≤(a+b)²/4。可推广到调和平均数≤几何平均数≤算术平均数≤平方平均数。\n\n条件与边界：基础算术—几何平均不等式可含零；调和平均数公式要求正数。应用求最值时还要验证等号点属于可行域；和或积固定是特定最值应用的条件，不是恒等不等式成立的必要条件。",
+      "branch": "算术平均数不小于几何平均数，对非负数成立；调和平均数公式要求正数。求最值还需核验等号可达。",
+      "resolution": "retain main P0 correction with explicit conditions and evidence"
+    },
+    {
+      "id": "SEN-G10-S1-C02-005",
+      "field": "formulas",
+      "main": [
+        "(a+b)/2≥√(ab)（a,b≥0；等号当且仅当 a=b）",
+        "a+b≥2√(ab)（a,b≥0）",
+        "ab≤(a+b)²/4（a,b∈R）",
+        "a²+b²≥2ab（a,b∈R）",
+        "a/b+b/a≥2（ab>0）",
+        "√((a²+b²)/2)≥(a+b)/2≥√(ab)≥2/(1/a+1/b)（a,b>0）"
+      ],
+      "branch": [
+        "a,b≥0：(a+b)/2≥√(ab)，等号当且仅当a=b",
+        "a²+b²≥2ab（a,b∈R）",
+        "a,b>0：√((a²+b²)/2)≥(a+b)/2≥√(ab)≥2/(1/a+1/b)"
+      ],
+      "resolution": "retain main P0 correction with explicit conditions and evidence"
+    },
+    {
+      "id": "SEN-G10-S1-C04-002",
+      "field": "description",
+      "main": "正整数指数幂：aⁿ=a·a·...·a（n个a相乘）。零指数幂：a⁰=1（a≠0）。负整数指数幂：a⁻ⁿ=1/aⁿ（a≠0）。有理数指数幂：a^(m/n)=ⁿ√(aᵐ)（a>0,m,n∈Z,n>1）。运算法则：aᵐ·aⁿ=a^(m+n)，aᵐ/aⁿ=a^(m-n)，(aᵐ)ⁿ=a^(mn)，(ab)ⁿ=aⁿbⁿ。这些是指数函数学习的基础。\n\n条件与边界：正底数时任意实指数运算法则成立；整数指数可在适当范围扩展至负底数，但零底数与分数指数不能无条件使用这些法则。",
+      "branch": "通用实数指数运算法则使用正底数；整数幂可按定义扩展至负底数，零底数须单独判断定义范围。",
+      "resolution": "retain main P0 correction with explicit conditions and evidence"
+    },
+    {
+      "id": "SEN-G10-S1-C04-002",
+      "field": "formulas",
+      "main": [
+        "aᵐaⁿ=a^(m+n)（a>0，m,n∈R）",
+        "aᵐ/aⁿ=a^(m−n)（a>0，m,n∈R）",
+        "(aᵐ)ⁿ=a^(mn)（a>0，m,n∈R）",
+        "(ab)ⁿ=aⁿbⁿ（a,b>0，n∈R）",
+        "a^(m/n)=ⁿ√(aᵐ)（a>0，m∈Z，n∈Z，n≥2）",
+        "a⁰=1（a≠0）",
+        "a⁻ⁿ=1/aⁿ（a≠0，n 为正整数）"
+      ],
+      "branch": [
+        "a,b>0，m,n∈R：aᵐaⁿ=a^(m+n)",
+        "aᵐ/aⁿ=a^(m−n)；(aᵐ)ⁿ=a^(mn)；(ab)ⁿ=aⁿbⁿ",
+        "a>0，p∈Z，q∈Z⁺：a^(p/q)=q次根号(aᵖ)",
+        "a≠0：a⁰=1"
+      ],
+      "resolution": "retain main P0 correction with explicit conditions and evidence"
+    },
+    {
+      "id": "SEN-G11-S1-C07-003",
+      "field": "description",
+      "main": "等比数列是指从第二项起，每一项与前一项的比都等于同一非零常数q的数列，q称为公比。通项公式：aₙ=a₁·q^(n-1)=aₘ·q^(n-m)。前n项和：当q=1时，Sₙ=na₁；当q≠1时，Sₙ=a₁(1-qⁿ)/(1-q)=(a₁-aₙq)/(1-q)。等比中项：若a,G,b成等比数列（两端同号，中项可异号），则G²=ab。性质：若m+n=p+r，则aₘ·aₙ=aₚ·aᵣ。\n\n条件与边界：按比值定义，首项及公比非零。若 m+n=p+r，则两边都等于 a₁²q^(m+n−2)，原条目 aₓ 为下标笔误。实等比中项要求 ab>0，但中间项未必与两端同号（负公比）。",
+      "branch": "等比数列各项非零，公比非零；实数等比中项要求两端同号非零。下标和相等的两对项积相等。",
+      "resolution": "retain main P0 correction with explicit conditions and evidence"
+    },
+    {
+      "id": "SEN-G11-S1-C07-003",
+      "field": "formulas",
+      "main": [
+        "aₙ₊₁/aₙ=q（a₁≠0，q≠0）",
+        "aₙ=a₁q^(n−1)（n≥1）",
+        "q≠1：Sₙ=a₁(1−qⁿ)/(1−q)",
+        "q=1：Sₙ=na₁",
+        "等比中项：G²=ab（a,G,b 均非零）",
+        "m+n=p+r ⇒ aₘaₙ=aₚaᵣ（m,n,p,r 为正整数）",
+        "|q|<1：S∞=a₁/(1−q)"
+      ],
+      "branch": [
+        "a₁≠0，q≠0：aₙ=a₁q^(n−1)",
+        "q≠1：Sₙ=a₁(1−qⁿ)/(1−q)；q=1：Sₙ=na₁",
+        "ab>0：G=±√(ab)",
+        "m+n=p+q ⇒ a_m a_n=a_p a_q",
+        "abs(q)<1：S∞=a₁/(1−q)"
+      ],
+      "resolution": "retain main P0 correction with explicit conditions and evidence"
+    },
+    {
+      "id": "SEN-G11-S2-C11-004",
+      "field": "description",
+      "main": "两直线夹角 θ 取 [0,π/2]。当两条直线斜率存在时，垂直等价于 k₁k₂=−1；非垂直时 tan θ=|(k₁−k₂)/(1+k₁k₂)|。一般式用非零法向量的数量积，亦适用于竖直线。垂直时 θ=π/2，不能用有限正切值表示。区分无向夹角与有向到角。",
+      "branch": "两直线较小夹角在[0,π/2]；法向量公式适用于竖直线。斜率公式在分母为零时需单独判为垂直。",
+      "resolution": "retain main P0 correction with explicit conditions and evidence"
+    },
+    {
+      "id": "SEN-G11-S2-C11-004",
+      "field": "formulas",
+      "main": [
+        "两斜率存在时垂直：k₁k₂=−1",
+        "一般式垂直：A₁A₂+B₁B₂=0（两法向量非零）",
+        "夹角：tan θ=|(k₁−k₂)/(1+k₁k₂)|（两斜率存在且 k₁k₂≠−1）",
+        "cos θ=|A₁A₂+B₁B₂|/(√(A₁²+B₁²)√(A₂²+B₂²))",
+        "θ∈[0,π/2]；垂直时 θ=π/2"
+      ],
+      "branch": [
+        "一般式垂直：A₁A₂+B₁B₂=0",
+        "cosθ=|A₁A₂+B₁B₂|/(√(A₁²+B₁²)√(A₂²+B₂²))",
+        "斜率存在且1+k₁k₂≠0：tanθ=|(k₁−k₂)/(1+k₁k₂)|",
+        "1+k₁k₂=0 ⇒ θ=π/2"
+      ],
+      "resolution": "retain main P0 correction with explicit conditions and evidence"
+    },
+    {
+      "id": "SEN-G11-S2-C11-005",
+      "field": "description",
+      "main": "点P(x₀,y₀)到直线l:Ax+By+C=0的距离公式：d=|Ax₀+By₀+C|/√(A²+B²)。这是解析几何中的重要公式，应用广泛。推导方法：过P作l的垂线，求垂足坐标，再算距离。两平行直线Ax+By+C₁=0和Ax+By+C₂=0的距离：d=|C₁-C₂|/√(A²+B²)。\n\n条件与边界：两平行直线须先将一般式化成完全相同的 A、B 才可直接作常数项之差。",
+      "branch": "点线距离由法向量投影得到。两平行直线距离公式须先归一为完全相同的法向系数。",
+      "resolution": "retain main P0 correction with explicit conditions and evidence"
+    },
+    {
+      "id": "SEN-G11-S2-C11-005",
+      "field": "formulas",
+      "main": [
+        "d=|Ax₀+By₀+C|/√(A²+B²)（A²+B²>0）",
+        "同一非零法向量表示的平行线距离：d=|C₁−C₂|/√(A²+B²)",
+        "垂足 H=(x₀−A t,y₀−B t)，t=(Ax₀+By₀+C)/(A²+B²)"
+      ],
+      "branch": [
+        "d=|Ax₀+By₀+C|/√(A²+B²)，A²+B²>0",
+        "法向系数完全相同：d=|C₁−C₂|/√(A²+B²)",
+        "t=(Ax₀+By₀+C)/(A²+B²)，H=(x₀−At,y₀−Bt)"
+      ],
+      "resolution": "retain main P0 correction with explicit conditions and evidence"
+    },
+    {
+      "id": "SEN-G12-S2-C17-005",
+      "field": "description",
+      "main": "条件概率 P(A|B)=P(A∩B)/P(B)（P(B)>0）。若 P(A)>0，则 P(A∩B)=P(A)P(B|A)。独立的定义是 P(A∩B)=P(A)P(B)，条件概率判据须保证分母为正。n 次独立、相同成功率的伯努利试验的成功次数服从二项分布；概率为0或1时是退化情形。全概率公式使用互斥完备且各概率为正的分割。",
+      "branch": "条件概率分母必须正；独立不等于互斥；二项模型需固定次数、相互独立、成功概率相同。全概率公式使用互斥完备划分。",
+      "resolution": "retain main P0 correction with explicit conditions and evidence"
+    },
+    {
+      "id": "SEN-G12-S2-C17-005",
+      "field": "formulas",
+      "main": [
+        "P(A|B)=P(A∩B)/P(B)（P(B)>0）",
+        "P(A∩B)=P(A)P(B|A)（P(A)>0）",
+        "独立 ⇔ P(A∩B)=P(A)P(B)",
+        "X~B(n,p)：P(X=k)=C(n,k)p^k(1−p)^(n−k)（n次独立同成功率p的伯努利试验，0<p<1，k=0,…,n；p=0,1 为退化分布）",
+        "全概率：P(A)=ΣP(Bᵢ)P(A|Bᵢ)（Bᵢ 两两互斥且覆盖样本空间，P(Bᵢ)>0）"
+      ],
+      "branch": [
+        "P(B)>0：P(A|B)=P(A∩B)/P(B)",
+        "P(A)>0：P(A∩B)=P(A)P(B|A)",
+        "独立 ⇔ P(A∩B)=P(A)P(B)",
+        "X~Bin(n,p)：P(X=k)=C(n,k)p^k(1−p)^(n−k)",
+        "互斥完备划分{Bᵢ}且P(Bᵢ)>0：P(A)=ΣP(Bᵢ)P(A|Bᵢ)"
+      ],
+      "resolution": "retain main P0 correction with explicit conditions and evidence"
+    }
+  ],
+  "changed": [
+    {
+      "path": "data/topics/senior/exploration.jsonl",
+      "id": "EXT-EXP-complex-rotation",
+      "old_domain": "complex",
+      "new_domain": "complex"
+    },
+    {
+      "path": "data/topics/senior/g10.jsonl",
+      "id": "SEN-G10-S1-C02-002",
+      "old_domain": "algebra",
+      "new_domain": "algebra"
+    },
+    {
+      "path": "data/topics/senior/g10.jsonl",
+      "id": "SEN-G10-S1-C02-003",
+      "old_domain": "algebra",
+      "new_domain": "algebra"
+    },
+    {
+      "path": "data/topics/senior/g10.jsonl",
+      "id": "SEN-G10-S1-C02-005",
+      "old_domain": "algebra",
+      "new_domain": "algebra"
+    },
+    {
+      "path": "data/topics/senior/g10.jsonl",
+      "id": "SEN-G10-S1-C03-004",
+      "old_domain": "functions",
+      "new_domain": "functions"
+    },
+    {
+      "path": "data/topics/senior/g10.jsonl",
+      "id": "SEN-G10-S1-C03-005",
+      "old_domain": "functions",
+      "new_domain": "functions"
+    },
+    {
+      "path": "data/topics/senior/g10.jsonl",
+      "id": "SEN-G10-S1-C04-002",
+      "old_domain": "functions",
+      "new_domain": "functions"
+    },
+    {
+      "path": "data/topics/senior/g10.jsonl",
+      "id": "SEN-G10-S2-C06-003",
+      "old_domain": "trigonometry",
+      "new_domain": "trigonometry"
+    },
+    {
+      "path": "data/topics/senior/g11.jsonl",
+      "id": "SEN-G11-S1-C07-002",
+      "old_domain": "functions",
+      "new_domain": "functions"
+    },
+    {
+      "path": "data/topics/senior/g11.jsonl",
+      "id": "SEN-G11-S1-C07-003",
+      "old_domain": "functions",
+      "new_domain": "functions"
+    },
+    {
+      "path": "data/topics/senior/g11.jsonl",
+      "id": "SEN-G11-S1-C07-005",
+      "old_domain": "logic",
+      "new_domain": "logic"
+    },
+    {
+      "path": "data/topics/senior/g11.jsonl",
+      "id": "SEN-G11-S1-C09-003",
+      "old_domain": "matrix",
+      "new_domain": "matrix"
+    },
+    {
+      "path": "data/topics/senior/g11.jsonl",
+      "id": "SEN-G11-S1-C09-004",
+      "old_domain": "matrix",
+      "new_domain": "matrix"
+    },
+    {
+      "path": "data/topics/senior/g11.jsonl",
+      "id": "SEN-G11-S2-C11-002",
+      "old_domain": "analytic_geometry",
+      "new_domain": "analytic_geometry"
+    },
+    {
+      "path": "data/topics/senior/g11.jsonl",
+      "id": "SEN-G11-S2-C11-003",
+      "old_domain": "analytic_geometry",
+      "new_domain": "analytic_geometry"
+    },
+    {
+      "path": "data/topics/senior/g11.jsonl",
+      "id": "SEN-G11-S2-C11-004",
+      "old_domain": "analytic_geometry",
+      "new_domain": "analytic_geometry"
+    },
+    {
+      "path": "data/topics/senior/g11.jsonl",
+      "id": "SEN-G11-S2-C11-005",
+      "old_domain": "analytic_geometry",
+      "new_domain": "analytic_geometry"
+    },
+    {
+      "path": "data/topics/senior/g11.jsonl",
+      "id": "SEN-G11-S2-C12-002",
+      "old_domain": "analytic_geometry",
+      "new_domain": "analytic_geometry"
+    },
+    {
+      "path": "data/topics/senior/g11.jsonl",
+      "id": "SEN-G11-S2-C12-007",
+      "old_domain": "analytic_geometry",
+      "new_domain": "analytic_geometry"
+    },
+    {
+      "path": "data/topics/senior/g11.jsonl",
+      "id": "SEN-G11-S2-C12-008",
+      "old_domain": "analytic_geometry",
+      "new_domain": "analytic_geometry"
+    },
+    {
+      "path": "data/topics/senior/g12.jsonl",
+      "id": "SEN-G12-S1-C14-001",
+      "old_domain": "solid_geometry",
+      "new_domain": "solid_geometry"
+    },
+    {
+      "path": "data/topics/senior/g12.jsonl",
+      "id": "SEN-G12-S1-C14-005",
+      "old_domain": "solid_geometry",
+      "new_domain": "solid_geometry"
+    },
+    {
+      "path": "data/topics/senior/g12.jsonl",
+      "id": "SEN-G12-S1-C14-007",
+      "old_domain": "solid_geometry",
+      "new_domain": "solid_geometry"
+    },
+    {
+      "path": "data/topics/senior/g12.jsonl",
+      "id": "SEN-G12-S1-C15-001",
+      "old_domain": "solid_geometry",
+      "new_domain": "solid_geometry"
+    },
+    {
+      "path": "data/topics/senior/g12.jsonl",
+      "id": "SEN-G12-S1-C15-004",
+      "old_domain": "solid_geometry",
+      "new_domain": "solid_geometry"
+    },
+    {
+      "path": "data/topics/senior/g12.jsonl",
+      "id": "SEN-G12-S1-C15-009",
+      "old_domain": "solid_geometry",
+      "new_domain": "solid_geometry"
+    },
+    {
+      "path": "data/topics/senior/g12.jsonl",
+      "id": "SEN-G12-S2-C17-003",
+      "old_domain": "probability",
+      "new_domain": "probability"
+    },
+    {
+      "path": "data/topics/senior/g12.jsonl",
+      "id": "SEN-G12-S2-C17-005",
+      "old_domain": "probability",
+      "new_domain": "probability"
+    },
+    {
+      "path": "data/topics/senior/g12.jsonl",
+      "id": "SEN-G12-S2-C18-002",
+      "old_domain": "statistics",
+      "new_domain": "statistics"
+    },
+    {
+      "path": "data/topics/senior/g12.jsonl",
+      "id": "SEN-G12-S2-C18-005",
+      "old_domain": "statistics",
+      "new_domain": "statistics"
+    },
+    {
+      "path": "data/topics/senior/g12.jsonl",
+      "id": "SEN-G12-S2-C18-006",
+      "old_domain": "statistics",
+      "new_domain": "statistics"
+    },
+    {
+      "path": "data/topics/senior/g12.jsonl",
+      "id": "SEN-G12-S2-C18-007",
+      "old_domain": "statistics",
+      "new_domain": "statistics"
+    },
+    {
+      "path": "data/topics/senior/g12.jsonl",
+      "id": "SEN-G12-S2-C18-008",
+      "old_domain": "statistics",
+      "new_domain": "statistics"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-007",
+      "old_domain": "calculus",
+      "new_domain": "calculus"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-008",
+      "old_domain": "calculus",
+      "new_domain": "calculus"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-009",
+      "old_domain": "calculus",
+      "new_domain": "calculus"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-010",
+      "old_domain": "calculus",
+      "new_domain": "calculus"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-011",
+      "old_domain": "calculus",
+      "new_domain": "calculus"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-012",
+      "old_domain": "calculus",
+      "new_domain": "calculus"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-013",
+      "old_domain": "vectors",
+      "new_domain": "vectors"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-014",
+      "old_domain": "vectors",
+      "new_domain": "vectors"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-016",
+      "old_domain": "vectors",
+      "new_domain": "vectors"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-017",
+      "old_domain": "vectors",
+      "new_domain": "vectors"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-018",
+      "old_domain": "vectors",
+      "new_domain": "vectors"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-019",
+      "old_domain": "vectors",
+      "new_domain": "vectors"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-029",
+      "old_domain": "statistics",
+      "new_domain": "statistics"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-031",
+      "old_domain": "functions",
+      "new_domain": "functions"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-032",
+      "old_domain": "functions",
+      "new_domain": "functions"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-033",
+      "old_domain": "functions",
+      "new_domain": "functions"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-035",
+      "old_domain": "algebra",
+      "new_domain": "algebra"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-123",
+      "old_domain": null,
+      "new_domain": "logic"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-124",
+      "old_domain": null,
+      "new_domain": "logic"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-125",
+      "old_domain": null,
+      "new_domain": "algebra"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-126",
+      "old_domain": null,
+      "new_domain": "algebra"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-064",
+      "old_domain": null,
+      "new_domain": "algebra"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-065",
+      "old_domain": null,
+      "new_domain": "functions"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-066",
+      "old_domain": null,
+      "new_domain": "functions"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-067",
+      "old_domain": null,
+      "new_domain": "functions"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-068",
+      "old_domain": null,
+      "new_domain": "functions"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-069",
+      "old_domain": null,
+      "new_domain": "functions"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-070",
+      "old_domain": null,
+      "new_domain": "trigonometry"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-071",
+      "old_domain": null,
+      "new_domain": "trigonometry"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-072",
+      "old_domain": null,
+      "new_domain": "trigonometry"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-073",
+      "old_domain": null,
+      "new_domain": "trigonometry"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-074",
+      "old_domain": null,
+      "new_domain": "trigonometry"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-075",
+      "old_domain": null,
+      "new_domain": "vectors"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-076",
+      "old_domain": null,
+      "new_domain": "vectors"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-077",
+      "old_domain": null,
+      "new_domain": "vectors"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-078",
+      "old_domain": null,
+      "new_domain": "complex"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-079",
+      "old_domain": null,
+      "new_domain": "complex"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-080",
+      "old_domain": null,
+      "new_domain": "functions"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-081",
+      "old_domain": null,
+      "new_domain": "functions"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-082",
+      "old_domain": null,
+      "new_domain": "functions"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-083",
+      "old_domain": null,
+      "new_domain": "functions"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-084",
+      "old_domain": null,
+      "new_domain": "functions"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-085",
+      "old_domain": null,
+      "new_domain": "analytic_geometry"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-086",
+      "old_domain": null,
+      "new_domain": "analytic_geometry"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-087",
+      "old_domain": null,
+      "new_domain": "analytic_geometry"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-088",
+      "old_domain": null,
+      "new_domain": "analytic_geometry"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-089",
+      "old_domain": null,
+      "new_domain": "analytic_geometry"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-090",
+      "old_domain": null,
+      "new_domain": "analytic_geometry"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-091",
+      "old_domain": null,
+      "new_domain": "analytic_geometry"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-092",
+      "old_domain": null,
+      "new_domain": "analytic_geometry"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-093",
+      "old_domain": null,
+      "new_domain": "analytic_geometry"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-094",
+      "old_domain": null,
+      "new_domain": "calculus"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-095",
+      "old_domain": null,
+      "new_domain": "calculus"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-096",
+      "old_domain": null,
+      "new_domain": "calculus"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-097",
+      "old_domain": null,
+      "new_domain": "calculus"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-098",
+      "old_domain": null,
+      "new_domain": "calculus"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-099",
+      "old_domain": null,
+      "new_domain": "calculus"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-100",
+      "old_domain": null,
+      "new_domain": "solid_geometry"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-101",
+      "old_domain": null,
+      "new_domain": "solid_geometry"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-102",
+      "old_domain": null,
+      "new_domain": "solid_geometry"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-103",
+      "old_domain": null,
+      "new_domain": "solid_geometry"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-104",
+      "old_domain": null,
+      "new_domain": "vectors"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-105",
+      "old_domain": null,
+      "new_domain": "vectors"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-106",
+      "old_domain": null,
+      "new_domain": "combinatorics"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-107",
+      "old_domain": null,
+      "new_domain": "combinatorics"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-108",
+      "old_domain": null,
+      "new_domain": "combinatorics"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-109",
+      "old_domain": null,
+      "new_domain": "probability"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-110",
+      "old_domain": null,
+      "new_domain": "probability"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-111",
+      "old_domain": null,
+      "new_domain": "probability"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-112",
+      "old_domain": null,
+      "new_domain": "probability"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-113",
+      "old_domain": null,
+      "new_domain": "probability"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-114",
+      "old_domain": null,
+      "new_domain": "statistics"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-115",
+      "old_domain": null,
+      "new_domain": "statistics"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-116",
+      "old_domain": null,
+      "new_domain": "statistics"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-117",
+      "old_domain": null,
+      "new_domain": "statistics"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-118",
+      "old_domain": null,
+      "new_domain": "statistics"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-119",
+      "old_domain": null,
+      "new_domain": "modeling"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-120",
+      "old_domain": null,
+      "new_domain": "modeling"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-121",
+      "old_domain": null,
+      "new_domain": "modeling"
+    },
+    {
+      "path": "data/topics/senior/supplement.jsonl",
+      "id": "SUP-SEN-122",
+      "old_domain": null,
+      "new_domain": "modeling"
+    }
+  ]
+}
