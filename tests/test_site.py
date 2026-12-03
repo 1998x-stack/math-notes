@@ -27,6 +27,9 @@ class TestLibrary(unittest.TestCase):
         self.assertEqual(len(list((SITE/"units").glob("*/index.html"))),len({key(r) for r in self.rows}))
         for path in ["index.html","catalog/index.html","dashboard/index.html","examples/index.html","404.html"]:
             self.assertTrue((SITE/path).is_file(),path)
+        for d,g in {(r["domain"],group(r)) for r in self.rows}:
+            self.assertTrue((SITE/"domains"/d/g/"index.html").is_file(),(d,g))
+        self.assertEqual(self.stats["domain_grade_groups"],len({(r["domain"],group(r)) for r in self.rows}))
         for r in self.rows:
             p=SITE/"topics"/r["id"]/"index.html"
             self.assertTrue(p.is_file())

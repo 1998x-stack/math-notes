@@ -21,6 +21,13 @@ def route_topic(r): return "topics/"+r["id"]+"/index.html"
 def route_grade(g): return "grades/"+g+"/index.html"
 def route_unit(k): return "units/"+unit_id(k)+"/index.html"
 def route_domain(d): return "domains/"+d+"/index.html"
+def route_domain_grade(d,g): return "domains/"+d+"/"+g+"/index.html"
+def group_title(g,rr):
+    track=g.split("/")[-1]
+    if track=="olympiad":return "小学奥数"
+    if track=="a-level":return "A-Level P1"
+    if track=="exploration":return STAGES[rr[0]["stage"]]+" · 独立探索"
+    return grade(rr[0])
 def relative(page,target): return os.path.relpath(target,Path(page).parent.as_posix()).replace(os.sep,"/")
 def link(page,target,label,cls=""):
     return f'<a class="{esc(cls)}" href="{esc(relative(page,target))}">{esc(label)}</a>'
@@ -106,7 +113,7 @@ def progress(done,total):
 def item(page,r,pub):
     state="已发布" if r["id"] in pub else "待创作"
     search=" ".join([r["id"],r["title"],r.get("title_en") or "",r["unit"],grade(r),DOMAINS[r["domain"]],*r["aliases"],*r["related_terms"]])
-    return f'<article class="topic-row" data-topic data-search="{esc(search.lower())}" data-stage="{esc(r["stage"])}" data-domain="{esc(r["domain"])}" data-status="{esc("published" if r["id"] in pub else "pending")}"><div><span class="overline">{esc(grade(r))} · {esc(DOMAINS[r["domain"]])}</span><h3>{link(page,route_topic(r),r["title"])}</h3><p>{esc(r["unit"])} · <code>{esc(r["id"])}</code></p></div><span class="status {"ready" if r["id"] in pub else ""}">{state}</span></article>'
+    return f'<article class="topic-row" data-topic data-search="{esc(search.lower())}" data-stage="{esc(r["stage"])}" data-grade="{esc(group(r))}" data-domain="{esc(r["domain"])}" data-status="{esc("published" if r["id"] in pub else "pending")}"><div><span class="overline">{esc(grade(r))} · {esc(DOMAINS[r["domain"]])}</span><h3>{link(page,route_topic(r),r["title"])}</h3><p>{esc(r["unit"])} · <code>{esc(r["id"])}</code></p></div><span class="status {"ready" if r["id"] in pub else ""}">{state}</span></article>'
 def topic_list(page,rows,pub):
     return '<div class="topic-list">'+''.join(item(page,r,pub) for r in rows)+'</div>'
 def group_card(page,target,title,sub,rr,pub):
@@ -126,9 +133,9 @@ def table_rows(page, groups, routes, pub):
         d=sum(r["id"] in pub for r in rr);n=len(rr)
         lines.append(f'<tr><th scope="row">{link(page,routes[name],name)}</th><td>{n}</td><td>{d}</td><td>{n-d}</td><td><div class="table-progress">{progress(d,n)}<span>{pct(d,n)}%</span></div></td></tr>')
     return '<div class="table-scroll"><table><thead><tr><th>分类</th><th>知识点</th><th>已发布</th><th>待创作</th><th>覆盖率</th></tr></thead><tbody>'+''.join(lines)+'</tbody></table></div>'
-def filter_ui():
+def filter_ui(grades):
     def options(items):return ''.join(f'<option value="{esc(k)}">{esc(v)}</option>' for k,v in items.items())
-    return '<form class="filters" id="filters"><label>搜索<input id="q" type="search" placeholder="标题 / 关键词 / ID" autocomplete="off"></label><label>学段<select id="stage"><option value="">全部</option>'+options(STAGES)+'</select></label><label>领域<select id="domain"><option value="">全部</option>'+options(DOMAINS)+'</select></label><label>笔记状态<select id="status"><option value="">全部</option><option value="published">已发布</option><option value="pending">待创作</option></select></label><button type="reset" class="secondary">重置</button></form><p class="muted" id="match-count" aria-live="polite"></p><noscript>搜索与筛选需要 JavaScript；所有知识点仍可浏览。</noscript>'
+    return '<form class="filters" id="filters"><label>搜索<input id="q" type="search" placeholder="标题 / 关键词 / ID" autocomplete="off"></label><label>学段<select id="stage"><option value="">全部</option>'+options(STAGES)+'</select></label><label>年级 / 体系<select id="grade"><option value="">全部</option>'+options({g:STAGES[rr[0]["stage"]]+" / "+group_title(g,rr) for g,rr in grades.items()})+'</select></label><label>领域<select id="domain"><option value="">全部</option>'+options(DOMAINS)+'</select></label><label>笔记状态<select id="status"><option value="">全部</option><option value="published">已发布</option><option value="pending">待创作</option></select></label><button type="reset" class="secondary">重置</button></form><p class="muted" id="match-count" aria-live="polite"></p><noscript>搜索与筛选需要 JavaScript；所有知识点仍可浏览。</noscript>'
 def main():
     parser=argparse.ArgumentParser();parser.add_argument("--out",type=Path,default=ROOT/"_site");a=parser.parse_args()
     out=a.out.resolve()
@@ -147,26 +154,40 @@ def main():
     stats='<div class="metrics">'+metric("知识点",len(rows),"来源已归档")+metric("已发布知识点",done,f"{pct(done,len(rows))}% 覆盖")+metric("笔记版本",variant_count,"语言 / 平台独立")+metric("可下载图片",images,"不含示例")+'</div>'
     stage_cards=''.join(group_card(home,"stages/"+s+"/index.html",STAGES[s],"学段 / "+s,stages[s],pub) for s in STAGES if s in stages)
     domain_cards=''.join(group_card(home,route_domain(d),DOMAINS[d],"数学领域",domains[d],pub) for d in DOMAINS if d in domains)
-    grade_cards=''.join(group_card(home,route_grade(g),grade(rr[0]),STAGES[rr[0]["stage"]]+" / "+g,rr,pub) for g,rr in grades.items())
+    grade_cards=''.join(group_card(home,route_grade(g),group_title(g,rr),STAGES[rr[0]["stage"]]+" / "+g,rr,pub) for g,rr in grades.items())
     example_section='<section class="section"><div class="section-head"><div><p class="eyebrow">DESIGN SYSTEM</p><h2>笔记设计与下载示例</h2><p>复用现有 Skill 的四套作品；不表示对应知识点已经发布。</p></div>'+link(home,"examples/index.html","全部示例 →","secondary")+'</div><div class="preview-grid">'+''.join(f'<a href="{esc(relative(home,"examples/index.html"))}" class="preview"><img loading="lazy" src="{esc(relative(home,x["route"]+"/"+x["files"][0]))}" width="{x["width"]}" height="{x["height"]}" alt="{esc(x["title"])}"><span>{esc(x["title"])}</span></a>' for x in examples)+'</div></section>'
     body=hero+stats+'<section class="section"><div class="section-head"><div><p class="eyebrow">01 / LEARN BY STAGE</p><h2>按学段学习</h2></div></div><div class="grid four">'+stage_cards+'</div></section><section class="section"><div class="section-head"><div><p class="eyebrow">02 / KNOWLEDGE DOMAINS</p><h2>按数学领域探索</h2></div></div><div class="grid four">'+domain_cards+'</div></section><section class="section"><div class="section-head"><div><p class="eyebrow">03 / CURRICULUM</p><h2>年级与课程体系</h2><p>小学、初中六年级保留原仓库的独立编排。</p></div></div><div class="grid four">'+grade_cards+'</div></section>'+example_section
     write(out,home,"首页","按年级与领域探索数学知识点",body,"home")
     page="catalog/index.html"
-    write(out,page,"知识库","搜索全部知识点",head("CATALOG",f"知识库 / {len(rows)} 个知识点","按标题、关联词、领域、学段及发布状态筛选。知识点描述为原始来源，尚需数学审核。")+filter_ui()+topic_list(page,rows,pub),"catalog",breadcrumb(page,[("知识库",None)]))
+    write(out,page,"知识库","搜索全部知识点",head("CATALOG",f"知识库 / {len(rows)} 个知识点","按标题、关联词、领域、学段及发布状态筛选。知识点描述为原始来源，尚需数学审核。")+filter_ui(grades)+topic_list(page,rows,pub),"catalog",breadcrumb(page,[("知识库",None)]))
     for s,rr in stages.items():
         page="stages/"+s+"/index.html"
-        cards=''.join(group_card(page,route_grade(g),grade(grows[0]),g,grows,pub) for g,grows in grades.items() if grows[0]["stage"]==s)
+        cards=''.join(group_card(page,route_grade(g),group_title(g,grows),g,grows,pub) for g,grows in grades.items() if grows[0]["stage"]==s)
         write(out,page,STAGES[s],STAGES[s]+"课程",head("LEARNING PATH",STAGES[s],f"{len(rr)} 个知识点 · 选择年级或拓展体系。")+'<div class="grid three">'+cards+'</div>',"catalog",breadcrumb(page,[(STAGES[s],None)]))
     for g,rr in grades.items():
         page=route_grade(g); cards=''.join(group_card(page,route_unit(k),k[3],f"{k[1] or '专题'} / {k[2] or '拓展'}",v,pub) for k,v in units.items() if k[0]==g)
-        write(out,page,grade(rr[0]),"按教材专题浏览",head("CURRICULUM / "+g,grade(rr[0]),f'{len(rr)} 个知识点 · 从章节进入专题，再进入独立知识点。')+'<div class="grid three">'+cards+'</div>',"catalog",breadcrumb(page,[(STAGES[rr[0]["stage"]],"stages/"+rr[0]["stage"]+"/index.html"),(grade(rr[0]),None)]))
+        write(out,page,group_title(g,rr),"按教材专题浏览",head("CURRICULUM / "+g,group_title(g,rr),f'{len(rr)} 个知识点 · 从章节进入专题，再进入独立知识点。')+'<div class="grid three">'+cards+'</div>',"catalog",breadcrumb(page,[(STAGES[rr[0]["stage"]],"stages/"+rr[0]["stage"]+"/index.html"),(group_title(g,rr),None)]))
     for d,rr in domains.items():
         page=route_domain(d)
-        cards=''.join(group_card(page,route_grade(g),grade(v[0]),STAGES[v[0]["stage"]], [r for r in v if r["domain"]==d],pub) for g,v in grades.items() if any(r["domain"]==d for r in v))
+        cards=''.join(group_card(page,route_domain_grade(d,g),group_title(g,v),STAGES[v[0]["stage"]], [r for r in v if r["domain"]==d],pub) for g,v in grades.items() if any(r["domain"]==d for r in v))
         grouped=defaultdict(list)
         for r in rr:grouped[key(r)].append(r)
         unitcards=''.join(group_card(page,route_unit(k),k[3],grade(v[0]),v,pub) for k,v in grouped.items())
         write(out,page,DOMAINS[d],"跨年级领域知识点",head("MATHEMATICAL DOMAIN / "+d,DOMAINS[d],f"{len(rr)} 个知识点 · 领域分类为初始建议，后续可持续校正。")+'<div class="grid three">'+cards+'</div><section class="section"><h2>相关专题</h2><div class="grid three">'+unitcards+'</div></section><section class="section"><h2>知识点清单</h2>'+topic_list(page,rr,pub)+'</section>',"catalog",breadcrumb(page,[(DOMAINS[d],None)]))
+    for d,rr in domains.items():
+        for g,v in grades.items():
+            scoped=[r for r in v if r["domain"]==d]
+            if not scoped:continue
+            page=route_domain_grade(d,g)
+            label=DOMAINS[d]+" · "+group_title(g,v)
+            grouped=defaultdict(list)
+            for r in scoped:grouped[key(r)].append(r)
+            blocks=[]
+            for k,items in grouped.items():
+                blocks.append('<section class="section"><div class="section-head"><div><p class="eyebrow">TOPIC / '+esc(g)+'</p><h2>'+link(page,route_unit(k),k[3])+'</h2><p>本领域 '+str(len(items))+' 个知识点 · 点击专题名称查看完整课程专题</p></div></div>'+topic_list(page,items,pub)+'</section>')
+            n=sum(r["id"] in pub for r in scoped)
+            stats='<div class="metrics compact">'+metric("本领域知识点",len(scoped))+metric("已发布",n)+metric("待创作",len(scoped)-n)+'</div>'
+            write(out,page,label,label+"知识路线",head("DOMAIN × CURRICULUM",label,"仅展示该领域在此年级或课程体系下的知识点，按原专题分组。")+stats+progress(n,len(scoped))+''.join(blocks),"catalog",breadcrumb(page,[(DOMAINS[d],route_domain(d)),(group_title(g,v),None)]))
     for k,rr in units.items():
         page=route_unit(k);g=k[0];r=rr[0];d=sum(x["id"] in pub for x in rr)
         cards='<div class="metrics compact">'+metric("知识点",len(rr))+metric("已发布",d)+metric("待创作",len(rr)-d)+'</div>'
@@ -190,7 +211,7 @@ def main():
     page="dashboard/index.html"
     stage_names={STAGES[s]:rr for s,rr in stages.items()};stage_routes={STAGES[s]:"stages/"+s+"/index.html" for s in stages}
     domain_names={DOMAINS[d]:rr for d,rr in domains.items()};domain_routes={DOMAINS[d]:route_domain(d) for d in domains}
-    grade_names={STAGES[rr[0]["stage"]]+" / "+grade(rr[0])+" ("+g.split("/")[-1]+")":rr for g,rr in grades.items()};grade_routes={STAGES[rr[0]["stage"]]+" / "+grade(rr[0])+" ("+g.split("/")[-1]+")":route_grade(g) for g,rr in grades.items()}
+    grade_names={STAGES[rr[0]["stage"]]+" / "+group_title(g,rr)+" ("+g.split("/")[-1]+")":rr for g,rr in grades.items()};grade_routes={STAGES[rr[0]["stage"]]+" / "+group_title(g,rr)+" ("+g.split("/")[-1]+")":route_grade(g) for g,rr in grades.items()}
     edge_count=sum(len(r["prerequisite_ids"]) for r in rows);candidate_count=sum(len(r["prerequisite_candidates"]) for r in rows)
     metrics='<div class="metrics">'+metric("总知识点",len(rows))+metric("知识点覆盖率",str(pct(done,len(rows)))+"%",f"{done} / {len(rows)}")+metric("已发布版本",variant_count)+metric("已发布 PNG",images)+metric("草稿版本",work["draft"])+metric("审核中版本",work["reviewing"])+metric("无详细描述",sum(not r["description"] for r in rows))+metric("前置候选",candidate_count,f"另有 {edge_count} 条明确录入关系")+'</div>'
     body=head("PRODUCTION DASHBOARD","建设仪表盘","基于实际仓库数据与通过校验的发布清单生成；不收集访问量或下载量，也不把示例计入生产进度。")+metrics+'<section class="section"><h2>学段完成率</h2>'+table_rows(page,stage_names,stage_routes,pub)+'</section><section class="section"><h2>领域分布与完成率</h2>'+table_rows(page,domain_names,domain_routes,pub)+'</section><section class="section"><h2>年级与课程体系</h2>'+table_rows(page,grade_names,grade_routes,pub)+'</section><section class="section"><h2>数据出口</h2><p>CSV 与 JSONL 为知识点数据，不包含图片。</p><div class="actions">'+link(page,"data/knowledge_points.jsonl","全部 JSONL","button")+link(page,"data/knowledge_points.csv","全部 CSV","secondary")+link(page,"data/stats.json","机器可读统计","secondary")+'</div></section>'
@@ -204,7 +225,7 @@ def main():
     shutil.copytree(DATA/"views",data/"views")
     shutil.copytree(DATA/"topics",data/"by-grade-jsonl")
     shutil.copyfile(DATA/"taxonomy.json",data/"taxonomy.json")
-    stats={"topics":len(rows),"published_topics":done,"published_variants":variant_count,"published_images":images,"draft_variants":work["draft"],"reviewing_variants":work["reviewing"],"demo_decks":len(examples),"demo_images":sum(len(x["files"]) for x in examples),"units":len(units),"domains":len(domains),"grade_groups":len(grades),"dependency_edges":edge_count,"prerequisite_candidates":candidate_count,"by_stage":{s:{"total":len(rr),"published":sum(r["id"] in pub for r in rr)} for s,rr in stages.items()},"by_domain":{d:{"total":len(rr),"published":sum(r["id"] in pub for r in rr)} for d,rr in domains.items()}}
+    stats={"topics":len(rows),"published_topics":done,"published_variants":variant_count,"published_images":images,"draft_variants":work["draft"],"reviewing_variants":work["reviewing"],"demo_decks":len(examples),"demo_images":sum(len(x["files"]) for x in examples),"units":len(units),"domains":len(domains),"grade_groups":len(grades),"domain_grade_groups":len({(r["domain"],group(r)) for r in rows}),"dependency_edges":edge_count,"prerequisite_candidates":candidate_count,"by_stage":{s:{"total":len(rr),"published":sum(r["id"] in pub for r in rr)} for s,rr in stages.items()},"by_domain":{d:{"total":len(rr),"published":sum(r["id"] in pub for r in rr)} for d,rr in domains.items()}}
     (data/"stats.json").write_text(json.dumps(stats,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     write(out,"404.html","页面未找到","返回数学知识库",head("404","这个页面还没有找到","请回到知识库，按标题或知识点 ID 搜索。")+link("404.html","catalog/index.html","返回知识库","button"))
     print(json.dumps(stats,ensure_ascii=False))

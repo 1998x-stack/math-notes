@@ -25,7 +25,7 @@ try:
             ctx=browser.new_context(viewport=viewport,accept_downloads=True);p=ctx.new_page()
             errors=[]
             p.on("pageerror",lambda err:errors.append(str(err)))
-            for path,name in [("","home"),("catalog/index.html","catalog"),("dashboard/index.html","dashboard"),("topics/JUN-G07-S2-C14-003B/index.html","topic"),("domains/plane_geometry/index.html","domain"),("grades/primary/g01/index.html","grade"),("examples/index.html","examples")]:
+            for path,name in [("","home"),("catalog/index.html","catalog"),("dashboard/index.html","dashboard"),("topics/JUN-G07-S2-C14-003B/index.html","topic"),("domains/plane_geometry/index.html","domain"),("domains/plane_geometry/junior/g07/index.html","domain-grade"),("grades/primary/g01/index.html","grade"),("examples/index.html","examples")]:
                 response=p.goto(base+path,wait_until="domcontentloaded")
                 assert response and response.ok,(path,response)
                 assert p.locator("h1").count()==1,path
@@ -34,6 +34,8 @@ try:
                 assert overflow["scroll"] <= overflow["width"] + 1,(label,path,overflow)
                 if name=="catalog":
                     p.locator("#q").fill("PRI-G01-S1-C01-001")
+                    assert p.locator("[data-topic]:visible").count()==1
+                    p.locator("#grade").select_option("primary/g01")
                     assert p.locator("[data-topic]:visible").count()==1
                     p.locator("#status").select_option("published")
                     # Exact ID result may be published in future; status filter must match the data attribute.
