@@ -5,6 +5,7 @@ from .core import HERE,STATE,ROOT,SKILL,config,plan,guard_dest,edition_packets,r
 from . import queue_db as db
 from .pi_runtime import Pi
 from .workflow import execute
+from .git_journal import Journal
 
 @contextlib.contextmanager
 def controller_lock():
@@ -47,6 +48,12 @@ def doctor(c,models):
     import catalog
     rows=catalog.load()
     catalog.views(rows)
+    # main adds the authoritative JSON Schema 2020-12 / format check.
+    from jsonschema import Draft202012Validator, FormatChecker
+    schema=read(ROOT/"schemas/topic.schema.json")
+    Draft202012Validator.check_schema(schema)
+    validator=Draft202012Validator(schema,format_checker=FormatChecker())
+    for row in rows: validator.validate(row)
     for p in plan(c):
         for e in edition_packets(p): guard_dest(e)
     # Browser smoke: launch real Chromium, no generation or repo writes.
@@ -102,8 +109,10 @@ def main(argv=None):
             print(json.dumps({"topics":len(packets),"editions":6*len(packets),"jobs":[{"key":p["key"],"editions":p["editions"],"fingerprint":p["fingerprint"]} for p in packets]},ensure_ascii=False,indent=2))
             return 0
         with controller_lock():
+            journal=Journal(); journal.prepare()
             pi=doctor(c,a.models)
             pi.cleanup_orphans()
+            pi.journal=journal
             with contextlib.closing(db.connect()) as conn:
                 db.enqueue(conn,packets); db.recover(conn)
             allowed={p["key"] for p in packets}

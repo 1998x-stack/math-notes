@@ -181,6 +181,7 @@ def execute(conn,packet,c,pi):
         for e in editions: check_assets(ready/e["variant"])
         update(conn,key,"PROMOTING")
         promote_bundle(packet,ready)
+        if getattr(pi,"journal",None): pi.journal.finalize(packet,read(seal))
         return "VERIFIED" if c["visual"]=="agent" else "MANUAL_REVIEW"
     # Protect all six slots before generation. Only sealed promotion may resume writes.
     for e in editions:
@@ -192,7 +193,7 @@ def execute(conn,packet,c,pi):
         if candidate is None:
             update(conn,key,"REPAIRING" if state["round"] else "GENERATING")
             candidate=pi.call("generate",{"task":packet,"previous":state.get("previous"),
-                                          "feedback":state.get("feedback")},work/"logs")
+                                          "feedback":state.get("feedback"),"repair_round":state["round"]},work/"logs")
             if "blocked" in candidate: raise Blocked(str(candidate["blocked"])[:2000])
             state["candidate"]=candidate; atomic_json(cp,state)
         update(conn,key,"RENDERING")
@@ -257,6 +258,7 @@ def execute(conn,packet,c,pi):
                     atomic_json(seal,sealed_inventory(packet,ready))
                     update(conn,key,"PROMOTING")
                     promote_bundle(packet,ready)
+                    if getattr(pi,"journal",None): pi.journal.finalize(packet,read(seal))
                     return "VERIFIED" if c["visual"]=="agent" else "MANUAL_REVIEW"
         state={"round":state["round"]+1,"candidate":None,"previous":candidate,"feedback":feedback}
         atomic_json(cp,state)

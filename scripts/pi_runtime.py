@@ -1,5 +1,6 @@
 """Pi process adapter. No repo mount, no shell/tool execution by the model."""
 import json, os, re, shutil, subprocess, tempfile, uuid, time, hashlib
+from datetime import datetime, timezone
 from pathlib import Path
 from .core import HERE, SKILL, STATE, ROOT, Blocked, Retryable, UnsafeRuntime, digest
 
@@ -47,6 +48,7 @@ class Pi:
         self.flags=list(FLAGS)
         self.image=self.c["image"]
         self.identity=None
+        self.journal=None
 
     def validate_models(self):
         from .core import read
@@ -80,6 +82,42 @@ class Pi:
         return cmd+[self.image]
 
     def call(self, role, payload, logdir, images=()):
+        """One durable Git receipt for each finished Pi invocation (including failures)."""
+        if self.journal is None: raise UnsafeRuntime("Git journal required before Pi invocation")
+        self.journal.before_call()
+        task=payload["task"]; call_id=uuid.uuid4().hex
+        event={"schema_version":1,"topic_id":task["topic_id"],"fingerprint":task["fingerprint"],
+               "call_id":call_id,"role":role,"model":self.c["model"],"thinking":self.c["thinking"],
+               "input_sha256":digest(payload),"image_sha256":[hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in images]}
+        if role=="review_visual": event.update(edition=payload["edition"],page=payload["page"])
+        if role=="generate": event["repair_round"]=payload.get("repair_round",0)
+        try:
+            result=self._call(role,payload,logdir,images)
+        except Exception as e:
+            event.update(outcome="error",error_type=type(e).__name__,completed_at=datetime.now(timezone.utc).isoformat())
+            self.journal.record(event)
+            raise
+        event.update(outcome="completed",output_sha256=digest(result),completed_at=datetime.now(timezone.utc).isoformat())
+        # Only schema-validated deck content or validated structured review data is tracked.
+        # No raw JSONL, model reasoning, prompts, credentials or provider stderr.
+        try:
+            if role=="generate":
+                from .bundle import validate_bundle
+                validate_bundle(result,task)
+            else:
+                from .workflow import check_review
+                count=len(payload["bundle"]["zh-CN"]["cards"]) if role=="review_math" else 30
+                check_review(result,count)
+                allowed={"verdict","issues","evidence","checked_languages","checked_pages","edition","seen_pages","cross_edition_consistency"}
+                result_for_commit={k:v for k,v in result.items() if k in allowed}
+            if len(json.dumps(result,ensure_ascii=False).encode())<=512*1024:
+                event["result"]=result if role=="generate" else result_for_commit
+        except Exception:
+            event["result_status"]="not_schema_validated_or_blocked"
+        self.journal.record(event)
+        return result
+
+    def _call(self, role, payload, logdir, images=()):
         from .core import atomic_json
         logdir.mkdir(parents=True,exist_ok=True)
         name="mathnotes-"+uuid.uuid4().hex

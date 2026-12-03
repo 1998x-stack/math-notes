@@ -58,7 +58,7 @@ def skill_digest():
     for folder in ("references","assets","scripts"):
         paths += [p for p in (SKILL/folder).rglob("*") if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc"]
     paths += list((HERE/"prompts").glob("*.md")) + list(HERE.glob("*.py"))
-    paths += [ROOT/"AGENTS.md", ROOT/"schemas/publication.schema.json", ROOT/"tools/catalog.py"]
+    paths += [ROOT/"AGENTS.md", ROOT/"schemas/publication.schema.json", ROOT/"schemas/topic.schema.json", ROOT/"tools/catalog.py"]
     return digest([(str(p.relative_to(ROOT)),sha(p)) for p in sorted(paths)])
 
 def plan(c, topic=None, stage=None):

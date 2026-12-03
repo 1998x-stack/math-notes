@@ -1,6 +1,6 @@
 # Pi Agent Loop · 一知识点六版本自动生产（v2）
 
-**任务单位是 topic_id，不是语言或平台。** 使用仓库实际 `.pi/skills/math-note-design/SKILL.md`。850 个知识点时计划 850 个任务 / 5100 个版本；实际数量以 catalog 为准。每次一个独立 Pi Generator 会话返回 `{"zh-CN": deck, "en": deck}`；两个 deck 使用同一教学设计和相同数学内容。Python 根据语言和 platform 字段确定性派生六个版本。所有平台使用原 Skill profiles 注脚，不额外编造内容、主题或页脚。网站仍可保留默认中文/小红书。禁止拆分为单平台独立创作。
+**任务单位是 topic_id，不是语言或平台。** 使用仓库实际 `.pi/skills/math-note-design/SKILL.md`。当前 main 规划 852 个知识点 / 5112 个版本；实际数量以 catalog 为准。每次一个独立 Pi Generator 会话返回 `{"zh-CN": deck, "en": deck}`；两个 deck 使用同一教学设计和相同数学内容。Python 根据语言和 platform 字段确定性派生六个版本。所有平台使用原 Skill profiles 注脚，不额外编造内容、主题或页脚。网站仍可保留默认中文/小红书。禁止拆分为单平台独立创作。
 
 ## 安装及预检（Linux/macOS/WSL；Python 3.11+、Docker、Chromium）
 
@@ -40,7 +40,7 @@ python -m scripts.cli verify --all
 2. bundle.py 逐项检查结构和 MathML 树，严格相同语言平台只改 platform。脚本使用 Skill communication.py/build.py/export.py 真正导出六套 PNG。另比较同语言三平台的实际 HTML，除 footer 与 data-platform 标识外必须一致。现有 Skill 可能对中英文应用不同字体/换行；目标是同一视觉系统，而不是不同语言像素完全相同。若排版溢出，修复双语 bundle，不私自改 renderer。
 3. 独立数学 Agent 同时审核双语语义、例题/答案/定义域/边界/图形/来源，覆盖所有卡片；独立视觉 Agent 对六版本每页实际 PNG + 360px 缩略图审核，每次核验 edition/page。首个版本的每页审核附加真实六版同页缩略图矩阵，要求跨版本视觉一致性确认（不额外启动 Agent）；全量视觉成本较高；缓存按输入和图片哈希复用。人工终审仍必要。模型不支持图像时可用 visual:manual，明确标记 MANUAL_REVIEW，禁止宣称完成视觉审核。
 4. 每轮失败反馈给 Generator，修复须返回完整双语 bundle；默认最多 3 次修复、2 次基础设施重试。无法证明数学结论或需要新 SVG 时 BLOCKED；由独立维护任务修 Skill，不在生成中修改。
-5. 所有六版本真实资产、审核证据、publication schema 均完成后统一 seal。六槽位在任何写入前预检；所有普通产物写完后才写六份 publication.json，逐文件独占原子创建，绝不覆盖。跨六个目录无法保证事务式同时可见；崩溃时只允许依据 seal 哈希恢复。所有 publication 状态 reviewing、review.math/visual pending，机器 VERIFIED 不等于人工出版。绝不自动发布、推送、合并或社媒上传。
+5. 所有六版本真实资产、审核证据、publication schema 均完成后统一 seal。六槽位在任何写入前预检；所有普通产物写完后才写六份 publication.json，逐文件独占原子创建，绝不覆盖。跨六个目录无法保证事务式同时可见；崩溃时只允许依据 seal 哈希恢复。所有 publication 状态 reviewing、review.math/visual pending，机器 VERIFIED 不等于人工出版。绝不自动发布、推送、合并或社媒上传；只在本地当前 Git 分支生成明确范围的 commits。
 
 ## 恢复与已有内容保护
 
@@ -70,3 +70,9 @@ python -m unittest discover -s tests -v
 ```
 
 详见 REVIEW.md 逐文件审查、测试与已知限制。
+
+## 每次 Agent 完成后的本地 Git commit（必需）
+
+建议先从 main 创建生产分支：`git switch -c production/math-notes`。请设置 Git user.name/user.email，确保没有已有暂存变更。运行器将本地队列绑定当前分支；运行过程中不要切分支、手工 git add/commit 或编辑成品。每个实际 Pi 调用（初次生成、修复、数学审核、逐页视觉审核，包括失败退出）都先将独立审计 JSON 写入 `scripts/audit/<topic>/<fingerprint>/<call-id>.json` 并立即 commit，再推进流水线。记录角色、模型、thinking、输入/输出摘要、页码、结果；只保存通过结构校验且大小受限的教学 JSON 或审核结果，不提交 raw JSONL、thinking、prompt、凭据或 stderr。校验失败的输出仅保留摘要/状态。缓存命中不重复发起 Pi，也不产生虚假 Agent commit。六版本通过整体 gate 后，另外提交全部实际 JSON/HTML/PNG/审核文件，不包含其它任务或用户文件。所有 commit 均为本地，绝不自动 push。Git 提交使用串行锁、明确路径白名单、独立 durable pending/outbox 和 HEAD/index 内容校验；禁止 git add .、reset、force 或 amend。Git hooks 为确保隔离而在运行器 Git 命令中禁用，已有 Git 签名配置仍生效。若 Git 失败停止继续调用，重跑在相同分支恢复 pending commit；不要手动删除 outbox 或 reset。进程被强制终止在模型返回与持久 outbox 之间的极短窗口时，可能需重新调用该 Agent；不宣称与远程 API 存在原子事务。旧 v2 已完成且未提交的任务不会自动迁移，须人工检查。审计记录会增加仓库大小，逐页审核的 commit 数随卡片数增加。
+
+main 新增 topic Schema 校验；doctor 已适配，原网站仅把 published 作为可下载内容，自动审核后仍为 reviewing。

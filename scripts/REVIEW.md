@@ -42,3 +42,9 @@
 | cli.py | 9843131fbd2d283a45c3beaa5518d8f2513bf44c |
 
 未使用用户真实 API key，未生成正式笔记，未修改 notes/data/Skill。fixture 测试中的图片、审核和清单均明确为模拟测试资产，不可用于正式发布。
+
+## Git commit 扩展与 main 适配
+
+- `git_journal.py`：本地独立审计事件、串行 commit、白名单、HEAD/暂存区哈希、durable outbox/pending、错误停止；逐调用记录 + 六版本成品 commit。禁止全局 add/reset/push。运行器 Git hooks 禁用以避免副作用；签名配置保留。崩溃发生在远程调用返回和 outbox 持久化之间无法保证 exactly-once。
+- `pi_runtime.py`：每个实际完成调用先 commit 结构化审计证据，再返回；失败只保存错误类别，不保存 stderr。`workflow.py`：六版本安全入库后独立 commit，封存重跑幂等。`cli.py`：Git preflight、pending 恢复、绑定当前分支，适配 main 的 topic JSON Schema/URI 校验。`core.py`：topic schema 纳入指纹。
+- main 相对原知识库分支增加 13 个提交，更新了数据、AGENTS、站点和校验；catalog 接口、publication schema 和现有 Skill profiles 保持兼容。当前规划 852 条 / 5112 槽位，动态读取，不硬编码。此次只修改 scripts/。
