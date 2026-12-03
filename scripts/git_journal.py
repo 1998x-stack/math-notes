@@ -1,8 +1,12 @@
 """Serialized, crash-recoverable LOCAL Git commits; never push or publish."""
 from __future__ import annotations
-import hashlib, json, os, re, subprocess, threading
+import hashlib, json, os, re, subprocess, threading, time
 from pathlib import Path
 from .core import ROOT, STATE, UnsafeRuntime, atomic_json, read, sha, edition_packets, guard_dest
+
+def _lock_error(stderr):
+    text=stderr.decode(errors="replace") if isinstance(stderr,bytes) else str(stderr or "")
+    return "index.lock" in text and ("File exists" in text or "Unable to create" in text)
 
 class Journal:
     def __init__(self, root=ROOT, state=STATE):
@@ -10,17 +14,41 @@ class Journal:
         self.lock=threading.RLock()
         self.pending=self.state/"git-pending.json"
         self.poisoned=False
+        self.lock_retries=5
+        self.lock_delay=.2
         self.branch=self.git("symbolic-ref","--quiet","HEAD").decode().strip()
         if not self.branch.startswith("refs/heads/"): raise UnsafeRuntime("Git requires a named local branch")
 
     def git(self,*args,check=True):
+        delay=self.lock_delay
+        for attempt in range(self.lock_retries+1):
+            try:
+                p=subprocess.run(["git","-c","core.hooksPath=/dev/null","-C",str(self.root),*args],
+                                 stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=120)
+            except (OSError,subprocess.TimeoutExpired) as e: raise UnsafeRuntime("Git unavailable or timed out") from e
+            if p.returncode and _lock_error(p.stderr) and attempt<self.lock_retries:
+                # External Git may briefly hold index.lock. Wait and retry; never remove it.
+                time.sleep(delay); delay=min(delay*2,2); continue
+            if check and p.returncode:
+                raise UnsafeRuntime("Git "+args[0]+" failed: "+p.stderr.decode(errors="replace")[-1200:])
+            return p.stdout if check else p
+
+    def _rel(self,p):
+        """Canonical POSIX path under the checkout, preserving scope/symlink checks."""
+        raw=Path(p)
         try:
-            p=subprocess.run(["git","-c","core.hooksPath=/dev/null","-C",str(self.root),*args],
-                             stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=120)
-        except (OSError,subprocess.TimeoutExpired) as e: raise UnsafeRuntime("Git unavailable or timed out") from e
-        if check and p.returncode:
-            raise UnsafeRuntime("Git "+args[0]+" failed: "+p.stderr.decode(errors="replace")[-1200:])
-        return p.stdout if check else p
+            rel=raw.relative_to(self.root)
+            base=self.root
+        except ValueError:
+            resolved=raw.resolve(strict=False)
+            if not resolved.is_relative_to(self.root):
+                raise UnsafeRuntime("Git path outside checkout")
+            rel=resolved.relative_to(self.root); base=self.root
+        q=base
+        for part in rel.parts:
+            q=q/part
+            if q.is_symlink(): raise UnsafeRuntime("symlink in Git path")
+        return rel.as_posix()
 
     def check_branch(self):
         if self.git("symbolic-ref","--quiet","HEAD").decode().strip()!=self.branch:
@@ -38,8 +66,10 @@ class Journal:
         for q in (p,*p.parents):
             if q==self.root: break
             if q.is_symlink(): raise UnsafeRuntime("symlink in Git path")
-        if not p.is_file(): raise UnsafeRuntime("missing Git artifact "+rel)
-        return p
+        resolved=p.resolve(strict=False)
+        if not resolved.is_relative_to(self.root): raise UnsafeRuntime("Git path outside checkout")
+        if not resolved.is_file(): raise UnsafeRuntime("missing Git artifact "+rel)
+        return resolved
 
     def head_matches(self,files):
         for rel,digest in files.items():
@@ -147,8 +177,7 @@ class Journal:
             for ep in edition_packets(packet):
                 dest=guard_dest(ep)
                 for name,h in seal[ep["variant"]].items():
-                    p=dest/name
-                    rel=p.relative_to(self.root).as_posix()
+                    rel=self._rel(dest/name)
                     if sha(self.path(rel))!=h: raise UnsafeRuntime("final artifact differs from seal")
                     files[rel]=h
             return self.commit(files,f"notes({packet['topic_id']}): commit six reviewed editions")

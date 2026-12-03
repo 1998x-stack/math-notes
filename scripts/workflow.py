@@ -1,20 +1,76 @@
 """One topic, six editions, bounded bilingual generate/render/review/repair loop."""
 import json, re, shutil, subprocess, sys
 from pathlib import Path
-from .core import (ROOT,HERE,STATE,SKILL,Blocked,Retryable,read,sha,atomic_json,
+from .core import (ROOT,HERE,STATE,SKILL,Blocked,ContentFailure,InfraFailure,read,sha,atomic_json,
                    guard_dest,inventory,promote_bundle,assert_current,edition_packets,digest)
 from .queue_db import update
 from .bundle import derive, validate_bundle
 
+class RenderFailure(ValueError):
+    def __init__(self,message,details=None):
+        super().__init__(message)
+        self.details=details
+
+FIELD_HINTS=("eyebrow","lead","takeaway","cue","goal","question_id","answer_to","purpose","title","blocks","layout")
+MISSING_HINTS=(
+    (r"missing observable goal",["goal"]),
+    (r"first page must be an explicit cover/hook",["layout","purpose"]),
+    (r"cover requires audience/level context",["eyebrow","lead"]),
+    (r"explicit labelled takeaway/action required",["takeaway","cue"]),
+    (r"explicit page purpose required",["purpose"]),
+    (r"practice requires unique question_id",["question_id"]),
+    (r"answer must refer to a previous unanswered practice",["answer_to"]),
+    (r"practice must not identify itself as answer",["answer_to"]),
+    (r"question_id only for practice",["question_id"]),
+    (r"answer_to only for answer",["answer_to"]),
+)
+
+def parse_json_detail(text):
+    text=(text or "").strip()
+    if not text: return None
+    try: value=json.loads(text)
+    except (ValueError,TypeError): return None
+    return value if isinstance(value,dict) else None
+
 def run_tool(cmd,timeout):
     try:
         p=subprocess.run(cmd,cwd=SKILL,capture_output=True,text=True,encoding="utf-8",errors="replace",timeout=timeout,env={**__import__("os").environ,"PYTHONDONTWRITEBYTECODE":"1"})
-    except subprocess.TimeoutExpired as e: raise Retryable("Skill subprocess timeout") from e
+    except subprocess.TimeoutExpired as e: raise InfraFailure("Skill subprocess timeout") from e
     if p.returncode:
         detail=(p.stdout+"\n"+p.stderr)[-12000:]
-        if any(x in detail for x in ("ModuleNotFoundError","Executable doesn\x27t exist","TargetClosedError","BrowserType.launch","No space left on device")): raise Retryable("Skill runtime: "+detail)
-        raise ValueError(detail)
+        if any(x in detail for x in ("ModuleNotFoundError","Executable doesn\x27t exist","TargetClosedError","BrowserType.launch","No space left on device")):
+            raise InfraFailure("Skill runtime: "+detail)
+        structured=parse_json_detail(p.stdout) or parse_json_detail(p.stderr)
+        if structured is not None: raise RenderFailure("Skill tool returned structured failure",structured)
+        raise RenderFailure("Skill tool failed: "+detail)
     return p.stdout
+
+def _missing_fields(details):
+    found=set()
+    errors=details.get("errors") if isinstance(details,dict) else None
+    if not isinstance(errors,list): errors=[]
+    for message in errors:
+        if not isinstance(message,str): continue
+        for pattern,fields in MISSING_HINTS:
+            if re.search(pattern,message,re.I): found.update(fields)
+        for field in FIELD_HINTS:
+            if re.search(r"(?<![A-Za-z0-9_])"+re.escape(field)+r"(?![A-Za-z0-9_])",message,re.I): found.add(field)
+    return sorted(found)
+
+def feedback_from_exception(e,edition=None):
+    import jsonschema
+    if isinstance(e,RenderFailure):
+        feedback={"gate":"render","edition":edition,"details":e.details or {}, "error":str(e)[:2000]}
+        missing=_missing_fields(e.details or {})
+        if missing: feedback["missing_fields"]=missing
+        return feedback
+    if isinstance(e,jsonschema.ValidationError):
+        return {"gate":"schema","edition":edition,"path":list(e.absolute_path),"message":e.message,"validator":e.validator}
+    if isinstance(e,ContentFailure):
+        feedback={"gate":e.gate,"edition":edition,"error":str(e)[:2000]}
+        if e.usage: feedback["usage"]=e.usage
+        return feedback
+    return {"gate":"render_or_consistency","edition":edition,"error":str(e)[:4000]}
 
 def validate_deck(deck,packet):
     import jsonschema
@@ -58,19 +114,29 @@ def render(deck,packet,out,c):
     return check_assets(out)
 
 def check_review(r,pages,visual=False):
-    if not isinstance(r,dict): raise Retryable("review must be object")
-    if r.get("verdict") not in ("pass","needs_fix","blocked"): raise Retryable("malformed review verdict")
+    if not isinstance(r,dict): raise ContentFailure("review must be object")
+    if r.get("verdict") not in ("pass","needs_fix","blocked"): raise ContentFailure("malformed review verdict")
     issues=r.get("issues"); evidence=r.get("evidence")
     if not isinstance(issues,list) or not isinstance(evidence,list) or any(not isinstance(x,str) or not x.strip() for x in evidence):
-        raise Retryable("malformed review evidence")
+        raise ContentFailure("malformed review evidence")
     for x in issues:
         if not isinstance(x,dict) or type(x.get("page")) is not int or not 0<=x["page"]<=pages or x.get("severity") not in ("P0","P1") or not isinstance(x.get("message"),str) or not x["message"].strip():
-            raise Retryable("malformed review issue")
-    if r["verdict"]=="pass" and (issues or not evidence): raise Retryable("unsupported pass")
-    if r["verdict"]=="needs_fix" and not issues: raise Retryable("review needs_fix without actionable issues")
+            raise ContentFailure("malformed review issue")
+    if r["verdict"]=="pass" and (issues or not evidence): raise ContentFailure("unsupported pass")
+    if r["verdict"]=="needs_fix" and not issues: raise ContentFailure("review needs_fix without actionable issues")
     if visual and r["verdict"]=="pass" and r.get("seen_pages")!=list(range(1,pages+1)):
         raise Blocked("visual reviewer did not attest to every page")
     return r
+
+def bounded_content(call,attempts=2):
+    """Bound malformed reviewer output; never retry the same defect indefinitely."""
+    last=None
+    for n in range(attempts):
+        try: return call()
+        except ContentFailure as e:
+            last=e
+            if n+1>=attempts: raise Blocked("malformed model review output after bounded retries: "+str(e)[:500]) from e
+    raise Blocked("malformed model review output: "+str(last)[:500])
 
 def body_html_signature(out,deck):
     html=(out/"note.html").read_text(encoding="utf-8")
@@ -115,7 +181,7 @@ def math_review(pi,packet,bundle,work):
     r,cache=got if isinstance(got,tuple) else (got,None)
     check_review(r,count)
     if r["verdict"]=="pass" and (r.get("checked_languages")!=["zh-CN","en"] or r.get("checked_pages")!=list(range(1,count+1))):
-        raise Retryable("math reviewer did not attest to all pages and languages")
+        raise ContentFailure("math reviewer did not attest to all pages and languages")
     if cache: atomic_json(cache,r)
     return r
 
@@ -138,9 +204,9 @@ def review_visual(pi,packet,deck,pages,work,variant,comparison=None):
         r,cache=got if isinstance(got,tuple) else (got,None)
         r=check_review(r,len(pages))
         if r["verdict"]=="pass" and (r.get("seen_pages")!=[i] or r.get("edition")!=variant):
-            raise Retryable("visual reviewer missing edition/page "+variant+":"+str(i))
-        if comparison is not None and r["verdict"]=="pass" and r.get("cross_edition_consistency")!="pass": raise Retryable("missing cross-edition visual comparison for page "+str(i))
-        if any(x["page"] not in (0,i) for x in r["issues"]): raise Retryable("visual issue refers to another page")
+            raise ContentFailure("visual reviewer missing edition/page "+variant+":"+str(i))
+        if comparison is not None and r["verdict"]=="pass" and r.get("cross_edition_consistency")!="pass": raise ContentFailure("missing cross-edition visual comparison for page "+str(i))
+        if any(x["page"] not in (0,i) for x in r["issues"]): raise ContentFailure("visual issue refers to another page")
         if cache: atomic_json(cache,r)
         results.append(r)
         # Fail early on defects, repair both languages before more visual calls.
@@ -192,8 +258,15 @@ def execute(conn,packet,c,pi):
         candidate=state.get("candidate")
         if candidate is None:
             update(conn,key,"REPAIRING" if state["round"] else "GENERATING")
-            candidate=pi.call("generate",{"task":packet,"previous":state.get("previous"),
-                                          "feedback":state.get("feedback"),"repair_round":state["round"]},work/"logs")
+            try:
+                candidate=pi.call("generate",{"task":packet,"previous":state.get("previous"),
+                                              "feedback":state.get("feedback"),"repair_round":state["round"]},work/"logs")
+            except ContentFailure as e:
+                # Length/malformed content belongs in the bounded repair loop, not infra retry.
+                state={"round":state["round"]+1,"candidate":None,"previous":state.get("previous"),
+                       "feedback":feedback_from_exception(e)}
+                atomic_json(cp,state)
+                continue
             if "blocked" in candidate: raise Blocked(str(candidate["blocked"])[:2000])
             state["candidate"]=candidate; atomic_json(cp,state)
         update(conn,key,"RENDERING")
@@ -208,14 +281,14 @@ def execute(conn,packet,c,pi):
             active="cross-platform HTML"
             check_platform_bodies(packet,ready,decks)
         except (ValueError,KeyError,TypeError) as e:
-            feedback={"gate":"render_or_consistency","edition":active,"error":str(e)}
+            feedback=feedback_from_exception(e,active)
         except Exception as e:
             import jsonschema
-            if isinstance(e,jsonschema.ValidationError): feedback={"gate":"schema","edition":active,"error":e.message}
+            if isinstance(e,jsonschema.ValidationError): feedback=feedback_from_exception(e,active)
             else: raise
         else:
             update(conn,key,"REVIEWING")
-            math=math_review(pi,packet,candidate,work)
+            math=bounded_content(lambda:math_review(pi,packet,candidate,work))
             atomic_json(work/"math-review.json",math)
             if math["verdict"]=="blocked": raise Blocked("bilingual math reviewer blocked; see review JSON")
             if math["verdict"]=="needs_fix": feedback={"gate":"math","review":math}
@@ -226,7 +299,8 @@ def execute(conn,packet,c,pi):
                 comparison=[comparison_sheet(page_map,ordered,i,work) for i in range(1,len(candidate["zh-CN"]["cards"])+1)] if c["visual"]=="agent" else None
                 for e in editions:
                     v=e["variant"]
-                    visual=review_visual(pi,packet,decks[v],page_map[v],work,v,comparison if v==ordered[0] else None) if c["visual"]=="agent" else {"verdict":"pending","issues":[],"evidence":["NOT_RUN: human visual review required"]}
+                    visual=(bounded_content(lambda:review_visual(pi,packet,decks[v],page_map[v],work,v,comparison if v==ordered[0] else None))
+                            if c["visual"]=="agent" else {"verdict":"pending","issues":[],"evidence":["NOT_RUN: human visual review required"]})
                     visuals[v]=visual
                     atomic_json(work/"visual-reviews.json",visuals)
                     if visual["verdict"]=="blocked": raise Blocked("visual reviewer blocked "+v)

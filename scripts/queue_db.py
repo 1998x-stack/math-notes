@@ -2,6 +2,7 @@
 import sqlite3, time
 from .core import canonical, STATE
 DB=STATE/"jobs.sqlite3"
+DONE={"VERIFIED","MANUAL_REVIEW","REUSED"}
 
 def connect(path=DB):
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -15,13 +16,18 @@ def connect(path=DB):
     return c
 
 def enqueue(c, packets):
+    """Explicit replan helper only. Run paths must use sync.reconcile so completed
+    seals and unknown assets are verified even without --sync."""
     with c:
         offset=c.execute("SELECT COALESCE(MAX(position),-1)+1 FROM jobs").fetchone()[0]
         for n,p in enumerate(packets,offset):
             old=c.execute("SELECT fingerprint,status FROM jobs WHERE key=?",(p["key"],)).fetchone()
             if old:
+                # Completed/reused work is never regenerated merely because the runner
+                # or catalog fingerprint moved; sync verifies its seal separately.
+                if old["status"] in DONE: continue
                 if old["fingerprint"]!=p["fingerprint"]:
-                    raise ValueError("changed input for "+p["key"]+"; inspect/reset explicitly")
+                    raise ValueError("changed input for "+p["key"]+"; use run --sync or inspect/reset explicitly")
                 continue
             c.execute("INSERT INTO jobs VALUES(?,?,?,?,?,?,?,?)",(p["key"],canonical(p),p["fingerprint"],"PENDING",0,n,time.time(),None))
 
