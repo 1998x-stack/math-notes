@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S1-C05-002",
+  "fingerprint": "3e888780443871fd801ba59b2a9e4c0259f9aa977a7a8da9fcadca470126280b",
+  "call_id": "4f52a4b7639a4bcab9cfa70e63e9c415",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "4ceb536585df925932f8fcc09b1b2e639b9125766a19a857ddc08bd3e4fb792b",
+  "image_sha256": [],
+  "usage": {
+    "input": 25642,
+    "output": 16449,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15653,
+    "totalTokens": 42091
+  },
+  "outcome": "completed",
+  "output_sha256": "9d9ecc40f8181af0a4f3f4172785ad5a100e077d7f104f6ec4e3a47e68552c15",
+  "completed_at": "2026-12-03T22:38:20.382709+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Summary formula does not illustrate the stated row pattern. 9+2=11 and 8+3=11 are from different first-addend rows and have equal sums; they show 'one addend −1, the other +1, sum unchanged', not 'add 1 to an addend, sum +1'. The English also says 'add 1 to the sum', which is not the same as the sum increasing by 1. Correction: show 9+2=11 and 9+3=12 (or 8+3=11 and 8+4=12), state 'keep the other addend fixed', and write 'the sum increases by 1'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover pattern 'Add 1; the sum rises by 1' omits both the addend being changed and the condition that the other addend stays fixed. It is not mathematically equivalent to '加数加1，和也加1' for a Grade 1 reader. Correction: 'Keep one addend the same; add 1 to the other, and the sum goes up by 1.'"
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The selected topic/source description requires systematically organizing 20以内进位加法 and building the complete addition table. The deck only shows 9+2/3/4, 8+5, 7+6 and two summary facts; it never presents the organized table. Correction: add a compact complete 20以内进位加法表 (or at least the 9-, 8-, and 7-plus rows) and an explicit organizing rule, or narrow the title/goal; because the topic is fixed, add the table."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The answer page gives the correct answer and steps but no typical error/remediation, which the Skill's feedback gate expects. Correction: add a concise common slip and fix, e.g. '6=2+4 does not make ten with 7; use 6=3+3, then 7+3=10, 10+3=13' or 'remember to add the remaining 3'."
+      }
+    ],
+    "evidence": [
+      "p2: 9+2=11, 9+3=12, 9+4=13; with 9 fixed and the second addend increasing by 1, the sum increases by 1.",
+      "p3: 8+5 uses 5=2+3; 8+2=10; 10+3=13, so 8+5=13 is correct in both languages.",
+      "p4/p5: 7+6 uses 6=3+3; 7+3=10; 10+3=13; p4 formula contains '?' and p4 prose does not print 13; p5 correctly gives 13.",
+      "p6: 9+2=11 and 8+3=11 are true equations, but they are not a same-first-addend row; a row-pattern example would be 9+2=11 and 9+3=12.",
+      "p1/p6 English wording was compared with Chinese: 'Add 1' lacks an object, and 'add 1 to the sum' misstates the relationship as an operation on the sum rather than a consequence of increasing an addend.",
+      "No figures are present in either deck, so there is no SVG geometry to verify; Chinese and English have the same six pages, purposes and equations."
+    ]
+  }
+}
