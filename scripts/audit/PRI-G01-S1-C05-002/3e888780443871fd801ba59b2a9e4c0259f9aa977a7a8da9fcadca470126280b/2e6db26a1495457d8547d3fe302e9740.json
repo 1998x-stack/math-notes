@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S1-C05-002",
+  "fingerprint": "3e888780443871fd801ba59b2a9e4c0259f9aa977a7a8da9fcadca470126280b",
+  "call_id": "2e6db26a1495457d8547d3fe302e9740",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "206079e6e744205fa5d43b62dd920c3d441cd8f5550bcfa40f5c9c3a52810466",
+  "image_sha256": [],
+  "usage": {
+    "input": 25088,
+    "output": 18063,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17264,
+    "totalTokens": 43151
+  },
+  "outcome": "completed",
+  "output_sha256": "7122e674e54c475c2003292d7b89924dc93810ea312791c356f0d27d7c0df31e",
+  "completed_at": "2026-12-03T22:42:27.766904+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Both editions claim to organise the 20-with-carrying addition table, but the deck only presents 9+2, 9+3, 8+5 and 7+6; no table or systematic fixed-addend rows appear. This does not meet the topic/source scope or the stated goal of describing how the addition table is organised. Add a partial addition-table card (e.g. rows for 9+, 8+, 7+, 6+) and use it to compare patterns, or narrow the title/goal to make-ten facts."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The English series says 'Addition within 20' but the Chinese series is '20以内进位加法' (addition within 20 with carrying/regrouping). This broadens the scope and can imply non-carrying facts are included. Use 'Carrying addition within 20' or 'Addition within 20 with regrouping'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The pattern block ends with '下一式13' / 'Next: 13', which is not an equation. Write the next fact explicitly: '下一式是9+4=13' / 'Next fact: 9+4=13'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "'加数加1，和也加1' / 'Addend plus 1; sum plus 1' and '加数、和都加1' / 'Add 1 to both' are ambiguous: they can be read as adding 1 to both the addend and the sum. State the invariant explicitly: '9不变，另一个加数增加1，和也增加1' / 'Keep 9 fixed; when the other addend increases by 1, the sum increases by 1'."
+      }
+    ],
+    "evidence": [
+      "Page 2: 9+2=11 and 9+3=12 are correct; the next fact after 9+3 must be 9+4=13.",
+      "Page 3: 8+5: 5=2+3, 8+2=10, 10+3=13; correct.",
+      "Page 4: 7+6 is posed as '?'; the hint and takeaway do not reveal 13, and question_id q1 is present.",
+      "Page 5: 6=3+3, 7+3=10, 10+3=13; the answer 13 matches answer_to q1.",
+      "All arithmetic facts in both languages are within 20 and correct; no domain, endpoint or equality conditions apply to these integer sums.",
+      "Deck-level: only four distinct facts (9+2, 9+3, 8+5, 7+6) appear; no card contains a table or figure, so the claimed addition-table organisation is not demonstrated.",
+      "Page 2 translation: 'Addend plus 1; sum plus 1' and 'Add 1 to both' are not equivalent to the precise fixed-9 increase-by-one statement.",
+      "Page 0 translation: English series omits 'carrying/regrouping' from the Chinese series '20以内进位加法'."
+    ]
+  }
+}
