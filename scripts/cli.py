@@ -1,9 +1,12 @@
 """Local command entrypoint. Run from repository root: python -m scripts.cli."""
-import argparse, concurrent.futures, contextlib, json, os, shutil, sys, threading, time, uuid
+import argparse, concurrent.futures, contextlib, json, os, shutil, signal, sys, threading, time, uuid
 from pathlib import Path
-from .core import HERE,STATE,ROOT,SKILL,config,plan,guard_dest,edition_packets,read,Blocked,Retryable,UnsafeRuntime,atomic_json,inventory,sha
+from .core import (HERE,STATE,ROOT,SKILL,config,plan,guard_dest,edition_packets,read,
+                   Blocked,ContentFailure,Retryable,UnsafeRuntime,atomic_json,digest,inventory,sha)
 from . import queue_db as db
+from . import progress
 from .pi_runtime import Pi
+from .sync import reconcile
 from .workflow import execute
 from .git_journal import Journal
 
@@ -17,18 +20,44 @@ def controller_lock():
         except BlockingIOError: raise Blocked("another controller is running")
         yield
 
-def worker(allowed,c,pi,stop):
+class RunState:
+    """Thread-safe durable progress snapshot; never touches Git."""
+    def __init__(self,selected,reused=(),source_changed=(),started_at=None):
+        self.selected=list(selected); self.reused=list(reused); self.source_changed=list(source_changed)
+        self.started_at=started_at or progress.now(); self.fatal=None
+        self.finished=False
+        self.lock=threading.Lock()
+    def set_fatal(self,message):
+        with self.lock:
+            if not self.fatal: self.fatal=str(message)[:500]
+    def update(self,conn):
+        with self.lock:
+            if self.finished: return
+            progress.write_progress(conn,self.selected,reused=self.reused,source_changed=self.source_changed,
+                                     started_at=self.started_at,fatal=self.fatal)
+    def finish(self,conn,stop_requested=False):
+        with self.lock:
+            self.finished=True
+            return progress.write_report(conn,self.selected,reused=self.reused,source_changed=self.source_changed,
+                                          started_at=self.started_at,fatal=self.fatal,
+                                          finished=True,stop_requested=stop_requested)
+
+def worker(allowed,c,pi,stop,run_state):
     with contextlib.closing(db.connect()) as conn:
         while not stop.is_set():
             row=db.claim(conn,allowed)
             if row is None: return
             key=row["key"]; packet=json.loads(row["packet"])
+            run_state.update(conn)
             try:
                 result=execute(conn,packet,c,pi)
                 db.update(conn,key,result)
                 print(key,result,flush=True)
             except UnsafeRuntime as e:
+                run_state.set_fatal(str(e))
                 stop.set(); db.update(conn,key,"BLOCKED",str(e)[:2000]); print(key,"UNSAFE_RUNTIME",flush=True)
+            except ContentFailure as e:
+                db.update(conn,key,"BLOCKED",str(e)[:2000]); print(key,"BLOCKED_CONTENT",str(e)[:200],flush=True)
             except Retryable as e:
                 # attempts in claimed row are the count BEFORE this attempt.
                 status="PENDING" if row["attempts"]<c["infra_retries"] else "FAILED"
@@ -39,6 +68,7 @@ def worker(allowed,c,pi,stop):
             except Exception as e:
                 db.update(conn,key,"FAILED",f"{type(e).__name__}: {e}"[:2000])
                 print(key,"FAILED",type(e).__name__,flush=True)
+            run_state.update(conn)
 
 def doctor(c,models):
     if not shutil.which("docker"): raise Blocked("Docker required; no unsafe host fallback")
@@ -56,13 +86,24 @@ def doctor(c,models):
     for row in rows: validator.validate(row)
     for p in plan(c):
         for e in edition_packets(p): guard_dest(e)
-    # Browser smoke: launch real Chromium, no generation or repo writes.
+    # Browser smoke: launch real local Chromium, no generation, API call or repo writes.
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=shutil.which("chromium") or shutil.which("google-chrome"),headless=True)
         browser.close()
     pi=Pi(c,models); pi.doctor()
-    print("doctor PASS: catalog, slots, Chromium, Pi CLI and model registry (no API call; actual high/image support unverified)")
+    print("doctor PASS (offline local checks only): catalog, slots, Chromium, Pi CLI and model registry; no API call",flush=True)
     return pi
+
+def run_probe(c,models):
+    journal=Journal(); journal.prepare()
+    pi=doctor(c,models)
+    pi.cleanup_orphans()
+    pi.journal=journal
+    payload={"task":{"topic_id":"PI-PROBE","fingerprint":digest(pi.model_config)},
+             "probe":"Return exactly the JSON object requested by the probe prompt."}
+    result=pi.call("probe",payload,STATE/"probe")
+    print(json.dumps({"probe":"PASS","result":result,"model":c["model"]},ensure_ascii=False))
+    return 0
 
 def require_empty(packet):
     for ep in edition_packets(packet):
@@ -74,6 +115,7 @@ def parser():
     p.add_argument("--models",type=Path,default=Path.home()/".pi/agent/models.json")
     sub=p.add_subparsers(dest="cmd",required=True)
     sub.add_parser("doctor")
+    sub.add_parser("probe")
     for name in ("plan","run"):
         a=sub.add_parser(name)
         select=a.add_mutually_exclusive_group(required=True)
@@ -85,6 +127,7 @@ def parser():
         if name=="run":
             a.add_argument("--concurrency",type=int,choices=[1,2])
             a.add_argument("--resume",action="store_true",help="recover interrupted jobs (also default)")
+            a.add_argument("--sync",action="store_true",help="reconcile current catalog/runner fingerprints for unpromoted empty-slot jobs; reuse completed seals")
     sub.add_parser("status")
     a=sub.add_parser("inspect"); a.add_argument("--topic",required=True)
     a=sub.add_parser("retry"); a.add_argument("--key",required=True); a.add_argument("--restart",action="store_true")
@@ -97,6 +140,8 @@ def main(argv=None):
     if a.cmd=="doctor":
         with controller_lock(): doctor(c,a.models)
         return 0
+    if a.cmd=="probe":
+        with controller_lock(): return run_probe(c,a.models)
     if a.cmd in ("plan","run"):
         for k in ("concurrency",):
             v=getattr(a,k,None)
@@ -113,16 +158,41 @@ def main(argv=None):
             pi=doctor(c,a.models)
             pi.cleanup_orphans()
             pi.journal=journal
+            reused=[]; source_changed=[]; sync_report=None
             with contextlib.closing(db.connect()) as conn:
-                db.enqueue(conn,packets); db.recover(conn)
+                # Every run path verifies completed seals and protects unknown assets.
+                # Only --sync may refresh genuinely changed unpromoted fingerprints.
+                sync_report=reconcile(conn,packets,refresh=bool(a.sync))
+                db.recover(conn)
+                reused=sync_report["reused"]; source_changed=sync_report["source_changed"]
             allowed={p["key"] for p in packets}
             stop=threading.Event()
-            with concurrent.futures.ThreadPoolExecutor(max_workers=c["concurrency"]) as pool:
-                futures=[pool.submit(worker,allowed,c,pi,stop) for _ in range(c["concurrency"])]
-                for f in futures: f.result()
-            with contextlib.closing(db.connect()) as conn:
-                selected=[r["status"] for r in conn.execute("SELECT key,status FROM jobs") if r["key"] in allowed]
-            return int(stop.is_set() or any(s not in ("VERIFIED","MANUAL_REVIEW") for s in selected))
+            run_state=RunState(allowed,reused,source_changed)
+            with contextlib.closing(db.connect()) as conn: run_state.update(conn)
+            monitor=progress.ProgressMonitor(run_state,stop,db.connect).start()
+            def on_signal(signum,frame):
+                stop.set(); print("signal received: no new jobs will be claimed",flush=True)
+            old_handlers={}
+            for sig in (signal.SIGINT,signal.SIGTERM):
+                try: old_handlers[sig]=signal.signal(sig,on_signal)
+                except (ValueError,OSError): pass
+            try:
+                with concurrent.futures.ThreadPoolExecutor(max_workers=c["concurrency"]) as pool:
+                    futures=[pool.submit(worker,allowed,c,pi,stop,run_state) for _ in range(c["concurrency"])]
+                    for f in futures:
+                        try: f.result()
+                        except Exception as e:
+                            run_state.set_fatal(f"controller worker failure: {type(e).__name__}: {e}")
+                            stop.set(); print("controller worker failure; stopping",flush=True)
+            finally:
+                for sig,old in old_handlers.items():
+                    try: signal.signal(sig,old)
+                    except (ValueError,OSError): pass
+                monitor.stop()
+                with contextlib.closing(db.connect()) as conn:
+                    final=run_state.finish(conn,stop_requested=stop.is_set())
+            print(json.dumps({"sync":sync_report,"progress":{k:final[k] for k in ("total_selected","reused_count","works_remaining","status_counts","drained","all_completed","fatal")}},ensure_ascii=False,indent=2))
+            return int(bool(run_state.fatal) or stop.is_set() or not final["all_completed"])
     if a.cmd=="retry":
         with controller_lock(),contextlib.closing(db.connect()) as conn:
             row=conn.execute("SELECT * FROM jobs WHERE key=?",(a.key,)).fetchone()
@@ -174,7 +244,9 @@ def main(argv=None):
             return int(failed>0)
     if a.cmd=="status":
         with contextlib.closing(db.connect()) as conn:
-            print(json.dumps(dict(conn.execute("SELECT status,count(*) FROM jobs GROUP BY status").fetchall()),indent=2))
+            view=progress.status_view(conn)
+        print(json.dumps(view,ensure_ascii=False,indent=2))
+        print("progress.json + live SQLite queue only; Git was not consulted",file=sys.stderr)
         return 0
     if a.cmd=="inspect":
         with contextlib.closing(db.connect()) as conn:
