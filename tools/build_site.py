@@ -126,12 +126,13 @@ def group_card(page,target,title,sub,rr,pub):
     return f'<article class="group-card"><p class="eyebrow">{esc(sub)}</p><h3>{link(page,target,title)}</h3><div class="card-numbers"><strong>{n}</strong><span>知识点 · {done} 已发布</span></div>{progress(done,n)}</article>'
 def assets_gallery(page,asset):
     route=asset["route"]; name=asset["title"]
+    download_prefix="-".join(route.split("/")[1:])
     gallery=[]
     for i,f in enumerate(asset["files"],1):
         target=route+"/"+f; href=esc(relative(page,target))
-        gallery.append(f'<figure class="image-card"><a href="{href}" target="_blank" rel="noopener"><img loading="lazy" width="{asset["width"]}" height="{asset["height"]}" src="{href}" alt="{esc(name)} 第{i}页"></a><figcaption><span>第 {i:02d} 页</span><a href="{href}" download="{esc(f)}">下载 PNG ↓</a></figcaption></figure>')
+        gallery.append(f'<figure class="image-card"><a href="{href}" target="_blank" rel="noopener"><img loading="lazy" width="{asset["width"]}" height="{asset["height"]}" src="{href}" alt="{esc(name)} 第{i}页"></a><figcaption><span>第 {i:02d} 页</span><a href="{href}" download="{esc(download_prefix+chr(45)+f)}">下载 PNG ↓</a></figcaption></figure>')
     z=esc(relative(page,route+"/images.zip"))
-    return f'<section class="deck" data-note-deck data-language="{esc(language_slot(asset["language"]) if asset.get("language") else "")}" data-platform="{esc(asset.get("platform") or "")}"><div class="section-head"><div><p class="eyebrow">{esc("Skill 既有示例 · 不计入发布统计" if asset["status"]=="demo" else PLATFORM.get(asset["platform"],"")+" · "+asset["language"])}</p><h2>{esc(name)}</h2><p>{len(gallery)} 张 · {asset["width"]} × {asset["height"]} PNG</p></div><div class="actions">{link(page,route+"/note.html","阅读 HTML","secondary")}<a class="button" href="{z}" download>全部 PNG · ZIP ↓</a></div></div><div class="image-grid">{"".join(gallery)}</div></section>'
+    return f'<section class="deck" data-note-deck data-language="{esc(language_slot(asset["language"]) if asset.get("language") else "")}" data-platform="{esc(asset.get("platform") or "")}"><div class="section-head"><div><p class="eyebrow">{esc("Skill 既有示例 · 不计入发布统计" if asset["status"]=="demo" else PLATFORM.get(asset["platform"],"")+" · "+asset["language"])}</p><h2>{esc(name)}</h2><p>{len(gallery)} 张 · {asset["width"]} × {asset["height"]} PNG</p></div><div class="actions">{link(page,route+"/note.html","阅读 HTML","secondary")}<a class="button" href="{z}" download="{esc(download_prefix+chr(45)+'images.zip')}">全部 PNG · ZIP ↓</a></div></div><div class="image-grid">{"".join(gallery)}</div></section>'
 def variant_panel(page,assets):
     available={(language_slot(a["language"]),a["platform"]) for a in assets}
     def choice(name,value,label,checked=False):
