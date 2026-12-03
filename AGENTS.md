@@ -40,3 +40,5 @@
 - Primary depth integration: 43 new topics, 82 primary supplements, 1075 catalog records at integration. See data/research/primary-depth-2026-12-03/merge-reconciliation.json for ID reallocation.
 
 - Senior depth integration: 63 additional domestic senior topics, 126 senior supplements, 1138 total records at integration. Preserve P0 evidence; see data/research/2026-12-03/senior-merge-reconciliation.json.
+
+- Run `python tools/catalog_quality.py` after catalog changes. Formula references can be a precise property or worked example for conceptual topics; do not invent a universal equation. Maintain nonempty descriptions and relevant terms. Keep same-title source tracks distinct and do not infer prerequisites. The unified audit is editorial enrichment, not independent certification.
