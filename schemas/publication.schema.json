@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Note variant publication",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "topic_id",
+    "variant",
+    "title",
+    "platform",
+    "language",
+    "status",
+    "review"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "topic_id": {
+      "type": "string"
+    },
+    "variant": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "platform": {
+      "enum": [
+        "xiaohongshu",
+        "douyin"
+      ]
+    },
+    "language": {
+      "enum": [
+        "zh-CN",
+        "en",
+        "en-GB"
+      ]
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "reviewing",
+        "published"
+      ]
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "math": {
+          "enum": [
+            "pass",
+            "pending"
+          ]
+        },
+        "visual": {
+          "enum": [
+            "pass",
+            "pending"
+          ]
+        },
+        "evidence": {
+          "type": "string"
+        }
+      }
+    },
+    "skill_version": {
+      "type": "string"
+    }
+  }
+}
