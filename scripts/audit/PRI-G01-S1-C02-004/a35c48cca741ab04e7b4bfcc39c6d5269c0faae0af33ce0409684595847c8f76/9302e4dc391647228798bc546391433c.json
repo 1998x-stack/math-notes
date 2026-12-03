@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S1-C02-004",
+  "fingerprint": "a35c48cca741ab04e7b4bfcc39c6d5269c0faae0af33ce0409684595847c8f76",
+  "call_id": "9302e4dc391647228798bc546391433c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "391eb9c4c13ecad1656d9ab360051a4ca1161ab324104323c95f7b0904367468",
+  "image_sha256": [],
+  "usage": {
+    "input": 23956,
+    "output": 15774,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15204,
+    "totalTokens": 39730
+  },
+  "outcome": "completed",
+  "output_sha256": "b8ee70ce79972e0954e83d7c23373824492f24015875ea80d61836f1d69231bd",
+  "completed_at": "2026-12-03T11:12:35.702501+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Both languages: the cover takeaway '0：没有，或全部拿走。' / '0: none, or all taken.' conflates the number 0 with the action/state of removing all objects. Revise to '0：一个也没有（剩下）。' / '0: none (left).'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "en: 'There are 5, take all away.' is incomplete and drops the plate/object context from zh '盘子里有5个，全部拿走。'; for Grade 1, write 'There are 5 counters on the plate; take them all away.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "en: 'Decide: add 0, subtract 0, or itself.' is not parallel/grammatical; replace with 'Decide: add 0, subtract 0, or subtract the number itself.'"
+      }
+    ],
+    "evidence": [
+      "zh-CN p2: 5+0=5; p3: 5−0=5; p4: 5−5=0; p5 exercise 7+0=?, 7−0=?, 7−7=?; p6 answers 7, 7, 0, matching the rules.",
+      "en p2: 5+0=5; p3: 5−0=5; p4: 5−5=0; p5 exercise 7+0=?, 7−0=?, 7−7=?; p6 answers 7, 7, 0, matching the rules.",
+      "Formulas a+0=a, a−0=a, and a−a=0 are valid for the intended primary nonnegative within-10 domain, including a=0; no endpoint or equality exception found.",
+      "No figures are used, so no SVG coordinate/geometry checks apply; source row matches the stated formulas/examples and makes no unsupported exam-provenance claim.",
+      "Translation check: numeric formulas and answers are identical across languages on pp.2–6; the p1, p4, and p6 wording issues are the only substantive mismatches found."
+    ]
+  }
+}
