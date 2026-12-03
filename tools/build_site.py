@@ -5,12 +5,16 @@ import argparse, hashlib, html, json, os, re, shutil, struct, zipfile
 from collections import defaultdict, Counter
 from pathlib import Path
 from datetime import date
+from urllib.parse import quote
+from xml.sax.saxutils import escape as xml_escape
+from site_markup import render_description, render_formula
 from catalog import ROOT, DATA, TAX, load, views, group, require, note_dir, language_slot, variant_id, LANGUAGE_SLOTS, PLATFORM_SLOTS
 SKILL = ROOT / ".pi/skills/math-note-design"
 STAGES = TAX["stages"]
 DOMAINS = TAX["domains"]
 KIND = {"curriculum":"正式课程","olympiad":"奥数拓展","a_level":"A-Level","exploration":"数学探索","supplement":"课程补充"}
 PLATFORM = {"xiaohongshu":"小红书","douyin":"抖音","wechat":"微信"}
+SITE_URL = "https://1998x-stack.github.io/math-notes/"
 def esc(x): return html.escape(str(x if x is not None else ""), quote=True)
 def jsread(path): return json.loads(path.read_text(encoding="utf-8"))
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -99,10 +103,12 @@ def demos(out):
         results.append(package(out,"downloads/demo/"+slug,rendered/slug,rendered/(slug+".html"),{"title":title,"variant":slug,"status":"demo","platform":None,"language":None}))
     return results
 def page_shell(page,title,desc,body,section="",bread=""):
-    nav=[("index.html","首页","home"),("catalog/index.html","知识库","catalog"),("dashboard/index.html","仪表盘","dashboard"),("examples/index.html","设计示例","examples")]
+    nav=[("index.html","首页","home"),("catalog/index.html","知识库","catalog"),("a-level/index.html","A-Level","a-level"),("dashboard/index.html","仪表盘","dashboard"),("examples/index.html","设计示例","examples")]
     links="".join(f'<a href="{esc(relative(page,p))}"'+(' aria-current="page"' if section==s else '')+f'>{esc(label)}</a>' for p,label,s in nav)
+    canonical=SITE_URL+quote(page.removesuffix("index.html"),safe="/")
+    robots='<meta name="robots" content="noindex">' if page=="404.html" else ""
     return f'''<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{esc(desc[:180])}"><title>{esc(title)} · Math Notes</title><link rel="stylesheet" href="{esc(relative(page,"assets/library.css"))}"><script defer src="{esc(relative(page,"assets/library.js"))}"></script></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{esc(desc[:180])}"><title>{esc(title)} · Math Notes</title><link rel="canonical" href="{esc(canonical)}"><meta property="og:type" content="website"><meta property="og:title" content="{esc(title)} · Math Notes"><meta property="og:description" content="{esc(desc[:180])}"><meta property="og:url" content="{esc(canonical)}">{robots}<link rel="stylesheet" href="{esc(relative(page,"assets/library.css"))}"><script defer src="{esc(relative(page,"assets/library.js"))}"></script></head>
 <body><a class="skip" href="#main">跳至内容</a><header class="site-header"><div class="header-inner"><a class="brand" href="{esc(relative(page,"index.html"))}"><span class="brand-mark">∑</span><span>Math Notes<small>数学知识图书馆</small></span></a><nav aria-label="主导航">{links}<a href="https://github.com/1998x-stack/math-notes">GitHub ↗</a></nav></div></header><main id="main" class="wrap">{bread}{body}</main><footer class="site-footer"><div class="wrap footer-inner"><span>Math Notes · 数学知识图书馆</span><span>知识条目 ≠ 已发布笔记 · 来源可追溯 · <a href="https://github.com/1998x-stack/math-notes">开源仓库</a></span></div></footer></body></html>'''
 def write(out,page,title,desc,body,section="",bread=""):
     p=out/page;p.parent.mkdir(parents=True,exist_ok=True)
@@ -118,7 +124,7 @@ def progress(done,total):
 def item(page,r,pub):
     state="已发布" if r["id"] in pub else "待创作"
     search=" ".join([r["id"],r["title"],r.get("title_en") or "",r["unit"],grade(r),DOMAINS[r["domain"]],*r["aliases"],*r["related_terms"]])
-    return f'<article class="topic-row" data-topic data-search="{esc(search.lower())}" data-stage="{esc(r["stage"])}" data-grade="{esc(group(r))}" data-domain="{esc(r["domain"])}" data-status="{esc("published" if r["id"] in pub else "pending")}"><div><span class="overline">{esc(grade(r))} · {esc(DOMAINS[r["domain"]])}</span><h3>{link(page,route_topic(r),r["title"])}</h3><p>{esc(r["unit"])} · <code>{esc(r["id"])}</code></p></div><span class="status {"ready" if r["id"] in pub else ""}">{state}</span></article>'
+    return f'<article class="topic-row" data-topic data-search="{esc(search.lower())}" data-stage="{esc("a-level" if r["kind"]=="a_level" else r["stage"])}" data-grade="{esc(group(r))}" data-domain="{esc(r["domain"])}" data-status="{esc("published" if r["id"] in pub else "pending")}"><div><span class="overline">{esc(grade(r))} · {esc(DOMAINS[r["domain"]])}</span><h3>{link(page,route_topic(r),r["title"])}</h3><p>{esc(r["unit"])} · <code>{esc(r["id"])}</code></p></div><span class="status {"ready" if r["id"] in pub else ""}">{state}</span></article>'
 def topic_list(page,rows,pub):
     return '<div class="topic-list">'+''.join(item(page,r,pub) for r in rows)+'</div>'
 def group_card(page,target,title,sub,rr,pub):
@@ -149,7 +155,7 @@ def table_rows(page, groups, routes, pub):
     return '<div class="table-scroll"><table><thead><tr><th>分类</th><th>知识点</th><th>已发布</th><th>待创作</th><th>覆盖率</th></tr></thead><tbody>'+''.join(lines)+'</tbody></table></div>'
 def filter_ui(grades):
     def options(items):return ''.join(f'<option value="{esc(k)}">{esc(v)}</option>' for k,v in items.items())
-    return '<form class="filters" id="filters"><label>搜索<input id="q" type="search" placeholder="标题 / 关键词 / ID" autocomplete="off"></label><label>学段<select id="stage"><option value="">全部</option>'+options(STAGES)+'</select></label><label>年级 / 体系<select id="grade"><option value="">全部</option>'+options({g:STAGES[rr[0]["stage"]]+" / "+group_title(g,rr) for g,rr in grades.items()})+'</select></label><label>领域<select id="domain"><option value="">全部</option>'+options(DOMAINS)+'</select></label><label>笔记状态<select id="status"><option value="">全部</option><option value="published">已发布</option><option value="pending">待创作</option></select></label><button type="reset" class="secondary">重置</button></form><p class="muted" id="match-count" aria-live="polite"></p><noscript>搜索与筛选需要 JavaScript；所有知识点仍可浏览。</noscript>'
+    return '<form class="filters" id="filters"><label>搜索<input id="q" type="search" placeholder="标题 / 关键词 / ID" autocomplete="off"></label><label>学段 / 体系<select id="stage"><option value="">全部</option>'+options({**STAGES,"a-level":"Cambridge A-Level 9709"})+'</select></label><label>年级 / 体系<select id="grade"><option value="">全部</option>'+options({g:STAGES[rr[0]["stage"]]+" / "+group_title(g,rr) for g,rr in grades.items()})+'</select></label><label>领域<select id="domain"><option value="">全部</option>'+options(DOMAINS)+'</select></label><label>笔记状态<select id="status"><option value="">全部</option><option value="published">已发布</option><option value="pending">待创作</option></select></label><button type="reset" class="secondary">重置</button></form><p class="muted" id="match-count" aria-live="polite"></p><noscript>搜索与筛选需要 JavaScript；所有知识点仍可浏览。</noscript>'
 def main():
     parser=argparse.ArgumentParser();parser.add_argument("--out",type=Path,default=ROOT/"_site");a=parser.parse_args()
     out=a.out.resolve()
@@ -166,21 +172,36 @@ def main():
     home="index.html"
     hero=f'<section class="hero"><div><p class="eyebrow">THE MATHEMATICS LIBRARY / 01</p><h1>把数学，<br>学成一张<span>知识网络。</span></h1><p class="lede">从数数到抽象代数，从几何直觉到严格推导。按年级或领域探索知识点，逐步积累可阅读、可下载的数学笔记。</p><div class="actions">{link(home,"catalog/index.html","探索知识库 →","button")}{link(home,"dashboard/index.html","查看建设进度","secondary")}</div></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 420 300" role="presentation"><defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#c9d8d5" stroke-width="1"/></pattern></defs><rect width="420" height="300" fill="url(#grid)"/><path d="M30 250H390M90 20V280" stroke="#527b7a" stroke-width="1.5"/><path d="M35 244Q180 9 365 244" fill="none" stroke="#11766f" stroke-width="3"/><circle cx="200" cy="128" r="82" fill="none" stroke="#c18450" stroke-width="2"/><path d="M118 128L260 70L255 189Z" fill="#fff8e9" fill-opacity=".65" stroke="#142c38" stroke-width="2"/><circle cx="118" cy="128" r="5" fill="#11766f"/><circle cx="260" cy="70" r="5" fill="#11766f"/><circle cx="255" cy="189" r="5" fill="#11766f"/><text x="300" y="53" fill="#142c38" font-size="20" font-family="Georgia">f(x)</text><text x="104" y="268" fill="#142c38" font-size="14" font-family="Georgia">0</text></svg><p>数 · 形 · 关系 · 证明</p></div></section>'
     stats='<div class="metrics">'+metric("知识点",len(rows),"来源已记录")+metric("已发布知识点",done,f"{pct(done,len(rows))}% 覆盖")+metric("笔记版本",variant_count,"语言 / 平台独立")+metric("可下载图片",images,"不含示例")+'</div>'
-    stage_cards=''.join(group_card(home,"stages/"+s+"/index.html",STAGES[s],"学段 / "+s,stages[s],pub) for s in STAGES if s in stages)
+    stage_cards=''.join(group_card(home,"stages/"+s+"/index.html",STAGES[s],"学段 / "+s,[r for r in stages[s] if r["kind"]!="a_level"],pub) for s in STAGES if s in stages)
+    alevel=[r for r in rows if r["kind"]=="a_level"]
+    if alevel:stage_cards+=group_card(home,"a-level/index.html","Cambridge A-Level 9709","国际课程体系",alevel,pub)
     domain_cards=''.join(group_card(home,route_domain(d),DOMAINS[d],"数学领域",domains[d],pub) for d in DOMAINS if d in domains)
     grade_cards=''.join(group_card(home,route_grade(g),group_title(g,rr),STAGES[rr[0]["stage"]]+" / "+g,rr,pub) for g,rr in grades.items())
     example_section='<section class="section"><div class="section-head"><div><p class="eyebrow">DESIGN SYSTEM</p><h2>笔记设计与下载示例</h2><p>复用现有 Skill 的四套作品；不表示对应知识点已经发布。</p></div>'+link(home,"examples/index.html","全部示例 →","secondary")+'</div><div class="preview-grid">'+''.join(f'<a href="{esc(relative(home,"examples/index.html"))}" class="preview"><img loading="lazy" src="{esc(relative(home,x["route"]+"/"+x["files"][0]))}" width="{x["width"]}" height="{x["height"]}" alt="{esc(x["title"])}"><span>{esc(x["title"])}</span></a>' for x in examples)+'</div></section>'
-    body=hero+stats+'<section class="section"><div class="section-head"><div><p class="eyebrow">01 / LEARN BY STAGE</p><h2>按学段学习</h2></div></div><div class="grid four">'+stage_cards+'</div></section><section class="section"><div class="section-head"><div><p class="eyebrow">02 / KNOWLEDGE DOMAINS</p><h2>按数学领域探索</h2></div></div><div class="grid four">'+domain_cards+'</div></section><section class="section"><div class="section-head"><div><p class="eyebrow">03 / CURRICULUM</p><h2>年级与课程体系</h2><p>小学、初中六年级保留原仓库的独立编排。</p></div></div><div class="grid four">'+grade_cards+'</div></section>'+example_section
+    body=hero+stats+'<section class="section"><div class="section-head"><div><p class="eyebrow">01 / LEARN BY STAGE</p><h2>按学段学习</h2></div></div><div class="grid stage-grid">'+stage_cards+'</div></section><section class="section"><div class="section-head"><div><p class="eyebrow">02 / KNOWLEDGE DOMAINS</p><h2>按数学领域探索</h2></div></div><div class="grid four">'+domain_cards+'</div></section><section class="section"><div class="section-head"><div><p class="eyebrow">03 / CURRICULUM</p><h2>年级与课程体系</h2><p>小学、初中六年级保留原仓库的独立编排。</p></div></div><div class="grid four">'+grade_cards+'</div></section>'+example_section
     write(out,home,"首页","按年级与领域探索数学知识点",body,"home")
     page="catalog/index.html"
     write(out,page,"知识库","搜索全部知识点",head("CATALOG",f"知识库 / {len(rows)} 个知识点","按标题、关联词、领域、学段及发布状态筛选。知识点描述包含来源内容及明确标注的编辑提纲，尚需数学审核。")+filter_ui(grades)+topic_list(page,rows,pub),"catalog",breadcrumb(page,[("知识库",None)]))
+    if alevel:
+        module_names={"P1":"Pure Mathematics 1","P2":"Pure Mathematics 2","P3":"Pure Mathematics 3","M1":"Mechanics","S1":"Probability & Statistics 1","S2":"Probability & Statistics 2"}
+        module_rows={code:[r for r in alevel if r["id"].startswith("ALE-"+code+"-")] for code in module_names}
+        page="a-level/index.html"
+        module_cards="".join(group_card(page,"a-level/"+code.lower()+"/index.html",label,"Cambridge 9709 / "+code,module_rows[code],pub) for code,label in module_names.items() if module_rows[code])
+        write(out,page,"Cambridge A-Level 9709","Cambridge International Mathematics 9709 课程目录",head("CAMBRIDGE 9709","A-Level 数学",f"{len(alevel)} 个规划知识点 · P1 / P2 / P3 / Mechanics / Statistics 1 / 2；数学内容待人工复核。")+'<div class="grid three">'+module_cards+"</div>","a-level",breadcrumb(page,[("A-Level 9709",None)]))
+        for code,label in module_names.items():
+            matching=module_rows[code]
+            if not matching:continue
+            page="a-level/"+code.lower()+"/index.html"
+            blocks="".join('<section class="section"><h2>'+link(page,route_unit(k),k[3])+'</h2>'+topic_list(page,part,pub)+"</section>" for k,part in units.items() if k[0]=="senior/a-level" and part[0]["id"].startswith("ALE-"+code+"-"))
+            write(out,page,label+" · A-Level 9709",label+" knowledge-point outline",head("9709 / "+code,label,f"{len(matching)} 个规划知识点 · 非已完成或已审核笔记。")+blocks,"a-level",breadcrumb(page,[("A-Level 9709","a-level/index.html"),(label,None)]))
     for s,rr in stages.items():
+        if s=="senior":rr=[r for r in rr if r["kind"]!="a_level"]
         page="stages/"+s+"/index.html"
-        cards=''.join(group_card(page,route_grade(g),group_title(g,grows),g,grows,pub) for g,grows in grades.items() if grows[0]["stage"]==s)
+        cards=''.join(group_card(page,route_grade(g),group_title(g,grows),g,grows,pub) for g,grows in grades.items() if grows[0]["stage"]==s and g!="senior/a-level")
         write(out,page,STAGES[s],STAGES[s]+"课程",head("LEARNING PATH",STAGES[s],f"{len(rr)} 个知识点 · 选择年级或拓展体系。")+'<div class="grid three">'+cards+'</div>',"catalog",breadcrumb(page,[(STAGES[s],None)]))
     for g,rr in grades.items():
         page=route_grade(g); cards=''.join(group_card(page,route_unit(k),k[3],f"{k[1] or '专题'} / {k[2] or '拓展'}",v,pub) for k,v in units.items() if k[0]==g)
-        write(out,page,group_title(g,rr),"按教材专题浏览",head("CURRICULUM / "+g,group_title(g,rr),f'{len(rr)} 个知识点 · 从章节进入专题，再进入独立知识点。')+'<div class="grid three">'+cards+'</div>',"catalog",breadcrumb(page,[(STAGES[rr[0]["stage"]],"stages/"+rr[0]["stage"]+"/index.html"),(group_title(g,rr),None)]))
+        write(out,page,group_title(g,rr),"按教材专题浏览",head("CURRICULUM / "+g,group_title(g,rr),f'{len(rr)} 个知识点 · 从章节进入专题，再进入独立知识点。')+'<div class="grid three">'+cards+'</div>',"catalog",breadcrumb(page,[(("A-Level 9709" if g=="senior/a-level" else STAGES[rr[0]["stage"]]),("a-level/index.html" if g=="senior/a-level" else "stages/"+rr[0]["stage"]+"/index.html")),(group_title(g,rr),None)]))
     for d,rr in domains.items():
         page=route_domain(d)
         cards=''.join(group_card(page,route_domain_grade(d,g),group_title(g,v),STAGES[v[0]["stage"]], [r for r in v if r["domain"]==d],pub) for g,v in grades.items() if any(r["domain"]==d for r in v))
@@ -205,7 +226,7 @@ def main():
     for k,rr in units.items():
         page=route_unit(k);g=k[0];r=rr[0];d=sum(x["id"] in pub for x in rr)
         cards='<div class="metrics compact">'+metric("知识点",len(rr))+metric("已发布",d)+metric("待创作",len(rr)-d)+'</div>'
-        write(out,page,k[3],"专题知识点",head("CHAPTER / "+g,k[3],f"{grade(r)} · {r['term_label'] or '独立专题'} · 按课程顺序学习，实际依赖以知识点页为准。")+cards+progress(d,len(rr))+'<section class="section"><h2>专题知识路线</h2>'+topic_list(page,rr,pub)+'</section>',"catalog",breadcrumb(page,[(STAGES[r["stage"]],"stages/"+r["stage"]+"/index.html"),(grade(r),route_grade(g)),(k[3],None)]))
+        write(out,page,k[3],"专题知识点",head("CHAPTER / "+g,k[3],f"{grade(r)} · {r['term_label'] or '独立专题'} · 按课程顺序学习，实际依赖以知识点页为准。")+cards+progress(d,len(rr))+'<section class="section"><h2>专题知识路线</h2>'+topic_list(page,rr,pub)+'</section>',"catalog",breadcrumb(page,[("A-Level 9709" if r["kind"]=="a_level" else STAGES[r["stage"]],"a-level/index.html" if r["kind"]=="a_level" else "stages/"+r["stage"]+"/index.html"),(grade(r),route_grade(g)),(k[3],None)]))
     def related(page,ids):
         if not ids:return '<p class="muted">尚未建立关系；不代表没有前置要求。</p>'
         return '<ul class="related">'+''.join(f'<li>{link(page,route_topic(byid[rid]),byid[rid]["title"])}<small>{esc(grade(byid[rid]))} · {esc(rid)}</small></li>' for rid in ids)+'</ul>'
@@ -222,9 +243,10 @@ def main():
         candidates=[x["id"] for x in r["prerequisite_candidates"] if x["id"] not in r["prerequisite_ids"]]
         status={"reviewed":"已审核","editorial_proposal":"编辑建议，待复核","unreviewed":"尚未审核"}[r["dependency_status"]]
         body=head("KNOWLEDGE POINT / "+rid,r["title"]," · ".join([grade(r),r["unit"],DOMAINS[r["domain"]],KIND[r["kind"]]]))+f'<div class="topic-layout"><div><section class="paper"><div class="section-head"><h2>核心知识</h2><span class="status {"ready" if is_published else ""}">{"已发布笔记" if is_published else "待创作"}</span></div><p class="muted">{esc(origin_label)} / 数学内容审核：{esc(r["math_review_status"])}</p><div class="source-text">{esc(desc)}</div><h3>知识点公式（待数学审核）</h3><ul class="formulas">{formula}</ul><h3>关联词</h3><div class="tags">{terms}</div></section>{decks}</div><aside><section class="paper"><p class="eyebrow">LEARNING GRAPH</p><h2>学习关系</h2><p class="muted">{esc(status)}</p><h3>前置知识点</h3>{related(page,r["prerequisite_ids"])}<h3>后继知识点</h3>{related(page,r["successor_ids"])}<h3>待审核前置候选</h3>{related(page,candidates)}<h3>同名 / 相关条目</h3>{related(page,r["related_topic_ids"])}</section><section class="paper"><h2>出处与版本</h2><p class="source-path">{esc(source["path"])}</p><p><a href="{esc(source["url"])}" rel="noopener">查看来源 ↗</a></p><p><code>{esc(source["commit"][:12] if source["commit"] else "外部课标 · 非 Git 快照")}</code></p><p class="muted">{esc(source["kind"])} · {esc(source["state"])}</p></section></aside></div>'
-        write(out,page,r["title"],desc,body,"catalog",breadcrumb(page,[(STAGES[r["stage"]],"stages/"+r["stage"]+"/index.html"),(grade(r),route_grade(group(r))),(r["unit"],route_unit(k)),(r["title"],None)]))
+        write(out,page,r["title"],desc,body,"catalog",breadcrumb(page,[("A-Level 9709" if r["kind"]=="a_level" else STAGES[r["stage"]],"a-level/index.html" if r["kind"]=="a_level" else "stages/"+r["stage"]+"/index.html"),(grade(r),route_grade(group(r))),(r["unit"],route_unit(k)),(r["title"],None)]))
     page="dashboard/index.html"
-    stage_names={STAGES[s]:rr for s,rr in stages.items()};stage_routes={STAGES[s]:"stages/"+s+"/index.html" for s in stages}
+    stage_names={STAGES[s]:[r for r in rr if r["kind"]!="a_level"] for s,rr in stages.items()};stage_routes={STAGES[s]:"stages/"+s+"/index.html" for s in stages}
+    if alevel:stage_names["A-Level 9709"]=alevel;stage_routes["A-Level 9709"]="a-level/index.html"
     domain_names={DOMAINS[d]:rr for d,rr in domains.items()};domain_routes={DOMAINS[d]:route_domain(d) for d in domains}
     grade_names={STAGES[rr[0]["stage"]]+" / "+group_title(g,rr)+" ("+g.split("/")[-1]+")":rr for g,rr in grades.items()};grade_routes={STAGES[rr[0]["stage"]]+" / "+group_title(g,rr)+" ("+g.split("/")[-1]+")":route_grade(g) for g,rr in grades.items()}
     edge_count=sum(len(r["prerequisite_ids"]) for r in rows);candidate_count=sum(len(r["prerequisite_candidates"]) for r in rows)
@@ -244,5 +266,9 @@ def main():
     (data/"note-paths.json").write_text(json.dumps({r["id"]:note_dir(r).relative_to(ROOT).as_posix() for r in rows},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     (data/"stats.json").write_text(json.dumps(stats,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     write(out,"404.html","页面未找到","返回数学知识库",head("404","这个页面还没有找到","请回到知识库，按标题或知识点 ID 搜索。")+link("404.html","catalog/index.html","返回知识库","button"))
+    urls=[SITE_URL+quote(p.relative_to(out).as_posix().removesuffix("index.html"),safe="/") for p in sorted(out.rglob("index.html"))]
+    sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join("<url><loc>"+xml_escape(u)+"</loc></url>" for u in urls)+"\n</urlset>\n"
+    (out/"sitemap.xml").write_text(sitemap,encoding="utf-8")
+    (out/"robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: "+SITE_URL+"sitemap.xml\n",encoding="utf-8")
     print(json.dumps(stats,ensure_ascii=False))
 if __name__=="__main__":main()
