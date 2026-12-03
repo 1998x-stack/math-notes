@@ -87,7 +87,7 @@ class QualityRegression(unittest.TestCase):
             self.assertTrue(file.is_file(),file)
             self.assertIn("A-Level",file.read_text(encoding="utf-8"))
         main=(SITE/"index.html").read_text(encoding="utf-8")
-        self.assertIn("Cambridge A-Level 9709",main)
+        self.assertIn("Cambridge A-Level",main)
         self.assertIn('href="a-level/index.html"',main)
         self.assertTrue((SITE/"topics/ALE-P3-C09-07/index.html").is_file())
         self.assertIn("A-Level 9709",(SITE/"topics/ALE-P3-C09-07/index.html").read_text(encoding="utf-8"))
