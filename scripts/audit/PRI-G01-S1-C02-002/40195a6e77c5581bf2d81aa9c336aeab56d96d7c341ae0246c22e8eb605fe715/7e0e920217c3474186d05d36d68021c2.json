@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S1-C02-002",
+  "fingerprint": "40195a6e77c5581bf2d81aa9c336aeab56d96d7c341ae0246c22e8eb605fe715",
+  "call_id": "7e0e920217c3474186d05d36d68021c2",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "91e2ebac67f478e5ae37ed51f3958ec475e451ff3a41540e3936793c5ee74e0d",
+  "image_sha256": [],
+  "usage": {
+    "input": 23801,
+    "output": 21721,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20711,
+    "totalTokens": 45522
+  },
+  "outcome": "completed",
+  "output_sha256": "a684fe4ff3df8a4f5bf746385304f3969b809b88dc5e31fc663235934656ee60",
+  "completed_at": "2026-12-03T11:12:02.711476+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The take-away explanation says 'cross out 2' / '划掉2个' but the five displayed circles are all uncrossed, so the static model does not show which two are removed. Show two counters crossed out within the five and the three remaining counters, matching 5 − 2 = 3."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The comparison explanation labels the block '配对' but the English block is 'Rows' and neither language actually shows a one-to-one pairing; the English lead also says '3 more apples, 3 fewer pears' without the comparison baseline. Add a paired display (two matched pairs, three unmatched apples) and write '3 more apples than pears; 3 fewer pears than apples.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English cue 'Find total' is misleading because the total 6 is already given; it can suggest an addition step. Replace with 'Start with the total (6)' or 'Identify the total (6)'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English practice prompt '8 red, 5 blue: how many more red?' omits the nouns and the comparison target. Replace with 'There are 8 red balls and 5 blue balls. How many more red balls than blue balls are there?' and make the title a complete question such as 'How Many More Red Balls?'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English feedback '3 more red; 3 fewer blue' and takeaway 'Difference: left or more/fewer' omit the comparators and are not idiomatic. Rewrite as 'There are 3 more red balls than blue balls, and 3 fewer blue balls than red balls. The difference is what is left, or how many more/fewer one group has than the other.'"
+      }
+    ],
+    "evidence": [
+      "Page 0: Both languages contain 6 cards in the same order with identical formulas and practice/answer pairing; stage=primary, mode=student-feed, content_type=notes; all quantities are within 0–10.",
+      "Page 2: 5 − 2 = 3 and 3 + 2 = 5. The text says 'cross out 2' / '划掉2个', but the five displayed circles are all uncrossed, so the static model does not itself show the removal.",
+      "Page 3: 5 − 2 = 3. With 5 apples and 2 pears, apples exceed pears by 3 and pears are fewer than apples by 3; however, the block lists 5 and 2 without matched pairs, and the English '3 more apples, 3 fewer pears' lacks 'than'.",
+      "Page 4: 6 − 2 = 4 and 4 + 2 = 6. The total 6 is already given, so the English cue 'Find total' is misleading and should be 'Start with the total'.",
+      "Page 5: 8 − 5 = 3. The English prompt '8 red, 5 blue: how many more red?' omits 'balls' and 'than blue'.",
+      "Page 6: 3 + 5 = 8. The English feedback '3 more red; 3 fewer blue' omits 'than blue' and 'than red'.",
+      "Translation parity: page order, formulas, numbers, and the practice/answer link 'compare-8-5' match across zh-CN and en; the defects are English clarity and missing visual pairing/cross-out models, not arithmetic.",
+      "Scope/difficulty: all arithmetic stays within 0–10 and covers take-away and comparison, matching the grade-1 topic; no exam-provenance or source claims are made in the decks.",
+      "Review scope: structured content JSON only; no rendered PNG/HTML was present in the packet, so pixel-level layout and contrast checks were not performed.",
+      "Independent re-solve found no P0 arithmetic or domain error; the listed defects are P1 clarity and pedagogical-model issues."
+    ]
+  }
+}
