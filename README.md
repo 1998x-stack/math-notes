@@ -150,7 +150,7 @@ python -m unittest discover -s tests -v
 
 每个知识点固定两个语言槽位 `zh-CN`、`en`（英文作品可用 en 或 en-GB），每个语言下有 `xiaohongshu`、`douyin`、`wechat`。默认中文/小红书。可通过 `?language=en&platform=wechat` 直接打开所选版本；无成品时明确显示待制作，不回退到别的平台或语言。发布清单 variant 统一 `xhs-zh-cn` / `xhs-en` / `douyin-zh-cn` / `douyin-en` / `wechat-zh-cn` / `wechat-en`；每槽位只允许一个活动版本。微信页脚使用 `.pi/skills/math-note-design/assets/profiles.json` 中的所有者提供身份：微信 · 上海初高中数学直通车 · ID: emptyandbetter；不暗示已验证公众号或视频号。所有 PNG 保持原 Skill 的 3:4 设计默认，非平台上传规格承诺。
 
-物理目录采用学段→课程/年级→专题→稳定 ID→语言→平台；学科领域通过 data/views/by-domain 及网站索引导航，避免因分类纠错移动作品。专题名称若改变，需显式迁移文件，稳定 ID 和发布 URL 不变。1,032 个知识点目录 × 6 槽位 = 6,192 个规划槽位，.gitkeep 和 README 不计入草稿或发布数。`python tools/scaffold.py --write` 支持后续增量创建，生成网站 `data/note-paths.json` 可供自动任务查找物理目录。
+物理目录采用学段→课程/年级→专题→稳定 ID→语言→平台；学科领域通过 data/views/by-domain 及网站索引导航，避免因分类纠错移动作品。专题名称若改变，需显式迁移文件，稳定 ID 和发布 URL 不变。1032 个知识点目录 × 6 槽位 = 6,192 个规划槽位，.gitkeep 和 README 不计入草稿或发布数。`python tools/scaffold.py --write` 支持后续增量创建，生成网站 `data/note-paths.json` 可供自动任务查找物理目录。
 
 新增课标参考记录 source.commit=null，source.kind=editorial_syllabus_extension，链接真实标准；原始 Git 来源保持固定 commit。此类记录是编辑规划而非逐条官方课标映射，完整课标覆盖尚未验证。A-Level P1、P2、P3、Mechanics、S1、S2 的教学条目已建立（共 180 条），但考纲细则、先修关系及数学内容仍在待审核清单中。
 
