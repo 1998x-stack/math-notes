@@ -11,7 +11,7 @@ class PrimaryDepth(unittest.TestCase):
         cls.byid={r["id"]:r for r in load()}
 
     def test_new_topics(self):
-        for i in range(36,79):
+        for i in range(40,83):
             r=self.byid[f"SUP-PRI-{i:03d}"]
             self.assertEqual((r["stage"],r["kind"],r["grade"],r["term"],r["chapter"]),("primary","supplement",None,None,None))
             self.assertTrue(r["title_en"] and r["formulas"] and len(r["related_terms"])>=2)

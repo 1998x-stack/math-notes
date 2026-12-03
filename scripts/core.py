@@ -13,10 +13,44 @@ class Blocked(Exception): pass
 class Retryable(Exception): pass
 class UnsafeRuntime(Blocked): pass
 
+class ContentFailure(Retryable):
+    """Model returned content that can be repaired, not retried as infrastructure."""
+    gate = "content"
+    def __init__(self, message, usage=None):
+        super().__init__(message)
+        self.usage = safe_usage(usage or {})
+
+class LengthFailure(ContentFailure):
+    gate = "output_length"
+
+class InfraFailure(Retryable):
+    """Transient process/network failure; bounded infrastructure retry is appropriate."""
+
+class AuthFailure(UnsafeRuntime):
+    """Shared provider authentication/permission failure; stop claiming new jobs."""
+
 def read(p): return json.loads(Path(p).read_text(encoding="utf-8"))
 def canonical(v): return json.dumps(v, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 def digest(v): return hashlib.sha256(canonical(v).encode()).hexdigest()
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+USAGE_KEYS={"input","output","reasoning","totalTokens","total","cost","cacheRead","cacheWrite","cachedInputTokens"}
+def safe_usage(usage):
+    """Only provider-reported numeric token counts; never content, thinking or logs."""
+    if not isinstance(usage,dict): return {}
+    return {k:v for k,v in usage.items() if k in USAGE_KEYS and type(v) in (int,float) and not isinstance(v,bool)}
+
+def parse_model(value):
+    """provider/model_id where model_id itself may contain slashes."""
+    if not isinstance(value,str) or value.count("/")<1:
+        raise ValueError("model must be provider/model_id")
+    provider,model_id=value.split("/",1)
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*",provider):
+        raise ValueError("invalid model provider")
+    if (not model_id or "//" in model_id or any(c in model_id for c in "\n\r\t ")
+            or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]*",model_id)):
+        raise ValueError("invalid model id")
+    return provider,model_id
 
 def atomic_json(p, v):
     p = Path(p)
@@ -39,12 +73,16 @@ def config(path=None):
         x = read(path)
         if set(x)-set(c): raise ValueError("unknown config keys: "+str(set(x)-set(c)))
         c.update(x)
-    if c["model"] != "iagent/standard" or c["thinking"] != "high":
-        raise ValueError("required model: iagent/standard, thinking: high")
+    parse_model(c["model"])
+    if c["thinking"] not in ("low","medium","high"): raise ValueError("thinking must be low, medium or high")
     if type(c["concurrency"]) is not int or not 1 <= c["concurrency"] <= 2:
         raise ValueError("concurrency must be 1 or 2")
-    for k in ("timeout","render_timeout","repair_rounds","infra_retries"):
-        if type(c[k]) is not int or c[k] < (1 if "timeout" in k else 0): raise ValueError(k)
+    for k in ("timeout","render_timeout"):
+        if type(c[k]) is not int or c[k] < 1: raise ValueError(k)
+    if type(c["repair_rounds"]) is not int or not 0 <= c["repair_rounds"] <= 20: raise ValueError("repair_rounds must be 0..20")
+    if type(c["infra_retries"]) is not int or not 0 <= c["infra_retries"] <= 8: raise ValueError("infra_retries must be 0..8")
+    if type(c["max_output_tokens"]) is not int or not 1024 <= c["max_output_tokens"] <= 262144:
+        raise ValueError("max_output_tokens must be 1024..262144")
     if c["mode"] not in ("student-feed","classroom","editorial","parent-feed"): raise ValueError("mode")
     if c["visual"] not in ("agent","manual") or c["scale"] not in (1,2): raise ValueError("visual/scale")
     if c["cross_level_stage"] not in ("primary","middle-school","high-school","a-level"): raise ValueError("cross_level_stage")
@@ -58,6 +96,8 @@ def skill_digest():
     for folder in ("references","assets","scripts"):
         paths += [p for p in (SKILL/folder).rglob("*") if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc"]
     paths += list((HERE/"prompts").glob("*.md")) + list(HERE.glob("*.py"))
+    paths += [HERE/"config/default.json", HERE/"Dockerfile", HERE/"requirements.txt"]
+    paths += [p for p in (HERE/".dockerignore",) if p.is_file()]
     paths += [ROOT/"AGENTS.md", ROOT/"schemas/publication.schema.json", ROOT/"schemas/topic.schema.json", ROOT/"tools/catalog.py"]
     return digest([(str(p.relative_to(ROOT)),sha(p)) for p in sorted(paths)])
 
@@ -87,7 +127,8 @@ def plan(c, topic=None, stage=None):
                   "routing":{"stage":skill_stage,"mode":c["mode"],"content_type":"notes"},
                   "source_hash":digest(r),"skill_hash":sd,
                   "prerequisites":[{"id":i,"title":byid[i]["title"],"status":r["dependency_status"]} for i in r["prerequisite_ids"]],
-                  "runtime":{"model":c["model"],"thinking":c["thinking"],"visual":c["visual"],"scale":c["scale"],"image":c["image"]}}
+                  "runtime":{"model":c["model"],"thinking":c["thinking"],"visual":c["visual"],"scale":c["scale"],
+                             "image":c["image"],"max_output_tokens":c["max_output_tokens"]}}
         packet["fingerprint"]=digest(packet)
         result.append(packet)
     if topic and not result: raise ValueError("unknown topic or filter mismatch")
@@ -122,7 +163,7 @@ def guard_dest(packet):
     if not dest.is_relative_to(ROOT/"notes") or not dest.is_dir(): raise Blocked("missing or invalid scaffold")
     return dest
 
-def inventory(base):
+def inventory(base, ignore_gitkeep=False):
     base=Path(base)
     if base.is_symlink() or not base.is_dir(): raise Blocked("invalid artifact root")
     out={}
@@ -133,6 +174,7 @@ def inventory(base):
             continue
         if not stat.S_ISREG(p.stat().st_mode): raise Blocked("non-regular artifact")
         rel=p.relative_to(base).as_posix()
+        if ignore_gitkeep and rel==".gitkeep": continue
         if rel not in {"content.json","note.html","review.md","publication.json","png/manifest.json"} and not re.fullmatch(r"png/card-\d{2}\.png",rel):
             raise Blocked("unexpected artifact "+rel)
         out[rel]=sha(p)

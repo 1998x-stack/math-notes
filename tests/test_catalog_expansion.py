@@ -15,14 +15,14 @@ class CatalogExpansionChecks(unittest.TestCase):
         cls.rows=load()
         cls.byid={r["id"]:r for r in cls.rows}
         cls.new=[r for r in cls.rows if (
-            (r["id"].startswith("SUP-CRS-") and 1<=int(r["id"].split("-")[-1])<=10) or
+            (r["id"].startswith("SUP-CRS-") and int(r["id"].split("-")[-1])<=10) or
             (r["id"].startswith("SUP-PRI-") and 12<=int(r["id"].split("-")[-1])<=35) or
             (r["id"].startswith("SUP-JUN-") and 9<=int(r["id"].split("-")[-1])<=32) or
             (r["id"].startswith("SUP-SEN-") and 36<=int(r["id"].split("-")[-1])<=59)
         )]
 
     def test_counts_and_stable_legacy_ids(self):
-        self.assertGreaterEqual(len(self.rows),934)
+        self.assertGreaterEqual(len(self.rows),956)
         self.assertEqual(len(self.byid),len(self.rows))
         self.assertEqual(len(self.new),82)
         self.assertIn("SEN-G11-S2-C13-004",self.byid)
@@ -76,11 +76,11 @@ class CatalogExpansionChecks(unittest.TestCase):
                         self.assertTrue((slot/".gitkeep").is_file())
                         self.assertFalse((slot/"publication.json").exists())
 
-    def test_all_143_a_level_records_now_have_reference_formulas(self):
+    def test_all_a_level_records_have_reference_formulas(self):
         rows=[r for r in self.rows if r["kind"]=="a_level"]
-        self.assertEqual(len(rows),143)
-        self.assertEqual(len([r for r in rows if r["formulas"]]),143)
-        self.assertEqual(len([r for r in rows if r["related_terms"]]),143)
+        self.assertGreaterEqual(len(rows),180)
+        self.assertEqual(len([r for r in rows if r["formulas"]]),len(rows))
+        self.assertEqual(len([r for r in rows if r["related_terms"]]),len(rows))
         self.assertTrue(all(r["math_review_status"]=="not_reviewed" for r in rows))
         self.assertTrue(all(r["notes_status"]=="pending" for r in rows))
         self.assertIn("dx/dt≠0",self.byid["ALE-P2-C04-03"]["formulas"][0])

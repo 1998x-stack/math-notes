@@ -1,5 +1,5 @@
 """Real local Git repository fixtures, without Docker or a model."""
-import concurrent.futures, hashlib, subprocess, tempfile, unittest
+import concurrent.futures, hashlib, subprocess, tempfile, threading, time, unittest
 from pathlib import Path
 from unittest.mock import patch
 from scripts.core import UnsafeRuntime, read, sha
@@ -58,6 +58,21 @@ class GitJournalTests(unittest.TestCase):
         self.git("restore","--staged","other.txt")
         self.git("switch","-c","other")
         with self.assertRaises(UnsafeRuntime): self.j.before_call()
+    def test_external_index_lock_retry_does_not_remove_lock(self):
+        lock=self.root/".git/index.lock"; lock.write_text("")
+        def release():
+            time.sleep(.15); lock.unlink()
+        t=threading.Thread(target=release); t.start()
+        self.j.lock_retries=5; self.j.lock_delay=.05
+        self.j.record(self.event(9))
+        t.join()
+        self.assertEqual(self.git("rev-list","--count","HEAD"),"2")
+        self.assertFalse(lock.exists())
+        lock.write_text("")
+        self.j.lock_retries=1; self.j.lock_delay=.01
+        with self.assertRaises(UnsafeRuntime): self.j.record(self.event(10))
+        self.assertTrue(lock.exists())
+
     def test_final_commit_only_sealed_artifacts(self):
         dest=self.root/"notes/topic/zh-CN/xiaohongshu"; dest.mkdir(parents=True)
         artifact=dest/"content.json"; artifact.write_text("{}")
