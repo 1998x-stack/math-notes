@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S1-C03-003",
+  "fingerprint": "39b337022a8bb73e718246512a43ab4a6cb62671ff1b2a0e3ac04b6bcd75d03c",
+  "call_id": "8ffee9dc455c4162a862e9c67122e830",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a0edbdcf0f1fc82a507976e0279d701f5f14a7ee6a3378b8f77c13b4ad8e3ca6",
+  "image_sha256": [],
+  "usage": {
+    "input": 25131,
+    "output": 16972,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16444,
+    "totalTokens": 42103
+  },
+  "outcome": "completed",
+  "output_sha256": "12f94df67bb29b1d8e0fdf8df6c63becf9dbc8ffabae16a3bd64be6a16ea00b3",
+  "completed_at": "2026-12-03T20:27:27.693680+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The rolling example says only 'push gently from the curved side'; a cylinder lying on its side rolls only when the push is perpendicular to its circular faces. A push along the cylinder's length, even while touching the curved side, makes it slide. Add the push direction in both zh-CN and en, e.g. 'push sideways, not toward either circular end'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The answer/summary overgeneralizes: 'upright: it slides' is not guaranteed, because a gentle push on an upright cylinder may slide, tip, or remain at rest depending on friction and where it is pushed. The core 'will not roll' is correct. Replace the sliding claim with 'does not roll on its flat circular base; it may slide or tip' and qualify the side-lying rule with the perpendicular push."
+      }
+    ],
+    "evidence": [
+      "p2: a right circular cylinder has 2 congruent circular bases and 1 curved lateral surface; the deck's 2 circular bases/1 curved side matches this standard primary-school definition.",
+      "p4: rolling of a horizontal cylinder requires a push perpendicular to its axis; a push parallel to the axis slides. The deck distinguishes curved side vs circular end but does not state the required push direction.",
+      "p5-p6: an upright cylinder contacts the table on a circular face, so it does not roll about a horizontal axis; the practice answer 'will not roll' is correct. However, 'will slide' is not entailed without assumptions about friction and force placement.",
+      "Translation check: zh-CN and en cards 1-6 correspond sentence by sentence; no mathematical divergence found. The same push-direction and sliding overgeneralization issues occur in both languages.",
+      "Source check: immutable GitHub blob at commit 313f1c0b2265640651795ec4ea65b91886c6ffb3/files/grade1.json row 13 matches topic directory PRI-G01-S1-C03-003; no exam provenance or official textbook claim is made."
+    ]
+  }
+}
