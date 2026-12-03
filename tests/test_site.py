@@ -4,7 +4,8 @@ from pathlib import Path
 from urllib.parse import urlsplit, unquote
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"tools"))
-from catalog import load, views, group
+from catalog import load, views, group, note_dir, variant_id
+from scaffold import scaffold
 from build_site import read_cards, key, unit_id
 SITE=ROOT/"_site"
 class Links(HTMLParser):
@@ -20,7 +21,9 @@ class TestLibrary(unittest.TestCase):
     def test_catalog(self):
         views(self.rows)
         self.assertEqual(len(self.rows),len({r["id"] for r in self.rows}))
-        self.assertGreaterEqual(len(self.rows),661)
+        self.assertGreaterEqual(len(self.rows),740)
+        self.assertEqual(scaffold(self.rows),len(self.rows)*6)
+        self.assertEqual(variant_id("wechat","en-GB"),"wechat-en")
         self.assertEqual(self.stats["topics"],len(self.rows))
     def test_pages(self):
         self.assertEqual(len(list((SITE/"topics").glob("*/index.html"))),len(self.rows))
@@ -73,4 +76,7 @@ class TestLibrary(unittest.TestCase):
         self.assertIs(type(s["published_topics"]),int)
         self.assertLessEqual(s["published_topics"],s["published_variants"])
         self.assertEqual(s["published_topics"],sum(x["published"] for x in s["by_stage"].values()))
+        self.assertEqual(s["planned_variant_slots"],len(self.rows)*6)
+        self.assertEqual(sum(s["published_by_language"].values()),s["published_variants"])
+        self.assertEqual(sum(s["published_by_platform"].values()),s["published_variants"])
 if __name__=="__main__":unittest.main()

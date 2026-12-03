@@ -3,7 +3,7 @@ name: math-note-design
 description: >-
   Design polished, mathematically accurate educational notes, Xiaohongshu (小红书) carousel images, formula cards, worked examples, proofs, revision maps and visual math lessons. Use when asked to create or redesign math notes, mathematical posters, primary, middle-school, high-school and A-Level maths teaching cards, Douyin (抖音) branded cards, Chinese or English worked exercises, 一题多解, 错题卡, 知识长图, 数学讲义可视化, or export reusable HTML, SVG and PNG. Do not use for ordinary text-only math answers unless visual design is requested.
 metadata:
-  version: '4.0.0'
+  version: '4.1.0'
   language: zh-CN
 ---
 
@@ -15,9 +15,9 @@ Make mathematics itself the visual hero. Use **70% professional textbook + 20% m
 
 ## Routing and owner branding (required)
 
-Before storyboarding resolve four independent dimensions: `platform` (default `xiaohongshu`, or explicit `douyin`); `stage` (`primary`, `middle-school`, `high-school`, `a-level`, default high-school if unspecified); `language` (`zh-CN` default, `en`/`en-GB` when requested); `content_type` (`notes` default or `exercise`). Choose audience mode separately. Explicit instructions override defaults; do not infer exam board, grade, or English merely from A-Level. For both platforms or bilingual content, create separate validated decks with consistent mathematics. Read [platform branding](references/platform-branding.md), [four-stage curriculum playbook](references/curriculum-playbook.md), and [English localisation](references/english-localization.md).
+Before storyboarding resolve four independent dimensions: `platform` (default `xiaohongshu`, or explicit `douyin` / `wechat`); `stage` (`primary`, `middle-school`, `high-school`, `a-level`, default high-school if unspecified); `language` (`zh-CN` default, `en`/`en-GB` when requested); `content_type` (`notes` default or `exercise`). Choose audience mode separately. Explicit instructions override defaults; do not infer exam board, grade, or English merely from A-Level. For multiple platforms or bilingual content, create separate validated decks with consistent mathematics. Read [platform branding](references/platform-branding.md), [four-stage curriculum playbook](references/curriculum-playbook.md), and [English localisation](references/english-localization.md).
 
-Every image, including cover and answer, must carry the exact owner footer: 小红书 · 初高中数学 · ID: 575281238 by default; 抖音 · 上海初高中数学直通车 · @emptyandbetter only for Douyin. English platform labels may be translated, account name and ID never. Page counter on right. Do not add another account, QR or fake platform affiliation. Legacy footer tagline is retained only as HTML tooltip. `assets/profiles.json` is the source of truth. Do not claim content posted. Both presets are 3:4 images by default; actual video production is separate.
+Every image, including cover and answer, must carry the exact owner footer: 小红书 · 初高中数学 · ID: 575281238 by default; 抖音 · 上海初高中数学直通车 · @emptyandbetter only for Douyin. WeChat uses neutral `微信 · Math Notes` / `WeChat · Math Notes` without an account ID until the owner supplies verified branding. English platform labels may be translated, account name and ID never. Page counter on right. Do not add another account, QR or fake platform affiliation. Legacy footer tagline is retained only as HTML tooltip. `assets/profiles.json` is the source of truth. Do not claim content posted. All three presets are 3:4 images by default; actual video production is separate.
 
 Apply stage-based typography/content budgets and select a theme deliberately (primary matcha, middle-school morandi, high-school academic, A-Level textbook if unspecified). Notes in student/classroom mode require example, independent practice and next-page feedback. Standalone exercise mode may be shorter: preserve the problem, show verified worked solution and recap; do not force a new problem unless helpful. If practice included, the answer still must immediately follow. English mode localises all instructional prose/MathML text/figure labels while preserving exact brand. Check at 180/360px and full size.
 

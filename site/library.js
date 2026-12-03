@@ -14,3 +14,23 @@ document.addEventListener("DOMContentLoaded",()=>{
   form.addEventListener("submit",e=>{e.preventDefault();filter();});
   form.addEventListener("reset",()=>setTimeout(filter,0));filter();
 });
+
+document.addEventListener("DOMContentLoaded",()=>{
+  const picker=document.querySelector("[data-variant-picker]");if(!picker)return;
+  const result=document.querySelector("[data-variant-results]");
+  const decks=[...result.querySelectorAll("[data-note-deck]")], empty=result.querySelector("[data-variant-empty]");
+  const labels={"zh-CN":"中文","en":"英文",xiaohongshu:"小红书",douyin:"抖音",wechat:"微信"};
+  const params=new URLSearchParams(location.search);
+  for(const [key,name,allowed] of [["language","note-language",["zh-CN","en"]],["platform","note-platform",["xiaohongshu","douyin","wechat"]]]){
+    const value=params.get(key);if(allowed.includes(value))picker.querySelector('input[name="'+name+'"][value="'+value+'"]').checked=true;
+  }
+  function select(updateUrl){
+    const l=picker.querySelector('input[name="note-language"]:checked').value,p=picker.querySelector('input[name="note-platform"]:checked').value;
+    let found=0;for(const deck of decks){const ok=deck.dataset.language===l&&deck.dataset.platform===p;deck.hidden=!ok;if(ok)found++;}
+    empty.hidden=found>0;
+    for(const slot of picker.querySelectorAll("[data-slot-language]"))slot.classList.toggle("selected",slot.dataset.slotLanguage===l&&slot.dataset.slotPlatform===p);
+    picker.querySelector("[data-variant-status]").textContent=labels[l]+" · "+labels[p]+"："+(found?"已发布，可浏览和下载":"尚未发布");
+    if(updateUrl){const u=new URL(location.href);u.searchParams.set("language",l);u.searchParams.set("platform",p);history.replaceState(null,"",u);}
+  }
+  picker.addEventListener("change",()=>select(true));select(false);
+});

@@ -13,14 +13,15 @@ def resolve(d):
     return p
 
 def brand_text(p):
-    b=p['brand']; return f"{b['label_en' if p['english'] else 'label_zh']} · {b['name']} · {b['id_prefix']}{b['id']}"
+    b=p['brand']; return " · ".join(x for x in (b['label_en' if p['english'] else 'label_zh'], b['name'], b['id_prefix']+b['id']) if x)
 
 def footer_html(p,n,total,legacy=None):
     b=p['brand'];label=b['label_en' if p['english'] else 'label_zh'];
     title=f' title="{escape(legacy,quote=True)}"' if legacy else ''
+    identity=f'<span class="brand-id" dir="ltr">{escape(b["id_prefix"]+b["id"])}</span>' if b["id"] else ''
     return (f'<footer{title}><span class="brand"><span class="brand-platform">{escape(label)}</span>'
             f'<span class="brand-name" lang="zh-CN">{escape(b["name"])}</span>'
-            f'<span class="brand-id" dir="ltr">{escape(b["id_prefix"]+b["id"])}</span></span>'
+            f'{identity}</span>'
             f'<span class="page-index">{n:02d} / {total:02d}</span></footer>')
 
 def english_leaks(d):

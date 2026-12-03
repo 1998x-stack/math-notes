@@ -4,7 +4,7 @@
 
 **项目网站（GitHub Pages 部署后）**：https://1998x-stack.github.io/math-notes/  
 **知识库**： [JSONL 原始分片](data/topics/) · [CSV / 领域索引](data/views/) · [导入报告](data/import-report.json) · [数据契约](schemas/topic.schema.json)  
-**生成 Skill**： [Pi math-note-design v4.0.0](.pi/skills/math-note-design/SKILL.md) · [Claude 镜像](.claude/skills/math-note-design/SKILL.md)
+**生成 Skill**： [Pi math-note-design v4.1.0 (本仓库扩展；上游 v4.0.0)](.pi/skills/math-note-design/SKILL.md) · [Claude 镜像](.claude/skills/math-note-design/SKILL.md)
 
 ## 1. 愿景与初始数据
 
@@ -16,7 +16,9 @@
 | 小学奥数 | 114 |
 | A-Level P1 | 6 |
 | 独立数学探索 | 19 |
-| **合计** | **661** |
+| **合计** | **661（原始导入）** |
+
+**本次复核后：740 条（661 条原始记录 + 79 条补充，32 条领域纠错）。** [数据复核报告](data/review-report.json) · [后续缺口清单](data/review-backlog.json)。新增 11 小学、8 初中、35 高中、25 A-Level P1；补充课程年级未核定，不冒充原教材章节。
 
 初始知识点来自 [manim_math 固定版本](https://github.com/1998x-stack/manim_math/tree/313f1c0b2265640651795ec4ea65b91886c6ffb3)，导入前的 [完整目录](https://github.com/1998x-stack/manim_math/tree/53e651f6dcf0e4606845a03988f0a9dd2f0a382d/math-notes/catalog)。目录记录不等于完成笔记：106 项奥数规划缺详细描述，全部保留 null，不虚构。六年级小学和初中两套课程均保留。原始数学描述未进行全量审核；参考资料和历史视频的未归类候选不纳入这 661 条。未来可以扩展微积分、A-Level 其他模块等；新增并非覆盖原数据。
 
@@ -53,7 +55,7 @@ math-notes/
 ├── schemas/
 │   ├── topic.schema.json
 │   └── publication.schema.json
-├── notes/<topic-id>/<variant>/       # 一次只生产一个指定知识点
+├── notes/<stage>/<track>/<unit>/<topic-id>/<language>/<platform>/       # 一次只生产一个指定知识点
 │   ├── publication.json
 │   ├── content.json                  # Skill 原始输入
 │   ├── note.html                     # Skill 自包含 HTML
@@ -90,7 +92,7 @@ math-notes/
 | math_review_status | 原始知识内容审核状态 |
 | notes_status | 初始目录固定 pending；实际生产状态从独立 publication 清单派生 |
 
-初次迁移记录了 28 条编辑性依赖建议与 73 条待审候选，不是完整的教育知识图谱。前置为空表示未知或未补充，而非零先修要求。领域分类基于标题与章节规则，需随笔记创作审阅修正；保留相关但语义不同的教材条目。
+初次迁移记录了 28 条编辑性依赖建议与 73 条待审候选；复核新增 36 条编辑建议（合计 64 条），不是完整的教育知识图谱。前置为空表示未知或未补充，而非零先修要求。领域分类基于标题与章节规则，需随笔记创作审阅修正；保留相关但语义不同的教材条目。
 
 追加流程：
 1. 在对应 `data/topics/<stage>/<grade-or-track>.jsonl` 末尾追加唯一新 ID。原 ID 保留，纠错以 Git 历史记录；来源填写真实固定版本与路径。
@@ -100,7 +102,9 @@ math-notes/
 
 ```bash
 python tools/catalog.py --write-views
+python tools/scaffold.py --write
 python tools/catalog.py
+python tools/scaffold.py
 python tools/build_site.py
 python -m unittest discover -s tests -v
 python -m http.server 8000 --directory _site
@@ -110,13 +114,13 @@ python -m http.server 8000 --directory _site
 
 ## 5. 单个 Math Notes 生产规范
 
-不要根据目录批量生成笔记。先选择一个 ID，检查原始教材定位、数学条件、已有版本、先修知识与关联；按 [AGENTS.md](AGENTS.md) 和 Skill 执行。默认小红书/中文，明确请求时另建抖音或英文独立 variant，不复制发布计数。
+不要根据目录批量生成笔记。先选择一个 ID，检查原始教材定位、数学条件、已有版本、先修知识与关联；按 [AGENTS.md](AGENTS.md) 和 Skill 执行。默认小红书/中文，规划中文/英文 × 小红书/抖音/微信六个独立版本，按需逐个制作，不复制发布计数。
 
-例：目标目录 `notes/SEN-G11-S1-C08-003/xhs-zh-cn/`（示范路径，不表示实际已生成）。
+例：目标目录 `notes/senior/g11/s1-c08-平面向量的坐标表示/SEN-G11-S1-C08-003/zh-CN/xiaohongshu/`（示范路径，不表示实际已生成）。
 
 ```bash
 SKILL=.pi/skills/math-note-design
-DEST=notes/SEN-G11-S1-C08-003/xhs-zh-cn
+DEST='notes/senior/g11/s1-c08-平面向量的坐标表示/SEN-G11-S1-C08-003/zh-CN/xiaohongshu'
 # 先按 Skill 内容契约创作 DEST/content.json，独立验证数学后执行
 python "$SKILL/scripts/communication.py" "$DEST/content.json"
 python "$SKILL/scripts/build.py" "$DEST/content.json" --out "$DEST/note.html"
@@ -127,7 +131,7 @@ python tools/build_site.py
 python -m unittest discover -s tests -v
 ```
 
-如尚未安装 Skill 导出依赖：`pip install -r .pi/skills/math-note-design/requirements.txt`，再安装 Chromium。Skill 源自 [math-notes-design-skill v4.0.0](https://github.com/1998x-stack/math-notes-design-skill/tree/v4.0.0)，固定来源 commit `5aa198bfee63280cacee58fe7d8bfc16335d9d44`，保留现有双镜像，不修改其例图/渲染规范。
+如尚未安装 Skill 导出依赖：`pip install -r .pi/skills/math-note-design/requirements.txt`，再安装 Chromium。Skill 源自 [math-notes-design-skill v4.1.0 (本仓库扩展；上游 v4.0.0)](https://github.com/1998x-stack/math-notes-design-skill/tree/v4.0.0)，固定来源 commit `5aa198bfee63280cacee58fe7d8bfc16335d9d44`，本仓库将双镜像同步扩展到 v4.1.0，增加中性微信页脚，不修改原有示例作品。
 
 出版清单：[publication schema](schemas/publication.schema.json)。状态 draft → reviewing → published；发布要求数学与视觉复核均 pass、审核证据文件、真实 HTML、内容 JSON、PASS 的 Skill manifest、PNG 顺序/尺寸/SHA256 全部一致。构建自动生成 ZIP（不提交重复图片 ZIP），只复制发布版本和显式示例。源 Skill 的 PASS 仅代表已有自动布局检查，不等于独立数学审核。真实发布后才计入仪表盘。
 
@@ -140,3 +144,11 @@ python -m unittest discover -s tests -v
 ## 7. 长期维护
 
 初始 661 条是起点而非终点。每个知识点可包含多个独立平台/语言/教学模式版本；统一复用 ID，允许增量添加、关系修正和旧版本追溯。不要把历史 Skill 示例视为正式产出。详细创作与提交规则见 AGENTS.md。 
+
+## 8. 六版本选择与物理目录
+
+每个知识点固定两个语言槽位 `zh-CN`、`en`（英文作品可用 en 或 en-GB），每个语言下有 `xiaohongshu`、`douyin`、`wechat`。默认中文/小红书。可通过 `?language=en&platform=wechat` 直接打开所选版本；无成品时明确显示待制作，不回退到别的平台或语言。发布清单 variant 统一 `xhs-zh-cn` / `xhs-en` / `douyin-zh-cn` / `douyin-en` / `wechat-zh-cn` / `wechat-en`；每槽位只允许一个活动版本。微信页脚使用中性 Math Notes 项目标识，不编造公众号 ID。所有 PNG 保持原 Skill 的 3:4 设计默认，非平台上传规格承诺。
+
+物理目录采用学段→课程/年级→专题→稳定 ID→语言→平台；学科领域通过 data/views/by-domain 及网站索引导航，避免因分类纠错移动作品。专题名称若改变，需显式迁移文件，稳定 ID 和发布 URL 不变。740 个知识点目录 × 6 槽位 = 4440 个实际 Git 占位目录，.gitkeep 和 README 不计入草稿或发布数。`python tools/scaffold.py --write` 支持后续增量创建，生成网站 `data/note-paths.json` 可供自动任务查找物理目录。
+
+新增课标参考记录 source.commit=null，source.kind=editorial_syllabus_extension，链接真实标准；原始 Git 来源保持固定 commit。此类记录是编辑规划而非逐条官方课标映射，完整课标覆盖尚未验证。A-Level 当前优先 P1，后续 P2/P3/Mechanics/S1/S2 见 backlog。

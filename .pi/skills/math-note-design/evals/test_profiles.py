@@ -14,6 +14,9 @@ class ProfileTests(unittest.TestCase):
   h=build(self.d);self.assertEqual(h.count('ID: 575281238'),len(self.d['cards']));self.assertNotIn('emptyandbetter',h)
  def test_douyin(self):
   self.d['platform']='douyin';h=build(self.d);self.assertEqual(h.count('@emptyandbetter'),len(self.d['cards']));self.assertNotIn('575281238',h)
+ def test_wechat(self):
+  self.d['platform']='wechat';h=build(self.d);self.assertEqual(h.count('data-platform="wechat"'),len(self.d['cards']));self.assertIn('微信</span>',h);self.assertNotIn('575281238',h);self.assertNotIn('emptyandbetter',h)
+  d=load('a-level-differentiation-en');d['platform']='wechat';h=build(d);self.assertIn('WeChat</span>',h);self.assertNotIn('brand-id" dir=',h)
  def test_exact_brand(self):
   self.d['footer']='custom';h=build(self.d);self.assertIn('title="custom"',h);self.assertIn('初高中数学</span>',h)
  def test_invalid_routes(self):

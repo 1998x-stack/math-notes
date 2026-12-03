@@ -8,7 +8,10 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 TAX = json.loads((DATA / "taxonomy.json").read_text(encoding="utf-8"))
 FIELDS = TAX["csv_fields"]
-KINDS = {"curriculum", "olympiad", "a_level", "exploration"}
+KINDS = {"curriculum", "olympiad", "a_level", "exploration", "supplement"}
+LANGUAGE_SLOTS = ("zh-CN", "en")
+PLATFORM_SLOTS = ("xiaohongshu", "douyin", "wechat")
+SOURCE_URLS = {"https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html", "https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html", "https://www.cambridgeinternational.org/Images/697427-2026-2027-syllabus.pdf"}
 ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]{1,100}$")
 ARRAYS = ["formulas", "related_terms", "aliases", "related_topic_ids", "prerequisite_ids", "successor_ids", "legacy_manim_elements"]
 STAGES = list(TAX["stages"])
@@ -22,7 +25,19 @@ def group(r):
         return "primary/olympiad"
     if r["kind"] == "a_level":
         return "senior/a-level"
-    return r["stage"] + "/exploration"
+    return r["stage"] + ("/supplement" if r["kind"]=="supplement" else "/exploration")
+def note_dir(r):
+    unit=re.sub(r'[\/\\:*?"<>|\x00-\x1f]',"_",r["unit"]).strip().rstrip(". ")
+    require(unit not in {"",".",".."},f"{r['id']}: invalid unit directory")
+    if r["term"]:
+        unit=f's{r["term"]}-c{r["chapter"]:02d}-'+unit
+    return ROOT/"notes"/group(r)/unit/r["id"]
+def language_slot(language):
+    require(language in {"zh-CN","en","en-GB"},"invalid locale")
+    return "zh-CN" if language=="zh-CN" else "en"
+def variant_id(platform,language):
+    require(platform in PLATFORM_SLOTS,"invalid platform")
+    return {"xiaohongshu":"xhs","douyin":"douyin","wechat":"wechat"}[platform]+"-"+("zh-cn" if language_slot(language)=="zh-CN" else "en")
 def load():
     rows = []
     for path in sorted((DATA / "topics").rglob("*.jsonl")):
@@ -52,8 +67,12 @@ def load():
                     require(len(r[k]) == len(set(r[k])), f"{r['id']}: duplicate {k}")
             require(isinstance(r["prerequisite_candidates"], list) and all(isinstance(x, dict) and isinstance(x.get("id"), str) and x.get("reason") for x in r["prerequisite_candidates"]), f"{r['id']}: candidate structure")
             source = r["source"]
-            require(isinstance(source, dict) and all(source.get(k) for k in ("repo","commit","path","url","kind","state")), f"{r['id']}: source")
-            require(re.fullmatch(r"[0-9a-f]{40}", source["commit"]) and source["url"].startswith("https://github.com/"), f"{r['id']}: immutable source")
+            require(isinstance(source, dict) and all(source.get(k) for k in ("repo","path","url","kind","state")) and "commit" in source, f"{r['id']}: source")
+            if source["kind"]=="editorial_syllabus_extension":
+                require(source["commit"] is None and source["url"] in SOURCE_URLS and source["state"]=="planned",f"{r['id']}: editorial source")
+                require(r["kind"] in {"supplement","a_level"} and r["grade"] is None,f"{r['id']}: do not guess grade")
+            else:
+                require(isinstance(source["commit"],str) and re.fullmatch(r"[0-9a-f]{40}", source["commit"]) and source["url"].startswith("https://github.com/"), f"{r['id']}: immutable source")
             rows.append(r)
     byid = {r["id"]:r for r in rows}
     require(rows and len(byid)==len(rows), "empty catalog or duplicate IDs")

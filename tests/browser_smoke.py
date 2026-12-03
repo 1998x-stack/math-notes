@@ -32,6 +32,14 @@ try:
                 p.screenshot(path=str(OUT/f"{label}-{name}.png"),full_page=False)
                 overflow=p.evaluate("""() => ({width: innerWidth, scroll: document.documentElement.scrollWidth, offenders: [...document.querySelectorAll("body *")].filter(e=>e.getBoundingClientRect().right>innerWidth+2 && !e.closest(".table-scroll")).slice(0,12).map(e=>({tag:e.tagName,cls:String(e.className),right:e.getBoundingClientRect().right,width:e.getBoundingClientRect().width}))})""")
                 assert overflow["scroll"] <= overflow["width"] + 1,(label,path,overflow)
+                if name=="topic":
+                    assert p.locator('input[name="note-language"]:checked').input_value()=="zh-CN"
+                    assert p.locator('input[name="note-platform"]:checked').input_value()=="xiaohongshu"
+                    p.locator('input[name="note-language"][value="en"]').check(force=True)
+                    p.locator('input[name="note-platform"][value="wechat"]').check(force=True)
+                    assert "language=en" in p.url and "platform=wechat" in p.url
+                    assert "英文 · 微信" in p.locator("[data-variant-status]").inner_text()
+                    p.reload();assert p.locator('input[name="note-platform"]:checked').input_value()=="wechat"
                 if name=="catalog":
                     p.locator("#q").fill("PRI-G01-S1-C01-001")
                     assert p.locator("[data-topic]:visible").count()==1
