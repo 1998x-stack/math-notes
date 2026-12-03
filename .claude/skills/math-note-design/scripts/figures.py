@@ -53,6 +53,76 @@ def triangle_angles(uid):
     return _svg(body,'等腰三角形，两个底角各为50度，顶角80度。',uid)
 
 FIGURES.update({'fraction-bar':fraction_bar,'triangle-angles':triangle_angles})
+
+def _pairing_object(kind,cx,cy):
+    x,y=f'{cx:g}',f'{cy:g}'
+    if kind=='apple':
+        shape=(f'<circle cx="{x}" cy="{y}" r="30" fill="var(--accent)" fill-opacity=".18" stroke="var(--accent)" stroke-width="4"/>'
+               f'<path d="M{x} {cy-30:g} V{cy-44:g}" stroke="var(--accent)" stroke-width="4" fill="none"/>'
+               f'<ellipse cx="{cx+11:g}" cy="{cy-43:g}" rx="11" ry="6" fill="var(--secondary)" transform="rotate(-24 {cx+11:g} {cy-43:g})"/>')
+    elif kind=='pear':
+        shape=(f'<path d="M{x} {cy-34:g} C{cx-11:g} {cy-20:g} {cx-28:g} {cy-6:g} {cx-28:g} {cy+12:g} C{cx-28:g} {cy+30:g} {cx-14:g} {cy+36:g} {x} {cy+36:g} C{cx+14:g} {cy+36:g} {cx+28:g} {cy+30:g} {cx+28:g} {cy+12:g} C{cx+28:g} {cy-6:g} {cx+11:g} {cy-20:g} {x} {cy-34:g} Z" fill="var(--secondary)" fill-opacity=".18" stroke="var(--secondary)" stroke-width="4"/>'
+               f'<path d="M{x} {cy-34:g} V{cy-46:g}" stroke="var(--secondary)" stroke-width="4" fill="none"/>')
+    elif kind=='square':
+        shape=f'<rect x="{cx-28:g}" y="{cy-28:g}" width="56" height="56" fill="var(--accent)" fill-opacity=".18" stroke="var(--accent)" stroke-width="4"/>'
+    elif kind=='circle':
+        shape=f'<circle cx="{x}" cy="{y}" r="28" fill="var(--secondary)" fill-opacity=".18" stroke="var(--secondary)" stroke-width="4"/>'
+    else: raise ValueError(f'unknown pairing object: {kind}')
+    return f'<g data-object="{kind}" data-cx="{x}" data-cy="{y}">{shape}</g>'
+
+def _object_pairing(uid,left_kind,left_xs,right_kind,right_xs,matched_xs,left_label,right_label,unmatched_label,unmatched_x,unmatched_y,aria):
+    # Two labelled rows at y=100/280; only matched_xs receive vertical one-to-one connectors.
+    body=f'<text x="20" y="42" class="small">{escape(left_label)}</text><text x="20" y="220" class="small">{escape(right_label)}</text>'
+    body+=''.join(_pairing_object(left_kind,x,100) for x in left_xs)
+    body+=''.join(_pairing_object(right_kind,x,280) for x in right_xs)
+    left_bottom=100+(30 if left_kind=='apple' else 28)
+    right_top=280-(34 if right_kind=='pear' else 28)
+    for i,x in enumerate(matched_xs):
+        body+=f'<path class="a" data-pair="left-{i+1} right-{i+1}" d="M{x:g} {left_bottom+3:g} V{right_top-3:g}"/>'
+    body+=f'<text x="{unmatched_x:g}" y="{unmatched_y:g}" text-anchor="middle" class="small">{escape(unmatched_label)}</text>'
+    return _svg(body,aria,uid,"0 0 760 380")
+
+def object_pairing_3_2(uid):
+    return _object_pairing(uid,'apple',[250,435,620],'pear',[250,435],[250,435],'苹果 3 个','梨 2 个','未配对',620,180,'计数配对图：3 个苹果与 2 个梨，2 条一对一连线，1 个苹果未配对。')
+
+def object_pairing_2_5(uid):
+    return _object_pairing(uid,'square',[250,362.5],'circle',[250,362.5,475,587.5,700],[250,362.5],'正方形 2 个','圆形 5 个','未配对 3 个',587.5,350,'计数配对图：2 个正方形与 5 个圆形，2 条一对一连线，3 个圆形未配对。')
+
+def _stick_row(cx,cy,count,height=44):
+    width,gap=16,10
+    total=count*width+(count-1)*gap
+    x0=cx-total/2
+    return ''.join(f'<rect class="stick" x="{x0+i*(width+gap):g}" y="{cy-height/2:g}" width="{width}" height="{height}" rx="4" fill="var(--accent)" fill-opacity=".22" stroke="var(--accent)" stroke-width="3"/>' for i in range(count))
+
+def _number_bond(uid,whole,parts,aria):
+    # Whole box y=56–134; separate part boxes y=210–310. Repeated sticks are never one group.
+    body=f'<text x="380" y="42" text-anchor="middle" class="small">整体 {whole}</text>'
+    body+='<rect x="230" y="56" width="300" height="78" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>'
+    body+=f'<g data-group="whole" data-label="{whole}">{_stick_row(380,95,whole,44)}</g>'
+    body+='<path class="a" d="M380 134 L230 208"/><path class="a" d="M380 134 L530 208"/>'
+    for i,(count,label) in enumerate(parts):
+        cx=230 if i==0 else 530; unknown=label=='?'; part_name='left' if i==0 else 'right'
+        stroke='var(--muted)' if unknown else 'var(--accent)'; dash=' stroke-dasharray="9 7"' if unknown else ''; text_class='small a-text' if unknown else 'small'
+        body+=f'<g data-group="part" data-part="{part_name}" data-label="{escape(label)}"><rect x="{cx-110}" y="210" width="220" height="100" fill="var(--surface)" stroke="{stroke}" stroke-width="3"{dash}/>{_stick_row(cx,260,count,44)}</g>'
+        body+=f'<text x="{cx}" y="354" text-anchor="middle" class="{text_class}">部分 {escape(label)}</text>'
+    return _svg(body,aria,uid,"0 0 760 380")
+
+def number_bond_5(uid):
+    return _number_bond(uid,5,[(2,'2'),(3,'3')],'合与分图：整体 5 根计数棒，分成部分 2 和部分 3；整体与各部分分别标注。')
+
+def number_bond_6(uid):
+    return _number_bond(uid,6,[(2,'2'),(4,'4')],'合与分图：整体 6 根计数棒，分成部分 2 和部分 4；整体与各部分分别标注。')
+
+def number_bond_7(uid):
+    return _number_bond(uid,7,[(3,'3'),(4,'4')],'合与分图：整体 7 根计数棒，分成部分 3 和部分 4；整体与各部分分别标注。')
+
+def number_bond_6_question(uid):
+    return _number_bond(uid,6,[(2,'2'),(4,'?')],'合与分问题图：整体 6 根计数棒，已知部分 2，另一部分是问号；数一数问号部分的计数棒。')
+
+def number_bond_7_question(uid):
+    return _number_bond(uid,7,[(3,'3'),(4,'?')],'合与分问题图：整体 7 根计数棒，已知部分 3，另一部分是问号；数一数问号部分的计数棒。')
+
+FIGURES.update({'object-pairing-3-2':object_pairing_3_2,'object-pairing-2-5':object_pairing_2_5,'number-bond-5':number_bond_5,'number-bond-6':number_bond_6,'number-bond-7':number_bond_7,'number-bond-6-question':number_bond_6_question,'number-bond-7-question':number_bond_7_question})
 _EN={
 '向量 a=(3,2)，b=(4,0)，a 在 b 方向的有向投影为 3。':'Vectors a=(3,2), b=(4,0); the signed scalar projection of a onto b is 3.',
 '有向投影 = 3':'Projection = 3',
@@ -79,3 +149,18 @@ def triangle_question(uid):
     return triangle_angles(uid).replace('等腰三角形，两个底角各为50度，顶角80度。','等腰三角形，两个底角各为50度，求顶角。').replace('>80°</text>','>?</text>')
 FIGURES['triangle-question']=triangle_question
 _EN['等腰三角形，两个底角各为50度，求顶角。']='Isosceles triangle: base angles 50° each; find the apex angle.'
+_EN.update({
+'计数配对图：3 个苹果与 2 个梨，2 条一对一连线，1 个苹果未配对。':'Counting match diagram: 3 apples and 2 pears; 2 one-to-one connectors; 1 apple unmatched.',
+'计数配对图：2 个正方形与 5 个圆形，2 条一对一连线，3 个圆形未配对。':'Counting match diagram: 2 squares and 5 circles; 2 one-to-one connectors; 3 circles unmatched.',
+'合与分图：整体 5 根计数棒，分成部分 2 和部分 3；整体与各部分分别标注。':'Part-part-whole diagram: a whole of 5 counting sticks split into part 2 and part 3; whole and parts are labelled separately.',
+'合与分图：整体 6 根计数棒，分成部分 2 和部分 4；整体与各部分分别标注。':'Part-part-whole diagram: a whole of 6 counting sticks split into part 2 and part 4; whole and parts are labelled separately.',
+'合与分图：整体 7 根计数棒，分成部分 3 和部分 4；整体与各部分分别标注。':'Part-part-whole diagram: a whole of 7 counting sticks split into part 3 and part 4; whole and parts are labelled separately.',
+'合与分问题图：整体 6 根计数棒，已知部分 2，另一部分是问号；数一数问号部分的计数棒。':'Part-part-whole question: a whole of 6 counting sticks; one part is 2 and the other part is a question mark; count the sticks in the question-mark part.',
+'合与分问题图：整体 7 根计数棒，已知部分 3，另一部分是问号；数一数问号部分的计数棒。':'Part-part-whole question: a whole of 7 counting sticks; one part is 3 and the other part is a question mark; count the sticks in the question-mark part.'
+})
+_EN.update({
+'苹果 3 个':'Apples: 3','梨 2 个':'Pears: 2',
+'正方形 2 个':'Squares: 2','圆形 5 个':'Circles: 5','未配对 3 个':'3 unmatched','未配对':'Unmatched',
+'整体 5':'Whole 5','整体 6':'Whole 6','整体 7':'Whole 7',
+'部分 2':'Part 2','部分 3':'Part 3','部分 4':'Part 4','部分 ?':'Part ?'
+})
