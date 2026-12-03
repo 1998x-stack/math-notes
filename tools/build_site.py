@@ -59,7 +59,20 @@ def package(out, route, folder, html_file, metadata):
     manifest=jsread(folder/"manifest.json"); names=read_cards(folder,manifest)
     target=out/route
     target.mkdir(parents=True,exist_ok=True)
-    shutil.copyfile(html_file,target/"note.html")
+    # Instrument only the website copy; do not change source Skill HTML/MathML/SVG.
+    original=html_file.read_text(encoding="utf-8")
+    require("</head>" in original and "<body" in original and 'class="deck"' in original and 'class="card ' in original,
+            f"{html_file}: expected Skill HTML card document")
+    reader_page=route+"/note.html"
+    back="examples/index.html" if metadata.get("status")=="demo" else "topics/"+metadata["topic_id"]+"/index.html"
+    reader_assets=(
+        '<link rel="stylesheet" href="'+esc(relative(reader_page,"assets/note-reader.css"))+'">'
+        '<script defer src="'+esc(relative(reader_page,"assets/note-reader.js"))+'"></script>'
+    )
+    readable=original.replace("</head>",reader_assets+"</head>",1)
+    readable=readable.replace("<body",'<body data-reader-back="'+esc(relative(reader_page,back))+
+                              '" data-reader-zip="'+esc(relative(reader_page,route+"/images.zip"))+'"',1)
+    (target/"note.html").write_text(readable,encoding="utf-8")
     shutil.copyfile(folder/"manifest.json",target/"manifest.json")
     for name in names: shutil.copyfile(folder/name,target/name)
     with zipfile.ZipFile(target/"images.zip","w",compression=zipfile.ZIP_DEFLATED) as z:
@@ -171,7 +184,7 @@ def main():
     rows=load();views(rows);byid={r["id"]:r for r in rows}
     if out.exists():shutil.rmtree(out)
     out.mkdir();(out/"assets").mkdir();(out/".nojekyll").touch()
-    for name in ["library.css","library.js"]:shutil.copyfile(ROOT/"site"/name,out/"assets"/name)
+    for name in ["library.css","library.js","note-reader.css","note-reader.js"]:shutil.copyfile(ROOT/"site"/name,out/"assets"/name)
     pub,work,variants=publications(out,byid);examples=demos(out)
     grades,domains,units,stages=defaultdict(list),defaultdict(list),defaultdict(list),defaultdict(list)
     for r in rows:
