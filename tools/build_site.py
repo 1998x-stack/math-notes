@@ -103,13 +103,21 @@ def demos(out):
         results.append(package(out,"downloads/demo/"+slug,rendered/slug,rendered/(slug+".html"),{"title":title,"variant":slug,"status":"demo","platform":None,"language":None}))
     return results
 def page_shell(page,title,desc,body,section="",bread=""):
-    nav=[("index.html","首页","home"),("catalog/index.html","知识库","catalog"),("a-level/index.html","A-Level","a-level"),("dashboard/index.html","仪表盘","dashboard"),("examples/index.html","设计示例","examples")]
-    links="".join(f'<a href="{esc(relative(page,p))}"'+(' aria-current="page"' if section==s else '')+f'>{esc(label)}</a>' for p,label,s in nav)
+    # Two corner destinations open separately; the centered mark returns home.
+    # Do not repeat the full site navigation on the minimal landing page.
+    example_url=esc(relative(page,"examples/index.html"))
+    dashboard_url=esc(relative(page,"dashboard/index.html"))
+    home_url=esc(relative(page,"index.html"))
     canonical=SITE_URL+quote(page.removesuffix("index.html"),safe="/")
     robots='<meta name="robots" content="noindex">' if page=="404.html" else ""
+    header=f'''<header class="site-header"><div class="header-inner header-compact">
+      <a class="corner-entry corner-example" href="{example_url}" target="_blank" rel="noopener" aria-label="在新标签页打开示例看板" title="示例看板（新标签页）"><span class="entry-symbol" aria-hidden="true">▦</span><span>示例看板</span></a>
+      <a class="brand brand-center" href="{home_url}" aria-label="Math Notes 首页"><span class="brand-mark">∑</span><span>Math Notes<small>数学知识图书馆</small></span></a>
+      <a class="corner-entry corner-dashboard" href="{dashboard_url}" target="_blank" rel="noopener" aria-label="在新标签页打开数据仪表盘" title="数据仪表盘（新标签页）"><span>数据仪表盘</span><span class="entry-symbol" aria-hidden="true">◫</span></a>
+    </div></header>'''
     return f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{esc(desc[:180])}"><title>{esc(title)} · Math Notes</title><link rel="canonical" href="{esc(canonical)}"><meta property="og:type" content="website"><meta property="og:title" content="{esc(title)} · Math Notes"><meta property="og:description" content="{esc(desc[:180])}"><meta property="og:url" content="{esc(canonical)}">{robots}<link rel="stylesheet" href="{esc(relative(page,"assets/library.css"))}"><script defer src="{esc(relative(page,"assets/library.js"))}"></script></head>
-<body><a class="skip" href="#main">跳至内容</a><header class="site-header"><div class="header-inner"><a class="brand" href="{esc(relative(page,"index.html"))}"><span class="brand-mark">∑</span><span>Math Notes<small>数学知识图书馆</small></span></a><nav aria-label="主导航">{links}<a href="https://github.com/1998x-stack/math-notes">GitHub ↗</a></nav></div></header><main id="main" class="wrap">{bread}{body}</main><footer class="site-footer"><div class="wrap footer-inner"><span>Math Notes · 数学知识图书馆</span><span>知识条目 ≠ 已发布笔记 · 来源可追溯 · <a href="https://github.com/1998x-stack/math-notes">开源仓库</a></span></div></footer></body></html>'''
+<body class="site-page page-{esc(section or "standard")}"><a class="skip" href="#main">跳至内容</a>{header}<main id="main" class="wrap">{bread}{body}</main><footer class="site-footer"><div class="wrap footer-inner"><span>Math Notes · 数学知识图书馆</span><span>知识条目 ≠ 已发布笔记 · 来源可追溯 · <a href="https://github.com/1998x-stack/math-notes">开源仓库</a></span></div></footer></body></html>'''
 def write(out,page,title,desc,body,section="",bread=""):
     p=out/page;p.parent.mkdir(parents=True,exist_ok=True)
     p.write_text(page_shell(page,title,desc,body,section,bread),encoding="utf-8")
@@ -170,17 +178,29 @@ def main():
         grades[group(r)].append(r);domains[r["domain"]].append(r);units[key(r)].append(r);stages[r["stage"]].append(r)
     done=len(pub); variant_count=sum(len(x) for x in pub.values()); images=sum(len(a["files"]) for v in pub.values() for a in v)
     home="index.html"
-    hero=f'<section class="hero"><div><p class="eyebrow">THE MATHEMATICS LIBRARY / 01</p><h1>把数学，<br>学成一张<span>知识网络。</span></h1><p class="lede">从数数到抽象代数，从几何直觉到严格推导。按年级或领域探索知识点，逐步积累可阅读、可下载的数学笔记。</p><div class="actions">{link(home,"catalog/index.html","探索知识库 →","button")}{link(home,"dashboard/index.html","查看建设进度","secondary")}</div></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 420 300" role="presentation"><defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#c9d8d5" stroke-width="1"/></pattern></defs><rect width="420" height="300" fill="url(#grid)"/><path d="M30 250H390M90 20V280" stroke="#527b7a" stroke-width="1.5"/><path d="M35 244Q180 9 365 244" fill="none" stroke="#11766f" stroke-width="3"/><circle cx="200" cy="128" r="82" fill="none" stroke="#c18450" stroke-width="2"/><path d="M118 128L260 70L255 189Z" fill="#fff8e9" fill-opacity=".65" stroke="#142c38" stroke-width="2"/><circle cx="118" cy="128" r="5" fill="#11766f"/><circle cx="260" cy="70" r="5" fill="#11766f"/><circle cx="255" cy="189" r="5" fill="#11766f"/><text x="300" y="53" fill="#142c38" font-size="20" font-family="Georgia">f(x)</text><text x="104" y="268" fill="#142c38" font-size="14" font-family="Georgia">0</text></svg><p>数 · 形 · 关系 · 证明</p></div></section>'
-    stats='<div class="metrics">'+metric("知识点",len(rows),"来源已记录")+metric("已发布知识点",done,f"{pct(done,len(rows))}% 覆盖")+metric("笔记版本",variant_count,"语言 / 平台独立")+metric("可下载图片",images,"不含示例")+'</div>'
-    stage_cards=''.join(group_card(home,"stages/"+s+"/index.html",STAGES[s],"学段 / "+s,[r for r in stages[s] if r["kind"]!="a_level"],pub) for s in STAGES if s in stages)
+    primary=[r for r in rows if r["stage"]=="primary"]
+    junior=[r for r in rows if r["stage"]=="junior"]
+    senior=[r for r in rows if r["stage"]=="senior" and r["kind"]!="a_level"]
     alevel=[r for r in rows if r["kind"]=="a_level"]
-    if alevel:stage_cards+=group_card(home,"a-level/index.html","Cambridge A-Level 9709","国际课程体系",alevel,pub)
-    domain_cards=''.join(group_card(home,route_domain(d),DOMAINS[d],"数学领域",domains[d],pub) for d in DOMAINS if d in domains)
-    grade_cards=''.join(group_card(home,route_grade(g),group_title(g,rr),STAGES[rr[0]["stage"]]+" / "+g,rr,pub) for g,rr in grades.items())
-    example_section='<section class="section"><div class="section-head"><div><p class="eyebrow">DESIGN SYSTEM</p><h2>笔记设计与下载示例</h2><p>复用现有 Skill 的四套作品；不表示对应知识点已经发布。</p></div>'+link(home,"examples/index.html","全部示例 →","secondary")+'</div><div class="preview-grid">'+''.join(f'<a href="{esc(relative(home,"examples/index.html"))}" class="preview"><img loading="lazy" src="{esc(relative(home,x["route"]+"/"+x["files"][0]))}" width="{x["width"]}" height="{x["height"]}" alt="{esc(x["title"])}"><span>{esc(x["title"])}</span></a>' for x in examples)+'</div></section>'
-    body=hero+stats+'<section class="section"><div class="section-head"><div><p class="eyebrow">01 / LEARN BY STAGE</p><h2>按学段学习</h2></div></div><div class="grid stage-grid">'+stage_cards+'</div></section><section class="section"><div class="section-head"><div><p class="eyebrow">02 / KNOWLEDGE DOMAINS</p><h2>按数学领域探索</h2></div></div><div class="grid four">'+domain_cards+'</div></section><section class="section"><div class="section-head"><div><p class="eyebrow">03 / CURRICULUM</p><h2>年级与课程体系</h2><p>小学、初中六年级保留原仓库的独立编排。</p></div></div><div class="grid four">'+grade_cards+'</div></section>'+example_section
-    write(out,home,"首页","按年级与领域探索数学知识点",body,"home")
+    olympiad=[r for r in rows if r["kind"]=="olympiad"]
+    explorations=[r for r in rows if r["stage"]=="cross-level"]
+    stage_links=[
+        ("小学",str(len(primary))+" 个知识点","stages/primary/index.html","01"),
+        ("初中",str(len(junior))+" 个知识点","stages/junior/index.html","02"),
+        ("高中",str(len(senior))+" 个知识点","stages/senior/index.html","03"),
+        ("A-Level",str(len(alevel))+" 个知识点","a-level/index.html","04"),
+        ("小学奥数",str(len(olympiad))+" 个专题","grades/primary/olympiad/index.html","05"),
+        ("跨学段探索",str(len(explorations))+" 个主题","stages/cross-level/index.html","06")
+    ]
+    stage_options=''.join(
+        f'<a class="stage-option" href="{esc(relative(home,url))}"><span class="stage-index">{esc(number)}</span><span class="stage-caption"><strong>{esc(name)}</strong><small>{esc(count)}</small></span><span class="stage-arrow" aria-hidden="true">↗</span></a>'
+        for name,count,url,number in stage_links)
+    intro='<section class="home-intro"><p class="eyebrow">MATH NOTES / KNOWLEDGE LIBRARY</p><h1>数学，从这里<span>开始。</span></h1><p>不必一次学完所有内容。选择一个知识点，或从适合自己的年级进入。</p></section>'
+    by_topic=f'<section class="home-choice home-choice-topic" aria-labelledby="home-topic-title"><div class="home-choice-head"><span class="eyebrow">01 / SEARCH BY TOPIC</span><span class="home-corner" aria-hidden="true">↗</span></div><h2 id="home-topic-title">按知识点探索</h2><p>查找概念、公式与专题，沿着知识关系逐步学习。</p><div class="home-choice-foot"><span>{len(rows)} 个知识点 · {len(domains)} 个数学领域</span>{link(home,"catalog/index.html","打开知识点目录 →","home-cta")}</div></section>'
+    by_stage='<section class="home-choice home-choice-stage" aria-labelledby="home-stage-title"><div class="home-choice-head"><span class="eyebrow">02 / FOLLOW YOUR PATH</span><span class="home-corner" aria-hidden="true">↗</span></div><h2 id="home-stage-title">按学段与年级进入</h2><p>从小学、初中、高中到 Cambridge A-Level，也可选择奥数与数学探索。</p><div class="home-stage-options">'+stage_options+'</div></section>'
+    write(out,home,"首页","从知识点或学段年级进入数学知识图书馆。",'<div class="home-landing">'+intro+'<div class="home-choices">'+by_topic+by_stage+'</div></div>',"home")
     page="catalog/index.html"
+
     write(out,page,"知识库","搜索全部知识点",head("CATALOG",f"知识库 / {len(rows)} 个知识点","按标题、关联词、领域、学段及发布状态筛选。知识点描述包含来源内容及明确标注的编辑提纲，尚需数学审核。")+filter_ui(grades)+topic_list(page,rows,pub),"catalog",breadcrumb(page,[("知识库",None)]))
     if alevel:
         module_names={"P1":"Pure Mathematics 1","P2":"Pure Mathematics 2","P3":"Pure Mathematics 3","M1":"Mechanics","S1":"Probability & Statistics 1","S2":"Probability & Statistics 2"}
@@ -258,7 +278,9 @@ def main():
     body=head("PRODUCTION DASHBOARD","建设仪表盘","基于实际仓库数据与通过校验的发布清单生成；不收集访问量或下载量，也不把示例计入生产进度。")+metrics+'<section class="section"><h2>学段完成率</h2>'+table_rows(page,stage_names,stage_routes,pub)+'</section><section class="section"><h2>领域分布与完成率</h2>'+table_rows(page,domain_names,domain_routes,pub)+'</section><section class="section"><h2>年级与课程体系</h2>'+table_rows(page,grade_names,grade_routes,pub)+'</section><section class="section"><h2>数据出口</h2><p>CSV 与 JSONL 为知识点数据，不包含图片。</p><div class="actions">'+link(page,"data/knowledge_points.jsonl","全部 JSONL","button")+link(page,"data/knowledge_points.csv","全部 CSV","secondary")+link(page,"data/stats.json","机器可读统计","secondary")+'</div></section>'
     write(out,page,"仪表盘","实时构建时统计",body,"dashboard",breadcrumb(page,[("仪表盘",None)]))
     page="examples/index.html"
-    write(out,page,"设计示例","已有 Skill 作品和 PNG ZIP 下载",head("DESIGN GALLERY","笔记设计示例","以下为仓库原有 Skill 的已渲染示例；用于验证网页、单张 PNG 与 ZIP 的交付路径，不属于正式发布笔记。")+''.join(assets_gallery(page,x) for x in examples),"examples",breadcrumb(page,[("设计示例",None)]))
+    examples_header=head("EXAMPLE DASHBOARD","示例看板","四套 Skill 实际渲染样例 · 支持左右翻页阅读、查看 HTML、逐张 PNG 与完整 ZIP；不计入正式发布进度。")
+    examples_metrics='<div class="metrics compact">'+metric("设计样例",len(examples))+metric("示例卡片",sum(len(x["files"]) for x in examples))+metric("平台默认","小红书")+metric("正式发布笔记",variant_count)+'</div>'
+    write(out,page,"示例看板","数学笔记设计样例、HTML 阅读与 PNG/ZIP 下载",examples_header+examples_metrics+''.join(assets_gallery(page,x) for x in examples),"examples",breadcrumb(page,[("示例看板",None)]))
     from catalog import jsonl,csv_text
     data=out/"data";data.mkdir()
     (data/"knowledge_points.jsonl").write_text(jsonl(rows),encoding="utf-8")
