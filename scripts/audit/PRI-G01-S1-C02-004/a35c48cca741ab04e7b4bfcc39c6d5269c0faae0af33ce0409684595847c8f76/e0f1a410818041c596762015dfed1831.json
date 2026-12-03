@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S1-C02-004",
+  "fingerprint": "a35c48cca741ab04e7b4bfcc39c6d5269c0faae0af33ce0409684595847c8f76",
+  "call_id": "e0f1a410818041c596762015dfed1831",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "ba83ca4c0bd978380a6c58f2a070ee4bce1e93a91a1a7407a579eff1e79d66d5",
+  "image_sha256": [],
+  "usage": {
+    "input": 23978,
+    "output": 16755,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16171,
+    "totalTokens": 40733
+  },
+  "outcome": "completed",
+  "output_sha256": "09389b6c528dbc6989b0ee9821de76ca7b5d0c5eafc8e095a37f5866d0ee6b97",
+  "completed_at": "2026-12-03T11:15:56.603540+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Cover takeaway '0：一个也没有（剩下）。' / '0: none (left).' is misleading next to 5+0: it suggests nothing remains, but 5+0 leaves 5. Replace with a neutral definition such as '0 表示一个也没有' / '0 means none' or tie it to 'adding 0 adds none'."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Pages 2–4 use the general symbol a in a+0=a, a−0=a, a−a=0 without defining it or giving a concrete Grade 1 model. State that a is the starting number (0–10) and add a counters/number-line model, or keep the pages concrete (e.g. 5+0, 5−0, 5−5) before the general form."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English headings 'Add 0: same number' (p2), 'Subtract 0: same' (p3), and 'same' in p6 are ambiguous; 'same' can mean identical addends rather than unchanged. Use 'the number stays the same' / 'the number is unchanged' to match the Chinese '数不变'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Chinese lead '盘子里有5个，全部拿走。' omits the object while English says '5 counters'; for Grade 1 concreteness and bilingual equivalence, specify the object, e.g. '盘子里有5个圆片，全部拿走。'"
+      }
+    ],
+    "evidence": [
+      "zh-CN and en arithmetic checked: p2 5+0=5; p3 5−0=5; p4 5−5=0; p5 practice 7+0=?, 7−0=?, 7−7=?; p6 answers 7, 7, 0. All are correct and within 0–10.",
+      "General identities a+0=a, a−0=a, a−a=0 hold for the intended domain a=0,...,10; no endpoint or counterexample issue found.",
+      "Practice/answer linkage is correct: p5 question_id q1 and p6 answer_to q1; the answer page immediately follows and contains no leaked answer on p5.",
+      "Both languages use the same equations, practice items, and answer sequence; the flagged wording issues are pedagogical/translation defects, not equation mismatches. No figure geometry or fabricated source/exam claim was found."
+    ]
+  }
+}
