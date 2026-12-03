@@ -175,17 +175,17 @@ def main():
         if not ids:return '<p class="muted">尚未建立关系；不代表没有前置要求。</p>'
         return '<ul class="related">'+''.join(f'<li>{link(page,route_topic(byid[rid]),byid[rid]["title"])}<small>{esc(grade(byid[rid]))} · {esc(rid)}</small></li>' for rid in ids)+'</ul>'
     for r in rows:
-        rid=r["id"];page=route_topic(r);k=key(r);done=rid in pub
+        rid=r["id"];page=route_topic(r);k=key(r);is_published=rid in pub
         source=r["source"]
         # Raw source text only: escape markdown/HTML and preserve line breaks.
         desc=r["description"] or "原始课程规划暂未提供详细描述；待逐个创作时补充、验证。"
         formula=''.join(f'<li><code>{esc(f)}</code></li>' for f in r["formulas"]) or '<li>暂无原始公式记录</li>'
         terms=''.join(f'<span class="tag">{esc(t)}</span>' for t in r["related_terms"]) or '<span class="muted">暂无原始关联词</span>'
         pending='<section class="empty"><p class="eyebrow">NOTES / PENDING</p><h2>笔记尚未发布</h2><p>此页是知识点资料与学习路线。完成独立数学验证、Skill 渲染、PNG 与视觉审核后，将自动出现下载入口。</p></section>'
-        decks=''.join(assets_gallery(page,x) for x in pub.get(rid,[])) if done else pending
+        decks=''.join(assets_gallery(page,x) for x in pub.get(rid,[])) if is_published else pending
         candidates=[x["id"] for x in r["prerequisite_candidates"] if x["id"] not in r["prerequisite_ids"]]
         status={"reviewed":"已审核","editorial_proposal":"编辑建议，待复核","unreviewed":"尚未审核"}[r["dependency_status"]]
-        body=head("KNOWLEDGE POINT / "+rid,r["title"]," · ".join([grade(r),r["unit"],DOMAINS[r["domain"]],KIND[r["kind"]]]))+f'<div class="topic-layout"><div><section class="paper"><div class="section-head"><h2>核心知识</h2><span class="status {"ready" if done else ""}">{"已发布笔记" if done else "待创作"}</span></div><p class="muted">原始资料 / 数学内容审核：{esc(r["math_review_status"])}</p><div class="source-text">{esc(desc)}</div><h3>原始公式</h3><ul class="formulas">{formula}</ul><h3>关联词</h3><div class="tags">{terms}</div></section>{decks}</div><aside><section class="paper"><p class="eyebrow">LEARNING GRAPH</p><h2>学习关系</h2><p class="muted">{esc(status)}</p><h3>前置知识点</h3>{related(page,r["prerequisite_ids"])}<h3>后继知识点</h3>{related(page,r["successor_ids"])}<h3>待审核前置候选</h3>{related(page,candidates)}<h3>同名 / 相关条目</h3>{related(page,r["related_topic_ids"])}</section><section class="paper"><h2>出处与版本</h2><p class="source-path">{esc(source["path"])}</p><p><a href="{esc(source["url"])}" rel="noopener">原始 GitHub 文件 ↗</a></p><p><code>{esc(source["commit"][:12])}</code></p><p class="muted">{esc(source["kind"])} · {esc(source["state"])}</p></section></aside></div>'
+        body=head("KNOWLEDGE POINT / "+rid,r["title"]," · ".join([grade(r),r["unit"],DOMAINS[r["domain"]],KIND[r["kind"]]]))+f'<div class="topic-layout"><div><section class="paper"><div class="section-head"><h2>核心知识</h2><span class="status {"ready" if is_published else ""}">{"已发布笔记" if is_published else "待创作"}</span></div><p class="muted">原始资料 / 数学内容审核：{esc(r["math_review_status"])}</p><div class="source-text">{esc(desc)}</div><h3>原始公式</h3><ul class="formulas">{formula}</ul><h3>关联词</h3><div class="tags">{terms}</div></section>{decks}</div><aside><section class="paper"><p class="eyebrow">LEARNING GRAPH</p><h2>学习关系</h2><p class="muted">{esc(status)}</p><h3>前置知识点</h3>{related(page,r["prerequisite_ids"])}<h3>后继知识点</h3>{related(page,r["successor_ids"])}<h3>待审核前置候选</h3>{related(page,candidates)}<h3>同名 / 相关条目</h3>{related(page,r["related_topic_ids"])}</section><section class="paper"><h2>出处与版本</h2><p class="source-path">{esc(source["path"])}</p><p><a href="{esc(source["url"])}" rel="noopener">原始 GitHub 文件 ↗</a></p><p><code>{esc(source["commit"][:12])}</code></p><p class="muted">{esc(source["kind"])} · {esc(source["state"])}</p></section></aside></div>'
         write(out,page,r["title"],desc,body,"catalog",breadcrumb(page,[(STAGES[r["stage"]],"stages/"+r["stage"]+"/index.html"),(grade(r),route_grade(group(r))),(r["unit"],route_unit(k)),(r["title"],None)]))
     page="dashboard/index.html"
     stage_names={STAGES[s]:rr for s,rr in stages.items()};stage_routes={STAGES[s]:"stages/"+s+"/index.html" for s in stages}

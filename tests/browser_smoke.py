@@ -29,8 +29,9 @@ try:
                 response=p.goto(base+path,wait_until="domcontentloaded")
                 assert response and response.ok,(path,response)
                 assert p.locator("h1").count()==1,path
-                assert p.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"),(label,path)
                 p.screenshot(path=str(OUT/f"{label}-{name}.png"),full_page=False)
+                overflow=p.evaluate("""() => ({width: innerWidth, scroll: document.documentElement.scrollWidth, offenders: [...document.querySelectorAll("body *")].filter(e=>e.getBoundingClientRect().right>innerWidth+2 && !e.closest(".table-scroll")).slice(0,12).map(e=>({tag:e.tagName,cls:String(e.className),right:e.getBoundingClientRect().right,width:e.getBoundingClientRect().width}))})""")
+                assert overflow["scroll"] <= overflow["width"] + 1,(label,path,overflow)
                 if name=="catalog":
                     p.locator("#q").fill("PRI-G01-S1-C01-001")
                     assert p.locator("[data-topic]:visible").count()==1

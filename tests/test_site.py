@@ -67,6 +67,7 @@ class TestLibrary(unittest.TestCase):
         s=self.stats
         self.assertEqual(sum(x["total"] for x in s["by_stage"].values()),s["topics"])
         self.assertEqual(sum(x["total"] for x in s["by_domain"].values()),s["topics"])
+        self.assertIs(type(s["published_topics"]),int)
         self.assertLessEqual(s["published_topics"],s["published_variants"])
         self.assertEqual(s["published_topics"],sum(x["published"] for x in s["by_stage"].values()))
 if __name__=="__main__":unittest.main()
