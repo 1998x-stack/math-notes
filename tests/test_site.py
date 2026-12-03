@@ -21,7 +21,8 @@ class TestLibrary(unittest.TestCase):
     def test_catalog(self):
         views(self.rows)
         self.assertEqual(len(self.rows),len({r["id"] for r in self.rows}))
-        self.assertGreaterEqual(len(self.rows),740)
+        report=json.loads((ROOT/"data/review-report.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(self.rows),report["record_count"])
         self.assertEqual(scaffold(self.rows),len(self.rows)*6)
         self.assertEqual(variant_id("wechat","en-GB"),"wechat-en")
         self.assertEqual(self.stats["topics"],len(self.rows))
