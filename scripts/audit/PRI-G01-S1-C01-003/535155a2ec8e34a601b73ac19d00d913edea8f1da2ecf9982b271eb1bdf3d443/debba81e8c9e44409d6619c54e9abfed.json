@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S1-C01-003",
+  "fingerprint": "535155a2ec8e34a601b73ac19d00d913edea8f1da2ecf9982b271eb1bdf3d443",
+  "call_id": "debba81e8c9e44409d6619c54e9abfed",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "8b4a9cd9422f7795be80f8e7344af015de9c7985b8fac55739c8985aff5ecd84",
+  "image_sha256": [],
+  "usage": {
+    "input": 23293,
+    "output": 10561,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9782,
+    "totalTokens": 33854
+  },
+  "outcome": "completed",
+  "output_sha256": "053f03956258a48ba52b98a6da6b4d4d35d30f0c21a4626f6a9e298c3c93472a",
+  "completed_at": "2026-12-03T10:49:59.405047+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both language decks use adult terminology as block headings: zh-CN '基数/序数' and en 'Cardinal/Ordinal'. For a Grade 1 student-feed, these are more abstract than the child-friendly '几个/第几' and 'how many/which position'; the English 'Cardinal' and 'Ordinal' are also incomplete without 'number'. Correction: retitle the blocks '几个（总数）'/'第几（位置）' and 'How many (total)'/'Which position (ordinal)', keeping technical terms only in a teacher note."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example is tautological: it states '5 people' and 'Xiaohua is 3rd from the front', then asks for the total and position; the solution merely repeats those numbers. It does not model counting or the cardinal/ordinal distinction. Correction: show a five-person queue and count visually or explicitly: positions 1–5 give total 5, and counting to Xiaohua gives position 3."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The deck is entirely text-only; the concept card mentions 5 apples and the practice card lists four children, but no concrete row or diagram is shown. For Grade 1 this misses the concrete-to-pictorial stage and leaves 'from the left' and 'from the front' unanchored. Correction: add a numbered row of five apples on page 2 and a row of the four children in order on page 4, revealing position numbers only on the answer page."
+      }
+    ],
+    "evidence": [
+      "Page 1: zh-CN '分清总数和位置' and en 'Distinguish total from position' are equivalent; no mathematical claim beyond the stated goal.",
+      "Page 2: 5 apples gives cardinal total 5; the 3rd apple from the left is at ordinal position 3; the roles 5 and 3 remain distinct and correct in both languages.",
+      "Page 3: premise gives 5 people and Xiaohua 3rd from the front, so total = 5 and position = 3; zh-CN and en statements agree.",
+      "Page 4: order is 小云/Yun = 1, 小方/Fang = 2, 小安/An = 3, 小乐/Le = 4; total = 4, and 2nd from the front is 小方/Fang. Both language answers are correct.",
+      "Page 5: answer '4 children total; 2nd is 小方/Fang' follows from page 4; the explanation that '2nd' is a position, not 2 children, is mathematically correct in both languages.",
+      "Source scope: grade 1 numbers within 10; all used values 3, 4, 5 are within scope. No domain, endpoint, equality, or figure-geometry errors were found; no figures are present to audit. The source is marked not_reviewed, so the mathematical claims were independently re-solved.",
+      "Translation check: page order, questions, answers, and cardinal/ordinal roles match across zh-CN and en. Name localisation differs (Xiaohua vs Yun/Fang/An/Le) but preserves the queue order and does not affect the count or answer.",
+      "Limitation: review used the supplied packet content only; no rendered PNG, platform footer, human testing, or external verification was available or claimed."
+    ]
+  }
+}
