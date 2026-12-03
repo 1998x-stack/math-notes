@@ -19,7 +19,7 @@
 | prompts/review_math.md | 单语/自审、仅宣称 pass | 独立会话，要求双语全页、复算和语义等价的具体证据 |
 | prompts/review_visual.md | 未看图也 pass、串页 | 真实全图和手机缩略图，指定 variant/page 的覆盖证明，不可用时 blocked |
 | tests/__init__.py | 测试包 | 保持空文件 |
-| tests/test_pipeline.py | 验证任务边界、数学结构、双并发领取、恢复 | 新增六槽派生、MathML 差异、数值差异、队列并发、模型 identity、冲突全槽预检、中断恢复、越权和审查失败测试 |
+| tests/test_pipeline.py | 验证任务边界、数学结构、双并发领取、恢复 | 新增六槽派生、MathML 差异、数值差异、队列并发、模型 identity、冲突全槽预检、中断恢复、越权和审查失败测试；增加 FakePi/fixture renderer 全流程及封存恢复测试（非真实渲染） |
 | README.md | 文档与实现不一致 | 更新全部六版本运行、安装、配置、恢复、限制说明 |
 
 ## 未验证及后续风险

@@ -5,7 +5,7 @@ from unittest.mock import patch
 from scripts import core, queue_db
 from scripts.bundle import derive, structural, math_signature, numeric_tokens
 from scripts.pi_runtime import parse_events
-from scripts.workflow import check_review
+from scripts.workflow import check_review, execute, check_platform_bodies
 
 def sample():
     base={"title":"Numbers 1 and 2","series":"Mathematics","theme":"matcha",
@@ -20,9 +20,8 @@ def sample():
     return {"zh-CN":zh,"en":base}
 
 def packet():
-    p=core.plan(core.config(),topic="PRI-G01-S1-C01-001")[0]
-    p["routing"]["mode"]="editorial"
-    return p
+    c=core.config(); c["mode"]="editorial"
+    return core.plan(c,topic="PRI-G01-S1-C01-001")[0]
 
 def dummy_artifacts(ready, p):
     for e in core.edition_packets(p):
@@ -119,5 +118,58 @@ class Tests(unittest.TestCase):
             with self.assertRaises(core.Blocked): core.inventory(p)
             (p/"unexpected").unlink();(p/"content.json").symlink_to("/etc/passwd")
             with self.assertRaises(core.Blocked): core.inventory(p)
+
+    def test_full_loop_with_fake_pi_and_renderer(self):
+        """No live model/Skill claims; run actual state machine against fixtures."""
+        from PIL import Image
+        class FakePi:
+            identity={"fixture":"fake Pi; no API"}
+            def __init__(self): self.roles=[]
+            def call(self,role,payload,logdir,images=()):
+                self.roles.append(role)
+                if role=="generate":
+                    b=sample()
+                    if self.roles.count(role)==1:
+                        b["en"]["theme"]="academic" # mismatch must repair both decks
+                    return b
+                if role=="review_math":
+                    return {"verdict":"pass","checked_languages":["zh-CN","en"],"checked_pages":[1],
+                            "issues":[],"evidence":["fixture math review"]}
+                return {"verdict":"pass","edition":payload["edition"],"seen_pages":[payload["page"]],
+                        "cross_edition_consistency":"pass" if len(images)==3 else "not_applicable",
+                        "issues":[],"evidence":["fixture visual review"]}
+        def fake_render(deck,ep,out,c):
+            import shutil
+            if out.exists(): shutil.rmtree(out)
+            (out/"png").mkdir(parents=True)
+            core.atomic_json(out/"content.json",deck)
+            (out/"note.html").write_text('<article data-platform="'+deck["platform"]+'"><h1>'+deck["title"]+'</h1><footer>'+deck["platform"]+'</footer></article>',encoding="utf-8")
+            img=out/"png/card-01.png"
+            Image.new("RGB",(1080,1440),"white").save(img)
+            core.atomic_json(out/"png/manifest.json",{"status":"PASS","source":"note.html","scale":1,
+                "width":1080,"height":1440,"pages":[{"page":1,"errors":[]}],
+                "files":[{"name":img.name,"sha256":core.sha(img)}]})
+            return [img]
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d); c=core.config(); c.update(mode="editorial",scale=1,visual="agent")
+            p=core.plan(c,topic="PRI-G01-S1-C01-001")[0]
+            dests={e["variant"]:root/"dest"/e["variant"] for e in p["editions"]}
+            for x in dests.values(): x.mkdir(parents=True)
+            conn=queue_db.connect(root/"q.db");queue_db.enqueue(conn,[p])
+            pi=FakePi()
+            try:
+                with patch("scripts.workflow.STATE",root/"state"), patch("scripts.workflow.guard_dest",side_effect=lambda e:dests[e["variant"]]), patch("scripts.core.guard_dest",side_effect=lambda e:dests[e["variant"]]), patch("scripts.workflow.render",side_effect=fake_render):
+                    self.assertEqual(execute(conn,p,c,pi),"VERIFIED")
+                    self.assertEqual(pi.roles.count("generate"),2)
+                    self.assertEqual(pi.roles.count("review_math"),1)
+                    self.assertEqual(pi.roles.count("review_visual"),6)
+                    for x in dests.values():
+                        pub=core.read(x/"publication.json")
+                        self.assertEqual(pub["status"],"reviewing")
+                        self.assertEqual(pub["review"]["math"],"pending")
+                    roles=list(pi.roles)
+                    self.assertEqual(execute(conn,p,c,pi),"VERIFIED")
+                    self.assertEqual(pi.roles,roles)
+            finally: conn.close()
 
 if __name__=="__main__": unittest.main()
