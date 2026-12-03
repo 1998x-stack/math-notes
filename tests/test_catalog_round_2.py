@@ -22,7 +22,13 @@ class CatalogRoundTwo(unittest.TestCase):
                 self.assertIsNone(r["grade"])
                 self.assertEqual(r["math_review_status"],"not_reviewed")
                 self.assertEqual(r["source"]["kind"],"editorial_syllabus_extension")
-                self.assertFalse(r["prerequisite_ids"])
+                # The round-two snapshot began without prerequisites; the later
+                # 9709 depth audit explicitly proposes reciprocal edges.
+                if r["kind"] != "a_level":
+                    self.assertFalse(r["prerequisite_ids"])
+                else:
+                    for pre in r["prerequisite_ids"]:
+                        self.assertIn(rid, byid[pre]["successor_ids"])
                 self.assertTrue((note_dir(r)/"README.md").is_file())
                 for lang in LANGUAGE_SLOTS:
                     for platform in PLATFORM_SLOTS:
