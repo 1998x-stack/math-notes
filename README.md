@@ -1,6 +1,6 @@
 # math-notes
 
-Math notes workspace. Bundled skill: `math-note-design` **v4.0.0** (latest).
+Math notes workspace. Bundled skill: `math-note-design` **v4.0.0** (latest, incl. WeChat branding).
 
 ## Skill locations
 
@@ -15,9 +15,10 @@ Both copies are byte-identical. Entry point: `SKILL.md`.
 
 ## Provenance
 
-- Source: <https://github.com/1998x-stack/math-notes-design-skill> branch `v4.0.0`
-- Commit: `5aa198bfee63280cacee58fe7d8bfc16335d9d44`
-- Files: 165 (SKILL.md, `references/`, `assets/`, `scripts/`, `examples/`, `evals/`)
+- Source: <https://github.com/1998x-stack/math-notes-design-skill> branch `main` (= `v4.0.0`)
+- Commit: `23dbf1c05c39a8c53eb87bbaec45becb5e306c64` — `docs: integrate WeChat into V4`
+- Files: 167 (SKILL.md, `references/`, `assets/`, `scripts/`, `examples/`, `evals/`)
+- Previous sync: `5aa198b` (v4.0.0 baseline, 165 files)
 
 ## Usage
 
