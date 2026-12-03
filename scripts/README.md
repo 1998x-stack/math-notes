@@ -37,8 +37,8 @@ python -m scripts.cli verify --all
 ## 整体门禁
 
 1. Generator 同一次响应生成双语 bundle，共用主题、卡片数、顺序、布局、purpose、图形、block 结构、tone、role、question_id/answer_to 和数学表达。允许本地化文字及 MathML mtext，显式数字在对应字段保持相同。
-2. bundle.py 逐项检查结构和 MathML 树，严格相同语言平台只改 platform。脚本使用 Skill communication.py/build.py/export.py 真正导出六套 PNG。现有 Skill 可能对中英文应用不同字体/换行；目标是同一视觉系统，而不是不同语言像素完全相同。若排版溢出，修复双语 bundle，不私自改 renderer。
-3. 独立数学 Agent 同时审核双语语义、例题/答案/定义域/边界/图形/来源，覆盖所有卡片；独立视觉 Agent 对六版本每页实际 PNG + 360px 缩略图审核，每次核验 edition/page。全量视觉成本较高；缓存按输入和图片哈希复用。人工终审仍必要。模型不支持图像时可用 visual:manual，明确标记 MANUAL_REVIEW，禁止宣称完成视觉审核。
+2. bundle.py 逐项检查结构和 MathML 树，严格相同语言平台只改 platform。脚本使用 Skill communication.py/build.py/export.py 真正导出六套 PNG。另比较同语言三平台的实际 HTML，除 footer 与 data-platform 标识外必须一致。现有 Skill 可能对中英文应用不同字体/换行；目标是同一视觉系统，而不是不同语言像素完全相同。若排版溢出，修复双语 bundle，不私自改 renderer。
+3. 独立数学 Agent 同时审核双语语义、例题/答案/定义域/边界/图形/来源，覆盖所有卡片；独立视觉 Agent 对六版本每页实际 PNG + 360px 缩略图审核，每次核验 edition/page。首个版本的每页审核附加真实六版同页缩略图矩阵，要求跨版本视觉一致性确认（不额外启动 Agent）；全量视觉成本较高；缓存按输入和图片哈希复用。人工终审仍必要。模型不支持图像时可用 visual:manual，明确标记 MANUAL_REVIEW，禁止宣称完成视觉审核。
 4. 每轮失败反馈给 Generator，修复须返回完整双语 bundle；默认最多 3 次修复、2 次基础设施重试。无法证明数学结论或需要新 SVG 时 BLOCKED；由独立维护任务修 Skill，不在生成中修改。
 5. 所有六版本真实资产、审核证据、publication schema 均完成后统一 seal。六槽位在任何写入前预检；所有普通产物写完后才写六份 publication.json，逐文件独占原子创建，绝不覆盖。跨六个目录无法保证事务式同时可见；崩溃时只允许依据 seal 哈希恢复。所有 publication 状态 reviewing、review.math/visual pending，机器 VERIFIED 不等于人工出版。绝不自动发布、推送、合并或社媒上传。
 

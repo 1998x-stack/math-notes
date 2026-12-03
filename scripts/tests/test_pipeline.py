@@ -3,7 +3,7 @@ from copy import deepcopy
 from pathlib import Path
 from unittest.mock import patch
 from scripts import core, queue_db
-from scripts.bundle import derive, structural, math_signature
+from scripts.bundle import derive, structural, math_signature, numeric_tokens
 from scripts.pi_runtime import parse_events
 from scripts.workflow import check_review
 
@@ -57,6 +57,8 @@ class Tests(unittest.TestCase):
         self.assertEqual(math_signature("<math><mtext>当 2</mtext><mi>x</mi></math>"),
                          math_signature("<math><mtext>when 2</mtext><mi>x</mi></math>"))
         self.assertNotEqual(math_signature("<math><mi>x</mi></math>"),math_signature("<math><mi>y</mi></math>"))
+        self.assertNotEqual(numeric_tokens("−2"),numeric_tokens("2"))
+        self.assertEqual(numeric_tokens("１２ ≥ −３"),numeric_tokens("12 ≥ -3"))
     def test_queue(self):
         with tempfile.TemporaryDirectory() as d:
             path=Path(d)/"q.db";c=queue_db.connect(path)

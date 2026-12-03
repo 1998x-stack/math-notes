@@ -72,6 +72,35 @@ def check_review(r,pages,visual=False):
         raise Blocked("visual reviewer did not attest to every page")
     return r
 
+def body_html_signature(out,deck):
+    html=(out/"note.html").read_text(encoding="utf-8")
+    count=len(deck["cards"])
+    html,n=re.subn(r"<footer\b[^>]*>.*?</footer>","<footer/>",html,flags=re.S)
+    if n!=count: raise ValueError("unexpected footer count")
+    html,n=re.subn(r' data-platform="(?:xiaohongshu|douyin|wechat)"',' data-platform="edition"',html)
+    if n!=count: raise ValueError("unexpected platform attribute count")
+    return digest(html)
+
+def check_platform_bodies(packet,ready,decks):
+    for lang in ("zh-CN","en"):
+        signatures={body_html_signature(ready/e["variant"],decks[e["variant"]])
+                    for e in edition_packets(packet) if e["routing"]["language"]==lang}
+        if len(signatures)!=1: raise ValueError(lang+": rendered HTML differs outside platform footer/attribute")
+
+def comparison_sheet(page_map,variants,page,work):
+    from PIL import Image
+    # Real thumbnails, never mock images; two rows (zh-CN, en) by three platforms.
+    sheet=Image.new("RGB",(540,480),"white")
+    for i,v in enumerate(variants):
+        with Image.open(page_map[v][page-1]) as im:
+            im=im.convert("RGB")
+            im.thumbnail((180,240))
+            sheet.paste(im,((i%3)*180+(180-im.width)//2,(i//3)*240+(240-im.height)//2))
+    target=work/"thumbs"/f"comparison-{page:02d}.png"
+    target.parent.mkdir(parents=True,exist_ok=True)
+    sheet.save(target)
+    return target
+
 def cached_call(pi,role,payload,work,images=()):
     cache=work/"reviews"/(role+"-"+digest({"payload":payload,"images":[sha(p) for p in images]})+".json")
     if cache.exists(): return read(cache)
@@ -90,7 +119,7 @@ def math_review(pi,packet,bundle,work):
     if cache: atomic_json(cache,r)
     return r
 
-def review_visual(pi,packet,deck,pages,work,variant):
+def review_visual(pi,packet,deck,pages,work,variant,comparison=None):
     from PIL import Image
     results=[]
     for i,p in enumerate(pages,1):
@@ -100,11 +129,17 @@ def review_visual(pi,packet,deck,pages,work,variant):
             im.thumbnail((360,480)); im.save(thumb)
         payload={"task":packet,"edition":variant,"card":deck["cards"][i-1],"page":i,
                  "instruction":"Inspect the two attached images of this single page. Use global page index."}
-        got=cached_call(pi,"review_visual",payload,work,[p,thumb])
+        images=[p,thumb]
+        if comparison is not None:
+            images.append(comparison[i-1])
+            payload["comparison_order"]=["zh-CN/xiaohongshu","zh-CN/douyin","zh-CN/wechat","en/xiaohongshu","en/douyin","en/wechat"]
+            payload["instruction"]+=" Third image is a 3-column, 2-row contact sheet for this page. Compare all six thumbnails for shared visual system. Pass requires cross_edition_consistency=pass."
+        got=cached_call(pi,"review_visual",payload,work,images)
         r,cache=got if isinstance(got,tuple) else (got,None)
         r=check_review(r,len(pages))
         if r["verdict"]=="pass" and (r.get("seen_pages")!=[i] or r.get("edition")!=variant):
             raise Retryable("visual reviewer missing edition/page "+variant+":"+str(i))
+        if comparison is not None and r["verdict"]=="pass" and r.get("cross_edition_consistency")!="pass": raise Retryable("missing cross-edition visual comparison for page "+str(i))
         if any(x["page"] not in (0,i) for x in r["issues"]): raise Retryable("visual issue refers to another page")
         if cache: atomic_json(cache,r)
         results.append(r)
@@ -169,6 +204,8 @@ def execute(conn,packet,c,pi):
             for e in editions:
                 active=e["variant"]
                 page_map[active]=render_cached(decks[active],e,ready/active,c,work)
+            active="cross-platform HTML"
+            check_platform_bodies(packet,ready,decks)
         except (ValueError,KeyError,TypeError) as e:
             feedback={"gate":"render_or_consistency","edition":active,"error":str(e)}
         except Exception as e:
@@ -184,9 +221,11 @@ def execute(conn,packet,c,pi):
             else:
                 visuals={}
                 feedback=None
+                ordered=[next(e["variant"] for e in editions if e["routing"]["language"]==l and e["routing"]["platform"]==p) for l in ("zh-CN","en") for p in ("xiaohongshu","douyin","wechat")]
+                comparison=[comparison_sheet(page_map,ordered,i,work) for i in range(1,len(candidate["zh-CN"]["cards"])+1)] if c["visual"]=="agent" else None
                 for e in editions:
                     v=e["variant"]
-                    visual=review_visual(pi,packet,decks[v],page_map[v],work,v) if c["visual"]=="agent" else {"verdict":"pending","issues":[],"evidence":["NOT_RUN: human visual review required"]}
+                    visual=review_visual(pi,packet,decks[v],page_map[v],work,v,comparison if v==ordered[0] else None) if c["visual"]=="agent" else {"verdict":"pending","issues":[],"evidence":["NOT_RUN: human visual review required"]}
                     visuals[v]=visual
                     atomic_json(work/"visual-reviews.json",visuals)
                     if visual["verdict"]=="blocked": raise Blocked("visual reviewer blocked "+v)
@@ -206,6 +245,7 @@ def execute(conn,packet,c,pi):
                             +"\n\nBilingual bundle hash: "+digest(candidate)
                             +"\n\n## Independent math agent (both languages)\n\n"+json.dumps(math,ensure_ascii=False,indent=2)
                             +"\n\n## Visual review (this edition)\n\n"+json.dumps(visuals[v],ensure_ascii=False,indent=2)
+                            +"\n\n## Cross-edition comparison (first edition reviewer)\n\n"+json.dumps(visuals[ordered[0]],ensure_ascii=False,indent=2)
                             +"\n\n## Limits\n\nAgent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.\n",
                             encoding="utf-8")
                         pub={"schema_version":1,"topic_id":packet["topic_id"],"variant":v,"title":decks[v]["title"],

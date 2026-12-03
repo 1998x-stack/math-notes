@@ -10,10 +10,10 @@
 | requirements.txt | 运行时 JSON/PNG 校验 | jsonschema、Pillow；另安装原 Skill requirements，Chromium 不重复封装 |
 | config/default.json | 旧单语言、平台默认值导致六次独立创作 | 删除独立选择，固定六槽，模型、thinking、并发上限校验 |
 | core.py | 任务粒度、路径越权、旧成品覆盖、半写入 | topic_id 键，canonical note_dir，六槽唯一性、输入指纹、真实文件白名单、symlink 检查、预检全部槽位、所有 manifest 最后创建 |
-| bundle.py | 跨语言/平台结构、数学和设计一致性 | 双语 schema + MathML tree + 结构/数字校验；平台确定性派生；不允许自定义 footer |
+| bundle.py | 跨语言/平台结构、数学和设计一致性 | 双语 schema + MathML tree + 结构/带符号数字与关系符号校验；平台确定性派生；不允许自定义 footer |
 | queue_db.py | 重复领取、旧状态混用、排队顺序 | SQLite WAL/BEGIN IMMEDIATE；顺序累加；v2 单独状态；单 Controller 锁下恢复 |
 | pi_runtime.py | ambient 配置、CLI flags、错误、超时、残留容器 | 只读 Skill、单任务输入、no-tools/独立会话、显式 skill、按 CLI 检测 no-mcp、严格 provider/model 验证、镜像锁定、限长日志、标签清理与失败停止 |
-| workflow.py | 生成与审核不独立、视觉假通过、错误重做、逐槽发布 | 一次双语生成、六槽真渲染、独立数学+逐页视觉、缓存绑定内容/图片哈希、整组修复与 seal、人工出版门禁 |
+| workflow.py | 生成与审核不独立、视觉假通过、错误重做、逐槽发布 | 一次双语生成、六槽真渲染、同语言非 footer HTML 一致性、独立数学+逐页视觉+六版同页缩略图比较、缓存绑定内容/图片哈希、整组修复与 seal、人工出版门禁 |
 | cli.py | 双并发、恢复、修改后重规划、最终检查 | 单控制器/两个 Worker、run/plan/inspect/status/retry/replan/verify、显式 restart 归档不覆盖、错误非零退出 |
 | prompts/generate.md | 语义漂移、来源杜撰、错误图形 | 双语同 storyboard 同数学、使用 Skill、反馈整组修复、必要时 blocked |
 | prompts/review_math.md | 单语/自审、仅宣称 pass | 独立会话，要求双语全页、复算和语义等价的具体证据 |
@@ -24,7 +24,7 @@
 
 ## 未验证及后续风险
 
-- 本次无法从当前运行环境直接克隆 GitHub（DNS 不可用）；没有执行完整仓库单元测试、Docker build、Pi API 或真实视觉审核。需本地 doctor + unittest + 单条实际生成，成功后再批量。
+- 本次无法从当前运行环境直接克隆 GitHub（DNS 不可用）。从 GitHub connector 逐字转录并核对旧版 73b04bd 的 core.py、bundle.py、queue_db.py Git Blob SHA，在隔离的最小两知识点 catalog/schema fixture 中运行 5 项重点测试，全部通过（规划、结构与数学差异拦截、队列争抢、冲突预检/中断恢复、资产越界）。此结果不等于完整仓库测试；随后新增 signed token、HTML 和缩略图比较检查，需本地复测。没有执行 Docker build、Pi API 或真实视觉审核。需本地 doctor + unittest + 单条实际生成，成功后再批量。
 - Pi 版本、iagent 注册方式、high thinking 实际行为、图片附件传递及 provider 上下文/输出 token 上限仍需实测。npm 未锁定版本，可通过 build arg 固定；默认 visual agent 无真实图片支持则拒绝运行。
 - 仅静态结构不证明翻译语义、数学证明或图形正确。自动 Reviewer 是代理审查，保留人工审核。现有 Skill SVG 预设不足时阻塞，不自动改 Skill。
 - 全六版本逐页视觉可能产生较多调用，未实测真实成本。断点缓存只在输入/图片哈希一致时复用。每个平台 CSS 由原 Skill 控制，不保证中英像素级相同。
