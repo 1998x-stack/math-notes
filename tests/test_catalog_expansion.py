@@ -18,12 +18,12 @@ class CatalogExpansionChecks(unittest.TestCase):
             r["id"].startswith("SUP-CRS-") or
             (r["id"].startswith("SUP-PRI-") and int(r["id"].split("-")[-1])>=12) or
             (r["id"].startswith("SUP-JUN-") and int(r["id"].split("-")[-1])>=9) or
-            (r["id"].startswith("SUP-SEN-") and int(r["id"].split("-")[-1])>=36)
+            (r["id"].startswith("SUP-SEN-") and 36<=int(r["id"].split("-")[-1])<=59)
         )]
 
     def test_counts_and_stable_legacy_ids(self):
-        self.assertEqual(len(self.rows),934)
-        self.assertEqual(len(self.byid),934)
+        self.assertEqual(len(self.rows),997)
+        self.assertEqual(len(self.byid),997)
         self.assertEqual(len(self.new),82)
         self.assertIn("SEN-G11-S2-C13-004",self.byid)
         self.assertIn("ALE-P1-C01-01",self.byid)
@@ -34,12 +34,12 @@ class CatalogExpansionChecks(unittest.TestCase):
             "cross-level/supplement":10
         })
         report=json.loads((ROOT/"data/review-report.json").read_text(encoding="utf-8"))
-        self.assertEqual(report["record_count"],934)
+        self.assertEqual(report["record_count"],997)
         self.assertEqual(report["baseline_count"],661)
-        self.assertEqual(report["added"],273)
-        self.assertEqual(len(report["new_ids"]),273)
-        self.assertEqual(sum(report["by_domain"].values()),934)
-        self.assertEqual(sum(report["by_group"].values()),934)
+        self.assertEqual(report["added"],336)
+        self.assertEqual(len(report["new_ids"]),336)
+        self.assertEqual(sum(report["by_domain"].values()),997)
+        self.assertEqual(sum(report["by_group"].values()),997)
         self.assertEqual(set(r["id"] for r in self.new) & set(report["new_ids"]),set(r["id"] for r in self.new))
         imported=json.loads((ROOT/"data/import-report.json").read_text(encoding="utf-8"))
         self.assertEqual(imported["total"],661)
