@@ -34,3 +34,5 @@
 - 9709 depth audit: 31 net new lessons after reconciling parallel main updates, 180 A-Level records, 987 total catalog records at this revision. See data/research/2026-12-03/a-level-9709/README.md. Preserve historic IDs and note paths; new prerequisites remain editorial proposals and new notes pending.
 
 - P0 audit: before writing a note, consult targeted math correction evidence and run tools/p0_audit.py as needed. Use Shanghai crosswalk candidates only as research leads; retain original canonical grade/term/chapter and verify exact edition before teaching as current. Formula triage flags and editorial prerequisite edges are not complete mathematical verification. Do not use candidate or related edges in the DAG.
+
+- Junior depth integration: 45 new topics, 284 junior records (81 supplements), 1032 catalog records at integration. Retain main IDs and the ID map in data/research/2026-12-03/junior-merge-reconciliation.json; preserve P0 formula evidence.
