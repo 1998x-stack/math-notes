@@ -64,7 +64,8 @@ def package(out, route, folder, html_file, metadata):
     require("</head>" in original and "<body" in original and 'class="deck"' in original and 'class="card ' in original,
             f"{html_file}: expected Skill HTML card document")
     reader_page=route+"/note.html"
-    back="examples/index.html" if metadata.get("status")=="demo" else "topics/"+metadata["topic_id"]+"/index.html"
+    back=("examples/index.html" if metadata.get("status")=="demo" else
+          "topics/"+metadata["topic_id"]+"/index.html" if metadata.get("topic_id") else "index.html")
     reader_assets=(
         '<link rel="stylesheet" href="'+esc(relative(reader_page,"assets/note-reader.css"))+'">'
         '<script defer src="'+esc(relative(reader_page,"assets/note-reader.js"))+'"></script>'

@@ -15,7 +15,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
 with tempfile.TemporaryDirectory(prefix="math-notes-editions-") as tmp:
     work=Path(tmp);site=work/"site";(site/"assets").mkdir(parents=True)
-    for name in ("library.css","library.js"):shutil.copyfile(ROOT/"site"/name,site/"assets"/name)
+    for name in ("library.css","library.js","note-reader.css","note-reader.js"):shutil.copyfile(ROOT/"site"/name,site/"assets"/name)
     assets=[];expected={}
     for locale in LANGUAGE_SLOTS:
         sample="primary-fractions" if locale=="zh-CN" else "primary-fractions-en"
@@ -73,6 +73,14 @@ with tempfile.TemporaryDirectory(prefix="math-notes-editions-") as tmp:
                         assert all(z.read(n)==(folder/n).read_bytes() for n in asset["files"])
                     href=chosen.get_by_role("link",name="阅读 HTML").get_attribute("href")
                     r=p.request.get(base+href);assert r.ok and f'data-platform="{platform}"' in r.text() and f'data-language="{asset["language"]}"' in r.text()
+                    assert "note-reader.js" in r.text()
+                    reader=ctx.new_page();reader.goto(base+href,wait_until="domcontentloaded")
+                    reader.locator(".reader-ready").wait_for()
+                    assert reader.locator(".reader-counter").inner_text().endswith(" / "+str(len(asset["files"])))
+                    if len(asset["files"])>1:
+                        reader.locator(".reader-next").click()
+                        assert reader.locator(".reader-counter").inner_text().startswith("2 / ")
+                    reader.close()
                     ctx.close()
             browser.close()
     finally:
