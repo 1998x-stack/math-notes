@@ -1,8 +1,8 @@
-# Pi Agent Loop · 数学笔记批量生产
+# Pi Agent Loop · 一知识点六版本自动生产（v2）
 
-仅本目录为自动化编排层，不修改 data、notes 占位体系、Skill、站点或 CI。运行时才会向指定 notes 版本目录写入已验证产物。**必须使用仓库 .pi/skills/math-note-design/SKILL.md**；Pi 显式加载该 Skill，并把实际 Skill、references、schema、profiles、AGENTS.md 与单条 catalog 记录作为输入。Python 复用 Skill 的 communication.py/build.py/export.py。不存在替代渲染器。
+**任务单位是 topic_id，不是语言或平台。** 使用仓库实际 `.pi/skills/math-note-design/SKILL.md`。850 个知识点时计划 850 个任务 / 5100 个版本；实际数量以 catalog 为准。每次一个独立 Pi Generator 会话返回 `{"zh-CN": deck, "en": deck}`；两个 deck 使用同一教学设计和相同数学内容。Python 根据语言和 platform 字段确定性派生六个版本。所有平台使用原 Skill profiles 注脚，不额外编造内容、主题或页脚。网站仍可保留默认中文/小红书。禁止拆分为单平台独立创作。
 
-## 1. 本地准备（Linux/macOS/WSL，Python 3.11+）
+## 安装及预检（Linux/macOS/WSL；Python 3.11+、Docker、Chromium）
 
 ```bash
 python -m venv scripts/.venv
@@ -11,36 +11,56 @@ pip install -r scripts/requirements.txt
 pip install -r .pi/skills/math-note-design/requirements.txt
 python -m playwright install chromium
 docker build -t math-notes-pi:local -f scripts/Dockerfile scripts
-```
-
-Docker 必须运行。若 Pi 包名称/版本与你的本地 Pi 不一致，用 `--build-arg PI_PACKAGE=你的包名@固定版本` 构建；需要支持 `--no-mcp --no-tools --skill --mode json` 等。默认 Dockerfile 使用 npm 包，未锁定版本，建议在本地确认后固定。不要挂载完整 ~/.pi 或整个仓库。模型注册读取 ~/.pi/agent/models.json，亦可传 `--models /path/to/models.json`（放在子命令前）。保留你真实的 iagent provider baseUrl、api、model 配置，standard 必须声明 reasoning:true；视觉模式还要求 input 包含 image。apiKey 使用环境变量名称，例如 IAGENT_API_KEY，不能是明文、shell 表达式。配置中的 credential_env 可按你的实际变量名调整，运行前 export 对应变量。脚本只将 iagent provider 配置传入独立容器，不使用其他 provider 或用户扩展。若 iagent 必须通过自定义扩展注册，当前版本不支持；请改用兼容 models.json 的注册方式。Docker bridge 默认不提供严格的 API-only 出口白名单；如果需要，请自行使用已配置出口 ACL 的 Docker network，并通过 local.json 指定 network。禁止给容器挂载 Docker socket。
-
-```bash
+# 建议按你的实际 Pi 版本固定 --build-arg PI_PACKAGE=包名@确切版本
 python -m scripts.cli doctor
 python -m unittest discover -s scripts/tests -v
+```
+
+Pi 默认 npm 包为 @earendil-works/pi-coding-agent；如本地使用原包或特定版本，可通过 PI_PACKAGE 指定。默认 Dockerfile 未锁定 npm 版本。doctor 会检查已构建镜像、实际 CLI flags、模型注册、catalog/views/六槽位和 Chromium；不调用模型，不能证明 provider 实际支持 high 或图像。首次运行会锁定当前镜像 ID，并记录镜像、Pi 版本和模型配置摘要；同一任务不能混用不同运行器。Pi 独立容器明确加载指定 Skill，另外把真实 SKILL.md、references、content schema、profiles、AGENTS.md、单条 topic 及关联前置标题作为附件传入。模型工具完全关闭；没有完整仓库、其他 notes/data、Git 凭据或宿主 Shell 挂载。使用受信任的 Docker 镜像，默认 bridge 不是严格 API-only 出口白名单；生产可设置已限制出口的专用 Docker network。禁止 host/container 网络。不要挂载 Docker socket。
+
+默认模型配置 ~/.pi/agent/models.json，也可传 --models /path/to/models.json（子命令之前）。真实 iagent provider 必须能通过 models.json 注册 standard，reasoning:true，视觉模式要求 input 包含 image。apiKey 必须是配置 credential_env 中的环境变量名（默认 IAGENT_API_KEY），不能是明文或 shell 表达式。export 真实变量后运行。只提取 iagent 的 standard，不挂载 ~/.pi 或其他 provider。若 iagent 依赖自定义 extension 或主机 localhost，请先提供容器可达且兼容 models.json 的 endpoint；不提供宿主无隔离回退。模型配置中的其他 headers 等仍由用户自己管理，不应加入多余凭据。未执行实际模型/视觉探测，建议先单条试跑。
+
+## 使用
+
+```bash
 python -m scripts.cli plan --all --dry-run
 python -m scripts.cli run --topic PRI-G01-S1-C01-001
 python -m scripts.cli run --all --limit 10 --concurrency 2
 python -m scripts.cli run --all --concurrency 2 --resume
 python -m scripts.cli status
 python -m scripts.cli inspect --topic PRI-G01-S1-C01-001
+python -m scripts.cli verify --all
 ```
 
-doctor 检查实际模型注册、CLI flags、Chromium 和目录；不发起模型请求，不能证明 provider 的 high thinking 或图像能力。先单条实测再批量。默认 2 个 Worker，上限 2；数学审核、逐页视觉审核与创作使用独立 Pi 进程，仍在同一个并发上限内。视觉每页单独提交全尺寸与 360px 两张 PNG，调用次数较多。若模型没有可靠图像能力，复制 default.json 为 scripts/local.json 并设置 visual:manual，再使用 `python -m scripts.cli --config scripts/local.json run --all ...`。此时状态为 MANUAL_REVIEW，不假称完成视觉审核。
+--limit 是知识点数（10 = 60 个版本）。--stage 可选择 primary/junior/senior/cross-level。已删除独立语言/平台选择：一个任务必须做齐六版本。默认全局双并发（最多两个正在工作的 Pi 容器）；每个 Worker 依次处理一个 topic，Generator、Reviewer、Fixer 使用独立进程。已完成任务不重复执行，resume 自动恢复，无需额外标志。计划仅使用 catalog 的权威 JSONL，路径从 note_dir/language_slot/variant_id 计算。先修顺序为调度偏好，不是全部先修完成的强制屏障；不推断候选依赖。
 
-## 2. 任务边界与状态
+## 整体门禁
 
-- 复用 tools/catalog.py 的 load、note_dir、language_slot、variant_id；仅 data/topics 是任务来源。先修顺序仅作为队列偏好，不是依赖完成屏障；候选不升级为先修。
-- 每个 ID+物理 edition slot 唯一任务。默认 zh-CN/xiaohongshu；可指定 --language / --platform；只有显式 --all-editions 才规划 6 槽。跨学段默认高中受众，不伪造年级，可改 cross_level_stage。A-Level 优先按 kind=a_level。
-- 模型只获得单知识点、必要前置标题、Skill、当前候选/反馈和当前 PNG；完全禁用 Pi 工具和扩展。容器只读、无仓库/其他任务挂载，无宿主 shell。生成的是 JSON，不是代码；宿主使用现有 Skill 确定性渲染。
-- scripts/state/jobs.sqlite3、work/、logs 为本地忽略目录。全局 POSIX 文件锁防止重复 Controller；SQLite 原子 claim；崩溃后 run 自动恢复。候选检查点保存，重启时复用候选并重新渲染审核；已封存产物只在哈希一致时继续提交。
-- 默认最多 3 次内容修复、2 次基础设施重试；阻塞、失败记录在状态库。已完成任务不重复运行；已有不同内容的 slot 永不覆盖。输入/Skill/配置指纹变化拒绝静默重排。
-- 对 FAILED/BLOCKED，查看 checkpoint 与审查 JSON 后 `python -m scripts.cli retry --key PRI-G01-S1-C01-001:xhs-zh-cn` 再 run 同一任务。若修复预算耗尽，原 checkpoint 仍保留，须先手动备份并删除该任务的 checkpoint.json 才能重新创作；不要删其他任务。若输入指纹变化，需要人工备份并迁移本地状态数据库；本版不提供自动覆盖或 reset。
-- 只允许 content.json、note.html、review.md、publication.json、png/manifest.json、card-NN.png。校验图片哈希/尺寸/顺序/实际 PNG，拒绝符号链接、意外资产和非一致的已有文件。publication.json 最后独占创建，崩溃时可根据 sealed hashes 恢复；不覆盖旧笔记。
-- 生成器和数学审查不允许修改 data 或公共 Skill。如果必须新增准确的 SVG，返回 needs_skill_extension，由独立维护任务解决。所有图形必须来自现有受支持的 SVG 预设。
-- VERIFIED 代表机器流程通过，MANUAL_REVIEW 代表尚待人工视觉检查。publication.json 一律 reviewing，review.math/visual 一律 pending，review.md 记录真实机器审查与未执行的人审；**绝不自动 published、推送或社媒发布**。正式发布遵循仓库 AGENTS.md 的数学和视觉人工审核要求。
+1. Generator 同一次响应生成双语 bundle，共用主题、卡片数、顺序、布局、purpose、图形、block 结构、tone、role、question_id/answer_to 和数学表达。允许本地化文字及 MathML mtext，显式数字在对应字段保持相同。
+2. bundle.py 逐项检查结构和 MathML 树，严格相同语言平台只改 platform。脚本使用 Skill communication.py/build.py/export.py 真正导出六套 PNG。现有 Skill 可能对中英文应用不同字体/换行；目标是同一视觉系统，而不是不同语言像素完全相同。若排版溢出，修复双语 bundle，不私自改 renderer。
+3. 独立数学 Agent 同时审核双语语义、例题/答案/定义域/边界/图形/来源，覆盖所有卡片；独立视觉 Agent 对六版本每页实际 PNG + 360px 缩略图审核，每次核验 edition/page。全量视觉成本较高；缓存按输入和图片哈希复用。人工终审仍必要。模型不支持图像时可用 visual:manual，明确标记 MANUAL_REVIEW，禁止宣称完成视觉审核。
+4. 每轮失败反馈给 Generator，修复须返回完整双语 bundle；默认最多 3 次修复、2 次基础设施重试。无法证明数学结论或需要新 SVG 时 BLOCKED；由独立维护任务修 Skill，不在生成中修改。
+5. 所有六版本真实资产、审核证据、publication schema 均完成后统一 seal。六槽位在任何写入前预检；所有普通产物写完后才写六份 publication.json，逐文件独占原子创建，绝不覆盖。跨六个目录无法保证事务式同时可见；崩溃时只允许依据 seal 哈希恢复。所有 publication 状态 reviewing、review.math/visual pending，机器 VERIFIED 不等于人工出版。绝不自动发布、推送、合并或社媒上传。
 
-## 3. 全库验收（本地生成后自行执行）
+## 恢复与已有内容保护
+
+状态在 scripts/state/bundle-v2（旧版单 edition 状态独立保留；不自动迁移）。POSIX 文件锁限制单控制器；SQLite 原子 claim；启动清理本 checkout 标签的遗留 Docker 容器。已生成候选、成功渲染、有效独立审查记录保存检查点。进程终止重跑恢复；镜像/模型配置/Skill/数据变化拒绝混用旧结果。每次模型日志和 provider 报告的 usage 保存在本地 logs（不提交，成本可能缺失）。
+
+```bash
+# 原检查点继续
+python -m scripts.cli retry --key PRI-G01-S1-C01-001
+# 仅六槽位均为空才允许归档旧检查点并从头重新生成
+python -m scripts.cli retry --key PRI-G01-S1-C01-001 --restart
+# 源数据/Skill/脚本等指纹改变后，未落盘的任务显式重规划
+python -m scripts.cli replan --topic PRI-G01-S1-C01-001
+python -m scripts.cli run --topic PRI-G01-S1-C01-001
+```
+
+已有任意不同版本文件均阻塞整组六版本。仅 seal 完全匹配的部分写入可以继续。旧版已有笔记不自动改写；需要人工备份和另行批准迁移。verify --all/--topic 对照 seal 检查完成槽位完整性；人工修改 review.md/publication.json 后会显示 CHANGED，这是提示，不是自动覆盖或数学判断。不能在运行过程中手动编辑仓库或另一个进程修改同一 checkout。跨文件系统硬链接会安全失败；state 与 notes 应在同一文件系统。
+
+## 配置
+
+`scripts/config/default.json`：默认 model=iagent/standard、thinking=high、concurrency=2、mode=student-feed、visual=agent、scale=1（1080×1440）。可复制为 scripts/local.json（gitignored）并用 --config scripts/local.json，必须置于子命令之前。scale=2 则 2160×2880。跨学段默认高中目标受众（非正式年级标注），可设 cross_level_stage；A-Level 按 kind 路由。没有独立 CAS 证明引擎；数字/MathML/结构校验不是双语语义证明，仍需独立审核和人工终审。建议先从 1 到 10 再全量，观察调用成本、图片能力、双语输出 token 长度、字体/PNG 磁盘容量。仓库全量验收自行运行：
 
 ```bash
 python tools/catalog.py
@@ -49,8 +69,4 @@ python tools/build_site.py
 python -m unittest discover -s tests -v
 ```
 
-全量 850 条只是当前规模，运行时动态读取。留意模型调用成本和 PNG 磁盘空间。默认 scale=1（1080×1440）；配置可改为 2。没有伪造的费用、发布或评测数据。
-
-## 4. 配置与限制
-
-默认值见 config/default.json。使用 scripts/local.json 自定义（已忽略）。目前使用单 Controller + 两线程，不是分布式队列；网络出口需要本地 Docker 配置；模型输出及视觉判断仍需要人工终审。此仓库版本不包含独立 CAS 数学证明引擎；数学复核是独立 Agent 加实际 Skill 校验。Pi JSONL 日志可能包含知识点与模型输出，按本地敏感数据管理，不提交。使用独立 provider API key，不要传入其它环境变量或用户凭据。
+详见 REVIEW.md 逐文件审查、测试与已知限制。

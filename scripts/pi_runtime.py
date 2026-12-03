@@ -1,7 +1,7 @@
 """Pi process adapter. No repo mount, no shell/tool execution by the model."""
 import json, os, re, shutil, subprocess, tempfile, uuid, time, hashlib
 from pathlib import Path
-from .core import HERE, SKILL, STATE, ROOT, Blocked, Retryable
+from .core import HERE, SKILL, STATE, ROOT, Blocked, Retryable, UnsafeRuntime, digest
 
 CONTAINER_SKILL="/task/.pi/skills/math-note-design"
 FLAGS=["--no-session","--no-extensions","--no-skills","--no-context-files","--no-prompt-templates","--no-tools"]
@@ -45,6 +45,8 @@ class Pi:
         if not self.models.is_file(): raise Blocked("provide a minimal Pi models.json with iagent/standard")
         self.validate_models()
         self.flags=list(FLAGS)
+        self.image=self.c["image"]
+        self.identity=None
 
     def validate_models(self):
         from .core import read
@@ -75,7 +77,7 @@ class Pi:
              "-e","HOME=/tmp","-e","PI_CODING_AGENT_DIR=/agent","-e","PI_OFFLINE=1","-w","/task"]
         for var in c["credential_env"]:
             if var in os.environ: cmd += ["-e",var]
-        return cmd+[c["image"]]
+        return cmd+[self.image]
 
     def call(self, role, payload, logdir, images=()):
         from .core import atomic_json
@@ -131,9 +133,11 @@ class Pi:
 
     def remove_container(self,name):
         # --rm may already have removed the container; inspect any failed removal.
-        r=subprocess.run(["docker","rm","-f",name],capture_output=True,text=True,timeout=20)
+        try:
+            r=subprocess.run(["docker","rm","-f",name],capture_output=True,text=True,timeout=20)
+        except (OSError,subprocess.TimeoutExpired) as e: raise UnsafeRuntime("Docker removal unavailable") from e
         if r.returncode and "No such container" not in r.stderr and "No such object" not in r.stderr:
-            raise Blocked("could not confirm container removal; stop controller and inspect Docker")
+            raise UnsafeRuntime("could not confirm container removal; stop controller and inspect Docker")
 
     def cleanup_orphans(self):
         # Only controller for this checkout may invoke cleanup, under its flock.
@@ -143,6 +147,9 @@ class Pi:
             self.remove_container(name)
 
     def doctor(self):
+        image=subprocess.run(["docker","image","inspect","--format","{{.Id}}",self.c["image"]],capture_output=True,text=True,timeout=30)
+        if image.returncode or not re.fullmatch(r"sha256:[0-9a-f]{64}",image.stdout.strip()): raise Blocked("Docker image missing; build it first")
+        self.image=image.stdout.strip()
         if not all(os.environ.get(v) for v in self.c["credential_env"]):
             raise Blocked("missing configured API-key environment variable")
         with tempfile.TemporaryDirectory() as d:
@@ -162,4 +169,5 @@ class Pi:
             # Older Pi releases have no MCP subsystem; with a clean agent dir,
             # no extensions and no tools, absence of --no-mcp is safe.
             if "--no-mcp" in p.stdout: self.flags.append("--no-mcp")
-            print("Pi CLI:",p.stdout.splitlines()[0],flush=True)
+            self.identity={"image":self.image,"pi_version":p.stdout.splitlines()[0],"registry_digest":digest(self.model_config)}
+            print("Pi CLI:",self.identity["pi_version"],flush=True)

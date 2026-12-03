@@ -1,4 +1,4 @@
-"""One topic, one edition, bounded generate/render/review/repair loop."""
+"""One topic, six editions, bounded bilingual generate/render/review/repair loop."""
 import json, re, shutil, subprocess, sys
 from pathlib import Path
 from .core import (ROOT,HERE,STATE,SKILL,Blocked,Retryable,read,sha,atomic_json,
@@ -58,6 +58,7 @@ def render(deck,packet,out,c):
     return check_assets(out)
 
 def check_review(r,pages,visual=False):
+    if not isinstance(r,dict): raise Retryable("review must be object")
     if r.get("verdict") not in ("pass","needs_fix","blocked"): raise Retryable("malformed review verdict")
     issues=r.get("issues"); evidence=r.get("evidence")
     if not isinstance(issues,list) or not isinstance(evidence,list) or any(not isinstance(x,str) or not x.strip() for x in evidence):
@@ -104,6 +105,7 @@ def review_visual(pi,packet,deck,pages,work,variant):
         r=check_review(r,len(pages))
         if r["verdict"]=="pass" and (r.get("seen_pages")!=[i] or r.get("edition")!=variant):
             raise Retryable("visual reviewer missing edition/page "+variant+":"+str(i))
+        if any(x["page"] not in (0,i) for x in r["issues"]): raise Retryable("visual issue refers to another page")
         if cache: atomic_json(cache,r)
         results.append(r)
         # Fail early on defects, repair both languages before more visual calls.
@@ -136,6 +138,9 @@ def execute(conn,packet,c,pi):
     work=STATE/"work"/key/packet["fingerprint"]
     work.mkdir(parents=True,exist_ok=True)
     ready=work/"ready"; seal=work/"seal.json"; cp=work/"checkpoint.json"
+    runtime=work/"runtime.json"
+    if runtime.exists() and read(runtime)!=pi.identity: raise Blocked("Pi image/version or registry changed; restart unpromoted bundle explicitly")
+    if not runtime.exists(): atomic_json(runtime,pi.identity)
     if seal.exists():
         if sealed_inventory(packet,ready)!=read(seal): raise Blocked("sealed bundle changed")
         for e in editions: check_assets(ready/e["variant"])

@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 class Blocked(Exception): pass
 class Retryable(Exception): pass
+class UnsafeRuntime(Blocked): pass
 
 def read(p): return json.loads(Path(p).read_text(encoding="utf-8"))
 def canonical(v): return json.dumps(v, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
@@ -26,6 +27,9 @@ def atomic_json(p, v):
             json.dump(v, f, ensure_ascii=False, indent=2)
             f.write("\n"); f.flush(); os.fsync(f.fileno())
         os.replace(name, p)
+        dfd=os.open(p.parent,os.O_RDONLY)
+        try: os.fsync(dfd)
+        finally: os.close(dfd)
     finally:
         if os.path.exists(name): os.unlink(name)
 
@@ -44,7 +48,9 @@ def config(path=None):
     if c["mode"] not in ("student-feed","classroom","editorial","parent-feed"): raise ValueError("mode")
     if c["visual"] not in ("agent","manual") or c["scale"] not in (1,2): raise ValueError("visual/scale")
     if c["cross_level_stage"] not in ("primary","middle-school","high-school","a-level"): raise ValueError("cross_level_stage")
-    if not isinstance(c["credential_env"],list) or any(not re.fullmatch(r"[A-Z_][A-Z0-9_]*",x) for x in c["credential_env"]): raise ValueError("credential_env")
+    if not isinstance(c["credential_env"],list) or not c["credential_env"] or any(not isinstance(x,str) or not re.fullmatch(r"[A-Z_][A-Z0-9_]*",x) for x in c["credential_env"]): raise ValueError("credential_env")
+    if not isinstance(c["network"],str) or c["network"] in ("host","none") or c["network"].startswith("container:"): raise ValueError("dedicated or bridge Docker network required")
+    if not isinstance(c["image"],str) or not c["image"] or c["image"].startswith("-"): raise ValueError("invalid image")
     return c
 
 def skill_digest():
@@ -88,12 +94,19 @@ def plan(c, topic=None, stage=None):
     return result
 
 def edition_packets(packet):
+    import catalog
+    editions=packet["editions"]
+    pairs=[(e["language"],e["platform"]) for e in editions]
+    if len(editions)!=6 or set(pairs)!={(l,p) for l in catalog.LANGUAGE_SLOTS for p in catalog.PLATFORM_SLOTS} or len({e["dest"] for e in editions})!=6:
+        raise Blocked("bundle must contain exactly six distinct edition slots")
     return [{**packet,"variant":e["variant"],"dest":e["dest"],
              "routing":{**packet["routing"],"language":e["language"],"platform":e["platform"]}}
             for e in packet["editions"]]
 
 def assert_current(packet):
     import catalog
+    if packet["key"]!=packet["topic_id"] or packet["topic"]["id"]!=packet["topic_id"] or digest({k:v for k,v in packet.items() if k!="fingerprint"})!=packet["fingerprint"]:
+        raise Blocked("packet identity or fingerprint mismatch")
     row=next((r for r in catalog.load() if r["id"]==packet["topic_id"]),None)
     if row is None or digest(row)!=packet["source_hash"]: raise Blocked("catalog topic changed since planning")
     if skill_digest()!=packet["skill_hash"]: raise Blocked("Skill, prompts or runner changed since planning")
@@ -102,7 +115,7 @@ def guard_dest(packet):
     import catalog
     r=packet["topic"]; q=packet["routing"]
     dest=catalog.note_dir(r)/catalog.language_slot(q["language"])/q["platform"]
-    if dest.relative_to(ROOT).as_posix()!=packet["dest"]: raise Blocked("destination mismatch")
+    if catalog.variant_id(q["platform"],q["language"])!=packet["variant"] or dest.relative_to(ROOT).as_posix()!=packet["dest"]: raise Blocked("destination or variant mismatch")
     for p in (dest,*dest.parents):
         if p==ROOT: break
         if p.is_symlink(): raise Blocked("symlink in destination: "+str(p))
@@ -111,6 +124,7 @@ def guard_dest(packet):
 
 def inventory(base):
     base=Path(base)
+    if base.is_symlink() or not base.is_dir(): raise Blocked("invalid artifact root")
     out={}
     for p in base.rglob("*"):
         if p.is_symlink(): raise Blocked("symlink in artifacts")
