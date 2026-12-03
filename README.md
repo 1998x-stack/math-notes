@@ -2,7 +2,7 @@
 
 > 从知识点目录到可阅读、可验证、可下载的数学笔记。以数学正确性为第一原则，以独立知识点为最小生产单元，长期增量维护。
 
-**项目网站（GitHub Pages 部署后）**：https://1998x-stack.github.io/math-notes/  
+**项目网站（GitHub Pages）**：https://1998x-stack.github.io/math-notes/  
 **知识库**： [JSONL 原始分片](data/topics/) · [CSV / 领域索引](data/views/) · [导入报告](data/import-report.json) · [数据契约](schemas/topic.schema.json)  
 **生成 Skill**： [Pi math-note-design v4.0.0（含最新微信品牌配置）](.pi/skills/math-note-design/SKILL.md) · [Claude 镜像](.claude/skills/math-note-design/SKILL.md)
 
@@ -147,12 +147,18 @@ python -m unittest discover -s tests -v
 
 ## 8. 六版本选择与物理目录
 
-每个知识点固定两个语言槽位 `zh-CN`、`en`（英文作品可用 en 或 en-GB），每个语言下有 `xiaohongshu`、`douyin`、`wechat`。默认中文/小红书。可通过 `?language=en&platform=wechat` 直接打开所选版本；无成品时明确显示待制作，不回退到别的平台或语言。发布清单 variant 统一 `xhs-zh-cn` / `xhs-en` / `douyin-zh-cn` / `douyin-en` / `wechat-zh-cn` / `wechat-en`；每槽位只允许一个活动版本。微信页脚使用中性 Math Notes 项目标识，不编造公众号 ID。所有 PNG 保持原 Skill 的 3:4 设计默认，非平台上传规格承诺。
+每个知识点固定两个语言槽位 `zh-CN`、`en`（英文作品可用 en 或 en-GB），每个语言下有 `xiaohongshu`、`douyin`、`wechat`。默认中文/小红书。可通过 `?language=en&platform=wechat` 直接打开所选版本；无成品时明确显示待制作，不回退到别的平台或语言。发布清单 variant 统一 `xhs-zh-cn` / `xhs-en` / `douyin-zh-cn` / `douyin-en` / `wechat-zh-cn` / `wechat-en`；每槽位只允许一个活动版本。微信页脚使用 `.pi/skills/math-note-design/assets/profiles.json` 中的所有者提供身份：微信 · 上海初高中数学直通车 · ID: emptyandbetter；不暗示已验证公众号或视频号。所有 PNG 保持原 Skill 的 3:4 设计默认，非平台上传规格承诺。
 
-物理目录采用学段→课程/年级→专题→稳定 ID→语言→平台；学科领域通过 data/views/by-domain 及网站索引导航，避免因分类纠错移动作品。专题名称若改变，需显式迁移文件，稳定 ID 和发布 URL 不变。740 个知识点目录 × 6 槽位 = 4440 个实际 Git 占位目录，.gitkeep 和 README 不计入草稿或发布数。`python tools/scaffold.py --write` 支持后续增量创建，生成网站 `data/note-paths.json` 可供自动任务查找物理目录。
+物理目录采用学段→课程/年级→专题→稳定 ID→语言→平台；学科领域通过 data/views/by-domain 及网站索引导航，避免因分类纠错移动作品。专题名称若改变，需显式迁移文件，稳定 ID 和发布 URL 不变。852 个知识点目录 × 6 槽位 = 5,112 个实际 Git 占位目录，.gitkeep 和 README 不计入草稿或发布数。`python tools/scaffold.py --write` 支持后续增量创建，生成网站 `data/note-paths.json` 可供自动任务查找物理目录。
 
-新增课标参考记录 source.commit=null，source.kind=editorial_syllabus_extension，链接真实标准；原始 Git 来源保持固定 commit。此类记录是编辑规划而非逐条官方课标映射，完整课标覆盖尚未验证。A-Level 当前优先 P1，后续 P2/P3/Mechanics/S1/S2 见 backlog。
+新增课标参考记录 source.commit=null，source.kind=editorial_syllabus_extension，链接真实标准；原始 Git 来源保持固定 commit。此类记录是编辑规划而非逐条官方课标映射，完整课标覆盖尚未验证。A-Level P1、P2、P3、Mechanics、S1、S2 的教学条目已建立（共 143 条），但考纲细则、先修关系及数学内容仍在待审核清单中。
 
 ### 奥数提纲与版本验收
 
-740 条目录现均有描述或编辑提纲；其中 106 条为补写的奥数教学提纲、79 条为新增补充知识点，均待逐条数学审核，不代表原仓库存在对应动画或当前已出版。正式笔记生成时应独立验证公式、补充示例、教学目标、条件及反例。`data/review-report.json` 保存来源缺口、分类修正及扩充数量。新增的六版本浏览/下载集成测试使用 Skill 实际渲染的中英文样例生成临时 PNG 与 ZIP，检查各选项对应资产，测试完成后删除临时文件，不计为正式笔记。
+852 条目录现均有描述或编辑提纲；其中 106 条为补写的奥数教学提纲、191 条为新增补充知识点，均待逐条数学审核，不代表原仓库存在对应动画或当前已出版。正式笔记生成时应独立验证公式、补充示例、教学目标、条件及反例。`data/review-report.json` 保存来源缺口、分类修正及扩充数量。新增的六版本浏览/下载集成测试使用 Skill 实际渲染的中英文样例生成临时 PNG 与 ZIP，检查各选项对应资产，测试完成后删除临时文件，不计为正式笔记。
+
+## 9. 简洁首页与 HTML 阅读器
+
+首页只保留两个主要跳转区域：**按知识点浏览**（打开全库搜索、领域和关系资料）与**按学段/年级**（小学、初中、高中、A-Level、小学奥数、跨学段探索；进入后再按实际年级/模块选择）。左上角“示例看板”与右上角“数据仪表盘”在新标签页独立打开，中央 Math Notes 标识返回首页。原有目录与稳定知识点 URL 不变。
+
+示例及通过发布校验的 Math Notes HTML 在网站的 downloads 下各 note.html 中启用阅读模式：**左/右翻页按钮、键盘方向键、Home/End、手机横向滑动**；阅读页通过 ?page=2 定位卡片，按可视区域宽高等比例缩放 1080×1440 的 3:4 页面，以适配常见手机与桌面窗口。访问链接仍是 note.html；原始 Skill 渲染 HTML、数学 MathML/SVG、PNG 校验、ZIP 顺序与出版状态不被覆盖。禁用 JavaScript 时回退为原始纵向卡片布局。

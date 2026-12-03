@@ -2,7 +2,7 @@ name: Math Notes build and Pages
 on:
   pull_request:
   push:
-    branches: [main, 'feat/knowledge-library-pages']
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,6 +19,10 @@ jobs:
           python-version: '3.12'
       - name: Validate knowledge catalog
         run: python tools/catalog.py
+      - name: Validate JSON Schema 2020-12
+        run: |
+          python -m pip install 'jsonschema>=4.23,<5'
+          python tools/validate_schema.py
       - name: Verify topic workspaces and six edition slots
         run: python tools/scaffold.py
       - name: Skill unit tests

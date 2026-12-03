@@ -21,7 +21,8 @@ class TestLibrary(unittest.TestCase):
     def test_catalog(self):
         views(self.rows)
         self.assertEqual(len(self.rows),len({r["id"] for r in self.rows}))
-        self.assertGreaterEqual(len(self.rows),740)
+        report=json.loads((ROOT/"data/review-report.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(self.rows),report["record_count"])
         self.assertEqual(scaffold(self.rows),len(self.rows)*6)
         self.assertEqual(variant_id("wechat","en-GB"),"wechat-en")
         self.assertEqual(self.stats["topics"],len(self.rows))
@@ -69,6 +70,33 @@ class TestLibrary(unittest.TestCase):
             m=json.loads((dst/"manifest.json").read_text())
             (dst/"card-01.png").write_bytes(b"not PNG")
             with self.assertRaises(ValueError):read_cards(dst,m)
+    def test_reader_assets_preserve_mathml(self):
+        html=(SITE/"downloads/demo/primary-fractions/note.html").read_text(encoding="utf-8")
+        raw=(ROOT/".pi/skills/math-note-design/examples/rendered/primary-fractions.html").read_text(encoding="utf-8")
+        self.assertIn("note-reader.js",html)
+        self.assertIn("note-reader.css",html)
+        self.assertIn("data-reader-back=",html)
+        self.assertIn("data-reader-zip=",html)
+        self.assertEqual(html.count('<article class="card '),raw.count('<article class="card '))
+        self.assertEqual(html.count("<math"),raw.count("<math"))
+        self.assertTrue((SITE/"assets/note-reader.js").is_file())
+        self.assertTrue((SITE/"assets/note-reader.css").is_file())
+        self.assertIn('data-reader-back="../../../examples/index.html"',html)
+    def test_minimal_home_and_corner_dashboards(self):
+        html=(SITE/"index.html").read_text(encoding="utf-8")
+        self.assertEqual(html.count('class="home-choice '),2)
+        for dest in ['catalog/index.html','stages/primary/index.html',
+                     'stages/junior/index.html','stages/senior/index.html',
+                     'a-level/index.html','grades/primary/olympiad/index.html',
+                     'stages/cross-level/index.html']:
+            self.assertIn('href="'+dest+'"',html)
+        self.assertIn('class="corner-entry corner-example"',html)
+        self.assertIn('class="corner-entry corner-dashboard"',html)
+        self.assertIn('target="_blank"',html)
+        self.assertNotIn('KNOWLEDGE DOMAINS',html)
+        examples=(SITE/"examples/index.html").read_text(encoding="utf-8")
+        self.assertIn("示例看板",examples)
+        self.assertIn("示例卡片",examples)
     def test_statistics(self):
         s=self.stats
         self.assertEqual(sum(x["total"] for x in s["by_stage"].values()),s["topics"])
