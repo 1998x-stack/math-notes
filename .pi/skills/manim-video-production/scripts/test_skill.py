@@ -62,6 +62,11 @@ class SceneAuditTests(unittest.TestCase):
         self.assertIn("ZERO_WIDTH_PLOT", codes('axes.plot(f, x_range=[2, 2])\n', "ERROR"))
         self.assertNotIn("ZERO_WIDTH_PLOT", codes('axes.plot(f, x_range=[start, tracker.get_value()])\n', "ERROR"))
 
+    def test_explicit_output_profile_override_blocked(self):
+        self.assertIn("OVERRIDDEN_RENDER_PROFILE", codes("config.pixel_width = 1920\n", "ERROR"))
+        self.assertIn("OVERRIDDEN_RENDER_PROFILE", codes("config.frame_rate = 60\n", "ERROR"))
+        self.assertNotIn("OVERRIDDEN_RENDER_PROFILE", codes("config.frame_height = 16\n", "ERROR"))
+
     def test_syntax_error_not_silently_accepted(self):
         with self.assertRaises(SyntaxError):
             audit_scene.audit_source('class Bad、Scene(Scene): pass')

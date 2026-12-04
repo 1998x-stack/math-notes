@@ -1,6 +1,7 @@
 """Fail-closed local publication verification. Never upgrades publication status."""
 from pathlib import Path
 import re
+import ast
 from . import core
 
 GATES = ("math", "render", "visual", "media")
@@ -29,6 +30,9 @@ def validate(folder, pub):
                      "invalid publication Scene reference")
         name = scene.get("source")
         path = relative_file(folder, name)
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        core.require(any(isinstance(n, ast.ClassDef) and n.name == scene["class"] for n in tree.body),
+                     "publication Scene class not found")
         inputs[name] = core.sha(path)
     finals = []
     names = set()

@@ -29,7 +29,7 @@ class VideoTest(unittest.TestCase):
             patch.object(core, "ROOT", self.root),
             patch.object(core, "STATE", self.root / "scripts/state/video-v1"),
             patch.object(core, "SKILL", self.root / ".pi/skills/manim-video-production"),
-            patch.object(core, "catalog_module", return_value=SimpleNamespace(group=lambda _: "junior/g07")),
+            patch.object(core, "catalog_module", return_value=SimpleNamespace(group=lambda _: "junior/g07", load=lambda: [self.topic])),
         ]
         for p in self.patches:
             p.start()
@@ -202,6 +202,56 @@ class VideoTest(unittest.TestCase):
         self.assertEqual((self.root / result["archived"][0] / "render.log").read_text(), "crash evidence")
         self.assertFalse(abandoned.exists())
         self.assertEqual(recover(self.topic)["archived"], [])
+
+    def test_sealed_but_unpromoted_build_is_recovered_without_rerender(self):
+        from scripts.video.recovery import recover
+        _, _ = self.draft()
+        calls = []
+        def fake_run(command, **kwargs):
+            calls.append(command)
+            media = Path(command[command.index("--media_dir") + 1])
+            media.mkdir(parents=True)
+            (media / "lesson.mp4").write_bytes(b"sealed media fixture")
+            return SimpleNamespace(returncode=0)
+        import os
+        original_rename = os.rename
+        def interrupt_promotion(source, target):
+            if Path(source).name.startswith(".incomplete-"):
+                raise OSError("injected crash after receipt before rename")
+            return original_rename(source, target)
+        with patch.object(engine, "tool_version", return_value="test-v1"), \
+             patch.object(engine, "media_probe", return_value={
+                 "width": 270, "height": 480, "fps": 15, "duration_seconds": 2.0,
+                 "audio_stream_count": 0}), \
+             patch.object(engine.runtime, "run_process", side_effect=fake_run):
+            with patch.object(engine.os, "rename", side_effect=interrupt_promotion):
+                with self.assertRaises(OSError):
+                    engine.render(self.topic, scene_class="Lesson")
+            self.assertEqual(len(calls), 1)
+            restored = recover(self.topic)
+            self.assertEqual(len(restored["promoted"]), 1)
+            self.assertEqual(restored["blocked"], [])
+            self.assertEqual(engine.render(self.topic, scene_class="Lesson")["state"], "reused")
+            self.assertEqual(len(calls), 1)
+
+    def test_mid_render_author_change_blocks_sealing(self):
+        _, folder = self.draft()
+        def change_source(command, **kwargs):
+            self.assertNotEqual(Path(kwargs["cwd"]), folder)
+            media = Path(command[command.index("--media_dir") + 1])
+            media.mkdir(parents=True)
+            (media / "lesson.mp4").write_bytes(b"mock")
+            (folder / "storyboard.md").write_text("changed during rendering")
+            return SimpleNamespace(returncode=0)
+        with patch.object(engine, "tool_version", return_value="test-v1"), \
+             patch.object(engine, "media_probe", return_value={
+                 "width": 270, "height": 480, "fps": 15, "duration_seconds": 2.0,
+                 "audio_stream_count": 0}), \
+             patch.object(engine.runtime, "run_process", side_effect=change_source):
+            with self.assertRaises(core.Blocked):
+                engine.render(self.topic, scene_class="Lesson")
+        self.assertEqual(core.status(self.topic)["builds"], [])
+        self.assertTrue(list((core.STATE / "failures").rglob("failure.json")))
 
     def test_false_published_claim_is_not_reported_as_published(self):
         _, folder = self.draft()

@@ -147,6 +147,10 @@ def find_topic(topic_id: str):
     return row
 
 
+def assert_current(topic):
+    require(digest(find_topic(topic["id"])) == digest(topic), "authoritative Topic changed; replan explicitly")
+
+
 def video_dir(topic: dict, language: str = "zh-CN", platform: str = "douyin") -> Path:
     require(bool(ID.fullmatch(topic["id"])), "invalid topic ID")
     require(language in LANGUAGES and platform in PLATFORMS, "invalid video edition")
@@ -174,6 +178,7 @@ def snapshot(topic: dict) -> dict:
 def scaffold(topic: dict, language: str = "zh-CN", platform: str = "douyin") -> dict:
     """Create a new draft atomically under the same lock as rendering."""
     with edition_lock(topic, language, platform):
+        assert_current(topic)
         return _scaffold(topic, language, platform)
 
 
@@ -378,4 +383,15 @@ def verify(topic: dict, language: str = "zh-CN", platform: str = "douyin") -> di
     require(result["status"] not in ("missing", "blocked"), "video edition missing or blocked")
     require(all(x["status"] not in ("blocked", "interrupted_or_active") for x in result["builds"]),
             "cached video integrity failure or incomplete build")
+    if result["status"] == "published":
+        # Static inventory cannot certify actual decodability of final media.
+        from .render import media_probe
+        from .runtime import decode_video
+        folder = check_edition(topic, language, platform)
+        pub = read_json(folder / "publication.json")
+        final = next(a for a in pub["artifacts"] if a["role"] == "final")
+        path = inside(folder / final["path"], folder)
+        result["final_media"] = media_probe(path, PROFILES["final"])
+        decode_video(path)
+        require(sha(path) == final["sha256"], "final media changed during verify")
     return result

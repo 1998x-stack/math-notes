@@ -87,6 +87,10 @@ def audit_source(source: str) -> list[dict]:
                 if (isinstance(target, ast.Attribute) and isinstance(target.value, ast.Name)
                         and target.value.id == "config"):
                     dimensions.add(target.attr)
+                    if target.attr in {"pixel_width", "pixel_height", "frame_rate", "renderer",
+                                       "media_dir", "video_dir", "output_file", "format", "write_to_movie"}:
+                        report("ERROR", node, "OVERRIDDEN_RENDER_PROFILE",
+                               "Lesson code must not override production output profile/path; configure runner instead.")
         if not isinstance(node, ast.Call):
             continue
         name = called_name(node.func)

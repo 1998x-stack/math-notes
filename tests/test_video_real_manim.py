@@ -57,7 +57,7 @@ class RealManim(unittest.TestCase):
             skill = root / ".pi/skills/manim-video-production"
             shutil.copytree(actual_skill, skill, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
             with patch.object(core, "ROOT", root), patch.object(core, "STATE", root / "scripts/state/video-v1"), \
-                 patch.object(core, "catalog_module", return_value=SimpleNamespace(group=lambda _: "junior/g07")), \
+                 patch.object(core, "catalog_module", return_value=SimpleNamespace(group=lambda _: "junior/g07", load=lambda: [topic])), \
                  patch.object(core, "SKILL", skill):
                 core.scaffold(topic)
                 folder = core.video_dir(topic)

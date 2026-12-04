@@ -83,6 +83,7 @@ def render(topic: dict, language: str = "zh-CN", platform: str = "douyin",
     core.require(profile_name in core.PROFILES, "unknown profile")
     core.require(type(timeout) is int and 60 <= timeout <= 14400, "timeout must be 60..14400")
     with core.edition_lock(topic, language, platform) as lock_fd:
+        core.assert_current(topic)
         folder = core.check_edition(topic, language, platform)
         pub = core.read_json(folder / "publication.json")
         core.require(pub.get("status") != "published",
@@ -117,6 +118,9 @@ def render(topic: dict, language: str = "zh-CN", platform: str = "douyin",
             real_probe = media_probe(dest / "video.mp4", profile)
             core.require(real_probe == record.get("ffprobe"),
                          "cached video probe differs from sealed receipt")
+            core.assert_current(topic)
+            core.require(core.materials(folder) == sources and core.skill_hash() == identity["skill_sha256"]
+                         and core.runner_hash() == identity["runner_sha256"], "inputs changed during cache verification")
             return {"state": "reused", "build_id": build_id, "receipt": str(receipt.relative_to(core.ROOT))}
         base.mkdir(parents=True, exist_ok=True)
         temp = core.inside(Path(tempfile.mkdtemp(prefix=".incomplete-", dir=base)), core.STATE)
@@ -163,6 +167,7 @@ def render(topic: dict, language: str = "zh-CN", platform: str = "douyin",
                          and core.runner_hash() == identity["runner_sha256"]
                          and runtime.signature() == environment,
                          "runtime or Skill changed while rendering; output rejected")
+            core.assert_current(topic)
             core.require(core.check_edition(topic, language, platform) == folder
                          and core.read_json(folder / "publication.json")["status"] != "published",
                          "edition changed during render")
@@ -200,7 +205,7 @@ def render(topic: dict, language: str = "zh-CN", platform: str = "douyin",
                     "ffprobe": probe}
         except BaseException as e:
             # Preserve diagnostic logs, but never declare completion on failure.
-            if temp.exists():
+            if temp.exists() and not (temp / "receipt.json").is_file():
                 failure_dir = core.inside(
                     core.STATE / "failures" / topic["id"] / uuid.uuid4().hex, core.STATE)
                 failure_dir.parent.mkdir(parents=True, exist_ok=True)
