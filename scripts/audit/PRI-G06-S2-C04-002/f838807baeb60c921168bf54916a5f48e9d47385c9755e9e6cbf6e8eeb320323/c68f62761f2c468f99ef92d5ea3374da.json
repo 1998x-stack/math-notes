@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G06-S2-C04-002",
+  "fingerprint": "f838807baeb60c921168bf54916a5f48e9d47385c9755e9e6cbf6e8eeb320323",
+  "call_id": "c68f62761f2c468f99ef92d5ea3374da",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b9257456c518e1970692c1eb0e32ee799d91bae4394167e171bfe90191207333",
+  "image_sha256": [],
+  "usage": {
+    "input": 50922,
+    "output": 12680,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12335,
+    "totalTokens": 63602
+  },
+  "outcome": "completed",
+  "output_sha256": "a08682e984739893c23737ba3562a18e7724ba827b615797d0ceb64c8003723d",
+  "completed_at": "2026-12-04T14:19:03.371318+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English mode explanation omits the maximal-frequency condition present in Chinese. '1 appears 2 times, so the mode is 1' does not by itself justify the mode; add that 1 occurs more often than any other value (as on page 6) to match the Chinese explanation and the definition."
+      }
+    ],
+    "evidence": [
+      "Page 2: mean definition uses total/n with n>0, matching the stated nonzero count condition.",
+      "Page 3: sorted 1,3,7,9 has middle pair 3 and 7; (3+7)/2=5, correct for an even number of data.",
+      "Page 4: 1+1+2+5+11=20 and 20/5=4; sorted five values have median 2; frequencies are 1→2 and 2,5,11→1, so the unique mode is 1.",
+      "Pages 5-6: 2+2+3+7+11=25 and 25/5=5; sorted five values have median 3; frequencies are 2→2 and 3,7,11→1, so the unique mode is 2.",
+      "Both decks preserve the same data sets, page order, formulas, question_id q1 and answer_to q1; the only substantive sentence-level mismatch found is the omitted maximal-frequency clause in the English page 4 mode explanation."
+    ]
+  }
+}
