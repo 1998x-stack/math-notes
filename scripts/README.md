@@ -43,7 +43,9 @@ python -m scripts.cli inspect --topic PRI-G01-S1-C01-001
 python -m scripts.cli verify --all
 ```
 
-`--limit` 是知识点数（10 = 60 个版本）。`--stage` 可选择 primary/junior/senior/cross-level。已删除独立语言/平台选择：一个任务必须做齐六版本。默认全局双并发（最多两个正在工作的 Pi 容器），一个 controller；每个 Worker 依次处理一个 topic，Generator、Reviewer、Fixer 使用独立 Pi 进程。已完成任务不重复执行，resume 自动恢复。计划仅使用 catalog 的权威 JSONL，路径从 note_dir/language_slot/variant_id 计算。先修顺序为调度偏好，不是全部先修完成的强制屏障；不推断候选依赖。
+`--limit` 是知识点数（10 = 60 个版本）。`--stage` 可选择 primary/junior/senior/cross-level。已删除独立语言/平台选择：一个任务必须做齐六版本。默认全局双并发，`--concurrency` 支持 1–4（最多四个正在工作的 Pi 容器），一个 controller；每个 Worker 依次处理一个 topic，Generator、Reviewer、Fixer 使用独立 Pi 进程。已完成任务不重复执行，resume 自动恢复。计划仅使用 catalog 的权威 JSONL，路径从 note_dir/language_slot/variant_id 计算。先修顺序为调度偏好，不是全部先修完成的强制屏障；不推断候选依赖。
+
+macOS 长任务可用 `caffeinate -i -s -w <controller-pid>` 在控制器存续期间防止空闲休眠；`-s` 的完整系统防休眠以接电为条件。手动睡眠、合盖导致的强制睡眠、断电或 Docker/网络不可用仍会中断实际计算，恢复后须由 checkpoint 续跑。
 
 `run --sync` 是显式的全目录对账：**只有指纹真正改变且旧/当前六槽位均为空** 的未完成 job/checkpoint 才会归档旧 metadata 并重新排队；同指纹 job 的 status、attempts 和检查点原样保留，重复 sync 幂等，不会产生新 archive 或重置尝试次数。仅中断的 active status 由 `db.recover` 恢复；同指纹的已封存部分 PROMOTING 会进入 `execute` 的正常 seal 恢复路径，不会误判为未知资产。不会删除审计或旧日志。已完成 topic 只有在其实际六槽位与旧 seal 完全匹配时才复用并跳过，绝不会重新生成或覆盖；旧 seal 不匹配则安全 BLOCKED。普通 `run`（不带 `--sync`）也验证已完成 seal 并保护未知资产，但拒绝指纹改变的未完成任务，必须显式 sync。若已完成 topic 的 catalog source row 已变化，会在 `STATE/sync/source-changed/` 单独标记，不静默覆盖。没有已知 seal 的任意已有 notes 一律作为 protected BLOCKED，不覆盖。不会 blanket reset 已完成 job。实际复用数以本地 seal 与当前 catalog 对账为准，不写死历史计数。
 

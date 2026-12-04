@@ -82,8 +82,8 @@ def config(path=None):
         c.update(x)
     parse_model(c["model"])
     if c["thinking"] not in ("low","medium","high"): raise ValueError("thinking must be low, medium or high")
-    if type(c["concurrency"]) is not int or not 1 <= c["concurrency"] <= 2:
-        raise ValueError("concurrency must be 1 or 2")
+    if type(c["concurrency"]) is not int or not 1 <= c["concurrency"] <= 4:
+        raise ValueError("concurrency must be 1..4")
     for k in ("timeout","render_timeout"):
         if type(c[k]) is not int or c[k] < 1: raise ValueError(k)
     if type(c["repair_rounds"]) is not int or not 0 <= c["repair_rounds"] <= 20: raise ValueError("repair_rounds must be 0..20")
