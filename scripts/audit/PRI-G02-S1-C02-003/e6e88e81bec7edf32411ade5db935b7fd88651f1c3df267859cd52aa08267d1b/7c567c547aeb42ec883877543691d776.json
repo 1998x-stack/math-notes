@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S1-C02-003",
+  "fingerprint": "e6e88e81bec7edf32411ade5db935b7fd88651f1c3df267859cd52aa08267d1b",
+  "call_id": "7c567c547aeb42ec883877543691d776",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "0f940143cd86c2e2e94442c73f125f65c681f5cf92c445e73013d428ecb9d6b0",
+  "image_sha256": [],
+  "usage": {
+    "input": 50798,
+    "output": 31684,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 31271,
+    "totalTokens": 82482
+  },
+  "outcome": "completed",
+  "output_sha256": "55e2fe1ad39ef0f9fbc9878ba45d430137aaa3cf9b0999e8748e405f69120b2e",
+  "completed_at": "2026-12-04T04:57:10.554972+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The practice card uses area-grid with question:true. That model withholds the grid's area, so the figure will show '?' for the known total 6, not for the asked number of bags. The caption/formula already give 6 squares and the answer is 3 groups/bags. This is a figure-question mismatch; use a practice visual that withholds the number of groups, or remove the area-grid question figure."
+      }
+    ],
+    "evidence": [
+      "zh-CN p2: 12÷3=4; 12 is dividend, 3 divisor, 4 quotient; reading '12除以3等于4' is correct.",
+      "zh-CN p3: 12 shared into 3 equal groups gives 4 each; 4+4+4=12; area-grid rows=3, columns=4 is exact.",
+      "zh-CN p4: 12 grouped 4 per group gives 3 groups; 3×4=12; area-grid rows=4, columns=3, using 3 columns of 4, is exact.",
+      "zh-CN/en p5: 6÷2=? is a grouping task; 6 items at 2 per bag gives 3 bags; answer p6 6÷2=3 and 3×2=6 is correct.",
+      "en pages 1-6: all equations, terms (dividend/divisor/quotient; sharing/grouping) and answers match zh-CN; no mathematical translation divergence found.",
+      "Figure check: p3/p4 area-grid counts and captions are consistent; p5 area-grid question:true withholds the area 6, while the actual unknown is the number of groups 3, causing the P1 mismatch."
+    ]
+  }
+}
