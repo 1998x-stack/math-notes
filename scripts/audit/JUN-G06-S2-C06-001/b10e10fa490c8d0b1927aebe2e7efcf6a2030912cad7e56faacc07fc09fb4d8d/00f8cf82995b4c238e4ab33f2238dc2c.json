@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S2-C06-001",
+  "fingerprint": "b10e10fa490c8d0b1927aebe2e7efcf6a2030912cad7e56faacc07fc09fb4d8d",
+  "call_id": "00f8cf82995b4c238e4ab33f2238dc2c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6b4dd1e62abac87903663ddb6f2e2e8bf86bf98085fc2099b695210b596ea9f1",
+  "image_sha256": [],
+  "usage": {
+    "input": 51644,
+    "output": 10629,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10118,
+    "totalTokens": 62273
+  },
+  "outcome": "completed",
+  "output_sha256": "9e4fecab5be26a376dcda06f2f1ee945f30e88cb66fe5c2dfef4373afcd3bb6b",
+  "completed_at": "2026-12-04T17:55:52.906858+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The card lead says c is any number, but the division property on the same card requires c≠0. The condition is present in the division block, but the blanket lead is too broad and can be read as contradicting it. Qualify c in both languages, e.g. 'c arbitrary for addition/subtraction and multiplication; c≠0 for division'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The Chinese takeaway '先减掉两边都有的数' is mathematically misleading for x+5=12: 5 appears only on the left, not on both sides. Replace it with '两边同时减去同一个数' (or '两边同时减去5') and keep the English wording equivalent."
+      }
+    ],
+    "evidence": [
+      "Page 1: cover goal is consistent with the topic and stage; no mathematical claim beyond a learning objective.",
+      "Page 2: a=b ⇒ a±c=b±c and a=b ⇒ ac=bc are valid for arbitrary c; a=b,c≠0 ⇒ a/c=b/c is valid only with c≠0. The division block states c≠0, but the lead's blanket 'c is any number' should be qualified.",
+      "Page 3: x+5=12; subtracting 5 from both sides gives x=7, and 7+5=12. The displayed derivation is correct; only the Chinese takeaway wording is wrong.",
+      "Page 4: 3x=12; dividing both sides by 3 gives x=4, and 3×4=12. Correct.",
+      "Page 5: practice problem x−4=9 is posed without the answer; it is paired with the next page.",
+      "Page 6: x−4+4=9+4 gives x=13; check 13−4=9. Correct.",
+      "Both languages otherwise use the same examples, operations, conditions, and answers; no figures or unsupported source/exam claims are present."
+    ]
+  }
+}
