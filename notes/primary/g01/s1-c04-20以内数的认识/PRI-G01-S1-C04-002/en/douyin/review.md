@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G01-S1-C04-002
 
-Counting order: later numbers are larger when counting upwards; equal numbers use =; point faces smaller, open side larger.
+Counting order: one connected arrow chain, later numbers larger when counting upwards; equal numbers use =; point faces smaller, open side larger.
 
 Edition: en/douyin
 
-- Content SHA-256: 88a257854444639f80fd1b958dcdb29c2803db15772fcb00aba1fadf63d0ff7a
-- HTML SHA-256: f1a1dd3f163b02181ddea4db40bb4e93a56ab568dc3e3ba6e05c113b0d8ffaa0
-- PNG manifest SHA-256: 432377bc6dcd94f1accb63a99225a1ac683815423222937586d544fb5b9ff24c
-- Prior review SHA-256: 94add58d8dafa1c6554461bab74283bd2a9166cffe8d06c7adbe6d91725becf7 (historical only; available in Git)
+- Content SHA-256: 7e2989ecd3e5380e0e972f078a324e328c0a2e4c3dea3398ff9397e3e1303c26
+- HTML SHA-256: a6a29fb9947514393c7e5f17ed867af411129e1585c322a005983744cad13b8d
+- PNG manifest SHA-256: c2de384e976a77648ef8d8e298d4a1609db971df8fe6d30dc1236a9800a25fff
+- Prior review SHA-256: a6c01ea63b2d7cdbb1cf193583e1fbcdf77f4f8fcf0d5720f1fef1b3020a167e (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
