@@ -1,5 +1,13 @@
 # Pi Agent Loop · 一知识点六版本自动生产（v2）
 
+## 安全停止与运行健康
+
+收到 SIGINT/SIGTERM 后，新控制器停止领取任务；当前模型调用完成后先保存 usage 与 Git 审计，再在候选/审核/渲染边界停止，不进入下一次模型调用。已开始的六槽 seal/promotion/最终提交完整收尾。未封存任务回到 PENDING，保留检查点、候选、缓存及修复轮数，并退还这次领取的 attempts；暂停不等于内容失败。基础设施重试等待可被停止信号唤醒。当前 API 调用仍可能等待至 timeout，不承诺立即撤销服务端请求。
+
+停止请求会记录 `stop_requested=true`，等待当前调用收尾时心跳继续更新。`status` 使用 SQLite 只读连接，不创建队列或迁移 schema；缺少队列会明确报错。心跳超过 15 秒、时钟明显超前或时间戳无效时显示 stale/unknown，不能把不变的 GENERATING 阶段当作仍存活的证明；过期不等同进程死亡，SIGSTOP 也会冻结心跳。结束报告显示 FINISHED。`calls` 保留选定 topic 的历史累计口径，`run_calls` 才是 started_at 之后已登记的调用/usage；provider 缺失的 usage 不估算，reasoning 不与 output 再次相加。
+
+这些语义只适用于新启动的代码。SIGSTOP/Docker pause 是现场冻结，不能加载修复，也不会重置模型超时。旧控制器、旧检查点和人工/远端修订后的资产需先按生命周期流程对账；不要直接 SIGCONT 后批量生产。维护不自动续跑全量任务。实际本地审查及未解决事项见 [运行审查](../docs/pi-agent-health-2026-12-04.md)。
+
 **任务单位是 topic_id，不是语言或平台。** 使用仓库实际 `.pi/skills/math-note-design/SKILL.md`。当前 main 规划 **1138 个知识点 / 6828 个版本**；实际数量以 catalog 为准。每次一个独立 Pi Generator 会话返回 `{"zh-CN": deck, "en": deck}`；两个 deck 使用同一教学设计和相同数学内容。Python 根据语言和 platform 字段确定性派生六个版本。所有平台使用原 Skill profiles 注脚，不额外编造内容、主题或页脚。网站仍可保留默认中文/小红书。本次获得授权的全量批次继续使用六版本工作流，不拆分为单平台独立创作。
 
 ## 安装及预检（Linux/macOS/WSL；Python 3.11+、Docker、Chromium）

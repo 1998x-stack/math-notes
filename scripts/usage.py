@@ -20,7 +20,7 @@ def record(*, key, role, outcome, call_id, usage=None, error_type=None, path=Non
         with target.open("a",encoding="utf-8") as f:
             f.write(line); f.flush(); os.fsync(f.fileno())
 
-def summary(keys=None, path=None):
+def summary(keys=None, path=None, *, since=None):
     """Aggregate call counts and reported token usage for selected topic keys."""
     wanted=set(keys) if keys is not None else None
     counts={"calls":0,"by_role":{},"by_outcome":{}}; usage={}
@@ -31,6 +31,7 @@ def summary(keys=None, path=None):
         try: row=json.loads(line)
         except json.JSONDecodeError: continue
         if not isinstance(row,dict) or (wanted is not None and row.get("key") not in wanted): continue
+        if since is not None and (type(row.get("at")) not in (int,float) or row["at"]<since): continue
         counts["calls"]+=1
         role=str(row.get("role","unknown")); outcome=str(row.get("outcome","unknown"))
         counts["by_role"][role]=counts["by_role"].get(role,0)+1

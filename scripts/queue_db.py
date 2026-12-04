@@ -1,8 +1,17 @@
 """Durable single-controller queue; workers use separate SQLite connections."""
 import sqlite3, time
-from .core import canonical, STATE
+from .core import canonical, STATE, Blocked
+from pathlib import Path
 DB=STATE/"jobs.sqlite3"
 DONE={"VERIFIED","MANUAL_REVIEW","VISUAL_SKIPPED","REUSED"}
+
+def connect_readonly(path=DB):
+    """Monitoring must not create an empty queue or run schema/journal migrations."""
+    path=Path(path).resolve()
+    if not path.is_file(): raise Blocked("production queue absent; no state was created")
+    c=sqlite3.connect(path.as_uri()+"?mode=ro",uri=True,timeout=30)
+    c.row_factory=sqlite3.Row
+    return c
 
 def connect(path=DB):
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -57,3 +66,10 @@ def retry(c, key):
         row=c.execute("SELECT status FROM jobs WHERE key=?",(key,)).fetchone()
         if not row or row["status"] not in ("FAILED","BLOCKED"): raise ValueError("only FAILED/BLOCKED can be retried")
         c.execute("UPDATE jobs SET status='PENDING',attempts=0,error=NULL WHERE key=?",(key,))
+
+def release_interrupted(c, key):
+    """Keep checkpoints and refund this claim; stopping must not spend infra retries."""
+    with c:
+        c.execute("UPDATE jobs SET status='PENDING',attempts=MAX(0,attempts-1),"
+                  "error='stop requested; resume checkpoints',updated=? WHERE key=?",
+                  (time.time(),key))

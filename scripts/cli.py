@@ -2,7 +2,7 @@
 import argparse, concurrent.futures, contextlib, json, os, shutil, signal, sys, threading, time, uuid
 from pathlib import Path
 from .core import (HERE,STATE,ROOT,SKILL,config,plan,guard_dest,edition_packets,read,
-                   Blocked,ContentFailure,Retryable,UnsafeRuntime,atomic_json,digest,inventory,sha)
+                   Blocked,ContentFailure,Retryable,UnsafeRuntime,RunInterrupted,check_stop,atomic_json,digest,inventory,sha)
 from . import queue_db as db
 from . import progress
 from .pi_runtime import Pi
@@ -25,19 +25,22 @@ def controller_lock():
 
 class RunState:
     """Thread-safe durable progress snapshot; never touches Git."""
-    def __init__(self,selected,reused=(),source_changed=(),started_at=None):
+    def __init__(self,selected,reused=(),source_changed=(),started_at=None,stop_event=None):
         self.selected=list(selected); self.reused=list(reused); self.source_changed=list(source_changed)
         self.started_at=started_at or progress.now(); self.fatal=None
         self.finished=False
+        self.stop_event=stop_event
         self.lock=threading.Lock()
     def set_fatal(self,message):
         with self.lock:
             if not self.fatal: self.fatal=str(message)[:500]
+            if self.stop_event is not None: self.stop_event.set()
     def update(self,conn):
         with self.lock:
             if self.finished: return
             progress.write_progress(conn,self.selected,reused=self.reused,source_changed=self.source_changed,
-                                     started_at=self.started_at,fatal=self.fatal)
+                                     started_at=self.started_at,fatal=self.fatal,
+                                     stop_requested=self.stop_event is not None and self.stop_event.is_set())
     def finish(self,conn,stop_requested=False):
         with self.lock:
             self.finished=True
@@ -53,9 +56,13 @@ def worker(allowed,c,pi,stop,run_state):
             key=row["key"]; packet=json.loads(row["packet"])
             run_state.update(conn)
             try:
+                check_stop(stop)
                 result=execute(conn,packet,c,pi)
                 db.update(conn,key,result)
                 print(key,result,flush=True)
+            except RunInterrupted:
+                stop.set(); db.release_interrupted(conn,key)
+                print(key,"INTERRUPTED (checkpoints retained)",flush=True)
             except UnsafeRuntime as e:
                 run_state.set_fatal(str(e))
                 stop.set(); db.update(conn,key,"BLOCKED",str(e)[:2000]); print(key,"UNSAFE_RUNTIME",flush=True)
@@ -64,7 +71,7 @@ def worker(allowed,c,pi,stop,run_state):
             except Retryable as e:
                 # attempts in claimed row are the count BEFORE this attempt.
                 status="PENDING" if row["attempts"]<c["infra_retries"] else "FAILED"
-                if status=="PENDING": time.sleep(min(2**row["attempts"],30))
+                if status=="PENDING": stop.wait(min(2**row["attempts"],30))
                 db.update(conn,key,status,str(e)[:2000]); print(key,status,str(e)[:200],flush=True)
             except Blocked as e:
                 db.update(conn,key,"BLOCKED",str(e)[:2000]); print(key,"BLOCKED",str(e)[:200],flush=True)
@@ -182,11 +189,13 @@ def main(argv=None):
                 reused=sync_report["reused"]; source_changed=sync_report["source_changed"]
             allowed={p["key"] for p in packets}
             stop=threading.Event()
-            run_state=RunState(allowed,reused,source_changed)
+            pi.stop_event=stop
+            run_state=RunState(allowed,reused,source_changed,stop_event=stop)
             with contextlib.closing(db.connect()) as conn: run_state.update(conn)
-            monitor=progress.ProgressMonitor(run_state,stop,db.connect).start()
+            # Keep the heartbeat alive while active calls drain after a signal.
+            monitor=progress.ProgressMonitor(run_state,threading.Event(),db.connect).start()
             def on_signal(signum,frame):
-                stop.set(); print("signal received: no new jobs will be claimed",flush=True)
+                stop.set(); print("signal received: finish current call, checkpoint, then stop; no new model calls",flush=True)
             old_handlers={}
             for sig in (signal.SIGINT,signal.SIGTERM):
                 try: old_handlers[sig]=signal.signal(sig,on_signal)
@@ -300,7 +309,7 @@ def main(argv=None):
             print(json.dumps({"checked_topics":len(rows),"changed_topics":failed}))
             return int(failed>0)
     if a.cmd=="status":
-        with contextlib.closing(db.connect()) as conn:
+        with contextlib.closing(db.connect_readonly()) as conn:
             view=progress.status_view(conn)
         print(json.dumps(view,ensure_ascii=False,indent=2))
         print("progress.json + live SQLite queue only; Git was not consulted",file=sys.stderr)

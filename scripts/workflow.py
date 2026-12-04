@@ -2,7 +2,7 @@
 import json, re, shutil, subprocess, sys
 from pathlib import Path
 from .core import (ROOT,HERE,STATE,SKILL,Blocked,ContentFailure,InfraFailure,read,sha,atomic_json,
-                   guard_dest,inventory,promote_bundle,assert_current,edition_packets,digest)
+                   guard_dest,inventory,promote_bundle,assert_current,edition_packets,digest,check_stop)
 from .queue_db import update
 from .bundle import derive, validate_bundle, resolve_generation
 
@@ -260,6 +260,8 @@ def sealed_inventory(packet,ready):
     return {e["variant"]:inventory(ready/e["variant"]) for e in edition_packets(packet)}
 
 def execute(conn,packet,c,pi):
+    stop=getattr(pi,"stop_event",None)
+    check_stop(stop)
     key=packet["key"]
     assert_current(packet)
     editions=edition_packets(packet)
@@ -286,6 +288,7 @@ def execute(conn,packet,c,pi):
     if state.get("stop_reason") in {"repeated_candidate","stagnant_issues"}:
         raise Blocked("repair budget exhausted; prior convergence stop; explicit retry --repair required")
     while state["round"]<=c["repair_rounds"]:
+        check_stop(stop)
         candidate=state.get("candidate")
         if candidate is None:
             update(conn,key,"REPAIRING" if state["round"] else "GENERATING")
@@ -307,10 +310,12 @@ def execute(conn,packet,c,pi):
                 atomic_json(cp,state)
                 continue
             state["candidate"]=candidate; atomic_json(cp,state)
+        check_stop(stop)
         # Diagnose both languages and draft layout before independent math review.
         # No diagnostic HTML or PNG can enter ready/ or promotion.
         from .diagnostics import diagnose
         feedback=diagnose(candidate,packet,work,c)
+        check_stop(stop)
 
         if feedback is None:
             update(conn,key,"REVIEWING")
@@ -318,6 +323,7 @@ def execute(conn,packet,c,pi):
             atomic_json(work/"coverage-review.json",coverage_report(packet["topic"],candidate))
             math=bounded_content(lambda:math_review(pi,packet,candidate,work))
             atomic_json(work/"math-review.json",math)
+            check_stop(stop)
             atomic_json(work/"math-review-identity.json",{"candidate_hash":digest(candidate),"review_hash":digest(math),"packet_fingerprint":packet["fingerprint"]})
             if math["verdict"]=="blocked": raise Blocked("bilingual math reviewer blocked; see review JSON")
             if math["verdict"]=="needs_fix": feedback={"gate":"math","review":math}
@@ -330,6 +336,7 @@ def execute(conn,packet,c,pi):
                 decks=derive(candidate,packet)
                 page_map={}
                 for e in editions:
+                    check_stop(stop)
                     active=e["variant"]
                     page_map[active]=render_cached(decks[active],e,ready/active,c,work)
                 active="cross-platform HTML"
@@ -356,6 +363,7 @@ def execute(conn,packet,c,pi):
                     if visual["verdict"]=="needs_fix":
                         feedback={"gate":"visual","edition":v,"review":visual}; break
                 if feedback is None:
+                    check_stop(stop)
                     assert_current(packet)
                     version=re.search(r"version:\s*['\"]?([0-9.]+)",(SKILL/"SKILL.md").read_text(encoding="utf-8"))
                     if not version: raise Blocked("Skill version missing")
