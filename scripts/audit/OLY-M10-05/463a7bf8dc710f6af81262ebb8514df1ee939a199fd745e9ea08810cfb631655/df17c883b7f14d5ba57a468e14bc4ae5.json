@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M10-05",
+  "fingerprint": "463a7bf8dc710f6af81262ebb8514df1ee939a199fd745e9ea08810cfb631655",
+  "call_id": "df17c883b7f14d5ba57a468e14bc4ae5",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "af5b97de3f71373ba7af57b9b292738c24c4a9154460e6874c019ecd26e2df2a",
+  "image_sha256": [],
+  "usage": {
+    "input": 50492,
+    "output": 18474,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17332,
+    "totalTokens": 68966
+  },
+  "outcome": "completed",
+  "output_sha256": "dcf9774b2f2dc81ad0aac3c8dc6a69e417b25953ddcd22285fecc22a3e016005",
+  "completed_at": "2026-12-04T15:45:22.558422+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "Both languages state multiplication for “consecutive steps” / “连续的分步” and “steps must be consecutive” / “步与步要连续.” This omits the essential condition that the number of choices at each step must be fixed or independent of earlier choices. Counterexample: choose one of two boxes (A has 3 balls, B has 4), then choose a ball; the steps are sequential but the total is 3+4=7, not 2×3. Add “each step has a fixed number of choices, unchanged by earlier choices” / “每步可选的数目固定，不被前一步改变” and use a matched concrete example."
+      },
+      {
+        "page": 7,
+        "severity": "P0",
+        "message": "The recap repeats the p3 defect: “分步 连续：相乘” / “Steps Consecutive: multiply” and “Classify, then multiply inside” do not state the fixed-choice/independence condition and do not explicitly say to add class totals. Change to “分类互斥且穷尽：相加；分步且每步可选数固定：相乘” / “Classes mutually exclusive and exhaustive: add; steps with a fixed number of choices at each stage: multiply.”"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The addition card only says “互不重叠的几类” / “non-overlapping classes” and “类与类不能重复” / “Classes must not overlap.” Addition also requires the classes to cover all possible ways. Counterexample: 3 red and 4 blue balls are non-overlapping, but if 5 green balls also exist, 3+4=7 is not the total choice count. Add “and together cover every case” / “且合起来包括所有情况,” and give a concrete count with units instead of the bare 3+4=7."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English eyebrow “Primary · 3–6” is ambiguous between ages and grades, while Chinese says “3–6年级.” Use “Grades 3–6” or “Years 3–6.” Also, the English cover title “Add or multiply?” and lead “Decide classes or steps” are not equivalent to the Chinese rule statement “分类相加，分步相乘” / “先判断分类还是分步”; use an affirmative, natural title such as “Add across classes, multiply across steps.”"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The worked example gives “4+2×3=10” and “Transfer 2×3=6 routes” without stating what the 2 and 3 count. For a primary worked example, add “2 first-leg routes and 3 second-leg routes” or a small route diagram. The English title “Classify, then use steps” is also vague; use “Classify, then multiply within each class.”"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The English practice says “via C: 2 then 4,” which does not explicitly say these are route counts; use “2 routes to C, then 4 routes to the destination” to match “2条再接4条.” Also, the stem does not explicitly state that direct and via-C are the only two classes; add “all routes are either direct or via C” in both languages, otherwise the answer 11 assumes an unstated exhaustiveness condition."
+      }
+    ],
+    "evidence": [
+      "p3: 2×3=6 is valid only if the second stage has exactly 3 choices after each first-stage choice. Counterexample: first choose box A (3 balls) or box B (4 balls), then choose a ball; total is 3+4=7, not 2×3. The deck does not state the fixed-choice condition.",
+      "p4: 4+2×3 = 4+6 = 10 is arithmetically correct, but the text never defines the 2 and 3 as first-leg and second-leg route counts.",
+      "p5/p6: the intended practice solution is 3 + 2×4 = 3+8 = 11; p5 does not leak 11, and p6 gives it. This is correct only if the direct and via-C classes are disjoint and exhaustive as the answer claims.",
+      "p2: 3+4=7 is arithmetically true; however, non-overlap alone is insufficient. Example: 3 red + 4 blue + 5 green balls gives 3+4=7 for red/blue, but the total is 12.",
+      "p7: the summary still says “连续：相乘” / “Consecutive: multiply,” so the p3 condition defect is not repaired.",
+      "p1: Chinese says “3–6年级”; English “Primary · 3–6” omits “grades/years.” English cover asks “Add or multiply?” instead of stating the two rules as Chinese does.",
+      "Source check: the deck says “自编教学示例，不是真题” / “Original teaching examples, not exam questions”; no fabricated exam provenance was found. The topic source is an editorial outline, so the deck appropriately avoids claiming official or exam provenance."
+    ]
+  }
+}
