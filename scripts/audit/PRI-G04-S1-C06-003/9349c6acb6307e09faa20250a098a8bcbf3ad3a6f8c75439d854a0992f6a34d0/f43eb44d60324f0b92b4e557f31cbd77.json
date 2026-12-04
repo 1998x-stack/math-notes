@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C06-003",
+  "fingerprint": "9349c6acb6307e09faa20250a098a8bcbf3ad3a6f8c75439d854a0992f6a34d0",
+  "call_id": "f43eb44d60324f0b92b4e557f31cbd77",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a7dad49279458e9313be65c7d96f67cc8e9799627b8e5ffdd5b92a2f1a3a04bc",
+  "image_sha256": [],
+  "usage": {
+    "input": 52024,
+    "output": 29286,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 28703,
+    "totalTokens": 81310
+  },
+  "outcome": "completed",
+  "output_sha256": "b75133d944b428610305e54eebf0cd87d5d0f82c9f72cf963e829175c3dea9b5",
+  "completed_at": "2026-12-04T12:14:47.575335+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover is not pedagogically equivalent to the Chinese: zh “认识平行四边形” / “看懂底和高，算对面积” / “先看特征” vs en “Parallelograms” / “Find base and height, then area” / “First look”. The English loses the “recognize/understand properties” framing and the cue “features”; align the cover wording (e.g. “Getting to know parallelograms”, “Understand base and height; calculate area correctly”, cue “First, look at the properties”) or adjust both decks."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Chinese takeaway “斜边不是高” misuses “斜边” (hypotenuse) for a parallelogram's slanted side; it is inconsistent with “倾斜侧边” in the title/block. Replace with “倾斜的侧边不是高” or “斜着的边不是高”."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "Answer feedback gives only S=7×3=21 and the numeric result; it omits the required typical error/correction (using a slanted side as the height). Add a short feedback line on the answer page, e.g. “Use the perpendicular height 3 cm, not the slanted side; 7×3=21 cm².”"
+      }
+    ],
+    "evidence": [
+      "Page 3: A(0,0), B(8,0), C(10,3), D(2,3); AB=CD=8, AD=BC=√13, DE=3 and DE⊥AB; S=8×3=24 cm². The scene constraints perpendicular/parallel and the right angle at E are exact.",
+      "Page 6: A(0,0), B(7,0), C(9,3), D(2,3); AB=CD=7, AD=BC=√13, DE=3; S=7×3=21 cm². Page 7 formula 7×3=21 matches.",
+      "Page 2 definition “both pairs of opposite sides parallel” is mathematically correct; it implies opposite sides are equal. Page 5 height as the perpendicular distance between the base line and opposite side line is correct, including a foot on the base-line extension.",
+      "No P0 mathematical error found in either language: the worked example, practice, answer, and both figure scenes are arithmetically and geometrically consistent.",
+      "The identified P1 issues are terminology/feedback/localisation defects, not wrong numerical results."
+    ]
+  }
+}
