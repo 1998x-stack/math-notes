@@ -76,6 +76,16 @@ class RuntimeProbeTests(unittest.TestCase):
             self.assertEqual(row["checkpoint"], "ending")
             self.assertEqual(row["status"], "fail")
 
+    def test_explicit_overlap_contract(self):
+        a = FakeMobject([-1, -1, 1, 1])
+        b = FakeMobject([0, 0, 2, 2])
+        scene = FakeScene(a, b)
+        self.assertEqual(inspect_checkpoint(scene, {"a": a, "b": b})["status"], "pass")
+        result = inspect_checkpoint(scene, {"a": a, "b": b}, non_overlap_pairs=[("a", "b")])
+        self.assertEqual(result["findings"][0]["code"], "UNINTENDED_BBOX_OVERLAP")
+        b.bbox = [1, 1, 2, 2]
+        self.assertEqual(inspect_checkpoint(scene, {"a": a, "b": b}, non_overlap_pairs=[("a", "b")])["status"], "pass")
+
     def test_invalid_inputs_rejected(self):
         obj = FakeMobject([0, 0, 1, 1])
         with self.assertRaises(ValueError):

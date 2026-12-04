@@ -157,6 +157,36 @@ class VideoTest(unittest.TestCase):
         with self.assertRaises(core.Blocked):
             core.cache_base(self.topic, "zh-CN", "douyin", "preview")
 
+    def test_runtime_environment_changes_invalidate_build(self):
+        _, folder = self.draft()
+        calls = []
+        def fake_run(command, **kwargs):
+            calls.append(command)
+            media = Path(command[command.index("--media_dir") + 1])
+            media.mkdir(parents=True)
+            (media / "lesson.mp4").write_bytes(b"synthetic")
+            return SimpleNamespace(returncode=0)
+        with patch.object(engine, "tool_version", return_value="test-v1"), \
+             patch.object(engine, "media_probe", return_value={
+                 "width": 270, "height": 480, "fps": 15, "duration_seconds": 2.0,
+                 "audio_stream_count": 0}), \
+             patch.object(engine.runtime, "run_process", side_effect=fake_run):
+            first = engine.render(self.topic, scene_class="Lesson")
+            with patch.object(engine.runtime, "signature", return_value={"runtime": "changed"}):
+                second = engine.render(self.topic, scene_class="Lesson")
+            self.assertNotEqual(first["build_id"], second["build_id"])
+            self.assertEqual(len(calls), 2)
+
+    def test_malformed_runtime_checkpoint_is_not_a_pass(self):
+        log = self.root / "checkpoint.jsonl"
+        self.assertEqual(engine.runtime.checkpoints(log)["status"], "not_run")
+        log.write_text('{"checkpoint":"fake","status":"pass","findings":[]}\n')
+        with self.assertRaises(core.Blocked):
+            engine.runtime.checkpoints(log)
+        log.write_text('{"checkpoint":"overflow","status":"fail","findings":[{"code":"OVERFLOW"}]}\n')
+        with self.assertRaises(core.Blocked):
+            engine.runtime.checkpoints(log)
+
     def test_published_edition_is_write_protected(self):
         _, folder = self.draft()
         p = json.loads((folder / "publication.json").read_text())

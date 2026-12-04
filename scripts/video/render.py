@@ -6,6 +6,7 @@ import datetime
 import json
 import os
 import re
+import runpy
 import shutil
 import subprocess
 import sys
@@ -38,6 +39,14 @@ def scene_contract(folder: Path, scene_class: str) -> None:
         raise core.Blocked("scene.py is not parseable Python") from e
     classes = [node.name for node in tree.body if isinstance(node, ast.ClassDef)]
     core.require(scene_class in classes, "requested Scene class not found in scene.py: " + scene_class)
+    # Use the exact Skill audit; the local lightweight AST gate is not a proof.
+    auditor = core.SKILL / "scripts/audit_scene.py"
+    if auditor.is_file():
+        findings = runpy.run_path(str(auditor))["audit_source"](scene_file.read_text(encoding="utf-8"))
+        errors = [f for f in findings if f["level"] == "ERROR"]
+        core.require(not errors, "Skill AST gate failed: " + str(errors)[:600])
+        return findings
+    return []
 
 
 def media_probe(video: Path, profile: dict) -> dict:
@@ -78,7 +87,7 @@ def render(topic: dict, language: str = "zh-CN", platform: str = "douyin",
         pub = core.read_json(folder / "publication.json")
         core.require(pub.get("status") != "published",
                      "published edition protected; stage an explicit revision instead")
-        scene_contract(folder, scene_class)
+        findings = scene_contract(folder, scene_class)
         sources = core.materials(folder)
         profile = core.PROFILES[profile_name]
         manim_version = tool_version([sys.executable, "-m", "manim", "--version"])
@@ -142,7 +151,9 @@ def render(topic: dict, language: str = "zh-CN", platform: str = "douyin",
             core.require(movie.stat().st_size > 0, "empty video output")
             probe = media_probe(movie, profile)
             runtime.decode_video(movie, timeout=min(timeout, 600))
-            core.require(core.materials(folder) == sources,
+            checkpoints = runtime.checkpoints(temp / "scene_checkpoints.jsonl")
+            core.require(core.materials(folder) == sources
+                         and all(core.sha(author / name) == expected for name, expected in sources.items()),
                          "author input mutated while rendering; output rejected")
             core.require(core.skill_hash() == identity["skill_sha256"]
                          and core.runner_hash() == identity["runner_sha256"]
@@ -158,6 +169,8 @@ def render(topic: dict, language: str = "zh-CN", platform: str = "douyin",
             shutil.rmtree(temp / "home")
             core.fsync_file(media)
             core.fsync_file(log)
+            if (temp / "scene_checkpoints.jsonl").is_file():
+                core.fsync_file(temp / "scene_checkpoints.jsonl")
             recorded = {
                 "schema_version": 1, "topic_id": topic["id"],
                 "language": language, "platform": platform,
@@ -165,6 +178,8 @@ def render(topic: dict, language: str = "zh-CN", platform: str = "douyin",
                 "materials": sources, "profile": profile_name,
                 "video_sha256": core.sha(media), "log_sha256": core.sha(log),
                 "ffprobe": probe, "ffprobe_version": tool_version(["ffprobe", "-version"]),
+                "ast_findings": findings, "checkpoints": checkpoints,
+                "complete_decode": "pass",
                 "created_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 "gates": {"syntax": "pass", "render": "pass", "media": "pass",
                           "math": "not_run", "visual": "not_run",

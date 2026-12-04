@@ -48,6 +48,7 @@ def inspect_checkpoint(
     *,
     safe_bounds=DEFAULT_SAFE_BOUNDS,
     expected_centers: Mapping[str, tuple[float, float]] | None = None,
+    non_overlap_pairs=(),
     tolerance: float = 1e-3,
 ) -> dict:
     """Inspect explicitly registered, visible Mobjects *at the current state*.
@@ -93,6 +94,20 @@ def inspect_checkpoint(
             target = _xy(centers[name], f"{name}.expected_center")
             if math.dist(center, target) > tolerance:
                 findings.append({"object": name, "code": "CENTER_MISMATCH", "message": f"actual={center}, expected={target}"})
+    # Only explicit pairs of semantically unrelated objects; intended geometric
+    # intersections, labels on shapes, and parent/child pairs are NOT errors.
+    for pair in non_overlap_pairs:
+        if len(pair) != 2 or pair[0] == pair[1] or any(name not in objects for name in pair):
+            raise ValueError("non_overlap_pairs must reference two distinct registered names")
+        a, b = pair
+        if a not in samples or b not in samples:
+            continue
+        ax, ay, ar, at = samples[a]["bbox"]
+        bx, by, br, bt = samples[b]["bbox"]
+        w, h = min(ar, br) - max(ax, bx), min(at, bt) - max(ay, by)
+        if w > tolerance and h > tolerance:
+            findings.append({"object": a, "code": "UNINTENDED_BBOX_OVERLAP",
+                             "message": f"{a} overlaps {b}: {w:.3g} x {h:.3g}"})
     return {"status": "fail" if findings else "pass", "samples": samples, "findings": findings,
             "safe_bounds": [xmin, ymin, xmax, ymax]}
 

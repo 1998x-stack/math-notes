@@ -11,6 +11,8 @@ description: 将小学至高中数学题、description.json、prompt.md 或现�
 
 ## 输入、输出与按需阅读
 
+**新版跨阶段门禁**：阅读 [Manim CE 研究与故障链](references/manim-ce-production-contract.md)。数学模型、分镜、动态对象、运行环境、真实渲染和媒体证据必须一致；使用显式的 `non_overlap_pairs` 检查不应相交的对象，运行时 checkpoint 仅证明指定时刻。最终成片需实际完整解码，不将 ffprobe 视作全帧检查。
+
 输入是具体知识点、题目或既有课程文件。确定数学范围/年级、变量域和例外、已有 Scene 类名、Manim Community **目标版本**、画幅、预期音轨及素材许可。默认 9×16 逻辑画幅、1080×1920 实际输出、深色背景；45–90 秒仅为剪辑建议，不牺牲推导和阅读时间。未获授权不沿用外部课程品牌或音乐。
 
 交付 `math_spec`（含前提/证明/反例）、`storyboard.md`、实际 Scene、针对本课的独立数学测试、必要时的 `geometry_spec.json`、分层证据；仅成功渲染才交付**新** MP4。默认不修改原始 Prompt、旧 MP4、Gallery、现有 Scene 入口/音轨，不删除中间文件。

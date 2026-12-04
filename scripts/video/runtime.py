@@ -4,6 +4,8 @@ Not a sandbox: use a separate container without credentials for untrusted code.
 """
 import hashlib
 import importlib.metadata
+import json
+import math
 import os
 import platform
 import shutil
@@ -94,3 +96,28 @@ def decode_video(path, timeout=600):
                               "-map", "0:v:0", "-map", "0:a?", "-f", "null", "-"],
                              cwd=path.parent, env=None, stdout=sink, timeout=timeout)
     core.require(result.returncode == 0, "video/audio decode failed")
+
+
+def checkpoints(path):
+    if not path.exists():
+        return {"status": "not_run", "count": 0}
+    core.require(path.is_file() and path.stat().st_size <= 32 * 1024 * 1024,
+                 "invalid or excessive checkpoint evidence")
+    rows = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        row = json.loads(line)
+        core.require(isinstance(row, dict) and row.get("status") == "pass"
+                     and row.get("findings") == [] and isinstance(row.get("checkpoint"), str)
+                     and bool(row["checkpoint"]) and isinstance(row.get("samples"), dict)
+                     and bool(row["samples"]), "failed or malformed runtime checkpoint")
+        for name, sample in row["samples"].items():
+            bbox = sample.get("bbox") if isinstance(sample, dict) else None
+            core.require(isinstance(bbox, list) and len(bbox) == 4
+                         and all(type(x) in (int, float) and math.isfinite(x) for x in bbox)
+                         and bbox[0] <= bbox[2] and bbox[1] <= bbox[3],
+                         "malformed checkpoint bounds")
+        rows.append(row)
+    core.require(bool(rows), "empty runtime checkpoint log")
+    labels = [row["checkpoint"] for row in rows]
+    core.require(len(set(labels)) == len(labels), "duplicate checkpoint labels")
+    return {"status": "pass", "count": len(rows), "labels": labels, "sha256": core.sha(path)}

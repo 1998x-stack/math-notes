@@ -305,6 +305,14 @@ def receipt_status(receipt_path: Path, *, current=None, edition=None) -> dict:
         log = inside(receipt_path.parent / "render.log", STATE)
         require(log.is_file() and sha(log) == record.get("log_sha256"),
                 "missing or mutated render log")
+        if identity.get("schema_version") == 2:
+            require(record.get("complete_decode") == "pass", "missing full decode evidence")
+            checkpoint = record.get("checkpoints", {})
+            require(checkpoint.get("status") in ("pass", "not_run"), "invalid checkpoint status")
+            if checkpoint.get("status") == "pass":
+                log_path = inside(receipt_path.parent / "scene_checkpoints.jsonl", STATE)
+                require(log_path.is_file() and sha(log_path) == checkpoint.get("sha256"),
+                        "missing or mutated runtime checkpoint evidence")
         if record.get("gates", {}).get("media") != "pass":
             return {"status": "blocked", "build_id": record["build_id"], "reason": "media gate not passed"}
         if current is not None and (record.get("materials") != current
