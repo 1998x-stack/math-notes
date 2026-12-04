@@ -86,9 +86,8 @@ def reconcile(conn,packets,refresh=False):
             row=dict(row); old=json.loads(row["packet"])
             if row["status"] in DONE:
                 match=None
-                for seal in _seals(key):
-                    ok,_=_seal_matches(old,seal)
-                    if ok: match=seal; break
+                seal=STATE/"work"/key/row["fingerprint"]/"seal.json"
+                if seal.is_file() and not seal.is_symlink() and _seal_matches(old,seal)[0]: match=seal
                 if match is None:
                     _archive(key,row,move_work=False,reason="completed slot differs from seal")
                     with conn:

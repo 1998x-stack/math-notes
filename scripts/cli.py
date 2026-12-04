@@ -11,6 +11,7 @@ from .workflow import execute
 from .git_journal import Journal
 from .recovery_ops import resume_exhausted, inspect_existing, recover_known_seal
 from . import recovery_journal
+from . import asset_lifecycle
 
 @contextlib.contextmanager
 def controller_lock():
@@ -139,6 +140,10 @@ def parser():
     a.add_argument("--candidate",type=Path,help="optional corrected full bilingual JSON; requires --repair")
     a=sub.add_parser("inspect-existing"); a.add_argument("--topic",required=True)
     a=sub.add_parser("recover-seal"); a.add_argument("--topic",required=True)
+    a=sub.add_parser("adopt-existing"); a.add_argument("--topic",required=True)
+    a=sub.add_parser("revise"); a.add_argument("--topic",required=True); a.add_argument("--candidate",type=Path,required=True)
+    for name in ("apply-revision","reseal"):
+        a=sub.add_parser(name); a.add_argument("--topic",required=True); a.add_argument("--revision",required=True)
     a=sub.add_parser("replan"); a.add_argument("--topic",required=True)
     a=sub.add_parser("verify"); group=a.add_mutually_exclusive_group(required=True); group.add_argument("--topic"); group.add_argument("--all",action="store_true")
     return p
@@ -162,6 +167,7 @@ def main(argv=None):
             print(json.dumps({"topics":len(packets),"editions":6*len(packets),"jobs":[{"key":p["key"],"editions":p["editions"],"fingerprint":p["fingerprint"]} for p in packets]},ensure_ascii=False,indent=2))
             return 0
         with controller_lock():
+            asset_lifecycle.assert_idle()
             journal=Journal(); journal.prepare()
             pi=doctor(c,a.models)
             pi.cleanup_orphans()
@@ -202,8 +208,24 @@ def main(argv=None):
                     final=run_state.finish(conn,stop_requested=stop.is_set())
             print(json.dumps({"sync":sync_report,"progress":{k:final[k] for k in ("total_selected","reused_count","works_remaining","status_counts","drained","all_completed","fatal")}},ensure_ascii=False,indent=2))
             return int(bool(run_state.fatal) or stop.is_set() or not final["all_completed"])
+    if a.cmd in ("adopt-existing","revise","apply-revision","reseal"):
+        with controller_lock(),contextlib.closing(db.connect()) as conn:
+            packet=plan(c,a.topic)[0]
+            if recovery_journal.pending(STATE,a.topic): raise Blocked("pending checkpoint recovery")
+            journal=Journal(); journal.prepare()
+            if a.cmd in ("adopt-existing","revise"):
+                asset_lifecycle.assert_idle()
+                pi=doctor(c,a.models); pi.cleanup_orphans(); pi.journal=journal
+                result=asset_lifecycle.prepare(conn,packet,c,pi,journal,getattr(a,"candidate",None))
+            elif a.cmd=="apply-revision":
+                result=asset_lifecycle.apply_revision(conn,packet,a.revision,journal)
+            else:
+                result=asset_lifecycle.reseal(conn,packet,a.revision,journal)
+            print(json.dumps(result,ensure_ascii=False,indent=2))
+            return int(not result["ok"])
     if a.cmd in ("inspect-existing","recover-seal"):
         with controller_lock(),contextlib.closing(db.connect()) as conn:
+            if a.cmd=="recover-seal": asset_lifecycle.assert_idle()
             packet=plan(c,a.topic)[0]
             result=(inspect_existing(packet,c) if a.cmd=="inspect-existing"
                     else recover_known_seal(conn,packet,c))
@@ -213,6 +235,7 @@ def main(argv=None):
         if a.candidate is not None and not a.repair:
             raise ValueError("--candidate requires --repair")
         with controller_lock(),contextlib.closing(db.connect()) as conn:
+            asset_lifecycle.assert_idle()
             pending=recovery_journal.pending(STATE,a.key)
             if pending is not None:
                 if not a.repair: raise Blocked("pending repair transaction; use retry --repair")
@@ -241,6 +264,7 @@ def main(argv=None):
     if a.cmd=="replan":
         packet=plan(c,a.topic)[0]
         with controller_lock(),contextlib.closing(db.connect()) as conn:
+            asset_lifecycle.assert_idle()
             if recovery_journal.pending(STATE,a.topic): raise Blocked("pending recovery transaction")
             require_empty(packet)
             row=conn.execute("SELECT * FROM jobs WHERE key=?",(a.topic,)).fetchone()
