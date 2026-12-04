@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C04-003",
+  "fingerprint": "859f792d4ac4d1c72425b09432afbeea601df9a2c68d7a7649936ea0cda396e5",
+  "call_id": "b6e6a6e789e040a7ae17b950e4bdef57",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "638366eaf2fbf7b18104e02eeef1e5faa8a037aa41112e0dfa357ee747a1c61f",
+  "image_sha256": [],
+  "usage": {
+    "input": 51154,
+    "output": 17790,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17340,
+    "totalTokens": 68944
+  },
+  "outcome": "completed",
+  "output_sha256": "3c30be5784044795a248a851cec13de963ab5b8687bd3c1d4b40a4ff112373e7",
+  "completed_at": "2026-12-04T11:54:45.662716+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P0",
+        "message": "Pages 2–4 overgeneralize the quotient-change rules within an exact-integer-division context: they allow any nonzero multiplier/divisor without requiring the transformed division to remain exact. Counterexample: 12÷3=4, but multiplying the divisor by 3 gives 12÷9=1 remainder 3, not the exact integer quotient 4÷3. Similarly, dividing the dividend by a factor that does not divide it leaves the integer domain. Add the condition that the chosen factor keeps the new division exact, or rewrite the rule explicitly for exact rational quotients and remove the 整除 / exact integer division restriction. Apply the same correction in both languages."
+      }
+    ],
+    "evidence": [
+      "Page 2: 12÷3=4 and (12×2)÷3=8, so the displayed multiplication case is correct.",
+      "Page 3: 12÷3=4 and 12÷(3×2)=2, so the displayed divisor-multiplication case is correct.",
+      "Page 4: 6÷2=3 and 12÷4=3; multiplying both dividend and divisor by 2 preserves the quotient.",
+      "Pages 5–7: 360÷40=36÷4=9; 480÷60=48÷6=8; 60×8=480; the worked example, practice blank, and answer are consistent, and the answer is not leaked on page 6.",
+      "Counterexample to the unrestricted rule wording: 12÷3=4, but 12÷(3×3)=12÷9 has quotient 1 with remainder 3, not the exact integer quotient 4÷3; dividing the dividend by a factor that does not divide it also leaves the integer domain.",
+      "Translation check: all MathML formulas are identical between zh-CN and en; the rule blocks and examples convey the same arithmetic, with the same condition omission in both languages."
+    ]
+  }
+}
