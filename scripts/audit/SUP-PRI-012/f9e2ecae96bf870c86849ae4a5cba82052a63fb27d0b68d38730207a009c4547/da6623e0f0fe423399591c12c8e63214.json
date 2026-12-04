@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-012",
+  "fingerprint": "f9e2ecae96bf870c86849ae4a5cba82052a63fb27d0b68d38730207a009c4547",
+  "call_id": "da6623e0f0fe423399591c12c8e63214",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "856ddbd02ef74629db362529bb0d9d93f48cff069e3f85d34495d7dda763a66a",
+  "image_sha256": [],
+  "usage": {
+    "input": 51499,
+    "output": 28697,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 28183,
+    "totalTokens": 80196
+  },
+  "outcome": "completed",
+  "output_sha256": "95c714ebb8ddabb7da0d2ce2dc3ba7a54d0fee019296ce501e7282055c604420",
+  "completed_at": "2026-12-04T16:47:11.872060+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Chinese practice wording '从0开始数，第3个等分点' is ambiguous; if 0 is counted as the first point, a learner can get 2/5, whereas the answer card gives 3/5. Make the Chinese explicit and equivalent to the English 'after 3 equal steps', e.g. '从0出发走3个等长小段，到达的等分点表示几分之几？' and change '第几个点' in the takeaway to '走了几段'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The English comparison statement 'Points farther right represent greater fractions' omits the Chinese condition '同一单位长度上'. The rule is valid only on the same number line with the same unit length; add that condition in English and clarify the Chinese to '同一条数轴、同一单位长度下'."
+      }
+    ],
+    "evidence": [
+      "Page 2: 3/4 = 3 × 1/4; fraction-circle numerator/denominator 3/4 matches the caption and does not leak a practice answer.",
+      "Page 3: P0..P4 are at x=0, 0.25, 0.5, 0.75, 1; all four adjacent segments have length 0.25; P3=3/4, P4=1, and 1/4+1/4+1/4=3/4 is correct.",
+      "Pages 4-5: splitting [0,1] into 5 equal parts gives unit fraction 1/5; 3 equal steps from 0 reach 3/5, and 3/5 = 3 × 1/5 is correct. The practice/answer pair is adjacent and the answer is not shown on page 4.",
+      "Page 6: for positive integer n and integer a with 0≤a≤n, a/n = a × 1/n is correct. The deck's proper-fraction scope is consistent with the stated 'within one whole' limit.",
+      "Both languages preserve the same six-card sequence, same figure specifications, same question_id/answer_to pair, and the same worked example/practice/feedback structure."
+    ]
+  }
+}
