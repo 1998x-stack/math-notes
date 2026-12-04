@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G06-S2-C05-001",
+  "fingerprint": "dc3eb2f7a6df6d730597ed4312fe1571241342d312cc2fa5eab28bef86db1d6f",
+  "call_id": "a1cdeffc1f7042088d879ca1b571ef8b",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a049f82eff5315079777f758c00522d8951402c950f15927ce663180170bd97b",
+  "image_sha256": [],
+  "usage": {
+    "input": 50486,
+    "output": 24090,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23616,
+    "totalTokens": 74576
+  },
+  "outcome": "completed",
+  "output_sha256": "009eb6cf895b4454216357fa2571938ca25bdeba99938e46412c652da3b371f7",
+  "completed_at": "2026-12-04T14:19:52.748005+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English deck-level goal says 'find the minimum number in one drawer', which is ambiguous and can mean the minimum over drawers (often 0), not the least guaranteed maximum. Change it to 'find the least number that some drawer must contain' or equivalent, matching zh-CN '求至少放几个' and page 5."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English practice cue 'Try it' drops the Chinese '独立试做' (try independently). Use 'Try independently' or 'Independent try' to preserve the independent-practice instruction required by student-feed."
+      }
+    ],
+    "evidence": [
+      "Page 2: 4=3×1+1; if every drawer had at most 1 apple, total ≤3<4, so some drawer has at least 2; both languages state this correctly.",
+      "Page 3: For positive integer n and nonnegative integer m, if every drawer had at most ⌈m/n⌉−1 objects, total ≤n(⌈m/n⌉−1)<m, so some drawer has at least ⌈m/n⌉; both languages state the theorem and rounding rule correctly.",
+      "Page 4: 7=3×2+1; ceil(7/3)=3; even distribution 3,2,2; both languages compute 3 correctly.",
+      "Page 5: 8=3×2+2; ceil(8/3)=3; even distribution 3,3,2; the question card does not leak the answer.",
+      "Page 6: 8÷3=2 remainder 2; guaranteed lower bound is 3; matches page 5 in both languages.",
+      "Cards 1–6 mathematical content is sentence-by-sentence equivalent across zh-CN and en for the worked examples and exercise; no figure geometry is used and no fabricated exam provenance is present.",
+      "The flagged defects are a deck-level English goal ambiguity and a weakened independent-practice cue, not errors in the worked examples or exercise answer."
+    ]
+  }
+}
