@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S2-C06-001",
+  "fingerprint": "48a18925cc2273fc7b31b45fcae648de39efdd14ecf54e9e5691288eb88c2c8c",
+  "call_id": "7b3e92398b8243368c749e0f7828729c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "701bfe872576eb62a262f403baa89e89bc18232ce324e3d4604e3701d8f7f221",
+  "image_sha256": [],
+  "usage": {
+    "input": 52292,
+    "output": 22780,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21938,
+    "totalTokens": 75072
+  },
+  "outcome": "completed",
+  "output_sha256": "c3eb08382bbb788321416533313c47d2c3a8444d2731ede06bd1ddccef6f534b",
+  "completed_at": "2026-12-04T06:31:25.670265+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The definition is incomplete and the EN version drops a necessary condition. Both decks state the fold-and-coincide property but never explicitly name the resulting shape as '轴对称图形'/'line-symmetric shape'; the block only defines the axis. In EN the lead is only 'Fold along a straight line.' and the block says 'The fold line is the line of symmetry' without stating that the two parts must coincide completely; the caption also omits 'vertical' and left-right coincidence. Correction: state the full definition, e.g. 'A shape that can be folded along a straight line so that the two parts coincide completely is an axially/line-symmetric shape; the fold line is its line of symmetry.' Use 'line of symmetry' consistently instead of 'Symmetry line'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The EN worked example does not state the verification result. Its blocks say only 'Fold top-bottom or left-right' and 'Fold along either diagonal'; they omit the ZH confirmations '上下、左右对折都能重合' and '沿对角线对折也重合.' Correction: state that each of these four folds makes the two sides coincide, so the square has 4 lines of symmetry."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The EN practice prompt omits the second part of the task. ZH asks '长方形有几条对称轴？沿哪条线折？' but EN asks only 'How many lines of symmetry does this rectangle have?' Correction: 'How many lines of symmetry does this rectangle have, and along which lines can it be folded?'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The summary introduces 'circle: infinitely many' / '圆无数条' without prior explanation, while the deck goal only covers square and rectangle and the source description says '一条或几条对称轴'. This is an unexplained extension in a summary. Correction: remove the circle claim or add a prior explanation and mark it as an extension; do not present it as required grade-2 content."
+      }
+    ],
+    "evidence": [
+      "ZH p2: lead '把图形沿直线对折，两边完全重合。' and block '这条折痕所在的直线叫对称轴。' EN p2: lead 'Fold along a straight line.' and block 'The fold line is the line of symmetry.' The EN main explanation omits the coincidence condition; only the takeaway says 'Both sides match.'",
+      "Square geometry p2: vertices (-1,-1), (1,-1), (1,1), (-1,1); vertical line x=0 is a symmetry axis. A square has exactly four axes: two midlines and two diagonals. p3 states the count 4 correctly, but EN p3 does not state that the folds coincide.",
+      "Rectangle geometry p4-p5: vertices (0,0), (3,0), (3,2), (0,2); horizontal midline y=1 and vertical midline x=1.5 are the two symmetry axes. Diagonal folds do not coincide. The p5 answer '2 lines: horizontal and vertical' is mathematically correct.",
+      "ZH p4 asks both '有几条' and '沿哪条线折'; EN p4 asks only 'How many'. p5 supplies 'horizontal and vertical', confirming the EN practice is missing the 'which line' requirement.",
+      "p6: square 4 and non-square rectangle 2 are correct and supported by p3/p5. 'Circle: infinitely many' is true, but it is not explained earlier and is beyond the stated goal/source scope '一条或几条'.",
+      "Figure scenes p2, p4, p5 use exact coordinates and match the stated axes; no coordinate, endpoint, or diagram-geometry error found. All six pages were checked in both languages."
+    ]
+  }
+}
