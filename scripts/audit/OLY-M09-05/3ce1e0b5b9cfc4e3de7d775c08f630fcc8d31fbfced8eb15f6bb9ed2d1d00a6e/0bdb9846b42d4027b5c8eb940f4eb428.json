@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M09-05",
+  "fingerprint": "3ce1e0b5b9cfc4e3de7d775c08f630fcc8d31fbfced8eb15f6bb9ed2d1d00a6e",
+  "call_id": "0bdb9846b42d4027b5c8eb940f4eb428",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "66ea6357601b8bf499960e3ba22c110854ed69d94215b7d3afdcc393a1290dd7",
+  "image_sha256": [],
+  "usage": {
+    "input": 50153,
+    "output": 19877,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19299,
+    "totalTokens": 70030
+  },
+  "outcome": "completed",
+  "output_sha256": "97b0f49826025c699eee89061357c47ed461d7741e0c5ed491399523a5b2e62e",
+  "completed_at": "2026-12-04T15:36:58.389725+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck title/goal covers both cutting and joining (切割与拼接 / cutting and assembling) and promises exposed-area recalculation after joining, but all worked examples and practice are cutting-only. The summary only says that joining hides seams, with no example or calculation. Add a joining example and paired practice/answer, e.g. two 2 cm cubes joined face-to-face: total surface area 48→40 cm² (decrease 8 cm²), volume remains 16 cm³."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "No card in either language contains a cube/cut diagram (no figure, figure_spec, or figure_scene). For a primary solid-geometry note, students cannot see the 4 cm cube split into 8 cubes, the 6 cm cube split into 27 cubes, or why each cut adds two faces. Add an exact cube/cut-plane diagram and use the same specification in both languages."
+      }
+    ],
+    "evidence": [
+      "Page 2: 4³=64 and 8×2³=64; original SA 6×4²=96; 8 small cubes SA 8×6×2²=192; increase 96 cm². Correct in both languages.",
+      "Pages 3–4: 6 cm cube/27 cubes: original SA 6×6²=216; total small-cube SA 27×6×2²=648; difference 432 cm². 2 cuts per axis × 3 axes = 6 cuts; 6×2×6²=432. Correct in both languages.",
+      "Page 3 practice does not state 432; page 4 has answer_to q1 and immediately follows, so no answer leakage.",
+      "Bilingual mathematical content matches page by page: formulas, 96/192, 216/648/432, and cut counts are identical; no untranslated mathematical prose detected.",
+      "Deck-level check: every card lacks figure/figure_spec/figure_scene; the only joining statement is the qualitative summary line '拼合会遮住接缝' / 'joining hides seams'.",
+      "Source scope: the topic source is an editorial olympiad outline, not a verified exam item; the deck does not claim a specific exam board or authentic provenance."
+    ]
+  }
+}
