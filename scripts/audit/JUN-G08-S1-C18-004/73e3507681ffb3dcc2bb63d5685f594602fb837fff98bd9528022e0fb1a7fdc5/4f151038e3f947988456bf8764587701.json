@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G08-S1-C18-004",
+  "fingerprint": "73e3507681ffb3dcc2bb63d5685f594602fb837fff98bd9528022e0fb1a7fdc5",
+  "call_id": "4f151038e3f947988456bf8764587701",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e8d246654d0516842ced2a73cea9084454d5f0d1c5fe88f2b25576d208087bf3",
+  "image_sha256": [],
+  "usage": {
+    "input": 50922,
+    "output": 14154,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13600,
+    "totalTokens": 65076
+  },
+  "outcome": "completed",
+  "output_sha256": "0148f39fe419f4975f7f2d7e9b1d33df61436508331970ea44f1b28705a1e4fc",
+  "completed_at": "2026-12-04T19:28:15.735226+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "The step card and deck goal omit essential conditions: direct proportion is y=kx with k≠0, and a known point must have x≠0 (non-origin) to determine k uniquely; inverse proportion is y=k/x with k≠0 and x≠0. As written, the claim that one point always determines k is false for y=kx at (0,0), and the formulas lack k≠0/x≠0. Add these conditions to the goal and definitions, and note that the origin on y=kx does not determine k."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover takeaway drops the fourth step: zh '设、代、解、写。' vs en 'Set, substitute, solve.' Add 'write' so the bilingual sequence is equivalent."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English direct-proportion block text is not equivalent: zh '设含 k 的式子，代入已知点。' vs en 'Substitute the point.' The English omits the instruction to set a form with k; use 'Set a form with k, then substitute the given point.'"
+      }
+    ],
+    "evidence": [
+      "Page 3: (2,6) on y=kx gives 6=2k, k=3, y=3x; check 3·2=6.",
+      "Pages 4-5: (3,4) on y=k/x gives 4=k/3, k=12, y=12/x; check 12/3=4; the answer is correctly placed after the practice and not leaked.",
+      "Page 2: y=kx and y=k/x are written without k≠0; for y=kx the origin (0,0) is consistent with every k, so the general goal cannot always determine k; for y=k/x x=0 is excluded.",
+      "Page 1: Chinese takeaway has four steps (设、代、解、写), English has three (Set, substitute, solve).",
+      "Page 2: Chinese direct-proportion block says to set a form with k and substitute the point; English says only 'Substitute the point'.",
+      "No figures are present, so there are no diagram-coordinate or label checks to run.",
+      "Source scope: the deck uses only direct and inverse proportion, consistent with the Grade 8 chapter topic; it does not claim unsupported exam provenance."
+    ]
+  }
+}
