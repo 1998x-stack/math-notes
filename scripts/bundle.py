@@ -14,6 +14,9 @@ def numeric_tokens(text):
     # a separate token. 3+2 and 3 + 2 are identical; -2 and 2 are not.
     text=unicodedata.normalize("NFKC",text).replace("−","-")
     text=re.sub(r"(?<=\d)\s*[–—]\s*(?=\d)","-",text)
+    # Hyphens in known numeric compound unit adjectives are punctuation, not
+    # subtraction. Unknown symbolic expressions such as 5-x remain strict.
+    text=re.sub(r"(?<=\d)-(?=(?:minute|second|hour|day|week|month|year|metre|meter|centimetre|centimeter|kilometre|kilometer|gram|kilogram|litre|liter)s?\b)"," ",text,flags=re.I)
     # Ignore prose hyphens (e.g. one-to-one); retain signs adjoining numbers
     # even with spacing. Mathematical expressions in MathML remain exact.
     return tuple(re.findall(r"\d+(?:\.\d+)?|[≤≥≠=<>±%×÷]|[+-](?=\s*\d)|(?<=\d)[+-]",text))
@@ -29,11 +32,20 @@ def math_signature(s):
         return (e.tag,tuple(sorted(e.attrib.items())),text," ".join((e.tail or "").split()),tuple(walk(x) for x in e))
     return walk(root)
 
+def prose_signature(text):
+    """Role-aware, narrowly recognized comparison; all other prose stays ordered."""
+    normalized=unicodedata.normalize("NFKC",text).strip()
+    zh=re.fullmatch(r"(\d+(?:\.\d+)?)\s*是\s*(\d+(?:\.\d+)?)\s*的\s*(\d+(?:\.\d+)?)\s*倍[。.!]?",normalized)
+    en=re.fullmatch(r"(\d+(?:\.\d+)?)\s+is\s+(\d+(?:\.\d+)?)\s+times\s+as\s+(?:many|much)\s+as\s+(\d+(?:\.\d+)?)[.!]?",normalized,re.I)
+    if zh:return ("multiplicative_comparison",zh[1],zh[2],zh[3])
+    if en:return ("multiplicative_comparison",en[1],en[3],en[2])
+    return numeric_tokens(text)
+
 def structural(value, field=""):
     if field in MATH_FIELDS: return math_signature(value)
     if field in TEXT_FIELDS:
         if not isinstance(value,str): raise ValueError("localized text must be string")
-        return ("localized",numeric_tokens(value))
+        return ("localized",prose_signature(value))
     if isinstance(value,dict): return {k:structural(v,k) for k,v in value.items() if k not in ("language","platform")}
     if isinstance(value,list): return [structural(x) for x in value]
     return value
@@ -126,6 +138,9 @@ def resolve_generation(response, previous=None, feedback=None):
     """
     if not isinstance(response,dict):
         raise ValueError("generator response must be an object")
+    if "semantic_patch" in response:
+        from .semantic_patch import apply
+        return apply(response,previous,feedback)
     if "patch" not in response:
         return response
     if (set(response)!={"patch"} or not isinstance(previous,dict)

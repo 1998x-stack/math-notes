@@ -157,7 +157,7 @@ class Tests(unittest.TestCase):
     def test_math_rejection_or_block_never_renders(self):
         for verdict in ("needs_fix","blocked"):
             with self.subTest(verdict=verdict), tempfile.TemporaryDirectory() as d:
-                root=Path(d); c=core.config(); c.update(mode="editorial",repair_rounds=0)
+                root=Path(d); c=core.config(); c.update(mode="editorial",repair_rounds=0,diagnostic_browser=False)
                 p=core.plan(c,topic="PRI-G01-S1-C01-001")[0]
                 dests={e["variant"]:root/"dest"/e["variant"] for e in p["editions"]}
                 for x in dests.values(): x.mkdir(parents=True)
@@ -228,7 +228,7 @@ class Tests(unittest.TestCase):
                 "files":[{"name":img.name,"sha256":core.sha(img)}]})
             return [img]
         with tempfile.TemporaryDirectory() as d:
-            root=Path(d); c=core.config(); c.update(mode="editorial",scale=1,visual=visual)
+            root=Path(d); c=core.config(); c.update(mode="editorial",scale=1,visual=visual,diagnostic_browser=False)
             expected="VERIFIED" if visual=="agent" else "VISUAL_SKIPPED"
             p=core.plan(c,topic="PRI-G01-S1-C01-001")[0]
             dests={e["variant"]:root/"dest"/e["variant"] for e in p["editions"]}

@@ -304,17 +304,10 @@ def execute(conn,packet,c,pi):
                 atomic_json(cp,state)
                 continue
             state["candidate"]=candidate; atomic_json(cp,state)
-        # Cheap deterministic gates on the two source decks, before model review.
-        active="bilingual"
-        try:
-            validate_bundle(candidate,packet)
-            feedback=communication_preflight(candidate,work,c)
-        except (ValueError,KeyError,TypeError) as e:
-            feedback=feedback_from_exception(e,active)
-        except Exception as e:
-            import jsonschema
-            if isinstance(e,jsonschema.ValidationError): feedback=feedback_from_exception(e,active)
-            else: raise
+        # Diagnose both languages and draft layout before independent math review.
+        # No diagnostic HTML or PNG can enter ready/ or promotion.
+        from .diagnostics import diagnose
+        feedback=diagnose(candidate,packet,work,c)
 
         if feedback is None:
             update(conn,key,"REVIEWING")
@@ -322,6 +315,7 @@ def execute(conn,packet,c,pi):
             atomic_json(work/"coverage-review.json",coverage_report(packet["topic"],candidate))
             math=bounded_content(lambda:math_review(pi,packet,candidate,work))
             atomic_json(work/"math-review.json",math)
+            atomic_json(work/"math-review-identity.json",{"candidate_hash":digest(candidate),"review_hash":digest(math),"packet_fingerprint":packet["fingerprint"]})
             if math["verdict"]=="blocked": raise Blocked("bilingual math reviewer blocked; see review JSON")
             if math["verdict"]=="needs_fix": feedback={"gate":"math","review":math}
 
@@ -386,6 +380,15 @@ def execute(conn,packet,c,pi):
                     promote_bundle(packet,ready)
                     if getattr(pi,"journal",None): pi.journal.finalize(packet,read(seal))
                     return "VERIFIED" if c["visual"]=="agent" else "VISUAL_SKIPPED" if c["visual"]=="skip" else "MANUAL_REVIEW"
-        state={"round":state["round"]+1,"candidate":None,"previous":candidate,"feedback":feedback}
+        from .convergence import record_failure
+        summary=record_failure(work,candidate,feedback,state["round"])
+        if summary["repeated_candidate"]:
+            # Preserve the same exhausted-checkpoint recovery contract; do not
+            # silently restart or consume another model call on a repeated draft.
+            feedback={**feedback,"convergence":summary,"reason":"repeated candidate and issues"}
+            state={"round":c["repair_rounds"]+1,"candidate":None,"previous":candidate,"feedback":feedback}
+            atomic_json(cp,state)
+            raise Blocked("repair budget exhausted; convergence stopped repeated candidate; inspect best-candidate.json")
+        state={"round":state["round"]+1,"candidate":None,"previous":candidate,"feedback":{**feedback,"convergence":summary}}
         atomic_json(cp,state)
     raise Blocked("repair budget exhausted; see checkpoint and logs")
