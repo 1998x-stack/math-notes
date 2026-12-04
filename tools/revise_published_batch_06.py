@@ -23,8 +23,10 @@ def revise(topic, deck, lang):
     elif topic == IDS[2]:
         from tools.revise_primary_next_twelve import grid
         c[3]["lead"] = "看两条斜线，注意每次移动方向。" if zh else "Follow each diagonal; check the direction."
-        c[3]["blocks"][0]["math"] = grid([[12,"　","　"],["　",23,"　"],["　","　",34]])
-        c[3]["blocks"][1]["math"] = grid([["　","　",20],["　",29,"　"],[38,"　","　"]])
+        # Put both diagonals in one full-width formula rather than narrow block columns.
+        c[3]["formula"] = grid([[12,"·","·","|","·","·",20],["·",23,"·","|","·",29,"·"],["·","·",34,"|",38,"·","·"]])
+        for block in c[3]["blocks"]:
+            block.pop("math",None)
     elif topic == IDS[3]:
         d["goal"] = "比较10到99的两位数：先比十位，十位相同再比个位。" if zh else "Compare two-digit numbers from 10 to 99: tens first, then ones if tens match."
         c[0]["lead"] = "只比较10到99的两位数。" if zh else "Compare two-digit numbers from 10 to 99."
