@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S2-C06-002",
+  "fingerprint": "ce4b348c3f8faa3e11166511c9c28bc61dc972a15948147df6cdb3f3f7792593",
+  "call_id": "090d3d9e0f4f4cdd914f9e334135e944",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "97b4aaa90c7bda04321ac019e0379b1420d494bf1e50bd71435dc9a01e8137da",
+  "image_sha256": [],
+  "usage": {
+    "input": 50072,
+    "output": 17679,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16798,
+    "totalTokens": 67751
+  },
+  "outcome": "completed",
+  "output_sha256": "0795cd137e8a77ac145cc7ae1f97cc232e1b54d0d5fe9711f1c99c230728bd36",
+  "completed_at": "2026-12-04T06:36:01.021332+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Move or turn?' is not equivalent to '平移还是旋转？' and sets a false dichotomy: rotation is also a movement. The block 'Straight or turning?' also drops the Chinese '绕点' (around a point). Use 'Slide or turn?' or 'Translation or rotation?' and make the block 'Straight line or around a point?'.",
+        "evidence": "Chinese cover names 平移/旋转 directly; English cover uses the broader word 'move' and loses the fixed-point contrast in the block."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English cue 'Find point' is not equivalent to '找定点' and omits the essential 'fixed'; the fixed point/axis is the defining condition for rotation. Change to 'Find the fixed point.'",
+        "evidence": "Chinese cue is 找定点 ('find the fixed point'); English cue is 'Find point', which drops the mathematical condition."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English block 'The fixed point stays still.' drops the Chinese second clause '图形绕它转' (the shape turns around it), so the English card no longer states the full rotation relation. Change to 'The fixed point stays still; the shape turns around it.'",
+        "evidence": "Chinese block has two clauses: fixed point stationary and figure turns around it; English block keeps only the first."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English lead 'Check the path first.' omits the Chinese second step '再说名称' (then say the name). Change to 'Check the path, then name it.' so the worked example models the same two-step reasoning.",
+        "evidence": "Chinese lead is '先说路线，再说名称。'; English lead gives only the first step."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English takeaway 'Straight or around a point?' is a question, while the Chinese '先看路线，再说名称。' is a two-step instruction; it drops the 'then name it' step. Use 'Check the path, then name the motion.'",
+        "evidence": "Chinese takeaway instructs sequence: check route, then name; English takeaway asks only a path-type question."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English takeaway 'Name the path, then the motion.' is not equivalent to '先说路线，再说名称。': 'name the path' is unnatural and the instruction omits checking the path. Use 'Check the path, then name the motion.' to match the Chinese and page 5.",
+        "evidence": "Chinese takeaway is '先说路线，再说名称。'; English uses 'Name the path' rather than checking/saying the route."
+      }
+    ],
+    "evidence": [
+      "Re-solved all examples: sliding window and elevator move along straight lines without turning, so they are translations; clock hand and pinwheel turn around a centre/axis, so they are rotations. The answer page (A translation, B rotation) is correct.",
+      "Pages 2-3 definitions are mathematically sound for this level: translation preserves orientation, size and shape; rotation has a fixed point/axis. No domain, endpoint, equality or counterexample issues apply here.",
+      "Page 5 practice does not print the classification labels before page 6; it gives route clues (straight; around the centre) that are the intended evidence, so the answer is not prematurely disclosed.",
+      "The 6-page student-feed sequence (cover -> translation -> rotation -> example -> practice -> answer) is within the primary 4-6/4-7 budget; blocks stay within the primary 2-block limit.",
+      "Source scope is not overstated: the source state is a curriculum directory present, and the deck uses generic examples from the source description without claiming an exact textbook page or exam provenance.",
+      "No P0 mathematical error was found. The defects are P1 English localization/pedagogical-equivalence issues, especially the false 'move vs turn' cover dichotomy and dropped 'fixed point' wording."
+    ]
+  }
+}
