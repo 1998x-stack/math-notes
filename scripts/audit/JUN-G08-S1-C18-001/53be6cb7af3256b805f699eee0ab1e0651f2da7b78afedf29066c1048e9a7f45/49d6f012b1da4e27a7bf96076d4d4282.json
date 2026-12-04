@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G08-S1-C18-001",
+  "fingerprint": "53be6cb7af3256b805f699eee0ab1e0651f2da7b78afedf29066c1048e9a7f45",
+  "call_id": "49d6f012b1da4e27a7bf96076d4d4282",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f71350c6eea56481ddeae4acce258b80fd36a7190a7b78be770884535b1db42a",
+  "image_sha256": [],
+  "usage": {
+    "input": 50630,
+    "output": 13969,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13584,
+    "totalTokens": 64599
+  },
+  "outcome": "completed",
+  "output_sha256": "b0c76471a41f3df52221d7737a082901a26ca2e442a4a0b7a813c67d05d5321c",
+  "completed_at": "2026-12-04T19:27:34.670174+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "Both decks state x=1,2,3 in the worked-example lead, but the table includes x=4,y=9. This contradicts the stated example values. Change the lead to x=1,2,3,4 or remove the x=4 column; the arithmetic for y=2x+1 itself is correct."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The Chinese cover objective “会写式” and English “Judge and write” do not match the deck goal and activities, which are about evaluating a given formula, not writing a formula. Replace with “会判断，会代入求值” / “Decide and evaluate”, or add an actual formula-writing task."
+      }
+    ],
+    "evidence": [
+      "P3: y=2x+1 gives y=3,5,7,9 for x=1,2,3,4; the arithmetic is correct, but x=4 is outside the lead’s stated x-values 1,2,3 in both languages.",
+      "P4–P5: y=3x−1 at x=0,1,2 gives y=−1,2,5. Each x has one y, so the practice answer and function judgment are correct.",
+      "P2/P6: the definition “for each x exactly one y” and the three representations are consistent with the topic; no figure or geometry claims are present to audit.",
+      "Translation parity: P4/P5 values and judgments match across languages; P3 repeats the same domain/table mismatch; P1 objective wording differs from the deck goal and actual evaluation tasks."
+    ]
+  }
+}
