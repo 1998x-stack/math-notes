@@ -1,61 +1,14 @@
-# Automated bilingual bundle review (human approval NOT_RUN)
+# Editorial revision: PRI-G02-S2-C06-002
 
-Topic: PRI-G02-S2-C06-002
+Straight movement alone is insufficient to identify translation if the object also turns. Distinguish unchanged orientation from direction of travel, and retain the fixed centre or axis for rotation; preserve original examples and figures.
 
-Edition: douyin-en
+Edition: en/douyin
 
-Fingerprint: ce4b348c3f8faa3e11166511c9c28bc61dc972a15948147df6cdb3f3f7792593
-
-Bilingual bundle hash: cd84650d9eaa5765e9f6d9e47032a9e22a53565d0fa1c28f1c3a0a9e6f4a74ea
-
-## Independent math agent (both languages)
-
-{
-  "verdict": "pass",
-  "checked_languages": [
-    "zh-CN",
-    "en"
-  ],
-  "checked_pages": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6
-  ],
-  "issues": [],
-  "evidence": [
-    "zh-CN/en page 1: the cover asks whether an example is translation or rotation and directs learners to check the path; it makes no unsupported mathematical claim.",
-    "zh-CN page 2: translation is defined as straight-line motion with direction, size and shape unchanged; this matches the source definition and is sufficient for the examples used.",
-    "zh-CN page 3: rotation is defined as turning around a fixed centre or axis, with the centre/axis staying still; this matches the source definition.",
-    "zh-CN pages 4-6: sliding window -> translation; clock hand -> rotation; practice A elevator (straight up/down) -> translation; practice B pinwheel (blades turn around centre) -> rotation; page 6 answers A and B correctly and immediately follows q1.",
-    "en pages 2-6: the English translation preserves the same conditions and examples as zh-CN; 'translation' corresponds to 平移, 'rotation' to 旋转, and 'centre/axis' to 中心/轴; the q1 / answer_to q1 pairing is intact.",
-    "Figures: page 2 uses geometry-transform translation and page 3 uses geometry-transform rotation; the figure_spec kinds match the stated transformations, with no unrelated preset substituted.",
-    "Scope/difficulty: examples remain within the grade-2 source scope; no unsupported numerical, angle, 3D, or exam-provenance claims are introduced."
-  ]
-}
-
-## Visual review (this edition)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: visual review explicitly skipped for production"
-  ]
-}
-
-## Cross-edition comparison (first edition reviewer)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: visual review explicitly skipped for production"
-  ]
-}
-
-## Limits
-
-Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+- Content SHA-256: c4e51f5b42d3748ba3dd28fae90a1a0f28b366538b9be0fa5dddc4ca9304798b
+- HTML SHA-256: 7d5395fab73b21e9b2b685ca652235e5bab74745e7cc3cf1fedde6b55143b595
+- PNG manifest SHA-256: 0a0f96d831212a3773e7f788c624cd537252132785952cf1cf88c452ef0a1f18
+- Prior review SHA-256: b0108fb0d1804fbd4709f6b972179c92a2d707d0934a948bbb3959c20f964fd2 (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.

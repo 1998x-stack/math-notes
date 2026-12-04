@@ -9,11 +9,15 @@ LANGUAGES=("zh-CN","en")
 TEXT_FIELDS={"title","series","goal","curriculum","source","eyebrow","lead","caption","takeaway","cue","text"}
 MATH_FIELDS={"formula","math"}
 
-def numeric_tokens(text):
+def numeric_tokens(text, *, unit_compounds=True):
     # Normalize typography, but keep every meaningful numeric sign/operator as
     # a separate token. 3+2 and 3 + 2 are identical; -2 and 2 are not.
     text=unicodedata.normalize("NFKC",text).replace("−","-")
     text=re.sub(r"(?<=\d)\s*[–—]\s*(?=\d)","-",text)
+    # Hyphens in known numeric compound unit adjectives are punctuation, not
+    # subtraction. Unknown symbolic expressions such as 5-x remain strict.
+    if unit_compounds:
+        text=re.sub(r"(?<=\d)-(?=(?:minute|second|hour|day|week|month|year|metre|meter|centimetre|centimeter|kilometre|kilometer|gram|kilogram|litre|liter)s?\b)"," ",text,flags=re.I)
     # Ignore prose hyphens (e.g. one-to-one); retain signs adjoining numbers
     # even with spacing. Mathematical expressions in MathML remain exact.
     return tuple(re.findall(r"\d+(?:\.\d+)?|[≤≥≠=<>±%×÷]|[+-](?=\s*\d)|(?<=\d)[+-]",text))
@@ -25,15 +29,43 @@ def math_signature(s):
     def walk(e):
         text=" ".join((e.text or "").split())
         # Only prose inside mtext may be localized; preserve explicit numeric tokens.
-        if e.tag=="mtext": text=numeric_tokens(text)
+        if e.tag=="mtext": text=numeric_tokens(text,unit_compounds=False)
         return (e.tag,tuple(sorted(e.attrib.items())),text," ".join((e.tail or "").split()),tuple(walk(x) for x in e))
     return walk(root)
+
+# Only recognized multiplicative statements/questions may reorder roles.
+# Other numeric prose and operators retain the ordered token contract.
+_NUM=r"\d+(?:\.\d+)?"
+_COMPARISONS=(
+    (re.compile(rf"(?<![\d.+-])({_NUM})\s*是\s*({_NUM})\s*的\s*({_NUM})\s*倍"),"statement",(1,2,3)),
+    (re.compile(rf"(?<![\w.+-])({_NUM})\s+is\s+({_NUM})\s+times\s+as\s+(?:many|much)\s+as\s+({_NUM})(?!\d)",re.I),"statement",(1,3,2)),
+    (re.compile(rf"(?<![\d.+-])({_NUM})\s*是\s*({_NUM})\s*的\s*几\s*倍"),"question",(1,2)),
+    (re.compile(rf"\bhow\s+many\s+times\s+as\s+(?:many|much)\s+as\s+({_NUM})\s+is\s+({_NUM})(?!\d)",re.I),"question",(2,1)),
+    (re.compile(rf"(?<![\w.+-])({_NUM})\s+is\s+how\s+many\s+times\s+as\s+(?:many|much)\s+as\s+({_NUM})(?!\d)",re.I),"question",(1,2)),
+)
+
+def prose_signature(text):
+    """Normalize supported roles inside sentences without sorting arbitrary tokens."""
+    normalized=unicodedata.normalize("NFKC",text)
+    matches=[]
+    for pattern,kind,order in _COMPARISONS:
+        for m in pattern.finditer(normalized):
+            matches.append((m.start(),m.end(),("multiplicative_"+kind,*[m[i] for i in order])))
+    matches.sort()
+    result=[];end=0
+    for start,stop,claim in matches:
+        if start<end:continue
+        result.extend(numeric_tokens(normalized[end:start]))
+        result.extend(claim)
+        end=stop
+    result.extend(numeric_tokens(normalized[end:]))
+    return tuple(result)
 
 def structural(value, field=""):
     if field in MATH_FIELDS: return math_signature(value)
     if field in TEXT_FIELDS:
         if not isinstance(value,str): raise ValueError("localized text must be string")
-        return ("localized",numeric_tokens(value))
+        return ("localized",prose_signature(value))
     if isinstance(value,dict): return {k:structural(v,k) for k,v in value.items() if k not in ("language","platform")}
     if isinstance(value,list): return [structural(x) for x in value]
     return value
@@ -126,6 +158,9 @@ def resolve_generation(response, previous=None, feedback=None):
     """
     if not isinstance(response,dict):
         raise ValueError("generator response must be an object")
+    if "semantic_patch" in response:
+        from .semantic_patch import apply
+        return apply(response,previous,feedback)
     if "patch" not in response:
         return response
     if (set(response)!={"patch"} or not isinstance(previous,dict)

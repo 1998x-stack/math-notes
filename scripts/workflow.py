@@ -85,6 +85,11 @@ def communication_preflight(bundle, work, c):
         source = work / "preflight" / (language + ".json")
         atomic_json(source, bundle[language])
         try:
+            from .layout_preflight import report as layout_report
+            try:
+                atomic_json(work/"preflight"/(language+"-layout.json"),layout_report(bundle[language],source,c))
+            except (RenderFailure,ValueError,KeyError,TypeError) as e:
+                atomic_json(work/"preflight"/(language+"-layout.json"),{"status":"ADVISORY_UNAVAILABLE","reason":str(e)[:400]})
             run_tool([sys.executable, str(SKILL/"scripts"/"communication.py"), str(source)],
                      c["render_timeout"])
         except RenderFailure as e:
@@ -125,7 +130,15 @@ def render(deck,packet,out,c):
         ("build.py",[out/"content.json","--out",out/"note.html"]),
         ("export.py",[out/"note.html","--out",out/"png","--scale",str(c["scale"])]),
     ):
-        run_tool([sys.executable,str(SKILL/"scripts"/script),*map(str,args)],c["render_timeout"])
+        try:
+            run_tool([sys.executable,str(SKILL/"scripts"/script),*map(str,args)],c["render_timeout"])
+        except RenderFailure as e:
+            manifest=out/"png"/"manifest.json"
+            if script=="export.py" and manifest.is_file():
+                details=dict(e.details or {})
+                details["pages"]=read(manifest).get("pages",[])
+                raise RenderFailure(str(e),details) from e
+            raise
     return check_assets(out)
 
 def check_review(r,pages,visual=False):
@@ -269,6 +282,9 @@ def execute(conn,packet,c,pi):
         if any(p.name!=".gitkeep" for p in guard_dest(e).iterdir()):
             raise Blocked("existing edition "+e["variant"]+"; no overwrite of any slot")
     state=read(cp) if cp.exists() else {"round":0,"candidate":None,"feedback":None}
+    epoch=state.get("repair_epoch","initial")
+    if state.get("stop_reason") in {"repeated_candidate","stagnant_issues"}:
+        raise Blocked("repair budget exhausted; prior convergence stop; explicit retry --repair required")
     while state["round"]<=c["repair_rounds"]:
         candidate=state.get("candidate")
         if candidate is None:
@@ -280,33 +296,29 @@ def execute(conn,packet,c,pi):
                 try:
                     candidate=resolve_generation(response,state.get("previous"),state.get("feedback"))
                 except ValueError as e:
-                    state={"round":state["round"]+1,"candidate":None,"previous":state.get("previous"),
+                    state={"repair_epoch":epoch,"round":state["round"]+1,"candidate":None,"previous":state.get("previous"),
                            "feedback":{"gate":"patch","error":str(e)[:2000],"require_full_bundle":True}}
                     atomic_json(cp,state)
                     continue
             except ContentFailure as e:
                 # Length/malformed content belongs in the bounded repair loop, not infra retry.
-                state={"round":state["round"]+1,"candidate":None,"previous":state.get("previous"),
+                state={"repair_epoch":epoch,"round":state["round"]+1,"candidate":None,"previous":state.get("previous"),
                        "feedback":feedback_from_exception(e)}
                 atomic_json(cp,state)
                 continue
             state["candidate"]=candidate; atomic_json(cp,state)
-        # Cheap deterministic gates on the two source decks, before model review.
-        active="bilingual"
-        try:
-            validate_bundle(candidate,packet)
-            feedback=communication_preflight(candidate,work,c)
-        except (ValueError,KeyError,TypeError) as e:
-            feedback=feedback_from_exception(e,active)
-        except Exception as e:
-            import jsonschema
-            if isinstance(e,jsonschema.ValidationError): feedback=feedback_from_exception(e,active)
-            else: raise
+        # Diagnose both languages and draft layout before independent math review.
+        # No diagnostic HTML or PNG can enter ready/ or promotion.
+        from .diagnostics import diagnose
+        feedback=diagnose(candidate,packet,work,c)
 
         if feedback is None:
             update(conn,key,"REVIEWING")
+            from .review_coverage import report as coverage_report
+            atomic_json(work/"coverage-review.json",coverage_report(packet["topic"],candidate))
             math=bounded_content(lambda:math_review(pi,packet,candidate,work))
             atomic_json(work/"math-review.json",math)
+            atomic_json(work/"math-review-identity.json",{"candidate_hash":digest(candidate),"review_hash":digest(math),"packet_fingerprint":packet["fingerprint"]})
             if math["verdict"]=="blocked": raise Blocked("bilingual math reviewer blocked; see review JSON")
             if math["verdict"]=="needs_fix": feedback={"gate":"math","review":math}
 
@@ -371,6 +383,16 @@ def execute(conn,packet,c,pi):
                     promote_bundle(packet,ready)
                     if getattr(pi,"journal",None): pi.journal.finalize(packet,read(seal))
                     return "VERIFIED" if c["visual"]=="agent" else "VISUAL_SKIPPED" if c["visual"]=="skip" else "MANUAL_REVIEW"
-        state={"round":state["round"]+1,"candidate":None,"previous":candidate,"feedback":feedback}
+        from .convergence import record_failure
+        summary=record_failure(work,candidate,feedback,state["round"],epoch)
+        reason="repeated_candidate" if summary["repeated_candidate"] else "stagnant_issues" if summary["stagnant_issues"] else None
+        if reason:
+            # Preserve actual repair count and a typed reason, while keeping
+            # compatibility with the explicit retry --repair recovery contract.
+            feedback={**feedback,"convergence":summary,"reason":reason}
+            state={"repair_epoch":epoch,"round":state["round"]+1,"candidate":None,"previous":candidate,"feedback":feedback,"stop_reason":reason}
+            atomic_json(cp,state)
+            raise Blocked("repair budget exhausted; convergence stopped "+reason+"; inspect best-candidate.json")
+        state={"repair_epoch":epoch,"round":state["round"]+1,"candidate":None,"previous":candidate,"feedback":{**feedback,"convergence":summary}}
         atomic_json(cp,state)
     raise Blocked("repair budget exhausted; see checkpoint and logs")
