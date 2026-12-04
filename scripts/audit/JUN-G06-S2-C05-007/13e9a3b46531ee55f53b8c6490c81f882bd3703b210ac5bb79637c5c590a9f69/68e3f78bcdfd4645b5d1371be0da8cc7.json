@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S2-C05-007",
+  "fingerprint": "13e9a3b46531ee55f53b8c6490c81f882bd3703b210ac5bb79637c5c590a9f69",
+  "call_id": "68e3f78bcdfd4645b5d1371be0da8cc7",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "91990e4469c4732eaacc5eb7e9e8b55e9fa189c17f909c794db4a7739562c9f7",
+  "image_sha256": [],
+  "usage": {
+    "input": 50920,
+    "output": 10314,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9874,
+    "totalTokens": 61234
+  },
+  "outcome": "completed",
+  "output_sha256": "6e52a8ff20b9645096536b15682fdb92c1c4f5cd66cda6d151cf2e586936128b",
+  "completed_at": "2026-12-04T17:48:59.043928+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English cue 'Check next' is not equivalent to zh-CN '对照检查' and wrongly implies checking a later page, but the answer is on page 5. Change it to 'Compare and check' or 'Check your work'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English cue 'Take away' is ambiguous in a subtraction lesson and can be read as the operation 'subtract', whereas zh-CN '带走这句' means 'remember/take this with you'. Change it to 'Remember this' or 'Take this with you'."
+      }
+    ],
+    "evidence": [
+      "p.2: zh-CN and en both state a−b=a+(−b); independently valid for all rational a,b, including b=0, and the special case 0−a=−a is correct.",
+      "p.3: zh-CN and en both compute 5−(−3)=5+3=8; independently verified.",
+      "p.4: zh-CN and en present 2−(−4) as practice with no answer shown; the hint states the sign change but does not compute the result.",
+      "p.5: zh-CN and en both compute 2−(−4)=2+4=6; independent re-solve matches.",
+      "p.1/p.6: cover goal, worked example, practice, immediate answer, and recap are present in both languages; page count and student-feed sequence fit the stage.",
+      "No figure, figure_spec, or figure_scene is used, so there is no diagram geometry to verify; no exam-provenance or source claim is made."
+    ]
+  }
+}
