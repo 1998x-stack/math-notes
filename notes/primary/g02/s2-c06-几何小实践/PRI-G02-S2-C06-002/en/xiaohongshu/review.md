@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G02-S2-C06-002
 
-Straight movement alone is insufficient to identify translation if the object also turns. Distinguish unchanged orientation from direction of travel, and retain the fixed centre or axis for rotation; preserve original examples and figures.
+Use age-appropriate axis-free congruent shapes, corresponding segments and a fixed rotation centre; no coordinate transformation formula.
 
 Edition: en/xiaohongshu
 
-- Content SHA-256: 90b61d5249b68a1697c0ea56f2780c6b5126b9851de5f5de037183bcb064db20
-- HTML SHA-256: bc4ba6017a9b317e7025f5888ff1622fbd4505dc603c3639a4c3f14c0d555f3d
-- PNG manifest SHA-256: 8c6e57da318850770bf8a34cfb8b742d3b4b6ef5735d5dcdac3c7c1ff45d8ea0
-- Prior review SHA-256: 9dc31140522c78f1ff63c4d97039bcca11a0a7f84739fc1863fab306981ff87f (historical only; available in Git)
+- Content SHA-256: 4af36fce006f50be30c0ba18b691744413781d80f541efad692245cad2e5066f
+- HTML SHA-256: 1d23c4de6caae51f58313a4fcd754c36227360392ca4990d822dc479d36480f3
+- PNG manifest SHA-256: 401be818f2845b903a4b730f8d5d80922e6864bdeb897980df8004c73d02dd18
+- Prior review SHA-256: 5717091ef6854241dac9d8e716d3c022d141356753f8d7ca9e2d6b50c9a51f80 (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
