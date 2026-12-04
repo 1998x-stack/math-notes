@@ -68,9 +68,9 @@ def revise(topic,deck,lang):
         s(3,"takeaway","先想7还差多少到10。","First ask how much 7 needs to reach 10.")
     elif n==5:
         s(0,"lead","一个一个数，也可以十个十个数。","Count by ones or by tens.")
-        s(1,"lead","19再添1，把满十的个位换成1个十。","Add 1 to 19; regroup ten ones as 1 ten.")
+        s(1,"lead","19再添1，把满十的个位换成1个十。","19 plus 1: regroup ten ones as 1 ten.")
         visual(4,"sticks-100","10捆，每捆10根，共100根。","10 bundles of 10 sticks make 100.")
-        s(4,"lead","99再添1，满十再换一百。","Add 1 to 99 and regroup to make a hundred.")
+        s(4,"lead","99再添1，满十再换一百。","99 plus 1: regroup to make a hundred.")
         s(4,"takeaway","10个一换1个十；10个十换1个百。","Exchange 10 ones for 1 ten; 10 tens for 1 hundred.")
     elif n==6:
         visual(1,"place-value-23","十位2，个位3。","Tens: 2; ones: 3.")
@@ -83,7 +83,7 @@ def revise(topic,deck,lang):
     elif n==7:
         s(0,"takeaway","向右加1，向下加10；先确认邻格存在。","Right adds 1, down adds 10; check the neighbouring cell exists.")
         c[1]["formula"]=grid([[18,19,20],[28,29,30],[38,39,40]])
-        s(1,"lead","百数表每行10格，从1开始。","The chart starts at 1, with 10 cells per row.")
+        s(1,"lead","百数表从1开始，每行10格。","The chart starts at 1, with 10 cells per row.")
         for block in c[1]["blocks"]: block.pop("math",None)
         b(1,0,"横行末格20的十位不同；不能说整行十位相同。","The last cell, 20, has a different tens digit; not all row digits match.")
         b(1,1,"同一列的个位相同，如19、29、39。","Ones match in a column, e.g. 19, 29, 39.")
@@ -105,11 +105,13 @@ def revise(topic,deck,lang):
         s(1,"title","同单位，直接算","Same unit: calculate")
         s(1,"takeaway","单位相同，数字可以直接加减。","With matching units, add or subtract the numbers.")
         card=copy.deepcopy(c[3])
-        card.update(title=tr("例题：统一单位再减","Example: convert, then subtract"),lead=tr("1元2角减5角，先把1元2角换成12角。","Subtract 5 jiao from 1 yuan 2 jiao: first convert to 12 jiao."),formula='<math><mrow><mn>12</mn><mtext>'+tr("角"," jiao")+'</mtext><mo>−</mo><mn>5</mn><mtext>'+tr("角"," jiao")+'</mtext><mo>=</mo><mn>7</mn><mtext>'+tr("角"," jiao")+'</mtext></mrow></math>',blocks=[{"title":tr("检查","Check"),"text":tr("7角加5角等于12角。","7 jiao plus 5 jiao equals 12 jiao.")}],cue=tr("先统一单位","Match units first"),takeaway=tr("减法也要先统一单位。","Subtraction also needs matching units."))
+        card.update(title=tr("例题：统一单位再减","Example: convert, then subtract"),lead=tr("1元2角减5角，先把1元2角换成12角。","1 yuan 2 jiao minus 5 jiao: convert 1 yuan 2 jiao to 12 jiao."),formula='<math><mrow><mn>12</mn><mtext>'+tr("角"," jiao")+'</mtext><mo>−</mo><mn>5</mn><mtext>'+tr("角"," jiao")+'</mtext><mo>=</mo><mn>7</mn><mtext>'+tr("角"," jiao")+'</mtext></mrow></math>',blocks=[{"title":tr("检查","Check"),"text":tr("7角加5角等于12角。","7 jiao plus 5 jiao equals 12 jiao.")}],cue=tr("先统一单位","Match units first"),takeaway=tr("减法也要先统一单位。","Subtraction also needs matching units."))
         c.insert(4,card)
     elif n==10:
         s(0,"lead","个位相加满十，向十位进1。","When ones total ten or more, carry 1 ten.")
-        c[2]["formula"]=grid([["＋","十位" if lang=="zh-CN" else "Tens","个位" if lang=="zh-CN" else "Ones"],["　",4,6],["＋",3,8],["＝",8,4]])
+        c[2]["layout"]="concept"
+        c[2]["formula"]=grid([["　",4,6],["＋",3,8],["＝",8,4]])
+        c[2]["blocks"]=[{"title":tr("计算","Calculate"),"text":tr("6+8=14，写4进1。4+3+1=8。","6+8=14: write 4, carry 1. 4+3+1=8.")}]
         s(2,"lead","相同数位对齐，个位写4，向十位进1。","Align the places; write 4 ones and carry 1 ten.")
         s(2,"takeaway","十位4+3+1=8；结果84。","Tens: 4+3+1=8; result 84.")
         s(5,"lead","对齐数位；若十位也满十，向百位进1。","Align places; if tens reach ten, carry 1 hundred.")
@@ -118,7 +120,9 @@ def revise(topic,deck,lang):
         d["goal"]=tr("在100以内被减数不小于减数时，能退位计算并验算。","For numbers up to 100, subtract a smaller or equal number using regrouping and check.")
         s(0,"lead","用52−27学退位：先对齐数位。","Use 52−27: align the places first.")
         b(1,0,"52是5个十和2个一；换成4个十和12个一，数值不变。","52 is 5 tens and 2 ones; regroup as 4 tens and 12 ones, same value.")
-        c[2]["formula"]=grid([["　","十位" if lang=="zh-CN" else "Tens","个位" if lang=="zh-CN" else "Ones"],["　",5,2],["−",2,7],["＝",2,5]])
+        c[2]["layout"]="concept"
+        c[2]["formula"]=grid([["　",5,2],["−",2,7],["＝",2,5]])
+        c[2]["blocks"]=[{"title":tr("计算","Calculate"),"text":tr("12−7=5；5−1−2=2。","12−7=5; 5−1−2=2.")}]
         s(2,"lead","个位12−7=5；十位退1后再减。","Ones: 12−7=5; subtract tens after regrouping 1.")
         s(2,"takeaway","52−27=25。","52−27=25.")
         s(5,"takeaway","本课只做被减数不小于减数的题；最后用加法验算。","Here the starting number is at least the subtracted number; check by addition.")
