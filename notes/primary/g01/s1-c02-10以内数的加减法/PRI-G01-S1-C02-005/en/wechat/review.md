@@ -1,64 +1,14 @@
-# Automated bilingual bundle review (human approval NOT_RUN)
+# Editorial revision: PRI-G01-S1-C02-005
 
-Topic: PRI-G01-S1-C02-005
+Left-to-right applies to addition/subtraction chains without brackets. 2+3−1=4, 2+3+1=6, 5−2−1=2, 5+2−3=4.
 
-Edition: wechat-en
+Edition: en/wechat
 
-Fingerprint: efdaef8c0fe986c12101b038c9305a0b133af39d11167ebd6dc32db0575abebd
-
-Bilingual bundle hash: ceca6287c0ef45ee0cd3aee159254544372597c0ace26fb6a47ac17711c72ec7
-
-## Independent math agent (both languages)
-
-{
-  "verdict": "pass",
-  "checked_languages": [
-    "zh-CN",
-    "en"
-  ],
-  "checked_pages": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6
-  ],
-  "issues": [],
-  "evidence": [
-    "Page 1, both languages: cover states the left-to-right rule and does not assert a false result; no calculation is introduced yet.",
-    "Page 2, zh-CN and en: 2+3−1 is independently evaluated as 2+3=5, 5−1=4; the bird-count context yields 4 birds in both decks. Operands, order and result match exactly.",
-    "Page 3, zh-CN and en: 2+3+1 gives 2+3=5, 5+1=6; 5−2−1 gives 5−2=3, 3−1=2. Both languages use identical numbers and outcomes.",
-    "Page 4, zh-CN and en: the practice item is 5+2−3 with question_id q1; neither language states the intermediate 7 or final 4. The lead/takeaway only restate the left-to-right method, so the final answer is not leaked.",
-    "Page 5, zh-CN and en: 5+2=7; 7−3=4. Both answer pages match the practice item and answer_to q1; no discrepancy.",
-    "Page 6, zh-CN and en: the summary correctly states that three-number addition, subtraction and mixed chains are calculated left-to-right; no contradictory rule is introduced.",
-    "No figures or coordinate geometry are used, so there are no diagram-coordinate or scale checks. No variables, domains, endpoints or equality conditions apply beyond non-negative within-10 counts; all values and intermediate results remain within 0–10.",
-    "Source scope: the topic formulas 2+3+1=6, 5−2−1=2 and 5+2−3=4, plus the described bird context 2+3−1=4, are all covered and independently recomputed. No exam provenance or external verification is claimed.",
-    "Translation comparison: formulas, operands, numerical results, practice/answer linkage and the left-to-right method are consistent between zh-CN and en. Differences are wording compression only, not mathematical or pedagogical contradictions.",
-    "No P0 or P1 defects found. This is an independent recomputation and bilingual consistency check, not human or external verification."
-  ]
-}
-
-## Visual review (this edition)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: human visual review required"
-  ]
-}
-
-## Cross-edition comparison (first edition reviewer)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: human visual review required"
-  ]
-}
-
-## Limits
-
-Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+- Content SHA-256: c350166619dd50d392985e291ce9d0afc801d70545f21cf3bfe9c7b33650b2aa
+- HTML SHA-256: 3599597387461e73dd84b2705d25d46f83ee091df2ad3f0a8b6678e112aeca76
+- PNG manifest SHA-256: d9adc5d7b5dc08860a0ee143236d19e3ac7de4af44530ff13b57536b059fc399
+- Prior review SHA-256: a9295b117090f1c94ab94e79ea4d0c75f012e77c9ea8fc4bc3297489b9762363 (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.
