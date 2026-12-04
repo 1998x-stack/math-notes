@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G06-S1-C03-002",
+  "fingerprint": "ae373f7043b591bb0808e0bcc3672c88f022720f43e3ce2fc81ea13437467417",
+  "call_id": "58c67f1cd1464f25baae304e40d08f4a",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "008a79d29ff949412bd5ba55cb4da70c94ffbdaa1fe6497956c8162d89b75ca4",
+  "image_sha256": [],
+  "usage": {
+    "input": 50536,
+    "output": 17466,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16886,
+    "totalTokens": 68002
+  },
+  "outcome": "completed",
+  "output_sha256": "f4768011b6a6b4eba9f60917818994dd5f0e0a04cb75d1ef58a829ca7b22fc41",
+  "completed_at": "2026-12-04T13:40:25.962734+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "英文封面标题 'Ratio and fraction' 只涵盖比和分数，遗漏除法；中文封面为'比、分数、除法'，且整套英文标题/目标包含 division。英文 lead 'See how they connect and differ.' 也省略了中文的'用同一个例子'和'三种写法'。这会让英文首屏的数学范围与教学目标弱于中文。改为如 'Ratio, fraction, division'，并将 lead 补为 'Use one example to see three forms and explain the differences.' 同时可将 eyebrow 对齐为 'Grade Six · Ratio and proportion'。"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "比较页只写'分数是数，分子、分母为整数'，但没有明确'比的前项、后项可以是任意两个数（可同类量或不同类量）'，而第2页又用 a:b = a/b 对任意 a,b 呈现同一个式子。若 a 或 b 是小数/分数，a/b 是商式，并不自动等于此处所定义的小学分数。请补一句区分：比的前项和后项可为任意两个数（可表示不同类量）；分数通常写成整数/整数，且分母不为0（或明确 a/b 在此表示商式，化为分数时分子、分母为整数）。"
+      }
+    ],
+    "evidence": [
+      "第4页例：6:3 = 6÷3 = 6/3 = 2，独立计算正确；6/3=2。",
+      "第5–6页练习与答案：8:4 = 8÷4 = 8/4 = 2，答案紧随练习且一致；无答案泄露。",
+      "第2页公式与条件：a:b = a÷b = a/b (b≠0) 与来源关系式一致；b≠0 已显式给出。",
+      "第1页中文封面含'比、分数、除法'，英文封面仅'Ratio and fraction'，英文首屏遗漏 division，且 lead 省略'同一个例子/三种写法'。",
+      "第3页中文/英文比较均写 fraction 的分子分母为整数，但未展开比的任意两项（含不同类量）这一来源区别；与第2页任意 a,b 的 a/b 写法结合会产生定义边界不清。",
+      "全套6页未使用 figure/figure_spec/figure_scene，无图形几何或标签需复算；难度为六年级比与分数/除法关系，练习为近迁移。"
+    ]
+  }
+}
