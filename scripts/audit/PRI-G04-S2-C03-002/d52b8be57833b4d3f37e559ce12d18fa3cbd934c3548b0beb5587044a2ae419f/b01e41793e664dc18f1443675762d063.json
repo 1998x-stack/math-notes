@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S2-C03-002",
+  "fingerprint": "d52b8be57833b4d3f37e559ce12d18fa3cbd934c3548b0beb5587044a2ae419f",
+  "call_id": "b01e41793e664dc18f1443675762d063",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3f1ffa588634c1fcaa0fb879266d3d160b402e1fcfbf7355625e74ea85fed72b",
+  "image_sha256": [],
+  "usage": {
+    "input": 50712,
+    "output": 11002,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10233,
+    "totalTokens": 61714
+  },
+  "outcome": "completed",
+  "output_sha256": "69d5d1bc6e285038c4ab58bcd355b9c45775637c45ec22deee5a19d2f75affce",
+  "completed_at": "2026-12-04T12:28:38.929002+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The line-graph example is ambiguous and not equivalent across languages: Chinese '同一本书一周借出：周一10本，周三20本，周五30本' and English 'One book in a week: Monday 10...' read as one book/title but give 10/20/30 copies. If multiple copies of one title are intended, state that explicitly; if a category is intended, use '同一类图书' / 'one category of books'. Also clarify that only Monday/Wednesday/Friday were recorded, or provide consecutive daily counts, so connecting the points does not imply unrecorded Tuesday/Thursday values."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Chinese says '记录一周每天气温' (every day of one week), but only Monday-Friday temperatures are given: 18, 20, 19, 22, 21°C. Saturday and Sunday are missing. English only says 'Daily temperatures' and lists five days, so the translations are not equivalent. Either add Saturday/Sunday data and make both languages refer to seven days, or change both to '周一到周五/五天的气温' and 'temperatures from Monday to Friday (five days)' and adjust page 7 accordingly."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English 'For the hottest day, bars also compare values' is not equivalent to Chinese '若问哪一天气温最高，条形图也便于比较。' It loses the conditional question ('if asked which day is hottest') and changes it to 'for the hottest day'. Correct to: 'If the question is which day is hottest, a bar chart also makes the comparison easy.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: bar-chart values 30, 20, 45, 35 are correctly ordered; picture books are most (45) and science books least (20), so bar-height comparison is consistent.",
+      "Page 3: the intended trend 10→20→30 would be a rise, but the wording creates an ambiguous single-book count and omits Tuesday/Thursday while connecting Monday-Wednesday-Friday.",
+      "Page 5: four-day water use is 8, 10, 9, 12 buckets; Thursday is highest (12) and Tuesday second (10). The task is amount comparison, so the bar-chart answer is correct.",
+      "Page 6: five temperatures are 18, 20, 19, 22, 21°C; the trend is up, down, up, down, and the requested task is trend observation, so a line graph is the correct chart choice. The data-completeness wording is the defect.",
+      "Page 7: the practice answer 'line graph' correctly matches the trend question; the Chinese reminder about the hottest day is mathematically compatible with also using bars, but the English sentence changes the conditional meaning.",
+      "Pages 1 and 4: the purpose-based rule (bars for comparing amounts, lines for change over time) is consistent with the worked and practice answers. The visible cards do not claim exam provenance; source metadata uses the supplied commit-pinned GitHub URL."
+    ]
+  }
+}
