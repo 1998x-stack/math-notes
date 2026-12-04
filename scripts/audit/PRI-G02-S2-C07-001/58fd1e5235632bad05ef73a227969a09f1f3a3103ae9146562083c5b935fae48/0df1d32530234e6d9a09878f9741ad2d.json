@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S2-C07-001",
+  "fingerprint": "58fd1e5235632bad05ef73a227969a09f1f3a3103ae9146562083c5b935fae48",
+  "call_id": "0df1d32530234e6d9a09878f9741ad2d",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "bb6d0f7d4ed48a68bc419bd218daddff67f07f8184281dff70eb9ae5687aec72",
+  "image_sha256": [],
+  "usage": {
+    "input": 50363,
+    "output": 11290,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10565,
+    "totalTokens": 61653
+  },
+  "outcome": "completed",
+  "output_sha256": "27077656d3eb1b269eb4e2df87d7523ad9b1b2ea611ffdd21e4c814ed62e6d25",
+  "completed_at": "2026-12-04T06:48:32.389819+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level teaching-plan mismatch: the zh-CN cover says 再比较数量 and both goals say compare amounts, but the practice only asks 各有多少本/How many of each? and the answer only lists 15 and 25. Add a comparison/total/most-least question and answer (e.g. 25−15=10 more science books; total 40) or remove the comparison promise from the cover and goals."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The practice card is layout visual and says 条形统计图中/bar chart, but neither deck contains a figure, figure_spec or figure_scene. Learners see only prose bar lengths, so they cannot practise locating the axis, counting squares or reading a scaled bar. Add an accurate scaled bar chart with axis 0,5,10,15,20,25 and bars of 3 and 5 squares, or change the task to a multiplication exercise and remove the bar-chart claim."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English terminology is inconsistent and mathematically ambiguous: the formula says 1 grid = 2 units while the lead says Each step is 2 units and the block says Count the squares. The same problem occurs on page 4 with 1 grid = 5 units. Use 1 square = 2 units and 1 square = 5 units consistently."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English page 2 block omits the zh-CN sentence 条形越高，数量越大 (taller bar means greater quantity). This is a pedagogical reading principle, not decorative prose. Add it to the English block or otherwise preserve it in the English deck."
+      }
+    ],
+    "evidence": [
+      "zh-CN p3: 6 batteries at 2 per square gives 3 squares; 2+2+2=6 and 3×2=6, correct.",
+      "en p3: same calculation 2+2+2=6 and 3 squares × 2 batteries = 6 batteries, correct.",
+      "zh-CN p5-p6: 3×5=15 storybooks and 5×5=25 science books, correct; no comparison (25−15=10) or total (15+25=40) is requested or shown.",
+      "en p5-p6: 3×5=15 books and 5×5=25 books, correct; same missing comparison/total task.",
+      "Scale definitions are numerically consistent with axes 0,2,4,6 and 0,5,10,15: one square is 2 or 5 units respectively; no domain/endpoint issue applies at this level.",
+      "No figure, figure_spec or figure_scene is present in either deck; page 5 is labelled visual but has no visual chart.",
+      "Translation check: zh-CN p2 includes 条形越高，数量越大; en p2 omits it. zh-CN p2/p4 use 格; en formulas use grid while en prose uses step/squares.",
+      "Source/difficulty check: no invented exam provenance; multiplication by 2 and 5 is grade-2 appropriate, but the chart-reading object and promised comparison are absent."
+    ]
+  }
+}
