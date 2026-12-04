@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S2-C06-001",
+  "fingerprint": "48a18925cc2273fc7b31b45fcae648de39efdd14ecf54e9e5691288eb88c2c8c",
+  "call_id": "22dd9e2e93d74e05b404f9c9eb5b3397",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "90c40ed196e0dcf7c5f42b1f9257026e526020d7b671dbf61003a311832c1700",
+  "image_sha256": [],
+  "usage": {
+    "input": 52250,
+    "output": 12300,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11921,
+    "totalTokens": 64550
+  },
+  "outcome": "completed",
+  "output_sha256": "fbf9abf0905b0d0ac3dad729d1c5e50b89ab7fe77dfcaf75bb082dcb79ac6c38",
+  "completed_at": "2026-12-04T06:49:22.109308+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "English summary states unconditionally 'A diagonal fold does not match.' This contradicts page 3, where a square's two diagonal folds are lines of symmetry, and it drops the conditional in the Chinese '斜折不重合，就不是对称轴。' Replace with 'If a diagonal fold does not match, it is not a line of symmetry.' or explicitly qualify it to the non-square rectangle."
+      }
+    ],
+    "evidence": [
+      "Page 3: square with vertices (-1,-1), (1,-1), (1,1), (-1,1) has four symmetry axes x=0, y=0, y=x, y=-x; reflection in y=x maps (1,-1) to (-1,1), so diagonal folds coincide.",
+      "Pages 4-5: rectangle [0,3]×[0,2] has exactly two symmetry axes x=1.5 and y=1; reflection of (3,0) in diagonal y=(2/3)x gives (15/13,36/13), not a vertex, so the diagonal is not an axis and the answer '2' is correct.",
+      "Page 4 does not reveal the answer; page 5's two axis segments are correctly placed at the rectangle midlines.",
+      "Pages 1-5 zh-CN/en are otherwise mathematically aligned; page 6 Chinese uses the correct conditional, while the English summary creates the contradiction."
+    ]
+  }
+}
