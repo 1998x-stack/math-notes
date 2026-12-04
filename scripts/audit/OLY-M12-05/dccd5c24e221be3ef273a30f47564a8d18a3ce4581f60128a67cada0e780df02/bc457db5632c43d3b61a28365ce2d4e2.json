@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M12-05",
+  "fingerprint": "dccd5c24e221be3ef273a30f47564a8d18a3ce4581f60128a67cada0e780df02",
+  "call_id": "bc457db5632c43d3b61a28365ce2d4e2",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3ac824399f516ed1ab585e80eaee32ecd7b80f3b917309f54086422324cda12d",
+  "image_sha256": [],
+  "usage": {
+    "input": 50318,
+    "output": 16179,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15600,
+    "totalTokens": 66497
+  },
+  "outcome": "completed",
+  "output_sha256": "5fc979c966bd948eb6d2c3c730c0027ae9c76d3b8f57f9bf4001dbadf027dbef",
+  "completed_at": "2026-12-04T16:05:48.530145+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title/lead are not equivalent to the Chinese: the title changes 'Counting by Set Membership' to 'Counting Set Regions', and the lead omits 'non-overlapping' and 'how many people in each group'. Use the deck title and restore the omitted conditions."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The concept card introduces A/B and R1–R4 without defining them or mapping them to only A, only B, both, neither. Define the four regions explicitly before writing N=R1+R2+R3+R4."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English block title 'Only one' is ambiguous and not equivalent to '只喜欢一种'; it can be read as one student or one region. Use 'Only one kind' or 'Exactly one kind'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Cue '改法'/'Fix' does not match an answer/check page and is not translation-equivalent; it implies correcting an unshown error. Use '核对'/'Check' or '反馈'/'Feedback'."
+      }
+    ],
+    "evidence": [
+      "Page 3 example re-solved in both languages: only apple = 18−7=11, only banana = 15−7=8; neither = 30−(18+15−7)=4; 11+8+7+4=30.",
+      "Pages 4–5 practice re-solved in both languages: cats-only = 16−6=10, dogs-only = 13−6=7, exactly one = 10+7=17; at least one = 16+13−6=23, neither = 28−23=5; four regions 10+7+6+5=28.",
+      "Page 2 partition formula N=R1+R2+R3+R4 is valid only when R1–R4 are the four exact membership regions; the card does not explicitly define that mapping.",
+      "Translation comparison found the page 1 title/lead mismatch, the page 3 'Only one' ambiguity, and the page 5 cue mismatch; no P0 mathematical error was found in the worked examples or practice."
+    ]
+  }
+}
