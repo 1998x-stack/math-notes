@@ -22,3 +22,10 @@ python -m scripts.video.cli verify --topic JUN-G07-S1-C09-001
 - 发布工件由人工审核后**显式**复制或登记至 `videos/.../final/`；发布所需 proof、视觉、音频、权利以及对外 URL 均不由渲染命令伪造。
 
 见 `docs/video-production-architecture.md` 与两套镜像 Skills 下的 `manim-video-production` / `curriculum-prompt-suite`。
+
+## 2026-12-05 渲染可信度增强
+
+- 固定 Cairo/MP4/随机种子和逻辑 9:16；渲染使用独立源快照、临时 HOME/XDG 与显式 config，禁止把该隔离当安全沙箱。
+- 构建身份升级到 v2：加入运行器 SHA、工具二进制与版本、Python 包版本清单和字体清单；旧收据不会被当作 v2 命中。此机制不能覆盖任意外部导入、系统库或未声明资产，生产需固定镜像。
+- Manim 真实运行后检查实际 ffprobe、完整 FFmpeg 解码、Skill AST 与 checkpoint 证据；失败保留日志，缓存复用重新探测媒体。未生成 checkpoint 为 not_run，不是视觉通过。
+- CI 中 `real-manim` 使用锁定的 Manim CE 0.22.1，独立 fixture 验证中文、TeX、updater、ReplacementTransform、关键帧、预览/正式画幅和重复执行。它并非实际课程审核。

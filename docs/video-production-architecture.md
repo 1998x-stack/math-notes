@@ -153,3 +153,7 @@ PENDING → SOURCE_CHECKED → MATH_REVIEW → STORYBOARDED
 | G5 发布 | 明确作品 ID、manifest、证据、URL | 用户显式授权与人审 |
 
 本次变更**未实际生产新的教学视频**，未运行真实 Manim/TeX 渲染，也未操作 `main`、原已发表 Notes、旧视频、网站或发布状态。CI 静态与单元测试只能证明模块行为；不替代真实 Manim/浏览器/人审。既有 `scripts.cli` 的 fingerprint 输入保持不变，避免扰动已封存的笔记生产事务。
+
+## 2026-12-05 可信构建深度审查（补充）
+
+参见两套 Manim Skill 的 `references/manim-ce-production-contract.md`（官方 CE 0.22.1、配置、运行时、渲染和 FFmpeg 来源）。v2 构建身份包含环境、runner 和 edition；实际渲染复制作者文件并固定临时配置和 seed，检查完成后原始和副本材料仍相符。媒体通过需真实完整解码，已有收据还核验动态 checkpoint 文件。孤立、损坏或未封存缓存不能视为新任务。real-manim CI 使用可信 fixture 实际渲染两个画幅，区别于 mock 测试和课程数学/视觉审核。未封存的 SIGKILL 现场需要明确恢复，外部文件、原生库和未声明字体/插件依赖仍需固定容器与更严格依赖闭包。
