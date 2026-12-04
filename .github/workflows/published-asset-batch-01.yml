@@ -49,4 +49,7 @@ jobs:
           python tests/browser_smoke.py
           python tests/edition_matrix_smoke.py
       - name: Publish reviewed batch to its branch (not main)
-        run: git push origin HEAD:refs/heads/review/published-assets-batch-01
+        run: |
+          git fetch origin refs/heads/review/published-assets-batch-01
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA" || { echo 'Branch advanced; refusing stale output'; exit 1; }
+          git push origin HEAD:refs/heads/review/published-assets-batch-01
