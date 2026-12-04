@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S2-C05-004",
+  "fingerprint": "8d02c007006e4050f6d6e322a3f3c0cf881d05a5f44bfd89f8088fc7baac66ab",
+  "call_id": "fdc9715446ee427e85bc8ba1b82e5474",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a7952a690e9a51c832f254877a1f3441b4e27533e0384314895c1ee257dceb09",
+  "image_sha256": [],
+  "usage": {
+    "input": 51259,
+    "output": 14846,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14399,
+    "totalTokens": 66105
+  },
+  "outcome": "completed",
+  "output_sha256": "b3c3178a752941f96cb6aeaf34779bf71f8a8ccd0e166485c7482ce7de398a4f",
+  "completed_at": "2026-12-04T13:23:20.525528+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "The card claims to show unit cubes filling a cuboid and asks learners to count 4 per row × 3 rows × 2 layers = 24, but the supplied figure is the fixed `cuboid` preset: a single 2×1.5×1 schematic cuboid with no unit-cube grid. The caption '示意，不按单位正方体比例'/'Not to scale' only addresses scale; it does not depict the 24 unit cubes required for the counting derivation. Replace it with a validated 4×3×2 unit-cube array or rewrite the card so it does not instruct learners to count cubes that are not shown."
+      }
+    ],
+    "evidence": [
+      "Re-solved both language decks: 4×3×2=24; 5×4×3=60 cm³; 2×2×2=8 cm³; 3×3×3=27 cm³; 1 m³=1000 dm³.",
+      "Page 2 was checked against the Skill's `cuboid` preset contract, which is a fixed 2×1.5×1 schematic cuboid and not a unit-cube decomposition of a 4×3×2 array.",
+      "Compared zh-CN and en cards 1–8 sentence by sentence: titles, lead sentences, formulas, examples, practice and answer preserve the same arithmetic and units; page 7 does not leak the answer beyond the formula V=a³.",
+      "No arithmetic or unit error was found on pages 3–8 in either language. Rendered PNG/manifest files and visual layout were not present in the supplied packet, so this review is limited to the content JSON and the fixed figure contract."
+    ]
+  }
+}
