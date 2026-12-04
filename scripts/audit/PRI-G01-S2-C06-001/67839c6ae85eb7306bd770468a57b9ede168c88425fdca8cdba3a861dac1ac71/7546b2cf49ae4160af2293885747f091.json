@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S2-C06-001",
+  "fingerprint": "67839c6ae85eb7306bd770468a57b9ede168c88425fdca8cdba3a861dac1ac71",
+  "call_id": "7546b2cf49ae4160af2293885747f091",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "4442c5c6a4468e12fd474455c68fd1f789b5960c7f02fbebc1a2682a351b10b9",
+  "image_sha256": [],
+  "usage": {
+    "input": 54306,
+    "output": 22457,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21789,
+    "totalTokens": 76763
+  },
+  "outcome": "completed",
+  "output_sha256": "00837a5b8ea9f848c45058d360d016148e61c80c93706a78a9d632e1c7aaf89d",
+  "completed_at": "2026-12-04T04:21:41.457269+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both decks give incomplete identifying features: '正方形4条边一样长'/'Square: 4 equal sides' is also true of a rhombus, and '长方形、正方形有4条边'/'Rectangles and squares: 4 sides' is also true of a general quadrilateral or parallelogram. The block is titled '看边和角'/'Sides and corners' but never gives the corner/right-angle facts for rectangles, squares, or triangles. Add grade-appropriate corner/right-angle properties, or retitle the block to 'Sides' and avoid implying a complete definition."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Chinese cue '看名称' does not match the card's feature-based action or the English cue 'Clues'; the figure has no labels, and the cue conflicts with the takeaway '先看边，再认形状.' Change the Chinese cue to '看特征' or '找线索' to match the intended instruction and the English deck."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The answer's justification '有4条边，长和宽不一样'/'4 sides; length and width are different' is not sufficient to establish a rectangle: a non-rectangular parallelogram with unequal adjacent sides also satisfies it. Add the missing right-angle/opposite-side property appropriate to the grade, or phrase the feedback as recognition of the pictured face rather than a complete defining reason."
+      }
+    ],
+    "evidence": [
+      "Page 1/2 scene coordinates: rectangle is 4×1.2, square is 1.4×1.4, triangle has base 2.5 and height 1.8, circle center (7.8,1.9) radius 1.1; all lie within bounds [0,10,0,6] and match the positional lead.",
+      "Page 4 practice and page 5 answer both use rectangle vertices (1,1),(5,1),(5,3),(1,3): width 4, height 2, so the stated answer '长方形'/'rectangle' is correct for the pictured face.",
+      "Page 3 claim that tracing one cube face gives a square is mathematically correct; page 6 examples (book cover→rectangle, clock face→circle) are generally correct.",
+      "Counterexample check: four equal sides alone does not force a square (rhombus); four sides with unequal adjacent sides does not force a rectangle (parallelogram). Therefore the page 2 and page 5 feature/justification lists are incomplete, although the pictured shapes themselves are correct.",
+      "Review limited to supplied JSON and scene specifications; no PNG/browser audit or human testing was performed."
+    ]
+  }
+}
