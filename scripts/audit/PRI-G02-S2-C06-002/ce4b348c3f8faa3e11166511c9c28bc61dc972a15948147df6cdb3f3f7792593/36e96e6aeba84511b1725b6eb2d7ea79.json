@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S2-C06-002",
+  "fingerprint": "ce4b348c3f8faa3e11166511c9c28bc61dc972a15948147df6cdb3f3f7792593",
+  "call_id": "36e96e6aeba84511b1725b6eb2d7ea79",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "83db0f201fa66f89124d0cade75f4df667da8d1282adb7c329167c17a1ed9d97",
+  "image_sha256": [],
+  "usage": {
+    "input": 50067,
+    "output": 12485,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12073,
+    "totalTokens": 62552
+  },
+  "outcome": "completed",
+  "output_sha256": "e10562adeda3dae2637275335efd4fc35279b1f9ea17be7e9f9f0699f02201cd",
+  "completed_at": "2026-12-04T06:33:38.669466+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Chinese card 3 says “绕固定点或轴转动” but English says only “around a fixed point”, so the bilingual decks differ in scope. Add “or axis” to English or remove “或轴” from Chinese if this grade-2 deck is intentionally limited to 2D point rotation."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English “Remember” block “Straight move or turn around a point” does not explicitly map the terms, while Chinese says “平移：直线；旋转：绕点”. Replace English with “Translation: straight move; rotation: turn around a point.”"
+      }
+    ],
+    "evidence": [
+      "Page 4 example re-solved: sliding window moves along a straight line without turning -> translation; clock hand turns about its fixed centre -> rotation. Both languages state the same classifications.",
+      "Page 5 practice re-solved: elevator moves straight up/down -> translation; pinwheel blades turn about the centre -> rotation. Page 6 answer matches; page 5 gives path evidence, not the labels, so no answer leakage.",
+      "Pages 2 and 3 use the same geometry-transform figure_spec in both languages; the translation/rotation distinction is consistent with straight-line movement versus rotation about a fixed point. No numerical domain, endpoint, equality, or counterexample conditions apply at this grade level.",
+      "Source scope checked against the packet: grade 2, term 2, unit 几何小实践, topic 平移与旋转; no exam provenance is claimed."
+    ]
+  }
+}
