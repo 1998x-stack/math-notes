@@ -19,7 +19,7 @@ EVIDENCE=[
 "Pair before comparing; the open end faces the larger number. Four circles and four squares match exactly; the practice does not display the equality sign.",
 "Join disjoint parts; 2+1=3, 3+2=5. Both sides of the equals sign have the same value; count on 4, 5.",
 "Remove 2 from 5 to leave 3; match 5 to 2 to find 3 unmatched rather than removed. 6−2=4 and 8−5=3.",
-"5 and 3 make 8; 9 splits into 4 and 5. 6+3=9; inverse check 9−3=6. Dots distinguish the parts.",
+"5 and 3 make 8; 9 splits into 4 and 5. 6+3=9; inverse check 9−3=6. Distinct circles and squares distinguish the parts.",
 "Concrete counters first: 5+0=5, 0+5=5, 5−0=5, 5−5=0. No premature algebraic variables.",
 "Left-to-right applies to addition/subtraction chains without brackets. 2+3−1=4, 2+3+1=6, 5−2−1=2, 5+2−3=4.",
 "A cuboid has 6 flat faces, 3 visible in the chosen projection. Opposite faces have the same shape and size; the net is not a simultaneous view of the solid."
@@ -66,10 +66,10 @@ def revise(topic,deck,lang):
         b(4,0,"每列配一对，看哪组有剩余。","Match one pair per column; look for unmatched balls.")
         s(5,"takeaway","去掉求剩余；比较求相差。","Take away to find the remainder; compare to find the difference.")
     elif n==5:
-        m(1,0,"●"*5+"○"*3); m(2,0,"●"*4+"○"*5)
+        m(1,0,"●"*5+"■"*3); m(2,0,"●"*4+"■"*5)
         s(2,"takeaway","总数是9，已知拿走4，找另一部分5。","The whole is 9; the removed part is 4; find the other part, 5.")
         c[2]["formula"]=eq("9","−","4","=","5")
-        m(3,0,"●"*6+"○"*3)
+        m(3,0,"●"*6+"■"*3)
     elif n==6:
         s(0,"lead","5个圆片，添0个？","5 counters; add 0?")
         s(1,"lead","5个圆片，再添0个，还是5个。","5 counters, add 0 counters, still 5 counters.")
