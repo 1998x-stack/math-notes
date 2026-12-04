@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M12-01",
+  "fingerprint": "470b5144ff95808b5f48a397b787c0831e5e9ac6f5c9c3e2aebe74614ceae6dd",
+  "call_id": "6c2385b4575a49778d85befe253a2f34",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "5162e14c869aef36ed51ee63a11a3b2048e90a2fdd17da4828a563db79d5c791",
+  "image_sha256": [],
+  "usage": {
+    "input": 53587,
+    "output": 31988,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 31454,
+    "totalTokens": 85575
+  },
+  "outcome": "completed",
+  "output_sha256": "7440cb6d89165762a5644674129c505a1c29f1f7547621ee45a54ee909091f6e",
+  "completed_at": "2026-12-04T16:11:44.258153+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The concept card introduces A∩B and pages 3 and 6 use |A∪B| without defining ∩ or ∪, and both languages say 'A, B are circles' / 'A、B为两圈' rather than that the circles represent sets A and B. For a primary Olympiad audience this is a definitional gap. Add a concise definition: A∩B = in both A and B; A∪B = in A or B (or both); the two circles represent sets A and B."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English '|X| counts X' is not a precise equivalent of the Chinese '|X|表示X中人数'; replace it with '|X| is the number of students in X' to preserve the cardinality meaning and primary-level clarity."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The English 'The overlap 2 is counted once' is an awkward and ambiguous rendering of '重叠的2只算一次'; write 'The 2 in the overlap is counted once.'"
+      }
+    ],
+    "evidence": [
+      "Page 3: U=20, |A|=12, |B|=10, |A∩B|=5; recomputed A-only=12−5=7, B-only=10−5=5, |A∪B|=12+10−5=17, neither=20−17=3.",
+      "Pages 5–6: U=18, |A|=10, |B|=9, |A∩B|=2; recomputed A-only=10−2=8, B-only=9−2=7, |A∪B|=10+9−2=17, neither=18−17=1.",
+      "Page 4 scene: scatter counts are DA=7, DI=5, DB=5, DO=3; spot checks confirm (−2.2,1.6) is in A only, (0.3,0.8) is in A∩B, (2.6,1.2) is in B only, and (0,3) is outside both but inside U; total 20.",
+      "Both zh-CN and en arithmetic and answers agree; the reported issues are definitional/translation clarity, not arithmetic errors."
+    ]
+  }
+}
