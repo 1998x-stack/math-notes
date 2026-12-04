@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-033",
+  "fingerprint": "ef5ec4b9ae7bd2679ac8d43f0fd76b9e7dce08b09269e5a35629027c666370a2",
+  "call_id": "5f6ec2fee17d4d0cbfa6f9ed0fde26b8",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "64fa3d9840de720e62578bd22da2a861491b3b7f6e4e4f9e338e3fb17143075d",
+  "image_sha256": [],
+  "usage": {
+    "input": 53320,
+    "output": 13749,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13125,
+    "totalTokens": 67069
+  },
+  "outcome": "completed",
+  "output_sha256": "cad681ec9fff177474b6f1b80ac3d83746eac979bc42a89c501b07e2109eb2d4",
+  "completed_at": "2026-12-04T17:15:04.160363+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "图注把数据值与可见柱高混在一起：'A,B=90,100；C,D=10,20（右从80起）'。A-D 是柱标签；若 C,D 读作数据值则与题干“数据90和100”矛盾，若读作柱高则未明说。应在图中或图注明确：左侧数据90/100、可见柱高90/100；右侧同一数据90/100、从80起，可见柱高10/20，并标出右轴起点80。英文同步修改。"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "中文练习标题“从70开始画柱”要求画柱，但题干只要求求柱高和差值，页面也没有作图区；英文标题又省略了 draw。应改为统一的计算任务（如“练习：从70起算柱高”/“Practice: heights from 70”），或提供作图网格。"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "中文“做大小时先定高低顺序”与英文“fix the order before using a ratio”不等价：英文额外引入 ratio，中文是确定高低顺序。应统一为“比较大小先确定高低顺序”，或在中英文都明确比值比较。"
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "英文封面“Axis cut: gap larger?”不是“纵轴截断”的准确或常用表达，且与 deck title “Misleading truncated graph axes”不一致；建议改为“Truncated axis: bigger gap?”，避免把轴截断误解为数据被切割。"
+      }
+    ],
+    "evidence": [
+      "Page 2 re-solve: left 90−0=90, 100−0=100; right 90−80=10, 100−80=20. Scene y-coordinates: left bars height 9 and 10, right bars height 1 and 2 above baseline y=8; caption must distinguish data values from visible heights.",
+      "Page 3 re-solve: 100−90=10; 100:90=10:9; 20:10=2:1; the value difference is 10 while visual ratio changes from 10:9 to 2:1.",
+      "Pages 4–5 re-solve: 80−70=10; 100−70=30; 100−80=20; 30:10=3:1; practice has no answer, answer page follows and matches.",
+      "Page 6 summary method matches the intended sequence read values → check axis start → compute difference, apart from the noted English sentence.",
+      "Both languages preserve card order, IDs, and numerical answers; no answer leakage on page 4."
+    ]
+  }
+}
