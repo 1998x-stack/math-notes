@@ -31,9 +31,9 @@ def revise(topic, deck, lang):
         c[0]["takeaway"] = "每个点数一次，一共有10个点。" if zh else "Count each dot once: 10 dots in all."
     elif topic == IDS[1]:
         c[1]["title"] = "总数还是位置？" if zh else "Total or Position?"
-        c[1]["blocks"][0]["text"] = "5个苹果排成一行：① ② ③ ④ ⑤。" if zh else "Five apples in a row: ① ② ③ ④ ⑤."
+        c[1]["blocks"][0]["text"] = "5个苹果排成一行：① ② ③ ④ ⑤。" if zh else "5 apples in a row: ① ② ③ ④ ⑤."
     elif topic == IDS[2]:
-        c[1]["blocks"][0]["text"] = "有1个苹果没有配对，所以苹果多。" if zh else "One apple is unmatched, so there are more apples."
+        c[1]["blocks"][0]["text"] = "有1个苹果没有配对，所以苹果多。" if zh else "1 apple is unmatched, so there are more apples."
         c[1]["takeaway"] = "先一一配对，再看未配对的物体。" if zh else "Match, then look for unmatched objects."
     else:
         raise ValueError(topic)
