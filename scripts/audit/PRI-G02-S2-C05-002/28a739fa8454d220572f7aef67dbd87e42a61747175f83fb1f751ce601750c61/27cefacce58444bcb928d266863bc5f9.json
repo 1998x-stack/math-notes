@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S2-C05-002",
+  "fingerprint": "28a739fa8454d220572f7aef67dbd87e42a61747175f83fb1f751ce601750c61",
+  "call_id": "27cefacce58444bcb928d266863bc5f9",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "0f0f6f6d06fdd4fc2405a37f10feb7f64a4895c3633e04b61ca7c3195ef4f12c",
+  "image_sha256": [],
+  "usage": {
+    "input": 50308,
+    "output": 15614,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15159,
+    "totalTokens": 65922
+  },
+  "outcome": "completed",
+  "output_sha256": "6f42458e2dac5786c832771189e576c24f8e1096f55d3e187b21c28ca581a713",
+  "completed_at": "2026-12-04T06:18:01.799621+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English localization systematically uses non-idiomatic '1 coin of 2 fen' / 'coins of 2 fen' in the goal and pages 2, 3, 5, 6. For primary English, replace with 'a 2-fen coin' / '2-fen coins' and adjust the goal to 'show what about 1 gram feels like' or 'show how heavy about 1 gram is'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The English takeaway 'For several such coins of 2 fen, the total mass is about that many grams' is vague and does not state the n-to-n rule clearly. Rewrite as 'For n such 2-fen coins, the total mass is about n grams' or an equivalent grade-2 sentence."
+      }
+    ],
+    "evidence": [
+      "Page 2: a Chinese 2-fen coin is commonly about 1.08 g, so 'about 1 gram' is an acceptable approximate benchmark; a peanut kernel's mass varies, but 'about 1 gram' is presented only as an approximate reference.",
+      "Page 3: 5 × 1 g = 5 g; with each 2-fen coin about 1 g, 5 coins are about 5 g. Correct.",
+      "Pages 4-5: 4 × 1 g = 4 g; the practice asks for 4 such coins and the answer page returns 4 g with an 'about' explanation. Correct.",
+      "Pages 1-6: Chinese and English page order, question_id/answer_to pairing, definitions (gram is a unit of mass, symbol g), and approximate conditions align; no figures, domains, endpoints, equality cases, or counterexamples are involved.",
+      "Translation comparison: the mathematical content is equivalent, but the repeated 'coin of 2 fen' phrasing and the page-3 takeaway are not natural primary English and should be revised."
+    ]
+  }
+}
