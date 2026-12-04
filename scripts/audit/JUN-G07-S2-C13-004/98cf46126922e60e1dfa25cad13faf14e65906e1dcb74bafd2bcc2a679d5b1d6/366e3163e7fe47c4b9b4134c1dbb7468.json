@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S2-C13-004",
+  "fingerprint": "98cf46126922e60e1dfa25cad13faf14e65906e1dcb74bafd2bcc2a679d5b1d6",
+  "call_id": "366e3163e7fe47c4b9b4134c1dbb7468",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "7276c9c77527babd6b1936f2ad329cebeb1c4e1c2b3db40068aef2fee03e9591",
+  "image_sha256": [],
+  "usage": {
+    "input": 55669,
+    "output": 23965,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23335,
+    "totalTokens": 79634
+  },
+  "outcome": "completed",
+  "output_sha256": "3d4ff4b454f69942cf028e303dfaf7a2e04080395f392a72161ffbb3de04ec1e",
+  "completed_at": "2026-12-04T19:08:13.972638+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "Both decks: the practice figure uses the exact construction l:y=2, m:y=-2 with transversal y=-x, so l and m are visibly parallel while the question asks whether l∥m. This reveals the answer and duplicates the page-4 explain figure. Remove the figure from the practice page, or replace it with a non-revealing schematic or omit it; keep the reasoned answer on page 7."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Both decks: the same-side-interior criterion formula states only ∠XPV+∠UQZ=180° and omits ⇒ l∥m. With the lead merely saying the angles are same-side interior, this can be read as a universal property rather than the test 'if supplementary, then parallel'. Add the implication or phrase the lead conditionally. The English title also omits 'supplementary': use 'Supplementary same-side interior angles'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English deck: title 'Alternate interior equal' is elliptical and omits 'angles'; the Chinese title is a complete criterion. Use 'Equal alternate interior angles' or 'Alternate interior angles are equal'."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English deck: title 'Answer: same-side interior' omits the key supplementary condition and is not equivalent to '答案：同旁内角互补'. Use 'Answer: supplementary same-side interior angles' or equivalent."
+      }
+    ],
+    "evidence": [
+      "Scene coordinates resolve to P=(-2,2) and Q=(2,-2). ∠XPV=45°, ∠ZQV=45° (corresponding); ∠YQU=45° (alternate interior with ∠XPV); ∠UQZ=135° (same-side interior with ∠XPV). The pair names and 45°+135°=180° are correct.",
+      "Page 5 example: corresponding angles both 45° give l∥m; page 7: same-side interior 45° and 135° sum to 180°, so l∥m. The algebra and conclusions are correct in both languages.",
+      "Page 6 practice uses the same exact parallel construction as page 4, so the figure already shows l∥m before the answer page; this is answer leakage.",
+      "Page 4 formula in both decks omits the implication ⇒ l∥m; the takeaway supplies it, but the formula and lead can be read as a universal same-side-interior property. English titles on pages 3, 4, and 7 lose 'angles' or 'supplementary' relative to the Chinese.",
+      "No browser or visual rendering was used; geometry was independently recomputed from the scene coordinates. This review makes no human or platform-verification claim."
+    ]
+  }
+}
