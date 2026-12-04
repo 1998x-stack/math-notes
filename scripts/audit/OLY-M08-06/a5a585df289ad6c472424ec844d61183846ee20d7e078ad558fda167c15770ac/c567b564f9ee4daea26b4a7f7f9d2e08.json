@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M08-06",
+  "fingerprint": "a5a585df289ad6c472424ec844d61183846ee20d7e078ad558fda167c15770ac",
+  "call_id": "c567b564f9ee4daea26b4a7f7f9d2e08",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "7352579a8e99725d0583c97962fe511eb9f07d14c5e041b406ba056a7b9551cc",
+  "image_sha256": [],
+  "usage": {
+    "input": 52461,
+    "output": 17742,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17048,
+    "totalTokens": 70203
+  },
+  "outcome": "completed",
+  "output_sha256": "194c08556fecd0ba01bb530917a5b9d53b29ca1a6ba027ef663f220fcca8ad4f",
+  "completed_at": "2026-12-04T15:25:43.828872+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P0",
+        "message": "The practice statement gives only BE=2 and ∠EAF=45°; it never states E∈BC or F∈CD, and unlike page 3 it has no figure. With F merely on a 45° ray from AE, the congruent triangle is not determined (the other ray gives ∠GAF=135°). Page 6's △AEF≅△AGF and EF=FG=BE+DF therefore do not follow. Add the incidence conditions or an exact diagram."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example text also omits the incidence assumptions E∈BC and F∈CD. The supplied figure fixes E=(3,1) and F=(1.5,3), so the example is mathematically consistent, but the prose should state those assumptions."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English translation weakens the definitions: “Every point moves the same way” omits same distance; “Every point turns about one centre” omits same angle; “Sides, angles and area stay equal” omits corresponding. Restore the mathematical qualifiers."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The English summary says “sides stay equal” instead of corresponding sides, and “sides move” instead of saying rotation can move sides to new positions. This is not sentence-equivalent to the Chinese."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover is not sentence-equivalent: Chinese specifies length and angle invariance and unchanged shape, while “See what stays equal” and “Shape moves, size stays” omit those specifics. Align the cover claims with the Chinese."
+      }
+    ],
+    "evidence": [
+      "Page 3 exact check: A(0,0), B(3,0), C(3,3), D(0,3), E(3,1), F(1.5,3), G=(-1,3). ∠EAF=45°, BE=DG=1, AE=AG=√10, AF=√11.25, △AEF≅△AGF by SAS, EF=FG=2.5=BE+DF=1+1.5.",
+      "Page 5 intended configuration: if E∈BC and F∈CD, E=(3,2). Solving for F=(t,3) with ∠EAF=45° gives 5t²+72t−45=0, so t=0.6 and DF=0.6. Then G=(-2,3), DG=2, EF=FG=2.6=BE+DF. The stated answer DG=2 and triangle AGF is correct only under the missing incidences.",
+      "Page 2 invariants are correct for rigid motions, but the English omissions of “same distance”, “same angle”, and “corresponding” change the mathematical meaning.",
+      "Page 1/7 translation comparison found losses of specificity: length/angle/shape on the cover, corresponding sides in the summary, and the new position produced by rotation."
+    ]
+  }
+}
