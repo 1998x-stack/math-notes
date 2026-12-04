@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S1-C04-001",
+  "fingerprint": "d8dcc6245763394f776e439981c5814f3dbe8e3f05763ffa8c5f8fe43cae1736",
+  "call_id": "5be2cfaad16147e39a6b18a486cd59db",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b851a993ecdbf7d24359a63969673da48f5eff98826a50076474d78a97dd5155",
+  "image_sha256": [],
+  "usage": {
+    "input": 51981,
+    "output": 14973,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14390,
+    "totalTokens": 66954
+  },
+  "outcome": "completed",
+  "output_sha256": "14cd856c1933e49a60022a0c3f19114f92d5c523191c35b2991dafcea17ef212",
+  "completed_at": "2026-12-04T05:15:22.849871+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Chinese eyebrow '角在哪里' asks where the angle is, but English eyebrow 'Clock face' only labels the object. This changes the pedagogical prompt; use 'Where is the angle?' or align the Chinese."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Chinese block title '指一指' is an instruction to point out the vertex and sides; English 'Point' is ambiguous and can read as a noun. Use 'Point it out' or 'Find and point'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Chinese title '在 P 点画角' means 'Draw an angle at point P', but English title 'Draw at point P' omits 'an angle'. Use 'Draw an angle at point P'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Chinese '独立练习' and '独立试做' explicitly frame independent practice; English 'Practice' and 'Try it' drop the independence requirement. Use 'Independent practice' and 'Try it independently' or equivalent."
+      }
+    ],
+    "evidence": [
+      "Page 2: clock-3-00 has the hour hand at 90° (3 o'clock) and the minute hand at 0° (12 o'clock); both meet at the centre. The vertex and two straight hands are correctly identified; no digital answer or AM/PM claim is shown.",
+      "Page 3: O=(30,30), A=(75,30), B=(65,70); OA=(45,0), OB=(35,40). The segments share only O and the angle is non-degenerate (about 48.8°), so the 'one vertex, two straight sides' definition is validly illustrated.",
+      "Page 4: same O,A,B coordinates; OA and OB have different directions, matching the example instruction to draw two sides in different directions.",
+      "Page 5: P=(30,35), C=(75,35); PC is horizontal. The answer D=(60,75) gives PD=(30,40), different from PC=(45,0); the angle at P is about 53.1°, and the deck correctly says 'one way', allowing other valid choices.",
+      "Page 6: the answer figure uses P, C, D consistently; angle CPD is at P between PC and PD. The answer_to 'q-draw-angle-at-p' matches the practice question_id.",
+      "The mathematical content and answer sequence are internally correct, but the listed P1 bilingual wording mismatches prevent a pass. Visual rendering was not assessed in this content review."
+    ]
+  }
+}
