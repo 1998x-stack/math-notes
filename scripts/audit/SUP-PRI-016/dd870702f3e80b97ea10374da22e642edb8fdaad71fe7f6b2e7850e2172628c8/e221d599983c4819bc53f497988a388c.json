@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-016",
+  "fingerprint": "dd870702f3e80b97ea10374da22e642edb8fdaad71fe7f6b2e7850e2172628c8",
+  "call_id": "e221d599983c4819bc53f497988a388c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "925f7c35f911899960edacfd2cd9bc2eeee7bfdd6acb42c48cfb0eedae632bc8",
+  "image_sha256": [],
+  "usage": {
+    "input": 50789,
+    "output": 11299,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10422,
+    "totalTokens": 62088
+  },
+  "outcome": "completed",
+  "output_sha256": "5b91493343596d6611386d269b05d25e5df983ca9e4a91d9e7409335280f8d90",
+  "completed_at": "2026-12-04T16:50:11.857780+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Card title/lead promise a product range ('用区间夹住乘积'/'Trap the product in a range'), but the card only gives a single rounded estimate 40×20≈800 and never states lower/upper bounds. Show a valid interval such as 38×20=760 < 38×21=798 < 40×21=840, or retitle/rewrite it as an estimate-only check. The English also drops the Chinese phrase '数量级合理'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The formula a=bq+r, b>0, 0≤r<b is introduced without defining a,b,q,r for primary learners, and page 6 repeats bq+r=a. Replace with words or define dividend/divisor/quotient/remainder explicitly, e.g. 被除数=除数×商+余数，0≤余数<除数."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Check before you trust' omits the multiplication/division topic present in the Chinese title '乘除结果先检验'; use a title such as 'Check multiplication and division results' so the cover identifies the same learning object."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English practice instructions weaken/omit the Chinese '用逆运算检查' and say 'then check it' for '最后查余数'. Specify the inverse operation and the remainder condition: 'Check it with an inverse operation; then check the remainder is less than the divisor.'"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English feedback 'Product misses? Recalculate.' does not accurately translate '乘回不对就重算' and is unclear. Use 'If multiplying back does not give the dividend, recalculate.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English summary 'Use a range to check size' omits the Chinese '检查结果是否接近' and again refers to a range not shown; use 'Use an estimate/range to check whether the result is close' or align with the corrected interval example."
+      }
+    ],
+    "evidence": [
+      "Page 2 exact check: 38×21=798; 40×20=800. The approximation is numerically close, but the displayed work does not establish a lower/upper interval despite the 'range/区间' claim.",
+      "Page 3 exact check: 6×26+1=157 and 1<6; divisor 6≠0. The arithmetic and remainder condition are correct.",
+      "Pages 4-5 exact check: 5×40+3=203 and 3<5. The claim 203÷5=40 remainder 3 is correct.",
+      "Page 6 symbolic conditions bq+r=a and 0≤r<b are consistent with pages 3-5. The summary's 'divisor≠0' is a necessary condition; for the stated b>0 formula and primary positive-divisor context it should be read together with 0≤r<b, not as a sufficient check alone.",
+      "Bilingual symbolic MathML is identical on pages 2-5, but prose equivalence fails on pages 1, 2, 4, 5 and 6 as listed.",
+      "No figure, figure_spec or figure_scene is used, so there is no diagram geometry to verify.",
+      "Source scope check: the topic is an editorial syllabus extension marked planned; the deck does not claim official curriculum coverage or verified exam provenance."
+    ]
+  }
+}
