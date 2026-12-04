@@ -9,6 +9,7 @@ from .pi_runtime import Pi
 from .sync import reconcile
 from .workflow import execute
 from .git_journal import Journal
+from .recovery_ops import resume_exhausted, inspect_existing, recover_known_seal
 
 @contextlib.contextmanager
 def controller_lock():
@@ -130,7 +131,13 @@ def parser():
             a.add_argument("--sync",action="store_true",help="reconcile current catalog/runner fingerprints for unpromoted empty-slot jobs; reuse completed seals")
     sub.add_parser("status")
     a=sub.add_parser("inspect"); a.add_argument("--topic",required=True)
-    a=sub.add_parser("retry"); a.add_argument("--key",required=True); a.add_argument("--restart",action="store_true")
+    a=sub.add_parser("retry"); a.add_argument("--key",required=True)
+    recovery=a.add_mutually_exclusive_group()
+    recovery.add_argument("--restart",action="store_true")
+    recovery.add_argument("--repair",action="store_true",help="explicitly renew exhausted repair budget, preserving prior draft")
+    a.add_argument("--candidate",type=Path,help="optional corrected full bilingual JSON; requires --repair")
+    a=sub.add_parser("inspect-existing"); a.add_argument("--topic",required=True)
+    a=sub.add_parser("recover-seal"); a.add_argument("--topic",required=True)
     a=sub.add_parser("replan"); a.add_argument("--topic",required=True)
     a=sub.add_parser("verify"); group=a.add_mutually_exclusive_group(required=True); group.add_argument("--topic"); group.add_argument("--all",action="store_true")
     return p
@@ -193,10 +200,24 @@ def main(argv=None):
                     final=run_state.finish(conn,stop_requested=stop.is_set())
             print(json.dumps({"sync":sync_report,"progress":{k:final[k] for k in ("total_selected","reused_count","works_remaining","status_counts","drained","all_completed","fatal")}},ensure_ascii=False,indent=2))
             return int(bool(run_state.fatal) or stop.is_set() or not final["all_completed"])
+    if a.cmd in ("inspect-existing","recover-seal"):
+        with controller_lock(),contextlib.closing(db.connect()) as conn:
+            packet=plan(c,a.topic)[0]
+            result=(inspect_existing(packet,c) if a.cmd=="inspect-existing"
+                    else recover_known_seal(conn,packet,c))
+            print(json.dumps(result,ensure_ascii=False,indent=2))
+            return int(not result["ok"])
     if a.cmd=="retry":
+        if a.candidate is not None and not a.repair:
+            raise ValueError("--candidate requires --repair")
         with controller_lock(),contextlib.closing(db.connect()) as conn:
             row=conn.execute("SELECT * FROM jobs WHERE key=?",(a.key,)).fetchone()
             if not row or row["status"] not in ("FAILED","BLOCKED"): raise ValueError("only FAILED/BLOCKED can be retried")
+            if a.repair:
+                packet=plan(c,a.key)[0]
+                result=resume_exhausted(conn,dict(row),packet,c,a.candidate)
+                print(json.dumps(result,ensure_ascii=False,indent=2))
+                return 0
             if a.restart:
                 packet=json.loads(row["packet"])
                 require_empty(packet)
@@ -205,6 +226,8 @@ def main(argv=None):
                     archived=STATE/"archive"/(row["key"]+"-"+uuid.uuid4().hex)
                     archived.parent.mkdir(parents=True,exist_ok=True)
                     work.rename(archived)
+            if not a.restart and "repair budget exhausted" in (row["error"] or ""):
+                raise Blocked("repair budget exhausted; use retry --repair to preserve the draft or --restart to archive it")
             db.retry(conn,a.key)
         return 0
     if a.cmd=="replan":
