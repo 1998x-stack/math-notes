@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M05-01",
+  "fingerprint": "9b90d6cd11c006f3c165e2464ffdaa672e8c3fa647a2a31a70e2276841e0470c",
+  "call_id": "d65ba0679cb745ec8730728ef4d5c443",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "43cd8119f2752bfc6d7be1faec4a1e2d8ea532b0de25c71142fbad110f7b4c67",
+  "image_sha256": [],
+  "usage": {
+    "input": 51098,
+    "output": 14527,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13677,
+    "totalTokens": 65625
+  },
+  "outcome": "completed",
+  "output_sha256": "0db9abc84e4b59ad3c7c0048a7460675cdcd9ca6a3505400feced5b091637a45",
+  "completed_at": "2026-12-04T14:51:09.140674+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 7,
+        "severity": "P0",
+        "message": "The Chinese recap takeaway '和加差得大数，和减差得小数' is false without division by 2: if S=L+s and D=L−s, then S+D=2L and S−D=2s. It must say '和加差再除以2得大数；和减差再除以2得小数'. The English takeaway 'Add the difference for the larger; subtract it for the smaller' is not equivalent and omits the sum/halving step; revise it to 'Add the difference to the sum and halve for the larger; subtract the difference from the sum and halve for the smaller.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The English explanation 'Subtract the difference, then halve' omits the starting quantity. The Chinese says '和减去差，再平均分' (sum minus difference, then halve). Change the English to 'Subtract the difference from the sum, then halve' so the prose matches Smaller=(sum−difference)/2."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The English smaller-number block 'Subtract the difference, then divide by 2' also omits 'from the sum' (Chinese: '用和减差，再除以2'). Change it to 'Subtract the difference from the sum, then divide by 2' to make the summary formula complete and equivalent."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The deck repeatedly promises and uses a line-segment/bar model ('先画线段图', '较长的一段', '两条线段就一样长', 'extra part'), but no figure or diagram appears on any card. Add an accurate bar model showing the smaller bar, the larger bar as smaller+difference, the total as the sum, and the halving step; otherwise remove the bar-model promise and rewrite the explanations so they do not refer to unseen bars."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The student-feed practice feedback gives the answer and arithmetic check but no typical error or remedy. Add a short error note, e.g. forgetting to halve gives S+D=2L rather than L, or subtracting in the wrong order; state the correction. This is required for the student-feed notes feedback sequence."
+      }
+    ],
+    "evidence": [
+      "Page 4: S=18, D=4 gives L=(18+4)/2=11 and s=(18−4)/2=7; checks 11+7=18 and 11−7=4.",
+      "Pages 5–6: S=20, D=6 gives L=(20+6)/2=13 and s=(20−6)/2=7; checks 13+7=20 and 13−7=6; question_id q1 on page 5 matches answer_to q1 on page 6.",
+      "Pages 2–3: the formulas L=(S+D)/2 and s=(S−D)/2 are algebraically correct under the convention D=L−s, since S+D=2L and S−D=2s.",
+      "Page 7: the recap takeaway as written gives S+D=L and S−D=s, which is false; the correct halved relations are required.",
+      "Both languages contain seven cards in the same order, with matching formulas and numeric answers; the main language defect is the omitted 'from the sum' in English explanatory prose on pages 3 and 7.",
+      "No figure element or rendered bar/line-segment diagram is present on any of the seven cards despite the cover and cards 2–5 referring to one.",
+      "The topic source is an editorial olympiad plan, not a verified exam item; the deck does not claim exam provenance, so no source-provenance falsehood was found."
+    ]
+  }
+}
