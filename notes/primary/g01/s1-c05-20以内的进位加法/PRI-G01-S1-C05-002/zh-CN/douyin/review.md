@@ -1,13 +1,14 @@
-# Editorial recovery: PRI-G01-S1-C05-002
+# Editorial revision: PRI-G01-S1-C05-002
 
-Source: https://github.com/1998x-stack/manim_math/blob/313f1c0b2265640651795ec4ea65b91886c6ffb3/files/grade1.json (row 18). Original teaching examples authored for this recovery.
-
-All 36 ordered pairs (a,b) with 2≤a,b≤9, a+b≥11; max 18. Each row starts at b=11−a and ends at 9. 8+6=14 and 7+8=15. Sums equal 10 are deliberately excluded.
+Original addition table verified against all ordered one-digit pairs a+b>10 (36 pairs). The source deliberately excludes sums equal to 10; label that boundary and explain that ordered pairs include reversed addends.
 
 Edition: zh-CN/douyin
-- Content SHA-256: b0cc49dd20af6080429e33d3105d681ecccf752964d2d4a7381b94e1131626ec
-- HTML SHA-256: 9a173f030741ddfcfa41622fe84a3c27f142fbf2b5dcbd1b6a1f6ce6e345c358
-- PNG manifest SHA-256: 6210c1b49ef649c2e70e79229f1b9145aceee45cb8432d3ac42362c391985310
-- Schema, communication, deterministic export and manifest: PASS.
-- Independent Pi math review: NOT_RUN. Human visual review: NOT_RUN.
-- Both publication reviews remain pending. Local queue and seals were not changed.
+
+- Content SHA-256: 692ae76f91788126a9be9ef52ee9425c84dbc56ff91e2d0e53a34967b0f537e3
+- HTML SHA-256: 30d14d795b4a2a14f7dca56d7e81066aca4e390286a05b1f1325e43f7f8e8de2
+- PNG manifest SHA-256: c01401ce636aae6432d655f89e567ca3ae93df344a93e7a07c9b9a51d1b73388
+- Prior review SHA-256: f6cf56888151d8d77dcbcb54065c98bede0e0e17768bc96273faa2a2b35eab43 (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.
