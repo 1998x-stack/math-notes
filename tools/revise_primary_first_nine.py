@@ -40,6 +40,8 @@ def revise(topic,deck,lang):
         c[1]["formula"]='<math><mrow>'+''.join(f'<munder><mtext>●</mtext><mn>{i}</mn></munder>' for i in range(1,6))+'</mrow></math>'
         s(2,"takeaway","全部数完，最后一个数就是总数。","After counting every object, the last number is the total.")
         s(5,"lead","全部数完，最后一个数就是总数。","After counting every object, the last number is the total.")
+        c[3]["layout"]="concept"
+        c[3]["formula"]=dots("●●●","●●●")
     elif n==1:
         b(1,1,"②从左数第2，从右数第4。","② is 2nd from the left, 4th from the right.")
         s(1,"takeaway","问第几，要先说从哪边数。","For a position, first say where counting starts.")
@@ -80,6 +82,7 @@ def revise(topic,deck,lang):
         s(3,"lead","盘子里有5个圆片，全部拿走。","There are 5 counters on the plate; take them all away.")
         c[3]["formula"]=eq("5","−","5","=","0")
         b(3,1,"⊗⊗⊗⊗⊗ 全部拿走。","⊗⊗⊗⊗⊗ All removed.")
+        c[5]["formula"]='<math display="block"><mtable><mtr><mtd><mrow><mn>7</mn><mo>+</mo><mn>0</mn><mo>=</mo><mn>7</mn></mrow></mtd></mtr><mtr><mtd><mrow><mn>7</mn><mo>−</mo><mn>0</mn><mo>=</mo><mn>7</mn></mrow></mtd></mtr><mtr><mtd><mrow><mn>7</mn><mo>−</mo><mn>7</mn><mo>=</mo><mn>0</mn></mrow></mtd></mtr></mtable></math>'
     elif n==7:
         s(0,"lead","只有加减、无括号：从左往右。","Only add/sub, no brackets: left to right.")
         b(2,1,"5−2−1=2。先算5−2=3，再算3−1=2。","5−2−1=2. First 5−2=3, then 3−1=2.")
@@ -89,11 +92,11 @@ def revise(topic,deck,lang):
         f(1,"cuboid","图中可见3个面。","3 faces are visible.")
         s(1,"lead","长方体一共有6个平面。","A cuboid has 6 flat faces.")
         s(1,"takeaway","相对的面形状、大小相同。","Opposite faces match in shape and size.")
-        c[1]["blocks"]=[c[1]["blocks"][1]]
+        c[1].pop("blocks",None)
         c[2]["layout"]="visual"
         f(2,"cuboid-net","展开图，不是同时可见的面。","A net, not faces seen all at once.")
         s(2,"lead","展开后数6个面。","Count the 6 unfolded faces.")
-        c[2]["blocks"]=[c[2]["blocks"][1]]
+        c[2].pop("blocks",None)
         s(2,"takeaway","展开图帮助找相对面。","Use the net to find opposite faces.")
     return d
 def load(p): return json.loads(p.read_text(encoding="utf-8"))
