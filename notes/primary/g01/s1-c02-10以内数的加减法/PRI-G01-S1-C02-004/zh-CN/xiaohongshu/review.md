@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G01-S1-C02-004
 
-Concrete counters first: 5+0=5, 0+5=5, 5−0=5, 5−5=0. No premature algebraic variables.
+Original card 04 correctly shows five crossed-out counters, leaving zero. Clarify that a number minus itself is a separate operation from subtracting zero; avoid suggesting the learner must check for zero first. All three practice calculations independently verified.
 
 Edition: zh-CN/xiaohongshu
 
-- Content SHA-256: 9b4ee89530cff56d174737f553e737b0e1758e405b8ba4f0b48901b838eab280
-- HTML SHA-256: 7d6b646a05efde31190f987592769df74a98c4931a01d7cc0d999bbb55b6bc22
-- PNG manifest SHA-256: e33725dc249c5d0dbe8074f2627afb48074aaf1adc11feca405e02642d68381f
-- Prior review SHA-256: 1dfd8738a3cd48935cc80ad5bb9d7bc4e6a5a4a2d1810eb1945108fadb51582c (historical only; available in Git)
+- Content SHA-256: a30d70c15a35510cd17254fab0388e9967121a3383aa8478812ecf792571c3c7
+- HTML SHA-256: 0988afbc98fbca4e4f47565e0be4d362dd9de2f45cc5a490ee130e0eaf542ac2
+- PNG manifest SHA-256: a49dc25c7633bfa8d2cdfa4d55fac5796a4ad516acbc886d2fde6551576a9de5
+- Prior review SHA-256: cf88a665e2df5816b2200cfe2aa029a2d6efd305888e2b5c2c86e913cc4a0677 (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
