@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G03-S2-C06-004",
+  "fingerprint": "49f94342f111d3aef474a5d3a40d3b7e1218192751ee3731e4cf2dcf4f4723d2",
+  "call_id": "704bc60931a84c58a9be4da66509c6ef",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f81eb130c189671ef2e9b734651550c5db54e8ea321585f9bef2994254fb76a1",
+  "image_sha256": [],
+  "usage": {
+    "input": 51400,
+    "output": 13857,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13015,
+    "totalTokens": 65257
+  },
+  "outcome": "completed",
+  "output_sha256": "3559f69054d6380bb521e6ca76b9b7dccec9d114587dda36aa7239af0b4f7175",
+  "completed_at": "2026-12-04T11:23:06.552009+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English summary loses the adjacency condition: title 'area step is 100' and lead 'To a smaller unit, multiply by 100; to a larger unit, divide by 100' do not say adjacent. Read alone, this is false for non-adjacent area units (1 m² = 10 000 cm², not 100 cm²). The block later says 'neighbouring', but the summary rule must state it directly. Correction: use 'adjacent area units' in the title/lead and replace 'step' with 'conversion factor'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Page 6 introduces the new conversion 1 m² = 100 dm² but is labelled purpose 'recap'; the deck goal only covers dm²↔cm². This mislabels new instruction as review and adds content beyond the stated goal. Correction: either change purpose to 'explain' and update the deck goal to include m²/dm², or remove/move the extension so the final recap only reviews taught content."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both languages use '面积要乘两次' / 'Area is multiplied twice'. This is ambiguous and can be read as multiplying the area by 2; the intended reason is that the length conversion factor 10 is applied to both dimensions, giving 10×10=100. Correction: '边长进率10，面积进率10×10=100' / 'The length factor 10 is used twice, so the area factor is 100.'"
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover is not pedagogically equivalent to Chinese: '用边长' is omitted, '再算面积' is omitted, and 'dm² 与 cm² 互化' becomes the incomplete 'Convert dm² and cm²'. Correction: 'Use side length to see why 1 dm² = 100 cm²'; 'Think side length first, then area'; 'Convert between dm² and cm².'"
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "For a grade-3 primary deck explaining why the area factor is 100, there is no 10×10 grid or area diagram. The text and 10×10 arithmetic are correct, but the two-dimensional reason is not concretely/pictorially represented as primary-stage guidance requires. Correction: add a 1 dm × 1 dm square subdivided into 10×10 cm² cells (and optionally the analogous m²/dm² grid), with labels; do not use an answer-revealing grid on the practice card."
+      }
+    ],
+    "evidence": [
+      "Page 2: 1 dm = 10 cm, so 1 dm² = (10 cm)² = 100 cm²; the deck's 10×10=100 is correct.",
+      "Page 3: 2 dm² = 2×100 cm² = 200 cm²; correct.",
+      "Page 5: 3 dm² = 3×100 cm² = 300 cm²; correct and directly follows practice card q1.",
+      "Page 6: 1 m = 10 dm, so 1 m² = 10×10 dm² = 100 dm²; mathematically correct but labelled recap and beyond the stated dm²/cm² goal.",
+      "Page 7: adjacent area-unit factor is 100, but non-adjacent m² to cm² is 100×100=10000; the English title/lead omit 'adjacent' until the block.",
+      "Page 4: practice answer is withheld; page 5 answers q1. No answer leak found.",
+      "Translation check: pages 1 and 7 contain the substantive zh/en equivalence gaps listed above; remaining arithmetic statements match."
+    ]
+  }
+}
