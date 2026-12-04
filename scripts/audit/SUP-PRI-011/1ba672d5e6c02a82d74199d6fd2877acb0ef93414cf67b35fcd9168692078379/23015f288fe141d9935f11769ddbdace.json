@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-011",
+  "fingerprint": "1ba672d5e6c02a82d74199d6fd2877acb0ef93414cf67b35fcd9168692078379",
+  "call_id": "23015f288fe141d9935f11769ddbdace",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "454c4c6295b7a03ac0164a579bf5da5b68dabb1a3b05078d0583c10351eea893",
+  "image_sha256": [],
+  "usage": {
+    "input": 50278,
+    "output": 21093,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20176,
+    "totalTokens": 71371
+  },
+  "outcome": "completed",
+  "output_sha256": "6a7ce7e6f11f945ff1e3d3aa9f5809da198c5b5a602d436a618fa9ce0d738a7b",
+  "completed_at": "2026-12-04T16:44:35.919655+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "Both decks state only r,l>0 and do not state that the cone is a right circular cone, that l is the slant height/generator, or that l>r (equivalently h>0). For a right cone the sector arc 2πr must fit within the full circle 2πl; for example r=5,l=2 gives no such cone/sector, so S=πrl is presented outside its valid geometric domain. Add the right-cone assumptions and l>r, and define l as the generator/slant height."
+      },
+      {
+        "page": 1,
+        "severity": "P0",
+        "message": "The cover title '圆锥展开成扇形' / 'Cone net: a sector' is misleading: a complete cone net is a sector plus a circular base, while only the lateral surface unfolds to a sector; page 5 also labels the sector as '展开图'/'Net'. The takeaway '曲面剪开后能铺成平面图形' / 'A curved surface can flatten into a plane shape' is overgeneralized because not every curved surface is developable. Change to '圆锥的侧面展开成扇形' / 'The cone's lateral surface unfolds to a sector', use '侧面展开图'/lateral net, and include or label the base circle if calling it a full net."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both languages say to cut along '一条斜线'/'one slant line' without specifying a generator from the apex to the base circumference. An arbitrary oblique cut on the lateral surface does not necessarily produce the intended sector. Use '沿一条母线（顶点到底面圆周的线段）剪开' / 'cut along one generator (the slant edge from the apex to the base circle)' on pages 1-2."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The lesson has no cone/lateral-net/sector figure even though the hook says 'see it flatten' and the goal is to explain the sector-cone correspondence. For primary spatial geometry, the correspondence is not observable from text alone. Add an exact right-cone diagram showing the cut generator becoming the two radii, sector radius l, arc length 2πr, and the base circle if total surface area is in scope."
+      }
+    ],
+    "evidence": [
+      "Page 3: r=2,l=5 gives sector arc 2π·2=4π cm and sector area ½·5·4π=10π cm² = πrl; h=√(5²−2²)=√21>0, so the example is a valid right cone.",
+      "Page 4/5: r=3,l=4 gives sector arc 2π·3=6π cm and sector area ½·4·6π=12π cm²; h=√(4²−3²)=√7>0, so the practice answer 12π cm² is correct.",
+      "Page 2: r,l>0 alone is insufficient for a right cone; the missing condition is l>r (h>0). The provided examples satisfy it, but the stated domain is too broad.",
+      "Page 1/2: the unfolding construction requires a cut along a generator/母线; '斜线'/'slant line' is ambiguous and can misdescribe the cut.",
+      "Page 1/5: a full cone net includes the base circle; the deck's cover title and 'net' label overstate that the lateral sector alone is the net.",
+      "The zh-CN and en cards match in page order, formulas, numerical answers, and q1/answer_to pairing; no translation-induced mathematical discrepancy was found.",
+      "No official exam alignment is claimed; the deck is labelled as a primary geometry supplement, consistent with the editorial source, apart from the missing right-cone conditions and visual."
+    ]
+  }
+}
