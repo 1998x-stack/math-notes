@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S2-C06-001",
+  "fingerprint": "67839c6ae85eb7306bd770468a57b9ede168c88425fdca8cdba3a861dac1ac71",
+  "call_id": "c025124204524595944a7bfa9605ab23",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "19df848f8630cd56b7a8b967ffda9a9a0c74083fadc7b45851296d03c4878847",
+  "image_sha256": [],
+  "usage": {
+    "input": 54369,
+    "output": 23197,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 22447,
+    "totalTokens": 77566
+  },
+  "outcome": "completed",
+  "output_sha256": "0456cfade0e06b62fc0e9b6af3f4851213f735db7f449ae81e23bcd2a28edd87",
+  "completed_at": "2026-12-04T04:24:37.406258+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both languages define the rectangle as '4 sides, 4 right angles' while separately defining a square as '4 equal sides, 4 right angles.' A square also satisfies the stated rectangle description, and page 5 later uses unequal length/width to justify the rectangle answer, but this distinguishing feature is not introduced on the concept page. Correction: add the side-length distinction to the rectangle description (e.g., opposite sides equal / two long sides and two short sides, not all four equal), or explicitly state before the practice that the pictured rectangle has unequal adjacent sides."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The practice hint '先数一数有几条边' / 'Count the sides first' only checks side count. A square also has 4 sides, so this hint does not guide the learner to the right-angle and unequal-length/width check required by the page 5 answer. Correction: change the hint to 'check the corners and compare the sides' / 'look at the angles and compare length and width' without revealing the answer."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English takeaway 'Check sides and corners first' omits the Chinese takeaway's second step '再认形状' ('then identify/name the shape'). Correction: translate as 'Check sides and corners, then name the shape.'"
+      }
+    ],
+    "evidence": [
+      "Page 1 coordinate check: rectangle R1(1,4.2), R2(5,4.2), R3(5,5.4), R4(1,5.4) has side lengths 4 and 1.2 with four right angles; square S1(7,4.2), S2(8.4,4.2), S3(8.4,5.6), S4(7,5.6) has side length 1.4 with four right angles; triangle T1(1.5,1), T2(4,1), T3(2.75,2.8) is nondegenerate; circle center (7.8,1.9), radius 1.1.",
+      "Page 3 check: tracing one face of a cube gives a square; the claim is mathematically correct and matches both languages.",
+      "Pages 4-5 check: practice rectangle A(1,1), B(5,1), C(5,3), D(1,3) has AB=4, BC=2, CD=4, DA=2 and all four angles are 90°, so 'rectangle' is correct and the face is not a square.",
+      "Page 6 check: '课本封面常是长方形' / 'Book cover: often a rectangle' and '钟面常是圆' / 'Clock face: often a circle' are appropriately hedged and not presented as universal claims.",
+      "Bilingual comparison: pages 1, 3, 4, 5, 6 preserve the same mathematical claims and teaching sequence; page 2 English takeaway omits the final naming step.",
+      "Pedagogy check: the only independent practice/feedback item is the rectangle on pages 4-5; the other three shapes are presented and used in the action page, but the rectangle-vs-square distinction is not fully prepared by the page 2 definition or the page 4 hint."
+    ]
+  }
+}
