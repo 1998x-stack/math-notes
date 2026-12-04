@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G08-S1-C19-001",
+  "fingerprint": "26e8f4ef5e19e544c068e97b47cff85e05978814e7ce96e05272c9902ce8034f",
+  "call_id": "9b9449a0d22a4bc0a717cb2446952a17",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "186a9f0e2f484b20e58793d938d1c4b847628300172fabf30cfd50b5bdea56ee",
+  "image_sha256": [],
+  "usage": {
+    "input": 50421,
+    "output": 18871,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18258,
+    "totalTokens": 69292
+  },
+  "outcome": "completed",
+  "output_sha256": "51f31a691d4b806b18b4ca533c51f2c9181d9a2a27cc0dfd4aab25ccde18a270",
+  "completed_at": "2026-12-04T19:29:16.264161+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Cover takeaway is inconsistent across languages and with page 2: zh-CN says '先找条件，再写结论。' while en says 'Find the condition, then the conclusion.' and page 2 zh-CN says '先找条件，再找结论。' Change the zh-CN cover to '先找条件，再找结论。' (or align all three) so the stated objective is identifying the conclusion, not writing it."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The page-4 practice task asks for a reason after each step, but the page-5 model answer only labels SAS; it does not explicitly justify AB=AC (given), ∠BAD=∠CAD (angle-bisector definition), AD=AD (common side), or BD=CD (corresponding sides of congruent triangles). Add these parenthetical reasons on page 5 and model the same per-step justification on page 3."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The proof-writing checklist says every step needs a given, definition or theorem, omitting basic facts/axioms. The worked proof uses SAS, which is a basic fact/axiom in many grade-8 curricula, and the source description explicitly includes 公理. Add '基本事实/公理' (or 'axiom/basic fact') to the checklist so the justification categories match the proof and source scope."
+      }
+    ],
+    "evidence": [
+      "Page 2: '2+3=5' is a true proposition; 'x>1' is an open sentence and is not a proposition until x is fixed. Definition and examples are mathematically consistent.",
+      "Page 3: In △ABC with AB=AC and AD bisecting ∠BAC meeting BC at D, AB=AC, ∠BAD=∠CAD, AD=AD, so △ABD≌△ACD by SAS; corresponding angles give ∠ABD=∠ACD, and D∈BC gives ∠B=∠C. The proof is mathematically valid.",
+      "Page 5: The same congruence gives BD=CD as corresponding sides. The mathematical answer is correct.",
+      "Page 4 vs page 5: The task demands a reason after each step, but the answer proof only explicitly labels SAS; the given/common-side/corresponding-sides reasons are implicit. This is a pedagogical inconsistency.",
+      "Page 1 vs page 2: zh-CN cover says '写结论' while zh-CN page 2 says '找结论'; en cover says 'the conclusion'. This is a bilingual and internal consistency defect.",
+      "Page 6: The checklist omits basic facts/axioms even though the proof uses SAS and the source description lists 公理 among proof bases."
+    ]
+  }
+}
