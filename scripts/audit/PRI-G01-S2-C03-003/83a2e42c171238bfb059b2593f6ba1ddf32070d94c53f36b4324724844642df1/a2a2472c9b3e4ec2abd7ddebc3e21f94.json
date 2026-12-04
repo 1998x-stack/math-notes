@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S2-C03-003",
+  "fingerprint": "83a2e42c171238bfb059b2593f6ba1ddf32070d94c53f36b4324724844642df1",
+  "call_id": "a2a2472c9b3e4ec2abd7ddebc3e21f94",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "1b1118d5146f264a113e44bb987379333f0d40f3e64c3981d9905800364b4f4a",
+  "image_sha256": [],
+  "usage": {
+    "input": 24999,
+    "output": 7196,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 6797,
+    "totalTokens": 32195
+  },
+  "outcome": "completed",
+  "output_sha256": "92ca4b7aafe34db041fbad071ad7fc6eb98ec9949590be479a8ae52e281d3553",
+  "completed_at": "2026-12-04T01:35:18.071231+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level: neither language includes an analog clock diagram. The goal says to read half past from the hands, but cards 1–3 only assert hand positions in prose and card 4 asks for a time without showing a clock face. Add an exact clock face for 8:30 (minute hand at 6; hour hand halfway between 8 and 9) and a separate practice clock for 3:30 (minute hand at 6; hour hand halfway between 3 and 4; do not print 3:30 on the practice page)."
+      }
+    ],
+    "evidence": [
+      "Page 1–3 zh-CN: minute hand at 6 means 30 minutes; hour hand between 8 and 9, exactly halfway for 8:30, so '8时半' and 8:30 are correct.",
+      "Page 4–5 zh-CN: minute hand at 6 and hour hand between 3 and 4 gives 3:30; '取3' is correct because the hour hand has passed 3 but not reached 4.",
+      "English pages 1–5 use the same times and reasoning: 8:30/half past 8 and 3:30/half past 3; 'halfway between' matches '正中间' on page 3, and 'passed 3 but not reached 4' matches the Chinese answer rationale.",
+      "Both decks keep the same five-card sequence, worked example, independent practice, immediate answer page, question_id/answer_to pairing, primary stage and no invented exam provenance.",
+      "No clock figure or rendered clock asset is present in the supplied deck JSON; the practice relies on prose alone."
+    ]
+  }
+}
