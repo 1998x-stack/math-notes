@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G03-S1-C04-002
 
-Three-digit division: qualify the trailing zero rule, distinguish combining the first two digits when the first is too small from regrouping a remainder, and state that the divisor is nonzero. Existing 480/4 and 560/4 calculations are correct.
+Distinguish internal and trailing quotient zeros, leading zeros, and the regrouped partial dividend; 408÷4=102, 128÷4=32.
 
 Edition: zh-CN/xiaohongshu
 
-- Content SHA-256: c60e582ae21a33b0c8907c97545063021d069fe78335382c133c2c284ca948ce
-- HTML SHA-256: f96dbeb73137441f589b5316344c62d6dd712b431dcfc5e6cb44a78eb0443747
-- PNG manifest SHA-256: 133ebe9ac813b6dcdc1f36a65dc7914d8c460d19631f9f46893b588021706664
-- Prior review SHA-256: de74a568e925dfaddff8d372fc752ff95f080064f5684cd7374889092885d522 (historical only; available in Git)
+- Content SHA-256: 724e6c48c96d5606e3f9d5c7f93f34432bd67c4096d37bc542cf7234602bc5b3
+- HTML SHA-256: f4b720f14699387c6e47000050f023ebe11edefcd0b77552d9f96ce0249b452e
+- PNG manifest SHA-256: a8b67d80838f5cd80af102b217fa0ef0dc2ab3f727e3e94f0626cd8c65725b86
+- Prior review SHA-256: 04ed9f1f84abd5b316f382c850a27c39e71b600a8fd4a3af1242297f25383e2c (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.

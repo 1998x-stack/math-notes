@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G03-S1-C02-001
 
-Replace ambiguous 'tens digit' and 'hundreds digit' generalizations with counts of tens/hundreds. The examples 20×3=60, 200×3=600, 30×4=120 are correct.
+Add a regrouping example 400×3=1200; twelve hundreds make one thousand and two hundreds.
 
 Edition: en/xiaohongshu
 
-- Content SHA-256: b1aae5047a37ce20f8f77c239a77b75946fc855e62804266d63e13afa4167045
-- HTML SHA-256: 5ab7a0666ad26041a01ec441ff04f41753cd640b41fa58f3891236196d23f43e
-- PNG manifest SHA-256: 77811da21af333e6e2b5e5b6ebf40ab9fc79c3669201074592fff5ec77affea4
-- Prior review SHA-256: a695c6ff964b41ff2b3d08d6dd1466542a4d1c92b06aef99680e5fb97408c74c (historical only; available in Git)
+- Content SHA-256: 50da692b137729705793da29bcd2662762dc2107581801d48a4d899de640d819
+- HTML SHA-256: 6d98c55092148f0452a36bf53ed9c210f32bcc36740de5ad026e6ec10bca4ee7
+- PNG manifest SHA-256: ab02f19902ffe50f82e93b88e226623f5d55bd43875c2d1f7c82521fc4594e75
+- Prior review SHA-256: e31b4f422970bc1aa96c24283855cf01364de72da5720a4dbce052cbb60e0e4b (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.

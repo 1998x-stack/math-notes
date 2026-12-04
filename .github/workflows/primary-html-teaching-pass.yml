@@ -1,0 +1,54 @@
+name: Primary HTML teaching pass
+on:
+  push:
+    branches: [review/primary-html-teaching-pass-2026-12-04]
+    paths:
+      - tools/revise_primary_html_teaching.py
+      - .github/workflows/primary-html-teaching-pass.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: primary-html-teaching-pass
+  cancel-in-progress: false
+jobs:
+  regenerate:
+    if: github.ref == 'refs/heads/review/primary-html-teaching-pass-2026-12-04'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install rendering dependencies
+        run: |
+          python -m pip install -r scripts/requirements.txt -r .pi/skills/math-note-design/requirements.txt
+          python -m playwright install --with-deps chromium
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk
+      - name: Preflight all six topics (structure, schema and bilingual parity)
+        run: python tools/revise_primary_html_teaching.py --preflight-all
+      - name: Regenerate all six editions of each topic
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for id in PRI-G03-S1-C02-001 PRI-G03-S1-C02-003 PRI-G03-S1-C03-001 PRI-G03-S1-C04-001 PRI-G03-S1-C04-002 PRI-G02-S2-C06-002; do
+            dir=$(find notes/primary -mindepth 3 -maxdepth 3 -type d -name "$id")
+            test -n "$dir"
+            python tools/revise_primary_html_teaching.py --topic "$id" --apply
+            git add -- "$dir"
+            git commit -m "notes($id): improve teaching diagrams and boundary examples"
+          done
+      - name: Validate library and browser
+        run: |
+          python tools/catalog.py
+          python tools/validate_schema.py
+          python tools/build_site.py
+          python -m unittest discover -s tests -v
+          python tests/browser_smoke.py
+          python tests/edition_matrix_smoke.py
+      - name: Publish candidate assets to review branch only
+        run: git push origin HEAD:refs/heads/review/primary-html-teaching-pass-2026-12-04
