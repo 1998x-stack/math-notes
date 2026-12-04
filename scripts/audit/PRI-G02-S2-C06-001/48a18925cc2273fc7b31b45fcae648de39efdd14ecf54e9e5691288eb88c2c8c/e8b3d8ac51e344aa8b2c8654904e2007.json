@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S2-C06-001",
+  "fingerprint": "48a18925cc2273fc7b31b45fcae648de39efdd14ecf54e9e5691288eb88c2c8c",
+  "call_id": "e8b3d8ac51e344aa8b2c8654904e2007",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "8d6c8661f995da1ccf0eeecdcd19072c3ea1fa6930fbf3f5981bf6f9f041cd96",
+  "image_sha256": [],
+  "usage": {
+    "input": 52240,
+    "output": 10313,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9889,
+    "totalTokens": 62553
+  },
+  "outcome": "completed",
+  "output_sha256": "549b3d98c894757005c257a64aea265566628bfddb4a4e378811b48876971d9e",
+  "completed_at": "2026-12-04T06:47:46.443525+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "English recap says 'rectangle: 2' without the Chinese qualifier '长和宽不一样'. Since a square is a rectangle and has 4 lines of symmetry, this is a false/ambiguous general claim. Change to 'non-square rectangle: 2' or 'rectangle with unequal sides: 2'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English caption 'A square folded on a vertical line' omits the Chinese result '左右重合' and is grammatically imprecise; change to 'A square folded along the vertical line; the left and right halves match.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: square with vertices (-1,-1),(1,-1),(1,1),(-1,1); vertical line x=0 is a symmetry axis because reflection (x,y)->(-x,y) preserves the square.",
+      "Page 3: square axes are x=0, y=0, y=x, y=-x; four axes, so '正方形有4条对称轴' and 'A square has 4 lines of symmetry' are correct.",
+      "Pages 4-5: rectangle [0,3]×[0,2] has exactly the axes x=1.5 and y=1; reflection in either diagonal does not preserve the 3:2 rectangle, so two axes is correct.",
+      "Page 6: zh-CN text '长和宽不一样的长方形2条' is correct; en 'rectangle: 2' is not equivalent because a square is a rectangle with 4 axes.",
+      "Page 4 practice does not reveal the answer; page 5 answer follows via answer_to q1 and shows both correct axes.",
+      "Page 2 zh-CN caption states '左右重合'; en caption omits that matching result."
+    ]
+  }
+}
