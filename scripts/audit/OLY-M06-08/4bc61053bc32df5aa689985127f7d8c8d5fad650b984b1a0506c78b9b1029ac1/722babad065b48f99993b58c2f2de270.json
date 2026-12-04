@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M06-08",
+  "fingerprint": "4bc61053bc32df5aa689985127f7d8c8d5fad650b984b1a0506c78b9b1029ac1",
+  "call_id": "722babad065b48f99993b58c2f2de270",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "31700a99115f4d74c2cb4b8a1517aac6a0169fc087e46be9d4e0819930562c29",
+  "image_sha256": [],
+  "usage": {
+    "input": 50555,
+    "output": 20513,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20002,
+    "totalTokens": 71068
+  },
+  "outcome": "completed",
+  "output_sha256": "9457b3d2db66cf77688a4add25000c91a079d5d6de9f29a22926aaff947300bd",
+  "completed_at": "2026-12-04T15:07:12.462491+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The lead '合并每段时间和路程' / 'Combine time and distance' suggests adding time to distance, which is dimensionally invalid. Revise to '分别合计每段时间与每段路程' / 'Add the times and add the distances separately' so the two totals are clearly kept separate."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The English practice says 'Stop 1 h after arriving. Find average speed.' It omits the duration marker 'for' and the Chinese '全程' scope, so it can be read as a stop occurring one hour after arrival and as average speed of only the moving parts. Revise to 'Stop for 1 h after arriving. Find the average speed for the whole journey.'"
+      }
+    ],
+    "evidence": [
+      "Page 3 (zh-CN/en): independently recomputed 4 km at 4 km/h = 1 h, 2 km at 2 km/h = 1 h, stop = 1 h; total distance 6 km, total time 3 h, average speed 6 ÷ 3 = 2 km/h. The arithmetic mean of the two moving speeds would be 3 km/h, so the total-distance/total-time method is necessary and correct.",
+      "Pages 4–5: practice gives 8 km at 8 km/h and 4 km at 4 km/h plus a 1 h stop; 8 ÷ 8 = 1 h, 4 ÷ 4 = 1 h, total time = 3 h, total distance = 12 km, average speed = 12 ÷ 3 = 4 km/h. Page 4 has question_id q1 and page 5 has answer_to q1; the answer is not shown on page 4.",
+      "Pages 2 and 6: the formula and recap consistently state average speed = total distance ÷ total time and explicitly include stop time; all worked examples have positive total time, so no division-by-zero instance occurs.",
+      "Translation alignment: card order, given quantities, units, arithmetic operations, and practice-answer adjacency match across zh-CN and en. The two issues above are wording/scope defects, not calculation errors; no P0 mathematical error was found."
+    ]
+  }
+}
