@@ -1,10 +1,10 @@
-"""One topic, six editions, bounded bilingual generate/render/review/repair loop."""
+"""One topic: validate, review math, then render six editions; bounded repair loop."""
 import json, re, shutil, subprocess, sys
 from pathlib import Path
 from .core import (ROOT,HERE,STATE,SKILL,Blocked,ContentFailure,InfraFailure,read,sha,atomic_json,
                    guard_dest,inventory,promote_bundle,assert_current,edition_packets,digest)
 from .queue_db import update
-from .bundle import derive, validate_bundle
+from .bundle import derive, validate_bundle, resolve_generation
 
 class RenderFailure(ValueError):
     def __init__(self,message,details=None):
@@ -78,6 +78,21 @@ def validate_deck(deck,packet):
     for k,v in packet["routing"].items():
         if deck.get(k)!=v: raise ValueError("explicit routing mismatch: "+k)
     return deck
+
+def communication_preflight(bundle, work, c):
+    """Check both language decks without building HTML or exporting any PNG."""
+    for language in ("zh-CN", "en"):
+        source = work / "preflight" / (language + ".json")
+        atomic_json(source, bundle[language])
+        try:
+            run_tool([sys.executable, str(SKILL/"scripts"/"communication.py"), str(source)],
+                     c["render_timeout"])
+        except RenderFailure as e:
+            feedback = feedback_from_exception(e, language)
+            feedback["gate"] = "communication"
+            return feedback
+    return None
+
 
 def check_assets(out):
     from PIL import Image
@@ -259,40 +274,62 @@ def execute(conn,packet,c,pi):
         if candidate is None:
             update(conn,key,"REPAIRING" if state["round"] else "GENERATING")
             try:
-                candidate=pi.call("generate",{"task":packet,"previous":state.get("previous"),
+                response=pi.call("generate",{"task":packet,"previous":state.get("previous"),
                                               "feedback":state.get("feedback"),"repair_round":state["round"]},work/"logs")
+                if isinstance(response,dict) and "blocked" in response: raise Blocked(str(response["blocked"])[:2000])
+                try:
+                    candidate=resolve_generation(response,state.get("previous"),state.get("feedback"))
+                except ValueError as e:
+                    state={"round":state["round"]+1,"candidate":None,"previous":state.get("previous"),
+                           "feedback":{"gate":"patch","error":str(e)[:2000],"require_full_bundle":True}}
+                    atomic_json(cp,state)
+                    continue
             except ContentFailure as e:
                 # Length/malformed content belongs in the bounded repair loop, not infra retry.
                 state={"round":state["round"]+1,"candidate":None,"previous":state.get("previous"),
                        "feedback":feedback_from_exception(e)}
                 atomic_json(cp,state)
                 continue
-            if "blocked" in candidate: raise Blocked(str(candidate["blocked"])[:2000])
             state["candidate"]=candidate; atomic_json(cp,state)
-        update(conn,key,"RENDERING")
+        # Cheap deterministic gates on the two source decks, before model review.
         active="bilingual"
         try:
-            decks=derive(candidate,packet)
-            # Verify all six real PNG decks before any final review or repository write.
-            page_map={}
-            for e in editions:
-                active=e["variant"]
-                page_map[active]=render_cached(decks[active],e,ready/active,c,work)
-            active="cross-platform HTML"
-            check_platform_bodies(packet,ready,decks)
+            validate_bundle(candidate,packet)
+            feedback=communication_preflight(candidate,work,c)
         except (ValueError,KeyError,TypeError) as e:
             feedback=feedback_from_exception(e,active)
         except Exception as e:
             import jsonschema
             if isinstance(e,jsonschema.ValidationError): feedback=feedback_from_exception(e,active)
             else: raise
-        else:
+
+        if feedback is None:
             update(conn,key,"REVIEWING")
             math=bounded_content(lambda:math_review(pi,packet,candidate,work))
             atomic_json(work/"math-review.json",math)
             if math["verdict"]=="blocked": raise Blocked("bilingual math reviewer blocked; see review JSON")
             if math["verdict"]=="needs_fix": feedback={"gate":"math","review":math}
+
+        # A rejected or blocked math candidate must never enter the six-edition renderer.
+        if feedback is None:
+            update(conn,key,"RENDERING")
+            active="bilingual"
+            try:
+                decks=derive(candidate,packet)
+                page_map={}
+                for e in editions:
+                    active=e["variant"]
+                    page_map[active]=render_cached(decks[active],e,ready/active,c,work)
+                active="cross-platform HTML"
+                check_platform_bodies(packet,ready,decks)
+            except (ValueError,KeyError,TypeError) as e:
+                feedback=feedback_from_exception(e,active)
+            except Exception as e:
+                import jsonschema
+                if isinstance(e,jsonschema.ValidationError): feedback=feedback_from_exception(e,active)
+                else: raise
             else:
+                update(conn,key,"REVIEWING")
                 visuals={}
                 feedback=None
                 ordered=[next(e["variant"] for e in editions if e["routing"]["language"]==l and e["routing"]["platform"]==p) for l in ("zh-CN","en") for p in ("xiaohongshu","douyin","wechat")]

@@ -3,7 +3,7 @@ from copy import deepcopy
 from pathlib import Path
 from unittest.mock import patch
 from scripts import core, queue_db, sync
-from scripts.bundle import derive, structural, math_signature, numeric_tokens
+from scripts.bundle import derive, structural, math_signature, numeric_tokens, resolve_generation
 from scripts.pi_runtime import parse_events
 from scripts.workflow import check_review, execute, check_platform_bodies
 
@@ -121,26 +121,92 @@ class Tests(unittest.TestCase):
             (p/"unexpected").unlink();(p/"content.json").symlink_to("/etc/passwd")
             with self.assertRaises(core.Blocked): core.inventory(p)
 
+    def test_text_patch_is_bounded_and_preserves_previous(self):
+        b=sample()
+        original=deepcopy(b)
+        feedback={"gate":"communication"}
+        patch_response={"patch":[
+            {"op":"add","path":"/zh-CN/cards/0/eyebrow","value":"一年级"},
+            {"op":"add","path":"/en/cards/0/eyebrow","value":"Grade One"}]}
+        result=resolve_generation(patch_response,b,feedback)
+        self.assertEqual(b,original)
+        self.assertEqual(result["en"]["cards"][0]["eyebrow"],"Grade One")
+        self.assertEqual(len(derive(result,packet())),6)
+        for op in [
+            {"op":"replace","path":"/en/cards/0/formula","value":"wrong"},
+            {"op":"replace","path":"/en/theme","value":"academic"},
+            {"op":"remove","path":"/en/cards/0/title","value":"x"},
+            {"op":"add","path":"/en/cards/99/lead","value":"x"},
+            {"op":"add","path":"/en/cards/0/title","value":"x"},
+            {"op":"replace","path":"/en/cards/0/lead","value":"x"},
+            {"op":"replace","path":"/en/cards/0/title","value":""},
+        ]:
+            with self.subTest(op=op), self.assertRaises(ValueError):
+                resolve_generation({"patch":[op]},b,feedback)
+        for bad in [None,{"gate":"patch","require_full_bundle":True},{"gate":"output_length"}]:
+            with self.assertRaises(ValueError): resolve_generation(patch_response,b,bad)
+        with self.assertRaises(ValueError): resolve_generation({"patch":patch_response["patch"]*13},b,feedback)
+        with self.assertRaises(ValueError): resolve_generation({"patch":[patch_response["patch"][0]]*2},b,feedback)
+        self.assertEqual(b,original)
+
+    def test_math_rejection_or_block_never_renders(self):
+        for verdict in ("needs_fix","blocked"):
+            with self.subTest(verdict=verdict), tempfile.TemporaryDirectory() as d:
+                root=Path(d); c=core.config(); c.update(mode="editorial",repair_rounds=0)
+                p=core.plan(c,topic="PRI-G01-S1-C01-001")[0]
+                dests={e["variant"]:root/"dest"/e["variant"] for e in p["editions"]}
+                for x in dests.values(): x.mkdir(parents=True)
+                class RejectPi:
+                    identity={"fixture":"no API"}
+                    def call(self,role,payload,logdir,images=()):
+                        if role=="generate": return sample()
+                        if role!="review_math": raise AssertionError(role)
+                        return {"verdict":verdict,"issues":[{"page":1,"severity":"P1","message":"fixture rejection"}],
+                                "evidence":["fixture"]}
+                conn=queue_db.connect(root/"q.db"); queue_db.enqueue(conn,[p])
+                try:
+                    with patch("scripts.workflow.STATE",root/"state"), patch("scripts.workflow.guard_dest",side_effect=lambda e:dests[e["variant"]]), patch("scripts.workflow.render_cached") as renderer:
+                        with self.assertRaises(core.Blocked): execute(conn,p,c,RejectPi())
+                        renderer.assert_not_called()
+                    self.assertTrue(all(not list(x.iterdir()) for x in dests.values()))
+                    self.assertFalse(list((root/"state").rglob("seal.json")))
+                finally: conn.close()
+
     def test_full_loop_with_fake_pi_and_renderer(self):
         """No live model/Skill claims; run actual state machine against fixtures."""
         from PIL import Image
+        timeline=[]
         class FakePi:
             identity={"fixture":"fake Pi; no API"}
             def __init__(self): self.roles=[]
             def call(self,role,payload,logdir,images=()):
                 self.roles.append(role)
+                timeline.append(role)
                 if role=="generate":
+                    if self.roles.count(role)==3:
+                        self.assert_feedback(payload)
+                        return {"patch":[{"op":"replace","path":"/zh-CN/cards/0/blocks/0/text","value":"逐个数 1 和 2。"},
+                                         {"op":"replace","path":"/en/cards/0/blocks/0/text","value":"Count 1 and 2 one by one."}]}
                     b=sample()
                     if self.roles.count(role)==1:
                         b["en"]["theme"]="academic" # mismatch must repair both decks
                     return b
                 if role=="review_math":
+                    if self.roles.count(role)==1:
+                        return {"verdict":"needs_fix","checked_languages":["zh-CN","en"],"checked_pages":[1],
+                                "issues":[{"page":1,"severity":"P1","message":"clarify counting instruction"}],
+                                "evidence":["fixture first math rejection"]}
                     return {"verdict":"pass","checked_languages":["zh-CN","en"],"checked_pages":[1],
                             "issues":[],"evidence":["fixture math review"]}
                 return {"verdict":"pass","edition":payload["edition"],"seen_pages":[payload["page"]],
                         "cross_edition_consistency":"pass" if len(images)==3 else "not_applicable",
                         "issues":[],"evidence":["fixture visual review"]}
+            @staticmethod
+            def assert_feedback(payload):
+                if payload["feedback"]["gate"]!="math": raise AssertionError("expected math feedback")
         def fake_render(deck,ep,out,c):
+            timeline.append("render")
+            if timeline.count("review_math")!=2: raise AssertionError("render before math approval")
             import shutil
             if out.exists(): shutil.rmtree(out)
             (out/"png").mkdir(parents=True)
@@ -162,8 +228,10 @@ class Tests(unittest.TestCase):
             try:
                 with patch("scripts.workflow.STATE",root/"state"), patch("scripts.workflow.guard_dest",side_effect=lambda e:dests[e["variant"]]), patch("scripts.core.guard_dest",side_effect=lambda e:dests[e["variant"]]), patch("scripts.workflow.render",side_effect=fake_render):
                     self.assertEqual(execute(conn,p,c,pi),"VERIFIED")
-                    self.assertEqual(pi.roles.count("generate"),2)
-                    self.assertEqual(pi.roles.count("review_math"),1)
+                    self.assertEqual(pi.roles.count("generate"),3)
+                    self.assertEqual(pi.roles.count("review_math"),2)
+                    self.assertEqual(timeline[:5],["generate","generate","review_math","generate","review_math"])
+                    self.assertEqual(timeline.count("render"),6)
                     self.assertEqual(pi.roles.count("review_visual"),6)
                     for x in dests.values():
                         pub=core.read(x/"publication.json")

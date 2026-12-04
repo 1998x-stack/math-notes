@@ -204,8 +204,12 @@ class Pi:
             if role=="probe":
                 result_for_commit={"ok":result["ok"],"answer":result["answer"]}
             elif role=="generate":
-                from .bundle import validate_bundle
-                validate_bundle(result,task)
+                from .bundle import validate_bundle, resolve_generation
+                materialized=resolve_generation(result,payload.get("previous"),payload.get("feedback"))
+                validate_bundle(materialized,task)
+                if "patch" in result:
+                    event["result_kind"]="repair_patch"
+                    event["materialized_sha256"]=digest(materialized)
             else:
                 from .workflow import check_review
                 count=len(payload["bundle"]["zh-CN"]["cards"]) if role=="review_math" else 30

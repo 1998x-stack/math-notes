@@ -44,10 +44,28 @@ python -m scripts.cli verify --all
 ## 整体门禁
 
 1. Generator 同一次响应生成双语 bundle，共用主题、卡片数、顺序、布局、purpose、图形、block 结构、tone、role、question_id/answer_to 和数学表达。允许本地化文字及 MathML mtext，显式数字在对应字段保持相同；例如中文“一年级”对应英文 “Grade One”，不要写成 “Grade1” 而多出一个数字 token。
-2. bundle.py 逐项检查结构和 MathML 树，严格相同语言平台只改 platform。结构不一致时返回有界 JSON Pointer 诊断，含 expected/actual 值或数字 token 列表；不放松数学、数字、图形或结构相等性。脚本使用 Skill communication.py/build.py/export.py 真正导出六套 PNG。另比较同语言三平台的实际 HTML，除 footer 与 data-platform 标识外必须一致。现有 Skill 可能对中英文应用不同字体/换行；目标是同一视觉系统，而不是不同语言像素完全相同。若排版溢出，修复双语 bundle，不私自改 renderer。
-3. 独立数学 Agent 同时审核双语语义、例题/答案/定义域/边界/图形/来源，覆盖所有卡片；独立视觉 Agent（仅 `visual=agent`）对六版本每页实际 PNG + 360px 缩略图审核，每次核验 edition/page。首个版本的每页审核附加真实六版同页缩略图矩阵，要求跨版本视觉一致性确认（不额外启动 Agent）；全量视觉成本较高；缓存按输入和图片哈希复用。人工终审仍必要。本批次按既有同意使用 `visual=manual`，明确标记 MANUAL_REVIEW，禁止宣称完成视觉审核。
-4. Generator 的失败反馈是结构化的（schema path、bundle pointer/token、communication errors/missing fields、math/visual issues、output_length usage）。输出长度截断和 malformed content 进入有界修复循环，不把同一内容请求当基础设施故障重试；默认最多 8 轮修复、2 次基础设施重试。认证/权限 401/403 作为共享 runtime 致命错误立即停止领取新任务，不重复相同请求；安全消息不含 provider 原文或凭据。无法证明数学结论或需要新 SVG 时 BLOCKED；由独立维护任务修 Skill，不在生成中修改。没有无限重试。
+2. bundle.py 逐项检查结构和 MathML 树，严格相同语言平台只改 platform。结构不一致时返回有界 JSON Pointer 诊断，含 expected/actual 值或数字 token 列表；不放松数学、数字、图形或结构相等性。先用 Skill communication.py 检查两套源 deck 的教学结构，尚不渲染。现有 Skill 可能对中英文应用不同字体/换行；目标是同一视觉系统，而不是不同语言像素完全相同。若排版溢出，修复双语 bundle，不私自改 renderer。
+3. 独立数学 Agent 在六版渲染之前同时审核双语语义、例题/答案/定义域/边界/图形/来源，覆盖所有卡片；未通过则先修复，禁止渲染该候选。通过后 Python 派生六版，使用 Skill communication.py/build.py/export.py 真正导出 PNG；另比较同语言三平台 HTML（除 footer 与 data-platform 标识外必须一致）。独立视觉 Agent（仅 `visual=agent`）对六版本每页实际 PNG + 360px 缩略图审核，每次核验 edition/page。首个版本的每页审核附加真实六版同页缩略图矩阵，要求跨版本视觉一致性确认（不额外启动 Agent）；全量视觉成本较高；缓存按输入和图片哈希复用。人工终审仍必要。本批次按既有同意使用 `visual=manual`，明确标记 MANUAL_REVIEW，禁止宣称完成视觉审核。
+4. Generator 的失败反馈是结构化的（schema path、bundle pointer/token、communication errors/missing fields、math/visual issues、output_length usage）。局部文字错误允许受限 add/replace patch（最多24项，禁止删除、数组结构、公式、图形、routing 与布局修改），复杂内容仍返回完整双语 bundle。无效 patch 下一轮强制完整 bundle；任何修改后的候选必须重新完整校验及数学审核（相同内容可命中原有哈希缓存）。输出长度截断和 malformed content 进入有界修复循环，不把同一内容请求当基础设施故障重试；默认最多 8 轮修复、2 次基础设施重试。认证/权限 401/403 作为共享 runtime 致命错误立即停止领取新任务，不重复相同请求；安全消息不含 provider 原文或凭据。无法证明数学结论或需要新 SVG 时 BLOCKED；由独立维护任务修 Skill，不在生成中修改。没有无限重试。
 5. 所有六版本真实资产、审核证据、publication schema 均完成后统一 seal。六槽位在任何写入前预检；所有普通产物写完后才写六份 publication.json，逐文件独占原子创建，绝不覆盖。跨六个目录无法保证事务式同时可见；崩溃时只允许依据 seal 哈希恢复。所有 publication 状态 reviewing、review.math/visual pending，机器 VERIFIED 不等于人工出版。绝不自动发布、推送、合并或社媒上传；只在本地当前 Git 分支生成明确范围的 commits。
+
+### 数学优先 Loop
+
+```mermaid
+flowchart TD
+    A[Generate bilingual candidate] --> B[Schema and communication preflight]
+    B --> C{Math review pass?}
+    C -->|Yes| D[Derive and render six editions]
+    D --> E{Visual gate}
+    E -->|Pass or manual pending| F[Seal, promote, final commit]
+    B -->|Invalid| R[Bounded repair]
+    C -->|Needs fix| R
+    D -->|Content defect| R
+    E -->|Needs fix| R
+    R --> A
+```
+
+所有真实 Pi 调用仍分别审计提交；仅前置审核通过的候选进入六版本渲染。已有完成作品不被自动修改。更新脚本会改变未完成任务指纹，请先停止原 controller，再在原有本地 state 的同一 checkout 中运行 `run --all --sync`；同指纹任务与已完成封存继续受保护。新 checkout 缺少 seal 的已有资产不会自动复用或覆盖。
 
 ## 恢复与已有内容保护
 
