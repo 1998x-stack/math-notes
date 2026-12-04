@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-011",
+  "fingerprint": "1ba672d5e6c02a82d74199d6fd2877acb0ef93414cf67b35fcd9168692078379",
+  "call_id": "fcafd610072c4dfdb7527f7583bc93e3",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "ee92532f6eec3e974532d2278de2079c2826c1e5aeedcca5af25e3faa0d3e24d",
+  "image_sha256": [],
+  "usage": {
+    "input": 51326,
+    "output": 30446,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 29894,
+    "totalTokens": 81772
+  },
+  "outcome": "completed",
+  "output_sha256": "7befcc6211527d596acb7436052cece73ade79db671733b39ad1e06bf103d9da",
+  "completed_at": "2026-12-04T16:52:01.432723+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Both languages: the worked lateral-area result is written as 10π with no area unit, and the block gives only the sector radius and arc length. Add cm² to the final result (e.g. S_side = 10π cm²) or state it in the block; primary area answers need explicit units."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "Both languages: the practice asks for lateral and total surface area, but the answer page gives the lateral result 12π without cm²; the total title has cm², but the lateral answer remains incomplete. Add cm² to the lateral final result and preferably to the total calculation, e.g. S_side = 12π cm² and S_total = 21π cm²."
+      }
+    ],
+    "evidence": [
+      "p2: S_side = πrl and S_total = πrl + πr² are correct for a right circular cone with l>r>0; sector radius l and arc length 2πr are correctly stated.",
+      "p3: r=2, l=5 gives arc length 2πr = 4π and sector fraction 4π/(2π·5) = 2/5; the fraction-circle 2/5 matches, and sector area = ½·5·4π = 10π.",
+      "p4: lateral area = π·2·5 = 10π cm²; the page displays 10π without cm².",
+      "p5: base area = π·2² = 4π cm²; total = 10π + 4π = 14π cm²; the result block includes units and is numerically correct.",
+      "p6: practice r=3, l=4 satisfies l>r and does not reveal the answer; the requested quantities are unambiguous.",
+      "p7: lateral area = π·3·4 = 12π cm²; base area = π·3² = 9π cm²; total = 12π + 9π = 21π cm²; the title has 21π cm² but the lateral formula result lacks cm²."
+    ]
+  }
+}
