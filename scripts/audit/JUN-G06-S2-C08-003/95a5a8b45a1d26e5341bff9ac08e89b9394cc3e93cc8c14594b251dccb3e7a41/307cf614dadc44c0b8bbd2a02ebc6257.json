@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S2-C08-003",
+  "fingerprint": "95a5a8b45a1d26e5341bff9ac08e89b9394cc3e93cc8c14594b251dccb3e7a41",
+  "call_id": "307cf614dadc44c0b8bbd2a02ebc6257",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f3bb38a8fabeccd80cf53b9607c0bad1630455efdade4eb598569bfc854c9bc0",
+  "image_sha256": [],
+  "usage": {
+    "input": 50574,
+    "output": 22670,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21695,
+    "totalTokens": 73244
+  },
+  "outcome": "completed",
+  "output_sha256": "1d21b59f6490338747eef2226b1155722b7030391dd5b66fa93d5e14161f80cb",
+  "completed_at": "2026-12-04T18:21:31.001707+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "The classification assumes two distinct lines but never states it. Coincident lines are coplanar and have infinitely many common points, so they fit none of the three blocks. Add 'two distinct lines' to the goal and the classification lead."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The skew definition is incomplete: Chinese says '不共面，也不平行' and English says 'Not coplanar; never parallel', omitting the source's 'not intersecting'. Use 'not coplanar (so neither parallel nor intersecting)' in both languages."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The fixed `cube` figure has no vertex-label parameter, but pages 4-6 rely on the named vertices A-H and edges AB, BC, EF, CG, AD. The rendered diagram cannot confirm these referents. Use a labeled cube diagram or rewrite the examples without unshown labels."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English caption 'Schematic: projections are not lengths' is mathematically imprecise. It should read 'Schematic: projected lengths are not actual edge lengths', matching the Chinese '投影长度不是实际棱长'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Chinese block 'AB 与 C 定底面' is ungrammatical/ambiguous; it should be 'AB 与点 C 确定底面'. The English block 'Not coplanar: skew' omits the justification present in Chinese; add 'AB and point C determine the bottom face; G is outside it, so AB and CG are skew'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English takeaway 'Use plane, point and direction' is not equivalent to Chinese '按共面、公共点、方向判断'. It should be 'Check coplanarity, common points and direction; verify next page'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English correct block 'AD and C fix the bottom face' is nonstandard and ambiguous; 'It is not parallel' lacks the object. Use 'Line AD and point C determine the bottom face; G is outside it, so CG is not in that plane. CG is not parallel to AD'."
+      }
+    ],
+    "evidence": [
+      "Page 2: For distinct lines, the three cases are exhaustive: coplanar/no common point = parallel; coplanar/exactly one common point = intersecting; non-coplanar = skew. Coincident lines are coplanar with infinitely many common points, so the missing 'distinct' condition leaves them unclassified.",
+      "Page 4 coordinate check with A(0,0,0), B(1,0,0), C(1,1,0), D(0,1,0), E(0,0,1), F(1,0,1), G(1,1,1), H(0,1,1): AB and BC meet at B; AB and EF are parallel in plane y=0; AB and CG are non-coplanar because det[(1,0,0),(0,0,1),(1,1,0)] = -1 ≠ 0.",
+      "Pages 5-6: AD direction (0,1,0), CG direction (0,0,1), C-A=(1,1,0); scalar triple product = 1 ≠ 0, so AD and CG are non-coplanar. They do not meet because AD has x=0,z=0 and CG has x=1,y=1. Thus they are skew.",
+      "Page 3: The `cube` preset is fixed and has no vertex-label input; the text's ABCD-EFGH naming is not encoded in the figure, so pages 4-6 reference edges that the reader cannot visually identify.",
+      "Page 3 English caption: 'projections are not lengths' should be 'projected lengths are not actual edge lengths'; the Chinese already says '投影长度不是实际棱长'.",
+      "Pages 4 and 6 wording: 'AB 与 C 定底面' and 'AD and C fix the bottom face' should use 'line/point determine the plane'; the English page 4 block also omits the Chinese justification.",
+      "Page 5 English takeaway: 'Use plane, point and direction' should be 'Check coplanarity, common points and direction' to match the Chinese."
+    ]
+  }
+}
