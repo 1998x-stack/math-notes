@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse, csv, io, json, re
 from collections import defaultdict, Counter
 from pathlib import Path
+from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 TAX = json.loads((DATA / "taxonomy.json").read_text(encoding="utf-8"))
@@ -38,6 +39,23 @@ def language_slot(language):
 def variant_id(platform,language):
     require(platform in PLATFORM_SLOTS,"invalid platform")
     return {"xiaohongshu":"xhs","douyin":"douyin","wechat":"wechat"}[platform]+"-"+("zh-cn" if language_slot(language)=="zh-CN" else "en")
+def validate_source(row):
+    """Bind an imported record to its exact immutable Git blob URL."""
+    source = row.get("source", {})
+    url = source.get("url")
+    commit = source.get("commit")
+    if source.get("kind") == "editorial_syllabus_extension":
+        require(commit is None and url in SOURCE_URLS, f'{row.get("id")}: exact curriculum URL and commit=null required')
+        return
+    require(isinstance(commit, str) and re.fullmatch(r"[0-9a-f]{40}", commit), f'{row.get("id")}: source must use an immutable 40-character Git commit')
+    repo = source.get("repo")
+    path = source.get("path")
+    require(isinstance(repo, str) and re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo), f'{row.get("id")}: source repo must be a safe owner/repository pair')
+    require(isinstance(path, str) and path and not path.startswith("/") and "\\" not in path and all(part not in ("", ".", "..") for part in path.split("/")), f'{row.get("id")}: source path must be a normalized relative path')
+    expected = f"https://github.com/{repo}/blob/{commit}/{quote(path, safe='/')}"
+    require(url == expected, f'{row.get("id")}: source URL must exactly match repo, immutable commit and path')
+
+
 def load():
     rows = []
     for path in sorted((DATA / "topics").rglob("*.jsonl")):
@@ -73,8 +91,7 @@ def load():
             if source["kind"]=="editorial_syllabus_extension":
                 require(source["commit"] is None and source["url"] in SOURCE_URLS and source["state"]=="planned",f"{r['id']}: editorial source")
                 require(r["kind"] in {"supplement","a_level"} and r["grade"] is None,f"{r['id']}: do not guess grade")
-            else:
-                require(isinstance(source["commit"],str) and re.fullmatch(r"[0-9a-f]{40}", source["commit"]) and source["url"].startswith("https://github.com/"), f"{r['id']}: immutable source")
+            validate_source(r)
             rows.append(r)
     byid = {r["id"]:r for r in rows}
     require(rows and len(byid)==len(rows), "empty catalog or duplicate IDs")
