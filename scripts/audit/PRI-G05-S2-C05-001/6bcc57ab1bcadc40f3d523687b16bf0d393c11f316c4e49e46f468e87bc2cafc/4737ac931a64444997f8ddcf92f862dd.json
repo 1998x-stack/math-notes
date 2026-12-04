@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S2-C05-001",
+  "fingerprint": "6bcc57ab1bcadc40f3d523687b16bf0d393c11f316c4e49e46f468e87bc2cafc",
+  "call_id": "4737ac931a64444997f8ddcf92f862dd",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e5a36ea602677f7ab7eb79aca848f56742bad10aa377d83cdb5c428e6e4a8078",
+  "image_sha256": [],
+  "usage": {
+    "input": 50207,
+    "output": 32073,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 31481,
+    "totalTokens": 82280
+  },
+  "outcome": "completed",
+  "output_sha256": "51af363edc530d1e93509574b2840bcce4a64ebbd681c07c0f5a80f05693bd09",
+  "completed_at": "2026-12-04T13:20:27.140329+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Both decks omit the topic's required cuboid properties: opposite faces are identical and opposite edges are equal. Page 3 only compares dimensions, so the cube statement 'so all 12 edges are equal' relies on an unstated property. Add these properties to the cuboid block and state the cube case explicitly."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The worked example gives 12×4=48 but never states the result as 48 cm; the takeaway 'total edge length = edge length × 12' also omits the necessary condition that this is for a cube/all 12 edges equal. State 'for a cube, total edge length = edge length × 12; here 12×4=48 cm' in both languages."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The English page loses the explicit independent-practice instruction in Chinese ('独立试做' / '独立完成'): it says 'Practice' / 'Try it'. Restore 'Independent practice: edge length 6 cm' and a cue such as 'Work independently' or 'Try it yourself' so the English deck matches the Chinese pedagogical intent."
+      }
+    ],
+    "evidence": [
+      "Pages 2-3: cuboid counts 6 faces, 12 edges, 8 vertices are correct; cube edge equality and 'cube is a special cuboid' are correct, but opposite-face and opposite-edge equality are not stated.",
+      "Pages 4-6: 12×4=48 and 12×6=72 are numerically correct; page 6 explicitly gives 72 cm and links answer_to q-edge-sum-6 to question_id q-edge-sum-6, with no answer leakage on page 5.",
+      "Page 4: the numerical result 48 has no explicit cm unit in the formula or takeaway, and the takeaway formula is cube-specific without naming the cube condition.",
+      "Page 5: Chinese title/cue explicitly require independent work ('独立试做' / '独立完成'); English renders them as 'Practice' / 'Try it', a pedagogical translation divergence.",
+      "Apart from the issues above, pages 1-4 and 6 are materially equivalent in both languages; the selected cuboid/cube figure presets match the solids and the practice figure does not encode the answer 72."
+    ]
+  }
+}
