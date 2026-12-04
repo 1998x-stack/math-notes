@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S1-C02-002",
+  "fingerprint": "76a55ad4bf559c2a3acc9a0c073bb6457b62d043c0cf90248036c68faa335a88",
+  "call_id": "ce2f68276dfc4e1e9fcb952a0e38bc17",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b6d33361eaacbb9a9cc776b1a12dbe43073810073006e2b74e6f2e0f08246010",
+  "image_sha256": [],
+  "usage": {
+    "input": 51260,
+    "output": 20583,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20037,
+    "totalTokens": 71843
+  },
+  "outcome": "completed",
+  "output_sha256": "912856a4bc5786ff210a226abbbee8fe3153ae914c67cc8068f218944b9738d5",
+  "completed_at": "2026-12-04T17:23:13.115250+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "The page-3 takeaway is stated as a general rule but omits the necessary nonzero condition: '同乘相同数，分数值不变' / 'Multiplying top and bottom by the same number keeps the value.' If the multiplier is 0, the denominator becomes 0 and the expression is undefined. Add '非零' / 'nonzero' (or restrict the takeaway to 'multiply by 2')."
+      }
+    ],
+    "evidence": [
+      "Page 2: for b≠0 and k≠0, (a×k)/(b×k)=a/b; the stated division condition that k divides both numerator and denominator is present in both languages.",
+      "Page 3: 2/3=(2×2)/(3×2)=4/6, and 2/3=4/6=0.666...; the multiplier 2 is nonzero. The page-level condition 2≠0 is correct, but the takeaway generalizes without the nonzero condition.",
+      "Page 4: 12/18=(12÷6)/(18÷6)=2/3; 6 divides both 12 and 18, 6≠0, and gcd(2,3)=1 so 2/3 is in simplest form.",
+      "Page 5: 20÷5=4, so the missing numerator is 3×4=12; 12/20=3/5. The practice card gives 20÷5 as a hint but does not display 12, so the answer is not leaked.",
+      "Page 6: 12/20=(12÷4)/(20÷4)=3/5, confirming the check; the common-error statement is valid for a nonzero fraction and a multiplier other than 0 or 1.",
+      "Both languages match on the examples, the practice/answer pairing, and the b≠0/k≠0 assumptions; the only condition defect found is the page-3 takeaway in both languages. No figures are used, so no figure geometry needed verification.",
+      "Source/topic scope: the deck stays within grade-6 equivalent fractions, simplification, and finding an equivalent fraction; it does not invent exam provenance or claim full 通分 coverage."
+    ]
+  }
+}
