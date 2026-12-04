@@ -1,13 +1,14 @@
-# Editorial recovery: PRI-G01-S2-C03-002
+# Editorial revision: PRI-G01-S2-C03-002
 
-Source: https://github.com/1998x-stack/manim_math/blob/313f1c0b2265640651795ec4ea65b91886c6ffb3/files/grade1.json (row 24). Original teaching examples authored for this recovery.
-
-At h:00, minute angle 0; hour angle 30(h mod 12). 8:00 and 3:00 examples; 12:00 practice hands coincide. Clock alone does not indicate AM/PM.
+Original 12:00 practice shows two overlapping hands with distinct lengths; make the overlap explicit in answer, not disclose answer in practice.
 
 Edition: en/douyin
-- Content SHA-256: 2c6aa472f1407081f27c18ef4e8a528ead599b85de0ed5e24988752b7b04c85c
-- HTML SHA-256: 2a3b2da3a36cff46d76a1b01ea4a7ad67b57e805fab1826b5b0ec085b652e66b
-- PNG manifest SHA-256: 286cea94fdd25a3d817c3dfdfd01f299740f40a7ffb7e52b66c0e8fd280df2c1
-- Schema, communication, deterministic export and manifest: PASS.
-- Independent Pi math review: NOT_RUN. Human visual review: NOT_RUN.
-- Both publication reviews remain pending. Local queue and seals were not changed.
+
+- Content SHA-256: 0f954d102d569018cccb23e1bc670d51329c00243491eca8126a7bb3a82dd38f
+- HTML SHA-256: 4422af7003b352e2f19f0df119b028cdbdee1df317fed2bc34ed2279f1d74031
+- PNG manifest SHA-256: cb159c4385b56515ca34038cb2ba7f0429e99779387984fc1ca345d82c5eba48
+- Prior review SHA-256: 01779142f973a9405f5a856c511698b14d9b0ef24d0afec40c5519e5bb2048bd (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.
