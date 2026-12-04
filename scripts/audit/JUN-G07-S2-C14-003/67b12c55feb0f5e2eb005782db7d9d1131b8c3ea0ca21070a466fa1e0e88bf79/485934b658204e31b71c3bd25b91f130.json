@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S2-C14-003",
+  "fingerprint": "67b12c55feb0f5e2eb005782db7d9d1131b8c3ea0ca21070a466fa1e0e88bf79",
+  "call_id": "485934b658204e31b71c3bd25b91f130",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a1f2ae31b9fcaea78ecf667600bd3f7f8b01df78fef19d586d5dc9ef696e4592",
+  "image_sha256": [],
+  "usage": {
+    "input": 50557,
+    "output": 14178,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13758,
+    "totalTokens": 64735
+  },
+  "outcome": "completed",
+  "output_sha256": "17dbc7cc5b5b715aaaf118dfb8a17bf922222f795fdc30c5fdf73b72d5be9f73",
+  "completed_at": "2026-12-04T19:02:20.213788+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both languages: the right-triangle corollary prints ∠A+∠B=90° without stating that ∠C=90° or that ∠A and ∠B are the two acute angles. If the right angle is at A or B, the equation is false (e.g. ∠A=90°, ∠B=30°, ∠C=60° gives 120°≠90°). Add the condition 'if ∠C=90°' or 'let ∠A and ∠B be the two acute angles' before the formula."
+      }
+    ],
+    "evidence": [
+      "Page 1: cover and goal are stage-appropriate for Grade 7 middle-school student-feed; no false provenance or exam claim.",
+      "Page 2: ∠A+∠B+∠C=180° is correct for a Euclidean triangle; the exterior-angle equality is correct. The source's additional 'greater than either non-adjacent interior angle' is a valid consequence of the equality and positivity, so its omission is not a false statement. The right-triangle formula needs the label condition noted above because A/B are used generically in the main theorem.",
+      "Page 3: 180°−50°−60°=70°, correct; 50°, 60°, 70° are positive and sum to 180°.",
+      "Pages 4-5: practice asks for the other acute angle in a right triangle with one acute 35°; answer 90°−35°=55° is correct, and question_id/answer_to match with no answer leakage on the practice page.",
+      "Both languages: page-by-page translations preserve the theorem, example, practice, and answer; mathematical symbols and numbers match. No figure inputs are present, so there is no figure-answer leakage; no visual/browser verification is claimed."
+    ]
+  }
+}
