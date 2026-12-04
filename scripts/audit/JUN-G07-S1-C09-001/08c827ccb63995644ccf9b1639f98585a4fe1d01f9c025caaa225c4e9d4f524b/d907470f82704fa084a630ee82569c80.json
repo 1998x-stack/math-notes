@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S1-C09-001",
+  "fingerprint": "08c827ccb63995644ccf9b1639f98585a4fe1d01f9c025caaa225c4e9d4f524b",
+  "call_id": "d907470f82704fa084a630ee82569c80",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f5070d93ecb53a5ffec5565166ddd3b2c7a89746d0be35f19eaead3da34e4643",
+  "image_sha256": [],
+  "usage": {
+    "input": 51397,
+    "output": 14596,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13827,
+    "totalTokens": 65993
+  },
+  "outcome": "completed",
+  "output_sha256": "2f08e38301af18a7cebdcd35be61af94eea760936bc8191616bef09d41c71453",
+  "completed_at": "2026-12-04T18:27:51.480887+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "zh-CN takeaway says '含等号的是方程', which is false: 3+2=5 contains '=' but has no unknown, so it is an equality, not an equation. The standard definition is '方程是含有未知数的等式'. The en wording 'an equation does' is weaker and not an equivalent translation. Replace both with a precise contrast, e.g. zh: '代数式不含等号；方程是含未知数的等式，等式不一定是方程' and en: 'An algebraic expression has no equals sign; an equation is an equality containing an unknown.'"
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The en cover title 'Polynomial expressions' is not equivalent to zh '代数式与整式': it omits algebraic expressions and reuses the term later used for the narrower 多项式 subtype. Align the cover with the deck title, e.g. 'Algebraic expressions and polynomials', and keep the same scope as the zh cover."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The en scope card is terminologically circular: it says 'Polynomial expressions are made of monomials and polynomials', then 'Both monomials and polynomials are polynomial expressions', then 'a monomial is a one-term polynomial'. This does not preserve the zh distinction between 整式 and 多项式 clearly. Use a consistent umbrella term such as 'integral expressions' for 整式, or rewrite the card to say 'In this course, monomial = one term; polynomial = sum of several terms; more broadly a monomial is a one-term polynomial.'"
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The stated goal includes reading coefficients, but the practice prompt only asks for type and degree; page 8 nevertheless supplies coefficient 5 for 5m²n. This misaligns independent practice and feedback. Add 'coefficient' to the practice prompt for the monomial, or remove the coefficient from the answer and adjust the goal."
+      }
+    ],
+    "evidence": [
+      "Page 2: 3+2=5 contains '=' but is not an equation under the standard grade-7 definition because it contains no unknown; therefore zh '含等号的是方程' is a false converse. The en sentence 'an equation does' is not equivalent to the zh claim.",
+      "Page 3: 3x²y has coefficient 3 and degree 2+1=3; the statement that a nonzero constant has degree 0 is correct.",
+      "Page 4: 2x²+3x−1 has terms 2x², 3x, and −1; the highest degree is 2, so the polynomial degree 2 is correct.",
+      "Page 6: 4a²b is a monomial with coefficient 4 and degree 2+1=3; correct.",
+      "Page 7/8: 5m²n is a monomial with coefficient 5 and degree 3; 2x²+3x−1 is a polynomial of degree 2; the calculations on the answer page are correct, though the practice prompt omits coefficient.",
+      "Pages 1-8: no figures or domain/endpoint dependencies are present. The source scope is grade-7 middle-school and the deck does not claim exam provenance. The blocking defect is the false equation/equality statement; the English scope terminology and practice-goal alignment also need revision."
+    ]
+  }
+}
