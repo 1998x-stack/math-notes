@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M15-01",
+  "fingerprint": "031c278f4162bd27e4c3574406483fd87038bef1627b7837dc5be50eae669097",
+  "call_id": "c52b5d8c774b4e61b6c4f453fba0e0cd",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "2cfad179748f2b4780715f090044fd4d2a70c5466052aabe93ef4236a1cc1881",
+  "image_sha256": [],
+  "usage": {
+    "input": 50106,
+    "output": 16311,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15232,
+    "totalTokens": 66417
+  },
+  "outcome": "completed",
+  "output_sha256": "a1b1ff53c1db1fba4d4202d0c101efc2609ab38c5f6dead6fbf251186baba1ba",
+  "completed_at": "2026-12-04T16:20:27.077627+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P0",
+        "message": "Both decks count squares as rectangles: 2×3 gives 18 and 2×4 gives 30. The notes never state that '长方形'/'rectangle' includes squares. For a primary Chinese audience, '长方形' is often taught as distinct from '正方形'; under that reading 2×3 gives 10 and 2×4 gives 19, not 18/30. Add an explicit assumption such as '这里的长方形包括正方形' / 'rectangles include squares', or use '矩形/rectangles' consistently."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover title 'Count by type' does not name the topic '图形计数'; it changes the hook from counting shapes to a counting method. Use 'Counting shapes' or 'Shape counting' to match the Chinese cover and deck title."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English lead 'Classify, then count without gaps' drops '不重' (no double-counting). 'Without gaps' only rules out omissions; it does not state no overlaps. Use 'without gaps or overlaps' or 'without double-counting or omissions'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The lead says 'one rule at a time', but the blocks 'Shape and size' and 'Direction and position' each combine two criteria. This contradicts the classification rule and can confuse learners. Split into shape, size, direction and position, or rewrite the lead to match the actual criteria."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English block text 'One group.' is not equivalent to '先归一类。' and is ambiguous; it can mean only one group. Replace with 'First put it into one group/category.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The Chinese lead '数轴对齐长方形' is a nonstandard typo: '数轴' is a number line, not an axis. Use '轴对齐长方形' or the more primary-friendly '边与网格线平行的长方形'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The English lead 'Axis-aligned: by height, then width.' omits the object 'rectangles'. Unlike the Chinese lead, the card does not name what is being counted. Use 'Axis-aligned rectangles: count by height, then width.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example gives only the sums '6+4+2' and '3+2+1' without showing how each term arises. For primary learners, show the products or position counts, e.g. height 1: 2×3=6, 2×2=4, 2×1=2; height 2: 1×3=3, 1×2=2, 1×1=1."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The practice uses an `area-grid` with `question:true`; that model withholds the area `2×4=8`, not the requested number of axis-aligned rectangles (30). The '?' can prompt the wrong answer. Use a plain grid/counting figure without an area question, or a dedicated rectangle-counting figure."
+      }
+    ],
+    "evidence": [
+      "Recomputed 2×3 grid: total = C(3,2)C(4,2) = 3×6 = 18; height 1 = 2×6 = 12; height 2 = 1×6 = 6. Both language decks match these counts.",
+      "Recomputed 2×4 grid: total = C(3,2)C(5,2) = 3×10 = 30; height 1 = 2×10 = 20; height 2 = 1×10 = 10. Both language decks match these counts.",
+      "If squares are excluded, 2×3 contains 6 one-by-one and 2 two-by-two squares, leaving 10 non-square rectangles; 2×4 contains 8 one-by-one and 3 two-by-two squares, leaving 19. Thus the inclusive-rectangle assumption is answer-critical and must be stated.",
+      "Practice linkage is structurally present: page 4 has question_id q1 and page 5 has answer_to q1; no answer is printed on the practice page text.",
+      "The deck has 5 cards, within the student-feed 4–7 range; theme matcha and primary stage are consistent. The source is OLY-M15-01, a primary olympiad editorial outline, and no false exam provenance is claimed.",
+      "Translation review found the listed mismatches: English cover topic, missing '不重', ambiguous 'One group.', Chinese '数轴对齐', and English lead omitting 'rectangles'. The mathematics itself is correct only under the unstated inclusive-rectangle definition."
+    ]
+  }
+}
