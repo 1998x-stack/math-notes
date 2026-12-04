@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C06-002",
+  "fingerprint": "e2f9ab72a466f081cd5af29e02257722680d59123fd30007ace668410d1fcab1",
+  "call_id": "8c8477166883433f9d040409ab3bfc21",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e78757155e3d85d67ae71fe030a3b7565730fa6ade496d8ccc822e5e202d58c0",
+  "image_sha256": [],
+  "usage": {
+    "input": 53068,
+    "output": 31944,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 30963,
+    "totalTokens": 85012
+  },
+  "outcome": "completed",
+  "output_sha256": "fddb2e049de4fddb138ac5806225706abab33b297f2ab8760729e506d486cfb7",
+  "completed_at": "2026-12-04T12:08:22.871221+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "en: 'write AB∥CD' is not equivalent to '记作 AB∥CD'. Use 'denoted AB∥CD' or 'written as AB∥CD' so the definition card is not read as an imperative exercise."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "zh-CN and en: the perpendicular definition omits the source clause '其中一条直线是另一条直线的垂线' / 'one line is the perpendicular to the other'. The card defines mutual perpendicularity and the foot but not the title term '垂线'. Add the omitted clause. In English also use 'foot of the perpendicular' rather than the ambiguous 'the foot' (cover page 1 uses 'the foot' too)."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "en: 'Find EF and CD's relation' is not idiomatic and is not equivalent to '判断 EF 与 CD 的关系'. Use 'Find the relationship between EF and CD'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "zh-CN and en: the takeaway '垂直于平行线中的一条，就垂直于另一条' / 'Perpendicular to one parallel line means perpendicular to the other' omits the necessary condition '在同一平面内' / 'in one plane'. Add it. English 'makes 90° with' should be 'makes a 90° angle with'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "en: 'find the relation of c and b' is awkward; use 'find the relationship between c and b'."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "zh-CN and en: the answer lead and takeaway state the perpendicular-transfer rule without '在同一平面内' / 'in one plane'. Add the condition. English 'c makes 90° with a' should be 'c makes a 90° angle with a' or 'c is perpendicular to a'."
+      }
+    ],
+    "evidence": [
+      "Page 1: the cover hook asks whether two coplanar lines meet; the takeaway correctly defines parallel lines as coplanar non-intersecting lines.",
+      "Page 2: A(-3,1), B(3,1), C(-3,-1), D(3,-1) give AB: y=1 and CD: y=-1, both horizontal; AB∥CD is exact and the parallel constraint matches the figure.",
+      "Page 3: AB from (-3,0) to (3,0) has direction (1,0); CD from (0,-1.5) to (0,1.5) has direction (0,1); intersection O=(0,0); dot product 0, so the right angle and AB⊥CD are correct.",
+      "Page 4: EF is x=0 between y=-1.7 and 1.7; AB is y=1; intersection O1=(0,1); EF⊥AB at O1. CD is y=-1; EF meets CD at (0,-1) at 90°, so EF⊥CD is correct in the plane.",
+      "Page 5: given AB∥CD and EF⊥AB in one plane, EF is a common perpendicular to both parallel lines; EF⊥CD is mathematically correct, though the takeaway omits the coplanarity condition.",
+      "Page 6: given a∥b and c⊥a in one plane, c cannot be parallel to b, so c meets b; the angle is 90°, hence c⊥b. The practice page withholds the answer.",
+      "Page 7: the answer c⊥b matches page 6 and is correct; the formula c⊥b is correct. The rule statement still omits the coplanarity condition.",
+      "Bilingual comparison: MathML AB∥CD, AB⊥CD and all figure coordinates/constraints are identical across languages; the identified defects are definitional, terminological, and phrasing issues rather than different mathematical results."
+    ]
+  }
+}
