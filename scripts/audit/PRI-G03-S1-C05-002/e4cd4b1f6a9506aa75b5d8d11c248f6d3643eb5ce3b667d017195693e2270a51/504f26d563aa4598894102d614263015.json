@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G03-S1-C05-002",
+  "fingerprint": "e4cd4b1f6a9506aa75b5d8d11c248f6d3643eb5ce3b667d017195693e2270a51",
+  "call_id": "504f26d563aa4598894102d614263015",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e2adf3fb3e0cc0f0e6bf144d33a6a3e06cf8cc37f73eba37cde0d3048eb60e8f",
+  "image_sha256": [],
+  "usage": {
+    "input": 50677,
+    "output": 9451,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9000,
+    "totalTokens": 60128
+  },
+  "outcome": "completed",
+  "output_sha256": "24a1afd5245df2d2a4c1be61c34612ddce32960d958d6f775ea7a1f1770b71d3",
+  "completed_at": "2026-12-04T08:04:02.439398+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The topic source explicitly includes the inverse application (given perimeter and length/width, find the other), but both decks only cover the forward formula. Add a worked inverse example and/or inverse practice with feedback, or explicitly narrow the source scope before publication."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Pages 2–3 introduce a, b and C without defining them and without a labeled rectangle. For Grade 3, either define a=length, b=width, C=perimeter next to the formula and add an exact labeled rectangle, or use the word formula (length+width)×2."
+      },
+      {
+        "page": 5,
+        "severity": "P0",
+        "message": "The practice prompt gives only 7 and 3 with no unit, but page 6 answers '20 cm'. Add '7 cm and 3 cm' to the prompt in both language versions or change the answer to a unit-neutral '20 (units)'; do not assert cm without it being given."
+      }
+    ],
+    "evidence": [
+      "Page 2: a+b+a+b = 2a+2b = 2(a+b); the algebra is correct, but a and b are not defined.",
+      "Page 3: C=2(a+b) is algebraically equivalent; C is not defined in either language.",
+      "Page 4: 6+4=10; 10×2=20; with 6 cm and 4 cm the perimeter is 20 cm in both languages.",
+      "Pages 5–6: 7+3=10; 10×2=20; page 5 omits the unit while page 6 states 20 cm in both languages.",
+      "Page-by-page comparison: both languages use identical formulas and the same example/practice numbers; the English text does not change the mathematics.",
+      "Source scope: source description includes the inverse problem (已知周长和长或宽，求宽或长); neither deck contains it."
+    ]
+  }
+}
