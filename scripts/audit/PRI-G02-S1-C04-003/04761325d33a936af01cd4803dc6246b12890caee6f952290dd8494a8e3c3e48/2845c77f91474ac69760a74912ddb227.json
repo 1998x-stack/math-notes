@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S1-C04-003",
+  "fingerprint": "04761325d33a936af01cd4803dc6246b12890caee6f952290dd8494a8e3c3e48",
+  "call_id": "2845c77f91474ac69760a74912ddb227",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d2e4f100cd05668a038c6c3f29e4e3057e43f3f080981064c403d4f106050477",
+  "image_sha256": [],
+  "usage": {
+    "input": 52954,
+    "output": 17844,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17157,
+    "totalTokens": 70798
+  },
+  "outcome": "completed",
+  "output_sha256": "d149e20bb19decd1529d06b1bc7b5ea45f7fc00ed6ac591d90dcae2e8a7a961d",
+  "completed_at": "2026-12-04T05:27:39.045030+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English page 3 loses the right-angle reference: the lead says 'Match one side to a right angle' rather than 'with one side of the right angle', and the caption 'The other side falls inside.' omits the object. Revise to 'Match one side with one side of the right angle' and 'The other side falls inside the right angle.'"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English answer caption 'The other side falls outside, so it is obtuse.' omits what the side is outside of. Revise to 'The other side falls outside the right angle, so it is obtuse.' to match the Chinese and avoid ambiguity for primary readers."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English takeaway 'Find the vertex, then compare.' omits the comparison object. Revise to 'Find the vertex, then compare with a right angle.' so it is self-contained and equivalent to the Chinese '先找顶点，再比直角。'"
+      }
+    ],
+    "evidence": [
+      "Page 2: O=(2,1), A=(6,1), C=(2,5); OA=(4,0), OC=(0,4), dot product 0, so the marked angle is 90° and the right-angle benchmark is correct.",
+      "Page 3: O=(2,1), A=(6,1), B=(5,4); OB=(3,3), so the angle between OA and OB is 45°, less than 90° and inside the marked right angle; the acute example is mathematically correct.",
+      "Page 4: O=(4,1), A=(8,1), B=(1,4); OB=(-3,3). With OA=(4,0), cos(angle AOB)=-12/(4*3√2)=-1/√2, so the angle is 135° > 90°; the practice figure does not print 'obtuse' before the answer page.",
+      "Page 5: O=(4,1), A=(8,1), C=(4,5), B=(1,4); OC=(0,4) is perpendicular to OA, giving a 90° benchmark, while OB is at 135° from OA, outside the 0°–90° right-angle wedge; the answer 'obtuse' is correct.",
+      "Source scope: the deck uses the right angle as the standard and avoids unsupported degree notation, consistent with the grade-2 topic description; no prerequisite claims are made.",
+      "Pedagogical check: the practice asks for the comparison step and the next page completes the classification, which is a coherent scaffold; however, the English takeaway and captions above are not sentence-level equivalent to the Chinese."
+    ]
+  }
+}
