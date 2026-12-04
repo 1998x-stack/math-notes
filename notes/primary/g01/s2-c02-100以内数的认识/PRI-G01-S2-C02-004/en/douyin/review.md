@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G01-S2-C02-004
 
-Two-digit comparison only: compare tens then ones; 100 is outside two-digit scope; equal numbers require =.
+Original card 02 shows correctly aligned digits. Make the range 10–99 explicit in the goal, distinguishing 100 from two-digit numbers.
 
 Edition: en/douyin
 
-- Content SHA-256: 014d29708877ed2fd7c775578575c55d86727853f7110a51cde9ff4d1f68c6c6
-- HTML SHA-256: 73aa2f4f6f485b6d5982003447c529c35933b1add786a473a3c4830a276fbf6e
-- PNG manifest SHA-256: 82ea74f1f39db8b3b43cd60e358ae624f14023af333a13607ec42420741ccd66
-- Prior review SHA-256: 03849efeabb9edb6b6cbbfaf8e7a1e1f720ae8748c69ce815fef81cdfe602fa6 (historical only; available in Git)
+- Content SHA-256: c0358ea7b1f7717d91fed825788a28f67998adace2b16497fd680ac683a15b7a
+- HTML SHA-256: 9f1a368c994eff2b702d01359724723d1da62e0e1f85885c396452f53ecd5694
+- PNG manifest SHA-256: 8c6739e3c47cb20f61fa8e9ff922bc2cc9e1f925ad81aa47b367d5ba7455a9ac
+- Prior review SHA-256: dc3645b10e3778f9e88d55d20c651d1f2078227a91052ed25b1de608f4fc6cb7 (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
