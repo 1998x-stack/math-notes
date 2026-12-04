@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C02-002",
+  "fingerprint": "7ce7f05da13fa2d3096d55881de2b9e91ed2932d45fa6ecbe1b47593b9708823",
+  "call_id": "244397e186cf4217ab4ef260f94cb9f0",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e2f046dcf52abd45a360b6753a0d8ac6fbfc94ccd4569ef34e31f1d87a8131a4",
+  "image_sha256": [],
+  "usage": {
+    "input": 50177,
+    "output": 25274,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 24715,
+    "totalTokens": 75451
+  },
+  "outcome": "completed",
+  "output_sha256": "669aa44caa5ce272265bf0ffca58193d8fbbade98403250a4e4f21089cec223d",
+  "completed_at": "2026-12-04T11:35:13.002574+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The zero-reading rule is stated as '其他位置连续零读一个' / 'other zero runs are read once'. This omits the single non-terminal zero case required by the source rule ('有一个0或连续几个0'). Page 6 repeats the same reason, but its answer '四百零五万零六百' reads a single zero before 五 and a single zero before 六百, so the stated rule does not justify the answer. Revise both languages to '其他位置有一个0或连续几个0，都只读一个零' / 'other zeros, whether single or consecutive, are read once'."
+      }
+    ],
+    "evidence": [
+      "Page 3: 3005000 grouped as 300|5000; 300万 -> 三百万, 5000 -> 五千, giving 三百万五千. English pinyin sān bǎi wàn wǔ qiān and gloss 'three million five thousand' match.",
+      "Page 4: 2|0008|0009 = 200,080,009; 2亿 -> 二亿, 0008万 -> 零八万, 0009 -> 零九, giving 二亿零八万零九. English pinyin èr yì líng bā wàn líng jiǔ and gloss 'two hundred million, eighty thousand and nine' match; the zero runs in this example are consecutive, so the incomplete rule still covers them.",
+      "Page 5/6: 4050600 grouped as 405|0600 = 4,050,600; 405万 -> 四百零五万, 0600 -> 零六百, giving 四百零五万零六百. English pinyin sì bǎi líng wǔ wàn líng liù bǎi and gloss 'four million fifty thousand six hundred' match, but this page contains single non-terminal zeros not covered by the page 4 rule wording.",
+      "Page 5 practice has question_id 'read-4050600'; page 6 answer has answer_to 'read-4050600', so the answer immediately follows the independent practice and the practice page does not reveal the answer.",
+      "Deck-level: the six pages follow cover -> period grouping -> worked example -> zero rule -> independent practice -> answer. No figures are used, so no figure geometry, endpoints, or labels need checking; the only substantive defect found is the incomplete zero rule repeated on page 6."
+    ]
+  }
+}
