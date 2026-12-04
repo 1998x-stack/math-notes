@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S2-C03-003",
+  "fingerprint": "83a2e42c171238bfb059b2593f6ba1ddf32070d94c53f36b4324724844642df1",
+  "call_id": "a41cc15429724809b7296ca424f73418",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "81ded21bdf4b6ac5d05b1c4030463781828231266f694203de3a9186e890555d",
+  "image_sha256": [],
+  "usage": {
+    "input": 25037,
+    "output": 14733,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13806,
+    "totalTokens": 39770
+  },
+  "outcome": "completed",
+  "output_sha256": "cc89c2f6caa631853423376b5eb67b04eabb6c077054fb6e37e975677d1c55b1",
+  "completed_at": "2026-12-04T01:33:02.754392+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The reading-order instruction is inconsistent. The cover says to look at the hour hand first: zh '先看时针走过几，再看分针指向6'; en 'First hour hand, then 6'. But the worked example on page 3 says '先看分针' / 'Minute hand' first, then '再看时针' / 'Hour hand'. Both orders can yield the correct time, but for grade 1 the deck must teach one consistent procedure. Correction: standardize the order on pages 1, 3, 4 and 5 in both languages."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead 'hour hand just past a number' is imprecise for half past. At 8:30 the hour hand is exactly halfway between 8 and 9, not just after 8. This can reinforce the target misconception. Correction: write 'Minute hand at 6; the hour hand is halfway between two numbers. The earlier number is the hour.' Also make pages 2–3 say 'halfway between 8 and 9', not only 'between' or 'passed 8'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English takeaway 'Use the hour passed, not the nearest hour' is mathematically inappropriate at half past. At 3:30 the hour hand is equidistant from 3 and 4, so there is no nearest hour. Correction: 'Use the hour it has passed, not the next hour' or 'Use the earlier hour, not the next hour.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The practice page says '钟面：' / 'Clock:' but no clock face is supplied. For a primary lesson whose goal is reading hands, the learner only receives a text description, and the hour-hand position is stated only as 'past 3' rather than shown or stated as between 3 and 4. Correction: add an accurate clock-face figure for 3:30 (minute hand at 6, hour hand exactly halfway between 3 and 4) without printing the digital answer on the practice page; add a corresponding 8:30 clock on page 3. If text-only is intended, explicitly state '时针在3和4之间' / 'hour hand between 3 and 4'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Half past\\nhour first' is an incomplete and ambiguous localization of '认识半时\\n先看时针'. Correction: use 'Half past\\nHour hand first' or 'Half past\\nCheck the hour first'."
+      }
+    ],
+    "evidence": [
+      "8:30 check: minute hand at 6 means 30 minutes; the hour hand is exactly halfway between 8 and 9, so the earlier hour is 8. Pages 2–3 correctly give 8:30. The English page 1 phrase 'just past' does not describe this halfway position.",
+      "3:30 check: minute hand at 6 means 30 minutes; the hour hand is exactly halfway between 3 and 4, so the answer is 3:30. Page 5 formula 3:30 and 'half past 3' are correct. Page 4 text-only 'past 3' is under-specified without 'between 3 and 4' or a clock figure.",
+      "Practice/answer linkage: page 4 question_id 'half-past-practice-1' is answered on page 5 by answer_to 'half-past-practice-1'. Page 4 does not leak the answer; page 5 correctly rejects 4:30 because the hour hand has not reached 4.",
+      "Reading-order comparison: zh page 1 takeaway says '先看时针...再看分针' while zh page 3 blocks say '先看分针...再看时针'; the English mirrors the same contradiction. Both procedures produce correct times, but they are not a single teaching sequence.",
+      "Page 5 English 'nearest hour' fails at 3:30 because the hour hand is equidistant from 3 and 4. The correct contrast is the hour already passed versus the next hour."
+    ]
+  }
+}
