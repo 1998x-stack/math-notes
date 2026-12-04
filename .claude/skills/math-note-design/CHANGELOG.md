@@ -1,3 +1,22 @@
+- Refine mixed-division triage to respect explicit parenthesis scopes; regression-test grouped fractions.
+
+# 4.0.0 — Legacy fraction notation triage
+
+- Separate mixed slash/division notation from mathematically false numerical assertions; retain explicit fraction-grouping review.
+
+# 4.0.0 — Domain-scoped calculus and legacy numeric screening
+
+- Preserve original smooth-domain guards for derivatives, use exact zero-set containment for domain-restricted identities, and add exact numeric legacy relation triage (no automatic edits).
+
+# 4.0.0 — Full canonical topic inventory
+
+- Add reproducible stage/domain topic routing, formula inventory, six-slot file presence, coverage reports and a read-only GitHub Actions artifact. No blanket coverage claims.
+
+# 4.0.0 — Domain-aware symbolic claims
+
+- Add bounded real AST and isolated SymPy proof/refutation/unknown statuses, original-domain guards, same-source MathML and symbolic integration in build and variant gates.
+- Optional dependency; no blanket certification of existing formulas.
+
 # 4.0.0 — Solid/statistics and layout planning refinement
 
 - Add triangular prism, cylinder, horizontal sections and cumulative frequency. Refine cone generators, localize browser sample, add density/split advisory and regression tests.
