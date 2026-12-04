@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S1-C04-003",
+  "fingerprint": "04761325d33a936af01cd4803dc6246b12890caee6f952290dd8494a8e3c3e48",
+  "call_id": "8829796ff22b44e6b3b72c6988e02016",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "9011f41507add2f5fabc3a7cc3486cdb85d3fa02e5ed9d3daf624d9b7f58dd0f",
+  "image_sha256": [],
+  "usage": {
+    "input": 52967,
+    "output": 20476,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19902,
+    "totalTokens": 73443
+  },
+  "outcome": "completed",
+  "output_sha256": "29ea80e365fbf9f84d1c702600c51c103df3f6a0dc5c530ce8afc9d026d12246",
+  "completed_at": "2026-12-04T05:28:34.597317+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level definition is overbroad: page 1 block and page 5 takeaway in both languages state 'smaller than a right angle = acute; larger = obtuse' without the standard bounds 0° < acute < 90° and 90° < obtuse < 180°, and without stating that an angle equal to a right angle is a right angle. A straight angle 180° or reflex angle 270° is larger than 90° but is not obtuse; a zero/degenerate angle is not acute. For grade 2, explicitly scope the comparison to angles smaller than a straight angle and add the equality case, or add the upper/lower bounds in both languages. Apply symmetrically in zh-CN and en."
+      }
+    ],
+    "evidence": [
+      "Page 3: O=(2,1), A=(6,1), B=(5,4). OA=(4,0), OB=(3,3); angle AOB=45°<90°, so the acute example is correct. Right angle AOC uses OA=(4,0) and OC=(0,4), perpendicular, 90°.",
+      "Page 4: O=(4,1), A=(8,1), B=(1,4). OA=(4,0), OB=(-3,3); dot product=-12, |OA|=4, |OB|=√18, cos=-1/√2, so angle AOB=135°. This is larger than 90° and less than 180°, so the practice answer 'obtuse' is correct. Page 5 adds the 90° right angle AOC; OB lies outside that 90° wedge, matching the caption.",
+      "Figures: scene constraints assert OA⊥OC on pages 2,3,5; page 3 asserts AOB=45°; pages 4,5 assert AOB=135°. No answer-revealing right angle is shown on the page 4 practice card; the answer/right-angle overlay appears only on page 5.",
+      "Bilingual comparison: zh-CN and en use the same page order, same 45°/90°/135° geometry, same practice id q1/answer_to q1, and equivalent definitions/takeaways. The English cover lead is more concise and omits 'set square' on card 1, but the deck goal and page 2 preserve the set-square reference; no mathematical divergence found. The remaining defect is the shared overbroad obtuse/acute definition, not the worked 135° example."
+    ]
+  }
+}
