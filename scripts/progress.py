@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from .core import STATE, atomic_json, read
 from . import usage
 
-DONE={"VERIFIED","MANUAL_REVIEW","REUSED"}
+DONE={"VERIFIED","MANUAL_REVIEW","VISUAL_SKIPPED","REUSED"}
 ACTIVE={"RUNNING","GENERATING","RENDERING","REVIEWING","REPAIRING","PROMOTING"}
 PENDING="PENDING"
 # Bounded monitor cadence. Tests may pass a much smaller explicit interval.

@@ -139,7 +139,7 @@ class Pi:
         inputs=model.get("input",[])
         if not isinstance(inputs,list): raise Blocked("configured model input must be a list")
         if self.c["visual"]=="agent" and "image" not in inputs:
-            raise Blocked("visual agent mode requires model input image; configure visual:manual otherwise")
+            raise Blocked("visual agent mode requires model input image; configure visual:skip or visual:manual otherwise")
         # Reject credential literals and shell substitution. Pass only nominated env names.
         key=provider.get("apiKey")
         if not key: raise Blocked("models.json provider apiKey must reference an approved environment variable")

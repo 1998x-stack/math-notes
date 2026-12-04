@@ -84,7 +84,7 @@ def config(path=None):
     if type(c["max_output_tokens"]) is not int or not 1024 <= c["max_output_tokens"] <= 262144:
         raise ValueError("max_output_tokens must be 1024..262144")
     if c["mode"] not in ("student-feed","classroom","editorial","parent-feed"): raise ValueError("mode")
-    if c["visual"] not in ("agent","manual") or c["scale"] not in (1,2): raise ValueError("visual/scale")
+    if c["visual"] not in ("agent","manual","skip") or c["scale"] not in (1,2): raise ValueError("visual/scale")
     if c["cross_level_stage"] not in ("primary","middle-school","high-school","a-level"): raise ValueError("cross_level_stage")
     if not isinstance(c["credential_env"],list) or not c["credential_env"] or any(not isinstance(x,str) or not re.fullmatch(r"[A-Z_][A-Z0-9_]*",x) for x in c["credential_env"]): raise ValueError("credential_env")
     if not isinstance(c["network"],str) or c["network"] in ("host","none") or c["network"].startswith("container:"): raise ValueError("dedicated or bridge Docker network required")

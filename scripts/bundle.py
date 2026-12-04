@@ -10,9 +10,13 @@ TEXT_FIELDS={"title","series","goal","curriculum","source","eyebrow","lead","cap
 MATH_FIELDS={"formula","math"}
 
 def numeric_tokens(text):
-    # NFKC handles full-width digits/signs; preserve minus/plus and relation operators.
+    # Normalize typography, but keep every meaningful numeric sign/operator as
+    # a separate token. 3+2 and 3 + 2 are identical; -2 and 2 are not.
     text=unicodedata.normalize("NFKC",text).replace("−","-")
-    return tuple(re.findall(r"[+-]?\d+(?:\.\d+)?|[≤≥≠=<>±%]",text))
+    text=re.sub(r"(?<=\d)\s*[–—]\s*(?=\d)","-",text)
+    # Ignore prose hyphens (e.g. one-to-one); retain signs adjoining numbers
+    # even with spacing. Mathematical expressions in MathML remain exact.
+    return tuple(re.findall(r"\d+(?:\.\d+)?|[≤≥≠=<>±%×÷]|[+-](?=\s*\d)|(?<=\d)[+-]",text))
 
 def math_signature(s):
     if not isinstance(s,str) or "<!" in s or "<?" in s: raise ValueError("invalid MathML")

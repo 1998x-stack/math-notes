@@ -2,7 +2,7 @@
 import sqlite3, time
 from .core import canonical, STATE
 DB=STATE/"jobs.sqlite3"
-DONE={"VERIFIED","MANUAL_REVIEW","REUSED"}
+DONE={"VERIFIED","MANUAL_REVIEW","VISUAL_SKIPPED","REUSED"}
 
 def connect(path=DB):
     path.parent.mkdir(parents=True,exist_ok=True)

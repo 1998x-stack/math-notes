@@ -5,7 +5,7 @@ from pathlib import Path
 from .core import (STATE, Blocked, atomic_json, canonical, edition_packets, guard_dest,
                    inventory, read)
 
-DONE={"VERIFIED","MANUAL_REVIEW","REUSED"}
+DONE={"VERIFIED","MANUAL_REVIEW","VISUAL_SKIPPED","REUSED"}
 
 def _slots(packet,missing_ok=False):
     """Return (empty, nonempty variants, safe error). Unknown paths count as non-empty."""

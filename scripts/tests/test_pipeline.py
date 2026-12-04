@@ -52,6 +52,11 @@ class Tests(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(ValueError): derive(bad,p)
         bad=deepcopy(b);bad["en"]["cards"][0]["blocks"][0]["text"]="Count 1 and 3."
         with self.assertRaises(ValueError): derive(bad,p)
+    def test_numeric_symbol_spacing(self):
+        for a,b in [("3+2","3 + 2"),("− 2","-2"),("0–10","0-10"),("１２ ≥ −３","12 ≥ -3")]:
+            self.assertEqual(numeric_tokens(a),numeric_tokens(b),(a,b))
+        for a,b in [("-2","2"),("3+2","3-2"),("3×2","3÷2"),("1≤2","1≥2")]:
+            self.assertNotEqual(numeric_tokens(a),numeric_tokens(b),(a,b))
     def test_mathml(self):
         self.assertEqual(math_signature("<math><mtext>当 2</mtext><mi>x</mi></math>"),
                          math_signature("<math><mtext>when 2</mtext><mi>x</mi></math>"))
@@ -172,7 +177,11 @@ class Tests(unittest.TestCase):
                     self.assertFalse(list((root/"state").rglob("seal.json")))
                 finally: conn.close()
 
+    def test_full_loop_visual_skipped(self):
+        self._run_full_loop("skip")
     def test_full_loop_with_fake_pi_and_renderer(self):
+        self._run_full_loop("agent")
+    def _run_full_loop(self,visual):
         """No live model/Skill claims; run actual state machine against fixtures."""
         from PIL import Image
         timeline=[]
@@ -219,7 +228,8 @@ class Tests(unittest.TestCase):
                 "files":[{"name":img.name,"sha256":core.sha(img)}]})
             return [img]
         with tempfile.TemporaryDirectory() as d:
-            root=Path(d); c=core.config(); c.update(mode="editorial",scale=1,visual="agent")
+            root=Path(d); c=core.config(); c.update(mode="editorial",scale=1,visual=visual)
+            expected="VERIFIED" if visual=="agent" else "VISUAL_SKIPPED"
             p=core.plan(c,topic="PRI-G01-S1-C01-001")[0]
             dests={e["variant"]:root/"dest"/e["variant"] for e in p["editions"]}
             for x in dests.values(): x.mkdir(parents=True)
@@ -227,18 +237,20 @@ class Tests(unittest.TestCase):
             pi=FakePi()
             try:
                 with patch("scripts.workflow.STATE",root/"state"), patch("scripts.workflow.guard_dest",side_effect=lambda e:dests[e["variant"]]), patch("scripts.core.guard_dest",side_effect=lambda e:dests[e["variant"]]), patch("scripts.workflow.render",side_effect=fake_render):
-                    self.assertEqual(execute(conn,p,c,pi),"VERIFIED")
+                    self.assertEqual(execute(conn,p,c,pi),expected)
                     self.assertEqual(pi.roles.count("generate"),3)
                     self.assertEqual(pi.roles.count("review_math"),2)
                     self.assertEqual(timeline[:5],["generate","generate","review_math","generate","review_math"])
                     self.assertEqual(timeline.count("render"),6)
-                    self.assertEqual(pi.roles.count("review_visual"),6)
+                    self.assertEqual(pi.roles.count("review_visual"),6 if visual=="agent" else 0)
                     for x in dests.values():
                         pub=core.read(x/"publication.json")
                         self.assertEqual(pub["status"],"reviewing")
                         self.assertEqual(pub["review"]["math"],"pending")
+                        self.assertEqual(pub["review"]["visual"],"pending")
+                        if visual=="skip": self.assertIn("visual review explicitly skipped",(x/"review.md").read_text())
                     roles=list(pi.roles)
-                    self.assertEqual(execute(conn,p,c,pi),"VERIFIED")
+                    self.assertEqual(execute(conn,p,c,pi),expected)
                     self.assertEqual(pi.roles,roles)
                     # Same-fingerprint sync must preserve a partial sealed promotion and let
                     # execute's normal seal resume complete it, not block unknown assets.
@@ -250,7 +262,7 @@ class Tests(unittest.TestCase):
                     self.assertEqual(report["blocked"],[])
                     self.assertEqual(conn.execute("SELECT status FROM jobs WHERE key=?",(p["key"],)).fetchone()[0],"PROMOTING")
                     queue_db.recover(conn)
-                    self.assertEqual(execute(conn,p,c,pi),"VERIFIED")
+                    self.assertEqual(execute(conn,p,c,pi),expected)
                     self.assertTrue((last/"publication.json").is_file())
                     self.assertEqual(pi.roles,roles)
             finally: conn.close()
