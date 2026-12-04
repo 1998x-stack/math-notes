@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S1-C04-002",
+  "fingerprint": "7c9f5c4c568e8009ec8cb6708df2d3742a9582512709b25bcab2940dceb12a5b",
+  "call_id": "e3f5611ac76e408eb73c3709f9a3f502",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d89b5bf5420cce1d6cc86f29bfcdd168d16d347a2fd5f3f8e2adc2d25ec317cc",
+  "image_sha256": [],
+  "usage": {
+    "input": 50222,
+    "output": 11444,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10916,
+    "totalTokens": 61666
+  },
+  "outcome": "completed",
+  "output_sha256": "b23d870f0713b0456a879fc1493432b2002910c9a2189125ab48296c0fddb536",
+  "completed_at": "2026-12-04T12:50:55.402952+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English takeaway 'In this lesson, an equation needs an unknown.' is not equivalent to Chinese '等式不一定含未知数。' The Chinese card concludes that an equality need not contain an unknown; the English card instead states a condition for an equation. Replace with 'An equality does not necessarily contain an unknown.' or a lesson-scoped equivalent."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English takeaway 'In this lesson, equations contain an unknown.' does not match Chinese '方程一定是等式。' It omits the equality/subset relation being reinforced. Use 'In this lesson, an equation must be an equality.' or 'An equation is an equality containing an unknown.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English takeaway 'In this lesson, an equation contains an unknown.' omits the equality condition and is not equivalent to Chinese '方程：含未知数的等式。' Use 'In this lesson, an equation is an equality containing an unknown.' to keep the two-condition definition consistent with the answer and reason."
+      }
+    ],
+    "evidence": [
+      "Page 2: 3+5=8 is a true equality with no unknown; under the lesson definition it is correctly classified as not an equation in both languages.",
+      "Page 3: x+5=10 contains '=' and the unknown x; both decks correctly classify it as an equation under the stated lesson definition.",
+      "Page 4: the worked example independently checks x+5=10; it has an equals sign and unknown x, so the conclusion 'equation' is correct in both languages.",
+      "Page 5: x+2=9 has an equals sign and unknown x; the practice page does not display the answer. Page 6 correctly answers 'yes' and gives both conditions in Chinese.",
+      "Page 6 Chinese reason '有等号，且含未知数 x' and answer '是方程' are mathematically correct; English lead/block give both conditions, but the English takeaway omits the equality condition.",
+      "No figures or parameterized scenes are present, so there are no figure-geometry or answer-leakage checks beyond the text/formula cards.",
+      "The six-card sequence cover -> equality example -> equation definition -> worked example -> practice -> answer satisfies the student-feed instructional sequence in both languages."
+    ]
+  }
+}
