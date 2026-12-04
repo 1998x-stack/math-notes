@@ -36,7 +36,7 @@ jobs:
       - name: Validate formula registry
         run: |
           python -m unittest discover -s scripts/formulas -v
-          if test -f data/formulas/summary.json; then python scripts/formulas/compile_registry.py --check; else echo 'Registry bootstrap pending'; fi
+          python scripts/formulas/compile_registry.py --check
       - name: Build static library and image ZIPs
         run: python tools/build_site.py
       - name: Verify links, assets, statistics and schema

@@ -36,3 +36,11 @@ python scripts/formulas/compile_registry.py --check
 ```
 
 Do not edit generated records. Review additions to curated.jsonl, require CAS proof for every declared claim, regenerate and commit together. Existing website and production pipeline continue reading original topics; the registry is an additive data source for future integration. Verification means the machine assertion is true in its stated domain, not that source wording, all pedagogical details or a published note are independently certified.
+
+## Review extension
+
+- Registry reuses the exact Skill symbolic AST and claim schema; compiler rejects schema drift. In addition to identities, it accepts derivative, antiderivative, definite-integral and complete finite equation-solution claims. Each curated record uses one semantic kind, and every link in an explicitly migrated equality/solution chain is checked. General parameterized identities, arbitrary assumptions and mathematical definitions still need separate semantic types.
+- Each source stores a context digest (title, description and classification); each verification stores a statement digest. Summary records compiler/schema/Skill hashes, SymPy version and curated-file digest. Digests are traceability metadata, not signatures or independent proofs. A changed context requires editorial re-review even if the formula text is unchanged.
+- `python scripts/formulas/query_registry.py TOPIC_ID --verified-only` returns source-linked verified records and rejects local source/statement drift. It does not rerun CAS; run `--check` for full regeneration verification.
+- Corrected the previously confirmed decimal equality and explicitly grouped the two mixed-division expressions in canonical sources; Git preserves the prior text. Regenerate catalog views and the registry together.
+- CI checks committed records before any regeneration. The one-time migration branch materialization is isolated from main; no persistent automatic write to main.
