@@ -36,7 +36,7 @@ jobs:
           for id in PRI-G01-S1-C03-002 PRI-G01-S1-C03-003 PRI-G01-S1-C03-004 PRI-G01-S1-C04-002 PRI-G01-S1-C05-001 PRI-G01-S2-C02-001 PRI-G01-S2-C02-002 PRI-G01-S2-C02-003 PRI-G01-S2-C02-004 PRI-G01-S2-C04-003 PRI-G01-S2-C05-001 PRI-G01-S2-C05-002; do
             dir=$(find notes/primary/g01 -mindepth 2 -maxdepth 2 -type d -name "$id")
             test -n "$dir"
-            if grep -q '^# Editorial revision:' "$dir/zh-CN/xiaohongshu/review.md"; then
+            if grep -q '^# Editorial revision:' "$dir/zh-CN/xiaohongshu/review.md" && { [[ "$id" != "PRI-G01-S1-C05-001" ]] || grep -q "distinct circles and squares" "$dir/zh-CN/xiaohongshu/review.md"; } && { [[ "$id" != "PRI-G01-S1-C04-002" ]] || grep -q "one connected arrow chain" "$dir/zh-CN/xiaohongshu/review.md"; }; then
               echo "$id already revised; skipping"
               continue
             fi

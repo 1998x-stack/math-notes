@@ -13,7 +13,7 @@ from scripts.bundle import structural, mismatch_diagnostics
 LANGS=("zh-CN","en")
 PLATFORMS=("xiaohongshu","douyin","wechat")
 IDS=["PRI-G01-"+s for s in ["S1-C03-002","S1-C03-003","S1-C03-004","S1-C04-002","S1-C05-001","S2-C02-001","S2-C02-002","S2-C02-003","S2-C02-004","S2-C04-003","S2-C05-001","S2-C05-002"]]
-EVIDENCE=["Cube: distinguish six congruent square faces from three visible projected faces; net shows six.","Cylinder: congruent circular bases project as ellipses; rolling is possible on curved side, perpendicular to axis; sliding/tipping possible.","Sphere: distinguish 3D solid and circular silhouette; rolling on level surface, not a guarantee of motion.","Counting order: later numbers are larger when counting upwards; equal numbers use =; point faces smaller, open side larger.","Make ten: 9+6=10+5=15; 8+5=10+3=13; 7+6=10+3=13. Visual ten-frame is a count-preserving partition.","Counting: 19+1=20, 99+1=100; 58 through 62 are five successive numbers; 100 is three digits.","Place-value counters: 23=20+3, 32=30+2, 100=1 hundred, 45=40+5.","Hundred chart convention: 1–10 on first row; right +1, down +10, diagonals +11/+9 only if the actual adjacent cell exists; row-end multiples of ten have different tens digits.","Two-digit comparison only: compare tens then ones; 100 is outside two-digit scope; equal numbers require =.","Money: same-unit operations; 1 yuan 2 jiao minus 5 jiao equals 7 jiao, 1 yuan 5 jiao plus 6 jiao equals 2 yuan 1 jiao.","Carry: align tens and ones, write ones remainder, carry one ten; 38+27=65; 46+38=84; 57+29=86; 100 may require hundreds.","Borrow: regroup one ten as ten ones, not change total; 52−27=25; 43−18=25; require nonnegative difference for this lesson."]
+EVIDENCE=["Cube: distinguish six congruent square faces from three visible projected faces; net shows six.","Cylinder: congruent circular bases project as ellipses; rolling is possible on curved side, perpendicular to axis; sliding/tipping possible.","Sphere: distinguish 3D solid and circular silhouette; rolling on level surface, not a guarantee of motion.","Counting order: one connected arrow chain, later numbers larger when counting upwards; equal numbers use =; point faces smaller, open side larger.","Make ten: 9+6=10+5=15; 8+5=10+3=13; 7+6=10+3=13. Counters use distinct circles and squares; the first two rows hold ten, the last row holds the remainder.","Counting: 19+1=20, 99+1=100; 58 through 62 are five successive numbers; 100 is three digits.","Place-value counters: 23=20+3, 32=30+2, 100=1 hundred, 45=40+5.","Hundred chart convention: 1–10 on first row; right +1, down +10, diagonals +11/+9 only if the actual adjacent cell exists; row-end multiples of ten have different tens digits.","Two-digit comparison only: compare tens then ones; 100 is outside two-digit scope; equal numbers require =.","Money: same-unit operations; 1 yuan 2 jiao minus 5 jiao equals 7 jiao, 1 yuan 5 jiao plus 6 jiao equals 2 yuan 1 jiao.","Carry: align tens and ones, write ones remainder, carry one ten; 38+27=65; 46+38=84; 57+29=86; 100 may require hundreds.","Borrow: regroup one ten as ten ones, not change total; 52−27=25; 43−18=25; require nonnegative difference for this lesson."]
 
 def grid(rows):
     def cell(x):
@@ -53,7 +53,7 @@ def revise(topic,deck,lang):
         b(3,0,"皮球（  ）  正方体积木（  ）","Ball (  )   Cube block (  )")
         b(4,1,"球没有平面和尖角；正方体有平面和尖角。","A sphere has no flat faces or corners; a cube has both.")
     elif n==3:
-        c[1]["formula"]=grid([["10","11","12","13"],["→","→","→","→"]])
+        c[1]["formula"]='<math><mrow><mn>10</mn><mo>→</mo><mn>11</mn><mo>→</mo><mn>12</mn><mo>→</mo><mn>13</mn></mrow></math>'
         s(1,"lead","从左到右，从小到大。","Left to right, smallest to greatest.")
         b(1,0,"按顺序读10、11、12、13。","Read in order: 10, 11, 12, 13.")
         s(2,"takeaway","开口朝大数，尖头朝小数。","Open end faces larger; point faces smaller.")
@@ -63,8 +63,8 @@ def revise(topic,deck,lang):
         b(5,1,"尖头朝小数；相等用=。","Point faces smaller; use = when equal.")
     elif n==4:
         for i,a,k,r in ((1,9,1,5),(2,8,2,3),(4,7,3,3)):
-            c[i]["blocks"][0]["math"]=grid([["●"]*5,["●"]*(a-5)+["○"]*k,["○"]*r+["　"]*(5-r)])
-            b(i,0,f"实心表示原来的{a}；空心先补{k}，再加{r}。",f"Filled: original {a}; empty: add {k}, then {r}.")
+            c[i]["blocks"][0]["math"]=grid([["●"]*5,["●"]*(a-5)+["■"]*k,["■"]*r+["　"]*(5-r)])
+            b(i,0,f"圆点是原来的{a}；方块先补{k}，再加{r}。",f"Circles: original {a}; squares: add {k}, then {r}.")
         s(3,"takeaway","先想7还差多少到10。","First ask how much 7 needs to reach 10.")
     elif n==5:
         s(0,"lead","一个一个数，也可以十个十个数。","Count by ones or by tens.")
@@ -84,9 +84,7 @@ def revise(topic,deck,lang):
         s(0,"takeaway","向右加1，向下加10；先确认邻格存在。","Right adds 1, down adds 10; check the neighbouring cell exists.")
         c[1]["formula"]=grid([[18,19,20],[28,29,30],[38,39,40]])
         s(1,"lead","百数表从1开始，每行10格。","The chart starts at 1, with 10 cells per row.")
-        for block in c[1]["blocks"]: block.pop("math",None)
-        b(1,0,"横行末格20的十位不同；不能说整行十位相同。","The last cell, 20, has a different tens digit; not all row digits match.")
-        b(1,1,"同一列的个位相同，如19、29、39。","Ones match in a column, e.g. 19, 29, 39.")
+        c[1]["blocks"]=[{"title":tr("观察","Observe"),"text":tr("行末20的十位不同；19、29、39的个位相同。","At row end, 20 has different tens; 19, 29, 39 have the same ones.")}]
         s(1,"takeaway","同一行向右加1；同一列向下加10。","Within a row, right adds 1; down a column adds 10.")
         s(3,"takeaway","不能跨行接到另一边；只找真实相邻格。","Do not wrap across row ends; use actual neighbouring cells.")
     elif n==8:

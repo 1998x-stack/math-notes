@@ -18,3 +18,11 @@ Base: 9b551e6bedfebcaf1300dc3559eb0516fde5ea44. Scope excludes the nine IDs in t
 Known source-data issue: the original hundred-chart description assumes all tens digits in a row match. On a chart starting at 1, the last column is an exception. This edit corrects teaching assets only; canonical catalog review is separate.
 
 BLOCKED: the nine historically attempted but unsealed topics remain separate. Do not mark them complete merely because a Skill model now exists. Local queue final-error details and Pi reruns are unavailable in this branch.
+
+## Actual PNG spot-check (second pass)
+
+- On `PRI-G01-S1-C05-001` card 02, the browser rendered U+25CB (open circle) indistinguishably from filled U+25CF in MathML despite the different source codepoints. Replace with visibly distinct circle and square markers, update the legend, and re-export all six editions; check the resulting PNG again.
+- On `PRI-G01-S1-C04-002` card 02, replace repeated arrows below each number with a connected MathML arrow chain.
+- `PRI-G01-S2-C02-003` failed layout due to paragraph overflow on card 02. Keep the exact 3x3 grid and simplify to one explanatory block.
+- The English sphere preset shows `Curved surface` over the leader line and touching the illustration; label placement belongs to the shared Skill. Do not modify a single mirror on this asset-only branch. The mathematical spherical shape is retained; independent visual review remains pending.
+- Actual sampled cuboid-net (cube), cylinder, sphere, place-value, regrouping sticks, comparison, money subtraction and addition images were inspected; this is not exhaustive visual approval of 72 editions.
