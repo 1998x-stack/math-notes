@@ -10,6 +10,7 @@ ROOT=Path(__file__).resolve().parents[2]
 SKILL=ROOT/'.pi/skills/math-note-design'
 sys.path.insert(0,str(SKILL/'scripts'))
 from legacy_formula_audit import classify
+from semantic_triage import classify_semantics
 from symbolic_checks import verify,validate as validate_symbolic
 from jsonschema import Draft202012Validator
 
@@ -91,10 +92,10 @@ def compile_registry(root=ROOT):
     for name in ('symbolic_claim','symbolic_expr'):
         if schema['$defs'][name]!=skill_schema['$defs'][name]:
             raise ValueError('formula schema drift from canonical Skill '+name)
-    for name in ('symbolic_checks.py','legacy_formula_audit.py'):
+    for name in ('symbolic_checks.py','legacy_formula_audit.py','assumption_checks.py','semantic_triage.py'):
         if (skill/'scripts'/name).read_bytes()!=(SKILL/'scripts'/name).read_bytes():
             raise ValueError('target checkout uses a different verifier: '+name)
-    fingerprints={name:hashlib.sha256((skill/'scripts'/name).read_bytes()).hexdigest() for name in ('symbolic_checks.py','legacy_formula_audit.py')}
+    fingerprints={name:hashlib.sha256((skill/'scripts'/name).read_bytes()).hexdigest() for name in ('symbolic_checks.py','legacy_formula_audit.py','assumption_checks.py','semantic_triage.py')}
     fingerprints['compiler_sha256']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     fingerprints['schema_sha256']=hashlib.sha256((directory/'schema.json').read_bytes()).hexdigest()
     fingerprints['sympy_version']=version('sympy')
@@ -122,6 +123,7 @@ def compile_registry(root=ROOT):
                         'context_sha256':hash_text(jsonline({k:t.get(k) for k in ('title','title_en','description','stage','domain','kind')}))}
                 row={'schema_version':1,'id':f'{tid}-F{i:03d}','source':source,
                      'stage':'a-level' if t.get('kind')=='a_level' or tid.startswith('ALE-') else t['stage'],'domain':t['domain'],
+                     'semantic_triage':classify_semantics(raw),
                      'semantic_kind':'unclassified','status':'REVIEW_REQUIRED','interpretation':'not_interpreted',
                      'conditions_zh':None,'statements':[],'verification':{'engine':'none','scope':'no mathematical verification','results':[]}}
                 if key in curated:
@@ -157,6 +159,7 @@ def compile_registry(root=ROOT):
     summary={'schema_version':1,'topics':len(topic_ids),'source_files':len(files),'source_digest':hash_text('\n'.join(jsonline(x['source']) for x in all_rows)),
              'verifier_fingerprints':fingerprints,
              'curated_sha256':hashlib.sha256((directory/'curated.jsonl').read_bytes()).hexdigest(),
+             'semantic_candidates':dict(sorted(Counter(x['semantic_triage']['candidate'] for x in all_rows).items())),
              'verified_by_kind':dict(sorted(Counter(x['semantic_kind'] for x in all_rows if x['status'] in ('VERIFIED_SYMBOLIC','VERIFIED_NUMERIC')).items())),
              **stats(all_rows),'by_stage':{k:stats([x for x in all_rows if x['stage']==k]) for k in sorted({x['stage'] for x in all_rows})},
              'scope':'All source strings indexed; only explicit numeric relations and curated CAS statements verified. Not topic certification.'}
