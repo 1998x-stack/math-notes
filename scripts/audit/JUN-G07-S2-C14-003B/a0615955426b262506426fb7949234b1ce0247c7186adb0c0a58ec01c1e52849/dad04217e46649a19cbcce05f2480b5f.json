@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S2-C14-003B",
+  "fingerprint": "a0615955426b262506426fb7949234b1ce0247c7186adb0c0a58ec01c1e52849",
+  "call_id": "dad04217e46649a19cbcce05f2480b5f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f83b3484213f7eefc690e1916cdb0cc7eca8af1c319f521880fd4ddd6bbbd942",
+  "image_sha256": [],
+  "usage": {
+    "input": 51606,
+    "output": 11634,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10999,
+    "totalTokens": 63240
+  },
+  "outcome": "completed",
+  "output_sha256": "c1d7e7773fcba2cb103f378d5387a5b96b83e8a8801639c384c3f9e1af639b2f",
+  "completed_at": "2026-12-04T19:04:56.215749+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English terminology is ambiguous/non-standard: 'Exterior Theorem' should be 'Exterior Angle Theorem'; 'It equals...' does not name the exterior angle; 'Adjacent pair' is imprecise for 邻补角. Correction: use 'Exterior Angle Theorem', 'An exterior angle equals the sum of the two non-adjacent interior angles', and 'Linear pair' (or 'adjacent supplementary angles')."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Pages 2, 4 and 5 refer to the extension B-C-D and angle ACD only in prose, with no diagram. Correction: add an exact diagram marking triangle ABC, C between B and D, the exterior angle ACD, and the two remote interior angles; or explicitly state the collinearity and angle identification."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English takeaway 'Subtract the two sums' is not pedagogically equivalent to the Chinese '外角定理可由两式相减得到'; it omits the resulting theorem. Correction: state 'Subtracting the two 180° equations gives ∠ACD = ∠A + ∠B.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The feedback page gives the answer, reason and a supplement check, but lacks the required typical error and remedy for student-feed. Correction: add a specific misconception, e.g. 'Do not add the adjacent interior angle ∠ACB; use the two remote angles, then verify ∠ACD + ∠ACB = 180°.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: with B-C-D collinear, ∠ACD + ∠ACB = 180° and ∠A + ∠B + ∠ACB = 180°; subtracting gives ∠ACD = ∠A + ∠B. The derivation is mathematically valid.",
+      "Page 4: 180° - 60° - 40° = 80° for ∠ACB; 180° - 80° = 100° = 60° + 40°. The worked example is correct.",
+      "Pages 5-6: 180° - 75° - 45° = 60° for ∠ACB; 180° - 60° = 120° = 75° + 45°. The practice answer is correct and is not leaked on page 5.",
+      "Sentence-level comparison found the page 2 English theorem title/statement and page 3 takeaway weaker than the Chinese, and page 6 omits the typical-error/remedy block required by student-feed feedback.",
+      "No diagram is present on pages 2, 4 or 5; the construction 'extend BC to D' and the angle ∠ACD are only verbal, which weakens the geometry teaching."
+    ]
+  }
+}
