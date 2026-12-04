@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S1-C01-002",
+  "fingerprint": "99da30da98c14a0ca39e39f1401ce9c8444a11ab3c888bb7044a3486e9dfa142",
+  "call_id": "62d41d15732a4e308f5120d40ebd1d1e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "5a54f5c0be1724e07829b9e2747e89fa303916ba9829447ddbe252d3ee4d546f",
+  "image_sha256": [],
+  "usage": {
+    "input": 26428,
+    "output": 18650,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17900,
+    "totalTokens": 45078
+  },
+  "outcome": "completed",
+  "output_sha256": "512e5f3a2c45153de15e2b49b17ece72f3b8d484408e80c9ef31882293acd8ba",
+  "completed_at": "2026-12-03T17:49:52.958733+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Writing 0–4 claims to teach 笔顺 but gives only abbreviated shape labels such as '3两个半圆' and '4斜、横、竖' without explicit start point, direction, or a visual 日字格 model. For Grade 1 this is ambiguous and does not establish the source's required stroke order. Replace with a clear start/end/direction sequence and a visual exemplar for each digit, or narrow the objective to shape recognition."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Writing 5–10 has the same gap: '6下圆', '8双圈', '9上圈下竖' are shape descriptions, not sufficient stroke orders; especially '8' does not state where to start or how the loops cross. Add step-by-step visual stroke arrows or simplify the objective; do not claim 掌握笔顺 from this text alone."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The practice asks the child to write 0, 2 and 10 in a 日字格, but the deck provides no blank grid or visual model, and the answer page only gives text feedback. The writing task is therefore not self-checkable and the feedback cannot verify placement or shape. Add a blank 日字格 practice area and a correct visual answer in the grid, or change the task to an oral/recognition check."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English translation uses 'grid' for '日字格' and 'centre inside' for '居中，不出格'. This loses the specific two-row 日-shaped guide and the boundary condition, so the English writing instruction is not mathematically/pedagogically equivalent to the Chinese. Use a consistent English term such as '日-shaped two-row number grid' with a brief explanation, and translate as 'centre it and keep it inside the grid.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: 0,1,2,3,4,5,6,7,8,9,10 checked; every term after 0 is previous+1, so the sequence and takeaway are correct.",
+      "Page 3: an empty box has cardinality 0; the ruler's 0 mark is the origin; the statement '0 is a number, not no number' is correct.",
+      "Page 6: empty box -> 0; ruler marks 0,1,2,3 read in order; no mathematical error.",
+      "Pages 7–8: practice has no answer on page 7; page 8 answers empty box=0 and gives feedback for 0,2,10, so the numerical answer is correct and not leaked.",
+      "Pages 4–5: text does not provide a full start/direction sequence for 3,6,8,9; '双圈' and '两个半圆' are shape labels, so the claimed 笔顺 cannot be verified from the content.",
+      "English/Chinese comparison: '日字格' vs 'grid' and '居中，不出格' vs 'centre inside' are not equivalent; the English omits the specific grid shape and the stay-inside boundary.",
+      "Source scope: deck covers 0–10 recognition, 0 meaning, and writing points; no exam provenance or unsupported source claim found; no P0 mathematical contradiction found."
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S1-C03-002",
+  "fingerprint": "1a8b571e5d83242cdb7b5b16abe58e1b733e22ac8ed7e1f1be4bdc54be082155",
+  "call_id": "661ae6c7961947bcbec2d4974c6441bc",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d76a78531cfba76bfc14c94fcf3e7f688be9f8cd07f4803d43f74f5e7f48f032",
+  "image_sha256": [],
+  "usage": {
+    "input": 23141,
+    "output": 14821,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13793,
+    "totalTokens": 37962
+  },
+  "outcome": "completed",
+  "output_sha256": "7c26d49eda66adba8314e98b296f3ab26d4dba1d8a3a363670102ca67231eff7",
+  "completed_at": "2026-12-03T11:29:01.704462+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The stated goal in both languages omits the defining equal-size condition: zh says only “数出6个面，并说出每个面都是正方形”; en says only “Count 6 faces... and say each face is a square.” The deck itself teaches “6个面一样大” / “faces are equal,” so the goal is narrower than the content and the topic description. Correction: add “且6个面一样大” / “and all six faces are the same size” to the goal."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English “6 equal faces” / “Count 6 equal faces” and later “6 equal square faces” are mathematically ambiguous: “equal faces” is not standard for same-size or congruent faces. The Chinese uses “一样大” (same size). Correction: consistently write “six faces that are all the same size” or “six congruent square faces”; do not drop the size condition in the takeaway/check on pages 1, 2 and 5."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The answer-page lead “用6个面的条件判断” / “Use the 6-face rule” is insufficient and can teach a false rule. A pentagonal pyramid has 6 faces (5 triangles + 1 pentagon) but is not a cube. Correction: state the full condition “6 faces, each a square of the same size” before judging; the answer block contains this, but the lead should not reduce it to “6 faces.”"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "A Grade 1 solid-geometry note has no cube diagram; page 2 only says “摸一摸魔方” / “Touch each face.” A learner without a physical Rubik’s cube cannot see the six faces or the equal-size relation. Correction: add a simple labeled cube diagram or net showing all 6 square faces and same size, with text alternatives; this supplies the concrete-to-pictorial step."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The independent practice is essentially a restatement of the definition (“6 faces, all equal squares”) and asks only yes/no, so it does not require counting faces or distinguishing a cube from a non-cube. Correction: use a pictured cube and a non-cube (e.g., a square pyramid) and ask which has 6 equal square faces, or ask the child to count faces on a pictured object; keep the answer on page 5."
+      }
+    ],
+    "evidence": [
+      "Page 2: the formula and blocks state 6 faces, each face a square, all six faces the same size; this matches the cube definition. No mathematical contradiction found.",
+      "Page 3: top/bottom, front/back, left/right are six distinct face directions; counting them gives 6 faces with no repeats. The example is correct.",
+      "Pages 4–5: for a closed polyhedron with 6 congruent square faces, edge count is 6×4/2=12 and V=12−6+2=8; all vertices have degree 3, so the answer “yes” is acceptable at primary level. The defect is the answer lead’s reduction to “6 faces,” because a pentagonal pyramid also has F=6 and is not a cube.",
+      "Translation: zh “一样大” means same size; en “equal” is ambiguous. Page 1 “6个一样大的面” vs “6 equal faces”; page 2 “6个面一样大” vs “The 6 faces are equal”; page 5 “6个同样大的正方形面” vs “6 equal square faces.” The structure matches, but the English size/congruence wording is not precise.",
+      "Goal check: page 0 zh goal says “数出6个面，并说出每个面都是正方形”; en goal says “Count 6 faces... and say each face is a square.” Both omit the same-size condition that appears on pages 1–2 and in the topic description.",
+      "Figure check: no card in either language supplies a cube diagram or net; page 2 depends on an external “魔方” / “Rubik’s cube.” A learner without the object has no pictorial evidence of the six faces.",
+      "Practice check: page 4 repeats the explanation’s definition and asks only yes/no; it does not ask for a count, comparison, or changed condition, so it is not a near-transfer independent task as required by the Skill’s student-feed guidance.",
+      "Source scope: the packet source is a curriculum directory row, not a verified textbook; the deck makes no false source claim. Content aligns with the supplied topic description."
+    ]
+  }
+}

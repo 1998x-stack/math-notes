@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S1-C01-002",
+  "fingerprint": "99da30da98c14a0ca39e39f1401ce9c8444a11ab3c888bb7044a3486e9dfa142",
+  "call_id": "1a42c60833a7427da6c6ee3d5b1fe8e6",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "625deb27992bb7bd2a337b28b2484a89eab1ea7e25ad2fbc44a71769c66eaf9f",
+  "image_sha256": [],
+  "usage": {
+    "input": 26416,
+    "output": 22578,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 22088,
+    "totalTokens": 48994
+  },
+  "outcome": "completed",
+  "output_sha256": "7b2f816f0be74f1becccc83d9ffaa48161ff7f383d056a7387ca61777f5dbaa0",
+  "completed_at": "2026-12-03T17:48:53.458478+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English stroke instructions are not equivalent to the Chinese on card 5: zh '5横、竖弯、下半圆' becomes '5 across, bend, half-circle', dropping the vertical component and the lower-loop specification; zh '9上圈下竖' becomes '9 loop, down', dropping 'upper' and 'vertical'. This can produce incorrect digit formation. Correction: use '5: horizontal, vertical down, then a lower half-circle' and '9: upper loop, then vertical down'."
+      }
+    ],
+    "evidence": [
+      "Page 2 zh/en: sequence 0,1,2,3,4,5,6,7,8,9,10 is complete and strictly increasing by 1; 9+1=10; no missing or duplicate term.",
+      "Page 3 zh/en: empty box/plate correctly has cardinality 0; ruler zero mark is a reference starting point; '0 is a number, not no number' is correct.",
+      "Page 4 zh/en: 0–4 stroke notes match in substance (0 anticlockwise, 1 top-down, 2 up-curve/slant/horizontal, 3 two half-circles, 4 slant/across/down).",
+      "Page 5 zh: covers 5,6,7,8,9,10; English covers the same digits but the wording for 5 and 9 loses the vertical/lower/upper specifications identified above.",
+      "Page 6 zh/en: ruler marks 0,1,2,3 are four marks/three intervals; the card does not assert a numeric length, so no wrong arithmetic is present.",
+      "Pages 7–8 zh/en: q1 on p.7 asks for the number for no balls and writing 2 and 10 without leaking the answer; p.8 answers 0 and gives stroke feedback for 2 and 10. The practice/answer pairing and mathematical answer are correct.",
+      "Both languages have 8 cards in the same order; cover, sequence, zero meaning, writing, example, practice, and answer are all present."
+    ]
+  }
+}

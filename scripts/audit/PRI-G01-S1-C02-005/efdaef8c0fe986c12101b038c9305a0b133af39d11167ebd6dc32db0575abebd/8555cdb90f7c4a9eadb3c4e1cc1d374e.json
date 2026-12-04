@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S1-C02-005",
+  "fingerprint": "efdaef8c0fe986c12101b038c9305a0b133af39d11167ebd6dc32db0575abebd",
+  "call_id": "8555cdb90f7c4a9eadb3c4e1cc1d374e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "5a9e1fa6663cb50ecb3f5334e5da711169e64e2208bebe88d147b430d4f4ceb4",
+  "image_sha256": [],
+  "usage": {
+    "input": 24206,
+    "output": 23866,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 22905,
+    "totalTokens": 48072
+  },
+  "outcome": "completed",
+  "output_sha256": "9de36cd9d30e08b315d118509aa050fd87804fd86d6018beb74173bbe6c9b83a",
+  "completed_at": "2026-12-03T11:24:18.425277+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover/title/block lose precision: 'Add/subtract chains' does not convey the three categories '连加、连减、加减混合', and 'Read steps one way' is ambiguous rather than '按同一方向' (left-to-right). Correction: use 'Chained addition, subtraction and mixed expressions' and 'Read the steps from left to right.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English title/lead are ambiguous: 'Add or subtract chains / Both kinds follow the same order' can mean mixed chains, while the Chinese specifies addition-only and subtraction-only chains. Correction: 'Addition-only and subtraction-only chains' and 'Chains with only addition or only subtraction follow the same order.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The 连减/Subtraction chain block shows only 5−2−1=2 while the card claims both pure chains are explained; grade-1 students are not shown 5−2=3, 3−1=2. Correction: add the two steps or replace the math-only block with step text."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The 错因提醒/Common slip says not to start in the middle, but for 5+2−3, 2−3=−1 and 5+(−1)=4, so the claimed alternative is not a counterexample under signed arithmetic; the grade-1 non-negative within-10 restriction is unstated. Correction: use 8−3+2 (left-to-right 8−3=5, 5+2=7; middle 3+2=5, 8−5=3) or remove the error claim and state the domain assumption."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "'三步计算的口令/Three-step routine' mislabels a two-operation, three-number chain; 2+3+1 and 5+2−3 each have two operations. Correction: '三个数的计算口令'/'Routine for three-number chains' or 'Two-operation routine'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "'每一步用相邻两个数/Use two neighbouring numbers at each step' is imprecise after the first step: 2+3=5, then 5+1=6, so the next step uses the previous result and the next number, not two original adjacent numbers. Correction: 'Use the result so far and the next number.'"
+      }
+    ],
+    "evidence": [
+      "Re-solved both languages: p2 2+3=5, 5−1=4; p3 2+3=5, 5+1=6 and 5−2=3, 3−1=2; p4/p5 5+2=7, 7−3=4. All values are within 0–10.",
+      "p4 does not print the final answer 4; p5 gives it immediately after, so no answer leak from the practice page itself (though p4 supplies the left-to-right procedure as a hint).",
+      "p5 checked alternative: 2−3=−1, 5+(−1)=4; thus the 'middle' order is not arithmetically wrong with signed numbers, and the deck does not state the grade-1 non-negative-within-10 assumption that would exclude 2−3.",
+      "p6 operation count: 2+3+1 = two operations; 5+2−3 = two operations. After 2+3=5, the next step is 5+1, so 'two neighbouring original numbers' is not a correct general rule.",
+      "Translation check: zh-CN and en share card order, formulas, q1/answer_to q1, and final answers; discrepancies are the p1, p3, p5, p6 wording noted above. p2 'it matches' is vague for '和结果一致' but the surrounding formula makes the referent recoverable.",
+      "Source/scope: the topic row is grade1 within-10 addition/subtraction, math_review_status=not_reviewed; the decks use only values within 10 and claim no exam provenance. No figure fields are present, so no SVG geometry check was applicable; no PNG/browser output was supplied for clipping/overflow."
+    ]
+  }
+}

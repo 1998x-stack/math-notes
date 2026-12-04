@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S1-C02-003",
+  "fingerprint": "bdb14c7a0bfd8658470349b747f4370efa0b40eb357d3671742aa9b1febd9b9d",
+  "call_id": "76e09997aad84aba88138c8ae26f8e0a",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "5f0307ea3151b72fda54dcf54afa64223c57eb5b464ebacd1d1beaab6ef7cfad",
+  "image_sha256": [],
+  "usage": {
+    "input": 23697,
+    "output": 24476,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 24001,
+    "totalTokens": 48173
+  },
+  "outcome": "completed",
+  "output_sha256": "0a638a11976dcd0c727420235abb36e861e5ba4a44c36ffe379bb16a7807d181",
+  "completed_at": "2026-12-03T11:05:35.555645+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both decks use subtraction to check 5+3=8 ('from 8 remove 3 leaves 5', 8-3=5) before subtraction is introduced on page 3; the supplied prerequisite is only initial addition. Replace this check with a concrete/number-bond check or move the subtraction check after page 3."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover cue 'First method' is not equivalent to Chinese '先看方法' and can imply a second method exists. Change it to 'Method first' or 'Start with the method'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Page 3 takeaway is not equivalent/defined: Chinese uses the formal term '被减数' without definition, while English says only 'first split the starting number' and omits 'which two numbers'. For Grade 1, use '第一个数/总数' and revise English to 'For subtraction, think about which two numbers the starting number splits into (here 4 and 5).'"
+      }
+    ],
+    "evidence": [
+      "Re-solved both languages: 5+3=8; 9-4=5 and 4+5=9; 6+3=9 and 9-3=6. All equations, checks, and the practice/answer pairing are arithmetically correct.",
+      "Page 2 check 8-3=5 is true but is a subtraction step before page 3 teaches subtraction; this is the sequencing defect, not a calculation error.",
+      "Page 4 does not leak the answer to 6+3; page 5 gives 6+3=9 and checks 9-3=6.",
+      "All formulas stay within 0-10; no domain, endpoint, equality, or counterexample issue arises for these integer facts.",
+      "Translation comparison found the two English pedagogical losses on pages 1 and 3; formulas and numerical answers match between zh-CN and en.",
+      "No figures are present, so there is no diagram geometry or label mismatch to verify."
+    ]
+  }
+}

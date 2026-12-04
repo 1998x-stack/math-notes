@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S1-C03-003",
+  "fingerprint": "39b337022a8bb73e718246512a43ab4a6cb62671ff1b2a0e3ac04b6bcd75d03c",
+  "call_id": "4ba0db843f8d4472a60f37d6b84fb92e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "167c9d56f58012376d941bd190087b955a04ff5e78d5451f926061c914dfb34d",
+  "image_sha256": [],
+  "usage": {
+    "input": 24985,
+    "output": 14823,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13961,
+    "totalTokens": 39808
+  },
+  "outcome": "completed",
+  "output_sha256": "e0d5e16b4dba634229a9d343684812cdd2925dc9826a3871d87009c77a310ec3",
+  "completed_at": "2026-12-03T19:34:19.123581+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P0",
+        "message": "The independent practice is not independent: page 4 already gives the same setup (cylinder on its side, curved surface on table, push perpendicular to the axis) and states that it rolls. Page 5 repeats that exact case, so its answer is leaked. Replace it with a genuinely different case, such as an upright cylinder on its base, or compare pushing along the axis with pushing across it, and pair the new answer with page 6."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The Chinese lead says '上下两个面都是圆' while the card is about a tin laid horizontally. Once horizontal, the circular bases are at the two ends, not at top and bottom. The English says 'Both flat faces are circles', so the editions are not equivalent. Change the Chinese to '两端的两个圆面是底面' or keep the tin upright in a separate step, and align the English wording."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The lesson introduces '轴' and '垂直' in grade 1 without defining them; the source row only gives circular bases, a curved side, and rolling. This is beyond the stated source scope and is likely too abstract for the audience. Use observable directions such as 'push from the side, not from the ends', or add a concrete model or diagram that defines the axis."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The stated reason '曲面贴着桌面' is insufficient. A cylinder on its side with the curved surface on the table will slide, not roll, if pushed along its axis. The answer must connect rolling to pushing across the axis, or to pushing from the side, rather than only to contact with the table."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The Chinese takeaway requires '说清轴的方向和推的方向', but the English takeaway only says 'Say if it rolls, and why.' The English edition drops the axis and push-direction requirement, so the bilingual teaching plan is not equivalent. Align both editions, preferably with concrete side and end wording."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Neither deck contains a cylinder or tea-tin figure, yet the cover says to look at a tea tin. For a grade-1 shape-recognition note, add an accurate simple cylinder diagram, or a clearly labelled tea-tin image, showing the two circular bases and the curved side."
+      }
+    ],
+    "evidence": [
+      "Source row and pages 2-3: independently checked that a cylinder has two congruent flat circular bases and one curved lateral surface; the deck's counts 2 and 1 match the source description.",
+      "Page 4: with the axis left-right, a push perpendicular to the axis makes the cylinder roll about that axis; a push along the axis would slide. The example result is correct, but the Chinese '上下两个面' is inconsistent with the horizontal placement.",
+      "Page 5: the practice repeats page 4's exact rolling setup: horizontal, curved side on table, push perpendicular to the axis. Page 4 already states 'it rolls', so the practice answer is not independent.",
+      "Page 6: the answer 'rolls' is correct for the stated direction, but 'curved side touches the table' alone does not explain rolling, because pushing along the axis while on the side would slide.",
+      "Translation check: page 4 zh '上下两个面' vs en 'Both flat faces' differ in orientation; page 5 zh takeaway requires axis and push direction, while en only asks whether it rolls and why.",
+      "Grade/source check: 'axis' and 'perpendicular' are not in the grade-1 source row and are not defined in the deck; the source only lists circular bases, curved side, and rolling.",
+      "Visual check: neither deck contains any cylinder or tea-tin figure despite the cover's 'look at a tea tin' instruction."
+    ]
+  }
+}

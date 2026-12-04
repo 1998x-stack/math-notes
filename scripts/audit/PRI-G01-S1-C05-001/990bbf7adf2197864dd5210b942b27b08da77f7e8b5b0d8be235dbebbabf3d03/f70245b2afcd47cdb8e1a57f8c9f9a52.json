@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S1-C05-001",
+  "fingerprint": "990bbf7adf2197864dd5210b942b27b08da77f7e8b5b0d8be235dbebbabf3d03",
+  "call_id": "f70245b2afcd47cdb8e1a57f8c9f9a52",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "566fb1c1e5341b342cee6ae726324b7d2388a4c59ceeb920e3f894fb0b5951f8",
+  "image_sha256": [],
+  "usage": {
+    "input": 25247,
+    "output": 15306,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14847,
+    "totalTokens": 40553
+  },
+  "outcome": "completed",
+  "output_sha256": "0abb8bd7126f301562056a67762561f8c9cfc8563ceecb868573d450c7570d77",
+  "completed_at": "2026-12-03T22:38:01.060062+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English practice hint “What must 7 gain to make 10?” is not idiomatic or stage-appropriate for Grade 1: “gain” is ambiguous/advanced and makes the scaffold sound as if the number 7 itself gains something. Replace with “What do you add to 7 to make 10?” or “How many more than 7 make 10?” to preserve the Chinese scaffold “7再添几得10？” without changing the answer or leaking 13."
+      }
+    ],
+    "evidence": [
+      "Independently solved all arithmetic: 9+6=15 with 6 split into 1+5 because 9+1=10 and 10+5=15; 8+5=13 with 5 split into 2+3 because 8+2=10 and 10+3=13; 7+6=13 with 6 split into 3+3 because 7+3=10 and 10+3=13. All equalities in both decks are true.",
+      "Checked page order and feedback: page 4 asks 7+6=? with question_id q7plus6 and does not print 13; page 5 answers q7plus6 and shows the split 3+3, so practice/answer pairing is correct and immediate.",
+      "Compared zh-CN and en card by card: titles, leads, formulas, block texts, cues, takeaways, page order and answer_to all match mathematically; page 4 English wording “gain” is the only non-equivalent/stage-inappropriate localized phrase.",
+      "Source scope: topic PRI-G01-S1-C05-001 is Grade 1, term 1, chapter 5 “20以内的进位加法/凑十法”; the deck stays within within-20 carrying addition and uses only 9+6, 8+5, 7+6, with no unsupported exam/board claim. No figures are present, so no diagram geometry or label leakage applies."
+    ]
+  }
+}

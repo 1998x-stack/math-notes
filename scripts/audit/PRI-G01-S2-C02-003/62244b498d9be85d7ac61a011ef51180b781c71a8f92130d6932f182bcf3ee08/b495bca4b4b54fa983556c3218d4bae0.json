@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S2-C02-003",
+  "fingerprint": "62244b498d9be85d7ac61a011ef51180b781c71a8f92130d6932f182bcf3ee08",
+  "call_id": "b495bca4b4b54fa983556c3218d4bae0",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d5a176ca0f2c62cfbc210b818660c736246f97918f6c199d0088b08606e114f4",
+  "image_sha256": [],
+  "usage": {
+    "input": 24773,
+    "output": 17874,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17194,
+    "totalTokens": 42647
+  },
+  "outcome": "completed",
+  "output_sha256": "c69faf8f73da43f05998ef4a5cbb687782b6d5939bab990e09c2d3c69a9b8dcf",
+  "completed_at": "2026-12-03T22:45:11.558352+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "The row-tens rule is stated without the 1–100 chart's整十 exception or an explicit 0–99 chart assumption. In a standard 1–100 chart, 1–9 have tens digit 0 while 10 has tens digit 1; 11–19 have tens 1 while 20 has tens 2. Correction: state the chart convention and qualify the rule to non-整十 row sections (or use a 0–99 chart throughout)."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The rule 'right +1, down +10' is stated without boundary conditions. It fails or is undefined at row/column edges: 10 has no right neighbour, 91 has no below neighbour, and 39→40 changes the tens digit. Correction: add 'when that neighbour exists' and include a boundary example, or restrict the rule to interior cells."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The source topic description explicitly includes 斜着看, but the five-card plan covers only horizontal rows and vertical columns. Correction: add a diagonal-pattern card/example (e.g. 12→23→34, +11; 12→21, +9) or explicitly narrow the stated goal/source scope so the omission is not presented as complete coverage."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "No actual hundred chart/grid is shown on any page; the lesson uses isolated number strings, so left/right/above/below are not visually grounded for grade 1. Correction: add a deterministic 10×10 excerpt with 35 and 47 highlighted (or require a printed chart) before the neighbour practice."
+      }
+    ],
+    "evidence": [
+      "Page 2: 23,24,25 all have tens digit 2; 3,13,23 all have ones digit 3. These examples are correct.",
+      "Page 3: For 35, left=34, right=36, above=25, below=45; +1/+10 and reverse subtraction are correct for interior cells. Boundary counterexamples: 10 has no right cell; 91 has no below cell; 39+1=40 changes tens; 99+10 leaves the 1–100 chart.",
+      "Pages 4–5: For 47, left=46, right=48, above=37, below=57; 46/48 have tens 4 and 37/57 have ones 7. The practice and answer are mathematically correct.",
+      "English deck: numerical examples and answers match the Chinese deck page by page (35→34/36/25/45; 47→46/48/37/57). The cover takeaway 'Tens across; ones down' is terse but page 2 clarifies the intended invariants.",
+      "Source scope: topic description names 横着看、竖着看、斜着看; the deck has no diagonal example. No page contains an actual 10×10 hundred-chart figure."
+    ]
+  }
+}

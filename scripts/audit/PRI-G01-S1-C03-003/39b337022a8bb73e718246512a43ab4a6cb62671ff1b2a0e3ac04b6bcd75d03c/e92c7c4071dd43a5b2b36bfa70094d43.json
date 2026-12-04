@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S1-C03-003",
+  "fingerprint": "39b337022a8bb73e718246512a43ab4a6cb62671ff1b2a0e3ac04b6bcd75d03c",
+  "call_id": "e92c7c4071dd43a5b2b36bfa70094d43",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "622f6130a7a7acbfc9c630e6df5da7678e03d1d0e18535654b7fbfb42fb80bd8",
+  "image_sha256": [],
+  "usage": {
+    "input": 25141,
+    "output": 6450,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 5776,
+    "totalTokens": 31591
+  },
+  "outcome": "completed",
+  "output_sha256": "f9b333c51f678b05e89c1e07829656ab84183ee398a2b165acffb930d5979a51",
+  "completed_at": "2026-12-03T22:16:59.075618+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "Both languages tell learners to push the curved side 'perpendicular/at right angles to the circular faces' and not along the axis. Perpendicular to a circular face is the cylinder axis, so this push would slide rather than roll and contradicts the no-axis instruction. Correct to: push the curved side sideways along the table, at right angles to the cylinder's axis (zh: 沿与轴线垂直、贴着桌面的方向轻推曲面；不要沿轴线推)."
+      },
+      {
+        "page": 5,
+        "severity": "P0",
+        "message": "The exercise says push gently from the side while the tin stands upright, but the answer/lead says a push on the flat base will not roll it. It also omits that a side push can tip the tin; once it falls onto its curved side it may roll. Specify the condition: 'while it remains standing upright on the flat base, it does not roll; it may slide or tip; if it tips onto its curved side, it may then roll.'"
+      },
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "The summary repeats the incorrect rolling condition '曲面贴桌并垂直圆面推' / 'Curved side at right angles' and states '平放圆面不滚' without the upright/no-tipping condition. Replace with 'curved side on the table and push at right angles to the cylinder's axis' and qualify 'while standing on a flat base, it does not roll; it may slide or tip, and may roll after tipping over.'"
+      }
+    ],
+    "evidence": [
+      "Pages 1-3: independently checked counts: cover states 2 circular bases + 1 curved side; page 2 says the two flat circular bases are same size; page 3 says one curved lateral surface. These match an elementary right circular cylinder and the source description.",
+      "Page 4 coordinate check: take cylinder axis a=(1,0,0); the circular faces have normals ±a. A push 'perpendicular to the circular faces' is along ±a, which produces sliding along the axis, not rolling. Rolling on a horizontal table requires velocity perpendicular to a, e.g. (0,1,0).",
+      "Page 5 mechanics check: upright axis z; the bottom circular base contacts the table. A horizontal side push can slide the tin if friction holds, or tip it if the moment about the base edge is large enough. After tipping onto the curved side, the same object can roll; therefore the unconditional answer 'will not roll' is incomplete.",
+      "Page 6 inherits page 4's wrong direction word and page 5's missing condition; both language versions need the same correction: perpendicular to the axis, and no-roll only while upright on the flat base.",
+      "Translation check: zh-CN and en are sentence-by-sentence equivalent in count/meaning, but both reproduce the same mathematical defects on pages 4-6; page 5's '从旁边轻轻推' vs 'push on its flat base' is a pedagogical mismatch in both versions."
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S2-C02-001",
+  "fingerprint": "3b73b5b979147b20c8793710a4e89ae579b0ed5aa397f2380a6bef7b0a189bb0",
+  "call_id": "f81c939d19994ee9b3edd357d4dbbba0",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "54895f7d73634567961a5e5cc89ed6927915dad4fb208245affda67a5e7f3f3f",
+  "image_sha256": [],
+  "usage": {
+    "input": 26201,
+    "output": 18459,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17602,
+    "totalTokens": 44660
+  },
+  "outcome": "completed",
+  "output_sha256": "331149e6452d351b1a5a3d7467e1429e4df96115af1056c8d1d2ac2a8747df4e",
+  "completed_at": "2026-12-03T22:40:42.837574+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "zh-CN card 3 takeaway '每数一次，十位多1' is false at the last step shown: 90→100 adds one ten, but the tens digit becomes 0 and a hundreds digit appears. Replace it with '每数一次增加1个十；10个十是100' (the English 'Each step adds 1 ten' is correct)."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The cover takeaway in both languages only describes the ones-to-tens carry: zh-CN '满十进1个十' / en 'A full ten carries 1 ten'. It is incomplete for 99→100, where ten tens regroup to 1 hundred. Use a general regrouping statement such as '满十进一：10个一=1个十，10个十=1个百' / 'Regroup ten ones as one ten; ten tens make one hundred'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "en 'When ones fill ten, add 1 ten to get 20' can be misread as 19+10. Clarify the place-value operation: '9 ones + 1 one = 10 ones = 1 ten; the existing 1 ten plus the new 1 ten makes 2 tens = 20.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "en uses 'multiple of ten' for Grade 1, which is more advanced than the zh-CN term '整十数' and is not introduced in the deck. Use 'a number ending in 0' or define '整十数' consistently in both languages."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "en 'Turns' is a literal rendering of '拐弯数' and is not standard primary mathematical English; it can suggest rotation. Use 'crossing a ten' or 'tens transition' consistently in the title, cues and card 6."
+      }
+    ],
+    "evidence": [
+      "Pages 1-7 checked in both zh-CN and en; numeric sequences and practice/answer pairing are identical across languages.",
+      "Page 2: 19 = 1 ten + 9 ones; adding 1 one gives 10 ones = 1 ten; 1 ten + 1 ten = 2 tens = 20. The example is numerically correct.",
+      "Page 3: 10, 20, 30, ..., 90, 100; 90 + 10 = 100 and 10 tens = 100. The zh-CN takeaway fails at 90→100 because the tens digit resets to 0 and a hundreds digit is created.",
+      "Page 4: 27, 28, 29, 30, 31, 32; 29 + 1 = 30, then +1 repeatedly to 32; sequence and turn are correct.",
+      "Page 5: 99 = 9 tens + 9 ones; +1 one gives 10 ones = 1 ten; 9 tens + 1 ten = 10 tens = 100. The derivation is correct.",
+      "Pages 6-7: 58, 59, 60, 61, 62; 62 - 58 + 1 = 5; 59 + 1 = 60; each consecutive difference is 1. Practice question q1 is followed by the paired answer_to q1 without leaking the sequence on the practice page.",
+      "Source scope matches the topic description: one-by-one counting, counting by tens, 19→20, 29→30 via the 27-32 example, 99→100, and 10 tens = 100. No false exam provenance is claimed.",
+      "No figures are used in either deck, so there are no SVG geometry or label-alignment checks to perform."
+    ]
+  }
+}

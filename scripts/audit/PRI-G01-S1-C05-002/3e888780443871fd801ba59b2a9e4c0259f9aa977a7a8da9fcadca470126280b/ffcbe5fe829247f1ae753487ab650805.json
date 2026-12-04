@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S1-C05-002",
+  "fingerprint": "3e888780443871fd801ba59b2a9e4c0259f9aa977a7a8da9fcadca470126280b",
+  "call_id": "ffcbe5fe829247f1ae753487ab650805",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f204ad3ff59288f012695887d7362f70cc3f4f4eac5afae8d8257b4db5736717",
+  "image_sha256": [],
+  "usage": {
+    "input": 25763,
+    "output": 18185,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17302,
+    "totalTokens": 43948
+  },
+  "outcome": "completed",
+  "output_sha256": "2e10783df95b7cca54b9059d07a0d60251c06e5771761c587a0fdb3d286faccd",
+  "completed_at": "2026-12-03T22:40:22.714504+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level scope/title mismatch: the cover and title promise an addition table ('把9、8、7加几排成表' / 'Arrange 9-, 8- and 7-plus facts'), but the deck never shows a table and only presents isolated facts; 7-plus is represented only by 7+6. The source description asks to establish a complete addition table. Add a compact row/column addition table or narrow the title/goal to the 9-plus and 8-plus patterns and remove the table promise."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The eyebrow '看行看列' / 'Rows and columns' promises both row and column patterns, but the lead only explains the row pattern (fixed first addend; second addend increases by 1). Add the column pattern (fixed second addend; first addend increases by 1; sum increases by 1) or change the eyebrow to '看行' / 'Rows'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The '常见错法' / 'Common slip' block is marked role=wrong, but 6=2+4 is a valid decomposition and 7+2=9 is true; 7+6=7+2+4=9+4=13. The defect is pedagogical framing: it presents a valid alternative as wrong because it does not make ten in one step. Reframe as 'less useful for make-ten' or replace with a genuine arithmetic error such as writing 7+3=9. Also avoid the unverified frequency word 'common'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Translation/pedagogical equivalence: Chinese takeaway '先看规律，再算得数。' includes both spotting the pattern and then calculating the result, while English 'Spot the pattern.' omits the calculation action. Use 'Spot the pattern, then calculate the result.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: 9+2=11 and 9+3=12 are correct; with 9 fixed, second addend +1 gives sum +1, and the stated next fact 9+4=13 is correct.",
+      "Page 3: 8+5=8+(2+3)=(8+2)+3=10+3=13; the split 5=2+3 is valid.",
+      "Pages 4-5: 7+6=7+(3+3)=(7+3)+3=10+3=13; the answer 13 and the shown steps are correct, and the answer immediately follows the practice card.",
+      "Page 5 alternative-split check: 6=2+4 gives 7+6=7+2+4=9+4=13, so 2+4 is mathematically valid; it only fails the one-step make-ten choice.",
+      "Page 6: 8+3=11 and 8+4=12 are correct and follow the fixed-first-addend row pattern; no column pattern is shown despite the eyebrow.",
+      "Translation comparison: the two decks agree on all displayed equations and answers; the noted page 1 takeaway omission is the only substantive prose-action discrepancy found.",
+      "Topic metadata is math_review_status='not_reviewed'; I re-solved every displayed equation independently rather than relying on the generator. The shown arithmetic is correct, but the source's complete-table scope is not met.",
+      "No figures/SVG/table are present, so no geometric or table-geometry check was possible; source scope remains broader than the deck's isolated-fact presentation."
+    ]
+  }
+}

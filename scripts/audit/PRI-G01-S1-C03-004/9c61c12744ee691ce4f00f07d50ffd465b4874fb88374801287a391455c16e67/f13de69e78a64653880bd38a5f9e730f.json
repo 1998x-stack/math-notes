@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S1-C03-004",
+  "fingerprint": "9c61c12744ee691ce4f00f07d50ffd465b4874fb88374801287a391455c16e67",
+  "call_id": "f13de69e78a64653880bd38a5f9e730f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "48fab99002914bc4270aaba41536d2fe43f3a9336c3a9efab319b281c972a5e0",
+  "image_sha256": [],
+  "usage": {
+    "input": 23347,
+    "output": 12834,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12333,
+    "totalTokens": 36181
+  },
+  "outcome": "completed",
+  "output_sha256": "794126adad574bec7c5c0936a00ae2d80985b27202a13b435eec7deee73c07cf",
+  "completed_at": "2026-12-03T11:32:17.797843+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English practice option 'Block' does not preserve Chinese '方积木' (square/cubic block); a generic block is not necessarily angular, so the intended rejection 'a block has corners' depends on an unstated condition. Change the option to 'Square block' or 'Cube' and mirror that term in the page-5 reason."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English 'rolls any way' is not an idiomatic/precise equivalent of '能任意滚动'; use 'can roll in any direction' and specify 'a square block/cube has corners' consistently with page 4."
+      }
+    ],
+    "evidence": [
+      "Deck-level: topic source row is primary grade 1 '球'; description says the ball is circular from every direction and can roll freely. No exam provenance or prerequisite claim is made; difficulty is concrete observation, appropriate for grade 1.",
+      "Pages 1-2: Independently checked sphere geometry: every orthographic view of a sphere has a circular outline; a sphere has no vertices or edges. The front/top/side observation is consistent with the stated 'all directions' claim; page 2 correctly says 'outline' and 'no sharp corners'.",
+      "Page 3: On the stated flat surface, a sphere can roll forward and sideways; the two examples are valid instances of arbitrary horizontal rolling. The flat-ground condition is stated in the lead.",
+      "Pages 4-5: Correct intended answer is the ball: a sphere satisfies both properties; a cube/square block has 8 vertices, 12 edges, 6 flat faces, and cannot roll smoothly in arbitrary directions. The Chinese answer is correct. The English 'Block' loses the '方' condition, so the option and justification are under-specified; this is a translation/pedagogy defect, not a P0 math error.",
+      "Translation comparison: Pages 1-3 are substantially equivalent, with page 3 English 'still rolls' slightly less explicit but supported by the forward/side examples. Pages 4-5 contain the '方积木' -> 'Block' and '能任意滚动' -> 'rolls any way' equivalence defects."
+    ]
+  }
+}

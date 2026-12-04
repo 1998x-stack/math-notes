@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S1-C01-002",
+  "fingerprint": "b940700e32605a9d41432b1ff59e46f31a9f9840f265193bd528bf29734b4080",
+  "call_id": "8570a808defc4fe28cab15e37ec29505",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "9fc54b43b534ef7977d105e66343be7596251c0b166745c38196ebc7961b40f0",
+  "image_sha256": [],
+  "usage": {
+    "input": 24218,
+    "output": 18945,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18157,
+    "totalTokens": 43163
+  },
+  "outcome": "completed",
+  "output_sha256": "59af53bf8b1c8bcea8130cb4e0797b3e66edf7636cfcff442d8150b3e241ff94",
+  "completed_at": "2026-12-03T10:53:19.635946+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level scope gap: the source topic description includes numeral shape, 日字格 writing, and stroke order for 0–10, but this plan only covers recognition/order and 0's meaning. Either add a verified writing page with correct stroke order and 日字格 practice, or narrow the title/goal so it does not imply full coverage of the source topic."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Page 4 is not Grade 1 accessible: the lead '读一读区别' / 'Read the difference' is unclear, and '闭合的圈' / 'closed loop' / 'stacked vertically' are unnecessarily advanced. Replace with simple visual wording such as '0是一个圈；8是两个圈上下相连。' / '0 is one loop; 8 is two loops, one above the other.'"
+      },
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "The practice item is missing its counting condition: '空盒用哪个数？' / 'Which number shows the empty box?' does not state that the quantity is the number of balls inside. An empty box itself is one object, so 1 is a plausible answer; the English wording also shifts the meaning. Ask '盒子里有几个球？' / 'How many balls are in the box?' (or show an empty box with 0 balls) and keep the intended answer 0 only after that clarification."
+      }
+    ],
+    "evidence": [
+      "Page 2: the sequence 0,1,2,3,4,5,6,7,8,9,10 is correctly ordered; the ruler statement correctly treats the 0 mark as a starting reference, not as a length; both languages preserve the empty-plate/0-objects example.",
+      "Page 3: 4+1=5, so '4后面是5' and 'after 4 comes 5' are correct; the listed sequence contains 11 numbers from 0 to 10 inclusive.",
+      "Page 5: starting with 3 balls and removing all leaves 0; the transformation 3→0 is correct in both languages and matches 'no balls remain'.",
+      "Page 6: if counting balls inside an empty box, the answer is 0; if counting the box as an object, the answer is 1. The item does not disambiguate, and the English 'shows the empty box' is not equivalent to the Chinese '用哪个数'.",
+      "Page 7: the answer page gives 0 for empty contents and 5 for the number after 4; 4+1=5 is correct, and question_id/answer_to 'empty-box-1' match.",
+      "Page 4: standard printed 0 is one closed loop and 8 is two vertically stacked loops, so the comparison content is acceptable, but the instruction and vocabulary are not Grade 1 accessible in either language.",
+      "Translation check: pages 1,2,3,5,7 preserve the same quantities, sequence, and answers; pages 4 and 6 contain the clarity/equivalence defects above. Source-scope check: the source description includes 日字格 writing and stroke order, which the deck omits."
+    ]
+  }
+}
