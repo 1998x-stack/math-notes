@@ -105,3 +105,61 @@ def derive(bundle,packet):
         deck["platform"]=q["platform"]
         result[e["variant"]]=deck
     return result
+
+# Deliberately smaller than RFC 6902: no deletion, array mutation, arbitrary
+# keys, routing changes, or math/figure replacement. Full bundles remain valid.
+PATCH_GATES={"schema","communication","render","render_or_consistency","math","visual"}
+PATCH_PATH=re.compile(r"/(zh-CN|en)(?:/cards/(0|[1-9][0-9]*)(?:/blocks/(0|[1-9][0-9]*))?)?/([a-z_]+)")
+ROOT_PATCH_FIELDS={"title","series","goal","curriculum","source"}
+CARD_PATCH_FIELDS={"title","eyebrow","lead","caption","takeaway","cue"}
+BLOCK_PATCH_FIELDS={"title","text"}
+
+
+def resolve_generation(response, previous=None, feedback=None):
+    """Materialize a full candidate without mutating the previous bundle.
+
+    Validation and math review of the complete candidate remain mandatory.
+    """
+    if not isinstance(response,dict):
+        raise ValueError("generator response must be an object")
+    if "patch" not in response:
+        return response
+    if (set(response)!={"patch"} or not isinstance(previous,dict)
+            or set(previous)!=set(LANGUAGES) or not isinstance(feedback,dict)
+            or feedback.get("gate") not in PATCH_GATES or feedback.get("require_full_bundle")):
+        raise ValueError("patch not permitted; return a complete bilingual bundle")
+    ops=response["patch"]
+    if not isinstance(ops,list) or not 1<=len(ops)<=24:
+        raise ValueError("patch must have 1–24 operations")
+    candidate=deepcopy(previous)
+    seen=set()
+    for op in ops:
+        if (not isinstance(op,dict) or set(op)!={"op","path","value"}
+                or op["op"] not in ("add","replace") or not isinstance(op["path"],str)
+                or len(op["path"])>128 or not isinstance(op["value"],str)
+                or not op["value"].strip() or len(op["value"])>2000):
+            raise ValueError("invalid text patch operation")
+        path=op["path"]
+        match=PATCH_PATH.fullmatch(path)
+        if not match or path in seen:
+            raise ValueError("unsupported or duplicate patch path: "+path)
+        seen.add(path)
+        language,card_index,block_index,field=match.groups()
+        allowed=ROOT_PATCH_FIELDS if card_index is None else BLOCK_PATCH_FIELDS if block_index is not None else CARD_PATCH_FIELDS
+        if field not in allowed:
+            raise ValueError("patch cannot change protected field: "+path)
+        try:
+            parent=candidate[language]
+            if card_index is not None: parent=parent["cards"][int(card_index)]
+            if block_index is not None: parent=parent["blocks"][int(block_index)]
+        except (KeyError,IndexError,TypeError,ValueError) as e:
+            raise ValueError("patch parent does not exist: "+path) from e
+        if not isinstance(parent,dict):
+            raise ValueError("patch parent must be an object: "+path)
+        exists=field in parent
+        if (op["op"]=="add" and exists) or (op["op"]=="replace" and (not exists or not isinstance(parent[field],str))):
+            raise ValueError("patch add requires absent field; replace requires existing text: "+path)
+        parent[field]=op["value"]
+    if candidate==previous:
+        raise ValueError("patch did not change the candidate")
+    return candidate
