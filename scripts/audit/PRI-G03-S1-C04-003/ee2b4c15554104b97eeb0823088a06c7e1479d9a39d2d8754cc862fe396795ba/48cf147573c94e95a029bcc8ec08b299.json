@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G03-S1-C04-003",
+  "fingerprint": "ee2b4c15554104b97eeb0823088a06c7e1479d9a39d2d8754cc862fe396795ba",
+  "call_id": "48cf147573c94e95a029bcc8ec08b299",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e42aad804b3121d71526f7fda5e9727d71eb3e07d72f3a644eec147b9a5973d5",
+  "image_sha256": [],
+  "usage": {
+    "input": 50492,
+    "output": 15798,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15398,
+    "totalTokens": 66290
+  },
+  "outcome": "completed",
+  "output_sha256": "549703a1f12cd63147b176ab87c718e82d0af081480c5745004a3602791e78da",
+  "completed_at": "2026-12-04T07:51:19.989150+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English deck changes the Chinese word formula (商×除数+余数=被除数) into Q×D+R=N and uses Q/D/R/N again on page 6, while page 4 uses word labels. Page 6 never redefines the letters, so the Grade 3 recap is not self-contained and the representation is not pedagogically equivalent to the Chinese deck. Standardize to English word labels (quotient, divisor, remainder, dividend) throughout, or define the letters once and reuse them consistently with a visible mapping."
+      }
+    ],
+    "evidence": [
+      "Page 3: 57 ÷ 4 = 14 remainder 1; 14×4+1 = 56+1 = 57, and 1 < 4. Correct in both zh-CN and en.",
+      "Page 5: 74 ÷ 6 = 12 remainder 2; 12×6+2 = 72+2 = 74, and 2 < 6. Correct in both zh-CN and en.",
+      "Page 2: zh-CN formula uses 商/除数/余数/被除数; en formula uses Q/D/R/N with a label block. Mathematically equivalent, but the en page adds symbolic notation not present in the Grade 3 Chinese version.",
+      "Page 4: practice gives 74 ÷ 6 = 12 R 2 and asks for verification; the verification arithmetic 12×6+2=74 is not shown until page 5, so the practice answer is not directly leaked.",
+      "Pages 1–6: no diagrams are used; the worked example, independent practice, and immediate next-page feedback are present in both languages."
+    ]
+  }
+}

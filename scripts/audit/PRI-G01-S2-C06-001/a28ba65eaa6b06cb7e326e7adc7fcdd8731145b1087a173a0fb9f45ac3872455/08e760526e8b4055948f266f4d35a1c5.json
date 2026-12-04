@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S2-C06-001",
+  "fingerprint": "a28ba65eaa6b06cb7e326e7adc7fcdd8731145b1087a173a0fb9f45ac3872455",
+  "call_id": "08e760526e8b4055948f266f4d35a1c5",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "dcb9fa739fc3bfa850342b8d90e45ef1dd382ac35c7b0c8d0bd637af0b308c7b",
+  "image_sha256": [],
+  "usage": {
+    "input": 54322,
+    "output": 26108,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 25535,
+    "totalTokens": 80430
+  },
+  "outcome": "completed",
+  "output_sha256": "98b4a051ac3eb4e554d6bad35be396608d03a79c3ef70cec38b373cabf0edf0a",
+  "completed_at": "2026-12-04T09:17:46.449568+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Both decks assess '4个直角' / '4 right angles' on the answer page, but page 2 only teaches '长方形4边4角' / 'Rectangle: 4 sides, 4 angles' and never introduces right angles. The term is also beyond the stated grade-1 scope and is not defined for the learner. Either teach the square-corner/right-angle feature before the practice or remove it from the answer and assess only side counts and equal/unequal side lengths."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English deck translates the primary '角' as 'angles' ('Circle: no angles', '4 angles'), which is a more formal mathematical register than the intended primary 'corners'. Use 'no corners' and '4 corners' consistently (or explicitly explain 'angles') so the English deck is pedagogically equivalent to the Chinese deck."
+      }
+    ],
+    "evidence": [
+      "Page 3: a cube face is a square; '描面得到正方形' / 'the traced shape is a square' is correct in both decks.",
+      "Pages 4-5: A(1,1), B(5,1), C(5,3), D(1,3) give side lengths 4,2,4,2 and four right angles; width 4 != height 2, so the drawn shape is a non-square rectangle. The answer 'rectangle, not square' is mathematically correct.",
+      "Pages 1-2: the figure_scene contains a 4 x 1.2 rectangle, a 1.4 x 1.4 square, a triangle of base 2.5 and height 1.8, and a circle of radius 1.1; all are distinct, correctly typed, and inside the stated bounds.",
+      "Page 6: 'book cover often a rectangle' and 'clock face often a circle' are hedged and acceptable; no false universal or fabricated source claim.",
+      "Translation check: zh-CN and en page sequences match in mathematical objects, answers, and page purposes; the issues above are shared difficulty/terminology problems, not changed answers.",
+      "Figure checks are based on the supplied figure_scene coordinates; rendered PNG/visual review was not available because runtime visual=skip."
+    ]
+  }
+}

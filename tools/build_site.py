@@ -7,7 +7,9 @@ from pathlib import Path
 from datetime import date
 from urllib.parse import quote
 from xml.sax.saxutils import escape as xml_escape
+from PIL import Image
 from site_markup import render_description, render_formula
+from validate_schema import publication_errors
 from catalog import ROOT, DATA, TAX, load, views, group, require, note_dir, language_slot, variant_id, LANGUAGE_SLOTS, PLATFORM_SLOTS
 SKILL = ROOT / ".pi/skills/math-note-design"
 STAGES = TAX["stages"]
@@ -52,6 +54,12 @@ def read_cards(folder, manifest):
         require(b.startswith(b"\x89PNG\r\n\x1a\n") and b[12:16]==b"IHDR",f"{p}: PNG header")
         require(struct.unpack(">II",b[16:24])==(manifest["width"],manifest["height"]),f"{p}: size mismatch")
         require(sha(p)==f.get("sha256"),f"{p}: hash mismatch")
+        try:
+            with Image.open(p) as im:
+                require(im.format=="PNG" and im.size==(manifest["width"],manifest["height"]),f"{p}: invalid decoded PNG")
+                im.load()
+        except (OSError,SyntaxError,ValueError) as e:
+            raise ValueError(f"{p}: corrupt or undecodable PNG") from e
         names.append(name)
     require({p.name for p in folder.glob("*.png")}==set(names),f"{folder}: stale or unexpected PNG")
     return names
@@ -87,6 +95,8 @@ def publications(out, byid):
     for path in sorted((ROOT/"notes").rglob("publication.json")):
         require(not path.is_symlink(),f"{path}: symlink")
         x=jsread(path); folder=path.parent; rid=x.get("topic_id"); variant=x.get("variant")
+        schema_errors=publication_errors(x)
+        require(not schema_errors,f"{path}: publication schema: "+"; ".join(schema_errors))
         require(x.get("schema_version")==1 and rid in byid and isinstance(variant,str),f"{path}: identity mismatch")
         require(x.get("platform") in PLATFORM and x.get("language") in {"zh-CN","en","en-GB"} and isinstance(x.get("title"),str) and x["title"].strip(),f"{path}: profile")
         slot=language_slot(x["language"])
@@ -136,6 +146,9 @@ def production_status(rows,pub):
             blocked.append(entry)
     return {"source":snapshot["source"],"blocked":blocked,
             "blocked_topics":len(blocked),
+            "snapshot_blocked_topics":len(snapshot["blocked"]),
+            "asset_complete_snapshot_topics":len(snapshot["blocked"])-len(blocked),
+            "is_live_queue":False,
             "produced_topics":len(pub),
             "complete_topics":sum(len(v)==len(LANGUAGE_SLOTS)*len(PLATFORM_SLOTS) for v in pub.values()),
             "automated_asset_validated_variants":sum(len(v) for v in pub.values()),
@@ -320,7 +333,7 @@ def main():
     grade_names={STAGES[rr[0]["stage"]]+" / "+group_title(g,rr)+" ("+g.split("/")[-1]+")":rr for g,rr in grades.items()};grade_routes={STAGES[rr[0]["stage"]]+" / "+group_title(g,rr)+" ("+g.split("/")[-1]+")":route_grade(g) for g,rr in grades.items()}
     edge_count=sum(len(r["prerequisite_ids"]) for r in rows);candidate_count=sum(len(r["prerequisite_candidates"]) for r in rows)
     metrics='<div class="metrics">'+metric("总知识点",len(rows))+metric("已生产知识点",production["produced_topics"])+metric("六版本齐全知识点",production["complete_topics"])+metric("自动资产校验通过版本",production["automated_asset_validated_variants"],"非数学或人工视觉审核")+metric("已登记 BLOCKED 知识点",production["blocked_topics"],"仓库快照，非实时本地队列")+metric("知识点覆盖率",str(pct(done,len(rows)))+"%",f"{done} / {len(rows)}")+metric("已发布版本",variant_count)+metric("已发布 PNG",images)+metric("规划版本槽位",len(rows)*6,f"{variant_count} 已发布 · {pct(variant_count,len(rows)*6)}%")+metric("草稿版本",work["draft"])+metric("审核中版本",work["reviewing"],"可能已经上线")+metric("自动上线待审核版本",work["auto_available"])+metric("正式审核通过版本",work["editorial_published"])+metric("无详细描述或提纲",sum(not r["description"] for r in rows))+metric("补写奥数提纲",sum(r["source"].get("description_origin")=="editorial_outline" for r in rows),"原始详细描述缺失")+metric("前置候选",candidate_count,f"另有 {edge_count} 条明确录入关系")+'</div>'
-    blocked_html='<section class="section"><h2>已登记 BLOCKED 知识点</h2><p class="muted">来源：'+esc(production["source"])+'。本地队列尚未提交的状态不可见；六版本通过资产校验后自动从此列表移除。</p>'+('<ul>'+''.join('<li>'+link(page,route_topic(byid[e["topic_id"]]),byid[e["topic_id"]]["title"])+': '+esc(e.get("reason","已登记阻塞"))+'</li>' for e in production["blocked"])+'</ul>' if production["blocked"] else '<p>当前快照无未解决的 BLOCKED 条目。</p>')+'</section>'
+    blocked_html='<section class="section"><h2>已登记 BLOCKED 知识点</h2><p class="muted">来源：'+esc(production["source"])+'。本地队列尚未提交的状态不可见；六版本通过资产校验后自动从此列表移除；0 不代表本地队列无 BLOCKED，此处也不提供实时计数。</p>'+('<ul>'+''.join('<li>'+link(page,route_topic(byid[e["topic_id"]]),byid[e["topic_id"]]["title"])+': '+esc(e.get("reason","已登记阻塞"))+'</li>' for e in production["blocked"])+'</ul>' if production["blocked"] else '<p>当前快照无未解决的 BLOCKED 条目。</p>')+'</section>'
     body=head("PRODUCTION DASHBOARD","建设仪表盘","基于实际仓库数据与通过校验的发布清单生成；不收集访问量或下载量，也不把示例计入生产进度。")+metrics+blocked_html+'<section class="section"><h2>学段完成率</h2>'+table_rows(page,stage_names,stage_routes,pub)+'</section><section class="section"><h2>领域分布与完成率</h2>'+table_rows(page,domain_names,domain_routes,pub)+'</section><section class="section"><h2>年级与课程体系</h2>'+table_rows(page,grade_names,grade_routes,pub)+'</section><section class="section"><h2>数据出口</h2><p>CSV 与 JSONL 为知识点数据，不包含图片。</p><div class="actions">'+link(page,"data/knowledge_points.jsonl","全部 JSONL","button")+link(page,"data/knowledge_points.csv","全部 CSV","secondary")+link(page,"data/stats.json","机器可读统计","secondary")+'</div></section>'
     write(out,page,"仪表盘","实时构建时统计",body,"dashboard",breadcrumb(page,[("仪表盘",None)]))
     page="examples/index.html"

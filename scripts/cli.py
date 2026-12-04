@@ -25,8 +25,9 @@ def controller_lock():
 
 class RunState:
     """Thread-safe durable progress snapshot; never touches Git."""
-    def __init__(self,selected,reused=(),source_changed=(),started_at=None,stop_event=None):
+    def __init__(self,selected,reused=(),source_changed=(),started_at=None,stop_event=None,max_workers=2):
         self.selected=list(selected); self.reused=list(reused); self.source_changed=list(source_changed)
+        self.max_workers=max_workers
         self.started_at=started_at or progress.now(); self.fatal=None
         self.finished=False
         self.stop_event=stop_event
@@ -39,13 +40,13 @@ class RunState:
         with self.lock:
             if self.finished: return
             progress.write_progress(conn,self.selected,reused=self.reused,source_changed=self.source_changed,
-                                     started_at=self.started_at,fatal=self.fatal,
+                                     started_at=self.started_at,fatal=self.fatal,max_workers=self.max_workers,
                                      stop_requested=self.stop_event is not None and self.stop_event.is_set())
     def finish(self,conn,stop_requested=False):
         with self.lock:
             self.finished=True
             return progress.write_report(conn,self.selected,reused=self.reused,source_changed=self.source_changed,
-                                          started_at=self.started_at,fatal=self.fatal,
+                                          started_at=self.started_at,fatal=self.fatal,max_workers=self.max_workers,
                                           finished=True,stop_requested=stop_requested)
 
 def worker(allowed,c,pi,stop,run_state):
@@ -135,7 +136,7 @@ def parser():
         a.add_argument("--limit",type=int)
         a.add_argument("--dry-run",action="store_true")
         if name=="run":
-            a.add_argument("--concurrency",type=int,choices=[1,2])
+            a.add_argument("--concurrency",type=int,choices=[1,2,3,4])
             a.add_argument("--resume",action="store_true",help="recover interrupted jobs (also default)")
             a.add_argument("--sync",action="store_true",help="reconcile current catalog/runner fingerprints for unpromoted empty-slot jobs; reuse completed seals")
     sub.add_parser("status")
@@ -190,7 +191,7 @@ def main(argv=None):
             allowed={p["key"] for p in packets}
             stop=threading.Event()
             pi.stop_event=stop
-            run_state=RunState(allowed,reused,source_changed,stop_event=stop)
+            run_state=RunState(allowed,reused,source_changed,stop_event=stop,max_workers=c["concurrency"])
             with contextlib.closing(db.connect()) as conn: run_state.update(conn)
             # Keep the heartbeat alive while active calls drain after a signal.
             monitor=progress.ProgressMonitor(run_state,threading.Event(),db.connect).start()

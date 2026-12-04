@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G03-S1-C05-002",
+  "fingerprint": "e4cd4b1f6a9506aa75b5d8d11c248f6d3643eb5ce3b667d017195693e2270a51",
+  "call_id": "9d32b0d8c99a4e3a92ee03645557c664",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "699084fb7e165de9ea4cc71cc813bbb215ae4c941faba07a154c9fdf5b764385",
+  "image_sha256": [],
+  "usage": {
+    "input": 52426,
+    "output": 19185,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18660,
+    "totalTokens": 71611
+  },
+  "outcome": "completed",
+  "output_sha256": "fc4d48f34c28dc4cef07d7d43d987dd601de214e7803089254e3b92611cd7bdb",
+  "completed_at": "2026-12-04T08:18:06.563124+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Cover lead mismatch: zh-CN says '先数四条边' (count the four sides) while en says 'Add the four sides'; counting sides is not the perimeter operation. Align the wording, e.g. zh-CN '先把四条边相加，再学会（长+宽）×2。' or en 'First identify the four sides, then learn (length + width) × 2.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The English inverse example does not state the task: title is 'Example: perimeter 20, width 4' and lead says only 'Find half the perimeter first'; the Chinese title says '求长'. Add 'find the length' to the English title/lead so the example question is explicit before the solution."
+      }
+    ],
+    "evidence": [
+      "Card 2 (both languages): AB=6, BC=4 rectangle has perimeter 6+4+6+4=20; scene coordinates A(0,0), B(6,0), C(6,4), D(0,4) give opposite sides AB=DC=6 and BC=AD=4, matching the equal-mark specification.",
+      "Card 3 (both languages): 6+4+6+4=(6+4)×2=20; the formula perimeter=(length+width)×2 is correct.",
+      "Card 4 (both languages): 20÷2−4=10−4=6, so length 6 cm from perimeter 20 cm and width 4 cm; correct inverse calculation, though English task wording is incomplete (issue above).",
+      "Cards 5–6 (both languages): (8+3)×2=11×2=22; practice answer 22 cm is correct and appears only on the following answer card.",
+      "Cards 7–8 (both languages): 24÷2−5=12−5=7; check 7+5=12 and 12×2=24, so length 7 cm is correct and practice answer is not leaked.",
+      "Source scope: Grade 3 primary rectangle perimeter, no false exam-board provenance; both decks use the same figures and formulas. Translation comparison found the two P1 wording issues above; all other instructional sentences are mathematically equivalent."
+    ]
+  }
+}

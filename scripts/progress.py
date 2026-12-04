@@ -18,7 +18,7 @@ def now():
     return datetime.now(timezone.utc).isoformat()
 
 def snapshot(conn, selected, *, reused=(), source_changed=(), started_at=None,
-             finished=False, fatal=None, stop_requested=False):
+             finished=False, fatal=None, stop_requested=False, max_workers=2):
     selected=list(dict.fromkeys(selected))
     wanted=set(selected)
     rows={r["key"]:dict(r) for r in conn.execute("SELECT key,status,attempts,error,updated FROM jobs") if r["key"] in wanted}
@@ -62,7 +62,7 @@ def snapshot(conn, selected, *, reused=(), source_changed=(), started_at=None,
         "calls":usage.summary(wanted),
         "calls_scope":"all recorded calls for selected topics, across runs",
         "run_calls":usage.summary(wanted,since=run_since) if run_since is not None else None,
-        "limits":{"max_workers":2,"controller":1},
+        "limits":{"max_workers":max_workers,"controller":1},
     }
 
 def write_progress(conn, selected, **kw):

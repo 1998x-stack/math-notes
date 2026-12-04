@@ -98,8 +98,8 @@ def revise(topic, deck, lang):
         if len(c)!=6: raise ValueError("unexpected base")
         s(2,"takeaway","余数小于4；验算4×13=52。","Remainder below 4; check 4×13=52.")
         s(4,"takeaway","验算4×10+2=42，且0≤2<4。","Check 4×10+2=42 and 0≤2<4.")
-        b(5,1,"除数不为0；商开始后，不够商1就写0；余数非负且小于除数。",
-          "Divisor nonzero; after the quotient starts, write 0 if too small; remainder is nonnegative and below the divisor.")
+        b(5,1,"除数不能为0；商开始后，当前部分不够商时，这一位写0；余数非负且小于除数。",
+          "Divisor cannot be 0; after the quotient starts, write 0 when the current partial dividend is too small; remainder is nonnegative and below the divisor.")
         # A separate card avoids mixing a tall array with two prose blocks.
         c.insert(3,dict(layout="concept",purpose="explain",
             title=tr("竖式：52÷4","Long division: 52÷4"),
@@ -112,16 +112,16 @@ def revise(topic, deck, lang):
         if len(c)!=6: raise ValueError("unexpected base")
         s(0,"lead","从高位除起；商开始后，要写需要占位的0。","Start at the highest place; write needed zeros after the quotient starts.")
         b(0,0,"按数位分步算，商中的占位0不能漏。","Work by place value; keep zero placeholders.")
-        s(1,"title","首位不够商1：128÷4","First digit too small: 128÷4")
+        s(1,"title","首位不够商：128÷4","First digit too small: 128÷4")
         c[1]["formula"]=eq("128","÷","4","=","32")
-        b(1,0,"百位1不够商1，就看12个十；12÷4=3，商3写在十位；8÷4=2。",
+        b(1,0,"百位1不够商，就看12个十；12÷4=3，商3写在十位；8÷4=2。",
           "1 hundred is too small; use 12 tens. 12÷4=3, put 3 in tens; 8÷4=2.")
-        b(1,1,"首位不够时不写前导0；商开始后，每一位都要写。","Omit leading zero; after the quotient starts, write every remaining place.")
-        s(3,"takeaway","商开始后，当前部分不够商1就写0。","After the quotient starts, write 0 when the current partial dividend is too small.")
-        c.insert(4,extra(("商中间也会有0","Zero inside the quotient"),
+        b(1,1,"首位不够时不写前导0；商开始后，每一位都要写。","Omit the leading 0; after the quotient starts, write every remaining place.")
+        s(3,"takeaway","商开始后，当前部分不够商时就写0。","After the quotient starts, write 0 when the current partial dividend is too small.")
+        c.insert(4,extra(("商中间也会有0","0 inside the quotient"),
             ("408÷4：按百、十、个位计算。","408÷4: work through hundreds, tens and ones."),
             eq("408","÷","4","=","102"),("按位算","By place"),
-            ("4÷4=1；0÷4=0；8÷4=2。十位的0不能省略。","4÷4=1; 0÷4=0; 8÷4=2. Do not omit the tens zero."),
+            ("4÷4=1；0÷4=0；8÷4=2。十位的0不能省略。","4÷4=1; 0÷4=0; 8÷4=2. Do not omit the 0 in the tens place."),
             ("看占位","Keep the zero"),("当前部分包含上一位的余数。","The current partial dividend includes the previous remainder.")))
     elif topic == IDS[5]:
         if len(c)!=6: raise ValueError("unexpected base")

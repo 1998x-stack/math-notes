@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S1-C05-001",
+  "fingerprint": "f9071d7c8048e89168a2ee6e9844565414deefe1de4287a85115070de98b9826",
+  "call_id": "efc5d7b83ca54c7a8924fd070af8a6d8",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "9610a9b42eee1763c7231c20458349c65c200052a1cc7436789e0b632175d5dc",
+  "image_sha256": [],
+  "usage": {
+    "input": 50488,
+    "output": 16817,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16241,
+    "totalTokens": 67305
+  },
+  "outcome": "completed",
+  "output_sha256": "c4bce14b1479ac8665ceb1d85ec62a4e14f209a681dabb5415bbb7b690c44888",
+  "completed_at": "2026-12-04T10:08:32.097255+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "In the zh-CN deck, the direction-cross figure labels are N/E/S/W (English initials), with no Chinese legend. This is not localized for the grade-2 Chinese audience and can obscure the mapping to 北/东/南/西. Use Chinese labels or add an explicit caption such as 'N=北, E=东, S=南, W=西'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English lead says 'Maps put north up and south down', dropping the Chinese qualifier '通常' (usually). This overgeneralizes map orientation. Revise to 'Maps usually put north at the top and south at the bottom.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The English practice wording is ambiguous: 'What is her right?' does not clearly ask for a direction, and the hint 'point right' can be read as 'point to the right' rather than 'extend your right hand'. Page 5's 'Her right is east.' is likewise unidiomatic. Use 'What direction is on her right?', 'Face north, then hold out your right hand.', and 'East is on her right.'"
+      }
+    ],
+    "evidence": [
+      "Page 2 geometry check: N=(0,3), S=(0,-3), W=(-3,0), E=(3,0); NS and WE are perpendicular, so the cross correctly places north up, south down, west left, east right.",
+      "Page 3 check: with a person facing east, front=east, back=west, left=north, right=south; the deck's statements and takeaway are mathematically correct.",
+      "Page 4 check: with a person facing north, right=east; the answer on page 5 is mathematically correct, but the English wording and hint are ambiguous.",
+      "Translation comparison: zh-CN page 2 says '地图通常上北下南'; en page 2 says 'Maps put north up and south down', omitting 'usually'.",
+      "Localization check: zh-CN page 2 figure visibly uses the ASCII IDs N/E/S/W rather than 北/东/南/西, and no caption defines the initials."
+    ]
+  }
+}

@@ -54,6 +54,11 @@
     },
     "review": {
       "type": "object",
+      "required": [
+        "math",
+        "visual",
+        "evidence"
+      ],
       "properties": {
         "math": {
           "enum": [
@@ -75,5 +80,37 @@
     "skill_version": {
       "type": "string"
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "published"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "published_at",
+          "skill_version"
+        ],
+        "properties": {
+          "review": {
+            "properties": {
+              "math": {
+                "const": "pass"
+              },
+              "visual": {
+                "const": "pass"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

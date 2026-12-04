@@ -30,6 +30,16 @@ def dummy_artifacts(ready, p):
             (out/n).write_text(e["variant"]+n)
 
 class Tests(unittest.TestCase):
+    def test_four_worker_configuration(self):
+        from scripts.cli import parser
+        args=parser().parse_args(["run","--all","--concurrency","4","--sync"])
+        self.assertEqual(args.concurrency,4)
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/"config.json";path.write_text(json.dumps({"concurrency":4}))
+            self.assertEqual(core.config(path)["concurrency"],4)
+            path.write_text(json.dumps({"concurrency":5}))
+            with self.assertRaises(ValueError):core.config(path)
+
     def test_catalog(self):
         c=core.config(); p=core.plan(c,topic="PRI-G01-S1-C01-001")[0]
         self.assertEqual(p["routing"]["stage"],"primary")

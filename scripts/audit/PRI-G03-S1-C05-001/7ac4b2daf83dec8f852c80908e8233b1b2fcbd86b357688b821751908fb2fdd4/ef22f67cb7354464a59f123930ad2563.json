@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G03-S1-C05-001",
+  "fingerprint": "7ac4b2daf83dec8f852c80908e8233b1b2fcbd86b357688b821751908fb2fdd4",
+  "call_id": "ef22f67cb7354464a59f123930ad2563",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "15eeebe0f0c62023c95e683040a03a61878e5a710a059cbb857537dd26aa1c79",
+  "image_sha256": [],
+  "usage": {
+    "input": 51796,
+    "output": 18742,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18182,
+    "totalTokens": 70538
+  },
+  "outcome": "completed",
+  "output_sha256": "9b30b819b5d7242ebffbe314212082aade3f5ba3932ef3b26e5d0ccc830b2962",
+  "completed_at": "2026-12-04T07:49:35.326266+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English wording repeatedly uses 'edge'/'lap' for the whole boundary or for perimeter length: card 1 'Trace one full edge', card 2 'Perimeter is the edge length'/'follow the edge', card 3 'Trace the whole edge'/'The edge length around once', card 4 'get one full lap'. In English, 'edge' commonly denotes one side and 'lap' is a path, so these are not fully equivalent to Chinese '一周/边线总长' and can reinforce a one-side or path-vs-length misconception. Replace consistently with 'boundary' and 'distance around once' (e.g. 'Perimeter is the distance around the shape'; 'Trace once around the whole boundary'; '... to get the distance around once')."
+      }
+    ],
+    "evidence": [
+      "Reviewed zh-CN and en cards 1-6 as one teaching sequence; page order, question_id 'perimeter-1', and answer_to 'perimeter-1' match. Platform editions share the same mathematical bundle.",
+      "Page 2: '周长 = 一周的长度' / 'perimeter = distance around once' is mathematically correct; the length-vs-area distinction is valid for this grade level.",
+      "Page 3: A(0,0), B(4,0), C(4,2), D(0,2); AB=CD=4 and BC=DA=2; adjacent side dot products are 0, so all four corners are right angles. A→B→C→D→A is a closed four-side boundary and no interior area is used.",
+      "Page 4: 5+3+5+3=16, so the rectangle perimeter is 16 cm; the addition and unit are correct.",
+      "Pages 5-6: 4+6+7=17, so the triangle perimeter is 17 cm. The sides 4, 6, 7 can form a triangle because each pair sums to more than the third side. The practice page withholds 17 and the next page supplies the answer.",
+      "Bilingual numeric content matches on pages 4-6 ('厘米'/'cm'; 16 and 17). The identified defect is terminology/localisation of 'edge/lap' versus boundary/distance, not arithmetic.",
+      "Source scope: the cards use original examples and do not claim an exam board, exact textbook edition, or external verification; difficulty is consistent with grade 3 addition within 20."
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S2-C06-001",
+  "fingerprint": "a28ba65eaa6b06cb7e326e7adc7fcdd8731145b1087a173a0fb9f45ac3872455",
+  "call_id": "3694a670553747119adf1b025a05bdf9",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "c4d90574973e3c96d1448b1ff634a3ec1098761b698a07e4645379a5963e05a5",
+  "image_sha256": [],
+  "usage": {
+    "input": 54328,
+    "output": 31439,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 30492,
+    "totalTokens": 85767
+  },
+  "outcome": "completed",
+  "output_sha256": "081a53a11d5f6db80a7b4d0295f0b4eb1cb75319aa2e416ff1a21b2edfe9a42f",
+  "completed_at": "2026-12-04T09:26:28.859177+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P0",
+        "message": "The answer's causal statement is mathematically invalid and partly circular: '4 sides, 4 corners; length and width differ' does not imply a rectangle, and 'length/width' is already rectangle-specific terminology. A parallelogram with vertices (0,0),(2,0),(3,1),(1,1) has 4 sides, 4 corners, and unequal adjacent side lengths but no right angles. Add the right-angle condition (or explicitly state and mark that all four corners are right angles) before concluding 'rectangle'; otherwise remove the causal 'so' and present the answer as recognition of this specific figure."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The feature list is not sufficient to distinguish the four shapes, and the four shapes in the figure are unlabeled. 'Square: 4 equal sides' also describes a rhombus; 'rectangle: 4 sides, 4 corners' also describes any quadrilateral; 'circle: no corners' also describes an ellipse. Add distinguishing features appropriate to the stage (right angles for rectangle/square, a curved side for the circle) and/or label the four shapes so the names are explicitly tied to the diagram; frame the bullets as observations rather than sufficient definitions."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Independent practice does not assess the stated goal of naming/recognizing all four shapes: it asks only about one rectangle, and the next-page feedback covers only that rectangle. Square, triangle, and circle are not independently checked. Replace it with a four-shape identification task or add paired practice/feedback items for the other shapes."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The core concrete-to-abstract example is text-only: the cover and concept figures show isolated plane shapes, and page 3 has no cube or traced-square diagram. For a primary lesson whose source method is tracing/printing solid faces, add a simple cube-with-traced-face figure (and optionally another solid-face example) so the connection from solid face to plane shape is visible, not only asserted in prose; the source's printing activity is also not represented."
+      }
+    ],
+    "evidence": [
+      "Page 1: the scene coordinates give a 4×1.2 rectangle, a 1.4×1.4 square, a triangle with base 2.5 and height 1.8, and a circle of radius 1.1; all lie inside [0,10]×[0,6]. The four names in the lead match the four drawn shapes.",
+      "Page 2: the stated counts are true but insufficient. Counterexamples checked: a rhombus with vertices (0,0),(1,0),(1.5,0.866),(0.5,0.866) has four equal sides but no right angles; a parallelogram (0,0),(2,0),(3,1),(1,1) has four sides/four corners and unequal adjacent sides but is not a rectangle; an ellipse has no corners. The figure itself has no shape labels.",
+      "Page 3: a cube has six congruent square faces, so tracing one face gives a square; the mathematical claim is correct. The page contains no figure showing the cube or the traced face.",
+      "Page 4: the practice figure A(1,1),B(5,1),C(5,3),D(1,3) is a 4×2 rectangle with four right angles; the answer 'rectangle' is correct for this figure. Only this one shape is tested.",
+      "Page 5: the same 4×2 rectangle is correctly identified as a rectangle, but the stated reason is insufficient; the parallelogram counterexample above satisfies the stated side/corner and unequal-length conditions without being a rectangle.",
+      "Page 6: a typical book cover is a rectangle and a typical clock face is a circle; the 'often' qualifier is appropriate. The Chinese and English versions preserve the shape names and counts; no other mathematical translation divergence was found.",
+      "Translation check: page-by-page comparison found the same shape names, counts, figures, and answer links in both languages. Page 1 English says 'Name 4 plane shapes' where Chinese says '认出4种平面图形'; both actions are covered by the stated bilingual goal, so there is no mathematical divergence, though the cover emphasis differs slightly."
+    ]
+  }
+}

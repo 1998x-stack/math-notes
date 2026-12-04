@@ -1,19 +1,19 @@
 name: Recover two primary topics
 on:
-  pull_request:
-    types: [opened, reopened, synchronize]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   recover:
-    if: github.head_ref == 'fix/recover-two-primary-topics' && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.ref == 'refs/heads/fix/recover-two-primary-topics'
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.ref }}
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -31,14 +31,15 @@ jobs:
           python -m unittest discover -s tests -v
           python tests/browser_smoke.py
       - name: Commit only the validated recovery assets
-        env:
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -eu
-          test "$(git rev-parse HEAD)" = "$HEAD_SHA"
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- 'notes/primary/g01/s1-c04-20以内数的认识/PRI-G01-S1-C04-001' 'notes/primary/g01/s2-c04-人民币的认识/PRI-G01-S2-C04-001'
-          git diff --cached --quiet && exit 1
+          if git diff --cached --quiet; then
+            echo "No generated changes to commit."
+            exit 0
+          fi
           git commit -m 'notes(primary): recover two blocked topics with validated Skill exports'
           git push origin HEAD:refs/heads/fix/recover-two-primary-topics

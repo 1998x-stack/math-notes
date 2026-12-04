@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S2-C06-001",
+  "fingerprint": "035dc16cd98bb187c2299611de31c70409dc0b9107229e33d6616935f0e21261",
+  "call_id": "ca61a65d5d624b7485749f18793a53aa",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "577c00d70930a37204b92ea0636801a20841b10f721770e4c2b78a40a4603f7c",
+  "image_sha256": [],
+  "usage": {
+    "input": 52150,
+    "output": 26313,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 25512,
+    "totalTokens": 78463
+  },
+  "outcome": "completed",
+  "output_sha256": "f7ec21025d2668d5b53618518d0e8edfb74b014e77257a605672bc319d74d56f",
+  "completed_at": "2026-12-04T10:21:56.121429+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both decks define only the fold line as a line of symmetry; they do not explicitly state that a shape whose two halves coincide after folding is called an axis-symmetric/line-symmetric shape, even though the title and goal use that term. Add the full definition, e.g. '对折后两边完全重合的图形叫轴对称图形，折痕所在的直线叫对称轴' / 'A shape that matches exactly after folding has line symmetry; the fold line is a line of symmetry.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English takeaway 'The fold line is the line of symmetry' implies uniqueness, while page 3 correctly says a square has four lines of symmetry. Use 'a line of symmetry' or 'a symmetry axis for this fold.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The key claim that a square has 4 lines of symmetry is correct but is only text; no diagram shows the four axes, and '对角线/diagonal' is undefined and likely above Grade 2. Add a square with all four axes or show corner-to-corner folds, and use '角对角折/corner-to-corner fold' if keeping the vocabulary at Grade 2."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The English summary turns the Chinese conditional '斜折不重合，就不是对称轴' into the unqualified statement 'a diagonal fold does not match.' This is false for a square (page 3 says diagonal folds match) and is not translation-equivalent. Restore the conditional: 'If a diagonal fold does not match, it is not a line of symmetry,' or specify 'For a non-square rectangle, a diagonal fold does not match.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English 'rectangle with unequal sides' is ambiguous because a rectangle already has pairs of equal opposite sides; it can be read as an impossible all-sides-unequal rectangle. The Chinese says '长和宽不一样的长方形.' Use 'a non-square rectangle' or 'a rectangle whose length and width are different.'"
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The source topic includes judging whether a common figure is axis-symmetric, but the deck only asks for the number of axes of a known symmetric rectangle. Add a quick check with a non-symmetric figure (e.g. a scalene triangle or arrow), or explicitly narrow the goal to finding axes in the square and non-square rectangle."
+      }
+    ],
+    "evidence": [
+      "Page 2: the unit square centered at the origin correctly shows x=0 as one symmetry axis; a square has four axes, the two midlines and two diagonals.",
+      "Page 3: the count 4 for the square is mathematically correct, but no diagram shows all four axes; only page 2 shows one vertical axis.",
+      "Page 4: the 3-by-2 rectangle has no axes drawn, so the practice answer is not leaked. Page 5 adds x=1.5 and y=1, exactly the two symmetry axes of that rectangle.",
+      "Page 5: the diagonal of the 3-by-2 rectangle is not a symmetry axis; the counterexample is correct.",
+      "Page 6: Chinese '斜折不重合，就不是对称轴' is a conditional; English 'a diagonal fold does not match' is unqualified and conflicts with page 3's correct statement that a square's diagonal folds match.",
+      "Both languages preserve six-card order, the same q1/answer_to pairing, and the same core numerical answers; the listed translation and definition issues are the exceptions."
+    ]
+  }
+}
