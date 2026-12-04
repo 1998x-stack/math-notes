@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-032",
+  "fingerprint": "1c3bc994c25680f5dea39e7f2e525bae9e61e5c8caa9e59f3ad37ec8fcef22db",
+  "call_id": "f33c0fd17b594e8d8c6e4217d2b654c8",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "0efbb58c7dbe838143e5e7a06af6f83e9cdc898612855c47aea8ac118d8c3200",
+  "image_sha256": [],
+  "usage": {
+    "input": 50239,
+    "output": 25473,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 24635,
+    "totalTokens": 75712
+  },
+  "outcome": "completed",
+  "output_sha256": "2ea5c38cab2e37dc25a2807baf6b739a6f33d0c172581897a289a84f8f47f8ec",
+  "completed_at": "2026-12-04T17:16:04.851519+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Both decks label card 5 as '换刻度'/'Try a new scale', but the prompt keeps 2 people per interval, the same scale as the card-4 example. The practice does not actually change scale. Retitle to '换数据独立画'/'Try new data' or change the scale and recompute the answers."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Cards 2 and 4 state a vertical axis ('纵轴'/vertical scale) while showing horizontal block-character bars such as '合唱 ███ 6人'. The visual orientation contradicts the stated axis and can confuse which axis carries the count. Use actual vertical bars, or consistently use a horizontal axis and relabel the scale."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Card 3 only addresses scale. The topic description also warns that charts with different groupings or units are not directly comparable; the title '同一刻度才可直接比' can be read as making same scale sufficient. Add a short caution that same scale alone does not justify direct comparison when groups or units differ."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover lead is not equivalent to the Chinese: zh-CN '用同一个刻度读、画条形图' includes reading and drawing bar charts, while en 'Read a table, draw bars on one scale' omits reading bar charts. Revise to something like 'Read and draw bar charts on one scale' and make the goal block cover both reading and drawing."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The English activity wording is ambiguous/unidiomatic: '8 people skip' and '6 kick shuttlecock' do not clearly correspond to 跳绳 and 踢毽, and 'interval' is less accessible than '格'. Use '8 people jump rope; 6 play shuttlecock; 4 play basketball' and 'grid square/step' (with 'How many squares tall...' on card 5)."
+      }
+    ],
+    "evidence": [
+      "Page 2: 6÷2=3, 4÷2=2, 2÷2=1; axis 0,2,4,6 with 2 people per interval is internally consistent in both languages.",
+      "Page 3: 6 people at 2 per interval = 3 intervals; 4 people = 2 intervals; 6 people at 1 per interval = 6 intervals. The scale comparison is mathematically correct.",
+      "Page 4: 8÷2=4, 6÷2=3, 4÷2=2; axis 0,2,4,6,8 is correct for the stated scale.",
+      "Page 5: 6÷2=3, 4÷2=2, 2÷2=1; page 6 answers 3,2,1 match the calculations and the common-error explanation 6÷1=6 is valid.",
+      "Both languages preserve card order, counts, scale statements and answer relationships; no domain, endpoint, equality, or counterexample issue arises for these integer counts.",
+      "Source scope: editorial primary supplement; no official grade or exam provenance is claimed, and the deck does not present the items as exam questions.",
+      "Translation check: page 1 and page 4 contain the concrete English/Chinese mismatches listed above; the numerical content itself matches."
+    ]
+  }
+}
