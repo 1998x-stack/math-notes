@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S1-C01-001",
+  "fingerprint": "0ac2809009d42bfe517e503c79c8f4f23f5852d5ede402c2f99ef2d555211355",
+  "call_id": "c15626cd53d147c0b1d874e7c7e219fa",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "36969ff533a268219f653a431be634da3f133751f58e433441db9a737ffc2220",
+  "image_sha256": [],
+  "usage": {
+    "input": 50883,
+    "output": 24042,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23411,
+    "totalTokens": 74925
+  },
+  "outcome": "completed",
+  "output_sha256": "d4eb624ad2f0e0f4a750d2dcf5f07e0881c85ae46ca82b88bbd8bca8475bc27f",
+  "completed_at": "2026-12-04T12:43:06.694822+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both languages give a misleading explanation of □+5=10: Chinese '□ 要补到 10' and English '□ must make 10' omit the +5 and can be read as □=10. The actual condition is □+5=10, so □=5. Also scope the same-shape rule to 'in the same problem' on pages 2 and 6."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The lead conflates letters with rules. Letters stand for numbers; a letter equation can express an operation law or formula. Chinese '字母可以表示数，也可以表示运算定律' is elliptical, and English 'Letters can stand for numbers and for rules' is mathematically false and not equivalent. Rewrite as '字母表示数；用字母写出的等式可以表示运算定律或公式' / 'Letters stand for numbers; letter equations can express rules or formulas.'"
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level scope gap: the goal and page 1 claim letters can represent unknown numbers, but all unknown-solving examples/practice use shapes (□, ○). No letter-unknown example such as x+3=8 is shown, despite the source topic including it. Add one example/practice or narrow the goal/cover claim."
+      }
+    ],
+    "evidence": [
+      "Page 3: □+5=10 ⇒ □=10−5=5; substitution 5+5=10 checks. Correct in both languages.",
+      "Page 5: ○+4=9 ⇒ ○=9−4=5; substitution 5+4=9 checks. Correct in both languages; no answer is leaked before page 6.",
+      "Page 4: a+b=b+a is the commutative law of addition; S=a×b is the rectangle area formula for side lengths a,b. The formulas themselves are correct.",
+      "Page 2: the displayed formula is □+5=10, so the condition must be '□ plus 5 equals 10'; '□ must make 10' would imply □=10 and is not equivalent.",
+      "Page 4: 'letters stand for rules' is not equivalent to 'letters stand for numbers'; the rule is expressed by the equation, not represented by a letter.",
+      "Pages 1/5/6: only shapes are solved as unknowns (□=5, ○=5); no letter-unknown equation is solved, so the goal's letter-as-unknown claim is unexercised."
+    ]
+  }
+}
