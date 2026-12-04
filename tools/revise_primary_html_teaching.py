@@ -111,7 +111,6 @@ def revise(topic, deck, lang):
     elif topic == IDS[4]:
         if len(c)!=6: raise ValueError("unexpected base")
         s(0,"lead","从高位除起；商开始后，要写需要占位的0。","Start at the highest place; write needed zeros after the quotient starts.")
-        b(0,0,"按数位分步算，商中的占位0不能漏。","Work by place value; keep zero placeholders.")
         s(1,"title","首位不够商：128÷4","First digit too small: 128÷4")
         c[1]["formula"]=eq("128","÷","4","=","32")
         b(1,0,"百位1不够商，就看12个十；12÷4=3，商3写在十位；8÷4=2。",
@@ -135,6 +134,26 @@ def revise(topic, deck, lang):
     else: raise ValueError(topic)
     return d
 
+def preflight_all():
+    """Check every planned deck before any expensive export or branch mutation."""
+    import json
+    import jsonschema
+    from scripts.bundle import structural, mismatch_diagnostics
+    schema = json.loads((ROOT/".pi/skills/math-note-design/assets/content.schema.json").read_text(encoding="utf-8"))
+    for topic in IDS:
+        decks = {}
+        for lang in ("zh-CN", "en"):
+            source = locate(topic)/lang/"xiaohongshu/content.json"
+            decks[lang] = revise(topic, json.loads(source.read_text(encoding="utf-8")), lang)
+            jsonschema.Draft202012Validator(schema).validate(decks[lang])
+        left, right = (structural(decks[lang]) for lang in ("zh-CN", "en"))
+        if left != right:
+            raise ValueError(f"{topic}: " + json.dumps(mismatch_diagnostics(left, right), ensure_ascii=False))
+        print(f"PRE-FLIGHT PASS: {topic}", flush=True)
+
 if __name__ == "__main__":
-    engine.IDS,engine.EVIDENCE,engine.revise,engine.locate = IDS,EVIDENCE,revise,locate
-    engine.main()
+    if sys.argv[1:] == ["--preflight-all"]:
+        preflight_all()
+    else:
+        engine.IDS,engine.EVIDENCE,engine.revise,engine.locate = IDS,EVIDENCE,revise,locate
+        engine.main()
