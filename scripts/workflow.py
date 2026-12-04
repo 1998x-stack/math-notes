@@ -85,6 +85,8 @@ def communication_preflight(bundle, work, c):
         source = work / "preflight" / (language + ".json")
         atomic_json(source, bundle[language])
         try:
+            from .layout_preflight import report as layout_report
+            atomic_json(work/"preflight"/(language+"-layout.json"),layout_report(bundle[language],source,c))
             run_tool([sys.executable, str(SKILL/"scripts"/"communication.py"), str(source)],
                      c["render_timeout"])
         except RenderFailure as e:
@@ -125,7 +127,15 @@ def render(deck,packet,out,c):
         ("build.py",[out/"content.json","--out",out/"note.html"]),
         ("export.py",[out/"note.html","--out",out/"png","--scale",str(c["scale"])]),
     ):
-        run_tool([sys.executable,str(SKILL/"scripts"/script),*map(str,args)],c["render_timeout"])
+        try:
+            run_tool([sys.executable,str(SKILL/"scripts"/script),*map(str,args)],c["render_timeout"])
+        except RenderFailure as e:
+            manifest=out/"png"/"manifest.json"
+            if script=="export.py" and manifest.is_file():
+                details=dict(e.details or {})
+                details["pages"]=read(manifest).get("pages",[])
+                raise RenderFailure(str(e),details) from e
+            raise
     return check_assets(out)
 
 def check_review(r,pages,visual=False):
@@ -305,6 +315,8 @@ def execute(conn,packet,c,pi):
 
         if feedback is None:
             update(conn,key,"REVIEWING")
+            from .review_coverage import report as coverage_report
+            atomic_json(work/"coverage-review.json",coverage_report(packet["topic"],candidate))
             math=bounded_content(lambda:math_review(pi,packet,candidate,work))
             atomic_json(work/"math-review.json",math)
             if math["verdict"]=="blocked": raise Blocked("bilingual math reviewer blocked; see review JSON")

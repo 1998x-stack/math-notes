@@ -136,7 +136,7 @@ def inspect_existing(packet,c):
             if (pub["topic_id"]!=key or pub["variant"]!=v
                     or pub["language"]!=ep["routing"]["language"]
                     or pub["platform"]!=ep["routing"]["platform"]
-                    or pub["title"]!=deck["title"] or pub.get("review",{}).get("evidence")!="review.md"
+                    or pub["title"] not in (deck["title"],packet["topic"].get("title"),packet["topic"].get("title_en")) or pub.get("review",{}).get("evidence")!="review.md"
                     or not (dest/"review.md").read_text(encoding="utf-8").strip()
                     or not (dest/"note.html").stat().st_size):
                 raise Blocked("publication or evidence mismatch")
