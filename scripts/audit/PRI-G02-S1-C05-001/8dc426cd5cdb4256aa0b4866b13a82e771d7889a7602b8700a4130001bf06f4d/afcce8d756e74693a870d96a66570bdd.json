@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S1-C05-001",
+  "fingerprint": "8dc426cd5cdb4256aa0b4866b13a82e771d7889a7602b8700a4130001bf06f4d",
+  "call_id": "afcce8d756e74693a870d96a66570bdd",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "37298bc8c878ffa6b281bd71a4f50bd950551a8d22426e2e38ca6189fc7e6dc6",
+  "image_sha256": [],
+  "usage": {
+    "input": 51958,
+    "output": 20489,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20097,
+    "totalTokens": 72447
+  },
+  "outcome": "completed",
+  "output_sha256": "005ae6211d682dcb55052bf10ec7f0add838909bebf845f4664eb077b5d6c768",
+  "completed_at": "2026-12-04T05:30:07.186800+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English page 3 does not preserve the Chinese body-left vs map-left contrast in the lead: the zh lead says '地图上的左边却是西', while the en lead omits it; the en block also renders '身体左边/右边' as ambiguous 'Left/right'. Add 'On the map, left is west.' to the lead and change the block to 'Body-left: north; body-right: south. Map-left: west.'"
+      }
+    ],
+    "evidence": [
+      "Page 1: rule '上北、下南、左西、右东' / 'North up, south down; west left, east right' is correct for a north-up map.",
+      "Page 2: scene uses N(0,3), S(0,-3), W(-3,0), E(3,0); NS ⟂ WE; clockwise order N→E→S→W is correct; caption and blocks agree.",
+      "Page 3: facing east gives body-left=north, body-right=south, map-left=west; the zh text is correct. The en lead omits the map-left=west clause, and the en block's bare 'Left/right' is less precise than zh '身体左边/右边'.",
+      "Page 4: facing north gives right=east; practice figure shows only N, so the answer is not leaked; q-facing-north-right is paired with page 5.",
+      "Page 5: answer '东/east' is correct for facing north, and answer_to matches question_id.",
+      "No P0 mathematical errors found in either language; source scope is grade-2 cardinal directions, and no exam provenance is claimed."
+    ]
+  }
+}
