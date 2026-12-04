@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G03-S1-C03-001
 
-Gregorian calendar: explicitly state the leap-year outcome for each divisibility branch and the common-year outcome otherwise. February wording uses the same conditions in both languages. Existing 2024 and 1900 calculations are correct.
+Cover both century branches explicitly: 1900 is common and 2000 is leap; 2023 is common.
 
 Edition: zh-CN/douyin
 
-- Content SHA-256: 9ffe9c6c5168add3fd044f45ecd1720ffbcc9b1b53735a3412b05c848ca09d9b
-- HTML SHA-256: 689a251a1602fbee2c8db75fb583d2c02429a8afbc1984446f84dfc81c7b768d
-- PNG manifest SHA-256: da7e990c68d8ed2b8a1b07469331360ff5a9a1b7c1ccbb6335fb9d8c348cbd87
-- Prior review SHA-256: aa60156cd74c8497c25519e032aa22a74541a191e67e92b49e2fb2aaa285e205 (historical only; available in Git)
+- Content SHA-256: 35a2a392169414c603a687b235e742f5b6dbcfafe0a770fd00545fc13d0d2081
+- HTML SHA-256: 5d0a45b434918d991cced222c97f8be63e2e4e4947a606a36d1a0f6e5693434b
+- PNG manifest SHA-256: 19ffc7550f66ab9d9918708fd223e1722c72997532d463a771e91b9a28564f5f
+- Prior review SHA-256: 8c9311b3545742a1b6c7514b255e24ed1bfe9cfd42263b7321406250bcd6887e (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
