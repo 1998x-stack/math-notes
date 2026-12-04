@@ -1,13 +1,14 @@
-# Editorial recovery: PRI-G01-S1-C01-002
+# Editorial revision: PRI-G01-S1-C01-002
 
-Source: https://github.com/1998x-stack/manim_math/blob/313f1c0b2265640651795ec4ea65b91886c6ffb3/files/grade1.json (row 2). Original teaching examples authored for this recovery.
-
-0 is an empty count and a position on a scale, not the first object counted. 3 dots correspond to 3; after 8 comes 9; digit 10 has two symbols. Handwriting tips are editorial, not certified stroke-order diagrams.
+Original card 03 contains font-rendered digits, not handwriting boxes or stroke diagrams. Clarify that the learner copies into their own exercise book with teacher guidance; distinguish digits 0–9 from two-digit number 10.
 
 Edition: zh-CN/xiaohongshu
-- Content SHA-256: 4a17efc949761616a84177aff4e307272fa279988ca5551d22b5ca51c5bc45c8
-- HTML SHA-256: 51a0fde73187b223599fa37b0673c51cc3264c3a1c06cc3491f97de867b5c658
-- PNG manifest SHA-256: 9e1c17f6f2e7b78983a523833902bfa13a14bbeacee83a8dc6d521aa12fa55d5
-- Schema, communication, deterministic export and manifest: PASS.
-- Independent Pi math review: NOT_RUN. Human visual review: NOT_RUN.
-- Both publication reviews remain pending. Local queue and seals were not changed.
+
+- Content SHA-256: db0c70ed9d0c85d2b1ca6122ef5bf180026011e9c21ca6a4acbc7f284d082b4a
+- HTML SHA-256: 7be0a411d0becd4fd0e853fba2f6611bd26326fb57c3e46fa942b5538f8b5768
+- PNG manifest SHA-256: f57168ad9674e45c4ddfbc3f05cdf80a882893fb3b8c704c0b67cab8406efae8
+- Prior review SHA-256: 10fa47a7b0967fa19a08291957feafccf38b3949268809ed8340622ad0e48c4b (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.
