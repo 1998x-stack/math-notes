@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M13-06",
+  "fingerprint": "8681118abcc1b063dc9a533922dce5a058d689669a84d3847cffdfe54dfb8dcd",
+  "call_id": "36cc0ac20a2b4d2ba413640c19888ce8",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "933aae991cea96f60366c4a70f917d7d1b57f9cc05082af1b457db13a14772db",
+  "image_sha256": [],
+  "usage": {
+    "input": 51286,
+    "output": 7816,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 7417,
+    "totalTokens": 59102
+  },
+  "outcome": "completed",
+  "output_sha256": "fb26ec2c0ca0c0a6f612e6c8517d07c9da3623a68e996f61d105ce5c67079d89",
+  "completed_at": "2026-12-04T16:14:50.599601+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "Both zh-CN and en page 6 call '两式相减'/'subtracting' a common slip. This is mathematically false: subtracting the two equations is a valid elimination method. For the example, (x+y)-(x−y)=10−2 gives 2y=8, so y=4 and x=6; for the practice, it gives 2y=10, so y=5 and x=9. Correction: present 'add first to eliminate y' as the chosen order without calling subtraction an error, or explicitly compare both valid orders and reserve the warning for sign errors or checking only one condition."
+      }
+    ],
+    "evidence": [
+      "zh-CN/en pages 3–4: x+y=10 and x−y=2; adding gives 2x=12, x=6; substituting gives y=4; checks 6+4=10 and 6−4=2.",
+      "zh-CN/en pages 5–6: x+y=14 and x−y=4; adding gives 2x=18, x=9; substituting gives y=5; checks 9+5=14 and 9−5=4.",
+      "Page 6 countercheck: subtracting the same equations gives 2y=8 ⇒ y=4 for the example, and 2y=10 ⇒ y=5 for the practice, then x=6 or 9 respectively; therefore subtraction is valid, not a common mistake.",
+      "Both languages have matching page order, variables, equations, answers and checks; the practice answer immediately follows q1; no figures or fabricated exam provenance are present; difficulty fits the primary Olympiad extension scope."
+    ]
+  }
+}
