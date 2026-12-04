@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M09-04",
+  "fingerprint": "ca2faeae317e22f591011683ad978b8916094c93d106b2620fde5c8dacfead97",
+  "call_id": "fcf556959ecf49ed800001e98b65f6ad",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "547e69d6952286c69fb19fc177b515c9a8f2aec7c5c48479e6fd3a90f3a6c657",
+  "image_sha256": [],
+  "usage": {
+    "input": 50118,
+    "output": 27643,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 26848,
+    "totalTokens": 77761
+  },
+  "outcome": "completed",
+  "output_sha256": "ab71d1f29483fbcfefd197781e08cc78fd39468e71acc70e0fda2d8772fccc21",
+  "completed_at": "2026-12-04T15:35:37.768747+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English text 'Least heights 2,1/1,2; most all 4 cells 2' is ungrammatical and ambiguous. Replace with 'Minimum: heights 2,1 / 1,2 (total 6). Maximum: all 4 cells height 2 (total 8).' Also change 'Least 6, most 8' to 'Minimum 6, maximum 8'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English heading 'Most 12 blocks' is ambiguous and should be 'Maximum: 12 blocks'; for parallelism, 'Least 9 blocks' should be 'Minimum: 9 blocks'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The hint 'Each column and row needs a tallest cell' (and Chinese '每列、每行都要有最高格') is tautological: every column/row has a tallest cell. The intended condition is that each column and row must contain a stack of height 2. Use 'Each column and row must contain a cell of height 2' / '每列、每行都要有一个高度为2的格子'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The maximum reasoning only exhibits the all-2 configuration; it should explicitly justify the upper bound: the front/side views have height 2, so no stack can exceed height 2, hence at most 4×2=8 (and on page 5, at most 6×2=12). Add this sentence."
+      }
+    ],
+    "evidence": [
+      "Page 3: 2×2 footprint has 4 occupied cells. Minimum requires a height-2 cell in each of the two front columns and each of the two side rows; two diagonal height-2 cells suffice: [[2,1],[1,2]], total 2+1+1+2=6. Maximum: all four cells height 2 gives 4×2=8, and no cell can exceed 2 because both given views have maximum height 2.",
+      "Pages 4–5: 2×3 footprint has 6 occupied cells. Front view requires a height-2 cell in each of 3 columns (at least 3 extra blocks over the 6 base blocks); side view requires height 2 in both rows. Example [[2,2,1],[1,1,2]] has total 2+2+1+1+1+2=9 and satisfies both views. Maximum: all six cells height 2 gives 6×2=12, bounded by view height 2.",
+      "Page 3 Chinese/English comparison: the numerical answer 6≤total≤8 matches. Page 5: 9≤total≤12 matches. Page 4 question_id and page 5 answer_to both equal 'stack-minmax-1'.",
+      "Source scope: topic is an editorial Olympiad outline (state planned, original_description null); the deck does not claim official exam provenance. The unit-cube/grid stacking model is implicit in '格/块' and the height-per-cell reasoning.",
+      "No figures are present, so there is no SVG geometry, label placement, or answer-leakage-in-figure check to perform."
+    ]
+  }
+}
