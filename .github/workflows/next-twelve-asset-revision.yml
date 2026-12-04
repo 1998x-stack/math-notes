@@ -1,0 +1,58 @@
+name: Next twelve asset revision (isolated branch)
+on:
+  push:
+    branches: [primary-next-twelve-asset-review]
+    paths:
+      - tools/revise_primary_next_twelve.py
+      - .github/workflows/next-twelve-asset-revision.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: next-twelve-asset-revision
+  cancel-in-progress: false
+jobs:
+  regenerate:
+    if: github.ref == 'refs/heads/primary-next-twelve-asset-review'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install rendering dependencies
+        run: |
+          python -m pip install -r scripts/requirements.txt -r .pi/skills/math-note-design/requirements.txt
+          python -m playwright install --with-deps chromium
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk
+      - name: Revise and commit one topic at a time
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          failed=0
+          for id in PRI-G01-S1-C03-002 PRI-G01-S1-C03-003 PRI-G01-S1-C03-004 PRI-G01-S1-C04-002 PRI-G01-S1-C05-001 PRI-G01-S2-C02-001 PRI-G01-S2-C02-002 PRI-G01-S2-C02-003 PRI-G01-S2-C02-004 PRI-G01-S2-C04-003 PRI-G01-S2-C05-001 PRI-G01-S2-C05-002; do
+            dir=$(find notes/primary/g01 -mindepth 2 -maxdepth 2 -type d -name "$id")
+            test -n "$dir"
+            if grep -q '^# Editorial revision:' "$dir/zh-CN/xiaohongshu/review.md"; then
+              echo "$id already revised; skipping"
+              continue
+            fi
+            if python tools/revise_primary_next_twelve.py --topic "$id" --apply; then
+              git add -- "$dir"
+              git commit -m "notes($id): revise and regenerate six editions"
+              git push origin HEAD:refs/heads/primary-next-twelve-asset-review
+            else
+              echo "::error::$id failed; original assets retained"
+              failed=1
+            fi
+          done
+          exit "$failed"
+      - name: Verify library
+        if: always()
+        run: |
+          python tools/catalog.py
+          python tools/build_site.py
+          python -m unittest discover -s tests -v
