@@ -13,9 +13,21 @@ class P0Tests(unittest.TestCase):
     def test_role_aware_comparison(self):
         self.assertEqual(prose_signature("15 是 5 的 3 倍。"),prose_signature("15 is 3 times as many as 5."))
         self.assertNotEqual(prose_signature("15 是 5 的 3 倍。"),prose_signature("15 is 5 times as many as 3."))
+        self.assertEqual(prose_signature("3组5个是15；15是5的3倍。"),prose_signature("3 groups of 5 make 15; 15 is 3 times as many as 5."))
+        self.assertEqual(prose_signature("8是4的几倍？"),prose_signature("How many times as many as 4 is 8?"))
+        self.assertNotEqual(prose_signature("8是4的几倍？"),prose_signature("How many times as many as 8 is 4?"))
+        self.assertNotEqual(prose_signature("8减3等于5"),prose_signature("3 minus 8 equals 5"))
         self.assertEqual(numeric_tokens("5-minute interval"),numeric_tokens("5 分钟"))
         self.assertNotEqual(numeric_tokens("5-x"),numeric_tokens("5x"))
         self.assertNotEqual(numeric_tokens("−2"),numeric_tokens("2"))
+    def test_legacy_runtime_diagnostic_flag_is_migratable_but_model_is_not(self):
+        from scripts.checkpoint_migration import compatible
+        old=packet()
+        current=deepcopy(old)
+        old["runtime"].pop("diagnostic_browser",None)
+        self.assertTrue(compatible(old,current))
+        current["runtime"]["model"]="other/model"
+        self.assertFalse(compatible(old,current))
     def test_collect_both_languages_even_with_parity_error(self):
         b=sample();b["en"]["theme"]="academic"
         calls=[]
@@ -43,6 +55,17 @@ class P0Tests(unittest.TestCase):
         self.assertEqual(len(b["en"]["cards"]),1)
         new["en"][1]["blocks"]=[]
         with self.assertRaises(ValueError):resolve_generation(op,b,{"gate":"render"})
+    def test_historical_patch_requires_matching_original_snapshot(self):
+        from scripts.prepare_blocked_recovery import build_proposal
+        p=packet();b=sample();feedback={"gate":"math"}
+        row={"key":p["key"],"status":"BLOCKED","error":"repair budget exhausted","packet":core.canonical(p),"fingerprint":p["fingerprint"]}
+        snap={"key":p["key"],"work_dir":"work/"+p["fingerprint"]+"/","round":9,"final_feedback":feedback}
+        cp={"round":9,"previous":b,"candidate":None,"feedback":feedback}
+        ops=[{"op":"replace","path":"/en/cards/0/blocks/0/text","value":"Count 1 and 2 one by one."}]
+        result,base_hash=build_proposal(row,snap,cp,ops,p)
+        self.assertEqual(base_hash,core.digest(b))
+        self.assertNotEqual(result,b)
+        with self.assertRaises(core.Blocked):build_proposal(row,snap,{**cp,"round":8},ops,p)
     def test_repeat_detection_and_best_snapshot(self):
         b=sample();feedback={"gate":"math","review":{"issues":[{"severity":"P1","page":1,"message":"fix"}]}}
         with tempfile.TemporaryDirectory() as d:

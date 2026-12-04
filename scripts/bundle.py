@@ -33,14 +33,33 @@ def math_signature(s):
         return (e.tag,tuple(sorted(e.attrib.items())),text," ".join((e.tail or "").split()),tuple(walk(x) for x in e))
     return walk(root)
 
+# Only recognized multiplicative statements/questions may reorder roles.
+# Other numeric prose and operators retain the ordered token contract.
+_NUM=r"\d+(?:\.\d+)?"
+_COMPARISONS=(
+    (re.compile(rf"(?<![\d.+-])({_NUM})\s*是\s*({_NUM})\s*的\s*({_NUM})\s*倍"),"statement",(1,2,3)),
+    (re.compile(rf"(?<![\w.+-])({_NUM})\s+is\s+({_NUM})\s+times\s+as\s+(?:many|much)\s+as\s+({_NUM})(?!\d)",re.I),"statement",(1,3,2)),
+    (re.compile(rf"(?<![\d.+-])({_NUM})\s*是\s*({_NUM})\s*的\s*几\s*倍"),"question",(1,2)),
+    (re.compile(rf"\bhow\s+many\s+times\s+as\s+(?:many|much)\s+as\s+({_NUM})\s+is\s+({_NUM})(?!\d)",re.I),"question",(2,1)),
+    (re.compile(rf"(?<![\w.+-])({_NUM})\s+is\s+how\s+many\s+times\s+as\s+(?:many|much)\s+as\s+({_NUM})(?!\d)",re.I),"question",(1,2)),
+)
+
 def prose_signature(text):
-    """Role-aware, narrowly recognized comparison; all other prose stays ordered."""
-    normalized=unicodedata.normalize("NFKC",text).strip()
-    zh=re.fullmatch(r"(\d+(?:\.\d+)?)\s*是\s*(\d+(?:\.\d+)?)\s*的\s*(\d+(?:\.\d+)?)\s*倍[。.!]?",normalized)
-    en=re.fullmatch(r"(\d+(?:\.\d+)?)\s+is\s+(\d+(?:\.\d+)?)\s+times\s+as\s+(?:many|much)\s+as\s+(\d+(?:\.\d+)?)[.!]?",normalized,re.I)
-    if zh:return ("multiplicative_comparison",zh[1],zh[2],zh[3])
-    if en:return ("multiplicative_comparison",en[1],en[3],en[2])
-    return numeric_tokens(text)
+    """Normalize supported roles inside sentences without sorting arbitrary tokens."""
+    normalized=unicodedata.normalize("NFKC",text)
+    matches=[]
+    for pattern,kind,order in _COMPARISONS:
+        for m in pattern.finditer(normalized):
+            matches.append((m.start(),m.end(),("multiplicative_"+kind,*[m[i] for i in order])))
+    matches.sort()
+    result=[];end=0
+    for start,stop,claim in matches:
+        if start<end:continue
+        result.extend(numeric_tokens(normalized[end:start]))
+        result.extend(claim)
+        end=stop
+    result.extend(numeric_tokens(normalized[end:]))
+    return tuple(result)
 
 def structural(value, field=""):
     if field in MATH_FIELDS: return math_signature(value)

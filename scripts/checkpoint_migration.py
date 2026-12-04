@@ -3,7 +3,14 @@ import re
 from .core import Blocked, digest, read
 
 def compatible(old,current):
-    strip=lambda p:{k:v for k,v in p.items() if k not in ("skill_hash","fingerprint")}
+    def strip(p):
+        result={k:v for k,v in p.items() if k not in ("skill_hash","fingerprint")}
+        # Diagnostic browser is a preflight setting only. Legacy packets lack
+        # it; carrying their untrusted source draft is safe because every gate
+        # is rerun and no review/render cache is migrated.
+        if isinstance(result.get("runtime"),dict):
+            result["runtime"]={k:v for k,v in result["runtime"].items() if k!="diagnostic_browser"}
+        return result
     return strip(old)==strip(current)
 
 def checkpoint_state(before,*,renew=False,candidate=None):
