@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S1-C04-001",
+  "fingerprint": "d8dcc6245763394f776e439981c5814f3dbe8e3f05763ffa8c5f8fe43cae1736",
+  "call_id": "242bab71c9af41f780200c9fb29eaf3e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "32b919e45afdd7971afca12beb4708aca382da916609c7b2cc5422d53dc41e85",
+  "image_sha256": [],
+  "usage": {
+    "input": 51952,
+    "output": 21951,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21268,
+    "totalTokens": 73903
+  },
+  "outcome": "completed",
+  "output_sha256": "56a9c1d2a88823d2f731acbcafff18bcd49a0ff321e67275b40fb355a8ffebbb",
+  "completed_at": "2026-12-04T05:14:28.053532+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Chinese cover lead promises angles on a set square, clock face and fan, but the deck only shows the clock. Correction: add the missing object examples or change the lead to '从钟面等物体上找角' and align card 2."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English lead says only that the hands meet, omitting the Chinese conclusion '形成一个角'. Correction: 'The two hands meet at the centre and form an angle.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English example loses the Chinese condition and process: lead/block omit 'in different directions' and the caption gives only the result. Correction: lead/block should say to draw the two sides in different directions from O; caption should say 'First mark vertex O, then draw OA and OB.'"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English task says 'mark vertex P' while Chinese says '指一指顶点 P' (point to/identify the vertex). P is already marked. Correction: 'Draw PD and point to vertex P.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English answer lead omits '与 PC 组成角' and the takeaway omits 'in different directions' from the Chinese. Correction: 'One way: draw PD from P in a different direction, forming an angle with PC'; takeaway: 'Two straight sides drawn from one point in different directions form an angle.'"
+      }
+    ],
+    "evidence": [
+      "p2 clock-3-00: hour hand at 3 (90 degrees), minute hand at 12 (0 degrees); the hands meet at the centre and form a 90-degree angle; the preset matches 3:00.",
+      "p3 example: O=(30,30), A=(75,30), B=(65,70); OA=(45,0), OB=(35,40); angle AOB = atan(40/35) approximately 48.8 degrees; the two segments share only O and the angle mark uses the minor angle.",
+      "p5-p6 practice/answer: PC=(45,0) from P; PD=(30,40) from P; directions 0 degrees and atan(40/30) approximately 53.13 degrees differ; angle CPD is approximately 53.13 degrees; P is the common endpoint; the practice page omits D, PD and the angle mark, so there is no answer leakage.",
+      "No P0 calculation or answer error found in the solved examples; the identified defects are P1 translation, condition, process and scope-equivalence issues."
+    ]
+  }
+}
