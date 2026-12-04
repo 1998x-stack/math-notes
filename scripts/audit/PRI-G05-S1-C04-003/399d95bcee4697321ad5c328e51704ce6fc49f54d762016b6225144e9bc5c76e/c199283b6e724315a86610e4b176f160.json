@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S1-C04-003",
+  "fingerprint": "399d95bcee4697321ad5c328e51704ce6fc49f54d762016b6225144e9bc5c76e",
+  "call_id": "c199283b6e724315a86610e4b176f160",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e1ca72ce9ca5623b9c950b56077361b431b190a6533cece3674ba82afd70c182",
+  "image_sha256": [],
+  "usage": {
+    "input": 51911,
+    "output": 18342,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17645,
+    "totalTokens": 70253
+  },
+  "outcome": "completed",
+  "output_sha256": "248a3fb695487bb4fc9f89c3f4d8c3e8a2362c5db331cf59d460ab45d9147540",
+  "completed_at": "2026-12-04T12:58:10.019770+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English goal 'use nonzero numbers when solving' is not equivalent to the Chinese '解方程时同乘或同除以的数要非零'. It can be read as requiring every number in a solution to be nonzero. Rewrite it as 'know that when solving, the number used to multiply or divide both sides must be nonzero'; apply the same precision to the English card 5 block."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The division property is stated only as a one-way implication (a=b ⇒ a÷c=b÷c, c≠0), but the source property is biconditional when c≠0 and the card's prose claims the operation can be reversed. Use ⇔ or add the converse so the formula matches the reversible solving step."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The independent-practice card asks 'what should both sides do?' but immediately gives the inverse operation 'Add 4 to both sides'. This removes the key decision and weakens the independent practice. Replace the hint with a generic prompt such as 'How can you leave x alone on the left?' or remove it."
+      }
+    ],
+    "evidence": [
+      "Page 1: cover claim is a hook; later cards qualify the operations, so no P0 math error.",
+      "Page 2: 5=5; adding 3 to both sides gives 5+3=5+3, i.e. 8=8; correct.",
+      "Page 3: a=b ⇒ a+c=b+c and a=b ⇒ a−c=b−c are valid for all numbers; no domain restriction is missing.",
+      "Page 4: a=b ⇒ a×c=b×c is valid including c=0; c=0 gives 0=0 and is not reversible; the deck correctly warns against using it to reverse an equation.",
+      "Page 5: with c≠0, a=b iff a÷c=b÷c; the deck gives only the forward direction, while its prose says the operation can be reversed; source formula is biconditional.",
+      "Page 6: x+3=8; subtracting 3 gives x=5; check 5+3=8, true.",
+      "Page 7: x−4=6; adding 4 gives x=10; check 10−4=6, true; the visible hint supplies the operation.",
+      "Page 8: x−4+4=6+4 gives x=10; check 10−4=6, true.",
+      "English deck: page-by-page arithmetic and answers match the Chinese deck; the goal and card 5 wording are the only translation precision issues found.",
+      "No figures are used, so no figure-answer leakage or geometry check applies."
+    ]
+  }
+}
