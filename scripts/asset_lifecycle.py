@@ -58,7 +58,7 @@ def _head(journal,packet,inv):
         raise Blocked("asset bytes do not match committed Git HEAD")
     for ep in edition_packets(packet):
         prefix=ep["dest"]+"/"
-        tracked=set(journal.git("ls-tree","-r","-z","--name-only","HEAD","--",ep["dest"]).decode().split("\\0"))-{""}
+        tracked=set(journal.git("ls-tree","-r","-z","--name-only","HEAD","--",ep["dest"]).decode().split("\0"))-{""}
         expected={prefix+n for n in inv[ep["variant"]]}
         if tracked-{prefix+".gitkeep"}!=expected: raise Blocked("Git HEAD has extra or missing edition files")
     return journal.git("rev-parse","HEAD").decode().strip()

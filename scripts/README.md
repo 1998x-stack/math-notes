@@ -125,3 +125,27 @@ scripts/.venv/bin/python -m scripts.cli verify --topic PRI-G01-S1-C01-001
 普通 retry 不会重置 exhausted round；--repair 显式续写一次有界预算。仅 repair budget exhausted、checkpoint 确实耗尽、六槽位为空、无 seal、原双语草稿与反馈存在时允许。若仅 runner/Skill 哈希漂移，保留旧工作、日志、审核缓存，新目录仅继承未验证草稿及反馈；源、路由、runtime 或目标路径变化则拒绝。--candidate 在入队前检查双语 schema/结构，仍必须执行正常独立数学审核及真实渲染。另存 archive/recovery 快照，不删除原 work。入队不等于启动任务。
 
 inspect-existing 检查六版本 schema、路由、publication、PNG 真文件/哈希/解码/尺寸、跨语言结构及同语言三平台正文；不生成 seal，不宣称独立数学或视觉通过。recover-seal 仅恢复原始 fingerprint 的可信 seal、原 ready inventory、实际六槽位完全匹配并通过资产检查的 BLOCKED 记录，保留原 fingerprint，状态 MANUAL_REVIEW。没有可信原 seal 的历史作品继续保护，必须另行提供独立复核及接纳证据。以上命令均使用 controller_lock，不手改 SQLite、不中途重启或覆盖笔记。
+
+### 资产生命周期与可重放恢复事务
+
+升级后，耗尽预算的任务在 sync 中维持 BLOCKED；未封存、空槽位且仅 Skill/runner 漂移的有效 checkpoint 可继承，保留 round、attempts、terminal 状态与反馈。新指纹不继承旧审核、runtime 或渲染缓存。恢复 journal 在 checkpoint 写入前持久化，启动前重放已授权的事务；旧工作及 archive 不删除。
+
+先停机再执行以下单主题命令（不授权自动全量生产）：
+
+```bash
+scripts/.venv/bin/python -m scripts.cli adopt-existing --topic PRI-G01-S1-C01-001
+scripts/.venv/bin/python -m scripts.cli revise --topic PRI-G02-S1-C06-001 --candidate /path/to/bilingual.json
+# revise 返回 revision ID，先查看 state/bundle-v2/revisions/<topic>/<revision>/ready 六套成品。
+scripts/.venv/bin/python -m scripts.cli apply-revision --topic PRI-G02-S1-C06-001 --revision <revision>
+# 完整检查后，仅提交该 topic 目录（包括合法删除的旧页；旧文件已经独立归档）。
+git add -A -- 'notes/primary/g02/s1-c06-整理与提高/PRI-G02-S1-C06-001'
+git commit -m 'notes(PRI-G02-S1-C06-001): apply reviewed revision'
+scripts/.venv/bin/python -m scripts.cli reseal --topic PRI-G02-S1-C06-001 --revision <revision>
+scripts/.venv/bin/python -m scripts.cli verify --topic PRI-G02-S1-C06-001
+```
+
+adopt-existing 要求 BLOCKED、现有完整六版与 Git HEAD 完全一致、当前 Skill 生成 HTML 字节完全一致、独立新数学 Agent PASS、真实浏览器导出审计 PASS、解码 PNG 像素与重渲染一致；若字体/浏览器/Skill 漂移则拒绝接纳，保留原资产，必须另行审查。已存在 publication 原样保留。独立视觉 Agent 仅在 visual=agent 时运行，其他模式明确 NOT_RUN。接纳/修订不会自动升级 published。
+
+revise 要求完成状态及原 seal 匹配，先做独立数学、通信、六版真实渲染，保存不可覆盖的原资产副本和新版本。apply-revision 是显式授权动作，以持久 intent 和逐槽位旧目录移动/新目录安装实现可重放；同一文件系统，不声称六目录原子切换。中断后再次调用同一 apply-revision；生产被阻止，直至 scoped Git commit 与 reseal 成功。reseal 核对六版 Git HEAD、原资产与新资产 inventory、真实审核证据哈希，使用独立 asset_revision fingerprint 保存旧 seal。无跨 SQLite/Git/文件系统原子事务承诺。任何人工冲突或代码版本改变均停止，保留现场及归档；不得擅自删除 marker。此阶段仍需用户明确执行本地应用及提交，不会从 GitHub 远端直接修改本地队列。
+
+质量检查：verify_assets 验证实际重构 HTML 与解码 PNG，严格像素比较跨环境可能拒绝；review_coverage 仅输出源主题范围及术语命中，不能代替语义审核；layout_preflight 使用 Skill 原有 planner 及实际 export 的页级错误，不修改阈值。新增测试使用临时 Git/SQLite/合成 fixture 检查故障恢复，另用真正 Chromium 在临时目录验证六版资产重现。测试 fixture 不属于真实笔记或人工审批。

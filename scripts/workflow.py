@@ -86,7 +86,10 @@ def communication_preflight(bundle, work, c):
         atomic_json(source, bundle[language])
         try:
             from .layout_preflight import report as layout_report
-            atomic_json(work/"preflight"/(language+"-layout.json"),layout_report(bundle[language],source,c))
+            try:
+                atomic_json(work/"preflight"/(language+"-layout.json"),layout_report(bundle[language],source,c))
+            except (RenderFailure,ValueError,KeyError,TypeError) as e:
+                atomic_json(work/"preflight"/(language+"-layout.json"),{"status":"ADVISORY_UNAVAILABLE","reason":str(e)[:400]})
             run_tool([sys.executable, str(SKILL/"scripts"/"communication.py"), str(source)],
                      c["render_timeout"])
         except RenderFailure as e:
