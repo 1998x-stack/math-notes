@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S2-C04-002",
+  "fingerprint": "901c8327d6290c0f5c6fb80a583b603fc21dc0b36ad5abcd8ce44d2749a31b07",
+  "call_id": "d75fb4a270144273b20495b55d2e55cf",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "4b4d8f4d386adbca1b201e0b08c9fd52a1284e4d9cf4c211c24b8d24a1cdf2da",
+  "image_sha256": [],
+  "usage": {
+    "input": 50862,
+    "output": 10471,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10070,
+    "totalTokens": 61333
+  },
+  "outcome": "completed",
+  "output_sha256": "3447c38f19a495a37541750be857d78abae82d89d48288c776aee602ef305b43",
+  "completed_at": "2026-12-04T13:16:54.160477+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The Chinese summary title '通分三步' names only the first operation (通分) as if it were the whole three-step method, while the card lists 通分 → 相加减 → 约分 and the English title says 'Three fraction steps'. Retitle to '异分母分数计算三步' (or '计算三步') and align the English to 'Three steps for unlike fractions'."
+      }
+    ],
+    "evidence": [
+      "Page 3: independently recomputed 1/2 + 1/3 = 3/6 + 2/6 = 5/6; LCM(2,3)=6, addition and unchanged denominator are correct.",
+      "Page 5: independently recomputed 5/6 − 1/2 = 5/6 − 3/6 = 2/6 = 1/3; the answer is correct and follows the q1 practice card.",
+      "Page 4: practice 5/6 − 1/2 does not display the answer; q1 is paired with answer_to q1 on page 5.",
+      "Page 2: the explanation that 1/2 and 1/3 have different fraction units is mathematically valid; it does not claim 1/2 + 1/3 = 2/5.",
+      "Pages 1–6: Chinese and English mathematical statements, formulas, practice conditions and feedback are otherwise equivalent; no figure is present, so no diagram geometry or figure answer leakage needed checking.",
+      "Page 6: the operation order 通分 → 相加减 → 约分 is correct, but the Chinese title mislabels the whole procedure as 通分三步; this is the only issue found."
+    ]
+  }
+}
