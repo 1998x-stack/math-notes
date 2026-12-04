@@ -285,7 +285,7 @@ def reseal(conn,packet,revision,journal):
         for ep in edition_packets(packet):
             v=ep["variant"]
             prefix=ep["dest"]+"/"
-            tracked=set(journal.git("ls-tree","-r","-z","--name-only",pinned,"--",ep["dest"]).decode().split("\\0"))-{""}
+            tracked=set(journal.git("ls-tree","-r","-z","--name-only",pinned,"--",ep["dest"]).decode().split("\0"))-{""}
             if tracked-{prefix+".gitkeep"}!={prefix+n for n in actual[v]}:
                 raise Blocked("pinned lifecycle tree differs")
             from hashlib import sha256
