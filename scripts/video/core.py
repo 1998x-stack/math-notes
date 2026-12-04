@@ -236,6 +236,19 @@ def receipt_status(receipt_path: Path, *, current=None) -> dict:
                 "missing or mutated cached video")
         if current is not None and record.get("materials") != current:
             return {"status": "stale", "build_id": record["build_id"]}
+        identity = record.get("identity", {})
+        require(identity.get("materials") == record.get("materials")
+                and digest(identity) == record["build_id"], "receipt identity does not match sources")
+        prof = record.get("profile")
+        require(prof in PROFILES and identity.get("profile") == PROFILES[prof],
+                "receipt profile mismatch")
+        evidence = record.get("ffprobe", {})
+        require(evidence.get("width") == PROFILES[prof]["width"]
+                and evidence.get("height") == PROFILES[prof]["height"]
+                and evidence.get("duration_seconds", 0) > 0, "invalid media probe evidence")
+        log = inside(receipt_path.parent / "render.log", STATE)
+        require(log.is_file() and sha(log) == record.get("log_sha256"),
+                "missing or mutated render log")
         if record.get("gates", {}).get("media") != "pass":
             return {"status": "blocked", "build_id": record["build_id"], "reason": "media gate not passed"}
         return {"status": "reusable", "build_id": record["build_id"],
@@ -264,7 +277,7 @@ def status(topic: dict, language: str = "zh-CN", platform: str = "douyin") -> di
             base = cache_base(topic, language, platform, profile)
             if base.exists():
                 for receipt in sorted(base.glob("*/receipt.json")):
-                    builds.append(receipt_status(receipt, current=src))
+                    builds.append(receipt_status(receipt, current=src if src is not None else {}))
         return {"topic_id": topic["id"], "edition": f"{language}/{platform}",
                 "status": pub["status"], "has_scene": src is not None, "builds": builds}
     except (Blocked, OSError, ValueError, KeyError, TypeError) as e:
