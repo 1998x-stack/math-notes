@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M13-01",
+  "fingerprint": "d4e5cd8a8dd1a0d8ade950265eb3498f521a0265d6354908de0c71c301ba0ff2",
+  "call_id": "296a8c22ef3e4b669b8efafead992630",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d4b6db5caa5e433d0a300b6cfff191f07e5acb8b3c83dd347906974a7d981d22",
+  "image_sha256": [],
+  "usage": {
+    "input": 53080,
+    "output": 26389,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 25999,
+    "totalTokens": 79469
+  },
+  "outcome": "completed",
+  "output_sha256": "22f9528dfae3cfe59ecba2f20f89987f3e389babcae090892b796294931d9c90",
+  "completed_at": "2026-12-04T16:16:45.869083+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both language example cards state only the givens and omit the question being solved; page 3 then begins with the calculation. Add an explicit prompt such as '短绳多少米？' / 'How long is the short rope?' to the lead. Also make the English title unambiguous: 'Example: 3 times, 24 m' can be read as 3×24 m; use 'Example: 3 times the short rope; total 24 m' or similar."
+      }
+    ],
+    "evidence": [
+      "Page 2 zh/en: short bar 1 unit, long bar 3 units, total bar 4 units; caption states total 24 m, matching 1:3:4.",
+      "Page 3: 24÷(3+1)=6; short=6 m, long=3×6=18 m; 6+18=24. Correct in both languages.",
+      "Pages 4–5: practice figure shows 1:4; 40÷(4+1)=8; short=8 m, long=4×8=32 m; 8+32=40. Correct in both languages, and the practice figure does not reveal 8.",
+      "Page 6: summary rule k+1 parts then total÷(k+1) is consistent with k=3 and k=4; no difference case is claimed, so the deck does not overclaim the broader topic description.",
+      "Page 2 defect confirmed: the lead ends at '两绳共24米' / 'Together they are 24 m'; the next card title supplies the task, so the example prompt is incomplete."
+    ]
+  }
+}
