@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G01-S2-C02-003
 
-Hundred chart convention: 1–10 on first row; right +1, down +10, diagonals +11/+9 only if the actual adjacent cell exists; row-end multiples of ten have different tens digits.
+Original diagonal card shows two comma-separated lists, not spatial diagonals. Replace with compact directional rows preserving numerical directions and boundary convention.
 
 Edition: en/wechat
 
-- Content SHA-256: 000166500821dd972ef18266d79d1d9cfba562e79d00dfb3ee8b7df98f357f76
-- HTML SHA-256: 130eb485975467e09ce02b914e99650cbc61d367a83cacf366b96f11daf4904b
-- PNG manifest SHA-256: 24550ae1d1feedd148b4b65b11fcaf23db3a6ce7128161fe7e0a9c93052b0848
-- Prior review SHA-256: c7bfa919db2cc8d7c6037f566b4cc17b0163349402acd75e79617117e0ce1935 (historical only; available in Git)
+- Content SHA-256: 512ed3ecfaec27c66fefba9f6eb79349e846745bacd754dd5087abed96268d12
+- HTML SHA-256: b9b7d751b4c9a8e9580d2fecb7e943a9994315dcbb7ab19344fc33a426bb0e03
+- PNG manifest SHA-256: dbc8097acc96972e0e9009d5d80a1f57b6a24371c860afc7aa5b36836aa3586d
+- Prior review SHA-256: 507d1d035fe96941807839b395c111caa0a5fd575380bc6b289e415705d3140d (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
