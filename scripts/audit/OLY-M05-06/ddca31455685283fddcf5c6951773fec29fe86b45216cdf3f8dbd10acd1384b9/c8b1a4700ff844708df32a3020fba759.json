@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M05-06",
+  "fingerprint": "ddca31455685283fddcf5c6951773fec29fe86b45216cdf3f8dbd10acd1384b9",
+  "call_id": "c8b1a4700ff844708df32a3020fba759",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "c3aa5e113cf7163850a29dc40af50dec91c0a20b1b6c654453252e33c5699fa1",
+  "image_sha256": [],
+  "usage": {
+    "input": 51126,
+    "output": 15238,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14842,
+    "totalTokens": 66364
+  },
+  "outcome": "completed",
+  "output_sha256": "d32b58b32e687d5f9bc8d9391d41fd1218850faf2db8d9635db57be0869d7f3d",
+  "completed_at": "2026-12-04T14:56:52.194200+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Page 2 introduces H and L in c+r=H, 2c+4r=L without defining them as head and leg counts; the English lead also says 'Let c be chickens, r rabbits' rather than 'the number of chickens/rabbits'. Define H, L and the count variables explicitly in both languages, e.g. 'Let H be the number of heads and L the number of legs; let c and r be the numbers of chickens and rabbits, with H,L,c,r nonnegative integers'."
+      }
+    ],
+    "evidence": [
+      "Page 3: 20 heads, 54 legs; all-chicken legs 2×20=40; difference 54−40=14; 14÷2=7 rabbits; 20−7=13 chickens; 13×2+7×4=54.",
+      "Pages 4–5: 30 heads, 88 legs; all-chicken legs 2×30=60; difference 88−60=28; 28÷2=14 rabbits; 30−14=16 chickens; 16×2+14×4=88.",
+      "Page 6: from c+r=H and 2c+4r=L, L−2H=2r, so for nonnegative integer r with 0≤r≤H, L−2H must be an even integer from 0 to 2H; conversely r=(L−2H)/2 and c=H−r give the unique nonnegative solution.",
+      "Translations are otherwise mathematically and pedagogically equivalent across pages 3–6; no figures are present to audit; no exam provenance is claimed."
+    ]
+  }
+}
