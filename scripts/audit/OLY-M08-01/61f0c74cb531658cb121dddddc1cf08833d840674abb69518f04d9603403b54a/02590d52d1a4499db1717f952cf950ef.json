@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M08-01",
+  "fingerprint": "61f0c74cb531658cb121dddddc1cf08833d840674abb69518f04d9603403b54a",
+  "call_id": "02590d52d1a4499db1717f952cf950ef",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "eef3c94ca7fafe2d6b62f0eb95a86891deca823232f5aa6aca7b28b529e4cc05",
+  "image_sha256": [],
+  "usage": {
+    "input": 52644,
+    "output": 25819,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 25149,
+    "totalTokens": 78463
+  },
+  "outcome": "completed",
+  "output_sha256": "59268a0925cc49038572f3712d3e765af77581a3ba0f037c75acca615df6d99d",
+  "completed_at": "2026-12-04T15:18:48.240776+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "Both languages state only that A, O, B are collinear. The calculation 180°−125°=55° requires O to lie between A and B so that OA and OB are opposite rays. If O is outside segment AB, the answer need not be 55°. Add “O lies between A and B” / “A, O, B are collinear in that order” and state this condition in the answer explanation."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The multi-step parallel-line example on pages 4–5 and the practice on page 6 are text-only geometry. The deck’s stated method is to mark angles in a figure, and primary grades 3–6 need a diagram for the AB∥CD / same-side configuration. Add figure_scene diagrams, with no answer labels on the practice page."
+      },
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "The recap says “parallel: equal or supplementary” but the deck only demonstrates the equal case and never defines which parallel-line angle pairs are supplementary. This is an unexplained generalization and too vague for primary students. Remove “or supplementary” or add a precise co-interior/supplementary example."
+      }
+    ],
+    "evidence": [
+      "Page 3: 180°−65°−48°=67°; scene A(0,0), B(6,0), C(2.0471,4.3901) gives ∠A≈65.0°, ∠B≈48.0°, ∠C≈67.0°.",
+      "Page 4: with P between A and B on segment AB, PA and PB are opposite rays, so ∠BPQ=180°−135°=45°.",
+      "Page 5: coordinate check P=(0,0), A=(-1,0), B=(1,0), Q=(1,-1), C=(-1,-1) gives AB∥CD, C and A on the same side of PQ, and ∠CQP=45°=∠BPQ.",
+      "Page 6: only “A, O, B are collinear” is given. Counterexample O=(0,0), A=(1,0), B=(2,0), C at 125° from OA satisfies the stated text but gives ∠COB=125°, not 55°. The answer requires O between A and B.",
+      "Page 7: scene O=(0,0), A=(-3,0), B=(3,0), C=(1.7207,2.4575) gives ∠AOC≈125.0°, ∠COB≈55.0°, sum 180°; this scene supplies the missing betweenness only on the answer page.",
+      "Pages 1–8: zh-CN and en have matching card order, formulas, q1/answer_to q1, and scene specs; the page 6 missing betweenness and page 8 vague “equal or supplementary” occur in both languages."
+    ]
+  }
+}
