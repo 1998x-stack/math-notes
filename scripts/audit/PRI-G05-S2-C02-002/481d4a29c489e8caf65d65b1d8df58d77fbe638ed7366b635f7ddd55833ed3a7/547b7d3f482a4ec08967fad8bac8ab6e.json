@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S2-C02-002",
+  "fingerprint": "481d4a29c489e8caf65d65b1d8df58d77fbe638ed7366b635f7ddd55833ed3a7",
+  "call_id": "547b7d3f482a4ec08967fad8bac8ab6e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "00d53f50c4bb81d3d39b8872874bb465a649392e143d8ed131027ec8975fdb49",
+  "image_sha256": [],
+  "usage": {
+    "input": 50492,
+    "output": 9211,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 8721,
+    "totalTokens": 59703
+  },
+  "outcome": "completed",
+  "output_sha256": "e78a6809a1abbf018f687f2ed320914e12603283be9e24d2c0adfe145042e40c",
+  "completed_at": "2026-12-04T13:11:09.099227+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "The practice title in both languages lists the three numbers already in ascending order (−3, 0, 4), revealing the answer before the student orders them. Present them in a non-sorted order such as 4, −3, 0 (or 0, 4, −3), and keep −3<0<4 only on the feedback card."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The example uses figure_spec number-line with start=-5 and delta=10, which is an integer-addition jump from −5 to 5, not a plot of the five points 5, 3, 0, −2, −5. The lead and caption claim all five numbers are placed on the line. Replace this with a plain number-line figure that marks those five points, or remove the figure and rely on the inequality."
+      }
+    ],
+    "evidence": [
+      "Page 2: origin at 0, arrow to the right for positive direction, and equal unit intervals are all present; the three number-line features are correctly stated.",
+      "Page 3: independent check gives −5 < −2 < 0 < 3 < 5, and the left-to-right positions are correct. However, figure_spec start=-5, delta=10 encodes an addition move ending at 5, not a five-point plot.",
+      "Pages 4–5: independent check gives −3 < 0 < 4; −3 is left of 0 and 0 is left of 4. The feedback card is correct, but the practice title already displays −3, 0, 4 in that exact order.",
+      "Page 6: positive numbers are correctly placed right of 0 and negative numbers left of 0; the rule 'right is greater' is correctly stated.",
+      "Both language decks use the same formulas, same figure_spec, and same question_id/answer_to pairing. Prose is mathematically equivalent except that the practice-title answer leak occurs in both languages.",
+      "No exam provenance or unsupported source claim is made; the content remains within the grade-5 number-line comparison scope."
+    ]
+  }
+}
