@@ -13,6 +13,13 @@ class Blocked(Exception): pass
 class Retryable(Exception): pass
 class UnsafeRuntime(Blocked): pass
 
+class RunInterrupted(Exception):
+    """Administrative stop at a durable boundary, not a failed content attempt."""
+
+def check_stop(event):
+    if event is not None and event.is_set():
+        raise RunInterrupted("stop requested; resume from checkpoints")
+
 class ContentFailure(Retryable):
     """Model returned content that can be repaired, not retried as infrastructure."""
     gate = "content"

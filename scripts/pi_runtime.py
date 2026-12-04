@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from .core import (HERE, SKILL, STATE, ROOT, AuthFailure, Blocked, ContentFailure,
                    InfraFailure, LengthFailure, UnsafeRuntime, digest, parse_model,
-                   safe_usage)
+                   safe_usage, check_stop)
 from . import usage
 
 CONTAINER_SKILL="/task/.pi/skills/math-note-design"
@@ -125,6 +125,7 @@ class Pi:
         self.image=self.c["image"]
         self.identity=None
         self.journal=None
+        self.stop_event=None
 
     def validate_models(self):
         from .core import read
@@ -175,6 +176,9 @@ class Pi:
 
     def call(self, role, payload, logdir, images=()):
         """One durable Git receipt for each finished Pi invocation (including failures)."""
+        # Never interrupt an in-flight call before its usage and Git receipt are
+        # durable. A requested stop prevents the NEXT invocation instead.
+        check_stop(self.stop_event)
         if self.journal is None: raise UnsafeRuntime("Git journal required before Pi invocation")
         self.journal.before_call()
         task=payload["task"]; call_id=uuid.uuid4().hex
