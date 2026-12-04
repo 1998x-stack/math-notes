@@ -271,7 +271,28 @@ def reseal(conn,packet,revision,journal):
             "math_review_sha256":tx["math_review_sha256"],"visual_review_sha256":tx["visual_review_sha256"]}
     evidence=work/"lifecycle.json"
     if evidence.exists():
-        if read(evidence)!=record: raise Blocked("lifecycle receipt collision")
+        # A replay can occur after an unrelated commit advances HEAD. The
+        # original receipt pins the verified asset commit, not the latest HEAD.
+        saved=read(evidence)
+        pinned=saved.get("git_commit")
+        if not isinstance(pinned,str) or not re.fullmatch(r"[0-9a-f]{40}",pinned):
+            raise Blocked("invalid lifecycle commit identity")
+        if journal.git("merge-base","--is-ancestor",pinned,head,check=False).returncode!=0:
+            raise Blocked("lifecycle commit is not an ancestor of current HEAD")
+        record["git_commit"]=pinned
+        if saved!=record: raise Blocked("lifecycle receipt collision")
+        # The first verified commit must also contain the exact asset tree.
+        for ep in edition_packets(packet):
+            v=ep["variant"]
+            prefix=ep["dest"]+"/"
+            tracked=set(journal.git("ls-tree","-r","-z","--name-only",pinned,"--",ep["dest"]).decode().split("\\0"))-{""}
+            if tracked-{prefix+".gitkeep"}!={prefix+n for n in actual[v]}:
+                raise Blocked("pinned lifecycle tree differs")
+            from hashlib import sha256
+            for name,expected in actual[v].items():
+                if sha256(journal.git("show",pinned+":"+prefix+name)).hexdigest()!=expected:
+                    raise Blocked("pinned lifecycle asset differs")
+        head=pinned
     else: atomic_json(evidence,record)
     row=_row(conn,key)
     if row!=tx["row"]:

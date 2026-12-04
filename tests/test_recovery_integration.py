@@ -90,6 +90,12 @@ class LifecycleIntegrationTests(unittest.TestCase):
         self.assertEqual(core.read(self.old_seal),self.base)
         self.assertEqual(core.read(self.state/"work"/self.key/sealed["fingerprint"]/"seal.json"),self.new)
         self.assertEqual(life.reseal(self.db,self.packet,self.rev,self.journal)["fingerprint"],sealed["fingerprint"])
+        # A successful receipt remains idempotent after unrelated Git commits.
+        pinned=sealed["git_commit"]
+        (self.root/"unrelated.txt").write_text("unrelated change")
+        self.git("add","--","unrelated.txt")
+        self.git("commit","-m","unrelated change")
+        self.assertEqual(life.reseal(self.db,self.packet,self.rev,self.journal)["git_commit"],pinned)
         life.assert_idle()
         self.assertEqual(life._inventory(self.packet,life._paths(self.packet)),self.new)
         with patch("scripts.sync.STATE",self.state),patch("scripts.sync.guard_dest",side_effect=lambda ep:self.root/ep["dest"]):
