@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S1-C09-007",
+  "fingerprint": "3184a5337a4c2402059803d1308cac4cfe07fd380fc7c2ac16855c7b86dff6ef",
+  "call_id": "0fa0768067aa457880f9c0a74b530091",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "81579fb11fe31961317f09067b5ace4ca898234c3096485c696aa300dc5faddc",
+  "image_sha256": [],
+  "usage": {
+    "input": 51573,
+    "output": 22275,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21658,
+    "totalTokens": 73848
+  },
+  "outcome": "completed",
+  "output_sha256": "f1ca6752d4cfbc1e5ce47561a949f78e98b9727566cda4dc7a8736186898408e",
+  "completed_at": "2026-12-04T18:31:40.099836+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English page 1 eyebrow says 'Grade Seven · Algebra', which is not equivalent to Chinese '七年级 · 整式'. '整式' means integral expressions/polynomials, not algebra generally. Use 'Grade Seven · Polynomials' or 'Grade Seven · Integral expressions' to preserve the unit."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English page 3 says 'the middle term comes from the outer product times 2'. 'Outer product' is ambiguous and is also a different linear-algebra term; the Chinese '首尾相乘' means the product of the two terms. Replace with 'the product of the two terms, doubled' or explicitly show the two equal cross terms ab+ba=2ab."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English page 5 repeats 'the outer product times 2' for (x−4)^2. This can be misread as x·(−4) then doubled with an extra minus. State '2·x·4 with a minus sign' or '−2ab with a=x, b=4' to make the sign handling unambiguous."
+      }
+    ],
+    "evidence": [
+      "Page 2: (a+b)^2=(a+b)(a+b)=a^2+ab+ba+b^2=a^2+2ab+b^2; the displayed identity is correct in both languages.",
+      "Page 3: (x+3)^2=x^2+2·x·3+3^2=x^2+6x+9; the Chinese and English formulas and arithmetic agree.",
+      "Pages 4–5: (x−4)^2=x^2+2·x·(−4)+(−4)^2=x^2−8x+16; equivalently a=x, b=4 in (a−b)^2 gives x^2−2·x·4+4^2=x^2−8x+16. The practice page does not leak the answer, and the answer page immediately follows with matching question_id/answer_to.",
+      "Page 6: both displayed identities, (a+b)^2=a^2+2ab+b^2 and (a−b)^2=a^2−2ab+b^2, are correct; the mnemonic is consistent for the positive-b examples used.",
+      "No figures, domain restrictions, endpoints, equality cases, or counterexamples are required for these polynomial identities; the identities hold for all real a and b. No fabricated exam provenance is present.",
+      "Translation check found the page 1 'Algebra' vs '整式' mismatch and the pages 3/5 'outer product' ambiguity; the remaining prose is mathematically equivalent in the contexts used."
+    ]
+  }
+}
