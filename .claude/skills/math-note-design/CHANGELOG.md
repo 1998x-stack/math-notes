@@ -1,3 +1,9 @@
+# 4.0.0 — local solid-figure compatibility extension (same version identifier; not a new upstream release)
+
+- Add six deterministic solid-figure presets to the existing `figures.py` registry: `cube`, `cuboid`, `cube-net`, `cuboid-net`, `cylinder`, `sphere`.
+- Cube/cuboid use an explicit affine oblique projection of eight 3D vertices and the twelve true box edges; three visible faces may be shaded, the three edges at the hidden vertex are dashed. Nets are flat six-face layouts with congruent opposite pairs, fold-consistent shared edges and all six face names. Cylinder bases are congruent projected ellipses with parallel generators and a dashed hidden rear arc. The sphere uses a circular silhouette with a local radial gradient; silhouette and helper lines are not edges.
+- Extend the existing `figure` schema enum, closed English localisation, card CSS classes and generated-SVG geometry tests. Aria/title labels do not print numeric count answers. Preserve owner profiles, typography contracts, MathML allowlist, previous figure outputs and publication state. This is a local documented compatibility extension, not an upstream release or publication claim.
+
 # 4.0.0 — WeChat branding enhancement
 
 - Add `wechat` routing, exact owner name and ID on every page, and WeChat label for English decks. Default Xiaohongshu unchanged.
@@ -36,3 +42,8 @@
 - New negative projection and restricted quadratic deterministic SVGs and 14 original demonstration cards.
 - Five professional references, self-review, human-test protocol, 112-case browser regression and 19 new unit tests.
 - Backward compatible editorial samples. No claim of real engagement or independent teaching evaluation.
+
+## v4.0.0 production compatibility extension
+
+- Integrate primary pairing/bonds and six solid/net presets; add 15 clock, base-ten, place-value, interval, trigonometry and normal-density presets.
+- Align audience hard page ceiling to schema 30; above 9 warn rather than reject. Add deterministic geometry tests.

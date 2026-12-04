@@ -263,7 +263,7 @@ def execute(conn,packet,c,pi):
         update(conn,key,"PROMOTING")
         promote_bundle(packet,ready)
         if getattr(pi,"journal",None): pi.journal.finalize(packet,read(seal))
-        return "VERIFIED" if c["visual"]=="agent" else "MANUAL_REVIEW"
+        return "VERIFIED" if c["visual"]=="agent" else "VISUAL_SKIPPED" if c["visual"]=="skip" else "MANUAL_REVIEW"
     # Protect all six slots before generation. Only sealed promotion may resume writes.
     for e in editions:
         if any(p.name!=".gitkeep" for p in guard_dest(e).iterdir()):
@@ -337,7 +337,7 @@ def execute(conn,packet,c,pi):
                 for e in editions:
                     v=e["variant"]
                     visual=(bounded_content(lambda:review_visual(pi,packet,decks[v],page_map[v],work,v,comparison if v==ordered[0] else None))
-                            if c["visual"]=="agent" else {"verdict":"pending","issues":[],"evidence":["NOT_RUN: human visual review required"]})
+                            if c["visual"]=="agent" else {"verdict":"pending","issues":[],"evidence":["NOT_RUN: visual review explicitly skipped for production" if c["visual"]=="skip" else "NOT_RUN: human visual review required"]})
                     visuals[v]=visual
                     atomic_json(work/"visual-reviews.json",visuals)
                     if visual["verdict"]=="blocked": raise Blocked("visual reviewer blocked "+v)
@@ -370,7 +370,7 @@ def execute(conn,packet,c,pi):
                     update(conn,key,"PROMOTING")
                     promote_bundle(packet,ready)
                     if getattr(pi,"journal",None): pi.journal.finalize(packet,read(seal))
-                    return "VERIFIED" if c["visual"]=="agent" else "MANUAL_REVIEW"
+                    return "VERIFIED" if c["visual"]=="agent" else "VISUAL_SKIPPED" if c["visual"]=="skip" else "MANUAL_REVIEW"
         state={"round":state["round"]+1,"candidate":None,"previous":candidate,"feedback":feedback}
         atomic_json(cp,state)
     raise Blocked("repair budget exhausted; see checkpoint and logs")

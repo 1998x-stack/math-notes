@@ -214,7 +214,7 @@ def main(argv=None):
             row=conn.execute("SELECT * FROM jobs WHERE key=?",(a.topic,)).fetchone()
             if row:
                 require_empty(json.loads(row["packet"]))
-                if row["status"] in ("VERIFIED","MANUAL_REVIEW"): raise Blocked("completed bundle cannot be replanned")
+                if row["status"] in ("VERIFIED","MANUAL_REVIEW","VISUAL_SKIPPED"): raise Blocked("completed bundle cannot be replanned")
                 if row["fingerprint"]==packet["fingerprint"]: raise ValueError("unchanged plan; use retry --restart")
                 atomic_json(STATE/"archive"/(a.topic+"-"+uuid.uuid4().hex+".json"),dict(row))
                 with conn:
@@ -224,7 +224,7 @@ def main(argv=None):
         return 0
     if a.cmd=="verify":
         with controller_lock(),contextlib.closing(db.connect()) as conn:
-            rows=[dict(r) for r in conn.execute("SELECT * FROM jobs WHERE status IN ('VERIFIED','MANUAL_REVIEW')") if not a.topic or r["key"]==a.topic]
+            rows=[dict(r) for r in conn.execute("SELECT * FROM jobs WHERE status IN ('VERIFIED','MANUAL_REVIEW','VISUAL_SKIPPED')") if not a.topic or r["key"]==a.topic]
             if a.topic and not rows: raise ValueError("no completed bundle for topic")
             failed=0
             for row in rows:
