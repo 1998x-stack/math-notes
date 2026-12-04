@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Compile a source-linked formula registry without changing canonical topic strings."""
 import argparse, ast, hashlib, json, re, sys
-from collections import Counter, defaultdict
+from collections import Counter
+from importlib.metadata import version
 from fractions import Fraction
 from pathlib import Path
 
@@ -9,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[2]
 SKILL=ROOT/'.pi/skills/math-note-design'
 sys.path.insert(0,str(SKILL/'scripts'))
 from legacy_formula_audit import classify
-from symbolic_checks import verify
+from symbolic_checks import verify,validate as validate_symbolic
 from jsonschema import Draft202012Validator
 
 OPS={ast.Add:'add',ast.Sub:'sub',ast.Mult:'mul',ast.Div:'div',ast.Pow:'pow'}
@@ -25,7 +26,10 @@ def read_jsonl(path):
     return [json.loads(x) for x in path.read_text(encoding='utf-8').splitlines() if x.strip()]
 
 def numeric_ast(text):
-    """Only called after existing strict numeric screen; independently reconstruct exact relation."""
+    """Require unambiguous, bounded numeric syntax even for standalone callers."""
+    status=classify(text)['status']
+    if status not in ('EXACT_NUMERIC_PASS','EXACT_NUMERIC_FALSE_REVIEW'):
+        raise ValueError('not a supported unambiguous numeric relation')
     clean=text.translate(str.maketrans({'−':'-','×':'*','÷':'/','·':'*'})).replace('≤','<=').replace('≥','>=').replace('≠','!=').replace('^','**')
     pieces=re.split(r'(<=|>=|!=|==|=|<|>)',clean)
     def parse(raw):
@@ -43,20 +47,36 @@ def numeric_ast(text):
     terms=[parse(p) for p in pieces[::2]]
     return {'kind':'numeric-relation','terms':terms,'relations':[REL[r] for r in pieces[1::2]]}
 
-def evaluate(t):
-    if type(t) is int:return Fraction(t)
-    op,*a=t;v=[evaluate(x) for x in a]
-    if op=='neg':return -v[0]
-    if op=='add':return v[0]+v[1]
-    if op=='sub':return v[0]-v[1]
-    if op=='mul':return v[0]*v[1]
-    if op=='div':return v[0]/v[1]
-    if op=='pow':
+def evaluate(t,depth=0,budget=None):
+    if budget is None:budget=[96]
+    budget[0]-=1
+    if depth>40 or budget[0]<0:raise ValueError('numeric AST complexity budget')
+    if type(t) is int:
+        if t.bit_length()>256:raise ValueError('numeric literal budget')
+        return Fraction(t)
+    if not isinstance(t,list) or not t or not isinstance(t[0],str):raise ValueError('invalid numeric AST')
+    op,*a=t
+    if op not in ('add','sub','mul','div','pow','neg') or len(a)!=(1 if op=='neg' else 2):raise ValueError('numeric operation/arity')
+    v=[evaluate(x,depth+1,budget) for x in a]
+    if op=='neg':result=-v[0]
+    elif op=='add':result=v[0]+v[1]
+    elif op=='sub':result=v[0]-v[1]
+    elif op=='mul':result=v[0]*v[1]
+    elif op=='div':result=v[0]/v[1]
+    elif op=='pow':
         if v[1].denominator!=1 or abs(v[1])>8 or v[0]==v[1]==0:raise ValueError('invalid power')
-        return v[0]**int(v[1])
-    raise ValueError('unsupported numeric operation')
+        result=v[0]**int(v[1])
+    else:raise ValueError('unsupported numeric operation')
+    if max(result.numerator.bit_length(),result.denominator.bit_length())>256:
+        raise ValueError('numeric intermediate result budget')
+    return result
 
 def numeric_verdict(claim):
+    if not isinstance(claim,dict) or set(claim)!={'kind','terms','relations'} or claim['kind']!='numeric-relation':
+        raise ValueError('invalid numeric relation')
+    if not isinstance(claim['terms'],list) or not isinstance(claim['relations'],list) or not 2<=len(claim['terms'])<=8 or len(claim['relations'])!=len(claim['terms'])-1:
+        raise ValueError('numeric relation length mismatch')
+    if any(not isinstance(r,str) or r not in CHECK for r in claim['relations']):raise ValueError('unknown relation')
     vals=[evaluate(t) for t in claim['terms']]
     truth=[CHECK[r](a,b) for r,a,b in zip(claim['relations'],vals,vals[1:])]
     return {'status':'TRUE' if all(truth) else 'FALSE','values':[str(x) for x in vals],'relations_true':truth}
@@ -66,10 +86,25 @@ def compile_registry(root=ROOT):
     schema=json.loads((directory/'schema.json').read_text(encoding='utf-8'))
     Draft202012Validator.check_schema(schema)
     validator=Draft202012Validator(schema)
+    skill=root/'.pi/skills/math-note-design'
+    skill_schema=json.loads((skill/'assets/content.schema.json').read_text(encoding='utf-8'))
+    for name in ('symbolic_claim','symbolic_expr'):
+        if schema['$defs'][name]!=skill_schema['$defs'][name]:
+            raise ValueError('formula schema drift from canonical Skill '+name)
+    for name in ('symbolic_checks.py','legacy_formula_audit.py'):
+        if (skill/'scripts'/name).read_bytes()!=(SKILL/'scripts'/name).read_bytes():
+            raise ValueError('target checkout uses a different verifier: '+name)
+    fingerprints={name:hashlib.sha256((skill/'scripts'/name).read_bytes()).hexdigest() for name in ('symbolic_checks.py','legacy_formula_audit.py')}
+    fingerprints['compiler_sha256']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    fingerprints['schema_sha256']=hashlib.sha256((directory/'schema.json').read_bytes()).hexdigest()
+    fingerprints['sympy_version']=version('sympy')
     curated={}
     for c in read_jsonl(directory/'curated.jsonl'):
-        required={'topic_id','index','source_text','semantic_kind','interpretation','conditions_zh','claims'}
-        if set(c)!=required or not c['claims'] or c['semantic_kind']!='identity' or c['interpretation']!='editorial_explicit_identity':raise ValueError('invalid curated record')
+        required={'topic_id','index','source_text','source_context_sha256','semantic_kind','interpretation','conditions_zh','claims'}
+        if set(c)!=required or not isinstance(c['claims'],list) or not 1<=len(c['claims'])<=16 or c['semantic_kind'] not in skill_schema['$defs']['symbolic_claim']['properties']['kind']['enum'] or c['interpretation'] not in ('editorial_explicit_identity','editorial_explicit_claim') or not isinstance(c['conditions_zh'],str) or not c['conditions_zh'].strip() or type(c['index']) is not int or c['index']<1:raise ValueError('invalid curated record')
+        for claim in c['claims']:
+            validate_symbolic(claim)
+            if claim['kind']!=c['semantic_kind']:raise ValueError('curated claim kind mismatch')
         key=(c['topic_id'],c['index'])
         if key in curated:raise ValueError(f'duplicate curated source: {key}')
         curated[key]=c
@@ -83,14 +118,16 @@ def compile_registry(root=ROOT):
             for i,raw in enumerate(t['formulas'],1):
                 if not isinstance(raw,str):raise ValueError('non-string formula source')
                 key=(tid,i);seen.add(key)
-                source={'topic_id':tid,'index':i,'path':'data/topics/'+rel,'text':raw,'sha256':hash_text(raw)}
+                source={'topic_id':tid,'index':i,'path':'data/topics/'+rel,'text':raw,'sha256':hash_text(raw),
+                        'context_sha256':hash_text(jsonline({k:t.get(k) for k in ('title','title_en','description','stage','domain','kind')}))}
                 row={'schema_version':1,'id':f'{tid}-F{i:03d}','source':source,
                      'stage':'a-level' if t.get('kind')=='a_level' or tid.startswith('ALE-') else t['stage'],'domain':t['domain'],
                      'semantic_kind':'unclassified','status':'REVIEW_REQUIRED','interpretation':'not_interpreted',
                      'conditions_zh':None,'statements':[],'verification':{'engine':'none','scope':'no mathematical verification','results':[]}}
                 if key in curated:
                     c=curated[key]
-                    if c['source_text']!=raw:raise ValueError(f'stale curated source: {key}')
+                    if c['source_text']!=raw or c['source_context_sha256']!=source['context_sha256']:
+                        raise ValueError(f'stale curated source or teaching context: {key}; review and update curation explicitly')
                     results=[verify(claim) for claim in c['claims']]
                     if any(v['status']!='PROVED' for v in results):
                         raise ValueError(f'curated assertion not proved: {key}: {results}')
@@ -108,6 +145,8 @@ def compile_registry(root=ROOT):
                                    verification={'engine':'fraction-exact','scope':'numeric relation truth only; educational intent not certified','results':[result]})
                     else:
                         row['review_hint']=verdict.get('hint',verdict.get('reason','needs editorial interpretation'))
+                row['verification']['statement_sha256']=hash_text(jsonline(row['statements']))
+                if len(row['verification']['results'])!=len(row['statements']):raise ValueError('verification/statement count mismatch')
                 validator.validate(row);rows.append(row);all_rows.append(row)
         files['records/'+rel]=''.join(jsonline(x)+'\n' for x in rows)
     if not topic_ids:raise ValueError('no canonical topics')
@@ -115,7 +154,10 @@ def compile_registry(root=ROOT):
     def stats(rows):
         return {'entries':len(rows),'statuses':dict(sorted(Counter(x['status'] for x in rows).items())),
                 'verified_statements':sum(len(x['statements']) for x in rows if x['status'] in ('VERIFIED_SYMBOLIC','VERIFIED_NUMERIC'))}
-    summary={'schema_version':1,'topics':len(topic_ids),'source_files':len(files),'source_digest':hash_text('\n'.join(x['id']+':'+x['source']['sha256'] for x in all_rows)),
+    summary={'schema_version':1,'topics':len(topic_ids),'source_files':len(files),'source_digest':hash_text('\n'.join(jsonline(x['source']) for x in all_rows)),
+             'verifier_fingerprints':fingerprints,
+             'curated_sha256':hashlib.sha256((directory/'curated.jsonl').read_bytes()).hexdigest(),
+             'verified_by_kind':dict(sorted(Counter(x['semantic_kind'] for x in all_rows if x['status'] in ('VERIFIED_SYMBOLIC','VERIFIED_NUMERIC')).items())),
              **stats(all_rows),'by_stage':{k:stats([x for x in all_rows if x['stage']==k]) for k in sorted({x['stage'] for x in all_rows})},
              'scope':'All source strings indexed; only explicit numeric relations and curated CAS statements verified. Not topic certification.'}
     files['summary.json']=json.dumps(summary,ensure_ascii=False,sort_keys=True,indent=2)+'\n'

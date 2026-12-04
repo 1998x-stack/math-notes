@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/formulas/**','data/formulas/curated.jsonl','data/formulas/schema.json','data/topics/**','.github/workflows/formula-registry.yml']
+    paths: ['scripts/formulas/**','data/formulas/**','data/topics/**','.pi/skills/math-note-design/**','.github/workflows/formula-registry.yml']
   pull_request:
-    paths: ['scripts/formulas/**','data/formulas/**','data/topics/**']
+    paths: ['scripts/formulas/**','data/formulas/**','data/topics/**','.pi/skills/math-note-design/**','.github/workflows/formula-registry.yml']
 permissions:
   contents: read
 jobs:
@@ -17,34 +17,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install jsonschema -r .pi/skills/math-note-design/requirements-symbolic.txt
+      - name: Check committed registry without rewriting
+        run: python scripts/formulas/compile_registry.py --check
       - run: python -m unittest discover -s scripts/formulas -v
-      - run: python scripts/formulas/compile_registry.py --write
       - uses: actions/upload-artifact@v4
         with:
           name: formula-registry
           path: |
             data/formulas/records/
             data/formulas/summary.json
-      - name: Check reproducibility
-        run: python scripts/formulas/compile_registry.py --check
-  bootstrap:
-    # Only the explicitly named initial migration commit may materialize generated files.
-    if: >-
-      github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'feat(formulas): bootstrap source-linked registry')
-    needs: verify
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install jsonschema -r .pi/skills/math-note-design/requirements-symbolic.txt
-      - name: Materialize initial registry (fast-forward only)
-        run: |
-          test ! -f data/formulas/summary.json
-          python scripts/formulas/compile_registry.py --write
-          git add -- data/formulas/records data/formulas/summary.json
-          git -c user.name='formula-registry[bot]' -c user.email='formula-registry[bot]@users.noreply.github.com' commit -m 'data(formulas): materialize verified registry snapshot'
-          git push origin HEAD:main
