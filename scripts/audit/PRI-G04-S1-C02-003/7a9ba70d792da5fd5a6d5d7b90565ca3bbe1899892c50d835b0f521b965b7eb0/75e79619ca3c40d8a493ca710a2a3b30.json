@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C02-003",
+  "fingerprint": "7a9ba70d792da5fd5a6d5d7b90565ca3bbe1899892c50d835b0f521b965b7eb0",
+  "call_id": "75e79619ca3c40d8a493ca710a2a3b30",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "8e14b414734c22d8d0f8de52146f2aea7d1002c5c67ec5aa01ea083152af2009",
+  "image_sha256": [],
+  "usage": {
+    "input": 50035,
+    "output": 26042,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 25549,
+    "totalTokens": 76077
+  },
+  "outcome": "completed",
+  "output_sha256": "2092a23d61bc1aee46a6378b1fd703558ec20496105c7c15a04c370628b50110",
+  "completed_at": "2026-12-04T11:35:24.025001+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English rule says 'omit only the first 0 before the whole numeral.' If the highest group is padded to four digits, omitting only one leading zero leaves extra leading zeros (e.g. 0003|0050|0000 becomes 003|0050|0000 instead of 3|0050|0000). Change to: 'Omit all leading zeros at the very start of the numeral; keep every 0 that holds a place inside or between groups.'"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The answer feedback only says '万级中的0不能少' / 'Keep the 0s in the ten-thousands group.' The source trap 305000000 = 3|0500|0000 does not omit zeros; it places 5 in the 百万位 (millions place). The feedback should compare 3|0500|0000 (wrong) with 3|0050|0000 (correct) and state that 5 belongs in the 十万位 (hundred-thousands place)."
+      }
+    ],
+    "evidence": [
+      "Re-solved 二千五百万 / twenty-five million: 25,000,000 = 2500|0000; the example is correct.",
+      "Re-solved 三亿零五十万: 3亿 + 50万 = 300,000,000 + 500,000 = 300,500,000 = 3|0050|0000. The catalog's 305,000,000 would be 三亿零五百万, so the deck's corrected answer is mathematically right.",
+      "Checked practice page 4: it asks the question and does not show the answer; page 5 is the immediate answer with q1/answer_to q1 and no answer leak.",
+      "Checked translation pairs: 二千五百万 = twenty-five million; 三亿零五十万 = three hundred million five hundred thousand; the numerical values match.",
+      "No figures are used; the five-card student-feed sequence cover, explain, example, practice, answer is present. This is a calculation/content review only, not human or platform verification."
+    ]
+  }
+}
