@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C03-001",
+  "fingerprint": "2821356bf78248e5949ce0f7eebdcfb64c09d17ff5e1849262fdd72162289e7a",
+  "call_id": "f3b345bdd8c14e008197ce30b1335a6a",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "08867efbd61fd770d97e08a238c996a17af3e2e5c7ef24e6ec08811d5ea1464f",
+  "image_sha256": [],
+  "usage": {
+    "input": 51226,
+    "output": 23277,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 22849,
+    "totalTokens": 74503
+  },
+  "outcome": "completed",
+  "output_sha256": "f824e1ab1ee0af623e67bbefa3ea427e0dd8d3085a8dd73bdbff697a03045b76",
+  "completed_at": "2026-12-04T11:46:44.903044+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The Chinese goal says only “因数中间有零”, while the English goal says “a zero in a factor” and the source/deck include 123×40 (end zero). Revise the Chinese goal to “因数中间或末尾有零” or otherwise align both goals so the bilingual pedagogical scope is equivalent."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The Chinese cue “注意对位” is translated as “Write zero”, which repeats the card title and drops the alignment warning. Translate it as “Watch alignment” or “Align carefully” so the cue is pedagogically equivalent."
+      }
+    ],
+    "evidence": [
+      "Page 2: 45=5+40; 5×123=615; 40×123=4920 verified.",
+      "Page 3: 123×5=615; carry example 4×8=32 → write 2, carry 3 verified.",
+      "Page 4: 123×4=492 verified. Page 5: 123×40=4920 verified; appending zero is valid because 123×40=123×4×10.",
+      "Page 6: 615+4920=5535 and 5535÷45=123 verified.",
+      "Pages 7–8: 4×208=832; 30×208=6240; 832+6240=7072; 7072÷34=208 verified in both languages.",
+      "Both decks preserve page order, formulas, question_id/answer_to q-208x34, and practice/answer pairing; page 7 does not leak the answer.",
+      "Source row is grade 4, term 1, unit 数的运算——三位数乘两位数; source formulas and description include middle/end-zero multiplication. No P0 mathematical errors found."
+    ]
+  }
+}
