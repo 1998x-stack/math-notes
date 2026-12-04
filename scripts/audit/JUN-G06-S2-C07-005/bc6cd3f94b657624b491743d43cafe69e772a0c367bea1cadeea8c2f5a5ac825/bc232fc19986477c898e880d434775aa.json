@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S2-C07-005",
+  "fingerprint": "bc6cd3f94b657624b491743d43cafe69e772a0c367bea1cadeea8c2f5a5ac825",
+  "call_id": "bc232fc19986477c898e880d434775aa",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "17a4343cef3a6475cf130f31246bd027031f7e051238f4f3d971b30f64e7e6e8",
+  "image_sha256": [],
+  "usage": {
+    "input": 52294,
+    "output": 30038,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 29145,
+    "totalTokens": 82332
+  },
+  "outcome": "completed",
+  "output_sha256": "9618feb57977ae51f4f020a925f33ecd81a7731633afb9230e981dce21ab8f6b",
+  "completed_at": "2026-12-04T18:18:14.479441+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English terminology is not equivalent to the Chinese/canonical title: 'Angle sum and parts' (p1) omits difference, multiples and division; 'times and parts' (p4) and 'three parts' (p6) are not '倍与分' and '三问'. Correction: use packet title_en 'Sums, differences, multiples and division of angles', and 'multiples/division' and 'three questions' consistently."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Card 3 combines the bisector formula with a standalone conversion fact 45.25°=45°15′ that never exercises halving; the takeaway 'remaining decimal degree' also does not handle fractional minutes after halving. Correction: use a bisector conversion example such as ∠AOB=45.25°, OC bisects, ∠AOC=22.625°=22°37′30″, or split conversion into its own card."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "In the worked example, ∠AOB=24° is already given, but the block titled '求小角' computes 72°÷3=24° and concludes ∠AOB=24°. This is a back-check, not finding an unknown, and it leaves the actual other part ∠BOC=72°−24°=48° unused. Correction: label it '回查'/'check' or ask for ∠BOC and compute 48°."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The title '答案与纠错'/'Answers and fixes' promises error correction, but the page only gives correct answers and reasons; no typical error or remedy is shown. Correction: add a common error, e.g. 37.5°=37°5′ or incorrectly halving only the degrees, with the fix; or rename to '答案与理由'/'Answers and reasons'."
+      }
+    ],
+    "evidence": [
+      "Page 2: OB inside ∠AOC gives ∠AOB+∠BOC=∠AOC; the deck's examples use 68°+27°=95° and 120°−48°=72° correctly.",
+      "Page 3: Bisector calculation 54°36′÷2=27°18′ is correct; 45.25°=45°15′ and 37.5°=37°30′ are correct conversions.",
+      "Page 4: ∠AOC=3×24°=72°; hence ∠BOC=72°−24°=48°. The displayed 72°÷3=24° only verifies the given ∠AOB=24°.",
+      "Page 5: 68°+27°=95°<180° and 95°−27°=68°; correct.",
+      "Page 6: Q1 120°−48°=72°; Q2 37.5°=37°30′; Q3 54°36′÷2=27°18′; all correct.",
+      "Page 7: all three answers match the practice; however no error/correction example appears despite the '纠错/fixes' title.",
+      "Page 8: 1°=60′, 1′=60″, 45.25°=45°15′; correct.",
+      "No figure fields are present in either deck, so there is no figure geometry to recompute; no P0 mathematical contradiction was found.",
+      "Canonical title_en is 'Sums, differences, multiples and division of angles'; the English deck title 'Angle sum and parts' under-specifies the scope."
+    ]
+  }
+}
