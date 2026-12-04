@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-034",
+  "fingerprint": "7d8d2243a468dcbc8bb88f820b0e80844039fbbe34256b765b4a8722ae69f64c",
+  "call_id": "8920c7f3fdee4fee8d2d6ca0b2c1e14c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "576143b1e4f8ee0dfc2e0726fccda13e385c7073c91f624921189906830d3863",
+  "image_sha256": [],
+  "usage": {
+    "input": 50106,
+    "output": 10011,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9604,
+    "totalTokens": 60117
+  },
+  "outcome": "completed",
+  "output_sha256": "0082ee3288010dcedab35b131e6ac69ae460155d7941d263726c1228d4387be4",
+  "completed_at": "2026-12-04T17:07:53.745537+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover 'Ask' block is not equivalent to the Chinese three-part prompt: 'Who? Who was observed?' omits 'who can the sample represent?' and the first 'Who?' is ambiguous. Replace with 'Who is the population? Who was observed? Who can the sample represent?'"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The practice feedback gives the correct verdict but not the specific bias reason: sports-team membership is related to break-time activity preferences. The English remedy 'Let different years and interests be included' is also weaker/different from 'have a chance to be selected' and can imply quota selection on the outcome variable. State the bias explicitly and recommend random selection from all students/years (stratified by year if needed)."
+      }
+    ],
+    "evidence": [
+      "Page 2-3: n = number of valid observations is applied consistently: the example population is all students in the school, the sample is the 30 classmates who answered, and n=30.",
+      "Page 4-5: population = all students in the school; sample = 20 sports-team members; n=20. The answer 'not suitable' is mathematically correct because sports-team membership is associated with break-time activity preferences.",
+      "Page 5: the feedback identifies the population and sample but its stated reason is circular ('cannot represent the school'); it should explain the selection bias and recommend random sampling across all students, not inclusion by interest.",
+      "Page 6: the recap order 'population -> sample -> representativeness' matches the definitions and examples.",
+      "Both languages use the same card order, the same numbers 30 and 20, and the same correct practice verdict; no figure is used that could introduce a geometry/data mismatch."
+    ]
+  }
+}
