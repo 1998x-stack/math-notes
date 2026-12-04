@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G03-S2-C04-001",
+  "fingerprint": "f1450df8b882d7aa0b93447bf797d76b004b04456c1c2d0f692ad34df4734852",
+  "call_id": "efaa9f6d9bb14a049146641670226484",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "01fdbda501a08b2c905a134d9fa4c0872076f3d4e095336f7a447509c10b3aad",
+  "image_sha256": [],
+  "usage": {
+    "input": 50244,
+    "output": 15928,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15513,
+    "totalTokens": 66172
+  },
+  "outcome": "completed",
+  "output_sha256": "f87c2b80e6d786d8e90d7ac2bde6133284ce100db05363fad7d0e15efc6eace9",
+  "completed_at": "2026-12-04T11:15:32.014604+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English block '4 equal parts; each part is 1.' omits the unit. In a primary note, write 'each part is 1 apple' to match the Chinese '每份1个' and the stated whole of 4 apples."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English title '6 sweets: what is 1/3?' is not equivalent to Chinese '6颗糖的1/3是多少？'; it reads as asking for the value of 1/3. Use 'What is 1/3 of 6 sweets?' The lead supplies the full task, so this is a wording defect rather than a P0 math error."
+      }
+    ],
+    "evidence": [
+      "Page 2: the whole is 4 apples; 4 equal parts gives 4 ÷ 4 = 1 apple per part. The Chinese block says '每份1个' and the English block says 'each part is 1'; the unit is omitted in English.",
+      "Page 3: 1/4 of 4 apples is 4 ÷ 4 = 1 apple; both decks state this correctly.",
+      "Pages 4-5: practice q1 asks for 1/3 of 6 sweets; 6 ÷ 3 = 2 sweets. The practice page does not reveal 2, and the answer page has answer_to q1, so feedback immediately follows.",
+      "Translations on pages 1, 3, and 5 are mathematically and pedagogically equivalent. Pages 2 and 4 have the P1 wording defects above.",
+      "The deck covers the source's group-as-whole idea for grade 3 and does not claim exam provenance. No figures are present to verify; no answer leakage or P0 mathematical error found."
+    ]
+  }
+}
