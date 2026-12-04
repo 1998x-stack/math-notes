@@ -1,0 +1,119 @@
+{
+  "title": "Path Counting",
+  "series": "Primary Olympiad · Combinatorics and Counting",
+  "theme": "matcha",
+  "mode": "student-feed",
+  "goal": "Count right/up routes by pointwise addition and explain each count as a sum of left and lower counts.",
+  "platform": "wechat",
+  "stage": "primary",
+  "language": "en",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "title": "Path Counting",
+      "purpose": "hook",
+      "eyebrow": "Primary",
+      "lead": "Count right/up routes.",
+      "cue": "Rule",
+      "takeaway": "Add counts point by point."
+    },
+    {
+      "layout": "concept",
+      "title": "Route Rules",
+      "purpose": "explain",
+      "lead": "Move only right or up.",
+      "cue": "Rule first",
+      "takeaway": "In an empty grid, start = 1; other bottom-row and leftmost-column points = 1; interior = left + lower.",
+      "blocks": [
+        {
+          "title": "Start",
+          "text": "Start counts 1; other points come only from left or below.",
+          "tone": "neutral"
+        },
+        {
+          "title": "Edges",
+          "text": "Bottom/left edge points count 1; interior points add left and lower.",
+          "tone": "accent"
+        }
+      ]
+    },
+    {
+      "layout": "derivation",
+      "title": "Example: 2 Right, 2 Up",
+      "purpose": "example",
+      "lead": "Obstacle-free grid: write the route count at every point.",
+      "cue": "Follow",
+      "takeaway": "Endpoint: left 3 plus lower 3 gives 6.",
+      "blocks": [
+        {
+          "title": "Start",
+          "text": "The start point counts 1; the other bottom-row and leftmost-column points also count 1.",
+          "tone": "neutral"
+        },
+        {
+          "title": "Rows",
+          "text": "Bottom 1,1,1; middle 1,2,3; top 1,3,6.",
+          "tone": "accent"
+        }
+      ]
+    },
+    {
+      "layout": "concept",
+      "title": "Try: 3 Right, 2 Up",
+      "purpose": "practice",
+      "lead": "On an empty grid with no blocked points, how many right/up routes from A to B?",
+      "cue": "Try alone",
+      "takeaway": "First draw the grid points, then add left and lower counts.",
+      "question_id": "q1",
+      "blocks": [
+        {
+          "title": "Hint",
+          "text": "Write 1 on the bottom row and leftmost column; leave the endpoint blank.",
+          "tone": "neutral"
+        },
+        {
+          "title": "Show",
+          "text": "Show every count and the reason.",
+          "tone": "neutral"
+        }
+      ]
+    },
+    {
+      "layout": "concept",
+      "title": "Answer: 10 Routes",
+      "purpose": "answer",
+      "answer_to": "q1",
+      "cue": "Check",
+      "takeaway": "Endpoint 10 comes from adding left 6 and lower 4.",
+      "blocks": [
+        {
+          "title": "Counts",
+          "text": "Row by row from the bottom: 1, 1, 1, 1; 1, 2, 3, 4; 1, 3, 6, 10.",
+          "tone": "neutral"
+        },
+        {
+          "title": "Why",
+          "text": "Each interior point is left plus lower; the bottom row and leftmost column start at 1, so the endpoint is 10.",
+          "tone": "accent"
+        }
+      ]
+    },
+    {
+      "layout": "summary",
+      "title": "Method Recap",
+      "purpose": "recap",
+      "lead": "Check: empty grid, right/up only, then add pointwise.",
+      "formula": "<math><mrow><mi>C</mi><mo>(</mo><mi>m</mi><mo>+</mo><mi>n</mi><mo>,</mo><mi>m</mi><mo>)</mo></mrow></math>",
+      "cue": "Remember",
+      "takeaway": "On an empty grid, m right and n up give C(m+n,m) routes.",
+      "blocks": [
+        {
+          "title": "Combination",
+          "text": "m and n are nonnegative integers; choose m right steps from m+n: C(m+n,m).",
+          "tone": "neutral"
+        }
+      ]
+    }
+  ]
+}
