@@ -463,3 +463,8 @@ All presets are fixed examples, not a generic diagram editor. Match the exact pa
 | interval-closed-open | [1,4), filled endpoint at 1, open endpoint at 4. |
 | normal-symmetric | Schematic normal density with μ and μ±σ; no probability shading or numerical area claim. |
 
+
+
+## 参数化数学图元（V4 兼容扩展）
+
+保留全部固定预设，新增 26 类有界参数模型。使用 `figure_spec` 代替固定 `figure` 字符串；详见 [参数化图元契约](references/parameterized-figures.md)。旧 JSON 无需迁移。原始 V4 版本标识保持不变；main 与 v4.0.0 同步维护。

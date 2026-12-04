@@ -1,3 +1,8 @@
+# 4.0.0 — Parameterized figure extension
+
+- Preserve fixed presets; add 26 bounded parameterized models across all four stages, schema/runtime checks, bilingual SVG, fixtures and regression tests.
+- Keep version identifier unchanged; browser/visual verification is separate.
+
 # 4.0.0 — local solid-figure compatibility extension (same version identifier; not a new upstream release)
 
 - Add six deterministic solid-figure presets to the existing `figures.py` registry: `cube`, `cuboid`, `cube-net`, `cuboid-net`, `cylinder`, `sphere`.
