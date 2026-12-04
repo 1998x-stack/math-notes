@@ -1,13 +1,14 @@
-# Editorial recovery: PRI-G01-S1-C01-005
+# Editorial revision: PRI-G01-S1-C01-005
 
-Source: https://github.com/1998x-stack/manim_math/blob/313f1c0b2265640651795ec4ea65b91886c6ffb3/files/grade1.json (row 5). Original teaching examples authored for this recovery.
-
-For positive parts of n, first part 1 through n−1 gives all ordered splits exactly once. 5 splits 1+4, 2+3, 3+2, 4+1. 6=2+4; 7=3+4. Zero is excluded for this stated exercise, not impossible mathematically.
+Original 5 partition table correctly lists four ordered positive pairs. Explicitly show each pair sums to 5; distinguish the exercise restriction from allowing zero in general.
 
 Edition: zh-CN/xiaohongshu
-- Content SHA-256: be1569a9553de5c637ae287b59c28a78e2f038d0951b5fccff804aa35e4e2ee5
-- HTML SHA-256: b37d665ae5003873ce61ea74494046c0b5a81fa1cfd62e0bb7d83169ff7915c8
-- PNG manifest SHA-256: 23bd1bc08d9b387296698569891f63976159ba948da0a46695b01b3b04545371
-- Schema, communication, deterministic export and manifest: PASS.
-- Independent Pi math review: NOT_RUN. Human visual review: NOT_RUN.
-- Both publication reviews remain pending. Local queue and seals were not changed.
+
+- Content SHA-256: 53d76c31b486de99140d35af4766667cee860acc66a75857699fd2f5754a46ce
+- HTML SHA-256: bdc7271b4e020f299fb9963ced748c9c136e3e9da1fb6d0e4cbf89777a615fac
+- PNG manifest SHA-256: 545356102d7e11dbed7818eaf2d4c3218504a8a42bfe8c3269a78b7d81d47e49
+- Prior review SHA-256: 4dbf183538df89ca19fc16dd39e26ae3a6da32b3949c4c5c34e54d77ba4f7b0a (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.
