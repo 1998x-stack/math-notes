@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S2-C05-002",
+  "fingerprint": "202a919254febe0fd4d920d468677d8673d4bd40b2a8245ca1b2f28c2c2ed8c0",
+  "call_id": "13a6b9ebf90f4b9f8c7cc52ae4ccabe0",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "38c22d8193f54e0a84d31845850ffa59f94dce93ea9a46d95150577d5504d064",
+  "image_sha256": [],
+  "usage": {
+    "input": 50633,
+    "output": 13833,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13340,
+    "totalTokens": 64466
+  },
+  "outcome": "completed",
+  "output_sha256": "6e3d66b2a2b1ca7eed1b5023008d0b136a6397a9a86b1d876aa1b790981e84fa",
+  "completed_at": "2026-12-04T17:51:05.275178+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover takeaway says '0 is its own inverse'; unqualified 'inverse' is ambiguous and can be read as multiplicative inverse, which 0 does not have. Change to '0 is its own additive inverse' or '0 is its own opposite' to match the Chinese '0 是自身的相反数' and the deck's additive-inverse scope."
+      }
+    ],
+    "evidence": [
+      "Deck-level: both languages have the same six-card teaching sequence (hook, definition, number-line explanation, worked example, independent practice, immediate answer); topic is grade-6 additive inverses/相反数, within the supplied middle-school rational-number scope.",
+      "Pages 1-2: definition 'differ only in sign' is correct; 0 is explicitly handled as its own opposite; formula a+(-a)=0 is valid for rational a and correctly used as a check, not as the only way to find an opposite.",
+      "Page 3: figure_spec start=5, delta=-10 places 5 and -5 on the number line with 5+(-10)=-5; this accurately shows both points equidistant from 0, and the figure spec is identical in both languages.",
+      "Page 4: a=7 gives -a=-7; 7+(-7)=0; -(-7)=7. All three displayed MathML statements are correct in both languages.",
+      "Page 5: practice asks for opposites of -8, 0, 3.5; no answer is disclosed on the practice page; question_id matches the next card.",
+      "Page 6: answers 8, 0, -3.5 are correct; verification sums are -8+8=0, 0+0=0, 3.5+(-3.5)=0; the reciprocal warning is mathematically valid for nonzero examples and 0 has no reciprocal, though it is only feedback.",
+      "Translation check: all mathematical sentences and answers are equivalent across zh-CN and en except the page-1 takeaway term 'inverse' versus '相反数'; all page 4-6 MathML structures and numerical results match."
+    ]
+  }
+}
