@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-003",
+  "fingerprint": "d79e3a4af8db3f8e146b193ee4bfa5ab390c6189ab9b3337bd9e657dbe79c19b",
+  "call_id": "055f923b62a7488f9651151eb5629a6f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "4e8b2e04f28c5a1271bfc3afa53f37144150ee1adafe539f8ba3b36ebdbc17e9",
+  "image_sha256": [],
+  "usage": {
+    "input": 50767,
+    "output": 7502,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 7078,
+    "totalTokens": 58269
+  },
+  "outcome": "completed",
+  "output_sha256": "e14f92465912c598ba6bbf5b6799d743bde0de037a8f10f5643bc82b67b1142c",
+  "completed_at": "2026-12-04T16:38:11.940854+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level scope gap: page 1 promises “互相换算” / “Convert km, m, dm, cm and mm” and the goal says “完成长度单位换算” / “Convert length units”, but pages 2–7 only teach larger-to-smaller multiplication (m→dm/cm/mm, km→m, 2 m 35 cm→cm, 3 m→cm). There is no smaller-to-larger division example or practice (e.g. 300 cm = 3 m). Add a reverse-direction explanation/example/practice and update the summary, or explicitly narrow the title/lead/goal to larger-to-smaller conversion only."
+      }
+    ],
+    "evidence": [
+      "zh-CN p2: 1 m=10 dm, 1 dm=10 cm, 1 cm=10 mm; p3: 1 km=1000 m; all factors correct.",
+      "zh-CN p4: 2 m 35 cm = 2×100 + 35 = 235 cm; p6: 1 m=100 cm, 3×100=300 cm; p7: 1 m=100 cm; independently re-solved and correct.",
+      "en p2–p7 use the same formulas and numeric answers as zh-CN; sentence-by-sentence comparison found no mathematical translation mismatch. Examples: “Multiply by 10 each step” matches 每级乘10; “3 × 100 = 300” matches 3×100=300.",
+      "No fabricated exam provenance: the deck does not claim a specific exam board or verified official coverage; the source metadata is an editorial curriculum supplement.",
+      "Practice/answer linkage is intact: q1 on p5 is answered only on p6, and p5 does not reveal 300 cm."
+    ]
+  }
+}
