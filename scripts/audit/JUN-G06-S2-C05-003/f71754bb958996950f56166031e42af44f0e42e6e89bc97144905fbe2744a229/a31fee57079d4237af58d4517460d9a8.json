@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S2-C05-003",
+  "fingerprint": "f71754bb958996950f56166031e42af44f0e42e6e89bc97144905fbe2744a229",
+  "call_id": "a31fee57079d4237af58d4517460d9a8",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "5ab5bcf73e380c40d8d14b481607a149cc42d6f5ab7a01e0ed2baba3b421287f",
+  "image_sha256": [],
+  "usage": {
+    "input": 50639,
+    "output": 14680,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14094,
+    "totalTokens": 65319
+  },
+  "outcome": "completed",
+  "output_sha256": "f7296e02cb24e8055bb00d1b647716f8435c47fb462d323de6ce26e83e607d92",
+  "completed_at": "2026-12-04T17:46:56.877668+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "EN cover cue 'Three' and takeaway 'All needed.' are vague fragments and do not carry the Chinese '三要素' / '三要素缺一不可'. Replace with 'Three essentials' and 'All three are required.' (or 'None can be omitted.') so the card states the same mathematical content."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The definition card lists origin, positive direction and unit length but never states the straight-line carrier, and the EN title 'Three essentials define it' can imply these three alone are sufficient. Anchor the features on a straight line (e.g. '在一条直线上规定原点、正方向和单位长度，就得到数轴' / 'On a straight line, choose an origin, a positive direction and a unit length') and use 'necessary features' rather than 'define'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The independent practice asks only for a position after moving right (−4 + 6), so it does not assess the stated comparison goal ('比较大小'). Add a comparison practice item with paired answer/feedback (e.g. compare −3 and −1, or −2.5 and −1.5) or narrow the deck goal to locating numbers."
+      }
+    ],
+    "evidence": [
+      "Page 3: number-line start 0, delta 2; 0+2=2 matches caption '0 向右 2 个单位到 2'.",
+      "Page 4: chain −3 < −1 < 0 < 2 is correct; each number is greater than the one to its left.",
+      "Page 5: start −2, delta 5 gives −2+5=3; −2 < 3 is correct and −2 is left of 3.",
+      "Page 6: practice start −4, delta 6 has answer −4+6=2; caption/takeaway do not print 2, and question=true withholds the target label.",
+      "Page 7: feedback formula −4+6=2 matches the page 6 answer and the completed figure.",
+      "Page 1: EN 'Three' / 'All needed.' is not sentence-equivalent to ZH '三要素' / '三要素缺一不可'.",
+      "Page 2: ZH/EN list the three necessary features but do not mention the straight line; EN title 'define it' is stronger than the cautious ZH necessity wording.",
+      "Page 6: the practice is a movement/addition task, while the deck goal includes comparing rational numbers; no independent comparison item is present."
+    ]
+  }
+}
