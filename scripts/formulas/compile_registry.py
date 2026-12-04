@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Compile a source-linked formula registry without changing canonical topic strings."""
+import argparse, ast, hashlib, json, re, sys
+from collections import Counter, defaultdict
+from fractions import Fraction
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[2]
+SKILL=ROOT/'.pi/skills/math-note-design'
+sys.path.insert(0,str(SKILL/'scripts'))
+from legacy_formula_audit import classify
+from symbolic_checks import verify
+from jsonschema import Draft202012Validator
+
+OPS={ast.Add:'add',ast.Sub:'sub',ast.Mult:'mul',ast.Div:'div',ast.Pow:'pow'}
+REL={'=':'eq','==':'eq','!=':'ne','<':'lt','>':'gt','<=':'le','>=':'ge'}
+CHECK={'eq':lambda a,b:a==b,'ne':lambda a,b:a!=b,'lt':lambda a,b:a<b,'gt':lambda a,b:a>b,'le':lambda a,b:a<=b,'ge':lambda a,b:a>=b}
+STATUS={'EXACT_NUMERIC_PASS':'VERIFIED_NUMERIC','EXACT_NUMERIC_FALSE_REVIEW':'FALSE_NUMERIC_REVIEW',
+        'AMBIGUOUS_NOTATION_REVIEW':'AMBIGUOUS_NOTATION_REVIEW','UNDEFINED_NUMERIC_REVIEW':'UNDEFINED_NUMERIC_REVIEW',
+        'MANUAL_REQUIRED':'REVIEW_REQUIRED'}
+
+def hash_text(s):return hashlib.sha256(s.encode('utf-8')).hexdigest()
+def jsonline(d):return json.dumps(d,ensure_ascii=False,sort_keys=True,separators=(',',':'))
+def read_jsonl(path):
+    return [json.loads(x) for x in path.read_text(encoding='utf-8').splitlines() if x.strip()]
+
+def numeric_ast(text):
+    """Only called after existing strict numeric screen; independently reconstruct exact relation."""
+    clean=text.translate(str.maketrans({'−':'-','×':'*','÷':'/','·':'*'})).replace('≤','<=').replace('≥','>=').replace('≠','!=').replace('^','**')
+    pieces=re.split(r'(<=|>=|!=|==|=|<|>)',clean)
+    def parse(raw):
+        raw=raw.strip()
+        def walk(n):
+            if isinstance(n,ast.Constant) and type(n.value) in (int,float):
+                q=Fraction(ast.get_source_segment(raw,n))
+                return q.numerator if q.denominator==1 else ['div',q.numerator,q.denominator]
+            if isinstance(n,ast.UnaryOp) and type(n.op) in (ast.UAdd,ast.USub):
+                a=walk(n.operand);return ['neg',a] if isinstance(n.op,ast.USub) else a
+            if isinstance(n,ast.BinOp) and type(n.op) in OPS:
+                return [OPS[type(n.op)],walk(n.left),walk(n.right)]
+            raise ValueError('unsupported numeric node')
+        return walk(ast.parse(raw,mode='eval').body)
+    terms=[parse(p) for p in pieces[::2]]
+    return {'kind':'numeric-relation','terms':terms,'relations':[REL[r] for r in pieces[1::2]]}
+
+def evaluate(t):
+    if type(t) is int:return Fraction(t)
+    op,*a=t;v=[evaluate(x) for x in a]
+    if op=='neg':return -v[0]
+    if op=='add':return v[0]+v[1]
+    if op=='sub':return v[0]-v[1]
+    if op=='mul':return v[0]*v[1]
+    if op=='div':return v[0]/v[1]
+    if op=='pow':
+        if v[1].denominator!=1 or abs(v[1])>8 or v[0]==v[1]==0:raise ValueError('invalid power')
+        return v[0]**int(v[1])
+    raise ValueError('unsupported numeric operation')
+
+def numeric_verdict(claim):
+    vals=[evaluate(t) for t in claim['terms']]
+    truth=[CHECK[r](a,b) for r,a,b in zip(claim['relations'],vals,vals[1:])]
+    return {'status':'TRUE' if all(truth) else 'FALSE','values':[str(x) for x in vals],'relations_true':truth}
+
+def compile_registry(root=ROOT):
+    directory=root/'data/formulas'
+    schema=json.loads((directory/'schema.json').read_text(encoding='utf-8'))
+    Draft202012Validator.check_schema(schema)
+    validator=Draft202012Validator(schema)
+    curated={}
+    for c in read_jsonl(directory/'curated.jsonl'):
+        required={'topic_id','index','source_text','semantic_kind','interpretation','conditions_zh','claims'}
+        if set(c)!=required or not c['claims'] or c['semantic_kind']!='identity' or c['interpretation']!='editorial_explicit_identity':raise ValueError('invalid curated record')
+        key=(c['topic_id'],c['index'])
+        if key in curated:raise ValueError(f'duplicate curated source: {key}')
+        curated[key]=c
+    seen=set();files={};all_rows=[];topic_ids=set()
+    for f in sorted((root/'data/topics').rglob('*.jsonl')):
+        rel=f.relative_to(root/'data/topics').as_posix();rows=[]
+        for t in read_jsonl(f):
+            tid=t['id']
+            if tid in topic_ids:raise ValueError('duplicate topic '+tid)
+            topic_ids.add(tid)
+            for i,raw in enumerate(t['formulas'],1):
+                if not isinstance(raw,str):raise ValueError('non-string formula source')
+                key=(tid,i);seen.add(key)
+                source={'topic_id':tid,'index':i,'path':'data/topics/'+rel,'text':raw,'sha256':hash_text(raw)}
+                row={'schema_version':1,'id':f'{tid}-F{i:03d}','source':source,
+                     'stage':'a-level' if t.get('kind')=='a_level' or tid.startswith('ALE-') else t['stage'],'domain':t['domain'],
+                     'semantic_kind':'unclassified','status':'REVIEW_REQUIRED','interpretation':'not_interpreted',
+                     'conditions_zh':None,'statements':[],'verification':{'engine':'none','scope':'no mathematical verification','results':[]}}
+                if key in curated:
+                    c=curated[key]
+                    if c['source_text']!=raw:raise ValueError(f'stale curated source: {key}')
+                    results=[verify(claim) for claim in c['claims']]
+                    if any(v['status']!='PROVED' for v in results):
+                        raise ValueError(f'curated assertion not proved: {key}: {results}')
+                    row.update(semantic_kind=c['semantic_kind'],status='VERIFIED_SYMBOLIC',interpretation=c['interpretation'],
+                               conditions_zh=c['conditions_zh'],statements=c['claims'],
+                               verification={'engine':'skill-symbolic-cas','scope':'declared real AST claims only; source interpretation editorial','results':[{'status':v['status']} for v in results]})
+                else:
+                    verdict=classify(raw);status=STATUS[verdict['status']];row['status']=status
+                    if status in ('VERIFIED_NUMERIC','FALSE_NUMERIC_REVIEW'):
+                        claim=numeric_ast(raw);result=numeric_verdict(claim)
+                        if result['values']!=verdict['evaluated_terms'] or (result['status']=='TRUE')!=(status=='VERIFIED_NUMERIC'):
+                            raise ValueError(f'numeric verification mismatch: {key}')
+                        row.update(semantic_kind='numeric_relation',interpretation='exact_numeric_syntax',statements=[claim],
+                                   conditions_zh='纯数值表达式；按显式分组及标准运算顺序，以精确有理数计算。',
+                                   verification={'engine':'fraction-exact','scope':'numeric relation truth only; educational intent not certified','results':[result]})
+                    else:
+                        row['review_hint']=verdict.get('hint',verdict.get('reason','needs editorial interpretation'))
+                validator.validate(row);rows.append(row);all_rows.append(row)
+        files['records/'+rel]=''.join(jsonline(x)+'\n' for x in rows)
+    if not topic_ids:raise ValueError('no canonical topics')
+    if set(curated)-seen:raise ValueError(f'orphan curated source: {set(curated)-seen}')
+    def stats(rows):
+        return {'entries':len(rows),'statuses':dict(sorted(Counter(x['status'] for x in rows).items())),
+                'verified_statements':sum(len(x['statements']) for x in rows if x['status'] in ('VERIFIED_SYMBOLIC','VERIFIED_NUMERIC'))}
+    summary={'schema_version':1,'topics':len(topic_ids),'source_files':len(files),'source_digest':hash_text('\n'.join(x['id']+':'+x['source']['sha256'] for x in all_rows)),
+             **stats(all_rows),'by_stage':{k:stats([x for x in all_rows if x['stage']==k]) for k in sorted({x['stage'] for x in all_rows})},
+             'scope':'All source strings indexed; only explicit numeric relations and curated CAS statements verified. Not topic certification.'}
+    files['summary.json']=json.dumps(summary,ensure_ascii=False,sort_keys=True,indent=2)+'\n'
+    return files,summary
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);g=p.add_mutually_exclusive_group(required=True);g.add_argument('--write',action='store_true');g.add_argument('--check',action='store_true')
+    p.add_argument('--root',type=Path,default=ROOT);a=p.parse_args()
+    files,s=compile_registry(a.root);dest=a.root/'data/formulas'
+    actual={x.relative_to(dest).as_posix() for x in (dest/'records').rglob('*.jsonl')}
+    expected={x for x in files if x.startswith('records/')}
+    if a.write:
+        for name in actual-expected:(dest/name).unlink()
+        for name,content in files.items():
+            f=dest/name;f.parent.mkdir(parents=True,exist_ok=True);f.write_text(content,encoding='utf-8')
+    else:
+        drift=sorted(actual-expected|{k for k,v in files.items() if not (dest/k).is_file() or (dest/k).read_text(encoding='utf-8')!=v})
+        if drift:raise SystemExit('Formula registry out of date: '+', '.join(drift))
+    print(json.dumps(s,ensure_ascii=False,separators=(',',':')))
+if __name__=='__main__':main()

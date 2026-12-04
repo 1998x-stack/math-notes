@@ -1,0 +1,415 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Source-linked mathematical formula registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "source",
+    "stage",
+    "domain",
+    "semantic_kind",
+    "status",
+    "interpretation",
+    "conditions_zh",
+    "statements",
+    "verification"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^.+-F[0-9]{3,}$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "topic_id",
+        "index",
+        "path",
+        "text",
+        "sha256"
+      ],
+      "properties": {
+        "topic_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^data/topics/.+\\.jsonl$"
+        },
+        "text": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "stage": {
+      "enum": [
+        "primary",
+        "junior",
+        "senior",
+        "a-level",
+        "cross-level"
+      ]
+    },
+    "domain": {
+      "type": "string"
+    },
+    "semantic_kind": {
+      "enum": [
+        "numeric_relation",
+        "identity",
+        "unclassified"
+      ]
+    },
+    "status": {
+      "enum": [
+        "VERIFIED_NUMERIC",
+        "VERIFIED_SYMBOLIC",
+        "FALSE_NUMERIC_REVIEW",
+        "AMBIGUOUS_NOTATION_REVIEW",
+        "UNDEFINED_NUMERIC_REVIEW",
+        "REVIEW_REQUIRED"
+      ]
+    },
+    "interpretation": {
+      "enum": [
+        "exact_numeric_syntax",
+        "editorial_explicit_identity",
+        "not_interpreted"
+      ]
+    },
+    "conditions_zh": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "statements": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/numeric_relation"
+          },
+          {
+            "$ref": "#/$defs/symbolic_claim"
+          }
+        ]
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine",
+        "scope",
+        "results"
+      ],
+      "properties": {
+        "engine": {
+          "enum": [
+            "none",
+            "fraction-exact",
+            "skill-symbolic-cas"
+          ]
+        },
+        "scope": {
+          "type": "string"
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "status"
+            ]
+          }
+        }
+      }
+    },
+    "review_hint": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "VERIFIED_NUMERIC",
+              "FALSE_NUMERIC_REVIEW"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "semantic_kind": {
+            "const": "numeric_relation"
+          },
+          "interpretation": {
+            "const": "exact_numeric_syntax"
+          },
+          "conditions_zh": {
+            "type": "string"
+          },
+          "statements": {
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {
+              "$ref": "#/$defs/numeric_relation"
+            }
+          },
+          "verification": {
+            "properties": {
+              "engine": {
+                "const": "fraction-exact"
+              },
+              "results": {
+                "minItems": 1,
+                "maxItems": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "VERIFIED_SYMBOLIC"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "semantic_kind": {
+            "const": "identity"
+          },
+          "interpretation": {
+            "const": "editorial_explicit_identity"
+          },
+          "conditions_zh": {
+            "type": "string"
+          },
+          "statements": {
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/symbolic_claim"
+            }
+          },
+          "verification": {
+            "properties": {
+              "engine": {
+                "const": "skill-symbolic-cas"
+              },
+              "results": {
+                "minItems": 1,
+                "items": {
+                  "properties": {
+                    "status": {
+                      "const": "PROVED"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "REVIEW_REQUIRED",
+              "AMBIGUOUS_NOTATION_REVIEW",
+              "UNDEFINED_NUMERIC_REVIEW"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "semantic_kind": {
+            "const": "unclassified"
+          },
+          "interpretation": {
+            "const": "not_interpreted"
+          },
+          "conditions_zh": {
+            "type": "null"
+          },
+          "statements": {
+            "maxItems": 0
+          },
+          "verification": {
+            "properties": {
+              "engine": {
+                "const": "none"
+              },
+              "results": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        "required": [
+          "review_hint"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "numeric_ast": {
+      "oneOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "prefixItems": [
+            {
+              "enum": [
+                "add",
+                "sub",
+                "mul",
+                "div",
+                "pow",
+                "neg"
+              ]
+            }
+          ],
+          "items": {
+            "$ref": "#/$defs/numeric_ast"
+          }
+        }
+      ]
+    },
+    "numeric_relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "terms",
+        "relations"
+      ],
+      "properties": {
+        "kind": {
+          "const": "numeric-relation"
+        },
+        "terms": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/numeric_ast"
+          }
+        },
+        "relations": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 7,
+          "items": {
+            "enum": [
+              "eq",
+              "ne",
+              "lt",
+              "le",
+              "gt",
+              "ge"
+            ]
+          }
+        }
+      }
+    },
+    "symbolic_claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "variables",
+        "domain",
+        "lhs",
+        "rhs"
+      ],
+      "properties": {
+        "kind": {
+          "const": "identity"
+        },
+        "variables": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-df-z]$"
+          }
+        },
+        "domain": {
+          "type": "object",
+          "required": [
+            "kind",
+            "exclude"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "real",
+                "interval"
+              ]
+            },
+            "exclude": {
+              "type": "array"
+            }
+          },
+          "additionalProperties": true
+        },
+        "lhs": {
+          "$ref": "#/$defs/expr"
+        },
+        "rhs": {
+          "$ref": "#/$defs/expr"
+        }
+      }
+    },
+    "expr": {
+      "oneOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 9,
+          "items": {
+            "$ref": "#/$defs/expr"
+          }
+        }
+      ]
+    }
+  }
+}

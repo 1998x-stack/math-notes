@@ -205,3 +205,8 @@ A-Level P1/P2/P3/M1/S1/S2 共 143 条的 `formulas` 与 `related_terms` 现均�
 ### 全库双语标题与模型边界（2026-12-03）
 
 补齐522个历史课程英文标题（小学211、初中200、高中111），全库1138条现均有中英文标题、描述、公式或性质参考及关联术语。校正小学找次品的偏差方向假设、电话通知的时间起点及人数口径；保留全部稳定ID、来源、路径和审核状态。详见 [双语审查与反例](data/research/unified-2026-12-03/bilingual-audit.json)。完整字段不等同数学独立审核或笔记出版。
+
+
+## 数学公式声明库（增量语义迁移）
+
+[data/formulas/](data/formulas/) 与权威知识点并列，源字符串保持不变。每条公式有来源定位与文本哈希；明确纯数字关系自动精确验证，人工确认恒等式复用 Skill CAS，未确认语义保留待审。执行 `python scripts/formulas/compile_registry.py --write` 生成逐学段记录及汇总，`--check` 检查漂移。详情见[公式声明契约](data/formulas/README.md)。

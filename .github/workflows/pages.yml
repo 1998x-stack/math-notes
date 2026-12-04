@@ -33,6 +33,10 @@ jobs:
         run: |
           python -m pip install -r .pi/skills/math-note-design/requirements-symbolic.txt
           python -m unittest discover -s .pi/skills/math-note-design/evals -v
+      - name: Validate formula registry
+        run: |
+          python -m unittest discover -s scripts/formulas -v
+          if test -f data/formulas/summary.json; then python scripts/formulas/compile_registry.py --check; else echo 'Registry bootstrap pending'; fi
       - name: Build static library and image ZIPs
         run: python tools/build_site.py
       - name: Verify links, assets, statistics and schema
