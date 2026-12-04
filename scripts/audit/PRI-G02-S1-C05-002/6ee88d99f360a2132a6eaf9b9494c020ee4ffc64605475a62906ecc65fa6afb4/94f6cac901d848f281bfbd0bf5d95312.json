@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S1-C05-002",
+  "fingerprint": "6ee88d99f360a2132a6eaf9b9494c020ee4ffc64605475a62906ecc65fa6afb4",
+  "call_id": "94f6cac901d848f281bfbd0bf5d95312",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "661b1568c79bf428c978dead45fd14279b915e6c5098d39f9402ad6a7cdda331",
+  "image_sha256": [],
+  "usage": {
+    "input": 50099,
+    "output": 16601,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16197,
+    "totalTokens": 66700
+  },
+  "outcome": "completed",
+  "output_sha256": "4131b799d69f4b86cb761b7e19acebdd68ce6424767d6a9bc5f0fb191c4688dd",
+  "completed_at": "2026-12-04T05:33:31.774262+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English card 3 says 'The side is a rectangle; the top is a circle.' For an upright cylinder the lateral side is a curved surface, not a rectangle; only the side view is a rectangle. Change the block title/text to 'Side view and top view' / 'The side view is a rectangle; the top view is a circle.' The Chinese '侧面看是长方形；上面看是圆' is correct."
+      }
+    ],
+    "evidence": [
+      "Page 3 zh-CN: an upright right circular cylinder has front/back/side orthographic silhouettes that are rectangles and a top view that is a circle; the caption correctly labels the figure as a schematic.",
+      "Page 3 en: the same intended answers are present, but the block drops 'view' for 'side', producing a false statement about the cylinder's curved lateral surface; the figure's own note also says the side surface is curved, not a plane rectangle.",
+      "Pages 4-5: a cube with a face on a table has a square top view; all six faces are squares; q1 is on page 4 and is answered on page 5 with matching answer_to, with no answer printed on the practice page.",
+      "Page 6: the recap states the direction-first method and introduces no new mathematical claim.",
+      "Translation/sequence check: zh-CN and en use the same six-card order, example-practice-answer sequence, and the same cylinder/cube answers; the substantive mismatch is the page 3 English 'side' wording."
+    ]
+  }
+}
