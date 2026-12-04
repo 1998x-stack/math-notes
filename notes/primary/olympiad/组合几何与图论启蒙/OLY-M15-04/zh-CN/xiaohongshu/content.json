@@ -1,0 +1,360 @@
+{
+  "title": "一笔画问题",
+  "series": "小学奥数 · 图论启蒙",
+  "theme": "matcha",
+  "mode": "student-feed",
+  "goal": "能数出奇点并判断连通图能否一笔画完。",
+  "platform": "xiaohongshu",
+  "stage": "primary",
+  "language": "zh-CN",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "title": "一笔画：数奇点",
+      "purpose": "hook",
+      "eyebrow": "小学奥数 · 拓展",
+      "lead": "数奇点，判断能否一笔画完。",
+      "cue": "先看目标",
+      "takeaway": "先数奇点，再判断。"
+    },
+    {
+      "layout": "concept",
+      "title": "度数",
+      "purpose": "explain",
+      "lead": "一个点连出的边数，叫度数。",
+      "figure_scene": {
+        "bounds": [
+          0,
+          4,
+          0,
+          4
+        ],
+        "axes": false,
+        "objects": [
+          {
+            "kind": "point",
+            "id": "A",
+            "x": 0.6,
+            "y": 1.0
+          },
+          {
+            "kind": "point",
+            "id": "B",
+            "x": 2.0,
+            "y": 3.0
+          },
+          {
+            "kind": "point",
+            "id": "C",
+            "x": 3.4,
+            "y": 1.0
+          },
+          {
+            "kind": "segment",
+            "id": "AB",
+            "points": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "kind": "segment",
+            "id": "BC",
+            "points": [
+              "B",
+              "C"
+            ]
+          }
+        ]
+      },
+      "caption": "链 A—B—C；A、C 各 1 条，B 连 2 条。",
+      "cue": "看图",
+      "takeaway": "奇点就是奇度点。"
+    },
+    {
+      "layout": "concept",
+      "title": "判断规则",
+      "purpose": "explain",
+      "lead": "去掉孤立点后，图要连通；边只走一次，点可重复。2 个奇点时，从一个奇点出发，到另一个奇点结束。",
+      "formula": "<math display=\"block\"><mtext>奇点数</mtext><mo>=</mo><mn>0</mn><mtext> 或 </mtext><mn>2</mn></math>",
+      "cue": "记条件",
+      "takeaway": "0 个奇点闭合；2 个奇点开放；其他不能。"
+    },
+    {
+      "layout": "visual",
+      "title": "例：D 出发",
+      "purpose": "example",
+      "lead": "先数度数，再沿边走到 C。",
+      "figure_scene": {
+        "bounds": [
+          0,
+          4,
+          0,
+          4
+        ],
+        "axes": false,
+        "objects": [
+          {
+            "kind": "point",
+            "id": "D",
+            "x": 0.5,
+            "y": 2.0
+          },
+          {
+            "kind": "point",
+            "id": "C",
+            "x": 2.0,
+            "y": 2.0
+          },
+          {
+            "kind": "point",
+            "id": "A",
+            "x": 3.5,
+            "y": 1.0
+          },
+          {
+            "kind": "point",
+            "id": "B",
+            "x": 3.5,
+            "y": 3.0
+          },
+          {
+            "kind": "segment",
+            "id": "DC",
+            "points": [
+              "D",
+              "C"
+            ]
+          },
+          {
+            "kind": "segment",
+            "id": "CA",
+            "points": [
+              "C",
+              "A"
+            ]
+          },
+          {
+            "kind": "segment",
+            "id": "CB",
+            "points": [
+              "C",
+              "B"
+            ]
+          },
+          {
+            "kind": "segment",
+            "id": "AB",
+            "points": [
+              "A",
+              "B"
+            ]
+          }
+        ]
+      },
+      "formula": "<math display=\"block\"><mi>D</mi><mo>→</mo><mi>C</mi><mo>→</mo><mi>A</mi><mo>→</mo><mi>B</mi><mo>→</mo><mi>C</mi></math>",
+      "caption": "4 条边；奇点 C、D。",
+      "cue": "跟一遍",
+      "takeaway": "每条边一次：D→C→A→B→C。"
+    },
+    {
+      "layout": "visual",
+      "title": "试一试",
+      "purpose": "practice",
+      "lead": "图连通。每条边只走一次，能做到吗？",
+      "figure_scene": {
+        "bounds": [
+          0,
+          4,
+          0,
+          4
+        ],
+        "axes": false,
+        "objects": [
+          {
+            "kind": "point",
+            "id": "A",
+            "x": 0.5,
+            "y": 0.5
+          },
+          {
+            "kind": "point",
+            "id": "B",
+            "x": 3.5,
+            "y": 0.5
+          },
+          {
+            "kind": "point",
+            "id": "C",
+            "x": 2.0,
+            "y": 3.5
+          },
+          {
+            "kind": "point",
+            "id": "D",
+            "x": 2.0,
+            "y": 1.7
+          },
+          {
+            "kind": "segment",
+            "id": "AB",
+            "points": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "kind": "segment",
+            "id": "BC",
+            "points": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "kind": "segment",
+            "id": "CA",
+            "points": [
+              "C",
+              "A"
+            ]
+          },
+          {
+            "kind": "segment",
+            "id": "DA",
+            "points": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "kind": "segment",
+            "id": "DB",
+            "points": [
+              "D",
+              "B"
+            ]
+          },
+          {
+            "kind": "segment",
+            "id": "DC",
+            "points": [
+              "D",
+              "C"
+            ]
+          }
+        ]
+      },
+      "cue": "独立试做",
+      "takeaway": "先数每个点的度数。",
+      "question_id": "oly-m15-04-practice-1"
+    },
+    {
+      "layout": "concept",
+      "title": "答案：不能",
+      "purpose": "answer",
+      "lead": "A、B、C、D 各连 3 条边；4 个奇点，不能一笔画。",
+      "figure_scene": {
+        "bounds": [
+          0,
+          4,
+          0,
+          4
+        ],
+        "axes": false,
+        "objects": [
+          {
+            "kind": "point",
+            "id": "A",
+            "x": 0.5,
+            "y": 0.5
+          },
+          {
+            "kind": "point",
+            "id": "B",
+            "x": 3.5,
+            "y": 0.5
+          },
+          {
+            "kind": "point",
+            "id": "C",
+            "x": 2.0,
+            "y": 3.5
+          },
+          {
+            "kind": "point",
+            "id": "D",
+            "x": 2.0,
+            "y": 1.7
+          },
+          {
+            "kind": "segment",
+            "id": "AB",
+            "points": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "kind": "segment",
+            "id": "BC",
+            "points": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "kind": "segment",
+            "id": "CA",
+            "points": [
+              "C",
+              "A"
+            ]
+          },
+          {
+            "kind": "segment",
+            "id": "DA",
+            "points": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "kind": "segment",
+            "id": "DB",
+            "points": [
+              "D",
+              "B"
+            ]
+          },
+          {
+            "kind": "segment",
+            "id": "DC",
+            "points": [
+              "D",
+              "C"
+            ]
+          }
+        ]
+      },
+      "cue": "看反馈",
+      "takeaway": "奇点 4 个：不能一笔画。",
+      "answer_to": "oly-m15-04-practice-1"
+    },
+    {
+      "layout": "summary",
+      "title": "检查清单",
+      "purpose": "recap",
+      "lead": "去掉孤立点后，图要连通；0 个奇点闭合；2 个奇点开放，起点和终点分别是这两个奇点。",
+      "blocks": [
+        {
+          "title": "最后判断",
+          "text": "其他奇点数：不能一笔画。"
+        }
+      ],
+      "cue": "带走",
+      "takeaway": "先连通，再数奇点；2 个奇点定两端。"
+    }
+  ]
+}
