@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G01-S2-C05-002
 
-Borrow: regroup one ten as ten ones, not change total; 52−27=25; 43−18=25; require nonnegative difference for this lesson.
+Original 52−27 table aligned but does not show regrouped place values. Add a row showing 4 tens and 12 ones above the unchanged original operands; clarify the row represents the same value. Restrict goal to two-digit minuends and subtrahends and retain inverse check.
 
 Edition: en/douyin
 
-- Content SHA-256: 88183a072f6c43214df81799d3d3ef6fa80317d55cf213c76c68086bcdd227f7
-- HTML SHA-256: 5af9c8226d6075f684478ba196052b4aac5991c9b30f48c1a6314f7098c8f7c8
-- PNG manifest SHA-256: 838073c81627c7201a27c40a25709ca401a37dbeafbba2f4c4adae642b468116
-- Prior review SHA-256: b223fc330ea75852cbf59f63d7bce49a6027f5d635f0a686c2e416c3bdaf54e8 (historical only; available in Git)
+- Content SHA-256: 884566e350f10e2510e5ba09ccedae801c69a57635f6a42a0a94ec1a0ee5a973
+- HTML SHA-256: 2466a6d6141cc6a862ede89ee0daf29c4326add805b12ab18298f8a6f422f9fb
+- PNG manifest SHA-256: e1f7786d8b3e204ef04d436335e8adf3c1d7782534454f09e66376d4f2491f74
+- Prior review SHA-256: d48abe156079a3a2ef00bb39805bbf4d82697f7ba0fd6c0bf8a308f704e3a566 (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
