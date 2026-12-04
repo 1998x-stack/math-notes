@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G03-S1-C04-001
 
-Two-digit division: avoid treating all places too small to give a quotient digit as requiring zero, since leading zeros are omitted. Specify that zero placeholders are required only after the quotient starts, and keep the remainder and divisor checks.
+Show aligned long division for 52÷4 and the complete inverse check for 42÷4=10 remainder 2.
 
 Edition: en/wechat
 
-- Content SHA-256: 1d2a1200d3a516992c7f5e656191eb50aec55696caf594d2ad29603d0505ae68
-- HTML SHA-256: c977aa10f6b1600e825ee3b271e7def52c2479e1ecfbb1c355b3467aee869332
-- PNG manifest SHA-256: 12e84b72d15f75c5fbc27bd9a5c436ce91dc5d2b94bbc1bebd57e050c8cba6dc
-- Prior review SHA-256: db9342db34641da01d01550bad1c2dedb8e21e188c66ded07491d67fc45d5df6 (historical only; available in Git)
+- Content SHA-256: 740a1fb2ef6ab1ce69e823682900213ad145ed2d259158b796dd691c0fac9f09
+- HTML SHA-256: 1a366f3d4b4bc0b33b1981c8f2b7ce6ff1ee8e37d3177003abf469c6fbbd9561
+- PNG manifest SHA-256: 32badca86bf64809dd5003b91758828ff9894d32b0879ce06623005b80b49e1a
+- Prior review SHA-256: 4e9ced78626f6596705fbaf07c687e09bbfc0e362f3ab3713482404356eebdbb (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
