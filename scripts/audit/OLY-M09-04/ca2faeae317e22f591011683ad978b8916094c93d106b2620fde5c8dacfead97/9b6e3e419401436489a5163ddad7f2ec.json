@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M09-04",
+  "fingerprint": "ca2faeae317e22f591011683ad978b8916094c93d106b2620fde5c8dacfead97",
+  "call_id": "9b6e3e419401436489a5163ddad7f2ec",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f68405f82627706b02861537c058212dc495b9803c4e26216ccc339878007bf7",
+  "image_sha256": [],
+  "usage": {
+    "input": 50389,
+    "output": 28968,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 28147,
+    "totalTokens": 79357
+  },
+  "outcome": "completed",
+  "output_sha256": "33f8516d77cb06f655906d5c169669a32ba33c398be79ea47b4b4c66bebeef6d",
+  "completed_at": "2026-12-04T15:44:00.048962+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "zh-CN page 4 states '只有被同一视线方向上的更高块遮住的矮块，才不改变该视图的轮廓'. This is a false necessary condition under the deck's own max-height view model. In the page-3 minimum arrangement (front row [2,1], back row [1,2]), the front-row height-1 cell in column 2 is in front of the back-row height-2 cell, not hidden behind it, yet the front silhouette remains height 2; its height is not the column maximum, so it does not affect the outline. The English page 4 only asserts the sufficient condition ('A shorter block hidden behind...'), so the two languages are not mathematically equivalent. Correction: remove '只有…才' and write '同一列/行中，较矮的堆叠不改变视图轮廓；视图只记录该列/行的最大高度' (any non-maximum stack is irrelevant, whether in front or behind)."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "zh-CN/en page 2 do not explicitly state the necessary unit-cube/aligned-grid assumption. The min/max counts 6–8 and 9–12 rely on identical unit cubes stacked in grid cells (no overhang, positive integer heights). '占用格至少1块' is not enough to rule out other block sizes or placements. Correction: add '用相同大小的单位立方体，按格对齐堆叠' to the rules card or cover."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "zh-CN/en page 6 answer states '3个足够' but does not show the placement of the three height-2 cells and gives no typical error/correction as required for student-feed feedback. A learner cannot verify that the three cells cover all three columns and both rows. Correction: add a 2×3 height table such as row1: 2,1,1; row2: 1,2,2, and note the common error of placing all three 2s in one row, which makes the other row's side-view maximum only 1."
+      }
+    ],
+    "evidence": [
+      "Pages 3 zh/en: 2×2 full footprint with front/side column maxima 2. Lower bound: at least two height-2 cells are needed to cover both rows and both columns; diagonal height-2 cells plus two height-1 cells give 2×2+2×1=6. Upper bound: all four cells height 2 gives 8. Numbers 6≤N≤8 are correct.",
+      "Pages 5-6 zh/en: 2×3 full footprint. Lower bound: three height-2 cells are needed to cover the three columns; they can also cover both rows, e.g. row1 [2,1,1], row2 [1,2,2], plus three height-1 cells = 3×2+3×1=9. Upper bound: all six cells height 2 = 12. Numbers 9≤N≤12 are correct.",
+      "Page 4 zh/en: checked the occlusion statement against the max-height model. The zh 'only if hidden' condition is false; the en statement is only sufficient and true. This is a real zh/en mathematical inequivalence, not a calculation error in the 6–8/9–12 answers.",
+      "Page 2: checked the min/max proofs require the standard aligned unit-cube model; the deck uses '占用格' and '块' but does not explicitly state identical unit cubes.",
+      "Page 6: checked the feedback: answer and method are correct, but the minimum construction and typical-error/correction are missing."
+    ]
+  }
+}
