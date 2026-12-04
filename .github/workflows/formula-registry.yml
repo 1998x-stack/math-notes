@@ -18,11 +18,13 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install jsonschema -r .pi/skills/math-note-design/requirements-symbolic.txt
       - name: Check committed registry
-        if: github.ref != 'refs/heads/formula-review/2026-12-04' || !startsWith(github.event.head_commit.message, 'feat(formulas): prepare review migration')
+        if: >-
+          github.ref != 'refs/heads/formula-review/2026-12-04' || !startsWith(github.event.head_commit.message, 'feat(formulas): prepare review migration')
         run: python scripts/formulas/compile_registry.py --check
       - run: python -m unittest discover -s scripts/formulas -v
       - name: Generate only for explicit review branch migration
-        if: github.ref == 'refs/heads/formula-review/2026-12-04' && startsWith(github.event.head_commit.message, 'feat(formulas): prepare review migration')
+        if: >-
+          github.ref == 'refs/heads/formula-review/2026-12-04' && startsWith(github.event.head_commit.message, 'feat(formulas): prepare review migration')
         run: |
           python tools/catalog.py --write-views
           python scripts/formulas/compile_registry.py --write
