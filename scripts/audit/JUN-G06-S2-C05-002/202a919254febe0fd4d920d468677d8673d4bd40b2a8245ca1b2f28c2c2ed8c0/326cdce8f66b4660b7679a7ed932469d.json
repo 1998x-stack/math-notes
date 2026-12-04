@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S2-C05-002",
+  "fingerprint": "202a919254febe0fd4d920d468677d8673d4bd40b2a8245ca1b2f28c2c2ed8c0",
+  "call_id": "326cdce8f66b4660b7679a7ed932469d",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "9bd757ca838f5b66aef9739040bf7e13ca8b6a2bb95f8b55ba4a2449f83904b5",
+  "image_sha256": [],
+  "usage": {
+    "input": 51128,
+    "output": 17137,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16536,
+    "totalTokens": 68265
+  },
+  "outcome": "completed",
+  "output_sha256": "c175aff8fcb09584b8a6c930cfbd920d58a598c01c51c25314077d2d405e5d1e",
+  "completed_at": "2026-12-04T17:47:07.411896+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English deck alternates between 'additive inverses' and bare 'inverses' (cards 2, 3, 5, 6). Bare 'inverse' is ambiguous with multiplicative inverse/reciprocal, especially since card 6 warns about reciprocals. Use 'additive inverse' consistently in all English prose, e.g. 'the additive inverse of a is -a', 'Find the additive inverse...', 'the additive inverse of 0 is 0'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English example says '5 and -5 are inverses; 0 maps to 0.' 'Maps to' is undefined and is not equivalent to the Chinese '0 的相反数是 0.' Replace with '5 and -5 are additive inverses; the additive inverse of 0 is 0.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Card 3 is a visual/number-line explanation but contains no number-line figure; the symmetry claim is only described in prose. Add an exact number line showing 0, 5, -5 and equal distances, or change the layout/claim."
+      }
+    ],
+    "evidence": [
+      "zh-CN card 3: 5 + (-5) = 0; |5| = |-5| = 5; 5 and -5 are on opposite sides of 0 and symmetric about the origin.",
+      "zh-CN card 4: a=7 gives -a=-7; 7+(-7)=0; -(-7)=7.",
+      "zh-CN cards 5-6: opposites of -8, 0, 3.5 are 8, 0, -3.5; checks -8+8=0, 0+0=0, 3.5+(-3.5)=0.",
+      "Both decks keep the same page order, question_id 'opposite-practice-1' and answer_to pairing; the practice card does not reveal the answers.",
+      "English card 2 mistranslation '0 maps to 0' checked against Chinese '0 的相反数是 0'; English card 3 has no figure despite layout 'visual'.",
+      "No exam/provenance claims; the content stays within grade-6 rational numbers and the double-negative example is valid."
+    ]
+  }
+}
