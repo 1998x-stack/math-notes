@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-021",
+  "fingerprint": "7cf1a467dd11f9985258a33b845ff26a7ffa03bbd19e39402f729d575a087435",
+  "call_id": "6f843c5068f94533ac5e400b6024bc7b",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "07b07cfbb4632e90762a3216a055e30f805e5fe63e26bec796ef92426481fc1b",
+  "image_sha256": [],
+  "usage": {
+    "input": 50324,
+    "output": 9774,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9356,
+    "totalTokens": 60098
+  },
+  "outcome": "completed",
+  "output_sha256": "6bfb31c2148b95fff781997bc1fc0dfe3d628ec03f2cbbe2d11ef619c587edb2",
+  "completed_at": "2026-12-04T16:55:43.091053+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The recap groups 折扣/discount under “附加费用/Extra costs” and gives a blanket “split costs” rule. A discount reduces the payable amount, shipping is an add-on, and tiered billing changes the applicable unit price; these are not one category of extra cost. This also introduces cases not taught earlier, contrary to recap-only sequencing. Replace with “pricing rule/conditions,” distinguish add-on vs reduction vs tiered price, and either teach a correct example earlier or remove the untaught extension."
+      }
+    ],
+    "evidence": [
+      "Page 1: the cover states the fixed-unit-price prerequisite and directs learners to identify unit price and quantity; consistent with page 2.",
+      "Page 2: 总价=单价×数量 / total = unit price × quantity is correct when the unit price is fixed; the fixed-price condition is explicitly stated.",
+      "Page 3: 3 yuan/notebook × 4 notebooks = 12 yuan; arithmetic and units are correct in both zh-CN and en.",
+      "Pages 4–5: practice 2 yuan/pencil × 5 pencils = 10 yuan; the answer is on the next card and linked by price-q1/answer_to; page 4 does not leak the answer.",
+      "Page 6: the fixed-price formula is correct, but the discount/shipping/tiered-billing recap is conceptually mislabeled and introduces untaught material; this is the basis for needs_fix.",
+      "Page-by-page zh-CN/en comparison: quantities, operations, answers, question/answer linkage, and fixed-price condition match; no figure checks apply because the deck contains no figures.",
+      "Source scope: the topic is an editorial syllabus supplement with grade null; neither deck claims official grade coverage or verified textbook alignment."
+    ]
+  }
+}
