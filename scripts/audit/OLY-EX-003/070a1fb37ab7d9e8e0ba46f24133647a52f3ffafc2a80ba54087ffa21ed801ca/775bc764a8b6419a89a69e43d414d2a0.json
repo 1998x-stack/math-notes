@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-EX-003",
+  "fingerprint": "070a1fb37ab7d9e8e0ba46f24133647a52f3ffafc2a80ba54087ffa21ed801ca",
+  "call_id": "775bc764a8b6419a89a69e43d414d2a0",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "4da717b7239fd1c8cfe5773937c082c6e00ca4b35cf8f2b5c583b3842b74e5aa",
+  "image_sha256": [],
+  "usage": {
+    "input": 50639,
+    "output": 13051,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12339,
+    "totalTokens": 63690
+  },
+  "outcome": "completed",
+  "output_sha256": "a9d2748140a89cb8ee5d9268a376db144da4472ed7fe7a75e11863dba00d07fa",
+  "completed_at": "2026-12-04T14:24:43.919082+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Both covers state '重叠格数÷12' / 'Overlap cells ÷ 12 gives the result'. This is only correct for the 12-cell example; the practice has 6 cells, so the rule would give 2÷12 instead of 2÷6. Change to 'overlap cells ÷ total cells' / '重叠格数÷总格数', keeping 12 as the example value."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The 3×4 area-grid figure has no selection/shading parameter, so it renders only an unshaded 12-cell grid. It does not mark the 3 of 4 columns and 2 of 3 rows whose intersection is the claimed 6 cells. Add a validated overlay/shading for the selected columns and rows in both languages, or use a scene that draws the intersection."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English takeaway '4 columns take 3, 3 rows take 2: 6 cells' omits the Chinese word '重叠' and is ambiguous/awkward; it can be read as a total rather than the overlap. Render as 'take 3 of 4 columns and 2 of 3 rows: 6 overlapping cells' (or equivalent) to match zh-CN."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The practice 2×3 area-grid also has no selection/shading; the learner sees an unshaded 6-cell grid, not the selected 2 of 3 columns and 1 of 2 rows (the 2-cell overlap). Add the selection/intersection overlay without printing the final 1/3 answer, or use a question-mode scene that preserves the given selection."
+      }
+    ],
+    "evidence": [
+      "Re-solved zh-CN and en example: 3/4×2/3 = (3×2)/(4×3) = 6/12 = 1/2. The 4-column by 3-row grid has 12 cells; selecting 3 columns and 2 rows gives 3×2=6 overlap cells.",
+      "Re-solved zh-CN and en practice: 2/3×1/2 = (2×1)/(3×2) = 2/6 = 1/3. The 3-column by 2-row grid has 6 cells; selecting 2 columns and 1 row gives 2 overlap cells.",
+      "Checked pages 3 and 5 formulas/answers: both languages show 6/12=1/2 and 2/6=1/3; question_id 'oly-ex-003-q1' on page 4 is answered by answer_to on page 5.",
+      "Checked figure_spec objects: page 2 is rows=3, columns=4; page 4 is rows=2, columns=3, question=true. Neither spec contains selected-column/row or shading data, confirming the overlap is not encoded in the figure.",
+      "Translation scan: page purposes, formulas, numeric values, question/answer links, and answer explanations align; page 1 and page 2 English issues above are the only material divergences found."
+    ]
+  }
+}
