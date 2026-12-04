@@ -110,7 +110,7 @@ def revise(topic, deck, lang):
             cue=tr("看余数","Remainder"),takeaway=tr("余数是0，商是13。","Remainder 0, quotient 13.")))
     elif topic == IDS[4]:
         if len(c)!=6: raise ValueError("unexpected base")
-        s(0,"lead","从高位除起；商开始后，要写需要占位的0。","Start at the highest place; write needed zeros after the quotient starts.")
+        s(0,"lead","从高位除起；商开始后，要写需要占位的0。","Start at the highest place; write the needed 0 placeholders after the quotient starts.")
         s(1,"title","首位不够商：128÷4","First digit too small: 128÷4")
         c[1]["formula"]=eq("128","÷","4","=","32")
         b(1,0,"百位1不够商，就看12个十；12÷4=3，商3写在十位；8÷4=2。",
