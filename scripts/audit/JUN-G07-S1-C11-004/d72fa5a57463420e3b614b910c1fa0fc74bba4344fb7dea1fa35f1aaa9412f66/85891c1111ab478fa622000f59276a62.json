@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S1-C11-004",
+  "fingerprint": "d72fa5a57463420e3b614b910c1fa0fc74bba4344fb7dea1fa35f1aaa9412f66",
+  "call_id": "85891c1111ab478fa622000f59276a62",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d88a2f6f3a9be5d2f65560b3d9d6392e3903f8c39066181d18b097826c9ffbf1",
+  "image_sha256": [],
+  "usage": {
+    "input": 50619,
+    "output": 27544,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 26722,
+    "totalTokens": 78163
+  },
+  "outcome": "completed",
+  "output_sha256": "7a1fc151aab262f25ef439bb8f335fa57c825fdc5ae6c8b249da3712687ddeb1",
+  "completed_at": "2026-12-04T18:46:41.029744+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "The property is stated for '任取一对对应点' / 'For any mirror pair' and 'each mirror pair' (also the page 1 takeaway). If the point lies on the axis, its image is itself and AA′ has zero length, so no unique perpendicular bisector exists. Add 'for a point not on the axis; points on the axis are fixed' or restrict the statement to distinct point–image pairs."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover is not mathematically equivalent to the Chinese: the Chinese lead says '对折后重合，怎样找对应点？' and the takeaway says '对称轴垂直平分对应点连线'; the English lead is only 'How do you find mirror points?' and the takeaway 'Axis bisects each mirror pair' omits 'perpendicular' and the segment. Restore the folding/coincidence idea and say 'The axis is the perpendicular bisector of the segment joining corresponding points' with the non-axis caveat."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English card title 'Axis bisects mirror pairs' is not equivalent to Chinese '对称轴垂直平分对应点连线'; it omits 'perpendicular' and the segment. Use 'The axis is the perpendicular bisector of each point–image segment' with the non-axis condition."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level scope: the topic row is grade 7 chapter 11 '图形的运动' with an empty prerequisite list, but pages 4–6 teach x/y-axis coordinate sign rules. The goal says reflection about a specified line, yet no non-axis line or general perpendicular-bisector construction is practiced. Add a general-line example/practice, or narrow the goal to coordinate-axis reflection and record the coordinate prerequisite."
+      }
+    ],
+    "evidence": [
+      "Page 4: A(1,2) reflected across the x-axis gives A′=(1,−2); midpoint (1,0) lies on y=0, AA′ is vertical and the x-axis horizontal, so the x-axis is the perpendicular bisector. Correct.",
+      "Pages 5–6: B(3,−4) reflected across the y-axis gives B′=(−3,−4); midpoint (0,−4) lies on x=0, BB′ is horizontal and the y-axis vertical, so the y-axis is the perpendicular bisector. Correct.",
+      "Page 3 counterexample: A=(1,0) is on the x-axis; its reflection is A′=(1,0), so AA′ has zero length and no unique perpendicular bisector. This confirms the missing non-axis condition.",
+      "Page 2: the figure is the fixed geometry-transform reflection preset and the caption makes only a qualitative mirror-image claim; no numerical length or angle claim is made. The packet does not provide rendered SVG coordinates, so this is a content-level check, not visual verification.",
+      "Translation check: pages 4–6 coordinate rules are equivalent in both languages; pages 1 and 3 English headings weaken '垂直平分' to 'bisects' and drop the segment/folding wording.",
+      "Scope check: prerequisites array is empty; pages 4–6 use only x/y axes, so the stated general 'specified line' goal is not exercised for a non-axis line."
+    ]
+  }
+}
