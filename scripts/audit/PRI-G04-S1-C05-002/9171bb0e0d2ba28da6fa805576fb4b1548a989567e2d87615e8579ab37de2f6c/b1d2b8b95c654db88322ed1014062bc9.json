@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C05-002",
+  "fingerprint": "9171bb0e0d2ba28da6fa805576fb4b1548a989567e2d87615e8579ab37de2f6c",
+  "call_id": "b1d2b8b95c654db88322ed1014062bc9",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "be2e5bba1b603bb98c6dfaf583f33e26bcb037bee57aa05d85f89e79bc201513",
+  "image_sha256": [],
+  "usage": {
+    "input": 51217,
+    "output": 7801,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 7103,
+    "totalTokens": 59018
+  },
+  "outcome": "completed",
+  "output_sha256": "2c3d9e49b4e709d8b34fc1838a24b182ee85b499c0537f60b534d4a824e8cfc4",
+  "completed_at": "2026-12-04T11:52:39.641700+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English lead 'One point with two rays forms an angle' omits the Chinese condition that the two rays share that point as their common endpoint; as written it can describe rays that do not share an endpoint. Change it to 'Two rays that share an endpoint form an angle' and preserve the Chinese endpoint condition."
+      },
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "The degree definition does not specify that the 1° angle is the central angle at the circle's centre: '每份所对的角' / 'each part is 1°' can be read as an arc part or an angle subtended elsewhere. State '把圆平均分成360份，每份所对的圆心角是1°' and English 'each central angle is 1°'."
+      },
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "The protractor procedure omits the necessary inner/outer scale condition. With two 0° scales, aligning one side to a 0° mark and then reading the other side without specifying the same scale can give the supplement, e.g. reading 120° as 60°. Specify: use the scale whose 0° line is aligned with the fixed side, then read the other side on that same scale."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The worked example asserts a 120° reading without showing the protractor placement or which scale is used; it therefore does not model the measurement procedure it claims to teach. Add an exact protractor/angle figure with the centre on the vertex, one side on 0°, and the other read on the same scale, or rewrite it as a non-measurement example."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The independent practice tests arithmetic from a straight angle, 180°−45°, rather than reading a protractor, so it does not assess the stated goal of measuring an angle. Replace it with a protractor-reading task or revise the stated goal; keep the paired answer on page 7."
+      }
+    ],
+    "evidence": [
+      "Page 6 practice: 180°−45°=?; independent calculation gives 135°, and page 7 gives 180°−45°=135°, so the arithmetic and answer pairing are correct.",
+      "Page 3 checks: 1 full turn = 360°, 1 straight angle = 180°, 1 right angle = 90°; these numerical relationships are correct, but the 1° wording lacks the central-angle condition.",
+      "Page 4 protractor check: a standard two-scale protractor has inner and outer readings; without specifying the scale aligned at 0°, the other side can read 120° or 60°, so the procedure is incomplete.",
+      "Page 2 Chinese lead has the common-endpoint condition ('以一点为端点'), while the English lead does not; the blocks later identify O as vertex, but the definition sentence is not equivalent.",
+      "Page 5 numerical check: 120 one-degree intervals from 0° to 120° is consistent, but no rendered protractor or angle is present to verify the claimed measurement."
+    ]
+  }
+}
