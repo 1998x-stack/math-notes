@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G03-S1-C02-003",
+  "fingerprint": "c42ecba6d92145eefaa2d6a98b0f26dca43445315b4569f5fc555d5c99b6be21",
+  "call_id": "a91a1de76ff74045b4888851617573b3",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "2dfc6b1056b520401304175a0f4e9538af713f02200225a35736e2286fd080df",
+  "image_sha256": [],
+  "usage": {
+    "input": 50789,
+    "output": 9371,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 8658,
+    "totalTokens": 60160
+  },
+  "outcome": "completed",
+  "output_sha256": "41f2862a775e11f439f4de945fa7ccba8b8a206fdfa6ec72c1d92f38454f5143",
+  "completed_at": "2026-12-04T06:58:47.196902+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead 'Use column multiplication with three digits' does not match the zh-CN lead '用竖式算三位数乘一位数，注意连续进位'; it omits the three-digit-by-one-digit framing and the continuous-carry focus. Rewrite as 'Use column multiplication for a three-digit number times a one-digit number; watch continuous carries.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Card titled '竖式/Column: 249×4' shows only the horizontal equation 249×4=996; no place-aligned column layout or carry marks are present. Add an exact column layout with 249 above 4, aligned ones/tens/hundreds, and small carries (3 above tens, 1 above hundreds), or retitle to '逐位计算' and avoid claiming a column display."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Answer card says '对照竖式/Check each carry against the column steps' but again shows only 136×7=952 horizontally. Add the corresponding column layout with 136 above 7 and carries 4 above tens, 2 above hundreds, so the answer can actually be checked against the taught representation."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Practice prompt asks learners to '先估一估/Estimate first', but the answer card provides no estimate or reasonableness check. Add a short estimate such as 140×7=980 and note 952 is consistent, or remove the estimation instruction."
+      }
+    ],
+    "evidence": [
+      "zh-CN p2: 249×4 = 200×4+40×4+9×4 = 800+160+36 = 996; decomposition is correct.",
+      "zh-CN p3 and p6, en p3 and p6: 249×4: 9×4=36, carry 3; 4×4+3=19, carry 1; 2×4+1=9, result 996. 136×7: 6×7=42, carry 4; 3×7+4=25, carry 2; 1×7+2=9, result 952.",
+      "p4 wrong/correct comparison: omitting the ones carry gives tens 4×4=16 instead of 4×4+3=19; the correct block explicitly includes +3, so the counterexample is mathematically valid.",
+      "Practice/answer link: zh-CN and en both use question_id 'q1' and answer_to 'q1'; 136×7=? is not answered before p6.",
+      "Translation check: formulas, 249×4, 136×7, 996, 952, carry values 3/1 and 4/2 match across languages; p1 and p5 English wording is less explicit about continuous carrying, and p5 estimation is not followed up.",
+      "Source scope: packet source row is '三位数乘一位数' with 249×4=996; the deck stays within three-digit×one-digit multiplication. 136×7 is an unlabelled new practice example, not falsely attributed to the source."
+    ]
+  }
+}
