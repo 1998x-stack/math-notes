@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G03-S1-C02-003
 
-Original two examples remain three-digit products; add explicit continuous carrying through the highest place: 486×3=1458 (18, 25, 14). The final carry into the thousands must not be omitted.
+Display aligned multiplication digits and carries; 486×3=1458, write 4 in hundreds and carry 1 to thousands.
 
 Edition: en/douyin
 
-- Content SHA-256: 80e120b18115bdbb19f1c9c6287827a2b95dc760de5642422fcb9d71aba98289
-- HTML SHA-256: 62ac89760fe9082451ce66d87ccc23d9313b623bdb67554fdd29b1496ac8afa9
-- PNG manifest SHA-256: c13bac46a646ec1f0ff4e2b15bf37cced96a7654778c1c70def757ed47f2b65d
-- Prior review SHA-256: 7a158fcabfc1b1de94040e25186adb7ef1196e34589ee5527b3acf4ae93ac87c (historical only; available in Git)
+- Content SHA-256: f62a610cf12abba4e66b2752b64b4d742a02e0a6d36ad6ba145f253b0ded1ebb
+- HTML SHA-256: de905174c373a97f306cf30b3c5728778f9a71526a5e660f11b71ed84f6af217
+- PNG manifest SHA-256: 26a6f3e6e112b25ee5ff8f72b6abb90dfd77b39563509498582e1416836cfe6e
+- Prior review SHA-256: 7a13659d18acc85123208828ee77ecaedaa3f352be4af4345c0c01c6a8f9e646 (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
