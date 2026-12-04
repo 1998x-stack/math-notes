@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S2-C06-002",
+  "fingerprint": "15a01eaa8cfdf943e590d0f0fa340e466f1ebedacac53f26cc062cc59376adea",
+  "call_id": "9a2f866c0b574dfaab9496a350af796e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "0bc8acb43a8f98b2f3262c9597f30aac68f1bfe7875560ece89cafaeb6fafe5a",
+  "image_sha256": [],
+  "usage": {
+    "input": 51005,
+    "output": 14678,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14223,
+    "totalTokens": 65683
+  },
+  "outcome": "completed",
+  "output_sha256": "1cdd66cf7254f609500ca112e665689a1d82da7cd3abf667d464888133b4e399",
+  "completed_at": "2026-12-04T17:57:38.355249+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "English definition block renders 整式方程 as 'integer equation'. An integer/Diophantine equation is not the same as an equation whose two sides are polynomials, so the core definition is mistranslated. Replace with 'polynomial equation' or 'equation with polynomial expressions on both sides', while retaining a≠0."
+      },
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "English summary repeats the same mistranslation 'integer equation' for 整式方程. Correct it consistently with page 2, e.g. 'polynomial equation' or 'equation with polynomial expressions on both sides'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The block title says 'Three conditions' / '三个条件' but the text lists four items: one unknown; degree 1; polynomial equation; a≠0. Separate the three definition conditions from the standard-form condition a≠0, or rename the block."
+      }
+    ],
+    "evidence": [
+      "Page 3: 3x−5=7 ⇒ 3x=12 ⇒ x=4; substitution 3(4)−5=12−5=7 confirms the solution.",
+      "Pages 4–5: 4(2)−3=8−3=5, so x=2 satisfies 4x−3=5; the feedback page immediately follows and correctly states both sides are 5.",
+      "Page 2/6: The standard form ax+b=0 is linear only when a≠0; the displayed formula includes this condition.",
+      "Page 2/6: The English phrase 'integer equation' is not mathematically equivalent to 整式方程, so the zh-CN and en definitions are not equivalent.",
+      "Page 2: The 'Three conditions' block actually contains four listed clauses in both languages.",
+      "Pages 1–6: Both languages use the same six-card sequence, same formulas, and matching practice/answer IDs; no figure/diagram claims are present."
+    ]
+  }
+}
