@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G03-S2-C03-001",
+  "fingerprint": "125230f92d232a4bbe7ba805ab196cff40d7baaab3051f7a8010b290f37143cf",
+  "call_id": "df9ed5e1f4c34a1db162c3b87328b7d8",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "0d3444dfecffdbf5065fb579aef2fb7376367e9ac1c1b57fa17bf0fc6610b150",
+  "image_sha256": [],
+  "usage": {
+    "input": 54921,
+    "output": 31178,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 30433,
+    "totalTokens": 86099
+  },
+  "outcome": "completed",
+  "output_sha256": "8f6a8177df055758b5e7ebac3206a208a7b5b4b7c25c5891cc0da5746ed290ef",
+  "completed_at": "2026-12-04T11:15:54.829678+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The example block is not precise enough for Grade 3 in either language: zh has '篮球A8、B6；足球A5、B7，两组都相差2' with bare numbers, no 人, and ambiguous '两组'; en has 'Basketball 8/6, football 5/7: gaps 2' where the slash can be read as a fraction and A/B and people are omitted. Rewrite zh as '篮球：A组8人，B组6人；足球：A组5人，B组7人；两项都相差2人。' and en as 'Basketball: A 8 people, B 6 people; football: A 5 people, B 7 people; each difference is 2 people.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The English practice task asks only 'Which gap is largest?' whereas zh asks '哪项相差最大？相差几人？' and the deck goal requires calculating how many more/fewer. The English version therefore does not require the arithmetic and is not instructionally equivalent. Ask 'Which item has the largest difference, and by how many people?' and use 'difference' consistently rather than 'gap'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The English recap and cue say 'Compare the same activity, then subtract' and 'Subtract first' without specifying larger minus smaller or 'find the difference.' At Grade 3, subtracting in the wrong order can produce a negative result; zh '算相差' is precise. Use 'find the difference (larger minus smaller)' or 'subtract the smaller number from the larger'."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The chart captions provide categories, key and unit, but the figures have no chart title; the card headings are lesson/task headings, not data titles. This conflicts with card 2 and the summary teaching '看标题' / 'Check the title.' Add a real data title to each caption or explicitly state that the card heading is the chart title."
+      }
+    ],
+    "evidence": [
+      "Page 3: Basketball A=8, B=6 gives |8−6|=2. Football A=5, B=7 gives |5−7|=2. The stated differences are correct.",
+      "Page 4: Skipping A=9, B=5 gives |9−5|=4. Football A=6, B=8 gives |6−8|=2. The largest difference is skipping, 4 people; page 5 answer 9−5=4 and 8−6=2 is correct.",
+      "Pages 2–6: Dark=A and light=B are stated consistently; basketball/skipping bars are left and football bars are right; all bars start at y=0 and the polygon heights match the stated counts.",
+      "Page 4 zh vs en: zh task asks both '哪项相差最大？' and '相差几人？'; en task asks only 'Which gap is largest?' — the required calculation prompt is missing.",
+      "Page 3 en: 'Basketball 8/6, football 5/7: gaps 2' uses slash shorthand and omits A/B and people; zh uses A8/B6 but still omits units and uses ambiguous '两组'."
+    ]
+  }
+}
