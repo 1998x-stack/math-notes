@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S2-C05-010",
+  "fingerprint": "4704daecd24ad246dd5a34afcdde7ff5a5a2279f69b6d07236741ce74d78ec4b",
+  "call_id": "1bda4bfc04074127b481681126262c4e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "11e29e0d827556baa585b79d2f1616a81f74d9a9dfdb603cc2b41557dcb35555",
+  "image_sha256": [],
+  "usage": {
+    "input": 51343,
+    "output": 19138,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18572,
+    "totalTokens": 70481
+  },
+  "outcome": "completed",
+  "output_sha256": "10529fdcf75f11e23ea9db1f3a259ff28475f44b26e78bf9d483edf10d955538",
+  "completed_at": "2026-12-04T17:59:35.804143+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Both language cover leads use computer caret notation `(−2)^4` and `−2^4` before superscript notation is introduced; Grade Six readers may not recognize `^`. Replace with standard superscripts `(−2)⁴` and `−2⁴` or expand in words in both leads."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Both language card titles use ASCII hyphen/caret `(-2)^4` and `-2^4`, inconsistent with the MathML formula and nonstandard for Grade Six. Replace with `(−2)⁴` and `−2⁴` or descriptive wording, preserving Unicode minus and superscripts."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The English zero-power reason is not pedagogically equivalent to the Chinese: 'set a⁰=1 to keep division consistent' omits the same-base quotient exponent rule and the convention/definition wording. State explicitly that for a≠0, a⁰ is defined as 1 so that aᵐ÷aⁿ=aᵐ⁻ⁿ remains valid when m=n."
+      }
+    ],
+    "evidence": [
+      "Page 3: (−2)⁴=(−2)(−2)(−2)(−2)=16; −2⁴=−(2×2×2×2)=−16; the parentheses/outside-minus explanation and sign rule are mathematically correct.",
+      "Page 4: a⁰=1 requires a≠0; 0⁰ is correctly left undefined. The Chinese rationale cites the same-base quotient exponent law; the English rationale is too vague but the formula and condition are correct.",
+      "Pages 5–6: (−3)³=−27; (−3)²=9; (−27)+9=−18. The practice has no leaked answer, the paired answer card follows immediately, and the question_id/answer_to link is consistent in both languages.",
+      "Page 2: aⁿ for positive integer n is correctly defined as n equal factors of a; base, exponent and power terminology are correct in both languages.",
+      "Deck scope: the six-card plan covers positive-integer powers, parentheses versus outside minus, zero-power condition, worked example, independent practice and feedback, matching the source topic without invented provenance.",
+      "Translation parity: page order, mathematical expressions, exercise and answer are aligned across zh-CN and en; the remaining differences are the page 4 rationale specificity and the page 1/3 caret notation."
+    ]
+  }
+}
