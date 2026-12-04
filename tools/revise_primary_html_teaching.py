@@ -76,15 +76,17 @@ def revise(topic, deck, lang):
             ("还原位值","Regroup"),("积不一定还是三位数。","The product can have four digits.")))
     elif topic == IDS[1]:
         if len(c)!=7: raise ValueError("unexpected base")
-        # Both carry digits must be shown: 1 above hundreds, 3 above tens.
-        c[2]["formula"]=table((" "," ","1","3"," "),
-            (" "," ","2","4","9"),("×"," "," "," ","4"),
-            (" "," ","―","―","―"),(" "," ","9","9","6"))
-        c[4]["formula"]=table((" ","1","2","1"," "),
-            (" "," ","4","8","6"),("×"," "," "," ","3"),
-            (" ","―","―","―","―"),(" ","1","4","5","8"))
+        # Keep the existing worked example. DOM export found a block overflow
+        # when the full-height table and two explanatory blocks shared one card.
         b(4,0,"6×3=18，写8进1；8×3+1=25，写5进2；4×3+2=14，百位写4、千位写1。",
           "6×3=18, write 8 carry 1; 8×3+1=25, write 5 carry 2; 4×3+2=14, write 4 in hundreds and 1 in thousands.")
+        c.insert(3,dict(layout="concept",purpose="explain",
+            title=tr("竖式：249×4","Column form: 249×4"),
+            lead=tr("数位对齐，进位数写在下一位上方。","Align places; write carries above the next place."),
+            formula=table((" "," ","1","3"," "),
+                (" "," ","2","4","9"),("×"," "," "," ","4"),
+                (" "," ","―","―","―"),(" "," ","9","9","6")),
+            cue=tr("看进位","Carries"),takeaway=tr("十位进1到百位，个位进3到十位。","Carry 1 to hundreds and 3 to tens.")))
     elif topic == IDS[2]:
         if len(c)!=7: raise ValueError("unexpected base")
         c.insert(5,extra(("两种平年与闰年","Other calendar cases"),
@@ -94,13 +96,18 @@ def revise(topic, deck, lang):
             ("对照规则","Compare"),("整百年能被400整除才是闰年。","A century year is leap only if divisible by 400.")))
     elif topic == IDS[3]:
         if len(c)!=6: raise ValueError("unexpected base")
-        c[2]["formula"]=table((" "," ","1","3"),("4","⟌","5","2"),
-            (" "," ","4"," "),(" "," ","―"," "),(" "," ","1","2"),
-            (" "," ","1","2"),(" "," ","―","―"),(" "," "," ","0"))
         s(2,"takeaway","余数小于4；验算4×13=52。","Remainder below 4; check 4×13=52.")
         s(4,"takeaway","验算4×10+2=42，且0≤2<4。","Check 4×10+2=42 and 0≤2<4.")
         b(5,1,"除数不为0；商开始后，不够商1就写0；余数非负且小于除数。",
           "Divisor nonzero; after the quotient starts, write 0 if too small; remainder is nonnegative and below the divisor.")
+        # A separate card avoids mixing a tall array with two prose blocks.
+        c.insert(3,dict(layout="concept",purpose="explain",
+            title=tr("竖式：52÷4","Long division: 52÷4"),
+            lead=tr("商的十位和个位对齐。","Align the quotient digits."),
+            formula=table((" "," ","1","3"),("4","⟌","5","2"),
+                (" "," ","4"," "),(" "," ","―"," "),(" "," ","1","2"),
+                (" "," ","1","2"),(" "," ","―","―"),(" "," "," ","0")),
+            cue=tr("看余数","Remainder"),takeaway=tr("余数是0，商是13。","Remainder 0, quotient 13.")))
     elif topic == IDS[4]:
         if len(c)!=6: raise ValueError("unexpected base")
         s(0,"lead","从高位除起；商开始后，要写需要占位的0。","Start at the highest place; write needed zeros after the quotient starts.")
