@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S2-C04-001",
+  "fingerprint": "322fb982999a040b923798b543890d150d681fe10593779c96ff455b104ea188",
+  "call_id": "90e8d586be0145bd93d9502d37204c2f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "47c7de3f04740e8c58e3f1097d2ecf8cf1893433c95ceed6d7e0413b1d818672",
+  "image_sha256": [],
+  "usage": {
+    "input": 51036,
+    "output": 17642,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17107,
+    "totalTokens": 68678
+  },
+  "outcome": "completed",
+  "output_sha256": "9613b37a9dc59fc602d9a46b393fe2855701d6ef9c63187fb4cfd2035293ae1e",
+  "completed_at": "2026-12-04T12:30:39.773614+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "Both recap cards say a triangle is written △ABC without the vertex condition. The source and notation require “the triangle with vertices A, B, C is written △ABC”; otherwise it falsely implies every triangle is named ABC. Fix zh: “顶点为A、B、C的三角形记作△ABC”; en: “A triangle with vertices A, B and C is written △ABC.”"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English key condition says “Adjacent segments must share endpoints” (plural). Adjacent sides of a triangle share exactly one endpoint; “share endpoints” could imply both endpoints coincide. Change to “Adjacent segments must share an endpoint.”"
+      }
+    ],
+    "evidence": [
+      "Page 3 figure: A(1,1), B(7,1), C(3,5) are non-collinear; AB=6, BC=4√2, CA=2√5; the three interior angles are all less than 180° and sum to 180°, so the diagram is a genuine triangle and the labels match the caption.",
+      "Page 4 example: △ABC has sides AB, BC, CA; vertices A, B, C; angles ∠A, ∠B, ∠C. The listed parts are complete and correct.",
+      "Page 5 practice: △DEF asks for 3 sides and 3 vertices; the answer is withheld on the practice page, and question_id q-df-parts is paired with page 6 answer_to q-df-parts.",
+      "Page 6 answer: For △DEF, the three sides DE, EF, FD and vertices D, E, F are correct; choose(3,2)=3 pairs of vertices corresponds to the three sides.",
+      "Translations were compared card by card; mathematical content is equivalent except for the two wording/notation defects above.",
+      "Source scope was checked against PRI-G04-S2-C04-001: the definition and the 3 sides/angles/vertices are in scope; the recap’s unconditional △ABC notation is not supported by the source wording."
+    ]
+  }
+}
