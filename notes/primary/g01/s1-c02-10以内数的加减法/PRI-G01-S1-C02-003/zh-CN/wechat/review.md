@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G01-S1-C02-003
 
-5 and 3 make 8; 9 splits into 4 and 5. 6+3=9; inverse check 9−3=6. Distinct circles and squares distinguish the parts.
+Actual card 02 correctly separates five circles and three squares. Retain the graphic; make the answer check explicit with 9−3=6, and use a more idiomatic English lesson title.
 
 Edition: zh-CN/wechat
 
-- Content SHA-256: 30def9691ec2cd9d7248dc0126bdaf81092d28feb5475628a218b54e02289e97
-- HTML SHA-256: e832474f341838e4766eabe74057370f138546c00cd9821f7355db8c96e381f1
-- PNG manifest SHA-256: 05c25330f24fa6eff26a218aba88774b72919cbf4af4c1b966e333f9f2940365
-- Prior review SHA-256: 77567b7e8d01b947a27bd16840cc233e599fd8b922639be9d864a2c747e94ac3 (historical only; available in Git)
+- Content SHA-256: 57fa1e14dbf4767409f2014a38449f7bc972b70d3fb0c5ca80f6ae06113ef4d4
+- HTML SHA-256: 817e15df90f250c74ef5cb1fe24b461b78078b3239ad5456ae5bad709c60972d
+- PNG manifest SHA-256: 3a63779b6c8af0bbbcec3adef61c31e30c79f361879cc490cf5934053aed6c59
+- Prior review SHA-256: 7ffe63feca83d393250eeace271138f4c9b8811bb5ea5fe1050b3e19e63d4113 (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
