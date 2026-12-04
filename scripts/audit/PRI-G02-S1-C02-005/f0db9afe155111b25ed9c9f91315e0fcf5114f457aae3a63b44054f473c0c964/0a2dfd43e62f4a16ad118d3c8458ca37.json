@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S1-C02-005",
+  "fingerprint": "f0db9afe155111b25ed9c9f91315e0fcf5114f457aae3a63b44054f473c0c964",
+  "call_id": "0a2dfd43e62f4a16ad118d3c8458ca37",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d7dead3df5b88023f8021de674d63655e9657f20ad31cf202c4a31a757725235",
+  "image_sha256": [],
+  "usage": {
+    "input": 50482,
+    "output": 20635,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20021,
+    "totalTokens": 71117
+  },
+  "outcome": "completed",
+  "output_sha256": "d9f4fda037b0f565ed24dbd9221f0364c3cce5ba3c37c1ace3b9bce76153c826",
+  "completed_at": "2026-12-04T04:52:33.279977+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "The takeaway '求几倍，用乘法。' / 'To find a multiple, multiply.' overgeneralizes the multiplication case and contradicts page 4, where 15÷5=3 finds how many times 5 is in 15. It can teach the false rule that all '倍' questions use multiplication. Replace with the precise two-case rule: '求一个数的几倍是多少，用乘法；求一个数是另一个数的几倍，用除法。' English: 'To find a number taken several times, multiply; to find how many times one number is of another, divide.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English title '15 is what multiple of 5?' is not equivalent to '15是5的几倍'. It asks for an ordinal multiple (the third multiple) rather than the multiplier 3. Replace with '15 is how many times 5?' or 'How many groups of 5 are in 15?' and use 'times' consistently; the deck mixes 'times' and 'multiple'."
+      }
+    ],
+    "evidence": [
+      "zh-CN page 2: 5×3=15; 3 groups of 5 = 5+5+5 = 15. Correct.",
+      "zh-CN page 3: area-grid rows=3, columns=5 gives 15 cells; formula 5×3=15 and caption '3行，每行5格，一共15格' are consistent. Correct.",
+      "zh-CN page 4: 15÷5=3; 15 contains 3 groups of 5, so 15 is 5's 3 times. Correct.",
+      "zh-CN pages 5-6: 4×2=? then 4×2=8; 2 groups of 4 = 4+4=8. The practice answer is on the next page and is not leaked on page 5. Correct.",
+      "en pages 2-3 and 5-6: same calculations and figure_spec as zh-CN; the worked example and practice translations are mathematically equivalent. Page 4 title and page 6 takeaway are the exceptions.",
+      "Both decks: page order cover→explain→example→explain→practice→answer meets student-feed notes requirements; identical figure_spec across languages; no zero-divisor, endpoint, or source-scope issue; content matches the grade-2 '倍的初步认识' scope."
+    ]
+  }
+}
