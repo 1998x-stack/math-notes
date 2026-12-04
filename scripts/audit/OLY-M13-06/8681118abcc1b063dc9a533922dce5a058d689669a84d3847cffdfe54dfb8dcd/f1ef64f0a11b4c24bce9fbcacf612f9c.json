@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M13-06",
+  "fingerprint": "8681118abcc1b063dc9a533922dce5a058d689669a84d3847cffdfe54dfb8dcd",
+  "call_id": "f1ef64f0a11b4c24bce9fbcacf612f9c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "06916fcad808df938efb215761bec963cfd13a450d9ac4d0149e31f6f05fe852",
+  "image_sha256": [],
+  "usage": {
+    "input": 51290,
+    "output": 15901,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15511,
+    "totalTokens": 67191
+  },
+  "outcome": "completed",
+  "output_sha256": "934a311ed407248b075d7116363f9b606c52275edc589c3a9061fdf17bbceb73",
+  "completed_at": "2026-12-04T16:15:44.713617+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "In both languages, the lead states only the difference condition; the sum condition (total 10) appears only inside the equation block, not as a stated given. This weakens the card’s goal of translating two conditions into two equations. Add “甲乙共有10颗糖” / “A and B have 10 sweets in total” to the lead or make the sum block title state that condition explicitly."
+      }
+    ],
+    "evidence": [
+      "Page 2–4 zh-CN/en: from x+y=10 and x−y=2, addition gives 2x=12, so x=6 and y=4; checks 6+4=10 and 6−4=2 pass.",
+      "Page 5–6 zh-CN/en: from x+y=14 and x−y=4, addition gives 2x=18, so x=9 and y=5; checks 9+5=14 and 9−5=4 pass.",
+      "Page 3 addition is algebraically valid: (x+y)+(x−y)=2x and 10+2=12; page 4 substitution x=6 into x+y=10 correctly gives y=4.",
+      "Sentence-by-sentence comparison found the Chinese and English examples, practice conditions, solution steps, and answers mathematically equivalent; no figure, domain, endpoint, or counterexample issue applies.",
+      "Issue evidence: page 2 lead in both languages gives only “甲比乙多2颗” / “A has 2 more than B”; the total 10 is introduced only by the equation block x+y=10, not in the problem narrative."
+    ]
+  }
+}
