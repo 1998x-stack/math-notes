@@ -24,6 +24,8 @@ class VideoTest(unittest.TestCase):
             "title": "Test lesson", "grade": 7, "unit": "Algebra",
         }
         self.patches = [
+            patch.object(engine.runtime, "signature", return_value={"runtime": "test"}),
+            patch.object(engine.runtime, "decode_video"),
             patch.object(core, "ROOT", self.root),
             patch.object(core, "STATE", self.root / "scripts/state/video-v1"),
             patch.object(core, "SKILL", self.root / ".pi/skills/manim-video-production"),
@@ -83,7 +85,7 @@ class VideoTest(unittest.TestCase):
 
         with patch.object(engine, "tool_version", return_value="test-v1"), \
              patch.object(engine, "media_probe", side_effect=fake_probe), \
-             patch.object(engine.subprocess, "run", side_effect=fake_run):
+             patch.object(engine.runtime, "run_process", side_effect=fake_run):
             first = engine.render(self.topic, scene_class="Lesson")
             self.assertEqual(first["state"], "rendered")
             second = engine.render(self.topic, scene_class="Lesson")
@@ -112,7 +114,7 @@ class VideoTest(unittest.TestCase):
              patch.object(engine, "media_probe", return_value={
                  "width": 270, "height": 480, "fps": 15, "duration_seconds": 2.0,
                  "audio_stream_count": 0,
-             }), patch.object(engine.subprocess, "run", side_effect=fake_run):
+             }), patch.object(engine.runtime, "run_process", side_effect=fake_run):
             first = engine.render(self.topic, scene_class="Lesson")
             vid = self.root / first["video"]
             vid.write_bytes(b"tampered")
@@ -130,6 +132,30 @@ class VideoTest(unittest.TestCase):
             (self.root / first["receipt"]).with_name("render.log").write_bytes(b"bad log")
             with self.assertRaises(core.Blocked):
                 core.verify(self.topic)
+
+    def test_unsealed_cache_and_orphan_are_not_missing(self):
+        _, folder = self.draft()
+        path = core.cache_base(self.topic, "zh-CN", "douyin", "preview") / ("a" * 64)
+        path.mkdir(parents=True)
+        (path / "video.mp4").write_bytes(b"unsealed")
+        self.assertEqual(core.status(self.topic)["builds"][0]["status"], "blocked")
+        with self.assertRaises(core.Blocked):
+            core.verify(self.topic)
+        import shutil
+        shutil.rmtree(folder)
+        self.assertEqual(core.status(self.topic)["status"], "blocked")
+
+    def test_scaffold_and_render_share_edition_lock(self):
+        with core.edition_lock(self.topic, "zh-CN", "douyin"):
+            with self.assertRaises(core.Blocked):
+                core.scaffold(self.topic)
+
+    def test_boundary_ancestor_symlink_is_blocked(self):
+        target = self.root / "other"
+        target.mkdir()
+        (self.root / "scripts").symlink_to(target, target_is_directory=True)
+        with self.assertRaises(core.Blocked):
+            core.cache_base(self.topic, "zh-CN", "douyin", "preview")
 
     def test_published_edition_is_write_protected(self):
         _, folder = self.draft()

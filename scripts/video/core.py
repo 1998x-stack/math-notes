@@ -5,7 +5,10 @@ must remain unchanged when a new video Skill or pipeline is introduced.
 """
 from __future__ import annotations
 
+import contextlib
+import fcntl
 import hashlib
+import stat
 import json
 import os
 import re
@@ -68,9 +71,41 @@ def write_json(path: Path, value) -> None:
             f.flush()
             os.fsync(f.fileno())
         os.replace(temp, path)
+        fsync_dir(path.parent)
     finally:
         if os.path.exists(temp):
             os.unlink(temp)
+
+
+def fsync_dir(path: Path) -> None:
+    fd = os.open(path, os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def fsync_file(path: Path) -> None:
+    with path.open("rb") as f:
+        os.fsync(f.fileno())
+
+
+@contextlib.contextmanager
+def edition_lock(topic: dict, language: str, platform: str):
+    require(bool(ID.fullmatch(topic["id"])), "invalid topic")
+    require(language in LANGUAGES and platform in PLATFORMS, "invalid edition")
+    folder = inside(STATE / "locks", STATE)
+    folder.mkdir(parents=True, exist_ok=True)
+    name = f"{topic['id']}-{language}-{platform}.lock"
+    with inside(folder / name, STATE).open("a") as f:
+        try:
+            fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as e:
+            raise Blocked("another process owns this video edition") from e
+        try:
+            yield
+        finally:
+            fcntl.flock(f.fileno(), fcntl.LOCK_UN)
 
 
 def inside(path: Path, boundary: Path = None) -> Path:
@@ -78,6 +113,11 @@ def inside(path: Path, boundary: Path = None) -> Path:
     boundary = boundary or ROOT
     path = Path(path).absolute()
     boundary = Path(boundary).absolute()
+    require(".." not in path.parts and ".." not in boundary.parts, "path traversal")
+    # A symlink above the boundary (e.g. scripts/state) must not escape the
+    # repository merely because STATE itself is not a symlink.
+    for ancestor in (boundary, *boundary.parents):
+        require(not ancestor.is_symlink(), "symlink in boundary ancestry: " + str(ancestor))
     try:
         path.relative_to(boundary)
     except ValueError as e:
@@ -132,15 +172,17 @@ def snapshot(topic: dict) -> dict:
 
 
 def scaffold(topic: dict, language: str = "zh-CN", platform: str = "douyin") -> dict:
-    """Create a new draft atomically. Existing work is never silently reset."""
+    """Create a new draft atomically under the same lock as rendering."""
+    with edition_lock(topic, language, platform):
+        return _scaffold(topic, language, platform)
+
+
+def _scaffold(topic, language, platform):
     folder = video_dir(topic, language, platform)
     expected = snapshot(topic)
     if folder.exists():
         require(folder.is_dir(), "video path is not a directory")
-        missing = [name for name in REQUIRED if not (folder / name).is_file()]
-        require(not missing, "existing video edition incomplete; manual recovery required: " + str(missing))
-        require(read_json(inside(folder / "input.json")) == expected,
-                "existing video input differs from current catalog; inspect/revise, do not recreate")
+        check_edition(topic, language, platform)
         return {"state": "reused", "path": str(folder.relative_to(ROOT))}
     folder.parent.mkdir(parents=True, exist_ok=True)
     temp = Path(tempfile.mkdtemp(prefix=".video-draft-", dir=folder.parent))
@@ -172,6 +214,7 @@ def scaffold(topic: dict, language: str = "zh-CN", platform: str = "douyin") -> 
             (temp / name / ".gitkeep").write_text("", encoding="utf-8")
         require(not folder.exists(), "video edition appeared during scaffold; refusing overwrite")
         os.rename(temp, folder)
+        fsync_dir(folder.parent)
     finally:
         if temp.exists():
             shutil.rmtree(temp)
@@ -187,6 +230,9 @@ def check_edition(topic: dict, language: str, platform: str) -> Path:
     require(read_json(folder / "input.json") == snapshot(topic),
             "catalog/input snapshot changed; explicit source revision required")
     pub = read_json(folder / "publication.json")
+    require(isinstance(pub, dict) and pub.get("schema_version") == 1
+            and pub.get("status") in ("draft", "reviewing", "published"),
+            "invalid publication schema/status")
     require(
         pub.get("topic_id") == topic["id"]
         and pub.get("language") == language and pub.get("platform") == platform,
@@ -202,11 +248,14 @@ def materials(folder: Path) -> dict:
         rel = p.relative_to(folder)
         if rel.parts[0] in EXCLUDED or "__pycache__" in rel.parts:
             continue
-        if rel.as_posix() in ("publication.json", "review.md") or p.name == ".gitkeep":
+        if rel.as_posix() in ("publication.json", "review.md") or p.name == ".gitkeep" or p.suffix == ".pyc":
             continue
         inside(p)
         if p.is_file():
+            require(stat.S_ISREG(p.stat().st_mode), "nonregular source file")
             out[rel.as_posix()] = sha(p)
+        else:
+            require(p.is_dir(), "nonregular source path")
     for required in ("input.json", "math-spec.json", "storyboard.md", "scene.py"):
         require(required in out, "missing video build source: " + required)
     return out
@@ -224,11 +273,20 @@ def skill_hash() -> str:
     return digest(values)
 
 
-def receipt_status(receipt_path: Path, *, current=None) -> dict:
+def runner_hash() -> str:
+    return digest({p.name: sha(p) for p in sorted(Path(__file__).parent.glob("*.py"))})
+
+
+def receipt_status(receipt_path: Path, *, current=None, edition=None) -> dict:
     """Never trust a cached 'done' flag without checking exact bytes."""
     try:
         inside(receipt_path, STATE)
         record = read_json(receipt_path)
+        require(isinstance(record, dict), "invalid receipt object")
+        if edition is not None:
+            topic_id, language, platform, profile = edition
+            require((record.get("topic_id"), record.get("language"), record.get("platform"),
+                     record.get("profile")) == edition, "receipt belongs to another edition/profile")
         video = inside(receipt_path.parent / "video.mp4", STATE)
         require(record.get("schema_version") == 1 and record.get("build_id") == receipt_path.parent.name,
                 "invalid build receipt")
@@ -249,7 +307,9 @@ def receipt_status(receipt_path: Path, *, current=None) -> dict:
                 "missing or mutated render log")
         if record.get("gates", {}).get("media") != "pass":
             return {"status": "blocked", "build_id": record["build_id"], "reason": "media gate not passed"}
-        if current is not None and record.get("materials") != current:
+        if current is not None and (record.get("materials") != current
+                or identity.get("skill_sha256") != skill_hash()
+                or identity.get("runner_sha256") != runner_hash()):
             return {"status": "stale", "build_id": record["build_id"]}
         return {"status": "reusable", "build_id": record["build_id"],
                 "profile": record["profile"], "video": str(video.relative_to(ROOT))}
@@ -265,10 +325,14 @@ def cache_base(topic: dict, language: str, platform: str, profile: str) -> Path:
 
 
 def status(topic: dict, language: str = "zh-CN", platform: str = "douyin") -> dict:
-    folder = video_dir(topic, language, platform)
-    if not folder.exists():
-        return {"topic_id": topic["id"], "edition": f"{language}/{platform}", "status": "missing"}
     try:
+        folder = video_dir(topic, language, platform)
+        if not folder.exists():
+            # An orphaned cache is not a new empty task.
+            orphan = any(cache_base(topic, language, platform, p).exists() for p in PROFILES)
+            return {"topic_id": topic["id"], "edition": f"{language}/{platform}",
+                    "status": "blocked" if orphan else "missing",
+                    **({"reason": "orphaned cache; recover source explicitly"} if orphan else {})}
         folder = check_edition(topic, language, platform)
         pub = read_json(folder / "publication.json")
         src = materials(folder) if (folder / "scene.py").is_file() else None
@@ -276,8 +340,17 @@ def status(topic: dict, language: str = "zh-CN", platform: str = "douyin") -> di
         for profile in PROFILES:
             base = cache_base(topic, language, platform, profile)
             if base.exists():
-                for receipt in sorted(base.glob("*/receipt.json")):
-                    builds.append(receipt_status(receipt, current=src if src is not None else {}))
+                for child in sorted(base.iterdir()):
+                    inside(child, STATE)
+                    if child.name.startswith(".incomplete-"):
+                        builds.append({"status": "interrupted_or_active", "build_id": child.name})
+                        continue
+                    if not child.is_dir() or not re.fullmatch(r"[0-9a-f]{64}", child.name):
+                        builds.append({"status": "blocked", "reason": "unknown cache entry", "build_id": child.name})
+                        continue
+                    builds.append(receipt_status(child / "receipt.json",
+                        current=src if src is not None else {},
+                        edition=(topic["id"], language, platform, profile)))
         return {"topic_id": topic["id"], "edition": f"{language}/{platform}",
                 "status": pub["status"], "has_scene": src is not None, "builds": builds}
     except (Blocked, OSError, ValueError, KeyError, TypeError) as e:
@@ -288,5 +361,6 @@ def status(topic: dict, language: str = "zh-CN", platform: str = "douyin") -> di
 def verify(topic: dict, language: str = "zh-CN", platform: str = "douyin") -> dict:
     result = status(topic, language, platform)
     require(result["status"] not in ("missing", "blocked"), "video edition missing or blocked")
-    require(all(x["status"] != "blocked" for x in result["builds"]), "cached video integrity failure")
+    require(all(x["status"] not in ("blocked", "interrupted_or_active") for x in result["builds"]),
+            "cached video integrity failure or incomplete build")
     return result

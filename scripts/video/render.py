@@ -2,9 +2,7 @@
 from __future__ import annotations
 
 import ast
-import contextlib
 import datetime
-import fcntl
 import json
 import os
 import re
@@ -16,7 +14,7 @@ import uuid
 from fractions import Fraction
 from pathlib import Path
 
-from . import core
+from . import core, runtime
 
 
 def tool_version(command: list[str]) -> str:
@@ -65,24 +63,9 @@ def media_probe(video: Path, profile: dict) -> dict:
             "duration_seconds": duration, "fps": fps,
             "audio_stream_count": sum(x.get("codec_type") == "audio" for x in data.get("streams", []))
         }
-    except (OSError, subprocess.TimeoutExpired, ValueError, ZeroDivisionError, KeyError) as e:
+    except (OSError, subprocess.TimeoutExpired, ValueError, ZeroDivisionError, KeyError, TypeError) as e:
         raise core.Blocked("ffprobe could not verify output") from e
 
-
-@contextlib.contextmanager
-def edition_lock(topic: dict, language: str, platform: str):
-    folder = core.inside(core.STATE / "locks", core.STATE)
-    folder.mkdir(parents=True, exist_ok=True)
-    name = f"{topic['id']}-{language}-{platform}.lock"
-    with core.inside(folder / name, core.STATE).open("a") as f:
-        try:
-            fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError as e:
-            raise core.Blocked("another video renderer owns this edition") from e
-        try:
-            yield
-        finally:
-            fcntl.flock(f.fileno(), fcntl.LOCK_UN)
 
 
 def render(topic: dict, language: str = "zh-CN", platform: str = "douyin",
@@ -90,7 +73,7 @@ def render(topic: dict, language: str = "zh-CN", platform: str = "douyin",
            timeout: int = 1800) -> dict:
     core.require(profile_name in core.PROFILES, "unknown profile")
     core.require(type(timeout) is int and 60 <= timeout <= 14400, "timeout must be 60..14400")
-    with edition_lock(topic, language, platform):
+    with core.edition_lock(topic, language, platform):
         folder = core.check_edition(topic, language, platform)
         pub = core.read_json(folder / "publication.json")
         core.require(pub.get("status") != "published",
@@ -99,8 +82,11 @@ def render(topic: dict, language: str = "zh-CN", platform: str = "douyin",
         sources = core.materials(folder)
         profile = core.PROFILES[profile_name]
         manim_version = tool_version([sys.executable, "-m", "manim", "--version"])
+        environment = runtime.signature()
         identity = {
-            "schema_version": 1, "materials": sources, "skill_sha256": core.skill_hash(),
+            "schema_version": 2, "materials": sources, "skill_sha256": core.skill_hash(),
+            "runner_sha256": core.runner_hash(), "environment": environment,
+            "edition": [topic["id"], language, platform, profile_name],
             "scene_class": scene_class, "profile": profile, "manim_version": manim_version,
             "python_version": f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}",
         }
@@ -110,7 +96,7 @@ def render(topic: dict, language: str = "zh-CN", platform: str = "douyin",
         if dest.exists():
             receipt = dest / "receipt.json"
             core.require(receipt.is_file(), "existing build without receipt; never overwrite")
-            audit = core.receipt_status(receipt, current=sources)
+            audit = core.receipt_status(receipt, current=sources, edition=(topic["id"], language, platform, profile_name))
             core.require(audit.get("status") == "reusable", "existing build is stale/corrupt: " + str(audit))
             record = core.read_json(receipt)
             core.require(record.get("identity") == identity, "cached build identity differs")
@@ -123,18 +109,30 @@ def render(topic: dict, language: str = "zh-CN", platform: str = "douyin",
         temp = core.inside(Path(tempfile.mkdtemp(prefix=".incomplete-", dir=base)), core.STATE)
         try:
             media_dir = temp / "manim"
+            # Render an isolated copy, not a moving checkout. This is not a security
+            # sandbox: only trusted authored scenes are allowed.
+            author = temp / "source"
+            author.mkdir()
+            for name, expected in sources.items():
+                target = core.inside(author / name, temp)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(core.inside(folder / name), target)
+                core.require(core.sha(target) == expected, "source changed during snapshot")
+            config = temp / "render.cfg"
+            config.write_text(runtime.CONFIG, encoding="utf-8")
+            env = runtime.child_env(temp)
             command = [
                 sys.executable, "-m", "manim", "render",
                 "-r", f"{profile['width']},{profile['height']}", "--fps", str(profile["fps"]),
-                "--media_dir", str(media_dir),
+                "--media_dir", str(media_dir), "--config_file", str(config),
+                "--renderer", "cairo", "--format", "mp4", "--disable_caching", "--seed", "42",
                 "--output_file", "lesson",
-                str(folder / "scene.py"), scene_class,
+                str(author / "scene.py"), scene_class,
             ]
             log = temp / "render.log"
             with log.open("wb") as out:
                 try:
-                    run = subprocess.run(command, cwd=folder, stdout=out, stderr=subprocess.STDOUT,
-                                         timeout=timeout, check=False)
+                    run = runtime.run_process(command, cwd=author, env=env, stdout=out, timeout=timeout)
                 except (OSError, subprocess.TimeoutExpired) as e:
                     raise core.Blocked("Manim unavailable, crashed or exceeded timeout") from e
             core.require(run.returncode == 0, "Manim returned nonzero; inspect failure render.log")
@@ -143,13 +141,23 @@ def render(topic: dict, language: str = "zh-CN", platform: str = "douyin",
             movie = core.inside(movies[0], temp)
             core.require(movie.stat().st_size > 0, "empty video output")
             probe = media_probe(movie, profile)
+            runtime.decode_video(movie, timeout=min(timeout, 600))
             core.require(core.materials(folder) == sources,
                          "author input mutated while rendering; output rejected")
-            core.require(core.skill_hash() == identity["skill_sha256"],
-                         "Manim Skill changed while rendering; output rejected")
+            core.require(core.skill_hash() == identity["skill_sha256"]
+                         and core.runner_hash() == identity["runner_sha256"]
+                         and runtime.signature() == environment,
+                         "runtime or Skill changed while rendering; output rejected")
+            core.require(core.check_edition(topic, language, platform) == folder
+                         and core.read_json(folder / "publication.json")["status"] != "published",
+                         "edition changed during render")
             media = temp / "video.mp4"
             shutil.move(str(movie), str(media))
             shutil.rmtree(media_dir)
+            shutil.rmtree(author)
+            shutil.rmtree(temp / "home")
+            core.fsync_file(media)
+            core.fsync_file(log)
             recorded = {
                 "schema_version": 1, "topic_id": topic["id"],
                 "language": language, "platform": platform,
@@ -166,11 +174,12 @@ def render(topic: dict, language: str = "zh-CN", platform: str = "douyin",
             core.write_json(temp / "receipt.json", recorded)
             core.require(not dest.exists(), "build appeared concurrently; refusing replacement")
             os.rename(temp, dest)
+            core.fsync_dir(dest.parent)
             return {"state": "rendered", "build_id": build_id,
                     "receipt": str((dest / "receipt.json").relative_to(core.ROOT)),
                     "video": str((dest / "video.mp4").relative_to(core.ROOT)),
                     "ffprobe": probe}
-        except Exception as e:
+        except BaseException as e:
             # Preserve diagnostic logs, but never declare completion on failure.
             if temp.exists():
                 failure_dir = core.inside(
@@ -182,4 +191,5 @@ def render(topic: dict, language: str = "zh-CN", platform: str = "douyin",
                     "created_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 })
                 os.rename(temp, failure_dir)
+                core.fsync_dir(failure_dir.parent)
             raise
