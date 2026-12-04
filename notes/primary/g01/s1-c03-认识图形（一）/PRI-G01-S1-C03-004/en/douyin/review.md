@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G01-S1-C03-004
 
-Sphere: distinguish 3D solid and circular silhouette; rolling on level surface, not a guarantee of motion.
+Original English sphere label overlaps the leader; shared Skill preset requires separate repair. Preserve exact sphere geometry, clarify outline versus solid and horizontal rolling conditions. Do not claim label fixed.
 
 Edition: en/douyin
 
-- Content SHA-256: 15bd26448ddf072b3ff5c100eca9407345b4532ead72e04a70dd423195a4be84
-- HTML SHA-256: e5ec8a688160ff7fbf04ca07a8b8a004d15051f16a997d0a1ad465a32aa504c3
-- PNG manifest SHA-256: 41b8adbac8b92e4dbcae410334c9571fc302b388e1d27330d781600e15212011
-- Prior review SHA-256: 7c7cd00c0cef1cd826fa8cc161db7b08da4096ecc893226a5dcf20771ff53db0 (historical only; available in Git)
+- Content SHA-256: 5abfa26fdcedb9ae0262a4b80391df5d385c1cabe3c93bf044aaf9d4225c4677
+- HTML SHA-256: 5b9482f85d9554e522c0002fdce2978769deeb0608b9d4d8ad975fbbaf413b32
+- PNG manifest SHA-256: 68035e75c720e5dfb7ac53ac09fa4cb41d233f387440ed2412b2865ea5307142
+- Prior review SHA-256: 55dee13728651ec5e2454c2e38bef0f5d8966e607a37b3806e07e125dee8e646 (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
