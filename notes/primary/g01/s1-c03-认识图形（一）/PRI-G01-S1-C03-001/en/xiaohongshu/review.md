@@ -1,63 +1,14 @@
-# Automated bilingual bundle review (human approval NOT_RUN)
+# Editorial revision: PRI-G01-S1-C03-001
 
-Topic: PRI-G01-S1-C03-001
+A cuboid has 6 flat faces, 3 visible in the chosen projection. Opposite faces have the same shape and size; the net is not a simultaneous view of the solid.
 
-Edition: xhs-en
+Edition: en/xiaohongshu
 
-Fingerprint: 8ff917992735803ec98cee7a64fe8c8a4a471f1ab1616d65951bf3e0bf1359e9
-
-Bilingual bundle hash: a2027122096a783c066ecfcd64a3b0a030ef0eb02aa4a7706a5d4d2d9459865a
-
-## Independent math agent (both languages)
-
-{
-  "verdict": "pass",
-  "checked_languages": [
-    "zh-CN",
-    "en"
-  ],
-  "checked_pages": [
-    1,
-    2,
-    3,
-    4,
-    5
-  ],
-  "issues": [],
-  "evidence": [
-    "zh-CN p2 independently checked: a cuboid has 6 faces; top/bottom, front/back, left/right are exactly 3 opposite pairs; opposite faces are congruent, so '大小相同' is true; no domain or endpoint conditions apply at Grade 1.",
-    "en p2 checked: 'A cuboid has 6 flat faces; opposite faces are the same size' matches the zh-CN claim; 'flat' and 'same size' are true for a cuboid and do not assert a false converse.",
-    "zh-CN p3 checked: the pencil-box example counts 6 faces and pairs top-bottom, front-back, left-right; no adjacent faces are called opposite.",
-    "en p3 checked: 'Top–bottom, front–back, left–right' are exactly the 3 opposite pairs; 'do not touch' is true for opposite faces and is a valid Grade 1 paraphrase of '不直接相邻'.",
-    "zh-CN p4-p5 checked: p4 asks for 3 opposite pairs without naming them; p5 gives all three pairs plus the non-adjacency check, so feedback is immediate and complete.",
-    "en p4-p5 checked: the same question/answer sequence is preserved; 'Your turn: 3 opposite pairs' does not leak the named pairs, and 'Answer: 3 opposite face pairs' supplies the complete answer.",
-    "Bilingual comparison checked card by card: same objects, counts, three pairings, task order and answer location; '配对面'→'pair faces' and '不直接相邻'→'do not touch' preserve the teaching claim for Grade 1.",
-    "Source scope checked: the source's 6 faces and equal opposite faces are covered; the deck does not contradict the parenthetical about rectangular faces, and no exam or board provenance is fabricated.",
-    "Difficulty and sequence checked: concrete real-object counting, one objective per card, 5 cards within the student-feed 4–7 range; no P0 or P1 defects found.",
-    "No figure is used, so there is no diagram geometry to mislabel; the practice relies on a real cuboid box, and the answer page matches the requested 3 pairs."
-  ]
-}
-
-## Visual review (this edition)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: human visual review required"
-  ]
-}
-
-## Cross-edition comparison (first edition reviewer)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: human visual review required"
-  ]
-}
-
-## Limits
-
-Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+- Content SHA-256: 17f1bbcb8dbcf2db15521f018cc7335f30259becc0f9864c572180b213193149
+- HTML SHA-256: dfc5ae3b2c7103281e30ffb7ff4ef487e92f4fc473cc3aeebe306dab9c99506c
+- PNG manifest SHA-256: ea5dce058ac66163d58d2225954ba301e239e1e1e36ae19f0a3a61e4834e8a96
+- Prior review SHA-256: 5d1c3406a2cf4aa6cc3ec02e42b09dc952064dd6e419f75d7129e8487c003e77 (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.
