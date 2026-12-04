@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-032",
+  "fingerprint": "1c3bc994c25680f5dea39e7f2e525bae9e61e5c8caa9e59f3ad37ec8fcef22db",
+  "call_id": "c66b5faccc064369a5750792962ef43c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "c8f377c224b8385f75d6c3779fb6c9a1239d6455c0d8af287df848508fc2559c",
+  "image_sha256": [],
+  "usage": {
+    "input": 52762,
+    "output": 10816,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10003,
+    "totalTokens": 63578
+  },
+  "outcome": "completed",
+  "output_sha256": "e0f5c6ba54b5c8c395c213f859fce3be68006f0ca1fd9d6d64d7c0a02fc38aca",
+  "completed_at": "2026-12-04T17:13:00.591095+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck goal/title promises table↔bar-chart conversion, but neither language displays an actual statistical table: page 2 lists interval counts only in prose and page 4 gives data only in the lead. Add the source/result table or revise the goal/titles."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The bar-chart scene contains only points and filled polygons; there are no category labels on the bars and no explicit y-axis scale labels. The caption lists '合唱、书法、美术' only in prose, so the bars themselves cannot be reliably mapped to categories. Add labels under the bars and y-axis ticks 0,2,4,6 (or use a validated labelled bar-chart figure)."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The bar-chart scene has no category labels at all; the caption only states the scale. The three bars cannot be mapped to skipping, shuttlecock and basketball from the figure. Add category labels and y-axis scale labels."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English lead 'Rope 8, shuttlecock 5, basketball 3' is not equivalent to '跳绳8人，踢毽5人，篮球3人': 'rope' and 'shuttlecock' are objects, and the counts of people are omitted. Use e.g. 'Skipping: 8 people; shuttlecock kicking: 5 people; basketball: 3 people'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English lead 'Football 6, table tennis 4, badminton 2' omits 'people' and can be read as equipment counts. Use 'Football: 6 people; table tennis: 4 people; badminton: 2 people' to match the Chinese."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The worked example on page 4 uses 1 per interval, but the practice requires drawing with 2 per interval and dividing by 2. The example does not model the scale conversion needed for the independent task. Demonstrate a 2-per-interval drawing before practice, or make the practice use 1 per interval."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English title 'One scale, then compare' is weaker than '同一刻度才可直接比'; it loses the necessary condition 'only with the same scale'. Use 'Compare directly only with the same scale' or 'Same scale before comparing'."
+      }
+    ],
+    "evidence": [
+      "Page 2 arithmetic: bars at y=3,2,1 with 2 people per interval give 3×2=6, 2×2=4, 1×2=2; matches the block and answer.",
+      "Page 4 arithmetic: bars at y=8,5,3 with 1 person per interval give 8,5,3; matches the lead.",
+      "Page 5 practice: 6÷2=3, 4÷2=2, 2÷2=1; page 6 answer states 3,2,1 intervals, so the arithmetic is consistent.",
+      "Figure inspection: page 2 and page 4 figure_scene objects are only points and polygons; no category-label or scale-label objects are present.",
+      "Translation comparison: page 4 zh '跳绳8人' vs en 'Rope 8'; page 5 zh '足球6人' vs en 'Football 6'; both English leads drop the 'people' unit.",
+      "Sequencing check: page 4 example uses 1 per interval; page 5 practice changes to 2 per interval without a worked drawing at that scale."
+    ]
+  }
+}
