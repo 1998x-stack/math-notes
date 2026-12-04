@@ -86,7 +86,7 @@ def resume_exhausted(conn,row,current,c,candidate_path=None):
         raise Blocked("missing or unsafe checkpoint")
     before=read(cp)
     if (not isinstance(before,dict) or type(before.get("round")) is not int
-            or before["round"]<=c["repair_rounds"] or before.get("candidate") is not None):
+            or (before["round"]<=c["repair_rounds"] and before.get("stop_reason") not in {"repeated_candidate","stagnant_issues"}) or before.get("candidate") is not None):
         raise Blocked("checkpoint does not show an exhausted repair budget")
     previous=before.get("previous")
     if previous is None and candidate_path is None:

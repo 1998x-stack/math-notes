@@ -83,6 +83,7 @@ def config(path=None):
     if type(c["infra_retries"]) is not int or not 0 <= c["infra_retries"] <= 8: raise ValueError("infra_retries must be 0..8")
     if type(c["max_output_tokens"]) is not int or not 1024 <= c["max_output_tokens"] <= 262144:
         raise ValueError("max_output_tokens must be 1024..262144")
+    if type(c["diagnostic_browser"]) is not bool: raise ValueError("diagnostic_browser must be boolean")
     if c["mode"] not in ("student-feed","classroom","editorial","parent-feed"): raise ValueError("mode")
     if c["visual"] not in ("agent","manual","skip") or c["scale"] not in (1,2): raise ValueError("visual/scale")
     if c["cross_level_stage"] not in ("primary","middle-school","high-school","a-level"): raise ValueError("cross_level_stage")
@@ -128,7 +129,7 @@ def plan(c, topic=None, stage=None):
                   "source_hash":digest(r),"skill_hash":sd,
                   "prerequisites":[{"id":i,"title":byid[i]["title"],"status":r["dependency_status"]} for i in r["prerequisite_ids"]],
                   "runtime":{"model":c["model"],"thinking":c["thinking"],"visual":c["visual"],"scale":c["scale"],
-                             "image":c["image"],"max_output_tokens":c["max_output_tokens"]}}
+                             "image":c["image"],"max_output_tokens":c["max_output_tokens"],"diagnostic_browser":c["diagnostic_browser"]}}
         packet["fingerprint"]=digest(packet)
         result.append(packet)
     if topic and not result: raise ValueError("unknown topic or filter mismatch")
