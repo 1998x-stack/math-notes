@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C06-005",
+  "fingerprint": "e443faf8e2b286be2812cb4f1baf9d2b34dba00a44b633d5b49387ffa8d60301",
+  "call_id": "1312f25b53044782b0404945909b9b8c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "91b628dc76e6e7a2841bb3dfc7ab5b2f0cf85637dff3e19b2951be58c452358a",
+  "image_sha256": [],
+  "usage": {
+    "input": 52187,
+    "output": 23631,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23061,
+    "totalTokens": 75818
+  },
+  "outcome": "completed",
+  "output_sha256": "f71a6628ebd9c69412794b46a7f1dbc269dc66b470d38f29ec3aad39325ed7f0",
+  "completed_at": "2026-12-04T12:17:45.649471+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The diagram includes a circle/point labeled T, but the lead and caption define only S, R, P, and Q. A Grade 4 reader meets an unexplained set. Add 'T: trapezoids' and its separate branch to the page text/caption, or remove T from this page and introduce it on page 3."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The block uses 'T∩P=∅' (repeated on page 7) without defining intersection or the empty set. This formal set notation is beyond the stated Grade 4 primary level. Replace it with words such as '梯形在四边形内，但与平行四边形不重叠' and rely on the diagram, or explicitly teach the symbols before using them."
+      }
+    ],
+    "evidence": [
+      "Page 2 source geometry checked: S center(-3,0) r0.7 is inside R center(-2.6,0) r1.4 because 0.4+0.7≤1.4; R is inside P center(-2,0) r2.5 because 0.6+1.4≤2.5; P is inside Q center(0,0) r5.4 because 2+2.5≤5.4; T center(3,0) r1.8 is inside Q because 3+1.8≤5.4 and disjoint from P because 5>2.5+1.8.",
+      "Page 5: a square with four right angles satisfies the rectangle condition, so 'a square is a special rectangle' is mathematically correct; the side length 5 cm is irrelevant to that check.",
+      "Pages 6–7: the correct most-special-to-most-general order is square ⊂ rectangle ⊂ parallelogram ⊂ quadrilateral; the deck's S⊂R⊂P⊂Q matches this.",
+      "Pages 3 and 7: under the lesson's explicit exclusive trapezoid definition ('only/exactly one pair of parallel sides'), T⊂Q and T∩P=∅ are mathematically consistent; the issue is unexplained notation, not a false relation.",
+      "English and Chinese conditions match on all seven cards: 'exactly one pair of parallel sides' corresponds to '只有一组对边平行'; square/rectangle/parallelogram/quadrilateral and the answer order are equivalent. No P0 mathematical contradiction was found.",
+      "Source-level review only; rendered browser visual audit was not claimed (runtime visual=skip)."
+    ]
+  }
+}
