@@ -1,62 +1,14 @@
-# Automated bilingual bundle review (human approval NOT_RUN)
+# Editorial revision: PRI-G01-S1-C04-002
 
-Topic: PRI-G01-S1-C04-002
+Counting order: later numbers are larger when counting upwards; equal numbers use =; point faces smaller, open side larger.
 
-Edition: xhs-zh-cn
+Edition: zh-CN/xiaohongshu
 
-Fingerprint: f8b90218e582c6df39123226a5103973df8150f080719bff3d294d1888cb3a31
-
-Bilingual bundle hash: 092e79de00771194d0aeeb7893932e04a3ec28b05919c46ad63ae63f444fba99
-
-## Independent math agent (both languages)
-
-{
-  "verdict": "pass",
-  "checked_languages": [
-    "zh-CN",
-    "en"
-  ],
-  "checked_pages": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6
-  ],
-  "issues": [],
-  "evidence": [
-    "Page 1: cover states comparison with >, <, =; no mathematical claim beyond the topic; Chinese and English goals and takeaway match.",
-    "Page 2: chain 10<11<12<13 is true and all values are within 20; the later-counted-is-greater rule is correctly restricted to counting up.",
-    "Page 3: 15<18 is true; the pointed end of < faces 15; Chinese and English explanations are sentence-for-sentence equivalent.",
-    "Page 4: 13=13 is true; equality case is correctly explained as same quantity/value in both languages.",
-    "Page 5: practice asks only 17 vs 14 and 9 vs 12, with no answer shown; both are within 20 and require one-step comparison.",
-    "Page 6: 17>14 and 9<12 are both true; 17 is later than 14 and 9 is earlier than 12; pointed ends face 14 and 9 respectively; answer_to matches q1.",
-    "Translation check: all six cards preserve the same numbers, symbols, answers, practice condition, and pedagogical sequence; English wording conveys the same primary-level meaning as the Chinese.",
-    "Figures: none present in either deck, so no figure geometry or label check applies. No fabricated exam provenance or external data is used; examples are all within the stated 20-number scope and grade-1 difficulty."
-  ]
-}
-
-## Visual review (this edition)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: human visual review required"
-  ]
-}
-
-## Cross-edition comparison (first edition reviewer)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: human visual review required"
-  ]
-}
-
-## Limits
-
-Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+- Content SHA-256: 2bd3e05f1971112b1456f85ccd16ad118c3def25cbb9aa1ac15347ad6637183f
+- HTML SHA-256: ddb802a71ef65583a8bbb64c062119768141a8d4f2ef12f00b18b0e3ce7dffaf
+- PNG manifest SHA-256: 7ca5fac5de9be99c2bad1d8f0607283b54c019a555ca0b381404cac4e478c827
+- Prior review SHA-256: 85796afb09e583444a8adbf98360811e902a4125ef7390c08a1e3fee88ecaf89 (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.
