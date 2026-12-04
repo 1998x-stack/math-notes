@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S2-C05-002",
+  "fingerprint": "d504df6cba2b8518f6435a03f532cff57d6fc6433ad4be1f0b0ee3bd9a48b41f",
+  "call_id": "de4521d07627488f82878a5df5e3edae",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "fe5d9f4a386e5954c1ba2e4e818c38fe66f02ddff00186d77febb7f280158ae7",
+  "image_sha256": [],
+  "usage": {
+    "input": 25865,
+    "output": 17125,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16451,
+    "totalTokens": 42990
+  },
+  "outcome": "completed",
+  "output_sha256": "7dba55b76a071bab3c3cc16b11b8dcc15b3b8072f05861f2397050abba9918fd",
+  "completed_at": "2026-12-04T02:14:32.821432+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English card 2 says 'The ones digit becomes 12'. A digit cannot be 12; this mislabels the place-value operation. Write 'After borrowing, there are 12 ones' or 'the ones part becomes 12' so the prose matches the correct formula 12−7=5."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English card 4 drops the place-value cue from the Chinese prompt: 'Is 3 enough to subtract 8?' should be 'Is the ones digit 3 enough to subtract 8?' Without 'ones', the grade-1 prompt is less precise about which digits to compare."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The recap formula 25+27=52 checks the example 52−27=25, but it follows the exercise 43−18=25. Because both results are 25, learners can misread it as the check for the exercise; the correct check is 25+18=43. Change the recap formula/context to 25+18=43, or explicitly label 25+27=52 as the example check and add the exercise check."
+      }
+    ],
+    "evidence": [
+      "Page 1: cover sets up 52−27 and 'borrow 1 ten as 10 ones'; no calculation is asserted, so no arithmetic error.",
+      "Page 2: 2 < 7, so borrowing is required; 2+10=12 and 12−7=5; correct. English wording 'ones digit becomes 12' is the terminology defect noted.",
+      "Page 3: 52−27=25; 12−7=5; 5−1−2=2; correct.",
+      "Page 4: 43−18=?; 3 < 8, so borrowing is required; no answer is exposed; English prompt omits 'ones' as noted.",
+      "Page 5: 43−18=25; 13−8=5; 4−1−1=2; correct, and it follows the practice card.",
+      "Page 6: 25+27=52 is true for 52−27=25, but 25+18=43 is the check for 43−18=25; the recap uses the former immediately after the latter, creating the noted ambiguity.",
+      "Both zh-CN and en use identical operands, borrowing decisions, place-value steps, answers, and answer ordering; no other translation divergence found.",
+      "No SVG/figure is present, so no diagram-coordinate or label check applies; all numbers stay within two-digit subtraction with borrowing within 100, and no out-of-scope claims are made."
+    ]
+  }
+}

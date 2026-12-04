@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S2-C04-001",
+  "fingerprint": "47033b744932180e60d3d50287d94bc4234fd5f4191b21af5d801fcc89ebba32",
+  "call_id": "8303b9f1896e499f8af00b7eea111b48",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "683e94622931bca475f19bbbf22731dd8593b8f9e323ba70dd167374826fff17",
+  "image_sha256": [],
+  "usage": {
+    "input": 26444,
+    "output": 32629,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 31739,
+    "totalTokens": 59073
+  },
+  "outcome": "completed",
+  "output_sha256": "fdf5984731f0cf28c6c703bf7b8d47f572cc8209a058e741ec9f57f6a7d2a259",
+  "completed_at": "2026-12-04T01:51:19.055675+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 7,
+        "severity": "P0",
+        "message": "The independent-practice prompt already labels every item by material ('1元纸币、5角硬币、1角硬币' / '1-yuan note, 5-jiao coin, 1-jiao coin'), so the '按材质分' / 'sort by material' sub-task is answered by the labels rather than by recognizing note vs coin. The instruction '按材质和单位分' / 'sort by material and unit' also does not explicitly say the two sorts are separate. Correction: use unlabeled note/coin visuals (or remove material sorting from independent practice) and, if both sorts remain, word it as '先按材质分，再按单位分' / 'first sort by material, then separately by unit'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The takeaway '都乘10' / 'multiply by 10' (repeated on pages 7–8) introduces multiplication before Grade 1 has normally learned it. Correction: use repeated-group/place-value wording such as '3元就是3个10角，30角' / '3 yuan is 3 groups of 10 jiao, which is 30 jiao' and '4角就是4个10分，40分' / '4 jiao is 4 groups of 10 fen, which is 40 fen', keeping the numerical answers unchanged."
+      }
+    ],
+    "evidence": [
+      "Page 1: zh cover '认识人民币' and en cover 'Knowing RMB' both identify RMB; no numerical claim beyond the topic.",
+      "Page 2: zh/en classify notes vs coins correctly; examples 1/10-yuan notes and 1/5-jiao coins are valid RMB denominations.",
+      "Page 3: four items are 1-yuan note, 5-yuan note, 1-jiao coin and 5-jiao coin; grouping by material gives notes {1 yuan, 5 yuan} and coins {1 jiao, 5 jiao} in both languages.",
+      "Page 4: denomination sets match the source description: yuan {1,2,5,10,20,50,100}, jiao {1,2,5}, fen {1,2,5}; zh and en lists are equivalent.",
+      "Page 5: 1 yuan = 10 jiao and 1 jiao = 10 fen are correct; the zh and en formulas and prose express the same two equalities.",
+      "Page 6: 3 yuan = 3*10 jiao = 30 jiao; 4 jiao = 4*10 fen = 40 fen; both languages give correct arithmetic, but the 'multiply by 10' wording is a Grade 1 difficulty mismatch.",
+      "Page 7: material grouping of the three practice items would be notes {1 yuan}, coins {5 jiao, 1 jiao}; unit grouping would be yuan {1 yuan}, jiao {5 jiao, 1 jiao}; conversions 6 jiao = 60 fen and 2 yuan = 20 jiao. The mathematics is correct, but the material labels leak that classification and the two-sort instruction is ambiguous.",
+      "Page 8: answer page matches page 7: material groups notes {1 yuan}, coins {5 jiao, 1 jiao}; unit groups yuan {1}, jiao {5,1}; conversions 6 jiao = 60 fen and 2 yuan = 20 jiao; question_id/answer_to 'rmb-primary-1' match in both languages.",
+      "Deck-level: comparing zh and en card by card, all amounts, groups, equalities and answers are mathematically equivalent; no translation-induced arithmetic or classification divergence was found beyond the reported pedagogic issues."
+    ]
+  }
+}

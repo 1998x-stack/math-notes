@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S2-C05-001",
+  "fingerprint": "74ea75b66574b1ea0c4aba034963a53b66eee935490f731607b4f8c7afdeba91",
+  "call_id": "4c5c111dc57047fc85007ca6d640d5b8",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6acc16a680461b582be42d7fcb55fb02b6a9ce6db56b568244305d7ff12e1fe8",
+  "image_sha256": [],
+  "usage": {
+    "input": 25836,
+    "output": 24895,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 24312,
+    "totalTokens": 50731
+  },
+  "outcome": "completed",
+  "output_sha256": "b64b6c94532bb862c07b01f1b23c337d07e64fabdbc8c971a00e3e4321c37635",
+  "completed_at": "2026-12-04T02:03:36.222791+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P0",
+        "message": "English carry condition is mistranslated: 'Carry 1 when the ones make ten' / 'Carry at ten' / 'When ones make ten...' reads as exactly 10, but the deck correctly carries for 8+7=15, 6+8=14, and 7+9=16. Replace with 'when the ones total 10 or more' (or 'reach/pass ten') and use precise place-value wording such as 'write 5 in the ones place; add the carried 1 to the tens column' on pages 1, 2, 4, and 6."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Both decks set the goal and practice as column addition ('竖式' / 'column addition'), but every worked example and answer is a horizontal equation with separate digit-sum blocks; no vertically aligned ones/tens columns or carried-1 placement is shown. Add a vertically aligned worked example and answer, or revise the objective/practice wording to match the horizontal representation. This affects pages 2–6 in both languages."
+      }
+    ],
+    "evidence": [
+      "zh-CN p2: 38+27=65; 8+7=15 (write 5, carry 1), 3+2+1=6. Arithmetic matches.",
+      "zh-CN p3: 46+38=84; 6+8=14 (write 4, carry 1), 4+3+1=8. Arithmetic matches.",
+      "zh-CN p5: 57+29=86; 7+9=16 (write 6, carry 1), 5+2+1=8. Arithmetic matches; p4 '?' does not leak the answer and p5 answer_to='carry-add-q1' matches p4 question_id.",
+      "en p2/p3/p5 use the same correct sums and digit sums; p4/p5 question_id/answer_to match and p4 does not reveal 86.",
+      "en p1/p2/p4/p6: the phrase 'ones make ten' is used for 8+7=15, 6+8=14, and 7+9=16, so the condition must be 'ones total 10 or more', not exactly ten.",
+      "Both languages p2,p3,p4,p5,p6: the stated goal/practice is column addition, but the visible worked examples and answer are horizontal equations plus separate ones/tens blocks; no vertical column alignment or carried-1 placement is shown."
+    ]
+  }
+}
