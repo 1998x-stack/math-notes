@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G03-S2-C03-001",
+  "fingerprint": "125230f92d232a4bbe7ba805ab196cff40d7baaab3051f7a8010b290f37143cf",
+  "call_id": "81176404228e444ab33c6450d2d589c5",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "90af6a0da8557ef44579cdd88827a0fa9bba2492a485617b5c0e86e75ca0562d",
+  "image_sha256": [],
+  "usage": {
+    "input": 54846,
+    "output": 14879,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14148,
+    "totalTokens": 69725
+  },
+  "outcome": "completed",
+  "output_sha256": "8b3b412a7249801997815e4a5c6923654492cbcde2ad739757c3e35fd3530f8a",
+  "completed_at": "2026-12-04T11:13:01.210295+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The example grouped-bar scene has no visible chart title, category labels, or drawn A/B legend: all scene points are label:false, there are no text objects, and the caption only says '纵轴：人数' / 'Vertical axis: people'. The left-to-right mapping (basketball then football) and dark/light legend are only implied by prose, so the figure does not independently model the reading sequence taught on p2/p6. Add a chart title, x-axis category labels, and an explicit A/B legend (or an explicit caption such as '左：篮球，右：足球；深色A组，浅色B组' and its English equivalent)."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The practice lead '跳绳A9、B5；足球A6、B8' / 'Skipping A9, B5; football A6, B8' states every bar value, so the student can answer by subtracting the prose numbers without reading the grouped bar chart or legend; this does not assess the stated goal. Remove the numeric values from the lead, keep only category/group identification, and require reading the chart (with visible labels/legend/caption)."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The conclusion '所以跳绳最大' / 'so skipping is largest' is ambiguous: it can be read as the activity/count being largest rather than the difference. Change to '跳绳两组相差最大' and 'skipping has the largest difference' (or equivalent)."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Bilingual recap mismatch: Chinese says '看标题、图例、横轴和单位' but English says 'Check the title, key, axes and unit.' The Chinese omits the vertical axis, although the人数 scale is read there. Change Chinese to '看标题、图例、横轴、纵轴和单位' (or '坐标轴和单位') and align the English wording."
+      }
+    ],
+    "evidence": [
+      "p3: Basketball A=8, B=6 gives |8−6|=2; football A=5, B=7 gives |5−7|=2; the scene coordinates y=8,6,5,7 match those values, so the example arithmetic is correct.",
+      "p4: Skipping A=9, B=5 gives 9−5=4; football A=6, B=8 gives 8−6=2; the scene coordinates y=9,5,6,8 match, and p5's formula 9−5=4 and text 8−6=2 are correct.",
+      "p3–p4: scene objects use only points/polygons with label:false and no text objects; captions are only '纵轴：人数' / 'Vertical axis: people', so category and legend mappings are not visibly encoded.",
+      "p6: Chinese '横轴' vs English 'axes' is a concrete translation/coverage difference; the Chinese checklist omits the vertical scale axis.",
+      "p1–p6: Independently re-solved the two data sets; no P0 arithmetic error found. The answer to q1 is skipping, 4 people, versus football, 2 people."
+    ]
+  }
+}
