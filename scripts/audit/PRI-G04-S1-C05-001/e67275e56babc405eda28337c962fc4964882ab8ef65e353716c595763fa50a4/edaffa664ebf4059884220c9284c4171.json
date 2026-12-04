@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C05-001",
+  "fingerprint": "e67275e56babc405eda28337c962fc4964882ab8ef65e353716c595763fa50a4",
+  "call_id": "edaffa664ebf4059884220c9284c4171",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "30a373622115e48767018af76df8224eda116ea965c21e4fbe86b5df338a89ab",
+  "image_sha256": [],
+  "usage": {
+    "input": 51248,
+    "output": 19932,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19417,
+    "totalTokens": 71180
+  },
+  "outcome": "completed",
+  "output_sha256": "2a5a54340d3bb20af792b9c214733453f21e5ccd317c2310766b160182a69afd",
+  "completed_at": "2026-12-04T12:07:59.858935+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English terminology is inconsistent with the Chinese key terms: the title/cover use 'Segments' instead of 'Line segments', and pages 1, 3, 4 use 'ends' instead of the taught term 'endpoints' (e.g., 'Count ends', 'Ends and extension', 'count the ends'). The p.1 takeaway 'Ends name it; extension decides measuring' is also ambiguous. Use 'Line segments, rays and lines' and 'endpoints' consistently; rewrite the takeaway as 'The number of endpoints determines the name; extension determines whether it can be measured.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Page 4 uses option labels A/B/C while point C is also the endpoint in 'from C through D'; the answer 'C is segment GH' is therefore ambiguous between choice C and point C. Replace the option labels with 1/2/3 or ①②③, or rename the points so no point letter duplicates an option label."
+      }
+    ],
+    "evidence": [
+      "Page 2: segment AB connects (1,5)-(4,5); ray R1 is y=3 on x in [1,10] from C(1,3) rightwards; line L1 is y=1 on x in [0,10] through F(2,1), G(7,1); geometry and caption match.",
+      "Page 4: classifications are correct: ray CD has endpoint C and passes through D; line EF has no endpoints; segment GH has two endpoints and length 5 cm; the defect is notation, not the mathematics.",
+      "Page 5 practice: ray PQ has endpoint P; line PQ has no endpoints; segment PQ has two endpoints and length 3 cm; no answer is shown on the practice page.",
+      "Page 6: answer matches page 5 exactly: ray PQ, line PQ, segment PQ with 3 cm.",
+      "Page 7: recap correctly states segment 2 endpoints/measurable; ray 1 endpoint/infinite; line 0 endpoints/infinite; both ray and line cannot be measured end-to-end.",
+      "Chinese and English agree on all classifications, lengths, and endpoint counts; no incorrect mathematical claim found."
+    ]
+  }
+}
