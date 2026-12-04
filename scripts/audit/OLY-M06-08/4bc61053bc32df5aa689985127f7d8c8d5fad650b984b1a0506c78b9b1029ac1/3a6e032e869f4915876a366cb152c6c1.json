@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M06-08",
+  "fingerprint": "4bc61053bc32df5aa689985127f7d8c8d5fad650b984b1a0506c78b9b1029ac1",
+  "call_id": "3a6e032e869f4915876a366cb152c6c1",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "706ae5247463fb9f7cb98dbccb24acdf46563a3f38fbd88fb14bf4a1092f7aac",
+  "image_sha256": [],
+  "usage": {
+    "input": 50555,
+    "output": 11958,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11365,
+    "totalTokens": 62513
+  },
+  "outcome": "completed",
+  "output_sha256": "01cd37220882753e2ecbdcb19bc87563b365ab6a5c3e0028aad44f824a23f9cd",
+  "completed_at": "2026-12-04T15:10:08.278376+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example jumps to 8÷8=1 h and 4÷2=2 h without stating the given distances and speeds, and the title 'three parts' does not make clear that the third part is a 1 h stop. Add a complete bilingual statement, e.g. first 8 km at 8 km/h, then 4 km at 2 km/h, with a 1 h stop, before the calculations."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The practice answer is 3 km/h, identical to the worked example's 3 km/h, so a learner can copy the previous result without computing. Change one condition and update page 5, e.g. second speed to 3 km/h gives 15÷(1+2+1)=3.75 km/h, or stop to 2 h gives 15÷(1+3+2)=2.5 km/h."
+      }
+    ],
+    "evidence": [
+      "Page 2: v_avg = s_total / t_total with t_total > 0 is correct for average speed over the whole journey; stops are included in total time.",
+      "Page 3: for the implied data, 8÷8=1 h, 4÷2=2 h, plus 1 h stop = 4 h; total distance 8+4=12 km; 12÷4=3 km/h. The arithmetic is correct, but the givens are not explicitly stated.",
+      "Page 4: 9÷9=1 h, 6÷2=3 h, plus 1 h stop = 5 h; total distance 9+6=15 km; 15÷5=3 km/h. The arithmetic is correct, but the final answer duplicates the example.",
+      "Page 5: the answer matches the page-4 calculation and immediately follows the practice; question_id=q1 and answer_to=q1 are correctly linked.",
+      "Page 6: the recap correctly states average speed = total distance ÷ total time and that stops count; consistent with pages 2–5.",
+      "Bilingual comparison: zh-CN and en preserve the same formula structure, segment values, calculations, q1/answer_to linkage, and equivalent instructional prose; no untranslated Chinese instructional text appears in the English deck.",
+      "Terminology check: Chinese 平均速度 is used in the primary-school scalar sense of average speed, matching the topic formula average speed = total distance / total time and the English average speed.",
+      "Source scope: no real exam provenance is claimed; the examples are original and consistent with the editorial olympiad outline."
+    ]
+  }
+}
