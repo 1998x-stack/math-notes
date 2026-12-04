@@ -20,3 +20,14 @@ Read both Xiaohongshu HTML editions for six latest topics; read Chinese Xiaohong
 - G02-S2-C05-003: conversions correct; include reverse conversion and unit comparison.
 
 Not yet reviewed: 31 remaining topics; remaining platform editions, screenshots, independent math review and local queue reconciliation. Candidate changes are not evidence of successful rendering until the scoped workflow completes and manifests are read back. No publication approval asserted.
+
+## Candidate validation after main synchronization (2026-12-04)
+
+- Base synchronized with main at `aae3e268af6ddef27fb16d27b7a66f8605e067a3`. Repaired an invalid cover-block edit, several Chinese/English numeric parity differences, and an overflowing English geometry visual.
+- Six-topic preflight now checks schema and bilingual structure for all planned editions *before* any rendering.
+- [Primary HTML teaching pass run 47343754399](https://github.com/1998x-stack/math-notes/actions/runs/47343754399): **success**. Rendered all six zh-CN/en × Xiaohongshu/Douyin/WeChat editions (36 editions, 252 PNG cards); the generator checked per-edition manifest status, page counts, filenames and SHA-256 checksums before applying. Catalog, schema, unit, browser and edition matrix validation also completed.
+- Read back all 12 Xiaohongshu manifest files at candidate SHA `68b51e9459014953bfa56dc8b535a2b550fd3dae`: 12/12 PASS, no page-level errors. Card counts per language/platform are 6, 8, 8, 7, 7, 6 respectively.
+- Independent arithmetic and rule spot-checks: 400×3=1200, 249×4=996, 486×3=1458, 52÷4=13, 42÷4=10 remainder 2, 128÷4=32, 408÷4=102, and 1900/2000/2023 leap-year classification.
+- Visual spot-inspection of ten actual generated PNG cards (seven Chinese and three English: regrouping, column multiplication, long division, year cases, zero quotient, translation and rotation) found no visibly clipped text or broken diagrams. This is **not** a review of every PNG.
+- Residual non-blocking warnings: large inter-section gap on cover cards, and some spacing warnings on the geometry visual cards. Keep as a layout polish follow-up.
+- The six topics remain `reviewing`, with `math: pending` and `visual: pending` in `publication.json`. No independent human sign-off, full 252-image visual approval, or public publication approval is claimed. This PR merges reviewed *candidate assets*, not a release-state change.
