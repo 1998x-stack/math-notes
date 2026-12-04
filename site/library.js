@@ -37,7 +37,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     let found=0;for(const deck of decks){const ok=deck.dataset.language===l&&deck.dataset.platform===p;deck.hidden=!ok;if(ok)found++;}
     empty.hidden=found>0;
     for(const slot of picker.querySelectorAll("[data-slot-language]"))slot.classList.toggle("selected",slot.dataset.slotLanguage===l&&slot.dataset.slotPlatform===p);
-    picker.querySelector("[data-variant-status]").textContent=labels[l]+" · "+labels[p]+"："+(found?"已发布，可浏览和下载":"尚未发布");
+    picker.querySelector("[data-variant-status]").textContent=labels[l]+" · "+labels[p]+"："+(found?"已发布，可浏览和下载（审核状态见下方）":"尚未发布");
     if(updateUrl){const u=new URL(location.href);u.searchParams.set("language",l);u.searchParams.set("platform",p);history.replaceState(null,"",u);}
   }
   picker.addEventListener("change",()=>select(true));select(false);

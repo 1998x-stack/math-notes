@@ -29,7 +29,7 @@
 - **学段 → 年级 → 专题 → 知识点**：教材纵向路线；**领域 → 年级 → 专题 → 知识点**：交叉筛选独立页面，仅显示当前领域的年级知识点。
 - **知识点页面**：原始描述、公式、关联词、前置和后继关系、来源版本、独立的已审核笔记版本。未知关系显示未建立，不假设没有先修知识。
 - **笔记下载**：每张 PNG 单独下载；所有 PNG 的预构建 ZIP；可阅读的 Skill HTML。无成品不展示下载链接。
-- **建设仪表盘**：实时构建时从清单统计知识点、正式发布覆盖率、变体、PNG、草稿/审核中、各学段/年级/领域和依赖覆盖。示例独立统计；无访问量、用户画像或虚构下载数。
+- **建设仪表盘**：实时构建时从清单统计知识点、线上可用覆盖率、变体、PNG、草稿/审核中、各学段/年级/领域和依赖覆盖。示例独立统计；无访问量、用户画像或虚构下载数。
 
 所有页面是静态 HTML、原生 CSS/JS，无服务器、数据库或外部 CDN 依赖。项目子路径可用，响应式布局，键盘导航，HTML 直接链接。
 
@@ -134,7 +134,7 @@ python -m unittest discover -s tests -v
 
 如尚未安装 Skill 导出依赖：`pip install -r .pi/skills/math-note-design/requirements.txt`，再安装 Chromium。Skill 源自 [math-notes-design-skill 上游 v4.0.0](https://github.com/1998x-stack/math-notes-design-skill/tree/v4.0.0)，固定来源 commit `5aa198bfee63280cacee58fe7d8bfc16335d9d44`，本仓库将双镜像同步扩展到 v4.1.0，增加中性微信页脚，不修改原有示例作品。
 
-出版清单：[publication schema](schemas/publication.schema.json)。状态 draft → reviewing → published；发布要求数学与视觉复核均 pass、审核证据文件、真实 HTML、内容 JSON、PASS 的 Skill manifest、PNG 顺序/尺寸/SHA256 全部一致。构建自动生成 ZIP（不提交重复图片 ZIP），只复制发布版本和显式示例。源 Skill 的 PASS 仅代表已有自动布局检查，不等于独立数学审核。真实发布后才计入仪表盘。
+出版清单：[publication schema](schemas/publication.schema.json)。编辑审核状态 draft → reviewing → published 与网站上线独立。任何版本只要有完整 content.json、note.html、PNG manifest，且通过平台语言、PASS manifest、PNG 顺序/尺寸/SHA256 校验，就在 main 的 Pages 构建中自动提供 HTML、PNG 与 ZIP；缺少成品的槽位不发布。标为 published 的编辑审核记录仍必须满足原有数学与视觉 pass、审核证据及日期约束。自动上线不改写源清单或审核证据，未审核成品明确标注。仪表盘区分线上可用与编辑审核通过数量，部署后核验真实 HTTP 路径。
 
 ## 6. GitHub Pages 与质量门禁
 
