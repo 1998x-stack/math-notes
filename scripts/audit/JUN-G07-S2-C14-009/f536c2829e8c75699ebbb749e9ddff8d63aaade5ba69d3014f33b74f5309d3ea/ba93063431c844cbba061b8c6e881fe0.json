@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S2-C14-009",
+  "fingerprint": "f536c2829e8c75699ebbb749e9ddff8d63aaade5ba69d3014f33b74f5309d3ea",
+  "call_id": "ba93063431c844cbba061b8c6e881fe0",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a75389bb8698c34d9b50a1d25e2af5cb8e6b2e36b93ab6127c23f36bcbac9b16",
+  "image_sha256": [],
+  "usage": {
+    "input": 51066,
+    "output": 19269,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18448,
+    "totalTokens": 70335
+  },
+  "outcome": "completed",
+  "output_sha256": "87b2ee2a147f1bc1b82627590c9360f4eb0232404fc7ea16a8fc051a92663069",
+  "completed_at": "2026-12-04T19:11:27.723201+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P0",
+        "message": "English cover lead says 'three-line symmetry'. This is not equivalent to 三线合一 and can be read as saying an isosceles triangle has three symmetry axes; in general it has one symmetry axis, the perpendicular bisector of the base. Replace with a precise statement such as 'the median, altitude and vertex-angle bisector from the apex coincide'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English goal block says 'Label equal sides, angles and key lines', omitting the equality of the angles. The Chinese says '等边、等角和关键线'. Change to 'Label equal sides, equal angles and key lines'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The displayed implication 'BD=DC ⇒ AD⊥BC and ∠BAD=∠CAD' omits the premise AB=AC (and D∈BC); it is false for a general triangle. State the full condition and specify that the altitude/bisector is from A: in isosceles △ABC with AB=AC, if D is the midpoint of BC, then AD is also the altitude and vertex-angle bisector; conversely, if AD is the altitude or vertex-angle bisector, then D is the midpoint."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The takeaway 'Mark the known base angle as two equal angles' (and the terse Chinese '把已知底角先标成两个相等角') is ambiguous and can suggest splitting the known angle. The intended instruction is to use AB=AC to mark the other base angle ∠C equal to the known ∠B. Rewrite both languages precisely."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The catalog description lists the axis-symmetry property (the perpendicular bisector of the base is the symmetry axis), but the deck only covers equal angles and the three-line coincidence. Either add a concise statement/card that AD is the perpendicular bisector of BC and the symmetry axis, or explicitly narrow the title/goal to angle properties."
+      }
+    ],
+    "evidence": [
+      "Page 2: AB=AC implies the angles opposite those sides are equal, so ∠B=∠C; this is correct for a nondegenerate triangle.",
+      "Page 3: With AB=AC and D the midpoint of BC, SSS gives △ABD≅△ACD; hence ∠ADB=∠ADC=90° and ∠BAD=∠CAD. The reverse also follows when AD is the altitude or vertex-angle bisector. The page context supplies AB=AC, but the displayed implication should not omit it.",
+      "Page 4: 40° + 2×70° = 180°, so the base angles are 70° when the vertex angle is 40°; the formula and answer are correct.",
+      "Pages 5–6: AB=AC gives ∠C=∠B=65°; then ∠A=180°−65°−65°=50°. The answer page follows the practice page, question_id/answer_to match, and the sum checks to 180°.",
+      "Page 1 English: 'three-line symmetry' is not a standard or correct English statement of 三线合一; a general isosceles triangle has one axis of symmetry, not three.",
+      "Page 5 English: the takeaway is not mathematically equivalent to the intended instruction to mark the other base angle equal to the known one.",
+      "Difficulty: the worked example gives the vertex angle and the practice gives a base angle, a suitable near-transfer for Grade 7; no advanced congruence proof is required, though the three-line card uses SSS implicitly.",
+      "No figures are used, so there are no diagram-label or geometry-alignment checks to perform; the geometry is expressed verbally and symbolically."
+    ]
+  }
+}
