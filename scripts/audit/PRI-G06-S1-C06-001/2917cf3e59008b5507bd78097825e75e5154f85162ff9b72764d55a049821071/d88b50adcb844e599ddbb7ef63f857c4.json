@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G06-S1-C06-001",
+  "fingerprint": "2917cf3e59008b5507bd78097825e75e5154f85162ff9b72764d55a049821071",
+  "call_id": "d88b50adcb844e599ddbb7ef63f857c4",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "aa6b20e93e2d521e440044c4b5a1c93d9a68623292af98a109f5e97d6e247a2c",
+  "image_sha256": [],
+  "usage": {
+    "input": 50818,
+    "output": 16196,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15574,
+    "totalTokens": 67014
+  },
+  "outcome": "completed",
+  "output_sha256": "0fe9bbfa550cd4022e3c842058dfbeb0f5bc950e9282563d6f131d4c7cf0dab8",
+  "completed_at": "2026-12-04T13:51:03.087937+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Both language decks list a five-step method but the worked example jumps from 3x+3=4x−2 directly to x=5 under “求解/Solve”. It does not model moving terms, collecting like terms, or dividing by the coefficient, and it omits the LCM 6 multiplication when clearing denominators. Add explicit intermediate lines and step labels in both languages."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The independent practice 3(x−1)=2x+4 has no fractional coefficients, while the stated goal and worked example are about solving equations with fractions. It therefore does not assess the “clear denominators” skill and is a downward difficulty shift. Replace it with a fractional equation or revise the stated goal; apply to both languages."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The feedback for 3(x−1)=2x+4 gives only 3x−3=2x+4 ⇒ x=7, omitting the move/collect step 3x−2x=4+3 even though the practice asks students to show each step. Show the intermediate line and sign change in both languages."
+      }
+    ],
+    "evidence": [
+      "Page 3: independently solved (x+1)/2=(2x−1)/3. Multiplying by 6 gives 3(x+1)=2(2x−1), then 3x+3=4x−2, hence x=5. Substitution gives LHS=(5+1)/2=3 and RHS=(2·5−1)/3=3. The value is correct; the defect is omitted intermediate teaching steps.",
+      "Pages 4–5: independently solved 3(x−1)=2x+4. Expanding gives 3x−3=2x+4, moving terms gives 3x−2x=4+3, hence x=7. Substitution gives LHS=3(7−1)=18 and RHS=2·7+4=18. The answer is correct; the practice lacks fractions and the feedback omits the move/collect step.",
+      "Page 2: the five-step order (clear denominators, remove brackets, move terms, collect like terms, make coefficient 1) is mathematically valid for these linear equations with constant denominators; no domain exclusions arise in the displayed equations.",
+      "Translation comparison: the two languages use identical MathML for the example and practice equations and corresponding prose. The same pedagogical omissions occur in both decks, so the issue is not a translation-only defect.",
+      "Source scope: the topic description includes fraction coefficients and multi-layer brackets. The deck’s example covers a fractional equation, but the practice covers only a single bracket and no fraction, and neither example demonstrates multi-layer brackets."
+    ]
+  }
+}
