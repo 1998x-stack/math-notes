@@ -114,6 +114,10 @@ def render(topic: dict, language: str = "zh-CN", platform: str = "douyin",
             core.require(audit.get("status") == "reusable", "existing build is stale/corrupt: " + str(audit))
             record = core.read_json(receipt)
             core.require(record.get("identity") == identity, "cached build identity differs")
+            # A forged receipt/hash cannot substitute for a real media probe on reuse.
+            real_probe = media_probe(dest / "video.mp4", profile)
+            core.require(real_probe == record.get("ffprobe"),
+                         "cached video probe differs from sealed receipt")
             return {"state": "reused", "build_id": build_id, "receipt": str(receipt.relative_to(core.ROOT))}
         base.mkdir(parents=True, exist_ok=True)
         temp = core.inside(Path(tempfile.mkdtemp(prefix=".incomplete-", dir=base)), core.STATE)
@@ -141,6 +145,8 @@ def render(topic: dict, language: str = "zh-CN", platform: str = "douyin",
             probe = media_probe(movie, profile)
             core.require(core.materials(folder) == sources,
                          "author input mutated while rendering; output rejected")
+            core.require(core.skill_hash() == identity["skill_sha256"],
+                         "Manim Skill changed while rendering; output rejected")
             media = temp / "video.mp4"
             shutil.move(str(movie), str(media))
             shutil.rmtree(media_dir)
