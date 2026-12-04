@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S1-C09-004",
+  "fingerprint": "d0cf8d2353687f855546293b1e77e3ae140d4c1b77bd87b0d64cf53d57af399a",
+  "call_id": "82e7d218736b4dc0a8902088f06cc9b9",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3366bbd52a15f35e727bfc0f8fda9760cbd30fe93d83e7624d531d105b5e6410",
+  "image_sha256": [],
+  "usage": {
+    "input": 53291,
+    "output": 19561,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18645,
+    "totalTokens": 72852
+  },
+  "outcome": "completed",
+  "output_sha256": "3b630c01a51ffc50e6d6b091cbf0db4e53b44003791509168d22565156c68fd3",
+  "completed_at": "2026-12-04T18:28:38.565306+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "Card 2 states a^m÷a^n=a^{m−n} with only m,n positive integers and a≠0. In the deck's positive-integer exponent scope, m≤n produces a^0 or a negative exponent, neither defined here. Add m>n, or explicitly define a^0 and a^{-k} and revise the condition before presenting the general division law."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English card 2 title 'Multiply and divide powers' omits 'same base' from '同底数幂的乘除'. Use 'Multiply and divide powers with the same base' so the heading preserves the condition students must check."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Card 3 presents (a^m)^n=a^{mn} and (ab)^n=a^n b^n without restating that m,n are positive integers (and n positive for the product law). Add the exponent condition or a clear deck-level condition."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English terminology is nonstandard/ambiguous: 'Powers of powers and products' and 'Product power' for 幂的乘方/积的乘方. Use 'Power of a power' and 'Power of a product'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Card 4 takeaway '每一步只改变指数，底数 x 不变' / 'Only exponents change; base x stays' contradicts the displayed step (2x^2)^3=2^3·(x^2)^3=8x^6, where coefficient 2 becomes 8. Replace with wording that both coefficient and variable factor are raised to the power; here 2^3=8 and x^2→x^6."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English practice heading 'Practice: simplify' omits '并写条件' from the Chinese title. Add 'and state the condition' (or 'and keep the nonzero condition') so the bilingual task matches the Chinese and the deck goal; since a≠0 is already displayed, phrase it as explaining why a≠0 if that is the intended task."
+      }
+    ],
+    "evidence": [
+      "Re-solved cards 4–6: (2x^2)^3=8x^6; 8x^6·x^5=8x^{11}; 8x^{11}/x^2=8x^9 with x≠0. The final answer 8x^9 is correct.",
+      "Re-solved cards 7–8: (3a^2)^2=9a^4; 9a^4·a^5=9a^9; 9a^9/a^3=9a^6 with a≠0. The answer 9a^6 and the exponent arithmetic 2×2+5−3=6 are correct.",
+      "Checked card 2 division law edge cases: m=1,n=2 gives a/a^2=a^{−1}; m=n=1 gives a/a=a^0. Neither negative nor zero exponents are introduced in the deck, confirming the missing m>n condition.",
+      "Compared bilingual formulas: all displayed MathML expressions are identical across zh-CN and en. The main bilingual mismatches are heading wording on cards 2, 3 and 7, plus the card 4 takeaway in both languages.",
+      "Checked source scope: the topic is grade 7 source row 4, with no exam-provenance claim. No figures are present, so no figure geometry or answer-leakage check was applicable."
+    ]
+  }
+}
