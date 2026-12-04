@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G06-S1-C07-001",
+  "fingerprint": "cfbf910d6fc70b978a1d2f20926db40a660a37b2beab7cb5f09d499c10f4583a",
+  "call_id": "8211ba3365f84b87a4c2e18597f6806d",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "17dc3ed257beaf0313cf298d4cfdab720999fc85807ef3d71102428d0da4c8ab",
+  "image_sha256": [],
+  "usage": {
+    "input": 50740,
+    "output": 21090,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20240,
+    "totalTokens": 71830
+  },
+  "outcome": "completed",
+  "output_sha256": "84b2edd4602e47d9bf299ec5271a709cb4bc50e4b29087e9fccd47ef48dfea96",
+  "completed_at": "2026-12-04T13:58:56.009658+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "Both zh-CN and en card 3 say to copy CD from B, but B is the original endpoint of AB, not the newly constructed point on the ray. The step is undefined and cannot produce EF=AB+CD as written. Name the intermediate point, e.g. draw ray EX, copy AB to P so EP=AB, then copy CD from P to F so PF=CD; then EF=5 cm."
+      },
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "The general difference rule 'reverse subtracts' omits the necessary condition AB>CD for a non-degenerate segment. If CD>AB, AB−CD is negative and cannot be constructed as a segment length; if equal, the result is a point. State the condition or restrict subtraction to removing a shorter segment from a longer one in both languages."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The goal promises constructing a half (AB/2), but card 4 only says '平分为半'/'bisect for a half' and gives no compass-straightedge method, worked example, or practice for the midpoint/perpendicular bisector. Add the construction or narrow the goal; students cannot explain the steps for '分' as promised."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Card 2 sets the compass to AB and says '在射线上截取'/'mark the ray', but does not state to place the compass point at the ray endpoint C and mark D. English 'mark the ray' is not a construction instruction. Specify: set compass to AB, place point at C, draw an arc on the ray to mark D, so CD=AB."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Segments: Sum & Times' and lead 'sums and multiples' omit equality, differences and halves that the Chinese cover and the deck goal include. Align the English title/lead with the full scope, or explicitly state the subset, so the cover is pedagogically equivalent."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English lead says 'doubled or halved' while the Chinese says '乘倍、平分' and the block says 'Repeat to multiply'. 'Doubled' narrows the general multiple operation to 2×; use 'multiplied/repeated' or align the Chinese to the specific double if that is intended."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "For EF=2AB−CD, the practice says 'cut off CD' and the answer says 'remove 1 cm' without stating the cut must be from the far endpoint of the 2AB segment back toward E. With 2AB=8 and CD=1, cutting from E would leave a different segment, not EF=7. Specify the direction and label the intermediate/final points in both languages."
+      }
+    ],
+    "evidence": [
+      "Card 3: AB=3 cm and CD=2 cm gives EF=5 cm; arithmetic is correct, but the construction step 'from B' is undefined because B is the original endpoint.",
+      "Card 5/6: 2×4−1=7 cm; 2AB=8>CD=1, so the numerical practice and answer are valid.",
+      "Card 4: AB−CD requires AB>CD for a positive segment length; the deck states the rule without that condition.",
+      "Card 2: CD=AB construction requires placing the compass point at C and marking D; this is not stated.",
+      "No figures are supplied, so construction geometry was checked from the text only.",
+      "English cover title/lead and Chinese cover differ in scope; English card 4 also says 'doubled' where the Chinese says '乘倍'.",
+      "The goal promises half construction, but no half method or half practice appears."
+    ]
+  }
+}
