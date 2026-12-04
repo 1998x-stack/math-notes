@@ -1,0 +1,119 @@
+{
+  "title": "方格最短路径",
+  "series": "小学奥数 · 方格计数",
+  "theme": "matcha",
+  "mode": "student-feed",
+  "platform": "wechat",
+  "stage": "primary",
+  "language": "zh-CN",
+  "content_type": "notes",
+  "goal": "在无障碍或有障碍的方格中，按向右、向上递推数最短路线。",
+  "cards": [
+    {
+      "title": "方格最短路径",
+      "layout": "cover",
+      "purpose": "hook",
+      "eyebrow": "小学奥数 · 中高年级",
+      "lead": "只向右或向上，数清最短路线。",
+      "blocks": [
+        {
+          "title": "核心动作",
+          "text": "看左、下两个格点，相加。"
+        }
+      ],
+      "cue": "先看走法",
+      "takeaway": "只向右或向上，路线才最短。"
+    },
+    {
+      "title": "每个格点的路数",
+      "layout": "concept",
+      "purpose": "explain",
+      "lead": "先看左边和下边的相邻格点。",
+      "blocks": [
+        {
+          "title": "递推式",
+          "math": "<math display=\"block\"><mi>f</mi><mo>(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo>)</mo><mo>=</mo><mi>f</mi><mo>(</mo><mi>i</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>j</mi><mo>)</mo><mo>+</mo><mi>f</mi><mo>(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo>−</mo><mn>1</mn><mo>)</mo></math>"
+        },
+        {
+          "title": "起点与越界",
+          "text": "f(0,0)=1；下标为负的项记0。"
+        }
+      ],
+      "cue": "先记规则",
+      "takeaway": "除起点外，每个格点=左+下。"
+    },
+    {
+      "title": "向右2步、向上2步的示范",
+      "layout": "derivation",
+      "purpose": "example",
+      "lead": "从左下到右上，只向右或向上。",
+      "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>6</mn></math>",
+      "blocks": [
+        {
+          "title": "逐行填",
+          "text": "底行1,1,1；第二行1,2,3；顶行1,3,6。"
+        },
+        {
+          "title": "终点",
+          "text": "右上角格点得到6条路线。"
+        }
+      ],
+      "cue": "跟着填",
+      "takeaway": "先填边界，再逐格点相加。"
+    },
+    {
+      "title": "障碍格点写0再相加",
+      "layout": "concept",
+      "purpose": "example",
+      "lead": "仍只向右或向上；向左/下绕行不算。",
+      "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>2</mn></math>",
+      "blocks": [
+        {
+          "title": "设障碍",
+          "text": "设(1,1)为障碍，记f(1,1)=0。"
+        },
+        {
+          "title": "重算到(2,2)",
+          "text": "底行1,1,1；中行1,0,1；顶行1,1,2。"
+        }
+      ],
+      "cue": "看例外",
+      "takeaway": "仍只右/上；障碍写0，再左+下。"
+    },
+    {
+      "title": "练习：3步右、2步上",
+      "layout": "concept",
+      "purpose": "practice",
+      "lead": "从(0,0)到(3,2)，只向右或向上，且(1,1)不能走。共有多少条？",
+      "blocks": [
+        {
+          "title": "画表并填",
+          "text": "画4列3行的格点表，把(1,1)写0；先填边界。"
+        }
+      ],
+      "cue": "独立填表",
+      "takeaway": "先做，再看下一页答案。",
+      "question_id": "q1"
+    },
+    {
+      "title": "答案：4条路线",
+      "layout": "summary",
+      "purpose": "answer",
+      "lead": "到(3,2)且避开(1,1)，有4条最短路线。",
+      "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>4</mn></math>",
+      "blocks": [
+        {
+          "title": "填表",
+          "text": "底行1,1,1,1；中行1,0,1,2；顶行1,1,2,4。"
+        },
+        {
+          "title": "核对",
+          "text": "4来自左方2与下方2相加。"
+        }
+      ],
+      "cue": "核对加法",
+      "takeaway": "4=2+2；障碍点已写0。",
+      "answer_to": "q1"
+    }
+  ]
+}
