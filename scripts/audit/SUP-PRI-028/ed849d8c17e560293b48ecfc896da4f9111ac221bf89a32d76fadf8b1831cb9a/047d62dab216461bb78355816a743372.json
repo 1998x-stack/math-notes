@@ -1,0 +1,433 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-028",
+  "fingerprint": "ed849d8c17e560293b48ecfc896da4f9111ac221bf89a32d76fadf8b1831cb9a",
+  "call_id": "047d62dab216461bb78355816a743372",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "8b46a212c8f7a14f45d5ba1a15d82e9f1ac743a1cdac41ca936a37875c5a4daf",
+  "image_sha256": [],
+  "repair_round": 1,
+  "usage": {
+    "input": 53090,
+    "output": 16257,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12911,
+    "totalTokens": 69347
+  },
+  "outcome": "completed",
+  "output_sha256": "0778b47a762d3c1f145fe79e9bec9f611e2702f946fec17e6d2957f99f6b1924",
+  "completed_at": "2026-12-04T17:03:02.758954+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "圆柱侧面积的展开推导",
+      "series": "小学数学 · 图形展开",
+      "theme": "matcha",
+      "mode": "student-feed",
+      "goal": "能说明圆柱侧面展开后长和宽的对应关系，并用公式求侧面积和总表面积。",
+      "platform": "xiaohongshu",
+      "stage": "primary",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "圆柱侧面展开",
+          "eyebrow": "小学 · 图形展开",
+          "lead": "把曲面展开成长方形，再算侧面积和总表面积。",
+          "figure": "cylinder",
+          "caption": "先看这个圆柱。",
+          "cue": "先观察",
+          "takeaway": "长=底面圆周长，宽=高。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "剪开后的长方形",
+          "lead": "沿与高平行的线剪开并铺平，侧面就是长方形。",
+          "formula": "<math display=\"block\"><msub><mi>S</mi><mtext>侧</mtext></msub><mo>=</mo><mn>2</mn><mi>π</mi><mi>r</mi><mi>h</mi></math>",
+          "figure_scene": {
+            "bounds": [
+              -1.5,
+              7.8,
+              -2.5,
+              5.5
+            ],
+            "objects": [
+              {
+                "kind": "point",
+                "id": "A",
+                "x": 0,
+                "y": 0,
+                "label": true
+              },
+              {
+                "kind": "point",
+                "id": "B",
+                "x": 6.283185307,
+                "y": 0,
+                "label": true
+              },
+              {
+                "kind": "point",
+                "id": "C",
+                "x": 6.283185307,
+                "y": 3,
+                "label": true
+              },
+              {
+                "kind": "point",
+                "id": "D",
+                "x": 0,
+                "y": 3,
+                "label": true
+              },
+              {
+                "kind": "polygon",
+                "id": "R",
+                "points": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "point",
+                "id": "E",
+                "x": 3.141592654,
+                "y": 4,
+                "label": false,
+                "style": "guide"
+              },
+              {
+                "kind": "circle",
+                "id": "Ctop",
+                "center": "E",
+                "radius": 1,
+                "style": "secondary"
+              },
+              {
+                "kind": "point",
+                "id": "F",
+                "x": 3.141592654,
+                "y": -1,
+                "label": false,
+                "style": "guide"
+              },
+              {
+                "kind": "circle",
+                "id": "Cbot",
+                "center": "F",
+                "radius": 1,
+                "style": "secondary"
+              }
+            ]
+          },
+          "caption": "展开示意：AB=2πr，BC=h。图中取 r=1、h=3；两个底面各是半径 1 的圆。",
+          "blocks": [
+            {
+              "title": "长",
+              "text": "AB 对应底面圆周长 2πr。",
+              "tone": "accent"
+            },
+            {
+              "title": "宽",
+              "text": "BC 对应圆柱的高 h。",
+              "tone": "secondary"
+            }
+          ],
+          "cue": "看对应",
+          "takeaway": "长是底面圆周长，宽是高。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "总表面积公式",
+          "lead": "封闭圆柱有上下两个底面；每个底面的面积是 πr²。",
+          "formula": "<math display=\"block\"><msub><mi>S</mi><mtext>表</mtext></msub><mo>=</mo><msub><mi>S</mi><mtext>侧</mtext></msub><mo>+</mo><mn>2</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><mi>π</mi><mi>r</mi><mi>h</mi><mo>+</mo><mn>2</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></math>",
+          "blocks": [
+            {
+              "title": "一个底面",
+              "math": "<math display=\"block\"><msub><mi>S</mi><mtext>底</mtext></msub><mo>=</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></math>",
+              "tone": "accent"
+            },
+            {
+              "title": "两个底面",
+              "math": "<math display=\"block\"><mn>2</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></math>",
+              "tone": "secondary"
+            }
+          ],
+          "cue": "两个底面",
+          "takeaway": "总表面积=侧面积+两个底面积=2πrh+2πr²。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "例题：r=2 cm，h=5 cm",
+          "lead": "先求侧面积，再加两个底面的面积；单位写 cm²。",
+          "formula": "<math display=\"block\"><msub><mi>S</mi><mtext>侧</mtext></msub><mo>=</mo><mn>2</mn><mi>π</mi><mo>×</mo><mn>2</mn><mo>×</mo><mn>5</mn><mo>=</mo><mn>20</mn><mi>π</mi><mtext> cm²</mtext></math>",
+          "blocks": [
+            {
+              "title": "总表面积",
+              "math": "<math display=\"block\"><msub><mi>S</mi><mtext>表</mtext></msub><mo>=</mo><mn>20</mn><mi>π</mi><mo>+</mo><mn>2</mn><mi>π</mi><mo>×</mo><msup><mn>2</mn><mn>2</mn></msup><mo>=</mo><mn>28</mn><mi>π</mi><mtext> cm²</mtext></math>",
+              "tone": "accent"
+            },
+            {
+              "title": "检查",
+              "text": "侧面积 20π cm²；总表面积 28π cm²；两个底面都算到。",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "两个底面",
+          "takeaway": "封闭圆柱的总表面积=侧面积+两个底面的面积。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "练习：r=3 cm，h=4 cm",
+          "lead": "求侧面积和总表面积，π 保留，单位写 cm²。",
+          "blocks": [
+            {
+              "title": "要算",
+              "text": "侧面积；总表面积（含两个底面）。",
+              "tone": "accent"
+            }
+          ],
+          "cue": "独立试做",
+          "takeaway": "先找 r 和 h，再代入公式。",
+          "question_id": "cyl-practice-1"
+        },
+        {
+          "layout": "summary",
+          "purpose": "answer",
+          "title": "答案与依据",
+          "lead": "代入两个面积公式，单位是 cm²。",
+          "blocks": [
+            {
+              "title": "侧面积",
+              "math": "<math display=\"block\"><msub><mi>S</mi><mtext>侧</mtext></msub><mo>=</mo><mn>2</mn><mi>π</mi><mo>×</mo><mn>3</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>24</mn><mi>π</mi><mtext> cm²</mtext></math>",
+              "tone": "accent"
+            },
+            {
+              "title": "总表面积",
+              "math": "<math display=\"block\"><msub><mi>S</mi><mtext>表</mtext></msub><mo>=</mo><mn>24</mn><mi>π</mi><mo>+</mo><mn>2</mn><mi>π</mi><mo>×</mo><msup><mn>3</mn><mn>2</mn></msup><mo>=</mo><mn>42</mn><mi>π</mi><mtext> cm²</mtext></math>",
+              "tone": "secondary"
+            }
+          ],
+          "cue": "核对",
+          "takeaway": "侧面积 24π cm²；总表面积 42π cm²。",
+          "answer_to": "cyl-practice-1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Developing cylinder lateral area",
+      "series": "Primary maths · Nets and solids",
+      "theme": "matcha",
+      "mode": "student-feed",
+      "goal": "Explain how the unfolded cylinder side matches a rectangle, then find lateral and total surface area.",
+      "platform": "xiaohongshu",
+      "stage": "primary",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "Cylinder side",
+          "eyebrow": "Primary · Nets",
+          "lead": "Unfold the curved side into a rectangle, then find lateral and total surface area.",
+          "figure": "cylinder",
+          "caption": "Start with a cylinder.",
+          "cue": "Notice",
+          "takeaway": "Length = base circumference; width = height."
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "The unfolded rectangle",
+          "lead": "Cut along a line parallel to the height and flatten: the side becomes a rectangle.",
+          "formula": "<math display=\"block\"><msub><mi>S</mi><mtext>lateral</mtext></msub><mo>=</mo><mn>2</mn><mi>π</mi><mi>r</mi><mi>h</mi></math>",
+          "figure_scene": {
+            "bounds": [
+              -1.5,
+              7.8,
+              -2.5,
+              5.5
+            ],
+            "objects": [
+              {
+                "kind": "point",
+                "id": "A",
+                "x": 0,
+                "y": 0,
+                "label": true
+              },
+              {
+                "kind": "point",
+                "id": "B",
+                "x": 6.283185307,
+                "y": 0,
+                "label": true
+              },
+              {
+                "kind": "point",
+                "id": "C",
+                "x": 6.283185307,
+                "y": 3,
+                "label": true
+              },
+              {
+                "kind": "point",
+                "id": "D",
+                "x": 0,
+                "y": 3,
+                "label": true
+              },
+              {
+                "kind": "polygon",
+                "id": "R",
+                "points": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "point",
+                "id": "E",
+                "x": 3.141592654,
+                "y": 4,
+                "label": false,
+                "style": "guide"
+              },
+              {
+                "kind": "circle",
+                "id": "Ctop",
+                "center": "E",
+                "radius": 1,
+                "style": "secondary"
+              },
+              {
+                "kind": "point",
+                "id": "F",
+                "x": 3.141592654,
+                "y": -1,
+                "label": false,
+                "style": "guide"
+              },
+              {
+                "kind": "circle",
+                "id": "Cbot",
+                "center": "F",
+                "radius": 1,
+                "style": "secondary"
+              }
+            ]
+          },
+          "caption": "Unfolding: AB=2πr, BC=h. The drawing uses r=1, h=3; two bases, each a circle of radius 1.",
+          "blocks": [
+            {
+              "title": "Length",
+              "text": "AB matches base circumference 2πr.",
+              "tone": "accent"
+            },
+            {
+              "title": "Width",
+              "text": "BC matches cylinder height h.",
+              "tone": "secondary"
+            }
+          ],
+          "cue": "Match",
+          "takeaway": "Length is base circumference; width is height."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "Total surface area formula",
+          "lead": "A closed cylinder has two bases; each base has area πr².",
+          "formula": "<math display=\"block\"><msub><mi>S</mi><mtext>total</mtext></msub><mo>=</mo><msub><mi>S</mi><mtext>lateral</mtext></msub><mo>+</mo><mn>2</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><mi>π</mi><mi>r</mi><mi>h</mi><mo>+</mo><mn>2</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></math>",
+          "blocks": [
+            {
+              "title": "One base",
+              "math": "<math display=\"block\"><msub><mi>S</mi><mtext>base</mtext></msub><mo>=</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></math>",
+              "tone": "accent"
+            },
+            {
+              "title": "Two bases",
+              "math": "<math display=\"block\"><mn>2</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></math>",
+              "tone": "secondary"
+            }
+          ],
+          "cue": "Two bases",
+          "takeaway": "Total surface area = lateral area + areas of two bases = 2πrh+2πr²."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "Example: r=2 cm, h=5 cm",
+          "lead": "Find the lateral area, then add the areas of two bases; use cm².",
+          "formula": "<math display=\"block\"><msub><mi>S</mi><mtext>lateral</mtext></msub><mo>=</mo><mn>2</mn><mi>π</mi><mo>×</mo><mn>2</mn><mo>×</mo><mn>5</mn><mo>=</mo><mn>20</mn><mi>π</mi><mtext> cm²</mtext></math>",
+          "blocks": [
+            {
+              "title": "Total surface area",
+              "math": "<math display=\"block\"><msub><mi>S</mi><mtext>total</mtext></msub><mo>=</mo><mn>20</mn><mi>π</mi><mo>+</mo><mn>2</mn><mi>π</mi><mo>×</mo><msup><mn>2</mn><mn>2</mn></msup><mo>=</mo><mn>28</mn><mi>π</mi><mtext> cm²</mtext></math>",
+              "tone": "accent"
+            },
+            {
+              "title": "Check",
+              "text": "Lateral area 20π cm²; total surface area 28π cm²; two bases included.",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "Two bases",
+          "takeaway": "Total surface area of a closed cylinder = lateral area + areas of two bases."
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "Practice: r=3 cm, h=4 cm",
+          "lead": "Find the lateral area and total surface area; keep π and use cm².",
+          "blocks": [
+            {
+              "title": "Find",
+              "text": "Lateral area; total surface area (including two bases).",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Try independently",
+          "takeaway": "Find r and h, then substitute.",
+          "question_id": "cyl-practice-1"
+        },
+        {
+          "layout": "summary",
+          "purpose": "answer",
+          "title": "Answers and reasons",
+          "lead": "Substitute into the two area formulas; units are cm².",
+          "blocks": [
+            {
+              "title": "Lateral area",
+              "math": "<math display=\"block\"><msub><mi>S</mi><mtext>lateral</mtext></msub><mo>=</mo><mn>2</mn><mi>π</mi><mo>×</mo><mn>3</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>24</mn><mi>π</mi><mtext> cm²</mtext></math>",
+              "tone": "accent"
+            },
+            {
+              "title": "Total surface area",
+              "math": "<math display=\"block\"><msub><mi>S</mi><mtext>total</mtext></msub><mo>=</mo><mn>24</mn><mi>π</mi><mo>+</mo><mn>2</mn><mi>π</mi><mo>×</mo><msup><mn>3</mn><mn>2</mn></msup><mo>=</mo><mn>42</mn><mi>π</mi><mtext> cm²</mtext></math>",
+              "tone": "secondary"
+            }
+          ],
+          "cue": "Check",
+          "takeaway": "Lateral area 24π cm²; total surface area 42π cm².",
+          "answer_to": "cyl-practice-1"
+        }
+      ]
+    }
+  }
+}
