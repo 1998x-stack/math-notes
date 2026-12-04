@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G03-S2-C06-002",
+  "fingerprint": "0d2e7e8134bcbad56a6dfdb37d2cddc2899a5d9cf6611b590fd5f93184383e99",
+  "call_id": "465fb61295b14b9fb076c8192c2d031e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "0d760bbcbb926c965b5ed6dbf38dc5bb2319875817bc4247e97264a8b549649b",
+  "image_sha256": [],
+  "usage": {
+    "input": 51153,
+    "output": 14462,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13910,
+    "totalTokens": 65615
+  },
+  "outcome": "completed",
+  "output_sha256": "25937105a6e230a1fb5645ddceaf48921dabdc261a78acfec5f1eab9776997fd",
+  "completed_at": "2026-12-04T11:20:37.956514+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "页2和页7只使用符号 cm²，没有出现中文“平方厘米”或英文“square centimetre”；页3却用“平方分米/平方米”和“Square decimetre/Square metre”命名另外两个单位，导致第一个面积单位的名称缺失。请在页2标题或引导中加入“1平方厘米（1 cm²）”/“1 square centimetre (1 cm²)”，并在小结中补全三个单位的名称。"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "主题要求为三个面积单位建立表象并寻找接近这些单位的物体表面，但页3只给 dm²、m² 的公式，没有图示或生活参照；页7行动也只要求找接近 1 cm² 的面。封面还承诺“会选合适单位”，练习却只算 cm² 正方形。请为 1 dm²、1 m² 增加简短的图示/生活参照，并增加一个在 cm²、dm²、m² 之间选择单位的短任务，或降低封面承诺。"
+      }
+    ],
+    "evidence": [
+      "zh-CN p2: 1 cm × 1 cm = 1 cm²; figure_spec area-grid rows=1, columns=1 matches one square. en p2 has identical formula and figure_spec.",
+      "zh-CN p3: 1 dm × 1 dm = 1 dm²; 1 m × 1 m = 1 m². Since 1 dm > 1 cm and 1 m > 1 dm, the corresponding squares are larger; en p3 is mathematically equivalent.",
+      "zh-CN p4: 3 cm × 3 cm = 9 cm². en p4: same calculation and answer.",
+      "zh-CN p5–p6: side 4 cm practice has question_id area-unit-practice-1; answer is 4 cm × 4 cm = 16 cm² with answer_to matching. en p5–p6 identical linkage and result.",
+      "p7 summary equations are correct in both languages; no contradictory translation of formulas or answers found.",
+      "Source description names 平方厘米 (cm²), 平方分米 (dm²), 平方米 (m²) and asks for real-surface referents; deck defines all three but omits the verbal name 平方厘米/square centimetre and only gives a concrete action for 1 cm²."
+    ]
+  }
+}
