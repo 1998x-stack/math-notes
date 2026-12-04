@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C06-001",
+  "fingerprint": "adbad316155a6cbd0c122a1b223afa7c2b4ab7737432f5c0eded4d79f83b7bc8",
+  "call_id": "dcd317d6513e44909a92e4707bddb36a",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "4d61e6b432850deee42618411bed63fd78b9aa55858cff6f1673545a1e3b5a8f",
+  "image_sha256": [],
+  "usage": {
+    "input": 52508,
+    "output": 30882,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 29630,
+    "totalTokens": 83390
+  },
+  "outcome": "completed",
+  "output_sha256": "36fbb64864ee1d5e6ea656c38f205f38a7a6fb004da41ec13db4ff592e77dd92",
+  "completed_at": "2026-12-04T12:13:21.967442+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "The page-2 figure uses histogram objects with continuous numeric edges [1,2], [2,3], [5,6], [6,7] and axes:true. This produces a quantitative x-axis and touching within-group bars, not a categorical grouped bar chart with a category axis and colour legend. The central visual therefore misrepresents the lesson's chart type. Replace it with a validated categorical grouped-bar figure (category labels on the x-axis, y-axis people/students, colour legend) or a table; do not use histogram bins for discrete categories."
+      },
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "The independent-practice figure repeats the same histogram workaround with numeric edges [1,2], [2,3], [5,6], [6,7] and axes:true. It is not a categorical grouped bar chart and also prints every bar value (B9, G4, B3, G8), so the learner can subtract without reading the scale or legend. Use a categorical grouped-bar figure with a proper legend and unlabelled bars, and keep the data values on the y-axis."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "In the zh-CN deck the diagram category labels are READ and ART (and the bars are labelled B8, G6, etc.). The lead defines B/G but never maps READ/ART to 阅读/美术, so a Chinese grade-4 reader cannot identify the categories from the figure without English. Localize the category labels or add an explicit mapping and remove English category words from the Chinese edition."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The zh-CN lead says 1格=1人, but the figure_scene sets y bounds 0–12 and does not specify a 1-person gridline/tick interval; the renderer's tick step is not established as 1. As written the scale claim is unverified and may conflict with the rendered axis. Either say 纵轴1个单位表示1人 or render explicit 1-person gridlines/ticks."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The practice figure labels every bar with its value (B9, G4, B3, G8), so the exercise can be solved by 9−4 without reading the y-axis scale or using the legend; this does not assess the stated goal 读图例和刻度. The unused music pair also has the same absolute difference (8−3=5) but opposite direction, so a learner who reads the wrong group and writes only 5 can appear numerically correct. Remove per-bar value labels, require reading the scale/legend, and change the music values so the difference is not 5 or require group/direction in the answer."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The topic description includes determining how many units one grid represents (根据数据特点确定图中一格代表多少个单位), but the deck only uses a fixed 1 unit = 1 person scale and never teaches choosing a scale for larger data. Since the title is the full topic 复式条形统计图, this is a scope gap. Add a page/exercise on choosing an appropriate scale or narrow the title/goal to reading a given grouped bar chart."
+      }
+    ],
+    "evidence": [
+      "zh-CN p2 and p4 figures match the declared data: Reading boys 8 / girls 6, Art boys 5 / girls 7; Sports boys 9 / girls 4, Music boys 3 / girls 8. All bar counts match the printed labels.",
+      "zh-CN p3: 8−6=2 so boys are 2 more; 7−5=2 so girls are 2 more. The en p3 states the same. Correct.",
+      "zh-CN p4 asks for sports boys minus girls; 9−4=5, boys 5 more. zh-CN p5 and en p5 give 9−4=5 and 5 more boys. Correct.",
+      "The unused music pair is 8−3=5 but girls are more by 5, not boys; this is only a distractor, not an error in the requested answer.",
+      "Figure check: p2 and p4 scene objects are kind histogram with numeric edges and counts, axes:true, plus point labels READ/ART/SPORT/MUSIC. There is no categorical axis object, no colour-legend object and no axis-title object.",
+      "Localization check: zh-CN p2 has READ/ART/B8/G6/B5/G7 visible; zh-CN p4 has SPORT/MUSIC/B9/G4/B3/G8. Only B/G are defined; READ/ART are not mapped in p2, and SPORT/MUSIC are mapped only by left/right in p4.",
+      "Scale/legend check: zh-CN p2 says 1格=1人, but the scene sets bounds 0–12 and no tick/grid step; every bar is also labelled with its value, so reading the axis is bypassed.",
+      "Scope check: the source row description includes choosing the unit represented by one grid; the deck uses only 1 unit = 1 person and has no scale-selection example or practice."
+    ]
+  }
+}
