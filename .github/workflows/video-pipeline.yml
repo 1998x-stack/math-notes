@@ -1,0 +1,42 @@
+name: Video pipeline and mirrored Manim Skills
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/video/**'
+      - 'tests/test_video_pipeline.py'
+      - '.pi/skills/manim-video-production/**'
+      - '.claude/skills/manim-video-production/**'
+      - '.pi/skills/curriculum-prompt-suite/**'
+      - '.claude/skills/curriculum-prompt-suite/**'
+      - '.github/workflows/video-pipeline.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/video/**'
+      - 'tests/test_video_pipeline.py'
+      - '.pi/skills/manim-video-production/**'
+      - '.claude/skills/manim-video-production/**'
+      - '.pi/skills/curriculum-prompt-suite/**'
+      - '.claude/skills/curriculum-prompt-suite/**'
+  workflow_dispatch:
+
+jobs:
+  static-and-cache:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile video workflow
+        run: python -m compileall -q scripts/video
+      - name: Run isolated idempotency and Skill mirror tests
+        run: python -m unittest discover -s tests -p 'test_video_pipeline.py' -v
+      - name: Run upstream Manim production skill tests (no actual render)
+        run: |
+          python -m pip install numpy
+          python -m unittest discover -v -s .pi/skills/manim-video-production/scripts -p 'test_*.py'
+      - name: Run curriculum prompt contract tests
+        run: python -m unittest discover -v -s .pi/skills/curriculum-prompt-suite/scripts -p 'test_*.py'
