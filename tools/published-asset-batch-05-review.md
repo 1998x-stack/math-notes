@@ -1,0 +1,3 @@
+# Published asset review batch 05
+
+Base: 3219eeef60823b16ca0e109c6087de07efc9b942. Original bilingual Xiaohongshu source decks inspected; one original PNG per topic visually sampled. Findings in revision script. Existing Skill used; no direct HTML edits and no Skill mirror changes. Known shared sphere label overlap remains for separate Skill repair. Missing PRI-G01-S1-C04-001 is out of scope because its main source is absent. All six editions regenerated; retain editorial reviewing status and require actual new PNG review and passing CI before merging. No human review or social posting claimed.

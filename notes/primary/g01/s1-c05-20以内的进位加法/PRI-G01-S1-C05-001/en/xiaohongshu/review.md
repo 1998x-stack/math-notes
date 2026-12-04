@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G01-S1-C05-001
 
-Make ten: 9+6=10+5=15; 8+5=10+3=13; 7+6=10+3=13. Counters use distinct circles and squares; the first two rows hold ten, the last row holds the remainder.
+Original card 02 count verified: nine circles, six squares. First two rows contain ten counters; remaining row contains five. Explicitly explain the row boundary for each example.
 
 Edition: en/xiaohongshu
 
-- Content SHA-256: 9eedb599c5692d48cf99a658d8411174cafd49756225b52e474fbe36c9a8359f
-- HTML SHA-256: 4478e9f0c3ea59cc521086f035cb80a6c954067f163535fa5e55cc3572613e41
-- PNG manifest SHA-256: d7fe2fc6d7ead617a61dca74270f3bea94f223da84c0d488b4691aff950b3646
-- Prior review SHA-256: a74f618d0ce8af999a4d4a5c09549e4829fd90d5f7623df1a7d4d3a4c0137703 (historical only; available in Git)
+- Content SHA-256: 2839f6d99a70c7464a43689a298d0e0700a7f0acee780ad6ba5867953b7d8b88
+- HTML SHA-256: 44b0e5815d7c48d61c3367469f56e696c0d07fa979c1e7339876a15ec20145b8
+- PNG manifest SHA-256: 02ac3f7e2bd5eaaa0d5bc4d46b78e57a13f8fffbe5524e95e8e576123830bbde
+- Prior review SHA-256: 5f2bf46e274c9466a85c1f27e453332bb3aeb9eea536e539a7795e9c41b86d62 (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.

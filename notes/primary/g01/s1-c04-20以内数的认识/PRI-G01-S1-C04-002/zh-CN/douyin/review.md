@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G01-S1-C04-002
 
-Counting order: one connected arrow chain, later numbers larger when counting upwards; equal numbers use =; point faces smaller, open side larger.
+Original arrow chain 10→11→12→13 is correct. Clarify that every arrow means add 1, not simply read left to right.
 
 Edition: zh-CN/douyin
 
-- Content SHA-256: cb169722890e9d4bb31db3003518a1515ae72f6b83f700f34c0337c7930bf686
-- HTML SHA-256: b1b544a1d414276fb9ec8a81de81a3f3be19e8c8f645b14b4dbb2cbf0fc4e312
-- PNG manifest SHA-256: a670e4babe0ccff27351df5a5137bff7347664e5324f4a91187e7532038fc3b4
-- Prior review SHA-256: a7a450fe238395384db686e284db97da4a31aa8ac870f9a3d526af92728d7eaa (historical only; available in Git)
+- Content SHA-256: c62da0fd2e93c6cce4f888c5e4148c7ad291eb19a33bc2a06507e28cfafd2f6d
+- HTML SHA-256: e8e67403ba07b2f48a13e3e553c7c0b1a219fd46a87c666c61ebd32f29dd5713
+- PNG manifest SHA-256: 70f66537edd776cc9d2235a6fe2da1f8f4b2510e2e0e82f196d16023b9a89a16
+- Prior review SHA-256: 8f25e213fa0fba45693fec2348b7b50e7c4c4a90537456f3fbfeefc4333d402b (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
