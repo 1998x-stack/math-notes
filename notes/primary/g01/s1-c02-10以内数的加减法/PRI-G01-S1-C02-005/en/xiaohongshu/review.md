@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G01-S1-C02-005
 
-Left-to-right applies to addition/subtraction chains without brackets. 2+3−1=4, 2+3+1=6, 5−2−1=2, 5+2−3=4.
+Original English cover shows slash-heavy shorthand and large unused space. Use a concise title and a concrete MathML expression. Correct the instruction about three steps: three operands here require two operations. Verify 2+3−1=4, 2+3+1=6, 5−2−1=2 and 5+2−3=4.
 
 Edition: en/xiaohongshu
 
-- Content SHA-256: faf8f63c7ef152457f4b582cbf872e38a526b405a9b34e1aa5aa5e41436173d2
-- HTML SHA-256: d4a5ebf414d9f2816540a65704014c9e01605399f1b250a150744fc1d01e86cb
-- PNG manifest SHA-256: 2c8db16291ed98e1669dc3708ba344a1898469c13ec65ece407722b6923c82b0
-- Prior review SHA-256: 0000feb83ce9daf6e9b112b4aa9373aaa61f4aeef3894247acc6505575c7557e (historical only; available in Git)
+- Content SHA-256: 5e5b5c564d423b72e59145f0ee1628972d3b1846544293507b95e5cfb9e7a8bc
+- HTML SHA-256: 45b31523a1250fd572cf84d2a113e15d8cbf501715248ba68cd317589d4ab217
+- PNG manifest SHA-256: a70a3ca88d3e8c703722607e716938927ed819e37371aa85581aed68dddf00d5
+- Prior review SHA-256: fe192e8c775c1d9b7584955a7163933ea259576bc8eb004adc5f32ea9de3aaf4 (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
