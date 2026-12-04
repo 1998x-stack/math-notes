@@ -15,7 +15,7 @@ def revise(topic, deck, lang):
     zh = lang == "zh-CN"
     if topic == IDS[0]:
         c[2]["formula"] = c[2]["formula"].replace("<mtable>","<mtable><mtr><mtd><mtext>　</mtext></mtd><mtd><mn>1</mn></mtd><mtd><mtext>　</mtext></mtd></mtr>",1)
-        c[2]["lead"] = "数位对齐，十位上方的小1表示进来的1个十。" if zh else "Align places; the top 1 is the carried 1 ten."
+        c[2]["lead"] = "数位对齐，十位上方的1表示进来的1个十。" if zh else "Align places; the top 1 is the carried 1 ten."
         c[5]["takeaway"] = "每满10个十，再向百位进1。" if zh else "Regroup every 10 tens as 1 hundred."
     elif topic == IDS[1]:
         d["goal"] = "两个两位数相减，被减数不小于减数，能退位并验算。" if zh else "Subtract two-digit numbers with a nonnegative result, regroup and check."
