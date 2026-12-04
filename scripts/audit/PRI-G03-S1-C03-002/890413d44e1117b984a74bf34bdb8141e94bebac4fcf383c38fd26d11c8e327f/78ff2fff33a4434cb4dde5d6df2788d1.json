@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G03-S1-C03-002",
+  "fingerprint": "890413d44e1117b984a74bf34bdb8141e94bebac4fcf383c38fd26d11c8e327f",
+  "call_id": "78ff2fff33a4434cb4dde5d6df2788d1",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "440f3d52f736c5b61e60db70b2306cd22db19c5e76eecb12b13b3252d8d3acad",
+  "image_sha256": [],
+  "usage": {
+    "input": 50553,
+    "output": 14533,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14080,
+    "totalTokens": 65086
+  },
+  "outcome": "completed",
+  "output_sha256": "b3aabb207c7b8fbcfbf4d0a33fb7185746bd34aafed9d54e634ca8e0eb8292cf",
+  "completed_at": "2026-12-04T07:32:49.111707+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English prose is not sentence-for-sentence equivalent to the Chinese in several headings/takeaways: 'Month 7 left', 'Month 8 passed', 'Add 8', '8: ... 9: ...', 'left this month + passed next month', and 'passed end month'. These can be read as whole months having left/passed rather than days remaining/elapsed. Replace with explicit wording such as 'Days left in July', 'Days passed/elapsed in August', 'Add the days in August', 'August: ... September: ...', 'days left in this month + days passed in the next month', and 'days elapsed in the end month'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The recap omits the 'include the end day' half of the counting convention. Chinese says only '不含开始日'; English says only 'Exclude start.' The worked example on page 3 correctly states '不含开始日、含结束日' / 'Exclude the start day; include the end day.' Add '含结束日' / 'include the end day' to the recap to prevent an off-by-one error."
+      }
+    ],
+    "evidence": [
+      "Page 3: 7/15 to 8/20 under exclude-start/include-end is (31−15)+20 = 16+20 = 36 days; correct.",
+      "Page 5: 8/12 to 9/5 is (31−12)+5 = 19+5 = 24 days; Aug 13–31 = 19 days and Sep 1–5 = 5 days; correct.",
+      "Page 4 practice does not reveal the answer; page 5 immediately follows with answer and reason; correct.",
+      "Page 6 recap's omission is inconsistent with page 3's stated convention and with the verified calculations; the English 'passed end month' is ambiguous about whether the whole end month is counted."
+    ]
+  }
+}
