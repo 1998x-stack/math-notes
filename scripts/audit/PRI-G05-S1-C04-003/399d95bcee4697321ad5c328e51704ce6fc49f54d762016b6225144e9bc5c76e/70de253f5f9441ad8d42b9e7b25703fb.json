@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S1-C04-003",
+  "fingerprint": "399d95bcee4697321ad5c328e51704ce6fc49f54d762016b6225144e9bc5c76e",
+  "call_id": "70de253f5f9441ad8d42b9e7b25703fb",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "9e2b6eaf20614daaf12602a2cc8c97cc7dc88be8a3392a87fd9b22ca21d916c4",
+  "image_sha256": [],
+  "usage": {
+    "input": 51912,
+    "output": 15912,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15332,
+    "totalTokens": 67824
+  },
+  "outcome": "completed",
+  "output_sha256": "82044c07d0b3f9d5e5741aa468cb6db95f1a8a3fbd2ce956c8115e824bb8110c",
+  "completed_at": "2026-12-04T12:56:10.910999+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English deck goal says 'use nonzero numbers when solving', which is broader than the Chinese and the mathematics: adding/subtracting 0 is valid, and only multiplication/division used reversibly must be by a nonzero number. Change to 'know that when solving, any number multiplied or divided by must be nonzero' or equivalent."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English card 4 says multiplying by 0 'cannot reverse an equation' and the takeaway says 'cannot reverse'; 'reverse an equation' is ambiguous and can mean swapping sides, which is valid. The intended meaning is that multiplication by 0 is not reversible and cannot recover the original equation. Change to 'cannot be undone to recover the original equation' and adjust the takeaway similarly."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English card 5 block says 'solving by multiplying or dividing needs a nonzero number', omitting the Chinese '才能还原' (reversible/restore). This can be read as a general prohibition on zero rather than the condition for an equivalent transformation. Change to 'when solving, multiplying or dividing by a nonzero number is reversible; multiplying by 0 is not.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: 5=5; adding 3 to both sides gives 5+3=5+3, i.e. 8=8, correct.",
+      "Page 3: a=b ⇒ a+c=b+c and a=b ⇒ a−c=b−c are valid for all numbers c.",
+      "Page 4: a=b ⇒ ac=bc is valid for all c, including c=0 (0=0); however c=0 is not reversible, so the Chinese caveat is mathematically correct.",
+      "Page 5: a=b ⇒ a÷c=b÷c requires c≠0; division by zero is undefined. The converse also holds for c≠0 by multiplying by c.",
+      "Page 6: x+3=8; subtract 3 from both sides gives x=5; check 5+3=8, correct.",
+      "Page 7: x−4=6; adding 4 to both sides is the correct reversible operation; no answer is leaked on the practice card.",
+      "Page 8: x−4+4=6+4 gives x=10; check 10−4=6, correct.",
+      "Both languages use the same page order, same equations, same correct answers, and the same practice/answer pairing (eq-sub-1)."
+    ]
+  }
+}
