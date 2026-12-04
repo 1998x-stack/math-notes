@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S2-C04-003",
+  "fingerprint": "5ffcc8e46eb2d8c1317e9c9a04b1d4b6f15a1fb563d351af06c98137272f6974",
+  "call_id": "1869f772ac034538b40512fc08bc3e3c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "250bc0ac4cb4d06b6f8eee2b2f0bace5801eb27eb145c5737ca66020c1fe5f7b",
+  "image_sha256": [],
+  "usage": {
+    "input": 50802,
+    "output": 27797,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 27352,
+    "totalTokens": 78599
+  },
+  "outcome": "completed",
+  "output_sha256": "3a81c93104a67762e5514b3bc4185faf04cc2a69ea6c9b5e4de4a08c3747c0cb",
+  "completed_at": "2026-12-04T12:34:39.323136+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English deck page 2 title 'Three angle types' translates '三类三角形' as 'three types of angles' rather than 'three types of triangle'. Change it to 'Three types of triangle' or 'Three triangle types' so the card matches the Chinese and the triangle-classification content."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Both decks page 4 claim 'at most one right or obtuse' but the proof only checks two right angles and two obtuse angles; it omits the mixed case of one right angle and one obtuse angle, which is impossible because 90° + (>90°) > 180°. Add that mixed-case check, and make the two-obtuse contradiction explicit ('sum >180°, so impossible'). In English, the title should include the noun: 'At most one right or obtuse angle'."
+      }
+    ],
+    "evidence": [
+      "Page 3 figure data: A=(0,0), B=(4,0), C=(0,4); AB is perpendicular to AC and AB=AC, so ∠A=90° and ∠B=∠C=45°. The card correctly classifies the triangle as a right triangle.",
+      "Page 5 practice: 20°+60°+100°=180°; the largest angle 100° is obtuse, so the page 6 answer 'obtuse triangle' is correct.",
+      "Page 4: two right angles give 90°+90°=180°, leaving 0° for the third angle, which cannot form a triangle. Two obtuse angles have sum greater than 180°, so they cannot fit in a 180° triangle. The omitted mixed case is 90° + an obtuse angle >180°.",
+      "Page 2 Chinese title '三类三角形' means three types of triangles; the English title 'Three angle types' instead denotes types of angles, a translation mismatch."
+    ]
+  }
+}
