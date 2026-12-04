@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S2-C02-006",
+  "fingerprint": "693b09b2e7f3b9f58b46dba9da96b4bae277e4c63f5c717480ea6e0dc7ff3e9b",
+  "call_id": "762bf469d11646c1866a399f62ca9eb3",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "acdb2501926b72f46057ededa7ec8cb7d07f4bab1a73bea208566a48198174f3",
+  "image_sha256": [],
+  "usage": {
+    "input": 50647,
+    "output": 12160,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11653,
+    "totalTokens": 62807
+  },
+  "outcome": "completed",
+  "output_sha256": "403af05a25e668be1ede2a4aa1e6bd23f6ae1262ebbedcb46aa570e6fc991b00",
+  "completed_at": "2026-12-04T12:25:17.629202+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck title/goal promises both addition and subtraction, but the only worked example and practice are subtraction; the only addition (2.65+2.35) is a same-place-value check. Add a short addition example/practice with different decimal places, or narrow the title/goal to subtraction."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The phrase '3 和 1.25 位数不同' / '3 and 1.25 differ in places' is imprecise for grade 4 and can be read as digit count rather than decimal places. Use '小数位数不同' / 'different numbers of decimal places'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example is only a horizontal equation; it does not show the decimal points vertically aligned or a column/place-value layout, despite the stated alignment goal and page 4 instruction to '列竖式/set out the column calculation'. Add a vertical 3.00 over 1.25 display or an exact place-value figure."
+      }
+    ],
+    "evidence": [
+      "Page 2: 3=3.00 is valid as a decimal representation because appending zeros to the right of the decimal point preserves value; ones, tenths and hundredths then align.",
+      "Page 3: 3.00−1.25 = 300/100−125/100 = 175/100 = 1.75; the arithmetic is correct.",
+      "Pages 4-5: page 4 asks 5−2.35 without revealing the answer; page 5 gives 5.00−2.35=2.65 and checks 2.65+2.35=5.00; q1/answer_to q1 match.",
+      "Both languages: the numerical statements, worked steps, practice/answer pairing and 'ones/tenths' translation correspond; no divergent answer or untranslated math was found in the supplied JSON.",
+      "Source scope: the supplied source formula 3−1.25=1.75 matches page 3, and no exam provenance is invented. This is a content-level review only; no rendered visual or human/external testing was claimed."
+    ]
+  }
+}
