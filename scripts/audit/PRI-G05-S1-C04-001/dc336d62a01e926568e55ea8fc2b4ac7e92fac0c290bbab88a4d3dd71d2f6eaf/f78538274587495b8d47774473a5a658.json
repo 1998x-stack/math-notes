@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S1-C04-001",
+  "fingerprint": "dc336d62a01e926568e55ea8fc2b4ac7e92fac0c290bbab88a4d3dd71d2f6eaf",
+  "call_id": "f78538274587495b8d47774473a5a658",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "29114a0a3096fa6f092b9bd47d294b8d4a04753efe599eb1cc4b1629d7d7f3b8",
+  "image_sha256": [],
+  "usage": {
+    "input": 51009,
+    "output": 19872,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19149,
+    "totalTokens": 70881
+  },
+  "outcome": "completed",
+  "output_sha256": "a24675473c2d0f43c63c0c389f08d662977375296818d458e71f211f17f20abb",
+  "completed_at": "2026-12-04T12:49:29.852527+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level source-scope omission: the canonical description names using letters for operation laws, formulas and quantity relationships; the deck covers formulas/quantity relationships and shorthand but never represents an operation law (e.g. a+b=b+a). Add a bilingual operation-law card/example or explicitly narrow the deck's title/goal so it does not claim full coverage."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The area example reverses the logic: S=ab is already the general formula, but after substituting a=5 cm and b=3 cm the card concludes '所以 S=ab' / 'So S=ab.' One numerical instance cannot establish the general formula. Keep the correct calculation S=5×3=15 cm², but present S=ab first and substitute, or derive it from an area model and remove '所以/So'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Chinese says '简写为 v=s÷t', which mislabels a symbolic formula as a multiplication abbreviation; the English correctly says 'written as'. Change Chinese to '用字母表示为 v=s÷t' and state the contextual condition that time is positive/nonzero (t>0). The formula itself is correct for t>0."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The only independent practice is 8×a→8a, which tests shorthand only; it does not assess the stated goal of using letters to represent unknowns or quantity relationships. Add/replace with a practice item such as writing x+3 for 'x pencils plus 3 more' or a speed/area formula, with the answer on the next page. The existing 8a answer is correct."
+      }
+    ],
+    "evidence": [
+      "Both decks have 7 cards in the same order; q1 appears only on card 6 and answer_to q1 on card 7; no answer leak on card 6.",
+      "zh-CN p2 / en p2: x+3 correctly models x original pencils plus 3; no fixed x value; the same-letter-same-value statement is correct.",
+      "zh-CN p3 / en p3: a×5=5a, 1×a=a, a×b=ab are correct shorthand; multiplication sign omission is applied correctly.",
+      "zh-CN p4 / en p4: a=5 cm, b=3 cm gives S=5×3=15 cm²; S=ab is correct, but '所以 S=ab'/'So S=ab' after one instance is not a valid derivation.",
+      "zh-CN p5 / en p5: v=s÷t is correct for positive time t; the Chinese '简写为' is not equivalent to English 'written as' and mislabels the formula.",
+      "zh-CN p6-p7 / en p6-p7: 8×a=8a is correct and the answer immediately follows; it tests only shorthand, not the full goal.",
+      "Deck-level: source description includes operation laws; neither language contains an operation-law example such as a+b=b+a.",
+      "No figure, figure_spec, or figure_scene is present in either deck; figure geometry is not applicable."
+    ]
+  }
+}
