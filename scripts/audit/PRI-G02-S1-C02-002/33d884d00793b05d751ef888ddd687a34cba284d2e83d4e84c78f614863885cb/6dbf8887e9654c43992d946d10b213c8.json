@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S1-C02-002",
+  "fingerprint": "33d884d00793b05d751ef888ddd687a34cba284d2e83d4e84c78f614863885cb",
+  "call_id": "6dbf8887e9654c43992d946d10b213c8",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "9d7a1f2d4fd24d9bf3bf5d767a5970a7930e35510a9dd8d89f312623a55eed36",
+  "image_sha256": [],
+  "usage": {
+    "input": 51290,
+    "output": 11309,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10537,
+    "totalTokens": 62599
+  },
+  "outcome": "completed",
+  "output_sha256": "c8470244814845a6862fd057fa766fe582c1770523dd267f0034009040f6eddc",
+  "completed_at": "2026-12-04T04:46:57.918218+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover says '6 is hardest', while the Chinese says '6是难点' and the source describes 6 as a difficult point, not an absolute ranking. Change to '6 needs extra practice' or '6 is the focus' so both languages make the same pedagogical claim."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The cover advertises the order 2,5,4,3,6 and the 2–6 tables, but the sequence teaches 2,5,4×6,6×6, and only later mentions 3×6 in the summary; it never systematically covers the 4 and 3 tables. Either add representative cards for the 4 and 3 tables in the stated order or narrow the title/order claim."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The takeaway says facts are used forwards and backwards, but the worked example only demonstrates 4×6=24 and 6+6+6+6=24; it contains no backward question. Add a backward sub-question such as 'how many 6s make 24?' with feedback, or change the takeaway to match the demonstrated forward use."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The only independent practice is forward 6×6; the stated goal also requires reasoning backwards to a factor, but no reverse practice with paired answer exists. Add a reverse item such as '?×6=24' with answer feedback, or narrow the goal."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The summary introduces 3×6=18, which was not taught on any earlier card; the summary should recap only explained facts. Add a prior 3×6 example or remove 3×6=18 from the summary."
+      }
+    ],
+    "evidence": [
+      "Page 2: 2×2=4 and 2+2=4 verified in both languages.",
+      "Page 3: 5×5=25 and 5+5+5+5+5=25 verified in both languages.",
+      "Page 4: 4×6=24 and 6+6+6+6=24 verified in both languages.",
+      "Pages 5–6: 6×6=? followed by 6×6=36; 6+6+6+6+6+6=36 verified; the practice/answer pair uses matching question_id and answer_to.",
+      "Page 7: listed 2×2=4, 5×5=25, 3×6=18, and 4×6=24 are arithmetically correct; 'how many 6s make 24? 4' is also correct, but 3×6=18 is new in the summary.",
+      "Both decks use identical formulas and page order; no figures, domains, endpoints, or counterexamples are involved.",
+      "The Chinese and English decks are mostly equivalent, except for the '6 is hardest' overstatement and the scope/order issues above."
+    ]
+  }
+}
