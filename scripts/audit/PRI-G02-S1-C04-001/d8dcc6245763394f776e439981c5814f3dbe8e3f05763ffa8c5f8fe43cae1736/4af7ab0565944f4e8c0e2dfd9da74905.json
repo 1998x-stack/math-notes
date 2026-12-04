@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S1-C04-001",
+  "fingerprint": "d8dcc6245763394f776e439981c5814f3dbe8e3f05763ffa8c5f8fe43cae1736",
+  "call_id": "4af7ab0565944f4e8c0e2dfd9da74905",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f943a5b529976251aaf43d31f4d039927eef32a81d09b603aaf2b1ba60130e4e",
+  "image_sha256": [],
+  "usage": {
+    "input": 51545,
+    "output": 29923,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 29296,
+    "totalTokens": 81468
+  },
+  "outcome": "completed",
+  "output_sha256": "787c631386ef30fa2fa20ada162017cd9740e89aaf1126d6e9c9f7eb259bfb6f",
+  "completed_at": "2026-12-04T05:22:29.571934+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Both decks say '中间的 O 是顶点' / 'The middle letter O is the vertex', but the figure only displays point labels A, O, B; no angle name ∠AOB is shown. This introduces unexplained notation for Grade 2. Change the block to 'O 是顶点；OA、OB 是两条直边' / 'O is the vertex; OA and OB are the two sides', or display ∠AOB in the caption."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The English recap 'Two sides from one point form an angle' omits the Chinese condition '向不同方向' (in different directions). As a summary this is not mathematically equivalent: coincident/overlapping sides would not form a non-degenerate angle. Change it to 'Two sides from one point in different directions form an angle.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: clock-3-00 is checked independently; hour hand is at 90° and minute hand at 0°, so the hands meet at the centre and form a 90° angle. The caption and lead are consistent with the figure.",
+      "Page 3: the definition 'one vertex and two straight sides' and the check 'the two straight sides meet only at the vertex' are correct for the non-degenerate angles in this Grade 2 lesson.",
+      "Page 4: independently re-solved O=(5,3), A=(9,6), B=(2,7). OA=(4,3), OB=(-3,4), OA·OB=0, so ∠AOB=90°; the scene constraint matches. The remaining issue is the unexplained 'middle letter' wording.",
+      "Page 5: practice card gives P=(5,3), C=(9,6) and segment PC. It asks for PD from P in a different direction and does not leak a specific answer. The question_id is present and paired with page 6.",
+      "Page 6: independently re-solved P=(5,3), C=(9,6), D=(2,7). PC=(4,3), PD=(-3,4), PC·PD=0, so ∠CPD=90°; the answer is one valid drawing. answer_to matches the practice question_id.",
+      "Both languages: page order, purposes, figure specifications, and question/answer IDs match. The source scope is Grade 2 '认识角' (vertex, two straight sides, drawing an angle) and no unsupported exam provenance is claimed."
+    ]
+  }
+}
