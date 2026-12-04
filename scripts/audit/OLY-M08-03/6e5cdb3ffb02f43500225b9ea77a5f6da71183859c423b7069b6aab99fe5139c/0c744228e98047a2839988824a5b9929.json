@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M08-03",
+  "fingerprint": "6e5cdb3ffb02f43500225b9ea77a5f6da71183859c423b7069b6aab99fe5139c",
+  "call_id": "0c744228e98047a2839988824a5b9929",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "410ac6aa4e4fdc377de4be3a77033cb864e0773837c9ddd754050651d129acd3",
+  "image_sha256": [],
+  "usage": {
+    "input": 50781,
+    "output": 21033,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20504,
+    "totalTokens": 71814
+  },
+  "outcome": "completed",
+  "output_sha256": "74e024e2aca1152cea85af9df08944397e0cc90b462f3dfa7b045d83b74cfd63",
+  "completed_at": "2026-12-04T15:17:42.687453+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The card defines perimeter/area generally, then gives P=2(a+b), A=ab without stating that a and b are the adjacent side lengths of a rectangle. Add the rectangle condition in both languages, e.g. 长方形的相邻两边为 a,b / For a rectangle with adjacent side lengths a and b."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The English practice lead says 'cut 3 m×2 m' while the Chinese says '角上剪去3 m×2 m'. The corner condition is only in the title, so the English problem statement is not self-contained. Change the lead to 'cut a 3 m×2 m corner' (and likewise restore 'corner' in the English think prompt)."
+      }
+    ],
+    "evidence": [
+      "Page 2: verified P=2(a+b), A=ab for a rectangle with a,b>0; the formula itself is correct, but the rectangle condition is not explicitly stated on the card.",
+      "Page 3: 6 m×4 m rectangle with 2 m×1 m corner cut. P=2(6+4)=20 m. The removed boundary lengths 2 m and 1 m are replaced by the cut edges 1 m and 2 m, so perimeter is unchanged. Area=6×4−2×1=24−2=22 m². Formula P=20 m, A=22 m² matches.",
+      "Page 4: 8 m×5 m rectangle with 3 m×2 m corner cut. P=2(8+5)=26 m. Removed boundary lengths 3 m and 2 m are replaced by equal cut edges, so perimeter is unchanged. Area=8×5−3×2=40−6=34 m².",
+      "Page 5: Answer 26 m and 34 m² matches the independent calculation for the page-4 practice; units are correct (perimeter m, area m²).",
+      "Pages 1–3 and 5–6: Chinese and English prose are mathematically equivalent; page 4 English lead omits the explicit corner condition present in Chinese. No figures are present, so no diagram-accuracy claim was made. Source scope is a proposed primary olympiad outline; the deck does not claim official exam provenance."
+    ]
+  }
+}
