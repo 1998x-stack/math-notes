@@ -1,0 +1,791 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M12-01",
+  "fingerprint": "470b5144ff95808b5f48a397b787c0831e5e9ac6f5c9c3e2aebe74614ceae6dd",
+  "call_id": "9ea330d1691e4715a4ad31ec97dcff9f",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6ba9efebcb30f711f7db83893d33131f1c3f771b06d8468c5e17d9fff4a5b583",
+  "image_sha256": [],
+  "repair_round": 6,
+  "usage": {
+    "input": 56259,
+    "output": 10913,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 7388,
+    "totalTokens": 67172
+  },
+  "outcome": "completed",
+  "output_sha256": "d33e2bd1a34f5f8737885793d47eeb6ef63f75f0a14247bfab7d763208034390",
+  "completed_at": "2026-12-04T16:08:46.589923+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "集合与韦恩图",
+      "series": "小学奥数 · 集合与容斥",
+      "theme": "matcha",
+      "mode": "student-feed",
+      "goal": "能按互斥区域填写人数，并求|A∪B|和都不属的人数。",
+      "platform": "xiaohongshu",
+      "stage": "primary",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "集合与韦恩图",
+          "eyebrow": "小学奥数 · 拓展",
+          "lead": "先分清每一块，再求总数。",
+          "purpose": "hook",
+          "cue": "先分块",
+          "takeaway": "每一块只数一次。",
+          "blocks": [
+            {
+              "title": "先分区",
+              "text": "重叠部分只算一次。"
+            }
+          ]
+        },
+        {
+          "layout": "concept",
+          "title": "四个区域",
+          "lead": "U为全集，A、B为两圈。|X|表示X中人数。4块：只属A、只属B、A∩B、都不属。",
+          "figure_scene": {
+            "bounds": [
+              -6,
+              6,
+              -5,
+              5.5
+            ],
+            "objects": [
+              {
+                "kind": "point",
+                "id": "O",
+                "x": 0,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "P",
+                "x": -1.5,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "Q",
+                "x": 1.5,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "circle",
+                "id": "Uc",
+                "center": "O",
+                "radius": 4,
+                "style": "guide"
+              },
+              {
+                "kind": "circle",
+                "id": "Ac",
+                "center": "P",
+                "radius": 2.2,
+                "style": "accent"
+              },
+              {
+                "kind": "circle",
+                "id": "Bc",
+                "center": "Q",
+                "radius": 2.2,
+                "style": "secondary"
+              }
+            ]
+          },
+          "caption": "外圈U；左A，右B。",
+          "purpose": "explain",
+          "cue": "按块填数",
+          "takeaway": "四块互不重叠，合起来是U。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例题：填重叠",
+          "lead": "全集U有20人；A有12人，B有10人，A∩B有5人。求|A∪B|和都不属。",
+          "formula": "<math display=\"block\"><mrow><mo>|</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo>|</mo><mo>=</mo><mn>12</mn><mo>+</mo><mn>10</mn><mo>−</mo><mn>5</mn><mo>=</mo><mn>17</mn></mrow></math>",
+          "purpose": "example",
+          "cue": "看重叠",
+          "takeaway": "|A∪B|=17；都不属：20−17=3。",
+          "blocks": [
+            {
+              "title": "只属A",
+              "math": "<math display=\"block\"><mn>12</mn><mo>−</mo><mn>5</mn><mo>=</mo><mn>7</mn></math>"
+            },
+            {
+              "title": "只属B",
+              "math": "<math display=\"block\"><mn>10</mn><mo>−</mo><mn>5</mn><mo>=</mo><mn>5</mn></math>"
+            }
+          ]
+        },
+        {
+          "layout": "visual",
+          "title": "把人数放进四块",
+          "lead": "例中4块已按人数放好。",
+          "figure_scene": {
+            "bounds": [
+              -6,
+              6,
+              -5,
+              5.5
+            ],
+            "objects": [
+              {
+                "kind": "point",
+                "id": "O",
+                "x": 0,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "P",
+                "x": -1.5,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "Q",
+                "x": 1.5,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "circle",
+                "id": "Uc",
+                "center": "O",
+                "radius": 4,
+                "style": "guide"
+              },
+              {
+                "kind": "circle",
+                "id": "Ac",
+                "center": "P",
+                "radius": 2.2,
+                "style": "accent"
+              },
+              {
+                "kind": "circle",
+                "id": "Bc",
+                "center": "Q",
+                "radius": 2.2,
+                "style": "secondary"
+              },
+              {
+                "kind": "scatter",
+                "id": "DA",
+                "points": [
+                  [
+                    -3.0,
+                    0.8
+                  ],
+                  [
+                    -3.0,
+                    -0.8
+                  ],
+                  [
+                    -2.6,
+                    1.2
+                  ],
+                  [
+                    -2.6,
+                    -1.2
+                  ],
+                  [
+                    -2.2,
+                    1.6
+                  ],
+                  [
+                    -2.2,
+                    -1.6
+                  ],
+                  [
+                    -2.8,
+                    0
+                  ]
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "scatter",
+                "id": "DI",
+                "points": [
+                  [
+                    -0.3,
+                    0.8
+                  ],
+                  [
+                    0.3,
+                    0.8
+                  ],
+                  [
+                    -0.3,
+                    -0.8
+                  ],
+                  [
+                    0.3,
+                    -0.8
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "scatter",
+                "id": "DB",
+                "points": [
+                  [
+                    3.0,
+                    0.8
+                  ],
+                  [
+                    3.0,
+                    -0.8
+                  ],
+                  [
+                    2.6,
+                    1.2
+                  ],
+                  [
+                    2.6,
+                    -1.2
+                  ],
+                  [
+                    2.8,
+                    0
+                  ]
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "scatter",
+                "id": "DO",
+                "points": [
+                  [
+                    0,
+                    3.0
+                  ],
+                  [
+                    -0.8,
+                    2.8
+                  ],
+                  [
+                    0.8,
+                    2.8
+                  ]
+                ],
+                "style": "accent"
+              }
+            ]
+          },
+          "caption": "圆点：只属A 7；A∩B 5；只属B 5；都不属 3。",
+          "purpose": "explain",
+          "cue": "看圆点",
+          "takeaway": "四块相加等于全集。",
+          "blocks": [
+            {
+              "title": "验算",
+              "text": "7+5+5+3=20。"
+            }
+          ]
+        },
+        {
+          "layout": "concept",
+          "title": "换一组数据",
+          "lead": "全集U有18人；A有10人，B有9人，A∩B有2人。求只属A、只属B和都不属。",
+          "figure_scene": {
+            "bounds": [
+              -6,
+              6,
+              -5,
+              5.5
+            ],
+            "objects": [
+              {
+                "kind": "point",
+                "id": "O",
+                "x": 0,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "P",
+                "x": -1.5,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "Q",
+                "x": 1.5,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "circle",
+                "id": "Uc",
+                "center": "O",
+                "radius": 4,
+                "style": "guide"
+              },
+              {
+                "kind": "circle",
+                "id": "Ac",
+                "center": "P",
+                "radius": 2.2,
+                "style": "accent"
+              },
+              {
+                "kind": "circle",
+                "id": "Bc",
+                "center": "Q",
+                "radius": 2.2,
+                "style": "secondary"
+              }
+            ]
+          },
+          "caption": "外圈为U；左圈A，右圈B。",
+          "purpose": "practice",
+          "cue": "独立试做",
+          "takeaway": "写出各块，再翻页核对。",
+          "question_id": "q1"
+        },
+        {
+          "layout": "derivation",
+          "title": "练习答案",
+          "lead": "只属A：8，只属B：7，都不属：1。",
+          "formula": "<math display=\"block\"><mrow><mo>|</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo>|</mo><mo>=</mo><mn>10</mn><mo>+</mo><mn>9</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>17</mn></mrow></math>",
+          "purpose": "answer",
+          "answer_to": "q1",
+          "cue": "核对区域",
+          "takeaway": "重叠的2只算一次；|A∪B|=17；都不属：18−17=1。",
+          "blocks": [
+            {
+              "title": "只属A",
+              "math": "<math display=\"block\"><mn>10</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>8</mn></math>"
+            },
+            {
+              "title": "只属B",
+              "math": "<math display=\"block\"><mn>9</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>7</mn></math>"
+            }
+          ]
+        },
+        {
+          "layout": "summary",
+          "title": "检查清单",
+          "lead": "集合计数，按区域填数。",
+          "purpose": "recap",
+          "cue": "最后检查",
+          "takeaway": "每块只数一次。",
+          "blocks": [
+            {
+              "title": "先中间",
+              "text": "同时满足的放重叠处。"
+            },
+            {
+              "title": "再补全",
+              "text": "只属A/B分别减重叠；都不属用|U|−|A∪B|。"
+            }
+          ]
+        }
+      ]
+    },
+    "en": {
+      "title": "Sets and Venn diagrams",
+      "series": "Primary Olympiad · Sets and inclusion-exclusion",
+      "theme": "matcha",
+      "mode": "student-feed",
+      "goal": "Fill counts by region, then find |A∪B| and the neither count.",
+      "platform": "xiaohongshu",
+      "stage": "primary",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Sets and Venn diagrams",
+          "eyebrow": "Primary Olympiad · Enrichment",
+          "lead": "Count each region once, then find the total.",
+          "purpose": "hook",
+          "cue": "Split first",
+          "takeaway": "Count each part once.",
+          "blocks": [
+            {
+              "title": "Split regions",
+              "text": "Count the overlap only once."
+            }
+          ]
+        },
+        {
+          "layout": "concept",
+          "title": "Four regions",
+          "lead": "U is the universal set; A, B are circles. |X| counts X. 4 parts: A only, B only, A∩B, neither.",
+          "figure_scene": {
+            "bounds": [
+              -6,
+              6,
+              -5,
+              5.5
+            ],
+            "objects": [
+              {
+                "kind": "point",
+                "id": "O",
+                "x": 0,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "P",
+                "x": -1.5,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "Q",
+                "x": 1.5,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "circle",
+                "id": "Uc",
+                "center": "O",
+                "radius": 4,
+                "style": "guide"
+              },
+              {
+                "kind": "circle",
+                "id": "Ac",
+                "center": "P",
+                "radius": 2.2,
+                "style": "accent"
+              },
+              {
+                "kind": "circle",
+                "id": "Bc",
+                "center": "Q",
+                "radius": 2.2,
+                "style": "secondary"
+              }
+            ]
+          },
+          "caption": "Outer U; left A, right B.",
+          "purpose": "explain",
+          "cue": "By region",
+          "takeaway": "The parts do not overlap; together they fill U."
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: fill overlap",
+          "lead": "The universal set U has 20 students; A has 12, B has 10, and A∩B has 5. Find |A∪B| and neither.",
+          "formula": "<math display=\"block\"><mrow><mo>|</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo>|</mo><mo>=</mo><mn>12</mn><mo>+</mo><mn>10</mn><mo>−</mo><mn>5</mn><mo>=</mo><mn>17</mn></mrow></math>",
+          "purpose": "example",
+          "cue": "Use overlap",
+          "takeaway": "|A∪B|=17; neither: 20−17=3.",
+          "blocks": [
+            {
+              "title": "A only",
+              "math": "<math display=\"block\"><mn>12</mn><mo>−</mo><mn>5</mn><mo>=</mo><mn>7</mn></math>"
+            },
+            {
+              "title": "B only",
+              "math": "<math display=\"block\"><mn>10</mn><mo>−</mo><mn>5</mn><mo>=</mo><mn>5</mn></math>"
+            }
+          ]
+        },
+        {
+          "layout": "visual",
+          "title": "Fill the four parts",
+          "lead": "The example's 4 parts are placed by count.",
+          "figure_scene": {
+            "bounds": [
+              -6,
+              6,
+              -5,
+              5.5
+            ],
+            "objects": [
+              {
+                "kind": "point",
+                "id": "O",
+                "x": 0,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "P",
+                "x": -1.5,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "Q",
+                "x": 1.5,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "circle",
+                "id": "Uc",
+                "center": "O",
+                "radius": 4,
+                "style": "guide"
+              },
+              {
+                "kind": "circle",
+                "id": "Ac",
+                "center": "P",
+                "radius": 2.2,
+                "style": "accent"
+              },
+              {
+                "kind": "circle",
+                "id": "Bc",
+                "center": "Q",
+                "radius": 2.2,
+                "style": "secondary"
+              },
+              {
+                "kind": "scatter",
+                "id": "DA",
+                "points": [
+                  [
+                    -3.0,
+                    0.8
+                  ],
+                  [
+                    -3.0,
+                    -0.8
+                  ],
+                  [
+                    -2.6,
+                    1.2
+                  ],
+                  [
+                    -2.6,
+                    -1.2
+                  ],
+                  [
+                    -2.2,
+                    1.6
+                  ],
+                  [
+                    -2.2,
+                    -1.6
+                  ],
+                  [
+                    -2.8,
+                    0
+                  ]
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "scatter",
+                "id": "DI",
+                "points": [
+                  [
+                    -0.3,
+                    0.8
+                  ],
+                  [
+                    0.3,
+                    0.8
+                  ],
+                  [
+                    -0.3,
+                    -0.8
+                  ],
+                  [
+                    0.3,
+                    -0.8
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "scatter",
+                "id": "DB",
+                "points": [
+                  [
+                    3.0,
+                    0.8
+                  ],
+                  [
+                    3.0,
+                    -0.8
+                  ],
+                  [
+                    2.6,
+                    1.2
+                  ],
+                  [
+                    2.6,
+                    -1.2
+                  ],
+                  [
+                    2.8,
+                    0
+                  ]
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "scatter",
+                "id": "DO",
+                "points": [
+                  [
+                    0,
+                    3.0
+                  ],
+                  [
+                    -0.8,
+                    2.8
+                  ],
+                  [
+                    0.8,
+                    2.8
+                  ]
+                ],
+                "style": "accent"
+              }
+            ]
+          },
+          "caption": "Dots: A only 7; A∩B 5; B only 5; neither 3.",
+          "purpose": "explain",
+          "cue": "Count dots",
+          "takeaway": "The parts sum to the universal set.",
+          "blocks": [
+            {
+              "title": "Check",
+              "text": "7+5+5+3=20."
+            }
+          ]
+        },
+        {
+          "layout": "concept",
+          "title": "Try new data",
+          "lead": "The universal set U has 18 students; A has 10, B has 9, and A∩B has 2. Find A only, B only, neither.",
+          "figure_scene": {
+            "bounds": [
+              -6,
+              6,
+              -5,
+              5.5
+            ],
+            "objects": [
+              {
+                "kind": "point",
+                "id": "O",
+                "x": 0,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "P",
+                "x": -1.5,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "Q",
+                "x": 1.5,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "circle",
+                "id": "Uc",
+                "center": "O",
+                "radius": 4,
+                "style": "guide"
+              },
+              {
+                "kind": "circle",
+                "id": "Ac",
+                "center": "P",
+                "radius": 2.2,
+                "style": "accent"
+              },
+              {
+                "kind": "circle",
+                "id": "Bc",
+                "center": "Q",
+                "radius": 2.2,
+                "style": "secondary"
+              }
+            ]
+          },
+          "caption": "Outer circle U; left A, right B.",
+          "purpose": "practice",
+          "cue": "Try it",
+          "takeaway": "Write each part, then check.",
+          "question_id": "q1"
+        },
+        {
+          "layout": "derivation",
+          "title": "Practice answers",
+          "lead": "A only: 8, B only: 7, neither: 1.",
+          "formula": "<math display=\"block\"><mrow><mo>|</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo>|</mo><mo>=</mo><mn>10</mn><mo>+</mo><mn>9</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>17</mn></mrow></math>",
+          "purpose": "answer",
+          "answer_to": "q1",
+          "cue": "Check parts",
+          "takeaway": "The overlap 2 is counted once; |A∪B|=17; neither: 18−17=1.",
+          "blocks": [
+            {
+              "title": "A only",
+              "math": "<math display=\"block\"><mn>10</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>8</mn></math>"
+            },
+            {
+              "title": "B only",
+              "math": "<math display=\"block\"><mn>9</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>7</mn></math>"
+            }
+          ]
+        },
+        {
+          "layout": "summary",
+          "title": "Checklist",
+          "lead": "Fill each region for set counts.",
+          "purpose": "recap",
+          "cue": "Final check",
+          "takeaway": "Count each part once.",
+          "blocks": [
+            {
+              "title": "Middle first",
+              "text": "Put items in both conditions in the overlap."
+            },
+            {
+              "title": "Then complete",
+              "text": "Subtract overlap from A and B; neither: |U|−|A∪B|."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
