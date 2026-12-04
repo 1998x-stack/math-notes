@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G06-S1-C04-004",
+  "fingerprint": "1973999f0d4efff67529203361e519bdc39c691615dd91cb3e6a107709d92c21",
+  "call_id": "2cc778d2cb124d908fb1921903bdd4c6",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "5a76b93cf80e37c186f18a37bdbab5c6d406a8b3f993880734cddeba23cb9226",
+  "image_sha256": [],
+  "usage": {
+    "input": 50735,
+    "output": 19585,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18968,
+    "totalTokens": 70320
+  },
+  "outcome": "completed",
+  "output_sha256": "ecc26db1df45bdab61218eeb6af419ece00ba1cfaf020728b6d564c5836a7c2b",
+  "completed_at": "2026-12-04T13:46:30.830846+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The zh-CN cover cue says '先看图' (look at the figure), but neither deck contains any figure/figure_spec/figure_scene and the English cue is 'Start here'. This is a false visual promise and a cross-language mismatch. Add an accurate sector diagram (two radii, central angle, arc) or change the cue to a non-visual instruction such as '先看定义' in zh-CN with an equivalent English cue."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The sector definition is still ambiguous: zh-CN '两条半径和它们所对的弧' and en 'the arc between them' do not explicitly identify the arc cut off by the central angle; two arcs join the radii endpoints. State 'the arc subtended by the central angle between the two radii' in both languages, and define the central angle (vertex at the centre, sides are radii) rather than only naming it."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover lead 'Name the sector' is not equivalent to zh-CN '认清扇形' (recognise/identify a sector); it shifts the task to naming. Use 'Recognise a sector; use its central angle to find its area.'"
+      }
+    ],
+    "evidence": [
+      "Page 3 zh-CN/en: n=60°, r=6 cm → 60/360 × π × 6² = (1/6)×36π = 6π cm²; both languages state 6π cm².",
+      "Page 5 zh-CN/en: n=90°, r=5 cm → 90/360 × π × 5² = (1/4)×25π = 25π/4 cm²; both lead and takeaway agree.",
+      "Page 4 practice has question_id sector-practice-1; page 5 answer has matching answer_to sector-practice-1 and the answer is not on page 4.",
+      "Page 2 formula S=(n/360)πr² is dimensionally correct for n in degrees and fixed radius; page 6 monotonicity follows because S is proportional to n for fixed r.",
+      "Page 1/2 issue evidence: the bundle contains no figure, figure_spec, or figure_scene on any card; zh-CN cover cue '先看图' is unfulfilled; English cue 'Start here' is not equivalent.",
+      "Page 2 issue evidence: both languages list central angle but do not define it; en 'the arc between them' does not disambiguate the two possible arcs between the radii endpoints.",
+      "Page 1 issue evidence: zh-CN '认清扇形' vs en 'Name the sector' is a semantic shift."
+    ]
+  }
+}
