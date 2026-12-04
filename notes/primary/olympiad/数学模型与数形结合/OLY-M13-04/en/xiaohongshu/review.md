@@ -1,0 +1,66 @@
+# Automated bilingual bundle review (human approval NOT_RUN)
+
+Topic: OLY-M13-04
+
+Edition: xhs-en
+
+Fingerprint: 29c3b17a01b4cb793c1fd208712e8f4e439d7032b3ca7bf7329c9904d8560d42
+
+Bilingual bundle hash: 27c5efff25f4c9ff7143f520420199608b08e605552afca0290ffebcc9f6fa4b
+
+## Independent math agent (both languages)
+
+{
+  "verdict": "pass",
+  "checked_languages": [
+    "zh-CN",
+    "en"
+  ],
+  "checked_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "issues": [],
+  "evidence": [
+    "zh-CN/en p1: cover and lead preserve the same-operation both-sides condition; no quantitative claim beyond the balance metaphor.",
+    "p2: a=b ⇒ a+c=b+c is correct for all real c; subtraction is explicitly described as the same operation on both sides.",
+    "p3: 3+5=8 correctly identifies equal quantities.",
+    "p4: (3+5)+2=10 and 8+2=10; replacing 3+5 by 8 preserves the value, so the substitution example is correct.",
+    "p5: c≠0, a=b ⇒ a/c=b/c is correct; the multiplication statement ac=bc is also valid, and the nonzero divisor condition is displayed.",
+    "p6: x+5=12; subtracting 5 from both sides gives x=7; check 7+5=12 is correct.",
+    "p7: x+8=17 is presented as independent practice; no answer or solution step is leaked, and q1 is unique.",
+    "p8: x+8−8=17−8 gives x=9; check 9+8=17 is correct; answer_to q1 matches, and the one-sided-subtraction feedback is accurate.",
+    "zh-CN/en sentence-by-sentence: instructional meanings and MathML are equivalent; English authored prose contains no untranslated Han text; only platform brand injection is external.",
+    "No figures are used, so no diagram or geometric claims require checking; source scope remains primary Olympiad without claiming exam provenance."
+  ]
+}
+
+## Visual review (this edition)
+
+{
+  "verdict": "pending",
+  "issues": [],
+  "evidence": [
+    "NOT_RUN: visual review explicitly skipped for production"
+  ]
+}
+
+## Cross-edition comparison (first edition reviewer)
+
+{
+  "verdict": "pending",
+  "issues": [],
+  "evidence": [
+    "NOT_RUN: visual review explicitly skipped for production"
+  ]
+}
+
+## Limits
+
+Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
