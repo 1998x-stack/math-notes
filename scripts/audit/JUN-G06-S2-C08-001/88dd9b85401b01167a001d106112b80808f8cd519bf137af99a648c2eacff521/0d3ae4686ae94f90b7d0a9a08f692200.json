@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S2-C08-001",
+  "fingerprint": "88dd9b85401b01167a001d106112b80808f8cd519bf137af99a648c2eacff521",
+  "call_id": "0d3ae4686ae94f90b7d0a9a08f692200",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "ca6e6b78aaa8c1c3035a3e2fc61c4ac33d6562ca731a714ca2f5dfea47e41ab1",
+  "image_sha256": [],
+  "usage": {
+    "input": 51226,
+    "output": 17738,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17337,
+    "totalTokens": 68964
+  },
+  "outcome": "completed",
+  "output_sha256": "4c7b7e2a06ecc5bb60b286df75a913be6274f4fd4e4c992f7598259ca9ad8b79",
+  "completed_at": "2026-12-04T18:17:47.501970+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The face card omits the defining condition that all six faces are rectangles (squares are special rectangles). The stated properties also hold for a general parallelepiped, so the cuboid's defining face shape is not stated. Add 'all faces are rectangles' (or 'adjacent faces are perpendicular') in both languages."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The practice card is labeled '独立试做' but already displays the substituted equation 8−E+6=2, while the cue says to substitute first. This removes the setup step and makes the practice guided rather than independent. Remove the pre-substituted equation and keep only V=8, F=6 and the task, or change the cue/task to solving the displayed equation; keep the full substitution on page 7."
+      }
+    ],
+    "evidence": [
+      "Page 3: 12 edges = 3 direction groups × 4 parallel equal edges per group; correct for a cuboid.",
+      "Page 4: 8 vertices, each incident with 3 edges; 8×3/2=12 edges, consistent.",
+      "Page 5: Euler check 8−12+F=2 gives F=6; correct.",
+      "Page 6: 8−E+6=2 gives E=12; the answer is correct, but the equation is already set up for the learner.",
+      "Page 7: answer E=12 and recap 6 faces/12 edges/8 vertices agree with pages 2–5.",
+      "Chinese and English statements and answers align mathematically; the substantive defects are the missing rectangular-face condition on page 2 and the over-scaffolded practice on page 6."
+    ]
+  }
+}
