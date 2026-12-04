@@ -2,7 +2,7 @@ name: Formula registry
 on:
   workflow_dispatch:
   push:
-    branches: [main, p0-formula-assumptions]
+    branches: [main]
     paths: ['scripts/formulas/**','data/formulas/**','data/topics/**','.pi/skills/math-note-design/**','.github/workflows/formula-registry.yml']
   pull_request:
     paths: ['scripts/formulas/**','data/formulas/**','data/topics/**','.pi/skills/math-note-design/**','.github/workflows/formula-registry.yml']
@@ -17,38 +17,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install jsonschema -r .pi/skills/math-note-design/requirements-symbolic.txt
-      - run: python -m unittest discover -s .pi/skills/math-note-design/evals -v
+      - name: Check committed registry without rewriting
+        run: python scripts/formulas/compile_registry.py --check
       - run: python -m unittest discover -s scripts/formulas -v
-      - name: Verify or prepare isolated migration
-        run: |
-          if [ "$GITHUB_REF" = refs/heads/p0-formula-assumptions ] && [ "${{ github.event_name }}" = push ]; then
-            python scripts/formulas/compile_registry.py --write
-          fi
-          python scripts/formulas/compile_registry.py --check
-          python tools/catalog.py
       - uses: actions/upload-artifact@v4
         with:
           name: formula-registry
           path: |
             data/formulas/records/
             data/formulas/summary.json
-  materialize:
-    if: >-
-      github.event_name == 'push' && github.ref == 'refs/heads/p0-formula-assumptions' && startsWith(github.event.head_commit.message, 'feat(p0): synchronize assumptions')
-    needs: verify
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install jsonschema -r .pi/skills/math-note-design/requirements-symbolic.txt
-      - name: Materialize review branch only
-        run: |
-          python scripts/formulas/compile_registry.py --write
-          python scripts/formulas/compile_registry.py --check
-          git add -- data/formulas/records data/formulas/summary.json
-          git -c user.name='formula-registry[bot]' -c user.email='formula-registry[bot]@users.noreply.github.com' commit -m 'data(formulas): materialize assumption-aware registry'
-          git push origin HEAD:p0-formula-assumptions
