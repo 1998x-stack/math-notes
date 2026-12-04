@@ -82,7 +82,7 @@ def render(topic: dict, language: str = "zh-CN", platform: str = "douyin",
            timeout: int = 1800) -> dict:
     core.require(profile_name in core.PROFILES, "unknown profile")
     core.require(type(timeout) is int and 60 <= timeout <= 14400, "timeout must be 60..14400")
-    with core.edition_lock(topic, language, platform):
+    with core.edition_lock(topic, language, platform) as lock_fd:
         folder = core.check_edition(topic, language, platform)
         pub = core.read_json(folder / "publication.json")
         core.require(pub.get("status") != "published",
@@ -101,6 +101,10 @@ def render(topic: dict, language: str = "zh-CN", platform: str = "douyin",
         }
         build_id = core.digest(identity)
         base = core.cache_base(topic, language, platform, profile_name)
+        for p in core.PROFILES:
+            existing_base = core.cache_base(topic, language, platform, p)
+            core.require(not any(existing_base.glob(".incomplete-*")),
+                         "unfinished render found; run explicit recover first")
         dest = core.inside(base / build_id, core.STATE)
         if dest.exists():
             receipt = dest / "receipt.json"
@@ -141,7 +145,7 @@ def render(topic: dict, language: str = "zh-CN", platform: str = "douyin",
             log = temp / "render.log"
             with log.open("wb") as out:
                 try:
-                    run = runtime.run_process(command, cwd=author, env=env, stdout=out, timeout=timeout)
+                    run = runtime.run_process(command, cwd=author, env=env, stdout=out, timeout=timeout, lock_fd=lock_fd)
                 except (OSError, subprocess.TimeoutExpired) as e:
                     raise core.Blocked("Manim unavailable, crashed or exceeded timeout") from e
             core.require(run.returncode == 0, "Manim returned nonzero; inspect failure render.log")

@@ -187,6 +187,29 @@ class VideoTest(unittest.TestCase):
         with self.assertRaises(core.Blocked):
             engine.runtime.checkpoints(log)
 
+    def test_explicit_recovery_archives_unsealed_without_rebuilding(self):
+        from scripts.video.recovery import recover
+        _, folder = self.draft()
+        base = core.cache_base(self.topic, "zh-CN", "douyin", "preview")
+        abandoned = base / ".incomplete-test"
+        abandoned.mkdir(parents=True)
+        (abandoned / "render.log").write_text("crash evidence")
+        self.assertEqual(core.status(self.topic)["builds"][0]["status"], "interrupted_or_active")
+        with self.assertRaises(core.Blocked):
+            core.verify(self.topic)
+        result = recover(self.topic)
+        self.assertEqual(len(result["archived"]), 1)
+        self.assertEqual((self.root / result["archived"][0] / "render.log").read_text(), "crash evidence")
+        self.assertFalse(abandoned.exists())
+        self.assertEqual(recover(self.topic)["archived"], [])
+
+    def test_false_published_claim_is_not_reported_as_published(self):
+        _, folder = self.draft()
+        manifest = core.read_json(folder / "publication.json")
+        manifest["status"] = "published"
+        core.write_json(folder / "publication.json", manifest)
+        self.assertEqual(core.status(self.topic)["status"], "blocked")
+
     def test_published_edition_is_write_protected(self):
         _, folder = self.draft()
         p = json.loads((folder / "publication.json").read_text())

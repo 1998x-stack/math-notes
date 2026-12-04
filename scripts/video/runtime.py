@@ -64,11 +64,12 @@ def child_env(temp):
     return env
 
 
-def run_process(command, *, cwd, env, stdout, timeout):
+def run_process(command, *, cwd, env, stdout, timeout, lock_fd=None):
     # Start an independent process group so timeout/interrupt cannot leave LaTeX
     # or encoder children writing into an abandoned build.
     process = subprocess.Popen(command, cwd=cwd, env=env, stdout=stdout,
-                               stderr=subprocess.STDOUT, start_new_session=True)
+                               stderr=subprocess.STDOUT, start_new_session=True,
+                               pass_fds=() if lock_fd is None else (lock_fd,))
     try:
         return subprocess.CompletedProcess(command, process.wait(timeout=timeout))
     except BaseException:

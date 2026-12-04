@@ -103,7 +103,7 @@ def edition_lock(topic: dict, language: str, platform: str):
         except BlockingIOError as e:
             raise Blocked("another process owns this video edition") from e
         try:
-            yield
+            yield f.fileno()
         finally:
             fcntl.flock(f.fileno(), fcntl.LOCK_UN)
 
@@ -184,6 +184,8 @@ def _scaffold(topic, language, platform):
         require(folder.is_dir(), "video path is not a directory")
         check_edition(topic, language, platform)
         return {"state": "reused", "path": str(folder.relative_to(ROOT))}
+    require(not any(cache_base(topic, language, platform, p).exists() for p in PROFILES),
+            "orphaned video cache; recover source explicitly, do not regenerate")
     folder.parent.mkdir(parents=True, exist_ok=True)
     temp = Path(tempfile.mkdtemp(prefix=".video-draft-", dir=folder.parent))
     try:
@@ -238,6 +240,8 @@ def check_edition(topic: dict, language: str, platform: str) -> Path:
         and pub.get("language") == language and pub.get("platform") == platform,
         "publication identity mismatch"
     )
+    from .publication import validate
+    validate(folder, pub)
     return folder
 
 
@@ -277,7 +281,7 @@ def runner_hash() -> str:
     return digest({p.name: sha(p) for p in sorted(Path(__file__).parent.glob("*.py"))})
 
 
-def receipt_status(receipt_path: Path, *, current=None, edition=None) -> dict:
+def receipt_status(receipt_path: Path, *, current=None, edition=None, staged_id=None) -> dict:
     """Never trust a cached 'done' flag without checking exact bytes."""
     try:
         inside(receipt_path, STATE)
@@ -288,7 +292,9 @@ def receipt_status(receipt_path: Path, *, current=None, edition=None) -> dict:
             require((record.get("topic_id"), record.get("language"), record.get("platform"),
                      record.get("profile")) == edition, "receipt belongs to another edition/profile")
         video = inside(receipt_path.parent / "video.mp4", STATE)
-        require(record.get("schema_version") == 1 and record.get("build_id") == receipt_path.parent.name,
+        expected_id = staged_id or receipt_path.parent.name
+        require(bool(re.fullmatch(r"[0-9a-f]{64}", expected_id)), "invalid build directory ID")
+        require(record.get("schema_version") == 1 and record.get("build_id") == expected_id,
                 "invalid build receipt")
         require(video.is_file() and sha(video) == record.get("video_sha256"),
                 "missing or mutated cached video")
@@ -320,8 +326,9 @@ def receipt_status(receipt_path: Path, *, current=None, edition=None) -> dict:
                 or identity.get("runner_sha256") != runner_hash()):
             return {"status": "stale", "build_id": record["build_id"]}
         return {"status": "reusable", "build_id": record["build_id"],
-                "profile": record["profile"], "video": str(video.relative_to(ROOT))}
-    except (OSError, ValueError, KeyError, TypeError, Blocked) as e:
+                "profile": record["profile"], "video": str(video.relative_to(ROOT)),
+                "runtime_verified": False}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, Blocked) as e:
         return {"status": "blocked", "reason": str(e)[:400], "build_id": receipt_path.parent.name}
 
 

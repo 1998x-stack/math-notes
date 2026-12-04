@@ -3,6 +3,8 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import signal
+import subprocess
 from . import core
 
 
@@ -14,6 +16,8 @@ def parser():
     plan.add_argument("--limit", type=int, default=25)
     sub.add_parser("status", help="summarize existing video editions").add_argument("--topic", required=True)
     sub.add_parser("verify", help="verify existing immutable build receipts").add_argument("--topic", required=True)
+    recovery = sub.add_parser("recover", help="explicitly archive interrupted builds or promote sealed ones")
+    recovery.add_argument("topic")
     create = sub.add_parser("scaffold", help="create one safe draft, never regenerate old work")
     create.add_argument("topic")
     run = sub.add_parser("render", help="render one explicitly authored Scene, never auto-publish")
@@ -21,7 +25,7 @@ def parser():
     run.add_argument("--profile", choices=tuple(core.PROFILES), default="preview")
     run.add_argument("--scene-class", required=True)
     run.add_argument("--timeout", type=int, default=1800)
-    for sp in (plan, sub.choices["status"], sub.choices["verify"], create, run):
+    for sp in (plan, sub.choices["status"], sub.choices["verify"], create, run, recovery):
         sp.add_argument("--language", choices=core.LANGUAGES, default="zh-CN")
         sp.add_argument("--platform", choices=core.PLATFORMS, default="douyin")
     return p
@@ -45,6 +49,11 @@ def main(argv=None):
                 value = core.status(topic, args.language, args.platform)
             elif args.cmd == "verify":
                 value = core.verify(topic, args.language, args.platform)
+            elif args.cmd == "recover":
+                from .recovery import recover
+                value = recover(topic, args.language, args.platform)
+                print(json.dumps(value, ensure_ascii=False, indent=2))
+                return 2 if value["blocked"] else 0
             elif args.cmd == "render":
                 from .render import render
                 value = render(topic, args.language, args.platform, args.profile,
@@ -53,10 +62,16 @@ def main(argv=None):
                 raise AssertionError(args.cmd)
         print(json.dumps(value, ensure_ascii=False, indent=2))
         return 0
-    except (core.Blocked, ValueError, OSError) as e:
+    except KeyboardInterrupt:
+        print(json.dumps({"status": "interrupted", "reason": "interrupted; retained recoverable evidence"}), file=sys.stderr)
+        return 130
+    except (core.Blocked, ValueError, OSError, subprocess.SubprocessError) as e:
         print(json.dumps({"status": "blocked", "reason": str(e)[:700]}, ensure_ascii=False), file=sys.stderr)
         return 2
 
 
 if __name__ == "__main__":
+    def stop(_signum, _frame):
+        raise KeyboardInterrupt("SIGTERM")
+    signal.signal(signal.SIGTERM, stop)
     sys.exit(main())
