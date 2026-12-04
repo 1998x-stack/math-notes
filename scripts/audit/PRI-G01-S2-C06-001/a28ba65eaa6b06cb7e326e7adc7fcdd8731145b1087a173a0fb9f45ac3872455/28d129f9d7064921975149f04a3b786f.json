@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S2-C06-001",
+  "fingerprint": "a28ba65eaa6b06cb7e326e7adc7fcdd8731145b1087a173a0fb9f45ac3872455",
+  "call_id": "28d129f9d7064921975149f04a3b786f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a270ca9c0bf47a91a1857751a98e043e08ab9959b912240aa259c47373895bf8",
+  "image_sha256": [],
+  "usage": {
+    "input": 55324,
+    "output": 28135,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 27398,
+    "totalTokens": 83459
+  },
+  "outcome": "completed",
+  "output_sha256": "ac430817acdcdca93b031540a6476cc88a2d1d9a235907adec84f6152a8886c6",
+  "completed_at": "2026-12-04T09:42:46.263794+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "In both languages the only concept page for all four shapes shows them unlabeled and never gives their names; the page-3 example names only the square, so the page-4 practice asks students to name the rectangle, triangle and circle before instruction. Add visible labels/names (长方形/rectangle, 正方形/square, 三角形/triangle, 圆/circle) on this concept page or immediately before the practice, while keeping the practice figure unlabeled."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "In both languages the feedback says rectangles and squares each have 4 sides but does not state the distinguishing property; with the page-2 cue 'look at sides and corners', a student cannot distinguish a square from a non-square rectangle because both have 4 sides and 4 corners. Add '正方形四条边一样长；长方形对边一样长' (square: all four sides equal; rectangle: opposite sides equal) or equivalent to the answer/recap."
+      }
+    ],
+    "evidence": [
+      "Page 2/4/5 scene coordinates: rectangle R1(1,4.2)-R2(5,4.2)-R3(5,5.4)-R4(1,5.4) is 4 by 1.2; square S1(7,4.2)-S2(8.4,4.2)-S3(8.4,5.6)-S4(7,5.6) is 1.4 by 1.4; triangle T1(1.5,1)-T2(4,1)-T3(2.75,2.8) has 3 sides; circle center (7.8,1.9), radius 1.1. Positions are top-left rectangle, top-right square, bottom-left triangle, bottom-right circle, matching the practice order and answer mapping.",
+      "Page 3 scene: cube origin (1,1,0) with length=width=height=1.5; traced square Q1(4.5,1)-Q2(6,1)-Q3(6,2.5)-Q4(4.5,2.5) is also 1.5 by 1.5, so tracing a cube face correctly yields a square.",
+      "Page 5 answer text correctly maps the figure: top row rectangle then square; bottom row triangle then circle. The listed properties 4 sides, 3 sides, no corners are true, but the rectangle/square distinction is missing (issue above).",
+      "Page 6 examples are correct with the qualifier 'often': a textbook cover is often a rectangle and a clock face is often a circle.",
+      "English/Chinese comparison: rectangle=长方形, square=正方形, triangle=三角形, circle=圆; page order and answer order match in both decks. No mathematical mistranslation was found.",
+      "Source alignment: the deck covers the four plane shapes and an example of tracing a solid face, consistent with the topic description; no exam-board provenance or external statistics are claimed."
+    ]
+  }
+}
