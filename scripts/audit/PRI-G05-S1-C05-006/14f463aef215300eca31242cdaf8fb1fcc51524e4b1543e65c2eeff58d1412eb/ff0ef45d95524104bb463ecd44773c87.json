@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S1-C05-006",
+  "fingerprint": "14f463aef215300eca31242cdaf8fb1fcc51524e4b1543e65c2eeff58d1412eb",
+  "call_id": "ff0ef45d95524104bb463ecd44773c87",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "18738d8b0d4ab0403a12366daaa1135742dc296e350c4d5c33e6077c36315b81",
+  "image_sha256": [],
+  "usage": {
+    "input": 51484,
+    "output": 28082,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 27294,
+    "totalTokens": 79566
+  },
+  "outcome": "completed",
+  "output_sha256": "73f29c51490c59228884cc67ef69346f97e6222a763a94600d22d82f67a7890f",
+  "completed_at": "2026-12-04T13:05:40.871869+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level scope gap: the source topic includes S(△AOB):S(△COD)=AB²:CD², but the deck never states or justifies this ratio; the example's 8/2 and practice's 16/4 are presented as given. Either add a card deriving/stating the ratio, or explicitly scope the note to equal-area wings and label those areas as given data."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Card title and repeated takeaways say '左右两翼相等'/'equal side wings' (also page 1 cover takeaway and page 5 answer takeaway). The proved claim is equal area, not congruent triangles; in a non-isosceles trapezoid the wings are not congruent. Change to '左右两翼面积相等'/'equal-area side wings' consistently."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The figure is an isosceles trapezoid: A(0,0), B(6,0), C(4.5,4), D(1.5,4) gives AD=BC=√18.25. The source only assumes a convex trapezoid with AB∥CD. The symmetry makes the wings actually congruent and can suggest symmetry is the reason for equal area. Use a non-isosceles trapezoid with the same bases/height (e.g. shift the top base) or explicitly label the drawing as a special case."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English proof text is mathematically less precise than the Chinese: 'share base AB and height' should be 'have the same base AB and equal heights'; 'remove △ABO' should be 'subtract the common △ABO from both'. The current wording omits that ABO is common to both triangles and can break the logical step."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Chinese practice notation '△AOB=16 cm²，△COD=4 cm²' equates a triangle with an area. Use 'S_{△AOB}=16 cm²' or '△AOB的面积=16 cm²' consistently with the S notation on page 2. English should also say 'area of △COD=4 cm²' rather than omitting 'area of' for the second triangle."
+      }
+    ],
+    "evidence": [
+      "Page 2 proof verified: AB∥CD makes triangles ABD and ABC have base AB and equal heights, so [ABD]=[ABC]; subtracting the common [ABO] gives [AOD]=[BOC].",
+      "Page 3 example verified: total (6+3)×4/2=18; wing (18−8−2)/2=4 cm². The coordinates A(0,0), B(6,0), C(4.5,4), D(1.5,4) give O=(3,8/3), with areas AOB=8, COD=2, AOD=BOC=4.",
+      "Page 4 practice verified: total (8+4)×6/2=36; 36−16−4=16; 16/2=8 cm², so the answer 8 cm² is correct.",
+      "Translation comparison found the page 2 English omission noted above; the Chinese '同底等高，减去公共△ABO' is precise.",
+      "Figure check: the page 2 trapezoid is isosceles (AD=BC=√18.25), which is not stated in the source and visually implies congruence/symmetry rather than only equal area."
+    ]
+  }
+}
