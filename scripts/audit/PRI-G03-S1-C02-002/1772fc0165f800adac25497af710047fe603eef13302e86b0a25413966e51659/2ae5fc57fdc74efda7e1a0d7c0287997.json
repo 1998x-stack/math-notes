@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G03-S1-C02-002",
+  "fingerprint": "1772fc0165f800adac25497af710047fe603eef13302e86b0a25413966e51659",
+  "call_id": "2ae5fc57fdc74efda7e1a0d7c0287997",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "0a1bcb54c5d6d99f7ef1550e0eb04118088b824674934d21fd5a39783e9ce0dd",
+  "image_sha256": [],
+  "usage": {
+    "input": 52127,
+    "output": 30296,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 29607,
+    "totalTokens": 82423
+  },
+  "outcome": "completed",
+  "output_sha256": "a75de71b7fcb9a6fa65d88c5fbb81e2f8e09d68fe1016c816e28927c612c7043",
+  "completed_at": "2026-12-04T07:01:57.269003+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover takeaway 'Line up; start at the ones' is not equivalent to Chinese '对齐数位，从个位乘起': it drops the object 'place values' and the action 'multiply'. Change to 'Line up place values; start multiplying at the ones.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The carry digits in the vertical MathML are full-size top-row numerals: '1 3' above 28×4 (and '1 2' above 36×4 on page 5). This contradicts the source instruction that carries be written smaller and can be misread as '13'/'12'. Render carries in a smaller script/annotated carry row and explain the hundreds carry; for 28×4 the essential ones carry is 3 above the tens."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English hint 'remember the carry' translates Chinese '别忘加进位' but omits the key operation 'add'. Change to 'remember to add the carry.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The practice 36×4 is a newly written close variation, but the cited source row only contains the 28×4 example and the card does not label 36×4 as new/derived. Add a visible 'original practice'/'derived practice' label or a source for 36×4."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English title 'Three checks' is not equivalent to Chinese '三步检查' (three-step check) and the page shows only two check blocks. Use 'Three-step check' (and 'Calculation order' for 'Order') so the heading matches the takeaway's three steps."
+      }
+    ],
+    "evidence": [
+      "Page 2: 8×4=32, so write 2 in the ones and carry 3 to the tens; the stated carry rule is arithmetically correct.",
+      "Page 3: independent check 8×4=32 (write 2, carry 3); 2×4+3=11; therefore 28×4=112. The product is correct; the reported defect is the full-size carry notation, not the arithmetic.",
+      "Page 4: practice 36×4 has only '?' placeholders and no answer on the page; page 5 immediately follows with the answer, so there is no answer leak.",
+      "Page 5: independent check 6×4=24 (write 4, carry 2); 3×4+2=14; therefore 36×4=144. The product is correct; the same carry-notation clarity issue remains.",
+      "Page 6: the takeaway has three steps (align, ones, add carry), but the English title 'Three checks' and block title 'Order' do not match the Chinese wording closely.",
+      "Source scope: the cited source description contains the 28×4 example, not the 36×4 practice; the practice is mathematically correct but is not visibly identified as new/derived."
+    ]
+  }
+}
