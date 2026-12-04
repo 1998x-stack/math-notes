@@ -224,11 +224,12 @@ def main(argv=None):
             print(json.dumps(result,ensure_ascii=False,indent=2))
             return int(not result["ok"])
     if a.cmd in ("inspect-existing","recover-seal"):
-        with controller_lock(),contextlib.closing(db.connect()) as conn:
-            if a.cmd=="recover-seal": asset_lifecycle.assert_idle()
+        with controller_lock():
             packet=plan(c,a.topic)[0]
-            result=(inspect_existing(packet,c) if a.cmd=="inspect-existing"
-                    else recover_known_seal(conn,packet,c))
+            if a.cmd=="inspect-existing": result=inspect_existing(packet,c)
+            else:
+                asset_lifecycle.assert_idle()
+                with contextlib.closing(db.connect()) as conn: result=recover_known_seal(conn,packet,c)
             print(json.dumps(result,ensure_ascii=False,indent=2))
             return int(not result["ok"])
     if a.cmd=="retry":

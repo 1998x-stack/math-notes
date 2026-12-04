@@ -56,14 +56,28 @@ def _head(journal,packet,inv):
             files[ep["dest"]+"/"+name]=h
     if not journal.head_matches(files):
         raise Blocked("asset bytes do not match committed Git HEAD")
+    for ep in edition_packets(packet):
+        prefix=ep["dest"]+"/"
+        tracked=set(journal.git("ls-tree","-r","-z","--name-only","HEAD","--",ep["dest"]).decode().split("\\0"))-{""}
+        expected={prefix+n for n in inv[ep["variant"]]}
+        if tracked-{prefix+".gitkeep"}!=expected: raise Blocked("Git HEAD has extra or missing edition files")
     return journal.git("rev-parse","HEAD").decode().strip()
+
+def _fsync_dir(path):
+    fd=os.open(path,os.O_RDONLY)
+    try: os.fsync(fd)
+    finally: os.close(fd)
 
 def _copy(source,target,expected):
     if target.exists():
         if inventory(target,ignore_gitkeep=True)!=expected: raise Blocked("existing lifecycle copy differs")
         return
-    shutil.copytree(source,target)
-    if inventory(target,ignore_gitkeep=True)!=expected: raise Blocked("lifecycle snapshot differs")
+    target.parent.mkdir(parents=True,exist_ok=True)
+    tmp=target.parent/(".copy-"+uuid.uuid4().hex)
+    shutil.copytree(source,tmp)
+    if inventory(tmp,ignore_gitkeep=True)!=expected: raise Blocked("lifecycle snapshot differs")
+    os.rename(tmp,target)
+    _fsync_dir(target.parent)
 
 def _bundle(packet,paths):
     b={ep["routing"]["language"]:read(paths[ep["variant"]]/"content.json")
@@ -211,12 +225,14 @@ def apply_revision(conn,packet,revision,journal):
                 raise Blocked("unexpected live edition during revision")
             displaced.parent.mkdir(parents=True,exist_ok=True)
             os.rename(dest,displaced)
+            _fsync_dir(dest.parent); _fsync_dir(displaced.parent)
         if not displaced.is_dir() or inventory(displaced,ignore_gitkeep=True)!=tx["base"][v]:
             raise Blocked("missing original edition during replay")
         if inventory(staged,ignore_gitkeep=True)!=tx["new"][v]: raise Blocked("install copy differs")
         if (displaced/".gitkeep").is_file() and not (staged/".gitkeep").exists():
             shutil.copy2(displaced/".gitkeep",staged/".gitkeep")
         os.rename(staged,dest)
+        _fsync_dir(staged.parent); _fsync_dir(dest.parent)
     if _inventory(packet,_paths(packet))!=tx["new"]: raise Blocked("revision install incomplete")
     return {"ok":True,"revision":revision,"status":"INSTALLED_NOT_SEALED",
             "next":"commit only this topic directory, then reseal; do not run production yet"}
@@ -226,8 +242,13 @@ def reseal(conn,packet,revision,journal):
     assert_current(packet); folder,tx=_load(packet,revision); key=packet["key"]
     marker=_marker(key)
     if tx["kind"]=="revision":
-        if not marker.exists() or read(marker)!={"revision":revision,"receipt":sha(folder/"receipt.json")}:
-            raise Blocked("revision not explicitly installed")
+        if not marker.exists():
+            row=_row(conn,key)
+            old=__import__("json").loads(row["packet"]) if row else {}
+            if old.get("asset_revision")!=revision or row["status"]!="MANUAL_REVIEW":
+                raise Blocked("revision not explicitly installed")
+        elif read(marker)!={"revision":revision,"receipt":sha(folder/"receipt.json")}:
+            raise Blocked("another revision is pending")
     elif marker.exists(): raise Blocked("pending revision prevents adoption")
     actual=_inventory(packet,_paths(packet))
     if actual!=tx["new"]: raise Blocked("live bytes do not match staged revision")
@@ -260,7 +281,8 @@ def reseal(conn,packet,revision,journal):
         with conn:
             conn.execute("UPDATE jobs SET packet=?,fingerprint=?,status='MANUAL_REVIEW',attempts=0,error=NULL,updated=? WHERE key=?",
                          (canonical(new_packet),fp,time.time(),key))
-    if marker.exists(): marker.unlink()
+    if marker.exists():
+        marker.unlink(); _fsync_dir(marker.parent)
     return {"ok":True,"revision":revision,"status":"MANUAL_REVIEW","fingerprint":fp,
             "seal":"MATCH","git_commit":head,"publication_unchanged":tx["kind"]=="adoption",
             "human_approval":"NOT_RUN","platform_testing":"NOT_RUN"}

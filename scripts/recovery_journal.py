@@ -5,7 +5,7 @@ one atomic transaction: replay accepts only the recorded before/after values.
 Never remove receipts or recover by guessing.
 """
 from pathlib import Path
-import re, time
+import os, re, time
 from .core import Blocked, atomic_json, canonical, digest, read
 
 def _path(state,key):
@@ -34,7 +34,7 @@ def _row(conn,key):
 
 def _after(row,tx):
     return (row is not None and row["fingerprint"]==tx["packet"]["fingerprint"]
-            and row["status"]==tx["status"] and row["attempts"]==0
+            and row["status"]==tx["status"] and row["attempts"]==tx.get("attempts",0)
             and row["error"]==tx["error"] and row["packet"]==canonical(tx["packet"]))
 
 def apply(conn,state,tx):
@@ -53,24 +53,27 @@ def apply(conn,state,tx):
     if old!=tx["checkpoint"]: atomic_json(cp,tx["checkpoint"])
     if current==before:
         with conn:
-            conn.execute("UPDATE jobs SET packet=?,fingerprint=?,status=?,attempts=0,error=?,updated=? WHERE key=?",
-                         (canonical(tx["packet"]),tx["packet"]["fingerprint"],tx["status"],tx["error"],time.time(),key))
+            conn.execute("UPDATE jobs SET packet=?,fingerprint=?,status=?,attempts=?,error=?,updated=? WHERE key=?",
+                         (canonical(tx["packet"]),tx["packet"]["fingerprint"],tx["status"],tx.get("attempts",0),tx["error"],time.time(),key))
     # Immutable completed receipt. An interrupted receipt write can be replayed.
     receipt=Path(state)/"archive"/"recovery"/("transaction-"+digest(tx)+".json")
     if receipt.exists():
         if read(receipt)!=tx: raise Blocked("recovery receipt collision")
     else: atomic_json(receipt,tx)
     path.unlink()
+    fd=os.open(path.parent,os.O_RDONLY)
+    try: os.fsync(fd)
+    finally: os.close(fd)
     return {"ok":True,"topic_id":key,"status":tx["status"],"fingerprint":tx["packet"]["fingerprint"],
             "archive":tx["archive"],"old_round":tx["old_round"],"new_round":tx["checkpoint"]["round"],
             "candidate_supplied":tx["checkpoint"].get("candidate") is not None,
             "review":"NOT_RUN: normal workflow must validate, review and render"}
 
-def begin(conn,state,row,packet,checkpoint,target_before,archive,old_round,status="PENDING",error=None):
+def begin(conn,state,row,packet,checkpoint,target_before,archive,old_round,status="PENDING",error=None,attempts=0):
     key=row["key"]
     if pending(state,key) is not None: raise Blocked("pending recovery transaction; replay first")
     tx={"key":key,"row":row,"packet":packet,"checkpoint":checkpoint,"target_before":target_before,
-        "archive":str(archive),"old_round":old_round,"status":status,"error":error}
+        "archive":str(archive),"old_round":old_round,"status":status,"error":error,"attempts":attempts}
     atomic_json(_path(state,key),tx)
     return apply(conn,state,tx)
 
