@@ -1,59 +1,14 @@
-# Automated bilingual bundle review (human approval NOT_RUN)
+# Editorial revision: PRI-G01-S1-C02-003
 
-Topic: PRI-G01-S1-C02-003
+5 and 3 make 8; 9 splits into 4 and 5. 6+3=9; inverse check 9−3=6. Dots distinguish the parts.
 
-Edition: xhs-zh-cn
+Edition: zh-CN/xiaohongshu
 
-Fingerprint: bdb14c7a0bfd8658470349b747f4370efa0b40eb357d3671742aa9b1febd9b9d
-
-Bilingual bundle hash: ad30e3e120f595e55e2fa04ce277b2459379a8dd338636b324b5d210cc0db667
-
-## Independent math agent (both languages)
-
-{
-  "verdict": "pass",
-  "checked_languages": [
-    "zh-CN",
-    "en"
-  ],
-  "checked_pages": [
-    1,
-    2,
-    3,
-    4,
-    5
-  ],
-  "issues": [],
-  "evidence": [
-    "Page 2: 5+3=8; inverse checks 8-5=3 and 8-3=5 confirm the number bond 5 and 3 make 8 / 8 splits into 5 and 3.",
-    "Page 3: 9-4=5; 4+5=9 confirms 9 splits into 4 and 5, and the remaining part after subtracting 4 is 5.",
-    "Page 4: practice 6+3=? is within 10 and does not display the answer; question_id q1 is present.",
-    "Page 5: 6+3=9; check 9-3=6 is correct; answer_to q1 matches page 4.",
-    "Both languages: operands, operators, results, number-bond definitions, practice/answer pairing and source scope (5+3, 9-4, 6+3 within 10) are equivalent; no figures are present, so no diagram geometry to validate.",
-    "No unsupported exam provenance or external claims; all arithmetic falls within the topic scope and grade 1 difficulty."
-  ]
-}
-
-## Visual review (this edition)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: human visual review required"
-  ]
-}
-
-## Cross-edition comparison (first edition reviewer)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: human visual review required"
-  ]
-}
-
-## Limits
-
-Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+- Content SHA-256: 2c30ac6f42775ee0b9b6d9b730447b6a6c11faec2694bc99e1591dc5df0faadb
+- HTML SHA-256: b63310bd159d06c36e9b24f2ac98f20530e489f6110ffcc5395cf27c665798c9
+- PNG manifest SHA-256: 29249dc379b11324ea7d66d2dec3d14db28ccd630db9fc1ecabcbc8da1638200
+- Prior review SHA-256: 4f5ef4619dfda4fcf28c0e5e55e9d7700fdbadf1c49a1a13058428ebfe317107 (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.
