@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G01-S1-C05-001
 
-Make ten: 9+6=10+5=15; 8+5=10+3=13; 7+6=10+3=13. Visual ten-frame is a count-preserving partition.
+Make ten: 9+6=10+5=15; 8+5=10+3=13; 7+6=10+3=13. Counters use distinct circles and squares; the first two rows hold ten, the last row holds the remainder.
 
 Edition: en/xiaohongshu
 
-- Content SHA-256: 40cadf1953e2bc4ab2bdf2442c2fcf4bfc38904e30d6cef1da46ce0943648af0
-- HTML SHA-256: 7209487194b9b99fbf60375eff0d20e8aea907082a64ee84a1632a15215a92ef
-- PNG manifest SHA-256: 09cf5608e3f82bdb55233d521691ae7c43cb4aef35c5f89e3afceb0f4c516a74
-- Prior review SHA-256: b76e2bfe200c4ca2fe2cc7b2fb042c7ac4f5cbc3d976e296eb7be45583bf3f24 (historical only; available in Git)
+- Content SHA-256: 9eedb599c5692d48cf99a658d8411174cafd49756225b52e474fbe36c9a8359f
+- HTML SHA-256: 4478e9f0c3ea59cc521086f035cb80a6c954067f163535fa5e55cc3572613e41
+- PNG manifest SHA-256: d7fe2fc6d7ead617a61dca74270f3bea94f223da84c0d488b4691aff950b3646
+- Prior review SHA-256: a74f618d0ce8af999a4d4a5c09549e4829fd90d5f7623df1a7d4d3a4c0137703 (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
