@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M06-08",
+  "fingerprint": "4bc61053bc32df5aa689985127f7d8c8d5fad650b984b1a0506c78b9b1029ac1",
+  "call_id": "83841c0cd03f42ea8aa4e44c87772272",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a014977f0a5fc065367ae215ee4c0947baff0f464032c6b3c7d76a0cca47e2e9",
+  "image_sha256": [],
+  "usage": {
+    "input": 50568,
+    "output": 16943,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16246,
+    "totalTokens": 67511
+  },
+  "outcome": "completed",
+  "output_sha256": "d705996e0b6cfab03f00f5094dc5e8be7394f56188079777b22fb20d38e08698",
+  "completed_at": "2026-12-04T15:08:16.347281+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "第4页中文和英文都把停留写成“到达后停留1小时 / Stop for 1 h after arriving”，但要求“全程平均速度”，第5页按总时间3小时给出4 km/h。若停留发生在到达终点之后，通常不计入行程时间，总时间应为2小时，平均速度应为6 km/h；因此答案依赖未说明的“到达后停留也计入总时间”约定。请改为“途中停留1小时”或明确说明“到达后的1小时也计入全程用时”，并同步第5页答案。"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "第2页公式 v_avg = s_total / t_total 未写出总时间>0 的定义域条件；除法要求总时间不为0。请在公式旁补上“总时间>0”/“total time > 0”。"
+      }
+    ],
+    "evidence": [
+      "Page 1–2: primary/olympiad scope matches the topic kind and grade label; student-feed sequence has hook, explain, example, practice, answer, recap; no figures are used, so no diagram claims need checking.",
+      "Page 3 zh-CN/en: 4/4 = 1 h and 2/2 = 1 h; with the listed 1 h stop included, total distance = 6 km, total time = 3 h, average = 6/3 = 2 km/h. The arithmetic is correct under the page's stated inclusion of stops.",
+      "Page 4 zh-CN/en: 8/8 = 1 h and 4/4 = 1 h. If the stated post-arrival stop is excluded from the journey, total time = 2 h and average = (8+4)/2 = 6 km/h; if it is explicitly included, total time = 3 h and average = 12/3 = 4 km/h. The statement does not resolve which convention applies.",
+      "Page 5 zh-CN/en: both decks compute 8/8 + 4/4 + 1 = 3 h and 12/3 = 4 km/h, confirming that the answer assumes the post-arrival stop is part of total time; this is the unstated assumption behind the P0 issue.",
+      "Page 6 zh-CN/en: recap states average speed = total distance ÷ total time and that stops count; it is consistent with the intended inclusion but does not fix the location/definition ambiguity in the exercise.",
+      "Translation check: all six cards align by layout and purpose; the symbolic formula has the same structure with localized mtext; the Chinese and English prose is equivalent, including the same post-arrival-stop ambiguity. No fabricated exam provenance was found; the source is an editorial olympiad outline, so the “Primary Olympiad” label is scope-consistent."
+    ]
+  }
+}
