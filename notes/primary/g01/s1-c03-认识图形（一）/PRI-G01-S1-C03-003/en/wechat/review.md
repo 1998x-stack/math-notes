@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G01-S1-C03-003
 
-Cylinder: congruent circular bases project as ellipses; rolling is possible on curved side, perpendicular to axis; sliding/tipping possible.
+Original card 04 introduces perpendicular/axis terminology before it is necessary. Use direct instructions with a horizontal can and distinguish rolling from sliding.
 
 Edition: en/wechat
 
-- Content SHA-256: c36d2bf22688260ffc239c4fca72ce851fd1d7f159a97bdccb8d0efa8ebb0a02
-- HTML SHA-256: 238478ca8421f8d905ee9683422dcc11162e871cfe5ba67651918be94c452431
-- PNG manifest SHA-256: 9b3f447ec63079fb7ff1bb82cc0b5677e8ad888636de3376515e5c2ace0803c3
-- Prior review SHA-256: 26cb69689c17093789e1ffc008447a39a519455a1f7e9477c358db16951f432f (historical only; available in Git)
+- Content SHA-256: 7ce031ea63d15cf3858ac91c511e0aced8e74a1c0bed871cb274e9de4ca0d158
+- HTML SHA-256: bb55edf58ea8d1451d2673ce20874f46ead2a55302ccdc6ef38bfa36b38f3103
+- PNG manifest SHA-256: 4a25272a0d076dd0e7f8bbfb6a5398f5c7efcbbcce7dc3cc55ea2eb5af7277fb
+- Prior review SHA-256: dbf7c0f98a5af906cd5764ff8974282d2deabaf9b13e3addb7c4c6536efc9c82 (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
