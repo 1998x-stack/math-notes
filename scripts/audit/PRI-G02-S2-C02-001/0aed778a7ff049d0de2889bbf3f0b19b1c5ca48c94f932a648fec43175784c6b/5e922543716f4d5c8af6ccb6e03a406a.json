@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S2-C02-001",
+  "fingerprint": "0aed778a7ff049d0de2889bbf3f0b19b1c5ca48c94f932a648fec43175784c6b",
+  "call_id": "5e922543716f4d5c8af6ccb6e03a406a",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "8734ebdb07f46d3107ee51b1e0d9df662e557bfa2f075943c1c02788d2fd08ef",
+  "image_sha256": [],
+  "usage": {
+    "input": 50505,
+    "output": 19640,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18862,
+    "totalTokens": 70145
+  },
+  "outcome": "completed",
+  "output_sha256": "b2bebee17eb09d274b12e8970fc9d446cfe9b90ec4bb93cf23aab30ad4e904d7",
+  "completed_at": "2026-12-04T05:46:04.287370+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The source topic calls for a 10×10×10 cube / ten-hundreds model to establish 1000, but page 2 is only formula and text; page 3's place-value-100 figure represents 100, not ten hundreds or 1000. For Grade 2, the new unit 'thousand' is left without the requested concrete/pictorial referent. Add an exact ten-hundreds or thousand-cube representation (or split the visual explanation) before the place-value order."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The place-value order is written '个位 → 十位 → 百位 → 千位' / 'Ones → tens → hundreds → thousands' under a right-to-left heading. The right-pointing arrows can be read as a left-to-right spatial order, opposite to the numeral order 千位 百位 十位 个位. Use a four-column place-value chart or explicitly label the sequence as right-to-left."
+      },
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "The independent practice asks exactly the fact already stated on page 2: 10×100=1000. The answer 1000 is visible before the practice, so the practice is not independent and leaks the answer. Replace it with a near-transfer not previously displayed, e.g., 8 groups of 100 plus 2 groups of 100, keeping the answer only on page 7."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "Page 6 also asks '说一说是几位数' / 'say how many digits,' but page 7 only gives 1000 and its place values; it never explicitly states that 1000 is a four-digit number. Add '1000是四位数' / '1000 is a four-digit number.'"
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English localization has unclear or elliptical place-value wording: 'See the rate' (pp. 1–2) is not a clear translation of '看进率'; '1 in hundreds; 0 in tens and ones' (p3), 'left of hundreds' (p4), and 'write 1 in thousands' (p5) omit 'the ... place.' Use 'See the place-value step'; '1 in the hundreds place; 0 in the tens and ones places'; 'to the left of the hundreds place'; 'write 1 in the thousands place.'"
+      }
+    ],
+    "evidence": [
+      "p2: 10×100=1000 verified; p5: 999+1=1000 verified; p3: 100=1×100+0×10+0×1; p7: 1000=1×1000+0×100+0×10+0×1 and has four digits.",
+      "p6 repeats the page-2 fact 10×100=1000; the answer 1000 is already visible before the practice, so the practice cannot be independent.",
+      "p7 feedback omits an explicit statement of how many digits 1000 has, despite the p6 prompt.",
+      "p4 sequence direction is inconsistent with numeral place order 千/百/十/个; the right arrows are ambiguous for Grade 2.",
+      "English p1–p7 core arithmetic matches Chinese; translation and terminology issues are noted above. No exam/source provenance claims found. Visual/browser audit NOT_RUN; review limited to supplied JSON content."
+    ]
+  }
+}
