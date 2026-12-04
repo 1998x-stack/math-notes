@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S1-C02-001",
+  "fingerprint": "8b347522831ec8e95df5d528013e2255a4af29ad3a647fbfe2241019d79554dd",
+  "call_id": "230e4b5f99c54fec8c92c9fe1d7f60b2",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "fe934ddbc48d79f7cb0930a2a2989088910bc36bf5c61aa89c1234358b4c500b",
+  "image_sha256": [],
+  "usage": {
+    "input": 50342,
+    "output": 23680,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23084,
+    "totalTokens": 74022
+  },
+  "outcome": "completed",
+  "output_sha256": "ad8c13d7a935ebb205d9af3c1123e25fe0e39df2438bcb8eaddb381e4cb3dcd5",
+  "completed_at": "2026-12-04T04:48:30.397180+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Both decks use × but do not explicitly name the multiplication sign or how to read it (乘/times), and the general relation 乘数×乘数=积 / factor×factor=product is only shown through a single example ('2 and 4 are factors; 8 is the product') rather than stated as required by the topic description. Add a concise sign/reading and general-relation block or card."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Chinese takeaway '相同加数才用乘法' asserts a necessary/only condition and is stronger than the English 'Use multiplication for equal addends'; it can imply multiplication is only for equal addends. Correct the Chinese to something like '求几个相同加数的和，可以用乘法' and align the English wording."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English deck consistently maps groups-first prose to addend-first expressions: '3 groups of 4' → 4×3, '4 groups of 2' → 2×4, and '4 groups of 3' → 3×4. The products are correct by commutativity, but in common English primary grouping notation the number of groups is usually written first (e.g. 3×4 for 3 groups of 4). The convention is never stated. Either state the addend-first convention explicitly or use group-first order in English and note commutativity."
+      }
+    ],
+    "evidence": [
+      "Pages 1–2: 3 groups of 4 = 4+4+4 = 12 = 4×3; area-grid rows=3, columns=4 has 12 unit cells and the caption matches.",
+      "Page 3: 4 groups of 2 = 2+2+2+2 = 8 = 2×4; the labels 2 and 4 as factors and 8 as product are mathematically correct.",
+      "Pages 4–5: 4 groups of 3 = 3+3+3+3 = 12 = 3×4; page 4 has question_id q1, page 5 has answer_to q1, and page 4 does not display the total.",
+      "MathML parity: zh-CN and en use identical symbolic structures on pages 3–5; independent recalculation found no arithmetic discrepancy.",
+      "Figure check: area-grid has exactly 3×4=12 cells; no mismatched geometry or count.",
+      "Translation check: page 1 Chinese '才' is not mirrored in the English takeaway, and English pages 1/3/5 use addend-first expressions for groups-first prose."
+    ]
+  }
+}
