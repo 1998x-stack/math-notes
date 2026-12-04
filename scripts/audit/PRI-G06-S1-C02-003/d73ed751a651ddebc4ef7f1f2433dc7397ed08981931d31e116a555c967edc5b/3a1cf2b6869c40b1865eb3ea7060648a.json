@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G06-S1-C02-003",
+  "fingerprint": "d73ed751a651ddebc4ef7f1f2433dc7397ed08981931d31e116a555c967edc5b",
+  "call_id": "3a1cf2b6869c40b1865eb3ea7060648a",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "5be90afa5c2a0c17d053d01ba3a0163dd696852f0139a442efdce92a00dec13b",
+  "image_sha256": [],
+  "usage": {
+    "input": 51042,
+    "output": 23396,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 22834,
+    "totalTokens": 74438
+  },
+  "outcome": "completed",
+  "output_sha256": "026842a7cddb6618a3667c043bbe675d7536fb7bb006432c9960b599bc7b9b0f",
+  "completed_at": "2026-12-04T13:36:51.364719+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English deck renders 单位“1” as 'unit 1' on the cover and throughout, but 'unit 1' is ambiguous in English (often a textbook unit) and is never defined. Use 'the whole' or 'the reference amount' and define it explicitly before the relation; keep the Chinese term unchanged."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English lead says 'storybooks are 3/5' without stating the whole. This omits the necessary reference quantity. Replace with '3/5 of the books are storybooks' or 'storybooks make up 3/5 of the books' so the condition matches 40 × 3/5 = 24."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The independent-practice card gives away the operation choice in its takeaway: '未知单位“1”，用除法' / 'Unit 1 unknown: divide.' This answers the stated goal of deciding between multiplication and division. Remove '用除法'/'divide' from the practice card and keep that rule on the answer card; use a question or neutral cue such as '先判断谁是单位1'/'Identify the whole first.'"
+      }
+    ],
+    "evidence": [
+      "zh-CN p3: 40 × 3/5 = 24; check 24 ÷ 40 = 3/5.",
+      "zh-CN p4: 24 ÷ (3/5) = 24 × 5/3 = 40; 24 ÷ 40 = 3/5; both inverse uses of the relation are correct.",
+      "zh-CN p5–p6: 30 ÷ (2/3) = 45; check 45 × 2/3 = 30; practice q1 is paired with answer_to q1.",
+      "en p3–p6: the same values and operations are used: 40×3/5=24, 24÷(3/5)=40, 24÷40=3/5, 30÷(2/3)=45, 45×2/3=30.",
+      "zh-CN p2/p7 and en p2/p7: the three fraction-problem types and the two inverse division formulas are mathematically correct.",
+      "No figures are used, so there is no diagram geometry or figure-label claim to verify; the deck does not claim exam provenance and stays within the topic's three fraction-word-problem types."
+    ]
+  }
+}
