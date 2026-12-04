@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-030",
+  "fingerprint": "17759be0b4ad2a396ff265f6270a6e1ad1efbdc42592a1bb07259ca206339e56",
+  "call_id": "209c96a26edc445c89548feb27f99b88",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "388cc3c04e388735bc4704ba555d6e14e8a1aa4bf069cab79b45d2e16eb3569d",
+  "image_sha256": [],
+  "usage": {
+    "input": 50230,
+    "output": 22004,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21526,
+    "totalTokens": 72234
+  },
+  "outcome": "completed",
+  "output_sha256": "1c9c3d0e39786e3ae8ff9c986db839dce6f42223c4255df87b493f2d75d55f77",
+  "completed_at": "2026-12-04T17:04:58.627110+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The answer-page takeaway '两个坐标都变' / 'Both coordinates change' overgeneralizes from the specific translation (4 right, 1 up). A translation may have a zero horizontal or vertical component, in which case one coordinate stays unchanged. Replace it with a rule such as '分别按横向、纵向位移检查两个坐标' / 'Check the horizontal and vertical displacements separately' or state the specific changes x+4 and y+1."
+      }
+    ],
+    "evidence": [
+      "Page 3, both languages: A(1,1)+(3,2)=(4,3), B(4,1)+(3,2)=(7,3), C(2,3)+(3,2)=(5,5); side vectors AB=(3,0), BC=(-2,2), CA=(-1,-2) and area 3 are unchanged, confirming a translation.",
+      "Pages 5-6, both languages: A(2,1)+(4,1)=(6,2); the answer page computes x=2+4=6 and y=1+1=2, and answer_to q-translation-1 matches the practice question_id.",
+      "Page 2: the geometry-transform figure is specified as translation and the caption/text state the same displacement for corresponding vertices; no numerical answer is exposed.",
+      "Page 4: the 'correct' block correctly requires the same displacement at all three vertices; the comparison has explicit wrong/correct roles and does not rely on color alone.",
+      "Pages 1-6: Chinese and English preserve the same page order, coordinates, operation, question-answer linkage, and stage scope as a primary supplement; no unsupported exact grade or exam provenance is claimed.",
+      "No relevant domain, endpoint, equality-case, or source-scope error was found in the integer-grid translation examples; the only defect is the page-6 generalized takeaway."
+    ]
+  }
+}
