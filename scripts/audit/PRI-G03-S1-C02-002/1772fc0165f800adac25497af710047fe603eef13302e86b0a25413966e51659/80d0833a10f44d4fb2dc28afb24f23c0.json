@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G03-S1-C02-002",
+  "fingerprint": "1772fc0165f800adac25497af710047fe603eef13302e86b0a25413966e51659",
+  "call_id": "80d0833a10f44d4fb2dc28afb24f23c0",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a79e088d5b41bda918baba2ccb9fe6f9fe17591b45e69486d99a9164fb6e27b8",
+  "image_sha256": [],
+  "usage": {
+    "input": 51852,
+    "output": 20240,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19754,
+    "totalTokens": 72092
+  },
+  "outcome": "completed",
+  "output_sha256": "4b8d82c95bcb19577c8a0943657cea3a702a54671ee8e6951ae4e1e54de93cf5",
+  "completed_at": "2026-12-04T07:05:58.790331+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Both language versions show the carry as full-size text ('进位3' / 'carry 3') rather than the standard small digit above the tens column required by the topic description ('进位的数字要写小一些'). The same occurs on page 5 with '进位2' / 'carry 2'. Correction: display a small 3/2 above the tens column and add an explicit instruction to write carries small; update the answer page accordingly."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English takeaway 'When a product reaches tens, carry the number of tens to the next place' is an unclear literal translation of '满几十'. It can be misread as requiring a multiple of ten. Correction: 'When a product is 10 or more, carry the tens digit to the next place.'"
+      }
+    ],
+    "evidence": [
+      "28×4: 8×4=32, write 2 carry 3; 2×4+3=11, write 1 in tens and 1 in hundreds => 112. Both languages match.",
+      "36×4: 6×4=24, write 4 carry 2; 3×4+2=14, write 4 in tens and 1 in hundreds => 144. Practice answer follows immediately; question_id q1 and answer_to q1 match.",
+      "Place-value alignment, carry positions, and final digits in the MathML tables are mathematically consistent; no answer leakage on the practice page.",
+      "Chinese and English page order and purposes align: cover, concept, worked example, practice, answer, summary. The source URL is an immutable GitHub blob and the practice is labelled self-composed/original, not exam provenance.",
+      "Primary grade 3 difficulty is appropriate; no domains, endpoints, or counterexamples apply. Arithmetic was independently re-solved in both languages."
+    ]
+  }
+}
