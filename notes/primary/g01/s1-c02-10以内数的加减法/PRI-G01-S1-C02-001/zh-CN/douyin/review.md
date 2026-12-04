@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G01-S1-C02-001
 
-Join disjoint parts; 2+1=3, 3+2=5. Both sides of the equals sign have the same value; count on 4, 5.
+Practice uses open circles that can render identically to filled circles (confirmed on subtraction comparison PNG); distinguish the two groups with circles and squares and explicitly explain the legend. Example 2+1=3 and practice 3+2=5 verified.
 
 Edition: zh-CN/douyin
 
-- Content SHA-256: 2c4a7bdf2b325c15ff4f00ba47de6270a0b89e983e3eba6720d08f25290898ee
-- HTML SHA-256: a718599829058b19d1c860d21ab32d2066049905aee6479f44f68ed135e46da3
-- PNG manifest SHA-256: 4fbbcedc4d1168748be0d326b94482096304227788632397222a8e1e48342e6f
-- Prior review SHA-256: dd7fa3c9c3c73100e59fccb4949540df6d4c581333341a1b6d41dcbc5184196f (historical only; available in Git)
+- Content SHA-256: 2aa17fce6c010879b4655db1dc40c5472865f55380cec4a34b83bcdd5bc9b54b
+- HTML SHA-256: 9b0d4fdb66d4e9f5e6b1507dd5c4147c3e52ce7eedc7536fa47a2e948a77bfaa
+- PNG manifest SHA-256: fb8c82de2e8116959f79ba7130bad0d54ab6d93ee2e63570d61b566f0449e972
+- Prior review SHA-256: 653f93e796a0d4652d794a1c109692d7d83770acba7a32e1ea3555cf8a147bfa (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
