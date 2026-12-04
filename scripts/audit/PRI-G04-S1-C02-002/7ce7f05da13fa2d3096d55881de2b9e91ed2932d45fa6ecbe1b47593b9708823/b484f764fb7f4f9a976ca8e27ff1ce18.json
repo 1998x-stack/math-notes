@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C02-002",
+  "fingerprint": "7ce7f05da13fa2d3096d55881de2b9e91ed2932d45fa6ecbe1b47593b9708823",
+  "call_id": "b484f764fb7f4f9a976ca8e27ff1ce18",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "5e72a028e3e4a351ff7c69b39447911e9d94df76e1e3336c7ce47826d75a29a8",
+  "image_sha256": [],
+  "usage": {
+    "input": 50075,
+    "output": 20164,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19586,
+    "totalTokens": 70239
+  },
+  "outcome": "completed",
+  "output_sha256": "1168e8b2a9f1713c850ed8874e5b07bfb9999ee968d3e46cabcf2d9833fb0809",
+  "completed_at": "2026-12-04T11:32:23.630437+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Both languages state only '末尾零不读' / 'End zeros are silent' (the same incomplete wording also appears on page 4). In 3005000 the zeros at the end of the 万级 in 300|5000 are not at the end of the whole number, yet they are silent. The rule must say '每级末尾的零不读' / 'zeros at the end of each four-digit period are silent'; otherwise the example appears to contradict the stated rule and can lead to '三百万零五千'."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The English deck does not translate or gloss the Chinese number readings: page 2 'yi | wan | ones', page 3 'san bai wan wu qian', page 4 'er yi ling ba wan ling jiu', page 6 'si bai ling wu wan ling liu bai'. These are toneless pinyin, not English; 'yi' is ambiguous with 一, and 'yi/wan' are undefined for an English reader. State that the deck teaches Chinese readings and add tone marks plus English glosses/translations (e.g. yì = hundred millions, wàn = ten thousands; 3,005,000 = three million five thousand)."
+      }
+    ],
+    "evidence": [
+      "Page 3: 3005000 = 300|5000 = 3,000,000 + 5,000 = 三百万五千; the zeros in 300 are at the end of the 万级 and are not read.",
+      "Page 4: 200080009 = 2|0008|0009 = 二亿 + 零八万 + 零九 = 二亿零八万零九.",
+      "Page 5/6: 4050600 = 405|0600 = 4,050,600 = 四百零五万零六百; the middle zero runs are read once and the end zeros are silent.",
+      "Page 2: 亿级/万级/个级 are four-digit periods; English 'yi | wan | ones' leaves the first two period names unglossed.",
+      "The English pinyin strings match the Chinese readings: san bai wan wu qian = 三百万五千; er yi ling ba wan ling jiu = 二亿零八万零九; si bai ling wu wan ling liu bai = 四百零五万零六百, but they are transliterations rather than English translations."
+    ]
+  }
+}
