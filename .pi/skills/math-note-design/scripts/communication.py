@@ -33,9 +33,14 @@ def review(d):
         if blocks>(1 if i==1 else profile['level']['max_blocks']):err(i,'too many competing blocks')
         if not c.get('takeaway') or not c.get('cue'):err(i,'explicit labelled takeaway/action required')
         if i==1 and (not c.get('lead') or not c.get('eyebrow')):err(i,'cover requires audience/level context and concrete promise')
-        if i==1 and c.get('formula') and c.get('figure'):err(i,'cover has two competing mathematical focal points')
+        if i==1 and c.get('formula') and (c.get('figure') or c.get('figure_spec') or c.get('figure_scene')):err(i,'cover has two competing mathematical focal points')
         if RISK.search(text):err(i,'potential misleading or manipulative claim')
         if purpose=='practice':
+            spec=c.get('figure_spec')
+            if isinstance(spec,dict) and spec.get('kind') in {'number-line','rmb','ruler','fraction-circle','area-grid','planting','inscribed-angle'} and not spec.get('question'):
+                err(i,'parameterized practice diagram must use question=true to withhold computed answer')
+            elif isinstance(spec,dict) and spec.get('kind')!='clock' and not spec.get('question'):
+                warnings.append(f'{i}: verify parameterized practice figure does not reveal the requested answer')
             q=c.get('question_id');
             if not q or q in seen:err(i,'practice requires unique question_id')
             else:pending[q]=i;seen.add(q)
