@@ -1,61 +1,14 @@
-# Automated bilingual bundle review (human approval NOT_RUN)
+# Editorial revision: PRI-G03-S1-C03-001
 
-Topic: PRI-G03-S1-C03-001
+Gregorian calendar: explicitly state the leap-year outcome for each divisibility branch and the common-year outcome otherwise. February wording uses the same conditions in both languages. Existing 2024 and 1900 calculations are correct.
 
-Edition: wechat-en
+Edition: en/wechat
 
-Fingerprint: 557f6250e811110ed2d5a6f13e6d3e8f4d52dabf4d461544345c212c8d9a8ab2
-
-Bilingual bundle hash: 01f1b8178e9240c9372ed0f0eeb65759812bf50ede63839783ba84bd3acff05b
-
-## Independent math agent (both languages)
-
-{
-  "verdict": "pass",
-  "checked_languages": [
-    "zh-CN",
-    "en"
-  ],
-  "checked_pages": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7
-  ],
-  "issues": [],
-  "evidence": [
-    "Page 2: month lists are complete and disjoint: 31-day months 1,3,5,7,8,10,12 (7×31=217); 30-day months 4,6,9,11 (4×30=120); February 28/29; totals 217+120+28=365 and 217+120+29=366.",
-    "Pages 3-4: common/leap year definitions and the Gregorian rule are stated correctly: non-century years use divisibility by 4; century years use divisibility by 400.",
-    "Page 5: 2024 is not a century year; 2024÷4=506 exactly, so it is a leap year and February has 29 days.",
-    "Pages 6-7: 1900 is a century year; 1900=400×4+300, i.e. remainder 300 on division by 400, so it is not a leap year; February has 28 days. Practice and answer IDs match.",
-    "English deck preserves the same month lists, common/leap definitions, century rule, worked example, practice answer, and conclusions page by page; no mathematical divergence found.",
-    "All 7 pages in both languages checked; no unsupported exam provenance or source-scope claim found."
-  ]
-}
-
-## Visual review (this edition)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: visual review explicitly skipped for production"
-  ]
-}
-
-## Cross-edition comparison (first edition reviewer)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: visual review explicitly skipped for production"
-  ]
-}
-
-## Limits
-
-Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+- Content SHA-256: 74df89d26b03cadcba630fa57a47ad9316d46c7ae218e0f944c29dad0db12ff5
+- HTML SHA-256: 91029bcff9f893a78ba16ee1eaea90eda9957ff85e47446312c111d6d487d8cb
+- PNG manifest SHA-256: aafb07724a63e29048f268417996368d64a701caece5ebcd665eb76d4ce371e4
+- Prior review SHA-256: ca560b1098640e67ba78384bd4889a40ee12ee1c6ec80d54aa8f61b603d06043 (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.
