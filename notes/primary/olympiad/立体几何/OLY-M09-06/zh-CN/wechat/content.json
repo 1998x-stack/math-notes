@@ -1,0 +1,128 @@
+{
+  "title": "染色方块与空间计数",
+  "series": "小学奥数 · 空间计数",
+  "theme": "matcha",
+  "mode": "student-feed",
+  "goal": "在每边 n 个小方块的 n×n×n 正方体中（整数 n≥2），按涂色面数分类计数。",
+  "platform": "wechat",
+  "stage": "primary",
+  "language": "zh-CN",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "title": "数染色方块",
+      "eyebrow": "小学奥数 · 空间计数",
+      "lead": "每边 n 块的正方体（整数 n≥2）；6面涂色后切开，按面数分类。",
+      "purpose": "hook",
+      "cue": "先分类",
+      "takeaway": "按0、1、2、3面分成4类。"
+    },
+    {
+      "layout": "concept",
+      "title": "3面：只有8个角块",
+      "lead": "设 n 为整数且 n≥2；顶点小方块同时露出3个面。",
+      "formula": "<math><mn>8</mn></math>",
+      "blocks": [
+        {
+          "title": "角块",
+          "text": "8个顶点，各1块。"
+        }
+      ],
+      "purpose": "explain",
+      "cue": "看顶点",
+      "takeaway": "3面涂色数恒为8。"
+    },
+    {
+      "layout": "concept",
+      "title": "2面：每条棱去掉两端",
+      "lead": "每条棱有 n−2 个2面涂色块。",
+      "formula": "<math><mn>12</mn><mo>(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo>)</mo></math>",
+      "blocks": [
+        {
+          "title": "棱块",
+          "text": "12条棱，每条 n−2 块。"
+        }
+      ],
+      "purpose": "explain",
+      "cue": "去端点",
+      "takeaway": "棱中间才是2面。"
+    },
+    {
+      "layout": "concept",
+      "title": "1面：每个面去掉边框",
+      "lead": "每个面是 n×n，边框去掉后剩 (n−2)×(n−2)。",
+      "formula": "<math><mn>6</mn><msup><mrow><mo>(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mn>2</mn></msup></math>",
+      "blocks": [
+        {
+          "title": "面内块",
+          "text": "6个面，每面同样多。"
+        }
+      ],
+      "purpose": "explain",
+      "cue": "先算一面",
+      "takeaway": "先算1个面，再乘6。"
+    },
+    {
+      "layout": "concept",
+      "title": "0面：藏在内部",
+      "lead": "去掉外皮后，内部是 (n−2)×(n−2)×(n−2)。",
+      "formula": "<math><msup><mrow><mo>(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mn>3</mn></msup></math>",
+      "blocks": [
+        {
+          "title": "内部块",
+          "text": "内部小方块不接触外表面。"
+        }
+      ],
+      "purpose": "explain",
+      "cue": "看内部",
+      "takeaway": "n=2时，内部为0块。"
+    },
+    {
+      "layout": "derivation",
+      "title": "例：n=3 怎么数",
+      "lead": "先算 n−2=1，再代入4类公式。",
+      "formula": "<math><mn>8</mn><mo>+</mo><mn>12</mn><mo>+</mo><mn>6</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>27</mn></math>",
+      "blocks": [
+        {
+          "title": "4类计数",
+          "text": "3面8块；2面12块；1面6块；0面1块。"
+        }
+      ],
+      "purpose": "example",
+      "cue": "跟着算",
+      "takeaway": "n=3时，4类合计27块。"
+    },
+    {
+      "layout": "concept",
+      "title": "练习：n=4，1面几块？",
+      "lead": "只求1面涂色的小方块数。",
+      "blocks": [
+        {
+          "title": "提示",
+          "text": "先算 n−2。"
+        }
+      ],
+      "purpose": "practice",
+      "cue": "独立做",
+      "takeaway": "写出算式，不急着报答案。",
+      "question_id": "painted-n4-oneface"
+    },
+    {
+      "layout": "summary",
+      "title": "答案：24块",
+      "lead": "1面涂色：6(n−2)^2。",
+      "formula": "<math><mn>6</mn><mo>×</mo><msup><mrow><mo>(</mo><mn>4</mn><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>24</mn></math>",
+      "blocks": [
+        {
+          "title": "核对与纠错",
+          "text": "每面剩2×2=4块，6面共24块。易错：边框块不是1面涂色，它们是棱块或角块。"
+        }
+      ],
+      "purpose": "answer",
+      "cue": "对答案",
+      "takeaway": "1面涂色共有24块。",
+      "answer_to": "painted-n4-oneface"
+    }
+  ]
+}

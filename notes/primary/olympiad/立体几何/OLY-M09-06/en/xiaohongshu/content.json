@@ -1,0 +1,128 @@
+{
+  "title": "Painted cubes and spatial counting",
+  "series": "Primary olympiad · spatial counting",
+  "theme": "matcha",
+  "mode": "student-feed",
+  "goal": "For an n×n×n cube with n small cubes per edge (integer n≥2), sort and count small cubes by painted faces.",
+  "platform": "xiaohongshu",
+  "stage": "primary",
+  "language": "en",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "title": "Painted cubes",
+      "eyebrow": "Primary olympiad · spatial counting",
+      "lead": "Cube with n small cubes per edge (integer n≥2); paint 6 faces, cut, sort.",
+      "purpose": "hook",
+      "cue": "Sort first",
+      "takeaway": "Sort by 0, 1, 2, or 3 painted faces into 4 types."
+    },
+    {
+      "layout": "concept",
+      "title": "3 faces: only 8 corner cubes",
+      "lead": "Assume integer n≥2; a corner cube shows 3 faces at once.",
+      "formula": "<math><mn>8</mn></math>",
+      "blocks": [
+        {
+          "title": "Corner cubes",
+          "text": "8 vertices, 1 cube each."
+        }
+      ],
+      "purpose": "explain",
+      "cue": "Look at vertices",
+      "takeaway": "The count with 3 painted faces is always 8."
+    },
+    {
+      "layout": "concept",
+      "title": "2 faces: remove both ends",
+      "lead": "Each edge has n−2 cubes with 2 painted faces.",
+      "formula": "<math><mn>12</mn><mo>(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo>)</mo></math>",
+      "blocks": [
+        {
+          "title": "Edge cubes",
+          "text": "12 edges, n−2 cubes on each."
+        }
+      ],
+      "purpose": "explain",
+      "cue": "Skip ends",
+      "takeaway": "Only the middle of an edge has 2 faces."
+    },
+    {
+      "layout": "concept",
+      "title": "1 face: remove the border",
+      "lead": "Each face is n×n; removing the border leaves (n−2)×(n−2).",
+      "formula": "<math><mn>6</mn><msup><mrow><mo>(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mn>2</mn></msup></math>",
+      "blocks": [
+        {
+          "title": "Face cubes",
+          "text": "6 faces, the same count on each."
+        }
+      ],
+      "purpose": "explain",
+      "cue": "One face first",
+      "takeaway": "Count 1 face, then multiply by 6."
+    },
+    {
+      "layout": "concept",
+      "title": "0 faces: hidden inside",
+      "lead": "After removing the outer layer, the interior is (n−2)×(n−2)×(n−2).",
+      "formula": "<math><msup><mrow><mo>(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mn>3</mn></msup></math>",
+      "blocks": [
+        {
+          "title": "Interior cubes",
+          "text": "Interior cubes do not touch the outer surface."
+        }
+      ],
+      "purpose": "explain",
+      "cue": "Look inside",
+      "takeaway": "When n=2, there are 0 interior cubes."
+    },
+    {
+      "layout": "derivation",
+      "title": "Example: count when n=3",
+      "lead": "First n−2=1, then use the 4 formulas.",
+      "formula": "<math><mn>8</mn><mo>+</mo><mn>12</mn><mo>+</mo><mn>6</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>27</mn></math>",
+      "blocks": [
+        {
+          "title": "Count all 4 types",
+          "text": "3 faces: 8; 2 faces: 12; 1 face: 6; 0 faces: 1."
+        }
+      ],
+      "purpose": "example",
+      "cue": "Work it out",
+      "takeaway": "When n=3, the 4 types total 27 cubes."
+    },
+    {
+      "layout": "concept",
+      "title": "Practice: n=4, count 1 face",
+      "lead": "Find only the number of cubes with 1 painted face.",
+      "blocks": [
+        {
+          "title": "Hint",
+          "text": "First find n−2."
+        }
+      ],
+      "purpose": "practice",
+      "cue": "Try alone",
+      "takeaway": "Write the expression; do not guess the answer yet.",
+      "question_id": "painted-n4-oneface"
+    },
+    {
+      "layout": "summary",
+      "title": "Answer: 24 cubes",
+      "lead": "1 painted face: 6(n−2)^2.",
+      "formula": "<math><mn>6</mn><mo>×</mo><msup><mrow><mo>(</mo><mn>4</mn><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>24</mn></math>",
+      "blocks": [
+        {
+          "title": "Check and correct",
+          "text": "Check: each face leaves 2×2=4; 6 faces give 24. Common error: border cubes are not cubes with 1 painted face; they are edge or corner cubes."
+        }
+      ],
+      "purpose": "answer",
+      "cue": "Check answer",
+      "takeaway": "With 1 painted face, there are 24 cubes.",
+      "answer_to": "painted-n4-oneface"
+    }
+  ]
+}
