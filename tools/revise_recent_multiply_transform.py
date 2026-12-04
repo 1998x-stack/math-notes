@@ -24,6 +24,10 @@ def revise(topic,deck,lang):
         s(1,"takeaway","先乘十的个数，积表示几个十。","Multiply the count of tens; the product counts tens.")
         s(2,"takeaway","先乘百的个数，积表示几个百。","Multiply the count of hundreds; the product counts hundreds.")
     elif topic==IDS[1]:
+        # The existing long distributive MathML line overflows in CI Chromium.
+        # Keep its full mathematics in short equalities and a compact sum.
+        c[1]["formula"]='<math display="block"><mn>800</mn><mo>+</mo><mn>160</mn><mo>+</mo><mn>36</mn><mo>=</mo><mn>996</mn></math>'
+        b(1,0,"200×4=800；40×4=160；9×4=36。","200×4=800; 40×4=160; 9×4=36.")
         card={"layout":"concept","purpose":"explain",
               "title":"最高位也会进位" if zh else "Keep the final carry",
               "lead":"486×3：百位还要向千位进位。" if zh else "486×3: carry into thousands.",
