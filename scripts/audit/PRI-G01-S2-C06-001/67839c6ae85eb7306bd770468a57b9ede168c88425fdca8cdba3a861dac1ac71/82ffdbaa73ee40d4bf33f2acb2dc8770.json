@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S2-C06-001",
+  "fingerprint": "67839c6ae85eb7306bd770468a57b9ede168c88425fdca8cdba3a861dac1ac71",
+  "call_id": "82ffdbaa73ee40d4bf33f2acb2dc8770",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "df7d6525c700e9a6bc3cdc65f74369c4eae693ba746817f5ae31c753221e06a8",
+  "image_sha256": [],
+  "usage": {
+    "input": 54380,
+    "output": 19699,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18813,
+    "totalTokens": 74079
+  },
+  "outcome": "completed",
+  "output_sha256": "368c4ce887013beae5537013bc5d8cf9d7eab3abafc8536ab220dd468033e03c",
+  "completed_at": "2026-12-04T04:27:45.271348+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English lead 'Rectangle, square, triangle, circle.' drops the Chinese positional mapping '左上/右上/左下/右下'. Because the figure is unlabeled, English readers cannot reliably map each name to the corresponding shape. Add the positions, e.g. 'Top left: rectangle; top right: square; bottom left: triangle; bottom right: circle.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English block uses '4 right angles' for rectangle/square but '3 corners' for triangle and 'no corners' for circle, while the lead/takeaway use 'angles'. This is inconsistent and imprecise; a triangle has 3 angles, and a circle has no angles (and no corners). Use 'angles' consistently, or use 'corners' consistently after aligning the Chinese '角' wording."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both languages introduce formal properties—opposite sides equal, four right angles, and 'square is a special rectangle'—although the source Grade 1 topic only asks students to name the four shapes and find examples by tracing/printing solid faces. This exceeds the stated source scope and may overload first graders. Simplify to observable features or move the property comparison to a later grade."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The Chinese sentence '这个面有4条边、4个角都是直角' is ungrammatical/not parallel; it should read '这个面有4条边，4个角都是直角'. The English 'its 4 corners are right angles' is also imprecise because corners are points and angles are measures. Correct to 'it has 4 right angles'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The answer justifies '长方形' with '长和宽不一样' without clarifying that this only distinguishes the pictured non-square rectangle from a square; card 2 says a square is a special rectangle. This can reinforce the misconception that rectangles must have unequal sides. Add '这个面不是正方形；正方形也是特殊的长方形' or avoid using unequal sides as a defining feature."
+      }
+    ],
+    "evidence": [
+      "Page 2 figure coordinates: rectangle 4×1.2, square 1.4×1.4, triangle base 2.5 with apex at x=2.75 (centered), circle radius 1.1; all shapes are within bounds [0,10,0,6] and are correctly identifiable.",
+      "Pages 4–5: A(1,1), B(5,1), C(5,3), D(1,3); AB=4, BC=2, all four angles are right angles. The answer 'rectangle' is mathematically correct, and 'length and width are different' is true for this figure.",
+      "Page 3: tracing one face of a cube gives a square; the traced-shape claim is correct.",
+      "Page 2 Chinese lead explicitly maps positions: '左上长方形，右上正方形，左下三角形，右下圆'; the English lead omits this mapping while the figure has no labels.",
+      "Page 2 English uses 'right angles' in the rectangle/square sentence but 'corners' in the triangle/circle sentence and 'angles' in the lead/takeaway.",
+      "Page 5 Chinese contains '4条边、4个角都是直角'; the English renders this as '4 corners are right angles'.",
+      "No P0 arithmetic or geometry error was found in the simple shape names or the single practice answer; the defects are translation, terminology, and Grade 1 scope/clarity."
+    ]
+  }
+}
