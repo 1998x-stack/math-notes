@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G03-S2-C03-001",
+  "fingerprint": "125230f92d232a4bbe7ba805ab196cff40d7baaab3051f7a8010b290f37143cf",
+  "call_id": "b37b76ed85fe404680f5f624a7a14639",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "4f374742ca848e1e267b75d57db4dab6e3b411c5f4238e25903f9aa9960d1dad",
+  "image_sha256": [],
+  "usage": {
+    "input": 50222,
+    "output": 15342,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14802,
+    "totalTokens": 65564
+  },
+  "outcome": "completed",
+  "output_sha256": "1c205d538c46de4401d4ef7811a8626c06c91c30fac5714a675a84860fb6ac37",
+  "completed_at": "2026-12-04T11:08:02.804165+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck's stated goal is to read a grouped bar chart, but no card contains an actual grouped bar chart, legend, axis, unit, or bars. Pages 2–5 only present numbers in prose, so learners never practise locating the key or comparing bar heights; page 3 even says 'compare heights' without a chart. Add an accurate two-series chart with title, axis/unit, bars and key, and make the worked example and practice reference it."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English cards 3–5 are not unit-equivalent to zh-CN: zh-CN says '人数如下' and explicitly uses 人 (8人/6人, 5人/7人, 9人/5人, 6人/8人, 相差4人), while en p3 says 'joined the activities below' and gives bare numbers such as 'A 8, B 6'; p4 also gives bare numbers, and p5 says only 'difference 4'. Restore explicit 'people/students' and units in English to match the Chinese and primary-stage unit requirement."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The summary title says '三步'/'Three steps' but only two step blocks are displayed (Read, Compare); the third step appears only in the takeaway. Either show three numbered steps or retitle the page as two checks."
+      }
+    ],
+    "evidence": [
+      "p3 zh-CN: basketball |8−6|=2 and football |7−5|=2; the stated comparisons are correct.",
+      "p4–p5 zh-CN/en: skipping |9−5|=4 and football |8−6|=2; 4>2, so skipping has the largest difference; answer 4 is correct.",
+      "p1–p6: no figure, figure_spec, or figure_scene is present; p2 describes a blue/orange key and p3 says 'compare heights', but there is no chart, axis, unit, or legend to read.",
+      "p3–p5 zh-CN explicitly uses 人 in the data and answer; en p3–p5 gives bare numbers, so the unit is not translation-equivalent.",
+      "p6: title promises three steps, but only two block headings (Read, Compare) are rendered."
+    ]
+  }
+}
