@@ -1,0 +1,58 @@
+name: Recover nine blocked notes (isolated branch)
+on:
+  push:
+    branches: [primary-blocked-nine-recovery]
+    paths: [tools/primary-blocked-nine-decks.json, tools/recover_primary_blocked_nine.py, .github/workflows/blocked-nine-recovery.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: blocked-nine-recovery
+  cancel-in-progress: true
+jobs:
+  regenerate:
+    if: github.ref == 'refs/heads/primary-blocked-nine-recovery'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Python dependencies
+        timeout-minutes: 5
+        run: python -m pip install -r scripts/requirements.txt -r .pi/skills/math-note-design/requirements.txt
+      - name: Install Chromium and rendering dependencies
+        timeout-minutes: 8
+        run: python -m playwright install --with-deps chromium
+      - name: Install CJK fonts
+        timeout-minutes: 5
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk
+      - name: Render and commit each topic
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          failed=0
+          for id in PRI-G01-S1-C01-002 PRI-G01-S1-C01-005 PRI-G01-S1-C04-001 PRI-G01-S1-C05-002 PRI-G01-S2-C03-001 PRI-G01-S2-C03-002 PRI-G01-S2-C03-003 PRI-G01-S2-C04-001 PRI-G01-S2-C04-002; do
+            dir=$(find notes/primary/g01 -mindepth 2 -maxdepth 2 -type d -name "$id")
+            test -n "$dir"
+            if grep -q '^# Editorial recovery:' "$dir/zh-CN/xiaohongshu/review.md" 2>/dev/null; then
+              echo "$id already recovered"; continue
+            fi
+            if python tools/recover_primary_blocked_nine.py --topic "$id" --apply; then
+              git add -- "$dir"
+              git commit -m "notes($id): recover six reviewing editions"
+              git push origin HEAD:refs/heads/primary-blocked-nine-recovery
+            else
+              echo "::error::$id failed; original empty slots retained"; failed=1
+            fi
+          done
+          exit "$failed"
+      - name: Verify library
+        if: always()
+        run: |
+          python tools/catalog.py
+          python tools/build_site.py
+          python -m unittest discover -s tests -v

@@ -1,0 +1,3 @@
+# Scoped blocked-topic recovery
+
+Nine original empty topics, with bilingual source decks, independent practice and next-page answer. The authored recovery does not call Pi or claim local queue unblocked: local seals must be reconciled separately. No publication promotion. Digit handwriting is limited to model copying and teacher-led stroke order, not a certified stroke-order diagram. Currency includes historical denominations and uses text classification rather than counterfeit images. Each success is committed only after all six actual exports and variant parity. Failure retains placeholders.
