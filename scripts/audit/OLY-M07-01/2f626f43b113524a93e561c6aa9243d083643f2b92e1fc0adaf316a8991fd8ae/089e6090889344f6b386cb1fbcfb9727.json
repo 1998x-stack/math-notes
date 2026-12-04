@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M07-01",
+  "fingerprint": "2f626f43b113524a93e561c6aa9243d083643f2b92e1fc0adaf316a8991fd8ae",
+  "call_id": "089e6090889344f6b386cb1fbcfb9727",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "4013d1d234625648d15a441f2dc25079a128bdc59661f1975bc66d571368fe44",
+  "image_sha256": [],
+  "usage": {
+    "input": 50324,
+    "output": 18899,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18505,
+    "totalTokens": 69223
+  },
+  "outcome": "completed",
+  "output_sha256": "42c218c4b20228baf6361226e960a37f21a4af05ad774106f3d517deb21dce80",
+  "completed_at": "2026-12-04T15:09:23.245710+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The core formula W = r × t is introduced without defining W, r, t. For the primary audience, replace it with the word equation 工作总量 = 效率 × 时间, or add an explicit symbol key (W = total work, r = rate/efficiency, t = time)."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The summary repeats W = r × t without carrying the symbol definitions; use the word equation or add the key so the recap is self-contained."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English 'so it fits' is vague and does not explicitly state that the computed rate matches the given 5 pages/hour; write 'which matches the given rate' (or equivalent) to preserve the Chinese '符合条件'."
+      }
+    ],
+    "evidence": [
+      "Page 2: 3 boxes/hour × 4 hours = 12 boxes; the unit equation boxes/hour × hours = boxes is correct.",
+      "Page 4–5: 5 pages/hour × 6 hours = 30 pages; the check 30 pages ÷ 6 hours = 5 pages/hour is correct and matches the given rate.",
+      "Page 3 and 6: the constant-rate assumption and matching-time-unit condition are stated correctly, but the letters W, r, t are not defined in either language.",
+      "Page 5 translation check: the Chinese '符合条件' explicitly refers to meeting the condition; the English 'so it fits' is less explicit and should be corrected.",
+      "No figures are present to verify; no answer leakage occurs on page 4, and q1/answer_to q1 are correctly paired."
+    ]
+  }
+}
