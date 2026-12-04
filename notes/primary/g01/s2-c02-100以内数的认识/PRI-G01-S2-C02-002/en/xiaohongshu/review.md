@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G01-S2-C02-002
 
-Place-value counters: 23=20+3, 32=30+2, 100=1 hundred, 45=40+5.
+Original card 04 is text-only despite a place-value comparison. Add MathML expansions 23=20+3 and 32=30+2 to the relevant blocks.
 
 Edition: en/xiaohongshu
 
-- Content SHA-256: 9c21b3b65bf9f388a0d9e3838143ab509ffe270e5b29faed3014b58a100a0c5e
-- HTML SHA-256: 563462e8df413770a97cc3efce185b1b8c20af9361e3315a59e8fe4a2595b1fc
-- PNG manifest SHA-256: 6eefc41ad9bda5410da9de7ff5cb927251ad368e189745393c845427e49b105c
-- Prior review SHA-256: 61ab4f71330b5c604c7e2af0b6945ec8ac4947d471dcd33d9a587da49e280832 (historical only; available in Git)
+- Content SHA-256: ca4ae2be3b25e5bf5fe559941cbbd145d80d6b7ad93bfa3e40c06d2bc22c765e
+- HTML SHA-256: dd0069a89bd7edda63927b4c3e597186e2063cbcfc6ebfc1a406ae26f90f6ca1
+- PNG manifest SHA-256: 2d9045d0487cfdf0c1b941cf84a64f1e5cf6bb6953226ebdeafb185985bef6bf
+- Prior review SHA-256: 72554ab1afa9cf1966652c732f1d25d4fcc1745a487c3f3c371d0eef36dec308 (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
