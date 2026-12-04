@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G01-S1-C02-002
 
-Remove 2 from 5 to leave 3; match 5 to 2 to find 3 unmatched rather than removed. 6−2=4 and 8−5=3.
+Actual Chinese card 03 renders the two groups as identical filled circles despite different MathML glyphs. Use squares in the second row, label the two groups and preserve column alignment; 5−2=3 and 8−5=3 independently checked.
 
 Edition: zh-CN/douyin
 
-- Content SHA-256: 95b84a3006b0a9cb5c0a74c60f4053130851e32a019e2e2d703611e4e3f41e7e
-- HTML SHA-256: 8262db3220e8faa22b9348db81f7daa3713cbaf4d191716045c9b3300e348074
-- PNG manifest SHA-256: d0b27dbf8ba1968b5c2ea1ad478f964641c43cd6a8ee9498b5651fd6df16257f
-- Prior review SHA-256: dcc467af6bb72ade224488ec956088c7028fd7a018e294b7766f616ca4ecb539 (historical only; available in Git)
+- Content SHA-256: fca6302106a1db8667b1a564b670c0b800a9e2736323ad5116718650090f921f
+- HTML SHA-256: af7f6fac8f279a97f5ba3a56866e2baf9093405291fe5cf1b1526461151308f7
+- PNG manifest SHA-256: fff2340ab0938141e7aad5c3bce5b7d56d66fff22567b4c8b395664bd7fc8521
+- Prior review SHA-256: 47e90a6b71774fea42169fb87f36c6d52dac0b4fef272d4a9a4e8a6cfebb0c34 (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
