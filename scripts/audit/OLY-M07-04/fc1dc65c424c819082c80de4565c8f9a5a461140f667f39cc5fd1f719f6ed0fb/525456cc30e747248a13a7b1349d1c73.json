@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M07-04",
+  "fingerprint": "fc1dc65c424c819082c80de4565c8f9a5a461140f667f39cc5fd1f719f6ed0fb",
+  "call_id": "525456cc30e747248a13a7b1349d1c73",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "807abbd6e4fe65c2747f6ffa88e97e09c3d7f83e01d442956f28149df40859df",
+  "image_sha256": [],
+  "usage": {
+    "input": 50434,
+    "output": 9287,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9002,
+    "totalTokens": 59721
+  },
+  "outcome": "completed",
+  "output_sha256": "cdd2e5d9562d5a126f889a25c38966d6da80a3d533e90036c6ecf6298117f16f",
+  "completed_at": "2026-12-04T15:13:01.248202+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "The general formula W = r × t_eff is stated without the necessary constant-rate assumption. If efficiency r changes during the work periods, multiplying one r by total effective time is invalid. Add 设效率 r 恒定 / for a constant rate r next to the formula or in the lead on card 2 in both languages."
+      }
+    ],
+    "evidence": [
+      "Page 2: W = r × t_eff is only valid when r is constant; the deck’s card 2 lead and formula omit this condition in both zh-CN and en.",
+      "Page 3: effective time 3 + 2 = 5 h; output 12 × 5 = 60 parts; the 1 h pause is excluded from effective time.",
+      "Page 5: effective time 2 + 3 = 5 h; area 8 × 5 = 40 square metres; elapsed time is 6 h; answer_to paint-wall-1 matches the practice question_id.",
+      "Pages 1–5 in zh-CN and en have matching page order, arithmetic, units, question/answer pairing, and no calculation discrepancy was found."
+    ]
+  }
+}
