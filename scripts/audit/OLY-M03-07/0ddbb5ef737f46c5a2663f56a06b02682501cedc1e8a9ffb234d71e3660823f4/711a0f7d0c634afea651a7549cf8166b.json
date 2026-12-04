@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M03-07",
+  "fingerprint": "0ddbb5ef737f46c5a2663f56a06b02682501cedc1e8a9ffb234d71e3660823f4",
+  "call_id": "711a0f7d0c634afea651a7549cf8166b",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "af6740fb40140c4b8b1b3e75879598464e4932f19f7cd6e40b0b64289086b9f6",
+  "image_sha256": [],
+  "usage": {
+    "input": 50617,
+    "output": 12881,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12312,
+    "totalTokens": 63498
+  },
+  "outcome": "completed",
+  "output_sha256": "4756c109cd3e1e9a9c87aefedf0bb231113f760e9c22ba9b544d5348f4981d3f",
+  "completed_at": "2026-12-04T14:45:05.276482+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The 2×2 comparison is flattened to '2,3,3,?' without row/column labels or a drawn table; a primary reader cannot verify which three cells are shared. Show a labelled 2×2 table or state the row-major positions explicitly."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The answer title/lead presents only 3 and 4 as possible values and does not say these are examples. Another valid rule, e.g. row×column+(row−1)(column−1), gives ?=5 on the same three known cells. Label 3 and 4 as examples and state that other rules/values are possible."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cue 'Read rows first' is not equivalent to the Chinese '先看行列'; it omits columns. Use 'Look at rows and columns first' or similar."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The English cue 'Try it' loses the Chinese '独立试做' independent-practice instruction. Use 'Try independently' or 'Work independently'."
+      }
+    ],
+    "evidence": [
+      "Page 2: a_ij=i+j with i,j starting at 1 gives 2×3 row 1 [2,3,4] and row 2 [3,4,5]; row and column differences are 1.",
+      "Page 3: row 2, column 3 is 2+3=5; matches the displayed 2×3 grid.",
+      "Page 4: Rule A i+j gives [2,3,3,4]; Rule B i×j+1 gives [2,3,3,5]; first three cells agree, fourth differs.",
+      "Page 5/6: practice known cells [1,2,2]; Rule A i+j−1 gives [1,2,2,3]; Rule B i×j gives [1,2,2,4]; both satisfy the three known cells. Rule i×j+(i−1)(j−1) gives [1,2,2,5], showing 3 and 4 are not exhaustive.",
+      "Both languages use the same formulas, page order, question_id grid-rule-1 and answer_to grid-rule-1; no official exam provenance is claimed.",
+      "Source is an editorial olympiad outline (planned/not_reviewed); the deck labels it as Olympiad Extension and does not claim verified curriculum status."
+    ]
+  }
+}
