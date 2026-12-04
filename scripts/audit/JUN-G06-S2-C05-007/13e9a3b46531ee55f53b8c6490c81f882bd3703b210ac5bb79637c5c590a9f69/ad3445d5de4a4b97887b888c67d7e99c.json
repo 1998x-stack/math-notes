@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S2-C05-007",
+  "fingerprint": "13e9a3b46531ee55f53b8c6490c81f882bd3703b210ac5bb79637c5c590a9f69",
+  "call_id": "ad3445d5de4a4b97887b888c67d7e99c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "9151c3ee6fb2e2aff73dbe774555e47c31028812d93c42703cf65fa09bfd38b0",
+  "image_sha256": [],
+  "usage": {
+    "input": 50921,
+    "output": 11353,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10844,
+    "totalTokens": 62274
+  },
+  "outcome": "completed",
+  "output_sha256": "5a362200fd89cd6539a5cbadce9a7dd4f7c294aef92803fbcc6755ea0ee99f25",
+  "completed_at": "2026-12-04T17:49:42.993488+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The only worked example (p.3: 5−(−3)) and the independent practice (p.4: 2−(−4)) use the same a−(−b) sign structure, changing only the integers. The stated goal is two rational numbers, and the deck never checks a positive subtrahend such as 5−3=5+(−3)=2. This can let learners overgeneralize that subtracting always becomes adding a positive number and leaves the required sign-insertion case untested. Add or replace one exercise with a positive-subtrahend rational case, with its adjacent answer page, e.g. 5−3=5+(−3)=2, while preserving the question/answer pairing."
+      }
+    ],
+    "evidence": [
+      "Deck-level routing and topic match JUN-G06-S2-C05-007, grade 6 rational-number subtraction, student-feed, 6 pages; no invented exam provenance or figure claims.",
+      "Page 2 identity check: for a=5, b=−3, a−b=5−(−3)=8 and a+(−b)=5+(−(−3))=5+3=8; special case 0−a=−a is correct for all rational a, including a=0.",
+      "Page 3: 5−(−3)=5+3=8 is correct. Page 5: 2−(−4)=2+4=6 is correct. question_id q-sub-neg-2-4 matches answer_to q-sub-neg-2-4.",
+      "Page 4 practice does not leak the numeric answer 6; page 5 immediately follows with the answer and reasoning. Page 6 recap 'change minus to plus; flip the second number's sign' is mathematically correct.",
+      "Chinese/English comparison: formulas and page order are identical; translations of the rule, worked example, practice, answer, special case 0−a=−a, and common slip are mathematically equivalent. No figures are used, so no geometry or label checks apply.",
+      "Source scope: the integer examples are valid rational-number examples, but the sign-case coverage is the defect noted above; no contradiction with the source formula a−b=a+(−b)."
+    ]
+  }
+}
