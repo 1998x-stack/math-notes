@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S2-C15-003",
+  "fingerprint": "53e97664afc301484ba6b015c3c9c233d43dc936a8b8e775b44e72f576fee781",
+  "call_id": "a35318c8a15647fdb8abfdffebb37d11",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "c01081a263e7d0b9b238eb7459d9f0e81cc1e109b773194af6483c84e2778aff",
+  "image_sha256": [],
+  "usage": {
+    "input": 51253,
+    "output": 2361,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 1982,
+    "totalTokens": 53614
+  },
+  "outcome": "completed",
+  "output_sha256": "5ddaf8dce3792573542e56727661be49b3e6a5a3c6c3c9346459e8f307c7cbc0",
+  "completed_at": "2026-12-04T19:15:49.681808+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "In both languages the worked-example lead says to change one sign at a time (“每次只改变一个坐标的符号” / “Change one sign at a time”), but the origin reflection changes both coordinates' signs. Correct the lead to say that the number of sign changes depends on the symmetry (x-axis: y only; y-axis: x only; origin: both)."
+      }
+    ],
+    "evidence": [
+      "Page 2: (x,y)->(x,-y); P(3,2)->P′(3,-2) is correct.",
+      "Page 3: (x,y)->(-x,y); Q(4,-1)->Q′(-4,-1) is correct.",
+      "Page 4: (x,y)->(-x,-y); R(-2,3)->R′(2,-3) is correct.",
+      "Page 5: A(-3,2) reflections are x-axis (-3,-2), y-axis (3,2), origin (3,-2); all point calculations are correct, but the lead contradicts the origin case.",
+      "Pages 6-7: B(2,-5) gives x-axis (2,5), y-axis (-2,-5), origin (-2,5); the y-axis reflection changes only the x-coordinate, so the practice answer is correct and paired correctly.",
+      "Both languages use identical symbolic MathML transformations and equivalent prose for the reflection rules; no figure, domain restriction or endpoint issue arises in this deck.",
+      "The topic and difficulty align with Grade 7 coordinate-plane symmetry; no source or exam provenance is falsely claimed."
+    ]
+  }
+}
