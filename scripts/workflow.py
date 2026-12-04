@@ -282,6 +282,9 @@ def execute(conn,packet,c,pi):
         if any(p.name!=".gitkeep" for p in guard_dest(e).iterdir()):
             raise Blocked("existing edition "+e["variant"]+"; no overwrite of any slot")
     state=read(cp) if cp.exists() else {"round":0,"candidate":None,"feedback":None}
+    epoch=state.get("repair_epoch","initial")
+    if state.get("stop_reason") in {"repeated_candidate","stagnant_issues"}:
+        raise Blocked("repair budget exhausted; prior convergence stop; explicit retry --repair required")
     while state["round"]<=c["repair_rounds"]:
         candidate=state.get("candidate")
         if candidate is None:
@@ -293,13 +296,13 @@ def execute(conn,packet,c,pi):
                 try:
                     candidate=resolve_generation(response,state.get("previous"),state.get("feedback"))
                 except ValueError as e:
-                    state={"round":state["round"]+1,"candidate":None,"previous":state.get("previous"),
+                    state={"repair_epoch":epoch,"round":state["round"]+1,"candidate":None,"previous":state.get("previous"),
                            "feedback":{"gate":"patch","error":str(e)[:2000],"require_full_bundle":True}}
                     atomic_json(cp,state)
                     continue
             except ContentFailure as e:
                 # Length/malformed content belongs in the bounded repair loop, not infra retry.
-                state={"round":state["round"]+1,"candidate":None,"previous":state.get("previous"),
+                state={"repair_epoch":epoch,"round":state["round"]+1,"candidate":None,"previous":state.get("previous"),
                        "feedback":feedback_from_exception(e)}
                 atomic_json(cp,state)
                 continue
@@ -381,14 +384,15 @@ def execute(conn,packet,c,pi):
                     if getattr(pi,"journal",None): pi.journal.finalize(packet,read(seal))
                     return "VERIFIED" if c["visual"]=="agent" else "VISUAL_SKIPPED" if c["visual"]=="skip" else "MANUAL_REVIEW"
         from .convergence import record_failure
-        summary=record_failure(work,candidate,feedback,state["round"])
-        if summary["repeated_candidate"]:
-            # Preserve the same exhausted-checkpoint recovery contract; do not
-            # silently restart or consume another model call on a repeated draft.
-            feedback={**feedback,"convergence":summary,"reason":"repeated candidate and issues"}
-            state={"round":c["repair_rounds"]+1,"candidate":None,"previous":candidate,"feedback":feedback}
+        summary=record_failure(work,candidate,feedback,state["round"],epoch)
+        reason="repeated_candidate" if summary["repeated_candidate"] else "stagnant_issues" if summary["stagnant_issues"] else None
+        if reason:
+            # Preserve actual repair count and a typed reason, while keeping
+            # compatibility with the explicit retry --repair recovery contract.
+            feedback={**feedback,"convergence":summary,"reason":reason}
+            state={"repair_epoch":epoch,"round":state["round"]+1,"candidate":None,"previous":candidate,"feedback":feedback,"stop_reason":reason}
             atomic_json(cp,state)
-            raise Blocked("repair budget exhausted; convergence stopped repeated candidate; inspect best-candidate.json")
-        state={"round":state["round"]+1,"candidate":None,"previous":candidate,"feedback":{**feedback,"convergence":summary}}
+            raise Blocked("repair budget exhausted; convergence stopped "+reason+"; inspect best-candidate.json")
+        state={"repair_epoch":epoch,"round":state["round"]+1,"candidate":None,"previous":candidate,"feedback":{**feedback,"convergence":summary}}
         atomic_json(cp,state)
     raise Blocked("repair budget exhausted; see checkpoint and logs")

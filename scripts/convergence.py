@@ -1,8 +1,11 @@
 """Immutable rejection snapshots and bounded progress tracking (not a proof)."""
 from .core import atomic_json,digest,read,Blocked
 
-def record_failure(work,candidate,feedback,round_index):
-    folder=work/"candidate-history"
+def record_failure(work,candidate,feedback,round_index,epoch="initial"):
+    import re
+    if not isinstance(epoch,str) or not re.fullmatch(r"initial|[0-9a-f]{32}",epoch):
+        raise Blocked("invalid convergence epoch")
+    folder=work/"candidate-history"/epoch
     key=digest(candidate)
     # Stable identity is independent of timestamps and display ordering.
     diagnostic=feedback.get("diagnostics",{})
@@ -22,9 +25,13 @@ def record_failure(work,candidate,feedback,round_index):
     old=set(previous[-1]["issue_ids"]) if previous else set()
     current=set(ids)
     repeated=any(x["candidate_hash"]==key and x["issue_ids"]==ids for x in previous)
-    summary={"current_candidate":key,"best_candidate":best["candidate_hash"],"best_round":best["round"],
+    # A conservative plateau trigger: three distinct rejected candidates
+    # with exactly the same nonempty issue set. New issues never count as progress.
+    last=[*previous[-2:],entry]
+    stagnant=len(last)==3 and bool(ids) and all(x["issue_ids"]==ids for x in last) and len({x["candidate_hash"] for x in last})==3
+    summary={"repair_epoch":epoch,"current_candidate":key,"best_candidate":best["candidate_hash"],"best_round":best["round"],
              "resolved":sorted(old-current),"introduced":sorted(current-old),"persistent":sorted(current&old),
-             "repeated_candidate":repeated,"assessment":"heuristic, not approval"}
+             "repeated_candidate":repeated,"stagnant_issues":stagnant,"assessment":"heuristic, not approval"}
     atomic_json(work/"convergence.json",summary)
     atomic_json(work/"best-candidate.json",best["candidate"])
     return summary

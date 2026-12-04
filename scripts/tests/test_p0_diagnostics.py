@@ -50,6 +50,7 @@ class P0Tests(unittest.TestCase):
             self.assertFalse(record_failure(work,b,feedback,0)["repeated_candidate"])
             self.assertTrue(record_failure(work,b,feedback,1)["repeated_candidate"])
             self.assertEqual(core.read(work/"best-candidate.json"),b)
-            self.assertEqual(len(list((work/"candidate-history").glob("*.json"))),2)
+            self.assertEqual(len(list((work/"candidate-history"/"initial").glob("*.json"))),2)
+            self.assertFalse(record_failure(work,b,feedback,0,"a"*32)["repeated_candidate"])
 
 if __name__=="__main__":unittest.main()

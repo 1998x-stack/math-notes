@@ -9,14 +9,15 @@ LANGUAGES=("zh-CN","en")
 TEXT_FIELDS={"title","series","goal","curriculum","source","eyebrow","lead","caption","takeaway","cue","text"}
 MATH_FIELDS={"formula","math"}
 
-def numeric_tokens(text):
+def numeric_tokens(text, *, unit_compounds=True):
     # Normalize typography, but keep every meaningful numeric sign/operator as
     # a separate token. 3+2 and 3 + 2 are identical; -2 and 2 are not.
     text=unicodedata.normalize("NFKC",text).replace("−","-")
     text=re.sub(r"(?<=\d)\s*[–—]\s*(?=\d)","-",text)
     # Hyphens in known numeric compound unit adjectives are punctuation, not
     # subtraction. Unknown symbolic expressions such as 5-x remain strict.
-    text=re.sub(r"(?<=\d)-(?=(?:minute|second|hour|day|week|month|year|metre|meter|centimetre|centimeter|kilometre|kilometer|gram|kilogram|litre|liter)s?\b)"," ",text,flags=re.I)
+    if unit_compounds:
+        text=re.sub(r"(?<=\d)-(?=(?:minute|second|hour|day|week|month|year|metre|meter|centimetre|centimeter|kilometre|kilometer|gram|kilogram|litre|liter)s?\b)"," ",text,flags=re.I)
     # Ignore prose hyphens (e.g. one-to-one); retain signs adjoining numbers
     # even with spacing. Mathematical expressions in MathML remain exact.
     return tuple(re.findall(r"\d+(?:\.\d+)?|[≤≥≠=<>±%×÷]|[+-](?=\s*\d)|(?<=\d)[+-]",text))
@@ -28,7 +29,7 @@ def math_signature(s):
     def walk(e):
         text=" ".join((e.text or "").split())
         # Only prose inside mtext may be localized; preserve explicit numeric tokens.
-        if e.tag=="mtext": text=numeric_tokens(text)
+        if e.tag=="mtext": text=numeric_tokens(text,unit_compounds=False)
         return (e.tag,tuple(sorted(e.attrib.items())),text," ".join((e.tail or "").split()),tuple(walk(x) for x in e))
     return walk(root)
 

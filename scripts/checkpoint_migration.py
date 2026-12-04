@@ -18,8 +18,12 @@ def checkpoint_state(before,*,renew=False,candidate=None):
     if renew:
         # A failed first generation may have no usable previous; an explicit renewal
         # may start fresh, but no automatic fresh generation is inferred.
-        return {"round":0,"candidate":candidate,"previous":previous,"feedback":feedback}
-    return {"round":before["round"],"candidate":active,"previous":previous,"feedback":feedback}
+        from uuid import uuid4
+        return {"round":0,"candidate":candidate,"previous":previous,"feedback":feedback,"repair_epoch":uuid4().hex}
+    state={"round":before["round"],"candidate":active,"previous":previous,"feedback":feedback}
+    for k in ("repair_epoch","stop_reason"):
+        if k in before:state[k]=before[k]
+    return state
 
 def preserve_on_sync(row):
     # Keep exhausted jobs terminal and recoverable; never silently renew a budget.
