@@ -1,61 +1,14 @@
-# Automated bilingual bundle review (human approval NOT_RUN)
+# Editorial revision: PRI-G01-S1-C03-003
 
-Topic: PRI-G01-S1-C03-003
+Cylinder: congruent circular bases project as ellipses; rolling is possible on curved side, perpendicular to axis; sliding/tipping possible.
 
-Edition: xhs-en
+Edition: en/xiaohongshu
 
-Fingerprint: 39b337022a8bb73e718246512a43ab4a6cb62671ff1b2a0e3ac04b6bcd75d03c
-
-Bilingual bundle hash: 7def1695b906747a02ff42e733512020e4026f09f5a6040268665d277819830d
-
-## Independent math agent (both languages)
-
-{
-  "verdict": "pass",
-  "checked_languages": [
-    "zh-CN",
-    "en"
-  ],
-  "checked_pages": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6
-  ],
-  "issues": [],
-  "evidence": [
-    "zh-CN p2-p3: correctly states 2 same-size flat circular bases and 1 curved lateral surface; this matches the grade-1 cylinder source and the standard primary-school definition.",
-    "zh-CN p4: cylinder lying with circular faces left/right; a gentle push from front/back perpendicular to the axis, not toward the ends, produces rolling. The direction condition is mathematically correct and correctly excludes axial pushing.",
-    "zh-CN p5-p6: upright on a flat circular base does not roll under a side push; it may slide or tip, and after tipping onto the curved side it may roll. Practice has a unique question_id and the immediately following answer has the matching answer_to.",
-    "en p2-p6: translations preserve the mathematical structure: 2 circular bases, 1 curved side surface, same-size flat bases, on-side versus upright, front/back versus ends, and slide/tip/roll conditions. No mathematical drift found.",
-    "p1 and p4-p6: grade-1 difficulty is appropriate: concrete tea-tin observation, counting/classification, one worked example, one independent practice, and next-page feedback; no advanced formulas or unsupported exam provenance.",
-    "Deck-level: source is the immutable GitHub blob for grade1.json row 13; no figures are used, so no diagram-coordinate claim needs checking. The tactile object-based instruction matches the source scope.",
-    "No P0/P1 issues found. Human or external testing was not performed and is not claimed."
-  ]
-}
-
-## Visual review (this edition)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: human visual review required"
-  ]
-}
-
-## Cross-edition comparison (first edition reviewer)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: human visual review required"
-  ]
-}
-
-## Limits
-
-Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+- Content SHA-256: 836861567171c30cd864f6a30d835e965a7664885ec4e1e346773ebbc323470c
+- HTML SHA-256: dc01dd6037df6c6f77aeb0a79ec510394fa87af612c1e1adb6e2f752bc3a3fc2
+- PNG manifest SHA-256: a679f8280946cc2c425cf58fe7a66a0fcb946d755c6a12799f5c6c412e396664
+- Prior review SHA-256: 4284d7992b1fa71b98d266d1d9c995962404dd9257791b23fc0d4cc7f94acbf5 (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.

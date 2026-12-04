@@ -1,61 +1,14 @@
-# Automated bilingual bundle review (human approval NOT_RUN)
+# Editorial revision: PRI-G01-S2-C04-003
 
-Topic: PRI-G01-S2-C04-003
+Money: same-unit operations; 1 yuan 2 jiao minus 5 jiao equals 7 jiao, 1 yuan 5 jiao plus 6 jiao equals 2 yuan 1 jiao.
 
-Edition: douyin-en
+Edition: en/douyin
 
-Fingerprint: 69e5ecc88cf91fe537902cb1d3b57a4450df7c293f7b19cde756e4a8e78370c0
-
-Bilingual bundle hash: 30df4aaa48f0eeb950cb73083cdaebcb97fef6190884dbe9f8950a0f45a6ff02
-
-## Independent math agent (both languages)
-
-{
-  "verdict": "pass",
-  "checked_languages": [
-    "zh-CN",
-    "en"
-  ],
-  "checked_pages": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6
-  ],
-  "issues": [],
-  "evidence": [
-    "Page 2: 3 jiao + 5 jiao = 8 jiao in both languages; units are consistent and the direct-addition rule is correctly stated.",
-    "Page 3: 1 yuan = 10 jiao; 1 yuan 2 jiao = 12 jiao; 12 + 5 = 17 jiao = 1 yuan 7 jiao. The English deck preserves the same numbers, units, and conversion.",
-    "Page 4: 1 yuan 2 jiao + 9 jiao decomposes to 2 + 9 = 11 jiao = 1 yuan 1 jiao, then plus the original 1 yuan gives 2 yuan 1 jiao. Correct in both languages.",
-    "Page 5: Practice 1 yuan 5 jiao + 6 jiao is presented without the final answer; the hint only directs 5 + 6 jiao and does not leak 2 yuan 1 jiao.",
-    "Page 6: 5 + 6 = 11 jiao = 1 yuan 1 jiao; plus 1 yuan = 2 yuan 1 jiao, so the answer 2 yuan 1 jiao is correct and immediately follows question_id q1 in both languages.",
-    "Pages 1-6: Chinese and English versions correspond sentence by sentence, preserving every number, unit, operation, carry step, and the q1/answer_to q1 practice-feedback link.",
-    "Source check: The core examples match the supplied topic formulas 3角+5角=8角, 1元2角+5角=1元7角, and the carry-at-ten focus; no unsupported exam provenance is claimed. No figures are present, so no figure geometry or label checks apply."
-  ]
-}
-
-## Visual review (this edition)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: human visual review required"
-  ]
-}
-
-## Cross-edition comparison (first edition reviewer)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: human visual review required"
-  ]
-}
-
-## Limits
-
-Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+- Content SHA-256: 791d1b436f07b17d00aa35afa6c92abb5cb10a560bc4551f6f35d1ee8aba0598
+- HTML SHA-256: 88abe04db2ed63e6358b4f63d7b05a4c0e3e770b4e03ac73db0103a0be08d5a2
+- PNG manifest SHA-256: bec0320b9849c37908af59d2b3be17d9e12694c70c57363adeba495cda9de1f5
+- Prior review SHA-256: ec90496c49ef8907e4986372a606b73e2cd2cb26efdbf375f7cb31ceb93c1b00 (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.
