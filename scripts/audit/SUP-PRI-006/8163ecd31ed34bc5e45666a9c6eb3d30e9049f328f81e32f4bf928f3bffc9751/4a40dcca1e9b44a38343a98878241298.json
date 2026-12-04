@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-006",
+  "fingerprint": "8163ecd31ed34bc5e45666a9c6eb3d30e9049f328f81e32f4bf928f3bffc9751",
+  "call_id": "4a40dcca1e9b44a38343a98878241298",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "01ec849eee72ba2b0382b1b56b7539646a9866626a4bd6e7de0777ca4e09dc5b",
+  "image_sha256": [],
+  "usage": {
+    "input": 50503,
+    "output": 12448,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11986,
+    "totalTokens": 62951
+  },
+  "outcome": "completed",
+  "output_sha256": "c1e7c432916e0d39ba5d3072a94935c03deac01640db1c2118fa1f11d4cb1776",
+  "completed_at": "2026-12-04T16:40:54.008474+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English title/goal use 'Subtraction within 20' and 'calculate subtraction within 20', which broadens the Chinese '20以内退位减法' scope. Specify 'subtraction with regrouping/borrowing within 20' and align the goal."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English translates '破十法' as 'Make ten' (cover 'make-ten', page 2 'Make ten', page 4 'make-ten'). 'Make ten' normally corresponds to '凑十法'; the displayed 13−8 procedure is break-ten/take-from-ten. Replace consistently, including cover/goal."
+      }
+    ],
+    "evidence": [
+      "zh-CN page 2: 13=10+3, 10−8=2, 2+3=5, so 13−8=5; page 3: 5+8=13, so 13−8=5; page 4: 15=10+5, 10−7=3, 3+5=8, and 8+7=15; page 6: 14=10+4, 10−6=4, 4+4=8, and 8+6=14.",
+      "English pages 2–6 use the same numerical MathML and correct arithmetic: 13−8=5; 5+8=13; 15−7=8; 14−6=8, with checks 8+7=15 and 8+6=14.",
+      "All exercises are within 20 and all require regrouping: 13−8, 15−7, 14−6. Practice q1 on page 5 is followed by answer_to q1 on page 6; no final-answer leakage on the practice page.",
+      "No figure, domain, endpoint, equality, or answer-adjacency error was found. The remaining issues are English terminology and title scope, not arithmetic."
+    ]
+  }
+}
