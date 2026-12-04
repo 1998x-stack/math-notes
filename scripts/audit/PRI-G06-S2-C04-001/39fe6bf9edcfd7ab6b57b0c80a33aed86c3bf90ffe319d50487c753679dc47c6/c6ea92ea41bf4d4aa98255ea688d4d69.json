@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G06-S2-C04-001",
+  "fingerprint": "39fe6bf9edcfd7ab6b57b0c80a33aed86c3bf90ffe319d50487c753679dc47c6",
+  "call_id": "c6ea92ea41bf4d4aa98255ea688d4d69",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "2fd162bda1d2d2239a0541ef06f0a0acd8619084430711c944ef2ff77a5f4d64",
+  "image_sha256": [],
+  "usage": {
+    "input": 50411,
+    "output": 14500,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13974,
+    "totalTokens": 64911
+  },
+  "outcome": "completed",
+  "output_sha256": "e7085a14b0b8124cbafafde9b480e0c2e07e5e3c59cee29f0f9a86ec07b0e60a",
+  "completed_at": "2026-12-04T14:14:19.249531+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English says “A full circle is 100% or 360°”; the Chinese says the full circle is both 100% and 360°. “or” suggests alternative measures rather than two equivalent descriptions. Change to “A full circle represents 100%, and its total angle is 360°.”"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English lead “A part is 60%” omits the essential “of the whole” condition. In a pie chart, the percentage is a share of the whole circle. Change to “A sector accounts for 60% of the whole circle.”"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English lead “A part is 30%” similarly omits “of the whole”; change to “A sector accounts for 30% of the whole circle.”"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Answer feedback gives the result and arithmetic check but omits the required typical error and remedy for student-feed notes. Add a concrete error such as treating 30% as 30° or forgetting to multiply by 360°, with the correction “convert 30% to 0.30, then multiply by 360°.”"
+      }
+    ],
+    "evidence": [
+      "Page 2: fraction-circle 1/4 is 90°; 25% × 360° = 90°, consistent.",
+      "Page 3: 60% × 360° = 0.60 × 360 = 216°; remaining 40% gives 144°; 216° + 144° = 360°.",
+      "Pages 4–5: 30% × 360° = 0.30 × 360 = 108°; remaining 70% gives 252°; 108° + 252° = 360°; question_id and answer_to match.",
+      "Page 6: 360° × percentage = central angle is correct under the stated whole-circle partition; percentages must sum to 100% and angles to 360°.",
+      "Both decks preserve the same examples, answers, figure parameters, and page order; no mathematical answer differs between zh-CN and en.",
+      "The reported issues are translation and pedagogy defects; no P0 computational error was found in the two decks."
+    ]
+  }
+}
