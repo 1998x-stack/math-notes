@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-029",
+  "fingerprint": "88c57ea5655cd706f6211362adf1a92e958f5878879c219f8635034b765c5ac3",
+  "call_id": "683f16f90dfc414fabe022075ec6e82b",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "c2d4417be587b44661f879eddc7e495891402e943d559571a6c52794888d491f",
+  "image_sha256": [],
+  "usage": {
+    "input": 50715,
+    "output": 12273,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11724,
+    "totalTokens": 62988
+  },
+  "outcome": "completed",
+  "output_sha256": "8276b18797a9537fb7ee78ef7f4278312a52a27fef96e2f51cc9b0948841c6cd",
+  "completed_at": "2026-12-04T17:02:23.823161+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P0",
+        "message": "Practice card gives only '边长 4，乘 3' / 'side 4, times 3' and asks for new perimeter and area. A single side length plus scale factor does not determine perimeter/area for an arbitrary figure; the answer card's original P=16 and A=16 assume a square of side 4. State '正方形 of side 4' in the practice and answer (and consistently in the example), or supply the shape/data."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Example card '边长 2，乘 3' / 'side 2, times 3' states original perimeter 8 and area 4. These values are correct only for a square of side 2; add '正方形/square' so students do not generalize the numbers to an arbitrary shape with one side 2."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "zh-CN title '面积跟着边长的平方' says area follows the square of the side length (A=s²), not the scale-factor rule A_new=k²A_old. Change to '面积跟着 k 的平方' or '面积按 k² 变化' to match the formula and English title 'Area follows the square of k'."
+      }
+    ],
+    "evidence": [
+      "Page 4: square side 2 gives P=4×2=8, A=2²=4; ×3 gives side 6, P=24, A=36. Arithmetic is correct, but the square condition is not stated.",
+      "Page 5/6: square side 4 gives P=16, A=16; ×3 gives side 12, P=48, A=144. Arithmetic is correct only under the unstated square assumption; for a general similar figure the practice is underdetermined.",
+      "Pages 2–3: P_new=kP_old and A_new=k²A_old are correct for similar figures with k>0; k>0 is stated on page 2.",
+      "Page 3: zh-CN title and English title are not mathematically equivalent: '边长的平方' vs 'square of k'; formula uses k².",
+      "Deck-level: both languages use the same page order, formulas, numbers, q1/answer_to q1; no figures; source is an editorial primary supplement and the deck does not claim official grade/curriculum."
+    ]
+  }
+}
