@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M09-04",
+  "fingerprint": "ca2faeae317e22f591011683ad978b8916094c93d106b2620fde5c8dacfead97",
+  "call_id": "fdd20a7df8cd4b9282c8f18f31f48d4d",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "96675ea79e07e69a27582095c518490a036111ebed1eda0355ff81f795350aea",
+  "image_sha256": [],
+  "usage": {
+    "input": 50154,
+    "output": 27757,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 27069,
+    "totalTokens": 77911
+  },
+  "outcome": "completed",
+  "output_sha256": "2e93fc510767d2fb4a4784e76eda271a17e9db11fb1c4b280201e490601ccac7",
+  "completed_at": "2026-12-04T15:38:10.144430+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The deck defines only the top-view occupancy rule; it never states that a front view shows the maximum height in each column and a side view shows the maximum height in each row. The min/max examples on pages 3 and 5 rely on this rule (shorter stacks do not change the silhouette). Add an explicit definition/card and connect it to occlusion and non-uniqueness."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The height array '2,1/1,2' is ambiguous for primary learners; the slash can be read as a fraction or separator. Replace it with a labelled 2×2 grid or explicit rows such as 'first row 2,1; second row 1,2'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The minimum example '2,2,1/1,1,2' has the same slash ambiguity. Show a labelled 2×3 grid and mark which cells have height 2 so the row/column coverage is visible."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The independent practice is text-only for a 3D spatial task. For primary learners, add a simple diagram of the 2×3 top view and the front/side silhouettes (or a grid) so the problem is not only an abstract text code."
+      }
+    ],
+    "evidence": [
+      "Page 3, 2×2 full top with front/side each 2 columns height 2: heights are in {1,2}; each of 2 rows and 2 columns must contain a 2. Minimum two 2s on a diagonal gives 2·2+2·1=6; maximum all four 2s gives 8. Correct.",
+      "Pages 4–5, 2×3 full top with front 3 columns height 2 and side 2 columns height 2: heights are in {1,2}; each of 3 columns and 2 rows must contain a 2. Minimum three 2s, e.g. rows [2,2,1] and [1,1,2], gives 3·2+3·1=9; maximum all six 2s gives 12. Correct.",
+      "Page 2, occupied top-view cells require at least 1 block and empty cells 0; this correctly gives only a lower bound, not the final minimum.",
+      "Chinese and English statements match on pages 1–5: top view fixes cells not heights; front/side views height 2; min/max values; row/column height-2 condition.",
+      "No exam provenance is claimed; the topic is an editorial Olympiad outline and the deck's mathematics was independently recomputed."
+    ]
+  }
+}
