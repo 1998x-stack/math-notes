@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G03-S1-C02-002",
+  "fingerprint": "1772fc0165f800adac25497af710047fe603eef13302e86b0a25413966e51659",
+  "call_id": "bc3f5a3493e945cd9be1c13de75ab830",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b4ef9cfab7909481c945bbe066e99a2c0e96778d4bd38df8d87746987888955a",
+  "image_sha256": [],
+  "usage": {
+    "input": 50553,
+    "output": 10602,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9940,
+    "totalTokens": 61155
+  },
+  "outcome": "completed",
+  "output_sha256": "12c7588cbb3b84cbbbdc447c3f9a68a74c31a827ea09e234e806aebb008dcd5a",
+  "completed_at": "2026-12-04T06:55:16.599369+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck claims to teach 竖式/vertical multiplication and the goal is to write a vertical calculation, but no card shows a vertical column layout, aligned place values, or the small carry digit. Pages 3 and 5 use only horizontal equations, so the target written algorithm is not demonstrated. Add an exact vertical worked example and matching practice/answer layout, or revise the goal/title away from 竖式."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English takeaway 'When a product reaches tens, carry to the next place' omits how much to carry. The Chinese '满几十，就向前一位进几' means carry the number of tens. Use 'carry the number of tens to the next place' to preserve the rule."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "In '十位：2×4+3=11，写11' / 'Tens: 2×4+3=11; write 11', 11 is not a single tens digit and the placement is ambiguous. Specify 'write 1 in the tens and 1 in the hundreds' (or 'the remaining two digits are 11')."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "In '十位：3×4+2=14，写14' / 'Tens: 3×4+2=14; write 14', the placement is ambiguous. Specify 'write 4 in the tens and 1 in the hundreds' (or 'the remaining two digits are 14')."
+      }
+    ],
+    "evidence": [
+      "Re-solved 28×4: 8×4=32, so write 2 in the ones and carry 3; 2×4+3=11, giving 112. Both languages state the correct final answer.",
+      "Re-solved 36×4: 6×4=24, so write 4 in the ones and carry 2; 3×4+2=14, giving 144. Page 4 withholds the answer, and page 5 answers q1 immediately after.",
+      "Page 2: 8×4=32 correctly gives ones digit 2 and carry 3 tens in both languages; the English takeaway is less complete than the Chinese rule.",
+      "Both decks contain 6 cards in identical order and purpose sequence; practice q1 on page 4 is linked to the answer on page 5, with no answer leak on the practice page.",
+      "The source URL is the supplied immutable GitHub blob at commit 313f1c0b2265640651795ec4ea65b91886c6ffb3, matching the two-digit by one-digit vertical multiplication topic; 28×4 appears in the source description and 36×4 is an independent practice variation.",
+      "Review is based on the supplied JSON only; no human learner test, browser render, or platform preview is claimed."
+    ]
+  }
+}
