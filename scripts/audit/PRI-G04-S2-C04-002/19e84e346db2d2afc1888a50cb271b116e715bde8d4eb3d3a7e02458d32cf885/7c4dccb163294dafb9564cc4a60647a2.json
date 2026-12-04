@@ -1,0 +1,1087 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S2-C04-002",
+  "fingerprint": "19e84e346db2d2afc1888a50cb271b116e715bde8d4eb3d3a7e02458d32cf885",
+  "call_id": "7c4dccb163294dafb9564cc4a60647a2",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "8381b0627a8e43f633baa80697f2470fd616cdb8d20a0d7ace5691457341d7d0",
+  "image_sha256": [],
+  "repair_round": 3,
+  "usage": {
+    "input": 53807,
+    "output": 26671,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23038,
+    "totalTokens": 80478
+  },
+  "outcome": "completed",
+  "output_sha256": "3c2963dbe19402befe540ef9bdd0ea08f3d554010f7654c6689962d0b05b49c9",
+  "completed_at": "2026-12-04T12:34:28.261514+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "三角形的高和底",
+      "series": "四年级数学 · 几何小实践",
+      "theme": "matcha",
+      "mode": "student-feed",
+      "goal": "能找出三角形的高和对应底，并用底×高÷2求面积。",
+      "platform": "xiaohongshu",
+      "stage": "primary",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "三角形的高和底",
+          "eyebrow": "四年级 · 几何",
+          "lead": "从顶点向对边所在直线作垂线，找准底和对应的高。",
+          "cue": "先找顶点",
+          "takeaway": "高要与底所在直线垂直。"
+        },
+        {
+          "layout": "visual",
+          "purpose": "explain",
+          "title": "高：顶点到对边的垂线",
+          "lead": "从三角形一个顶点向对边所在直线作垂线，顶点到垂足的线段叫高。",
+          "formula": "<math display=\"block\"><mi>A</mi><mi>H</mi><mo>⊥</mo><mi>B</mi><mi>C</mi></math>",
+          "figure_scene": {
+            "bounds": [
+              -1,
+              7,
+              -1,
+              5
+            ],
+            "axes": false,
+            "objects": [
+              {
+                "kind": "point",
+                "id": "A",
+                "x": 2,
+                "y": 4
+              },
+              {
+                "kind": "point",
+                "id": "B",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "kind": "point",
+                "id": "C",
+                "x": 6,
+                "y": 0
+              },
+              {
+                "kind": "foot",
+                "id": "H",
+                "point": "A",
+                "line": [
+                  "B",
+                  "C"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "polygon",
+                "id": "ABC",
+                "points": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "style": "secondary"
+              },
+              {
+                "kind": "segment",
+                "id": "AH",
+                "points": [
+                  "A",
+                  "H"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "right-angle",
+                "id": "RH",
+                "points": [
+                  "A",
+                  "H",
+                  "B"
+                ],
+                "style": "accent"
+              }
+            ],
+            "constraints": [
+              {
+                "kind": "perpendicular",
+                "pairs": [
+                  [
+                    "A",
+                    "H"
+                  ],
+                  [
+                    "B",
+                    "C"
+                  ]
+                ]
+              },
+              {
+                "kind": "collinear",
+                "points": [
+                  "B",
+                  "H",
+                  "C"
+                ]
+              }
+            ]
+          },
+          "caption": "AH 是底 BC 上的高；H 是垂足。",
+          "cue": "看直角",
+          "takeaway": "高⊥底所在直线。"
+        },
+        {
+          "layout": "visual",
+          "purpose": "explain",
+          "title": "钝角三角形的高",
+          "lead": "钝角顶点的高在形内；另两条高画到对边延长线上，垂足在形外。",
+          "figure_scene": {
+            "bounds": [
+              -1,
+              7,
+              -1,
+              3.5
+            ],
+            "axes": false,
+            "objects": [
+              {
+                "kind": "point",
+                "id": "A",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "kind": "point",
+                "id": "B",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "kind": "point",
+                "id": "C",
+                "x": 6,
+                "y": 0
+              },
+              {
+                "kind": "foot",
+                "id": "H",
+                "point": "A",
+                "line": [
+                  "B",
+                  "C"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "foot",
+                "id": "P",
+                "point": "B",
+                "line": [
+                  "A",
+                  "C"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "foot",
+                "id": "Q",
+                "point": "C",
+                "line": [
+                  "A",
+                  "B"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "polygon",
+                "id": "ABC",
+                "points": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "style": "secondary"
+              },
+              {
+                "kind": "segment",
+                "id": "AH",
+                "points": [
+                  "A",
+                  "H"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "segment",
+                "id": "BP",
+                "points": [
+                  "B",
+                  "P"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "segment",
+                "id": "CQ",
+                "points": [
+                  "C",
+                  "Q"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "segment",
+                "id": "PA",
+                "points": [
+                  "P",
+                  "A"
+                ],
+                "style": "guide"
+              },
+              {
+                "kind": "segment",
+                "id": "QA",
+                "points": [
+                  "Q",
+                  "A"
+                ],
+                "style": "guide"
+              },
+              {
+                "kind": "right-angle",
+                "id": "RH",
+                "points": [
+                  "A",
+                  "H",
+                  "B"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "right-angle",
+                "id": "RP",
+                "points": [
+                  "B",
+                  "P",
+                  "A"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "right-angle",
+                "id": "RQ",
+                "points": [
+                  "C",
+                  "Q",
+                  "A"
+                ],
+                "style": "accent"
+              }
+            ],
+            "constraints": [
+              {
+                "kind": "perpendicular",
+                "pairs": [
+                  [
+                    "A",
+                    "H"
+                  ],
+                  [
+                    "B",
+                    "C"
+                  ]
+                ]
+              },
+              {
+                "kind": "collinear",
+                "points": [
+                  "B",
+                  "H",
+                  "C"
+                ]
+              },
+              {
+                "kind": "perpendicular",
+                "pairs": [
+                  [
+                    "B",
+                    "P"
+                  ],
+                  [
+                    "A",
+                    "C"
+                  ]
+                ]
+              },
+              {
+                "kind": "collinear",
+                "points": [
+                  "P",
+                  "A",
+                  "C"
+                ]
+              },
+              {
+                "kind": "perpendicular",
+                "pairs": [
+                  [
+                    "C",
+                    "Q"
+                  ],
+                  [
+                    "A",
+                    "B"
+                  ]
+                ]
+              },
+              {
+                "kind": "collinear",
+                "points": [
+                  "Q",
+                  "A",
+                  "B"
+                ]
+              }
+            ]
+          },
+          "caption": "钝角顶点在 A；P、Q 在边的延长线上。",
+          "cue": "找延长线",
+          "takeaway": "钝角三角形也有三条高。"
+        },
+        {
+          "layout": "visual",
+          "purpose": "explain",
+          "title": "直角三角形的高",
+          "lead": "两条高与直角边 AB、BC 重合；第三条高 BH 在形内。",
+          "figure_scene": {
+            "bounds": [
+              -1,
+              7,
+              -1,
+              5
+            ],
+            "axes": false,
+            "objects": [
+              {
+                "kind": "point",
+                "id": "A",
+                "x": 0,
+                "y": 4
+              },
+              {
+                "kind": "point",
+                "id": "B",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "kind": "point",
+                "id": "C",
+                "x": 6,
+                "y": 0
+              },
+              {
+                "kind": "foot",
+                "id": "H",
+                "point": "B",
+                "line": [
+                  "A",
+                  "C"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "polygon",
+                "id": "ABC",
+                "points": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "style": "secondary"
+              },
+              {
+                "kind": "segment",
+                "id": "AB",
+                "points": [
+                  "A",
+                  "B"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "segment",
+                "id": "BC",
+                "points": [
+                  "B",
+                  "C"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "segment",
+                "id": "BH",
+                "points": [
+                  "B",
+                  "H"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "right-angle",
+                "id": "RB",
+                "points": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "right-angle",
+                "id": "RH",
+                "points": [
+                  "B",
+                  "H",
+                  "A"
+                ],
+                "style": "accent"
+              }
+            ],
+            "constraints": [
+              {
+                "kind": "perpendicular",
+                "pairs": [
+                  [
+                    "A",
+                    "B"
+                  ],
+                  [
+                    "B",
+                    "C"
+                  ]
+                ]
+              },
+              {
+                "kind": "perpendicular",
+                "pairs": [
+                  [
+                    "B",
+                    "H"
+                  ],
+                  [
+                    "A",
+                    "C"
+                  ]
+                ]
+              },
+              {
+                "kind": "collinear",
+                "points": [
+                  "A",
+                  "H",
+                  "C"
+                ]
+              }
+            ]
+          },
+          "caption": "直角在 B；BH⊥AC。",
+          "cue": "看重合",
+          "takeaway": "直角边也能是高。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "example",
+          "title": "例题：求面积",
+          "lead": "底 BC=6 cm，对应高 AH=4 cm。",
+          "formula": "<math display=\"block\"><mi>S</mi><mo>=</mo><mn>6</mn><mo>×</mo><mn>4</mn><mo>÷</mo><mn>2</mn><mo>=</mo><mn>12</mn><mtext> </mtext><msup><mtext>cm</mtext><mn>2</mn></msup></math>",
+          "blocks": [
+            {
+              "title": "对应",
+              "text": "6 是底，4 是这条底上的高；S 表示面积。",
+              "tone": "accent"
+            }
+          ],
+          "cue": "先底后高",
+          "takeaway": "面积 = 底 × 对应高 ÷ 2。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "独立试做",
+          "lead": "底 8 cm，对应高 4 cm，面积是多少？",
+          "blocks": [
+            {
+              "title": "提示",
+              "text": "先找底，再找这条底上的高。",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "先写公式",
+          "takeaway": "算完再对照下一页。",
+          "question_id": "area-8-4"
+        },
+        {
+          "layout": "concept",
+          "purpose": "answer",
+          "title": "答案：16 cm²",
+          "lead": "底 8 cm，高 4 cm。",
+          "formula": "<math display=\"block\"><mi>S</mi><mo>=</mo><mn>8</mn><mo>×</mo><mn>4</mn><mo>÷</mo><mn>2</mn><mo>=</mo><mn>16</mn><mtext> </mtext><msup><mtext>cm</mtext><mn>2</mn></msup></math>",
+          "blocks": [
+            {
+              "title": "面积单位",
+              "text": "面积是 16 cm²。",
+              "tone": "accent"
+            }
+          ],
+          "cue": "检查单位",
+          "takeaway": "面积单位要写 cm²。",
+          "answer_to": "area-8-4"
+        }
+      ]
+    },
+    "en": {
+      "title": "Altitudes and bases of triangles",
+      "series": "Grade Four Maths · Geometry practice",
+      "theme": "matcha",
+      "mode": "student-feed",
+      "goal": "Find an altitude and its matching base, then use base × height ÷ 2 to find the area.",
+      "platform": "xiaohongshu",
+      "stage": "primary",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "Altitude of a triangle",
+          "eyebrow": "Grade Four · Maths",
+          "lead": "Draw from a vertex to the opposite side line; identify the base and altitude.",
+          "cue": "Find vertex",
+          "takeaway": "Altitude ⟂ base."
+        },
+        {
+          "layout": "visual",
+          "purpose": "explain",
+          "title": "Altitude from a vertex",
+          "lead": "From a triangle vertex, draw a perpendicular to the opposite side line; the vertex-to-foot segment is the altitude.",
+          "formula": "<math display=\"block\"><mi>A</mi><mi>H</mi><mo>⊥</mo><mi>B</mi><mi>C</mi></math>",
+          "figure_scene": {
+            "bounds": [
+              -1,
+              7,
+              -1,
+              5
+            ],
+            "axes": false,
+            "objects": [
+              {
+                "kind": "point",
+                "id": "A",
+                "x": 2,
+                "y": 4
+              },
+              {
+                "kind": "point",
+                "id": "B",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "kind": "point",
+                "id": "C",
+                "x": 6,
+                "y": 0
+              },
+              {
+                "kind": "foot",
+                "id": "H",
+                "point": "A",
+                "line": [
+                  "B",
+                  "C"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "polygon",
+                "id": "ABC",
+                "points": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "style": "secondary"
+              },
+              {
+                "kind": "segment",
+                "id": "AH",
+                "points": [
+                  "A",
+                  "H"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "right-angle",
+                "id": "RH",
+                "points": [
+                  "A",
+                  "H",
+                  "B"
+                ],
+                "style": "accent"
+              }
+            ],
+            "constraints": [
+              {
+                "kind": "perpendicular",
+                "pairs": [
+                  [
+                    "A",
+                    "H"
+                  ],
+                  [
+                    "B",
+                    "C"
+                  ]
+                ]
+              },
+              {
+                "kind": "collinear",
+                "points": [
+                  "B",
+                  "H",
+                  "C"
+                ]
+              }
+            ]
+          },
+          "caption": "AH is the altitude to base BC; H is the foot.",
+          "cue": "Find a right angle",
+          "takeaway": "Altitude ⟂ base line."
+        },
+        {
+          "layout": "visual",
+          "purpose": "explain",
+          "title": "Obtuse triangle altitudes",
+          "lead": "The obtuse-vertex altitude is inside; the other two meet extended sides outside.",
+          "figure_scene": {
+            "bounds": [
+              -1,
+              7,
+              -1,
+              3.5
+            ],
+            "axes": false,
+            "objects": [
+              {
+                "kind": "point",
+                "id": "A",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "kind": "point",
+                "id": "B",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "kind": "point",
+                "id": "C",
+                "x": 6,
+                "y": 0
+              },
+              {
+                "kind": "foot",
+                "id": "H",
+                "point": "A",
+                "line": [
+                  "B",
+                  "C"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "foot",
+                "id": "P",
+                "point": "B",
+                "line": [
+                  "A",
+                  "C"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "foot",
+                "id": "Q",
+                "point": "C",
+                "line": [
+                  "A",
+                  "B"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "polygon",
+                "id": "ABC",
+                "points": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "style": "secondary"
+              },
+              {
+                "kind": "segment",
+                "id": "AH",
+                "points": [
+                  "A",
+                  "H"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "segment",
+                "id": "BP",
+                "points": [
+                  "B",
+                  "P"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "segment",
+                "id": "CQ",
+                "points": [
+                  "C",
+                  "Q"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "segment",
+                "id": "PA",
+                "points": [
+                  "P",
+                  "A"
+                ],
+                "style": "guide"
+              },
+              {
+                "kind": "segment",
+                "id": "QA",
+                "points": [
+                  "Q",
+                  "A"
+                ],
+                "style": "guide"
+              },
+              {
+                "kind": "right-angle",
+                "id": "RH",
+                "points": [
+                  "A",
+                  "H",
+                  "B"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "right-angle",
+                "id": "RP",
+                "points": [
+                  "B",
+                  "P",
+                  "A"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "right-angle",
+                "id": "RQ",
+                "points": [
+                  "C",
+                  "Q",
+                  "A"
+                ],
+                "style": "accent"
+              }
+            ],
+            "constraints": [
+              {
+                "kind": "perpendicular",
+                "pairs": [
+                  [
+                    "A",
+                    "H"
+                  ],
+                  [
+                    "B",
+                    "C"
+                  ]
+                ]
+              },
+              {
+                "kind": "collinear",
+                "points": [
+                  "B",
+                  "H",
+                  "C"
+                ]
+              },
+              {
+                "kind": "perpendicular",
+                "pairs": [
+                  [
+                    "B",
+                    "P"
+                  ],
+                  [
+                    "A",
+                    "C"
+                  ]
+                ]
+              },
+              {
+                "kind": "collinear",
+                "points": [
+                  "P",
+                  "A",
+                  "C"
+                ]
+              },
+              {
+                "kind": "perpendicular",
+                "pairs": [
+                  [
+                    "C",
+                    "Q"
+                  ],
+                  [
+                    "A",
+                    "B"
+                  ]
+                ]
+              },
+              {
+                "kind": "collinear",
+                "points": [
+                  "Q",
+                  "A",
+                  "B"
+                ]
+              }
+            ]
+          },
+          "caption": "Obtuse vertex at A; P and Q lie on extended sides.",
+          "cue": "Use extensions",
+          "takeaway": "An obtuse triangle still has three altitudes."
+        },
+        {
+          "layout": "visual",
+          "purpose": "explain",
+          "title": "Right triangle altitudes",
+          "lead": "Two altitudes coincide with legs AB and BC; the third altitude BH is inside.",
+          "figure_scene": {
+            "bounds": [
+              -1,
+              7,
+              -1,
+              5
+            ],
+            "axes": false,
+            "objects": [
+              {
+                "kind": "point",
+                "id": "A",
+                "x": 0,
+                "y": 4
+              },
+              {
+                "kind": "point",
+                "id": "B",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "kind": "point",
+                "id": "C",
+                "x": 6,
+                "y": 0
+              },
+              {
+                "kind": "foot",
+                "id": "H",
+                "point": "B",
+                "line": [
+                  "A",
+                  "C"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "polygon",
+                "id": "ABC",
+                "points": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "style": "secondary"
+              },
+              {
+                "kind": "segment",
+                "id": "AB",
+                "points": [
+                  "A",
+                  "B"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "segment",
+                "id": "BC",
+                "points": [
+                  "B",
+                  "C"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "segment",
+                "id": "BH",
+                "points": [
+                  "B",
+                  "H"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "right-angle",
+                "id": "RB",
+                "points": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "right-angle",
+                "id": "RH",
+                "points": [
+                  "B",
+                  "H",
+                  "A"
+                ],
+                "style": "accent"
+              }
+            ],
+            "constraints": [
+              {
+                "kind": "perpendicular",
+                "pairs": [
+                  [
+                    "A",
+                    "B"
+                  ],
+                  [
+                    "B",
+                    "C"
+                  ]
+                ]
+              },
+              {
+                "kind": "perpendicular",
+                "pairs": [
+                  [
+                    "B",
+                    "H"
+                  ],
+                  [
+                    "A",
+                    "C"
+                  ]
+                ]
+              },
+              {
+                "kind": "collinear",
+                "points": [
+                  "A",
+                  "H",
+                  "C"
+                ]
+              }
+            ]
+          },
+          "caption": "Right angle at B; BH⊥AC.",
+          "cue": "Spot the overlap",
+          "takeaway": "Legs can be altitudes too."
+        },
+        {
+          "layout": "concept",
+          "purpose": "example",
+          "title": "Example: find the area",
+          "lead": "Base BC = 6 cm; matching height AH = 4 cm.",
+          "formula": "<math display=\"block\"><mi>S</mi><mo>=</mo><mn>6</mn><mo>×</mo><mn>4</mn><mo>÷</mo><mn>2</mn><mo>=</mo><mn>12</mn><mtext> </mtext><msup><mtext>cm</mtext><mn>2</mn></msup></math>",
+          "blocks": [
+            {
+              "title": "Match",
+              "text": "6 is the base; 4 is the height on that base. S stands for area.",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Base, then height",
+          "takeaway": "Area = base × matching height ÷ 2."
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "Independent try",
+          "lead": "Base 8 cm, matching height 4 cm. What is the area?",
+          "blocks": [
+            {
+              "title": "Hint",
+              "text": "Find the base, then the height on it.",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "Use the formula",
+          "takeaway": "Check the next page after solving.",
+          "question_id": "area-8-4"
+        },
+        {
+          "layout": "concept",
+          "purpose": "answer",
+          "title": "Answer: 16 cm²",
+          "lead": "Base 8 cm, height 4 cm.",
+          "formula": "<math display=\"block\"><mi>S</mi><mo>=</mo><mn>8</mn><mo>×</mo><mn>4</mn><mo>÷</mo><mn>2</mn><mo>=</mo><mn>16</mn><mtext> </mtext><msup><mtext>cm</mtext><mn>2</mn></msup></math>",
+          "blocks": [
+            {
+              "title": "Area unit",
+              "text": "The area is 16 cm².",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Check the unit",
+          "takeaway": "Use cm² for area.",
+          "answer_to": "area-8-4"
+        }
+      ]
+    }
+  }
+}
