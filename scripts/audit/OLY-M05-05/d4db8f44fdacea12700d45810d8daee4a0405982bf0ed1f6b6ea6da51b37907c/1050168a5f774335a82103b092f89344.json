@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M05-05",
+  "fingerprint": "d4db8f44fdacea12700d45810d8daee4a0405982bf0ed1f6b6ea6da51b37907c",
+  "call_id": "1050168a5f774335a82103b092f89344",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "7e47363377d180b286ee5b771e858144dab5bff5caf2880be3ce4d55934e36af",
+  "image_sha256": [],
+  "usage": {
+    "input": 51232,
+    "output": 13865,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13231,
+    "totalTokens": 65097
+  },
+  "outcome": "completed",
+  "output_sha256": "c94fdac745829845eeef97fda5465985c9e99b922c4ffca5e036158769ae09f1",
+  "completed_at": "2026-12-04T14:57:47.804331+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English concept card omits the object 'pencils' in '5 each leaves 12; 7 each is 4 short' and 'the total is unchanged', while the Chinese uses 支/铅笔总数. Correct to: '5 pencils each leaves 12 pencils; 7 pencils each is 4 short; the total number of pencils is unchanged.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English takeaway 'Fill the shortage, then add the gap' is not equivalent to Chinese '先补上“少”的部分，差量就用加法'. It is imprecise about total gap. Correct to: 'Account for the shortage, then add the surplus and shortage to get the total gap.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English practice instruction 'Write Children, apples, and a check.' is not a clear translation of '要写：人数、苹果数，并验算。' Correct to: 'Write the number of children, the number of apples, and a check.'"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English parenthetical 'T is the total apples' is ungrammatical and less clear than '苹果总数'. Correct to: 'T is the total number of apples.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English condition 'Same people and total; different per person' is ambiguous; 'Same people' can mean identical individuals. Correct to: 'Same number of people and same total; different amount per person.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English takeaway 'Same type: subtract' is vague for '同多同少相减'. Correct to: 'Both surplus or both shortage: subtract.'"
+      }
+    ],
+    "evidence": [
+      "Page 3: n=(12+4)/(7−5)=8; T=5×8+12=52 and T=7×8−4=52. Correct.",
+      "Page 4/5: n=(8+6)/(5−3)=7; T=3×7+8=29 and T=5×7−6=29. Correct.",
+      "Page 2: total gap 12+4=16 and per-person gap 7−5=2 give 16÷2=8, consistent with the worked example.",
+      "Page 6 rule checked: one surplus/one shortage adds; both surplus or both shortage subtracts when the smaller gap is subtracted from the larger. The Chinese wording is mathematically valid; the English 'Same type' is too vague.",
+      "Source scope: the topic is an editorial Olympiad outline and the deck does not claim verified exam provenance.",
+      "Translation comparison: Chinese mathematical content is correct; the listed English defects affect instructional clarity and equivalence for primary learners."
+    ]
+  }
+}
