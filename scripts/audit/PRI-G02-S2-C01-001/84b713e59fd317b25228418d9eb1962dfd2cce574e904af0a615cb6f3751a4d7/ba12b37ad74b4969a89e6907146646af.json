@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S2-C01-001",
+  "fingerprint": "84b713e59fd317b25228418d9eb1962dfd2cce574e904af0a615cb6f3751a4d7",
+  "call_id": "ba12b37ad74b4969a89e6907146646af",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "eb94832b2576a8fff3b57c57298fa6a726479dfb7377ec7ff2346dce998a5e7d",
+  "image_sha256": [],
+  "usage": {
+    "input": 51343,
+    "output": 17629,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16761,
+    "totalTokens": 68972
+  },
+  "outcome": "completed",
+  "output_sha256": "679af6425160f2e3e92f9f04fc5821f7bcb8f513426153fabcad330643c20f44",
+  "completed_at": "2026-12-04T05:39:59.467522+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck omits the source rule that expressions containing only × and ÷ are also worked from left to right. The goal and body only show left-to-right for + and − (page 2) and mixed priority (pages 3–4); no example such as 24÷3×2 is present. Add a clear statement/example for same-level ×/÷ left-to-right, without implying × before ÷."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The example 5+3−2=6 does not demonstrate left-to-right because subtracting 3−2 first also gives 6. It can leave the rule unsubstantiated. Replace with an example where order changes the result, e.g. 10−4+2 (left-to-right 8; subtracting first gives 4), and show the correct sequence."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example 3×2+4=10 has multiplication already leftmost, so a student who wrongly works strictly left-to-right still gets 10; it does not demonstrate ×/÷ before +/−. Use 4+3×2=10 (wrong left-to-right gives 14) or move 20−3×4 into the worked example."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The worked example 18÷3+2=8 also has division already leftmost, so strict left-to-right gives the same result; it does not demonstrate division precedence. Use an example with division second, e.g. 6+18÷3=12, and show why left-to-right is wrong."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Feedback gives the correct answer and steps but omits the typical error/remedy required for student-feed feedback. Add the common wrong left-to-right calculation 20−3=17; 17×4=68 and explain why multiplication must be done first."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English takeaway 'When both appear, do multiplication and division first' is ambiguous and not equivalent to Chinese '既有乘除又有加减时，先算乘除'; 'both' could refer to × and ÷. Rewrite: 'When an expression has both, do multiplication and division before addition and subtraction.'"
+      }
+    ],
+    "evidence": [
+      "Recomputed all formulas: 5+3−2=6; 3×2+4=10; 18÷3+2=8; 20−3×4=20−12=8.",
+      "Page 2: 5+3−2 left-to-right = 8−2 = 6; subtracting first = 5+(3−2)=5+1=6, so the example does not distinguish the order.",
+      "Page 3: 3×2+4 = 6+4 = 10; strict left-to-right also gives 6+4=10; 4+3×2 would be 10 correctly but 14 if 4+3 is done first.",
+      "Page 4: 18÷3+2 = 6+2 = 8; strict left-to-right also gives 6+2=8; 6+18÷3 would be 12 correctly but 8 if 6+18 is done first.",
+      "Page 5/6: 20−3×4 = 20−12 = 8; common wrong left-to-right is 20−3=17, 17×4=68.",
+      "Page 0: source description includes only +/− or only ×/÷ left-to-right; 24÷3×2 = 8×2 = 16, contrasting with 24÷(3×2)=4 (parentheses only for contrast).",
+      "Translation: Chinese '既有乘除又有加减时' explicitly names both operation groups; English 'When both appear' does not."
+    ]
+  }
+}
