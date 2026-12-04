@@ -1,11 +1,14 @@
-# Editorial recovery PRI-G01-S1-C04-001
+# Editorial revision: PRI-G01-S1-C04-001
 
-Source: scripts/recovery/PRI-G01-S1-C04-001.json and prior committed Agent review evidence.
-Editorial revision addresses the recorded coverage and exercise defects.
-Content SHA-256: 4a33aedc05e115b4d593cf7ed3534c55a64a0e822f359df117c789d1e3bf13de
-HTML SHA-256: b8991190b2195ef3971d1b8b7603100dc437b573388b9e87bd7764315390ad55
-PNG manifest SHA-256: f0decd0779d5d24ce9884dd6bde88fa9be51a14eb262dc5d4065ef8472e03d6c
-Schema, communication, deterministic browser export and PNG integrity: PASS.
-Independent Pi mathematics review: NOT_RUN on revised material.
-Human visual and cross-edition visual review: NOT_RUN.
-Editorial state remains reviewing.
+Original practice card shows 18 very small SVG dots in two groups of 10 and 8. Replace tiny scatter markers with countable MathML symbols without revealing total on practice; preserve question-answer pairing and add spatially grouped answer.
+
+Edition: zh-CN/xiaohongshu
+
+- Content SHA-256: 5674900a794e2e06f9b98d1820eca79d344383f8be44476e002e4b3ab88d35ea
+- HTML SHA-256: 34df0ef0ec69abebc4ba7b1e647659e7dff9f7d1d93d73c19f49f252b66bd0b5
+- PNG manifest SHA-256: d01f45e8e603243509050b814373afe5116e4ae9bcdffed08ecf87593f5f4bde
+- Prior review SHA-256: 4fb0cb3429f959790f7834d636b9fd20386993b0bf5bae111e675c792aa944fa (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.
