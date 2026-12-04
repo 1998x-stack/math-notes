@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-034",
+  "fingerprint": "7d8d2243a468dcbc8bb88f820b0e80844039fbbe34256b765b4a8722ae69f64c",
+  "call_id": "b385a68df48f49c5b60efbdb881a91ba",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3e3603a68b6fee550b21758a63aa345b1a81b12734275b8dd8494ba78223c22b",
+  "image_sha256": [],
+  "usage": {
+    "input": 50127,
+    "output": 8835,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 8277,
+    "totalTokens": 58962
+  },
+  "outcome": "completed",
+  "output_sha256": "cd87b3e6bfb6084f57fb3b4b665b747ab855199f0f3e37fdcd29dc65969a59bb",
+  "completed_at": "2026-12-04T17:08:50.907701+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover is not sentence-equivalent to the Chinese: the Chinese lead asks learners to distinguish population from sample and judge representativeness, while the English lead only says “Check sample bias” and the takeaway only says “Check representation.” Add both learning actions in English."
+      },
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "The English formula “n = valid observations” is mathematically imprecise: n is a count, not a set of observations. Replace it with “n = number of valid observations” or “n = count of valid observations.” The Chinese formula “n = 实际有效观测个数” is correct."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The English takeaway “A convenient sample may not represent.” is incomplete and uses nonstandard terminology. Use “A convenience sample may not be representative of the population.”"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Both language versions should make explicit that the bias comes from selecting only sports-team members, not from the number 20 alone. The English “asking only 20 is biased” can teach the wrong reason; revise to “asking only sports-team members is biased” while keeping n = 20 as the sample size."
+      }
+    ],
+    "evidence": [
+      "Page 2: Chinese “n = 实际有效观测个数” states a count; English “n = valid observations” drops “number of,” so the visible formulas are not mathematically equivalent.",
+      "Page 3: population is “all students in the school”; sample is “the 30 classmates who answered”; n = 30 is consistent because the text states 30 actually answered.",
+      "Pages 4–5: target population is all students in the school; sample is 20 sports-team members; n = 20; the answer “not suitable” is correct because sports-team membership is a selection filter, not a random sample of all students.",
+      "Page 1: the Chinese lead states two actions (distinguish population/sample; judge representativeness), while the English lead only says “Check sample bias.”",
+      "Page 3: the Chinese takeaway says the sample may not represent the population; the English takeaway omits the population object.",
+      "Page 6: the recap order population → sample → representativeness is correct and consistent with the definitions and example.",
+      "No figure, figure_spec, or figure_scene is used, so SVG geometry/endpoint checks are not applicable."
+    ]
+  }
+}
