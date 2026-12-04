@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-021",
+  "fingerprint": "7cf1a467dd11f9985258a33b845ff26a7ffa03bbd19e39402f729d575a087435",
+  "call_id": "084feda557544a8a9660ae449a8cd70c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "489415764ec7dc6264a18681bf5ef30e18c5d30710832f80e93f231a1424ee42",
+  "image_sha256": [],
+  "usage": {
+    "input": 50320,
+    "output": 26149,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 25483,
+    "totalTokens": 76469
+  },
+  "outcome": "completed",
+  "output_sha256": "f76dea0f630f6effcd64f6def6d9e57a7e005201d1e8fcf5bc5828f710f00722",
+  "completed_at": "2026-12-04T16:57:27.180166+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "Both languages state only that the unit price must be fixed (and page 6 repeats this as the full use condition). The source description also requires splitting discounts, shipping, or tiered billing and making those conditions explicit. As written, 'total = unit price × quantity' and the cover phrase '一共多少钱' can be wrong when extra fees or discounts apply. Add '且无折扣、运费等额外费用' or state that the formula gives only the item subtotal, with other fees split out."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Both language feedback pages give only the answer and a reason. Student-feed feedback is required to include a typical error and remediation. Add a common error, e.g. adding 2+5=7 instead of multiplying, and correct it."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover title 'Price × quantity' and lead 'then multiply' omit the Chinese outcome '算总价' and use 'price' rather than 'unit price'; pages 2 and 6 headings also use 'price'/'Fixed price'. Revise the cover to 'Unit price × quantity = total' and use 'unit price' consistently so the English deck promises the same total-price outcome."
+      }
+    ],
+    "evidence": [
+      "Pages 3 (zh-CN/en): 3 yuan per notebook × 4 notebooks = 12 yuan; both decks show 3×4=12 and state 12 yuan.",
+      "Pages 4–5 (zh-CN/en): 2 yuan per pencil × 5 pencils = 10 yuan; practice question_id price-q1 matches answer_to price-q1 in both languages.",
+      "Page 2/6 formula total=unit price×quantity is arithmetically correct for fixed unit price with no additional charges, but the source description explicitly requires splitting discounts/shipping/tiered fees; the deck's 'when to use' condition omits this, so the general claim is incomplete.",
+      "Page 5 (zh-CN/en) contains answer and reason only; no typical error/remediation is present.",
+      "Page 1 English title/lead shorten '单价×数量算总价' to 'Price × quantity'/'then multiply'; page 2 and page 6 headings use 'price' for '单价', while the formula/lead elsewhere say 'unit price'. This is a translation/heading defect, not an arithmetic error.",
+      "No figures are used in either deck, so figure geometry/label checks are not applicable.",
+      "The source is an editorial syllabus extension with grade null; the deck does not claim a specific grade, official examination provenance, or complete official coverage."
+    ]
+  }
+}
