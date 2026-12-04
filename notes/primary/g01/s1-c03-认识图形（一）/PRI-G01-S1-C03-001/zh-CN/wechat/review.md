@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G01-S1-C03-001
 
-A cuboid has 6 flat faces, 3 visible in the chosen projection. Opposite faces have the same shape and size; the net is not a simultaneous view of the solid.
+Original card 02 shows 3 visible faces and correct hidden edges; clarify count of hidden faces and physical opposite pairs.
 
 Edition: zh-CN/wechat
 
-- Content SHA-256: e4f136943c0d265f3b1b665b71d4051c7c7c4374144fc6dc5e4913ac0123caf4
-- HTML SHA-256: c54f1e64fa10f6471979a5875f6dd8f457c33b2f5130236687af4c45d4ca41da
-- PNG manifest SHA-256: 2c2fb256a236e609999105bdd650795b949f9276038cde915e1435120363ce61
-- Prior review SHA-256: ddf3fc4fb99ed0fea353e20ffc94152d428e8161fa209a67ba5c05b1c9d55844 (historical only; available in Git)
+- Content SHA-256: 46c7db4b4d41260bb5057f9204b696503de82cf7dd35eac5b09a41ca57f9fee2
+- HTML SHA-256: 97ecfa90325f48d828308908cf0daebf4be3de385f0472d0ab94e6f52fddbb88
+- PNG manifest SHA-256: a75c25ed9ea445e3e5115e897230e8fc61135170be9acf9ce3127d59e138c400
+- Prior review SHA-256: 2c4d873dbd5512e83ae4e4b8c78233ac11d200211b22d6a11a32eacd28bb64db (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
