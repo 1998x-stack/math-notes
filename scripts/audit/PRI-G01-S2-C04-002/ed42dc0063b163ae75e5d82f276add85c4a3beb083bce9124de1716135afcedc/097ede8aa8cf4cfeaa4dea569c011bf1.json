@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S2-C04-002",
+  "fingerprint": "ed42dc0063b163ae75e5d82f276add85c4a3beb083bce9124de1716135afcedc",
+  "call_id": "097ede8aa8cf4cfeaa4dea569c011bf1",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f8f46a1b5cfe4c19f937c86a13beb4392a0322151735c0b5bccd730b4dccffe5",
+  "image_sha256": [],
+  "usage": {
+    "input": 25578,
+    "output": 18105,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17622,
+    "totalTokens": 43683
+  },
+  "outcome": "completed",
+  "output_sha256": "0160708dba1e2728ccd335e9415d1540b43653404bc6a545d58b0a071b923700",
+  "completed_at": "2026-12-04T01:52:28.617793+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English MathML formulas on pages 1-6 concatenate numerals/question marks with unit text without a space (e.g. '1yuan=10jiao', '5yuan=50jiao', '80jiao=?yuan'), producing nonstandard English unit notation and inconsistency with the prose. Insert a space between the number/unknown and the unit in every English formula, e.g. '1 yuan = 10 jiao'."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The selected topic's source scope includes 1 jiao = 10 fen and 1 yuan = 100 fen, but both language decks only cover yuan-jiao. Add at least one jiao-fen conversion and the 1 yuan = 100 fen relation, or explicitly retitle and document the note as a yuan-jiao-only subtopic."
+      }
+    ],
+    "evidence": [
+      "Page 1: cover states 1 yuan = 10 jiao and asks about 5 yuan; the core relation is correct.",
+      "Page 2: 2 yuan = 2 groups of 10 jiao = 20 jiao; correct in both languages.",
+      "Page 3: 5 yuan = 5 groups of 10 jiao = 50 jiao; correct in both languages.",
+      "Page 4: 70 jiao / 10 jiao per yuan = 7 yuan; reverse check 7 x 10 = 70 jiao; correct in both languages.",
+      "Page 5: practice asks 80 jiao = ? yuan; 80 / 10 = 8; answer is withheld until page 6 and question_id/answer_to match.",
+      "Page 6: answer 80 jiao = 8 yuan; 8 x 10 = 80 jiao; correct in both languages.",
+      "Translation comparison: page order, examples, practice, answer, and mathematical relations are equivalent between zh-CN and en.",
+      "Scope check: source description lists 1 jiao = 10 fen and 1 yuan = 100 fen; neither is taught or practiced in the deck."
+    ]
+  }
+}
