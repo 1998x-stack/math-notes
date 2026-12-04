@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G03-S2-C06-003",
+  "fingerprint": "cc75b9b5ad0e18775639806ad90f98673b3ecf41b7047c5c4ea13e68ab28dede",
+  "call_id": "393f3026ba42497295e1b9b54bad0484",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "15d1d303bf67214c10826bf2b442f01684daece4d904597c5c4b8fa3c085215a",
+  "image_sha256": [],
+  "usage": {
+    "input": 50432,
+    "output": 24448,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23817,
+    "totalTokens": 74880
+  },
+  "outcome": "completed",
+  "output_sha256": "284ef6bca790eb12f78f27eec1db01a3762ffe29862c1b9f1a4a20cce42bf4a5",
+  "completed_at": "2026-12-04T11:20:32.491869+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Pages 3–4 worked area examples show only 5×3=15 and 4×4=16, omitting the area unit. At primary level this models dimensionally incomplete answers and does not support the deck's stated goal of writing correct square units. Add '15 平方厘米' / '15 square centimetres' and '16 平方厘米' / '16 square centimetres' to the formula or adjacent conclusion."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The independent practice prompt supplies the unit ('面积是多少平方厘米？' / 'What is the area in square centimetres?'), so the learner only has to produce 24 and is not assessed on writing square units. Change the prompt to '面积是多少？' / 'What is the area?' and require '24 平方厘米' / '24 square centimetres' in the answer, or add an explicit unit-writing task."
+      }
+    ],
+    "evidence": [
+      "Page 2: the lead states each small square is 1 square centimetre; 3 rows × 4 columns = 12 unit squares, so the area is 12 cm². The card is a derivation and supplies the unit in the lead; no numerical error.",
+      "Page 3: 5 cm × 3 cm = 15 cm²; the 3×5 grid has 15 unit cells. 5×3=15 is numerically correct, but the worked example never states the area unit.",
+      "Page 4: 4 cm × 4 cm = 16 cm²; the 4×4 grid has 16 unit cells. 4×4=16 is correct, but the worked example never states the area unit. The statement that a square has four equal sides is a true property; the figure identifies a square, so no counterexample issue.",
+      "Page 5: 6 cm × 4 cm = 24 cm²; the 4-row × 6-column grid has 24 unit cells. question=true withholds 24; question_id 'rect-area-practice-1' matches page 6 'answer_to'.",
+      "Page 6: 6×4=24 and 24 cm² is correct; the answer follows the practice immediately and uses the correct square unit.",
+      "Both languages preserve page order, numbers, figure_spec parameters, question_id/answer_to, and the solution; English uses 'centimetres' consistently. No domains, endpoints, equality conditions, or counterexamples are relevant to this primary area lesson, and no exam provenance is invented."
+    ]
+  }
+}
