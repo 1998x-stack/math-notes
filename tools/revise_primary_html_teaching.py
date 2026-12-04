@@ -49,7 +49,7 @@ def scene(rotation):
             objects.append(dict(kind="point",id=prefix+str(i),x=x,y=y,style=style,label=False))
         objects.append(dict(kind="polygon",id=prefix+"P",points=[prefix+str(i) for i in range(3)],style=style))
     if rotation:
-        objects.append(dict(kind="point",id="O",x=0,y=0,style="guide",label=True))
+        objects.append(dict(kind="point",id="O",x=0,y=0,style="guide",label=False))
         objects.append(dict(kind="right-angle",id="R",points=["A1","O","B1"],style="guide"))
     else:
         for i in (1,2):
@@ -129,8 +129,11 @@ def revise(topic, deck, lang):
                 raise ValueError("unexpected figure")
             del c[i]["figure_spec"]
             c[i]["figure_scene"]=scene(rot)
-        s(1,"takeaway","对应点向同一方向移动相同距离。","Corresponding points move the same distance in the same direction.")
-        s(2,"takeaway","绕固定点O转动，形状大小不变。","Turn about fixed point O; shape and size stay the same.")
+            # The SVG fills a visual card: keep the explanation in lead/takeaway,
+            # not in a competing prose block (English overflowed on mobile).
+            c[i].pop("blocks",None)
+        s(1,"takeaway","对应点向同一方向移动相同距离，形状、大小、朝向不变。","Corresponding points move equally in the same direction; shape, size and orientation stay unchanged.")
+        s(2,"takeaway","以两个三角形的共同顶点为固定中心旋转，形状、大小不变。","Rotate about the triangles' shared vertex as the fixed centre; shape and size stay unchanged.")
     else: raise ValueError(topic)
     return d
 
