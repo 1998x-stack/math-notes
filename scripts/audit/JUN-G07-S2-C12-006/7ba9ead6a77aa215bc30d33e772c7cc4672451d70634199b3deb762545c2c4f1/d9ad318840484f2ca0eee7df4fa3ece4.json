@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S2-C12-006",
+  "fingerprint": "7ba9ead6a77aa215bc30d33e772c7cc4672451d70634199b3deb762545c2c4f1",
+  "call_id": "d9ad318840484f2ca0eee7df4fa3ece4",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "27f766527d5dd0d01a886ca17d0f3aeecebc2ee64c12aa198481f5eeab72969d",
+  "image_sha256": [],
+  "usage": {
+    "input": 51247,
+    "output": 18815,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18394,
+    "totalTokens": 70062
+  },
+  "outcome": "completed",
+  "output_sha256": "316dbfd18d059eca63e0b2111c32754b8f7f770dbc6097cddbdfe58503de0573",
+  "completed_at": "2026-12-04T18:54:53.290566+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Chinese card title '分子指数' is nonstandard and not equivalent to English 'Fractional powers'; it names the numerator rather than the fractional exponent. Replace with '分数指数' or '分数指数幂'."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "Chinese lead '再乘三次方' is ambiguous/nonstandard for 'then cube it'; use '再取三次方' or '再算 2 的三次方' so it clearly means 2^3."
+      }
+    ],
+    "evidence": [
+      "Pages 1-7 exist in both languages; all formulas use the same MathML structure and numeric values across zh-CN and en.",
+      "Card 2: a^(1/n)=n√a with a>0 and n a positive integer; conditions match the source topic.",
+      "Cards 3-4: a^(m/n)=n√(a^m)=(n√a)^m and a^(-m/n)=1/a^(m/n) for a>0, m integer, n positive; no negative-base claim is made.",
+      "Card 5: 8^(-2/3)=1/8^(2/3)=1/(8^(1/3))^2=1/2^2=1/4; correct.",
+      "Cards 6-7: 16^(3/4)=(16^(1/4))^3=2^3=8; practice is followed immediately by answer.",
+      "Deck has cover, definitions, worked example, independent practice, and feedback; 7 pages within student-feed budget. No figures are present, so no diagram geometry to check.",
+      "Translation check: mathematical formulas and numerical answers match; the noted Chinese title and lead are the only substantive language/pedagogy defects found."
+    ]
+  }
+}
