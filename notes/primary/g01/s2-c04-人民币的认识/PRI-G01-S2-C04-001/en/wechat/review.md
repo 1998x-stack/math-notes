@@ -1,11 +1,14 @@
-# Editorial recovery PRI-G01-S2-C04-001
+# Editorial revision: PRI-G01-S2-C04-001
 
-Source: scripts/recovery/PRI-G01-S2-C04-001.json and prior committed Agent review evidence.
-Editorial revision addresses the recorded coverage and exercise defects.
-Content SHA-256: d4495a362501573fb55edef32b1944266edee4a967c262c86aa45b3306e29c6a
-HTML SHA-256: fb6c9e9fad35f31e1a9b57cf74231cdf500eba32dd3139da49a9910fba4cd082
-PNG manifest SHA-256: a6f1c76112497421698d555741917cd75e5112b675fc6d92263c34ea478e8b5b
-Schema, communication, deterministic browser export and PNG integrity: PASS.
-Independent Pi mathematics review: NOT_RUN on revised material.
-Human visual and cross-edition visual review: NOT_RUN.
-Editorial state remains reviewing.
+Original card 05 is sparse and uses multiplication before it is needed. Replace multiplication with repeated addition for 3 yuan and 4 jiao; preserve correct unit results.
+
+Edition: en/wechat
+
+- Content SHA-256: 870fe49c3816842757e78ec56cd7d1f79118afa752333f178ffb69846fc05078
+- HTML SHA-256: dbc098b31db2809777fc237abd10390496c63b6f41e52f366c2444140ea093ff
+- PNG manifest SHA-256: 786fe3c1a7be288ddfd2a0b6fb7967817a240bcfec30779b020758d1d1336b75
+- Prior review SHA-256: 5b20d52defd426b8d6e4893e031193f92128597a0840079dccfe3236d4ecda2c (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.

@@ -1,13 +1,14 @@
-# Editorial recovery: PRI-G01-S2-C03-001
+# Editorial revision: PRI-G01-S2-C03-001
 
-Source: https://github.com/1998x-stack/manim_math/blob/313f1c0b2265640651795ec4ea65b91886c6ffb3/files/grade1.json (row 23). Original teaching examples authored for this recovery.
-
-Clock has 60 tick intervals, 12 major intervals, 5 small per major. Hour hand shorter and minute hand longer. At 3:00 hour points 3 minute 12; practice 8:15 minute points 3 and hour between 8 and 9, asks hand identity not time.
+Original clock PNG at 3:30 shows correct hour and minute hand positions. Distinguish spaces from tick marks; 12 groups of 5 intervals give 60.
 
 Edition: en/wechat
-- Content SHA-256: 34e0dfb9944996ea7a7904e651fdaffc20111249092085a8c3f42b43524f1cbf
-- HTML SHA-256: 327f9d7e3a3b17634b56d925d62f088b1fdc512b6ecce1862119b24bdbdae746
-- PNG manifest SHA-256: 6e0722982c1428e5bba592d3313d76287d1a69615f1291e3448a623ea1d8aeb4
-- Schema, communication, deterministic export and manifest: PASS.
-- Independent Pi math review: NOT_RUN. Human visual review: NOT_RUN.
-- Both publication reviews remain pending. Local queue and seals were not changed.
+
+- Content SHA-256: a278371a9fa48af90687ec3fe0c1d057981b4f4b96bf88ed139d147f0932d857
+- HTML SHA-256: 94bcdf0df8e554c39a8f8addcea4a5685ffddd562118edc37cbd21bf7626f128
+- PNG manifest SHA-256: 52e75194db03242a5c1ba94c5058d554dfb8440b86405aa2ffbec87d0c6cdda3
+- Prior review SHA-256: 6335aaff46ec771bf92431414bb95d51929cd18d6ccc1940c9a23d5471420c20 (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.

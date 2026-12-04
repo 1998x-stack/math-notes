@@ -1,13 +1,14 @@
-# Editorial recovery: PRI-G01-S2-C04-002
+# Editorial revision: PRI-G01-S2-C04-002
 
-Source: https://github.com/1998x-stack/manim_math/blob/313f1c0b2265640651795ec4ea65b91886c6ffb3/files/grade1.json (row 27). Original teaching examples authored for this recovery.
-
-Adjacent 1 yuan=10 jiao, 1 jiao=10 fen; nonadjacent 1 yuan=100 fen. 5 yuan=50 jiao; 70 jiao=7 yuan; practice 60 fen=6 jiao; all amounts nonnegative, exact whole-unit examples.
+Original card 03 lacks the actual conversion chain and has excessive whitespace. Add localized MathML chain with units; avoid implying conversion must proceed in two separate calculations.
 
 Edition: en/douyin
-- Content SHA-256: c04fae260520365a5d760e48300c1f976405e14e89f131c4e536bc17bff7dc1a
-- HTML SHA-256: 28a01f264e228e47dee486dc4ee762b133d05385185a3e9217d1676bd596018b
-- PNG manifest SHA-256: 4f21f56201a74423f306674cfa8894661b1bbca61d71f9aee43c7ebf03911515
-- Schema, communication, deterministic export and manifest: PASS.
-- Independent Pi math review: NOT_RUN. Human visual review: NOT_RUN.
-- Both publication reviews remain pending. Local queue and seals were not changed.
+
+- Content SHA-256: 543524dadc636c1f71e547020d03748c63dc1cb2bc2c1ef96ac7323004eaed01
+- HTML SHA-256: c3b459d1db89d2c68e0b1df733ad5dbc5f8dd93899285c8ef9d4c2d5669593e6
+- PNG manifest SHA-256: 2bb2d3e81e3d89883bdd1b1b044e283665c901d44f8bc6fce3e6741cbb7a7f31
+- Prior review SHA-256: e24c70684185fb376aa51e7a99987db987904aa840da603c93e4aa96464cb4a0 (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.
