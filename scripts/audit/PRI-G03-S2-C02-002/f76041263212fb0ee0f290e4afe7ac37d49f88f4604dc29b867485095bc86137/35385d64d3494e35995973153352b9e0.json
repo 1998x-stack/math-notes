@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G03-S2-C02-002",
+  "fingerprint": "f76041263212fb0ee0f290e4afe7ac37d49f88f4604dc29b867485095bc86137",
+  "call_id": "35385d64d3494e35995973153352b9e0",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "cb9168ac440d686eea33f32bfb2e71809fa7c445755573bf273eb1b394356846",
+  "image_sha256": [],
+  "usage": {
+    "input": 50630,
+    "output": 15671,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15182,
+    "totalTokens": 66301
+  },
+  "outcome": "completed",
+  "output_sha256": "5d7f9453bced7f6341cd6dc20bbaf3393b4cc1c275994f8bea6abc2f9c34a93e",
+  "completed_at": "2026-12-04T11:07:33.770711+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The takeaway 'reduce the quotient by 1' is only a single adjustment step and is not always sufficient. For example, 999÷34: trial 33 gives 34×33=1122>999; reducing to 32 still gives 1088>999, to 31 gives 1054>999, to 30 gives 1020>999, and only 29 works. Reword to 'reduce and recheck, repeating if necessary' or remove 'by 1'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The cover lead is not translation-equivalent: Chinese says '先估商，发现不对再调商' (estimate the quotient; adjust if wrong), while English says 'Round the divisor, try, then adjust.' Align the first action and condition in both languages, e.g. 'Estimate the quotient first; adjust if it is wrong' or change the Chinese to match the rounding-divisor wording."
+      }
+    ],
+    "evidence": [
+      "Page 2: 96÷32=3; 32×3=96, remainder 0, so the trial quotient is correct.",
+      "Page 3: 150÷32=4 remainder 22; 32×5=160>150, 32×4=128, and 150−128=22<32.",
+      "Page 4/5: practice 238÷32. 32×8=256>238, so 8 is too large; 32×7=224, 238−224=14, and 14<32. Answer 7 remainder 14 is correct.",
+      "Page 6: the directional checks 'product too large → reduce quotient' and 'remainder too large → increase quotient' are mathematically correct as directional adjustments.",
+      "The six-page sequence meets the stated student-feed structure: cover, concept, worked example, independent practice, immediate answer/feedback, recap.",
+      "All displayed computations and the English mathematical prose/MathML match the Chinese deck; the substantive remaining defects are the page 1 lead mismatch and the over-specific page 3 adjustment rule."
+    ]
+  }
+}
