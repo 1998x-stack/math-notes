@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C05-001",
+  "fingerprint": "e67275e56babc405eda28337c962fc4964882ab8ef65e353716c595763fa50a4",
+  "call_id": "2933022aa37f412ebb6d588d539927ce",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6d3679ceef15a24a9803e2c6a15331b7ac13984d27592e9629caa3311baef70d",
+  "image_sha256": [],
+  "usage": {
+    "input": 50442,
+    "output": 13332,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12741,
+    "totalTokens": 63774
+  },
+  "outcome": "completed",
+  "output_sha256": "1ccc850471ea16a336161c8bbbfd11c6775b07cdaba2e373865999ac98e88480",
+  "completed_at": "2026-12-04T11:53:44.694355+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English takeaway 'Endpoints and direction.' does not translate the Chinese '端点定名称，延伸定能否度量。'; it omits the key rule that extension determines whether the figure has measurable length. Replace with 'Endpoints determine the name; extension determines whether it can be measured.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The definition page has no endpoint/arrow diagram; Grade 4 learners must imagine finite versus infinite extension from prose alone. Add a simple exact figure showing a segment with two endpoint dots, a ray with one endpoint and one arrow, and a line with arrows at both ends, labeled to match the text."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The formula 'AB = 5 cm' is not identified as the length of segment AB while the same page also names ray AB and line AB. For Grade 4 this can suggest the ray or line has finite length. Label it '线段 AB = 5 cm' / 'length of segment AB = 5 cm' and tie it explicitly to the segment case."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English title 'Example: identify lines' is narrower than the Chinese '例题：判断线的种类' and can be read as identifying only lines, not classifying segment/ray/line. Use 'Example: classify segments, rays and lines' or equivalent."
+      }
+    ],
+    "evidence": [
+      "zh-CN and en p2: segment = 2 endpoints and measurable; ray = 1 endpoint and infinite one-way extension; line = 0 endpoints and infinite two-way extension. Endpoint counts are correct.",
+      "zh-CN and en p3: segment AB has endpoints A and B and finite length 5 cm; ray AB starts at A and passes through B; line AB passes through A and B with no endpoints. The three objects are mathematically consistent, but the page does not clearly separate 'AB as segment length' from 'ray/line AB'.",
+      "zh-CN and en p4-p5: A is ray PQ (only P endpoint), B is line PQ (no endpoints), C is segment PQ with two endpoints and length 3 cm. The answer page matches in both languages.",
+      "zh-CN and en p6 recap repeats the correct 2/1/0 endpoint counts and one-way/two-way extension rules.",
+      "Translation audit found the p1 takeaway omission and p3 title narrowing; the core mathematical statements on pp2-6 are equivalent in the two languages.",
+      "No figure fields are present in either deck; the only representation of endpoint and extension behavior is prose."
+    ]
+  }
+}
