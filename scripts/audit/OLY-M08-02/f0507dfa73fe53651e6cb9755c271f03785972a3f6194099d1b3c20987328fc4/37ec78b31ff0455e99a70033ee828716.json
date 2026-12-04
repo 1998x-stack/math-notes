@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M08-02",
+  "fingerprint": "f0507dfa73fe53651e6cb9755c271f03785972a3f6194099d1b3c20987328fc4",
+  "call_id": "37ec78b31ff0455e99a70033ee828716",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "09cbb34aab99f1bd1ebdb3efeb491e29f15f9fdbb94f0068d678e29434d65497",
+  "image_sha256": [],
+  "usage": {
+    "input": 50572,
+    "output": 8873,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 8427,
+    "totalTokens": 59445
+  },
+  "outcome": "completed",
+  "output_sha256": "0c3ca48c0a6223f2873fdfb8b00b45ef6d91302475129db0b8563285e282c4d5",
+  "completed_at": "2026-12-04T15:16:24.424181+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead says “Find unknown angles.” but the Chinese lead is “三角形、四边形，按条件推理。” and page 6 asks for side lengths BC and CD. This is not a faithful translation and narrows the deck to angles. Replace it with an equivalent such as “Triangles and quadrilaterals: reason from the given conditions.”"
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The feedback page gives the answer and the property but omits a typical error and its correction, which is required for student-feed practice feedback. Add a concrete common error, e.g. assuming ∠B=∠A=70° or swapping the opposite sides, then correct it: opposite sides are equal and adjacent angles are supplementary, so BC=5 cm, CD=8 cm, ∠B=110°."
+      }
+    ],
+    "evidence": [
+      "Page 2: 50°+60°+70°=180°; the triangle angle-sum statement is correct in Euclidean geometry.",
+      "Page 3: a simple quadrilateral decomposes into two triangles, so 2×180°=360°; the stated sum is correct under the usual primary-school simple-quadrilateral convention.",
+      "Page 4: 80°+90°+100°=270° and 360°−270°=90°, so ∠D=90°; the displayed subtraction matches.",
+      "Page 5: for a parallelogram, opposite sides are equal, opposite angles are equal, and adjacent angles are supplementary; the cue correctly restricts use to two pairs of parallel sides.",
+      "Pages 6–7: in parallelogram ABCD, BC=AD=5 cm, CD=AB=8 cm, and ∠B=180°−70°=110°; the practice answer is correct.",
+      "Translation check: pages 2–7 preserve the mathematical content and answers; the page 1 English lead is the exception noted above."
+    ]
+  }
+}
