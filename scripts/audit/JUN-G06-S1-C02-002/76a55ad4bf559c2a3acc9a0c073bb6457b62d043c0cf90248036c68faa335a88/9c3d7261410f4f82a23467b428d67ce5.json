@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S1-C02-002",
+  "fingerprint": "76a55ad4bf559c2a3acc9a0c073bb6457b62d043c0cf90248036c68faa335a88",
+  "call_id": "9c3d7261410f4f82a23467b428d67ce5",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "7db4fe4a131ae66dabf484b0bd0813552fb1fedca74229a35da7fd2bed9396a0",
+  "image_sha256": [],
+  "usage": {
+    "input": 51215,
+    "output": 23727,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23006,
+    "totalTokens": 74942
+  },
+  "outcome": "completed",
+  "output_sha256": "e8a2863eb4d5d4c2773631cb3c502b558ea6dea9c93868a0c264568503f5a538",
+  "completed_at": "2026-12-04T17:21:25.444846+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English localisation weakens key statements by omitting the explicit operation. Page 1 zh-CN says '分子分母同乘或同除同一个非零数', but en says only 'Use the same nonzero number on top and bottom'; page 6 zh-CN says '分子、分母必须乘同一个非零数', but en says 'Top and bottom must use the same nonzero number'. Restore 'multiply or divide' / 'multiply' so the property is stated precisely."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Both language versions reuse '?' for two different unknowns on the practice page: the missing numerator in '3/5 = ?/20' and the factor in '5×?=20'. The numerator is 12, while the factor is 4. Use a distinct placeholder or write '20÷5' to avoid conflating the two unknowns."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The warning '只乘分子或只乘分母，分数值会改变' / 'Changing only the top or only the bottom changes the value' is overgeneralized. Counterexample: 0/5 = 0/10 = 0, so changing only the denominator does not change the value; multiplier 1 is also a trivial exception. Restrict the statement to nonzero fractions and nontrivial multiplication. English also broadens '只乘' to 'Changing'; translate it as 'Multiplying only...'."
+      }
+    ],
+    "evidence": [
+      "Page 2: a/b=(a×k)/(b×k) with b≠0,k≠0 is correct; the division note that k must divide both numerator and denominator is appropriate for keeping integer numerator/denominator.",
+      "Page 3: 2/3=(2×2)/(3×2)=4/6; both equal 0.666..., and the multiplier 2 is nonzero. Correct.",
+      "Page 4: 12/18=(12÷6)/(18÷6)=2/3; 12÷6=2, 18÷6=3, and gcd(2,3)=1, so 2/3 is simplest. Correct.",
+      "Page 5: 3/5=12/20 because 20÷5=4 and 3×4=12. The practice page does not leak 12, but its hint's '?' denotes 4 while the formula's '?' denotes 12.",
+      "Page 6: 12/20 simplifies to 3/5 by dividing both by 4; correct. The blanket 'only one part changes' warning fails for 0/5.",
+      "Translation check: page 1 and page 6 English omit the explicit multiply/divide verbs present in Chinese; page 5 ambiguity appears in both languages. No figure fields are present, so there is no SVG geometry to verify. The source scope remains grade 6 fractions."
+    ]
+  }
+}
