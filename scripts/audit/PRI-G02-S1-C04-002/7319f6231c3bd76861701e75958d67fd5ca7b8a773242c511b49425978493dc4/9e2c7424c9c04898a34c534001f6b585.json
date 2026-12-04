@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S1-C04-002",
+  "fingerprint": "7319f6231c3bd76861701e75958d67fd5ca7b8a773242c511b49425978493dc4",
+  "call_id": "9e2c7424c9c04898a34c534001f6b585",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "51a5a465bf1c406b07db3a4ae0bcb9aebd0a73f0a14c7ef75f2a03b593b292c2",
+  "image_sha256": [],
+  "usage": {
+    "input": 53280,
+    "output": 20954,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20020,
+    "totalTokens": 74234
+  },
+  "outcome": "completed",
+  "output_sha256": "dcea2e8e994967ff89734a278131ed437243d68cd5ad46ccf627fe63475f7504",
+  "completed_at": "2026-12-04T05:16:00.495313+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Grade-2 scope: card 2 prominently states '直角 = 90°' / 'right angle = 90°', but the stated goal and practice only require set-square matching. Numerical degree measurement is not used in the lesson and adds unnecessary abstraction for this grade level. Remove the degree equality from the student card or move it to an optional teacher note; keep the set-square criterion and the ∟ mark."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck's stated method is set-square matching, but no figure shows a set square. Card 3 is only a 4×3 rectangle with a right-angle mark at O, and card 5 only marks O; neither shows the tool aligned with a side or the visible gap at P. Add set-square overlays: card 3 aligned at O with OA/OB, and card 5 aligned at P with a visible gap, plus a correction about not judging by sight."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English translation is not equivalent to the Chinese on card 3: 'Use the set square.' omits '把三角尺对准书本角' (align the set square with the book corner), and 'Vertex, side, side.' omits the action 'match' in '对顶点、一边、另一边'. Use 'Align the set square with the book corner.' and 'Match the vertex, then one side, then the other.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The non-right angle at P is 87.6°, only 2.4° from 90°. On a mobile card without a set-square overlay, this difference is too subtle for an independent grade-2 check; students may guess or think P is right. Use a clearly non-right angle (e.g., about 75° or 105°) for the practice, or provide a set-square overlay that keeps the answer masked."
+      }
+    ],
+    "evidence": [
+      "Page 1: cover and goal correctly state the set-square checking objective; no numerical claim to re-solve.",
+      "Page 2: O(0,0), A(4,0), B(0,3); OA·OB = 4·0 + 0·3 = 0, so the marked angle is exactly 90°; the figure itself is mathematically correct.",
+      "Page 3: O(0,0), A(4,0), B(0,3), C(4,3); OA·OB = 0, so the rectangle corner at O is a right angle; the figure is a 4×3 rectangle, not a set-square overlay.",
+      "Page 4: angle at O uses OA=(2,0.8), OB=(-0.8,2.0), dot product = -1.6 + 1.6 = 0, so O is exactly 90°. Angle at P uses PC=(2.5,0.8), PD=(-0.7,2.55), dot product = -1.75 + 2.04 = 0.29; |PC|≈2.625, |PD|≈2.644, cos θ≈0.0418, so θ≈87.6°, only 2.4° from 90°.",
+      "Page 5: the answer correctly identifies O as a right angle and P as not; the same coordinates as page 4 verify the result. The card does not show the set-square mismatch at P or explain the typical error of judging by sight.",
+      "Translation check: zh-CN card 3 lead '把三角尺对准书本角。' vs en 'Use the set square.'; the English omits the alignment target. zh-CN card 3 takeaway '对顶点、一边、另一边。' vs en 'Vertex, side, side.'; the English omits the action 'match'."
+    ]
+  }
+}
