@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G06-S1-C06-002",
+  "fingerprint": "7eb61059176f23e8469748fa954c67ff67f7fd635f943f50242fc584258ea57a",
+  "call_id": "2b1d63f8e0ca41ef9dfeef5454baa164",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "742fffef53a858ffa0130f64a234238922a3e70e40d9d8df474e6c524d080cb4",
+  "image_sha256": [],
+  "usage": {
+    "input": 50741,
+    "output": 16684,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15855,
+    "totalTokens": 67425
+  },
+  "outcome": "completed",
+  "output_sha256": "e9f09311015af7fe24e0117b8164d3b2a8aeb9937c8f7fa45bf7c7eb735f47c9",
+  "completed_at": "2026-12-04T13:54:15.906528+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English deck and card terminology is not equivalent to 消元法: the title says 'Solving by Elimination' and page 3 says 'Two Elimination Methods', but page 5 asks for substitution. In English, substitution and elimination are normally distinct. Rename to 'Solving by Substitution or Elimination' (deck) and 'Two Methods for Eliminating an Unknown' or 'Substitution and Elimination' (page 3)."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The definition is over-restrictive and the English heading names the wrong object. 'Each equation has two unknowns' excludes valid linear systems in two unknowns such as {x+y=5, x=3}, which has solution (3,2) though x=3 contains one unknown. The Chinese should say the system contains two unknowns in total (and each unknown term has degree 1); the English heading should be 'Definition: System of Two Linear Equations' rather than 'Definition: Two Equations'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English substitution wording is mathematically incomplete/misleading: 'make two unknowns one' should be 'reduce two unknowns to one unknown', and 'Substitute one unknown' should be 'express one unknown in terms of the other, then substitute into the other equation'. The Chinese block correctly says '一个未知数用另一个表示', which the English omits."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The English practice lead and takeaway omit the required destination 'into the other equation' ('then substitute' / 'then substitute'). Substituting x=7-y back into x+y=7 only gives 7=7; students must substitute into x-y=3. Revise to 'then substitute into the other equation' in both lead and takeaway."
+      }
+    ],
+    "evidence": [
+      "Page 4: (x+y)+(x-y)=2x and 5+1=6, so x=3; y=5-3=2; checks 3+2=5 and 3-2=1. Both languages use the same correct system and result.",
+      "Pages 5-6: from x+y=7, x=7-y; substituting into x-y=3 gives (7-y)-y=7-2y=3, so y=2 and x=5; checks 5+2=7 and 5-2=3. Both languages give the same correct answer.",
+      "Page 2 counterexample to the 'each equation has two unknowns' wording: {x+y=5, x=3} is a two-variable linear system with solution x=3, y=2, but the second equation contains only one unknown.",
+      "Page 5 method check: substituting x=7-y into the same equation x+y=7 yields 7=7, so the phrase 'into the other equation' is necessary for the intended solution method.",
+      "Page 0/page 3 terminology check: the Chinese 消元法 covers both 代入消元法 and 加减消元法, whereas English 'elimination' normally denotes the addition/elimination method; page 5 explicitly uses substitution.",
+      "No figure/diagram claims are present; the MathML systems and arithmetic are consistent across languages. No invented exam provenance or source claim was found; the source row matches the stated grade-6 systems topic."
+    ]
+  }
+}
