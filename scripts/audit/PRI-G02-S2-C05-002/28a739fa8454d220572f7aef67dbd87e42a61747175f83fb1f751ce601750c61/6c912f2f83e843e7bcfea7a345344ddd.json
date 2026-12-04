@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S2-C05-002",
+  "fingerprint": "28a739fa8454d220572f7aef67dbd87e42a61747175f83fb1f751ce601750c61",
+  "call_id": "6c912f2f83e843e7bcfea7a345344ddd",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "01deb752ac81b5e363064dffd33febb421e4f2672c3291bc0760a9a036ec8e36",
+  "image_sha256": [],
+  "usage": {
+    "input": 50297,
+    "output": 12614,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12183,
+    "totalTokens": 62911
+  },
+  "outcome": "completed",
+  "output_sha256": "328695cf6a90e3307eb142f4191b682ef556108ac8893204ea6ee180091ec6cf",
+  "completed_at": "2026-12-04T06:15:56.695323+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Both languages: the takeaway '几枚硬币，就用几乘1克' / 'For several coins, multiply the number by 1 gram' drops the qualifier that the coins are 2-fen coins of about 1 g each. Other coins do not have this mass. Change to '几枚这样的2分硬币，总质量约为几克' / 'For several such 2-fen coins, the total mass is about that many grams.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English only: '1 peanut' is less precise than '1粒花生米' (peanut kernel). A whole peanut in its shell is not a reliable 1 g benchmark. Use '1 peanut kernel' consistently in the goal, cover lead, and benchmark card."
+      }
+    ],
+    "evidence": [
+      "Page 3: 5 × 1 g = 5 g; pages 4–5: 4 × 1 g = 4 g. The arithmetic and units are correct, and the answer page follows the practice page with matching question_id/answer_to q1.",
+      "Page 2: a 2-fen coin is approximately 1 g (about 1.08 g for the aluminum coin); 4 such coins are therefore about 4.3 g, consistent with '约4克' / 'about 4 grams' at whole-gram precision.",
+      "Page 4 does not reveal the answer; page 5 gives the answer plus the reason '4 groups of 1 gram make 4 grams'.",
+      "Page 6 repeats only the unit definition and the 2-fen benchmark; no new mathematical claim is introduced.",
+      "Bilingual comparison: all six cards have matching page order, formulas, quantities, practice/answer linkage, and summary claims; no figures or geometry claims are used."
+    ]
+  }
+}
