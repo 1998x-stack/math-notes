@@ -234,8 +234,6 @@ def receipt_status(receipt_path: Path, *, current=None) -> dict:
                 "invalid build receipt")
         require(video.is_file() and sha(video) == record.get("video_sha256"),
                 "missing or mutated cached video")
-        if current is not None and record.get("materials") != current:
-            return {"status": "stale", "build_id": record["build_id"]}
         identity = record.get("identity", {})
         require(identity.get("materials") == record.get("materials")
                 and digest(identity) == record["build_id"], "receipt identity does not match sources")
@@ -251,6 +249,8 @@ def receipt_status(receipt_path: Path, *, current=None) -> dict:
                 "missing or mutated render log")
         if record.get("gates", {}).get("media") != "pass":
             return {"status": "blocked", "build_id": record["build_id"], "reason": "media gate not passed"}
+        if current is not None and record.get("materials") != current:
+            return {"status": "stale", "build_id": record["build_id"]}
         return {"status": "reusable", "build_id": record["build_id"],
                 "profile": record["profile"], "video": str(video.relative_to(ROOT))}
     except (OSError, ValueError, KeyError, TypeError, Blocked) as e:
