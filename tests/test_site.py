@@ -18,6 +18,25 @@ class TestLibrary(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.rows=load();cls.stats=json.loads((SITE/"data/stats.json").read_text(encoding="utf-8"))
+    def test_auto_publication_matches_complete_assets(self):
+        expected={}
+        for path in (ROOT/"notes").rglob("publication.json"):
+            record=json.loads(path.read_text(encoding="utf-8"))
+            if all((path.parent/name).is_file() for name in ("content.json","note.html","png/manifest.json")):
+                expected[(record["topic_id"],record["variant"])]=record["status"]
+        actual={(v["topic_id"],v["variant"]):v["status"] for v in json.loads((SITE/"data/publication-status.json").read_text(encoding="utf-8")) if v["available"]}
+        self.assertEqual(actual,expected)
+        self.assertEqual(self.stats["published_variants"],len(expected))
+        self.assertEqual(self.stats["published_topics"],len({topic for topic,_ in expected}))
+        self.assertEqual(self.stats["auto_available_variants"],sum(s!="published" for s in expected.values()))
+        self.assertEqual(self.stats["editorial_published_variants"],sum(s=="published" for s in expected.values()))
+        for (topic,variant),state in expected.items():
+            route=SITE/"downloads"/topic/variant
+            for name in ("note.html","card-01.png","images.zip"):
+                self.assertTrue((route/name).is_file(),(topic,variant,name))
+            page=(SITE/"topics"/topic/"index.html").read_text(encoding="utf-8")
+            self.assertIn("downloads/"+topic+"/"+variant+"/note.html",page)
+            if state!="published":self.assertIn("自动上线 / 审核未完成",page)
     def test_catalog(self):
         views(self.rows)
         self.assertEqual(len(self.rows),len({r["id"] for r in self.rows}))
