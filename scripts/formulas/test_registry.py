@@ -1,7 +1,7 @@
 import sys,tempfile,unittest,json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'scripts/formulas'))
-from compile_registry import numeric_ast,numeric_verdict,compile_registry
+from compile_registry import numeric_ast,numeric_verdict,compile_registry,evaluate
 from symbolic_checks import verify
 class FormulaRegistryTests(unittest.TestCase):
     def test_exact_ast(self):
@@ -24,6 +24,8 @@ class FormulaRegistryTests(unittest.TestCase):
         ]:
             with self.assertRaises(ValueError):numeric_verdict(c)
         with self.assertRaises(ValueError):numeric_ast('2/3 ÷ 3/4 = 8/9')
+        huge=['pow',['pow',['pow',10,8],8],8]
+        with self.assertRaises(ValueError):evaluate(huge)
     def test_new_symbolic_types(self):
         r={'kind':'real','exclude':[]}
         for claim in [
@@ -44,7 +46,7 @@ class FormulaRegistryTests(unittest.TestCase):
             p.write_bytes((ROOT/'data/topics'/rel).read_bytes())
             p=root/'data/formulas/records'/rel;p.parent.mkdir(parents=True)
             p.write_text(files['records/'+rel],encoding='utf-8')
-            rows=lookup('PRI-G01-S1-C02-004',root,True)
+            rows=lookup('PRI-G01-S1-C02-004',root,True,True)
             self.assertEqual(len(rows),3)
             data=p.read_text();p.write_text(data.replace('"rhs":"a"','"rhs":0',1),encoding='utf-8')
             with self.assertRaises(ValueError):lookup('PRI-G01-S1-C02-004',root,True)

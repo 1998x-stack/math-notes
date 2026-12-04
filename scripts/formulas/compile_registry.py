@@ -47,24 +47,29 @@ def numeric_ast(text):
     terms=[parse(p) for p in pieces[::2]]
     return {'kind':'numeric-relation','terms':terms,'relations':[REL[r] for r in pieces[1::2]]}
 
-def evaluate(t,depth=0):
-    if depth>40:raise ValueError('numeric AST too deep')
+def evaluate(t,depth=0,budget=None):
+    if budget is None:budget=[96]
+    budget[0]-=1
+    if depth>40 or budget[0]<0:raise ValueError('numeric AST complexity budget')
     if type(t) is int:
         if t.bit_length()>256:raise ValueError('numeric literal budget')
         return Fraction(t)
     if not isinstance(t,list) or not t or not isinstance(t[0],str):raise ValueError('invalid numeric AST')
     op,*a=t
     if op not in ('add','sub','mul','div','pow','neg') or len(a)!=(1 if op=='neg' else 2):raise ValueError('numeric operation/arity')
-    v=[evaluate(x,depth+1) for x in a]
-    if op=='neg':return -v[0]
-    if op=='add':return v[0]+v[1]
-    if op=='sub':return v[0]-v[1]
-    if op=='mul':return v[0]*v[1]
-    if op=='div':return v[0]/v[1]
-    if op=='pow':
+    v=[evaluate(x,depth+1,budget) for x in a]
+    if op=='neg':result=-v[0]
+    elif op=='add':result=v[0]+v[1]
+    elif op=='sub':result=v[0]-v[1]
+    elif op=='mul':result=v[0]*v[1]
+    elif op=='div':result=v[0]/v[1]
+    elif op=='pow':
         if v[1].denominator!=1 or abs(v[1])>8 or v[0]==v[1]==0:raise ValueError('invalid power')
-        return v[0]**int(v[1])
-    raise ValueError('unsupported numeric operation')
+        result=v[0]**int(v[1])
+    else:raise ValueError('unsupported numeric operation')
+    if max(result.numerator.bit_length(),result.denominator.bit_length())>256:
+        raise ValueError('numeric intermediate result budget')
+    return result
 
 def numeric_verdict(claim):
     if not isinstance(claim,dict) or set(claim)!={'kind','terms','relations'} or claim['kind']!='numeric-relation':
@@ -86,13 +91,16 @@ def compile_registry(root=ROOT):
     for name in ('symbolic_claim','symbolic_expr'):
         if schema['$defs'][name]!=skill_schema['$defs'][name]:
             raise ValueError('formula schema drift from canonical Skill '+name)
+    for name in ('symbolic_checks.py','legacy_formula_audit.py'):
+        if (skill/'scripts'/name).read_bytes()!=(SKILL/'scripts'/name).read_bytes():
+            raise ValueError('target checkout uses a different verifier: '+name)
     fingerprints={name:hashlib.sha256((skill/'scripts'/name).read_bytes()).hexdigest() for name in ('symbolic_checks.py','legacy_formula_audit.py')}
     fingerprints['compiler_sha256']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     fingerprints['schema_sha256']=hashlib.sha256((directory/'schema.json').read_bytes()).hexdigest()
     fingerprints['sympy_version']=version('sympy')
     curated={}
     for c in read_jsonl(directory/'curated.jsonl'):
-        required={'topic_id','index','source_text','semantic_kind','interpretation','conditions_zh','claims'}
+        required={'topic_id','index','source_text','source_context_sha256','semantic_kind','interpretation','conditions_zh','claims'}
         if set(c)!=required or not isinstance(c['claims'],list) or not 1<=len(c['claims'])<=16 or c['semantic_kind'] not in skill_schema['$defs']['symbolic_claim']['properties']['kind']['enum'] or c['interpretation'] not in ('editorial_explicit_identity','editorial_explicit_claim') or not isinstance(c['conditions_zh'],str) or not c['conditions_zh'].strip() or type(c['index']) is not int or c['index']<1:raise ValueError('invalid curated record')
         for claim in c['claims']:
             validate_symbolic(claim)
@@ -118,7 +126,8 @@ def compile_registry(root=ROOT):
                      'conditions_zh':None,'statements':[],'verification':{'engine':'none','scope':'no mathematical verification','results':[]}}
                 if key in curated:
                     c=curated[key]
-                    if c['source_text']!=raw:raise ValueError(f'stale curated source: {key}')
+                    if c['source_text']!=raw or c['source_context_sha256']!=source['context_sha256']:
+                        raise ValueError(f'stale curated source or teaching context: {key}; review and update curation explicitly')
                     results=[verify(claim) for claim in c['claims']]
                     if any(v['status']!='PROVED' for v in results):
                         raise ValueError(f'curated assertion not proved: {key}: {results}')
