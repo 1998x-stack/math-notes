@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M04-07",
+  "fingerprint": "edc1ead7b40d5a0cc810d876bbfe8c69174380e0a041f5a497e45797735ffb04",
+  "call_id": "a12989017e854ae7a3dc6e8bcc0c4292",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "74609c6cbd8798bacad9e2399de0d55f67db58cd9aa247539280c1b16b36b6fd",
+  "image_sha256": [],
+  "usage": {
+    "input": 50711,
+    "output": 12058,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11485,
+    "totalTokens": 62769
+  },
+  "outcome": "completed",
+  "output_sha256": "45462bcabcfd5bd351ff01ba4c63088d0676f5f59ca0179fc56e7fdf5c3e4c48",
+  "completed_at": "2026-12-04T14:50:38.339984+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "The recap takeaway '溶质相加，总质量相加，再求分数' / 'Add solute, add total mass, then take the fraction' is not a valid general rule. It is only the no-loss mixing rule. In dilution the solute mass is unchanged and total mass increases; in concentration by evaporation total mass decreases. Replace with '先分别判断溶质质量和溶液总质量怎样变化，再用溶质质量÷溶液质量' / 'Decide separately how solute mass and total solution mass change, then divide solute mass by solution mass.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English mixing block and takeaway 'add solute and total masses' omit 'masses' after 'solute' and 'separately'; this can be read as adding pure solute rather than adding the solute masses from the two solutions. Use 'Add the solute masses and the total masses separately' and 'With no loss, add the solute masses and the total masses separately.'"
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover lead says 'Use mass fractions for mixing and dilution' but omits the Chinese '浓缩' (concentration), which the deck later covers. Add 'and concentration' (or 'and increasing concentration') to keep the stated scope equivalent."
+      }
+    ],
+    "evidence": [
+      "Page 3: 100 g at 10% gives 10 g solute; 200 g at 20% gives 40 g solute; total solute 50 g; total solution 300 g; 50/300 = 1/6, so the worked example is correct.",
+      "Page 5: 200 g at 20% gives 40 g solute; adding 200 g water gives total solution 400 g; 40/400 = 1/10 = 10%, so the practice answer is correct.",
+      "Page 6: the dilution result on page 5 has unchanged solute (40 g) and increased total mass (400 g), directly contradicting the recap's general 'add solute, add total mass' wording; evaporation would decrease total mass.",
+      "Page 2: Chinese '溶质、总质量分别相加' is correct for no-loss mixing; the English rendering loses 'masses' and 'separately', creating a mathematical ambiguity.",
+      "Page 1: Chinese cover lead lists mixing, dilution and concentration; English cover lead lists only mixing and dilution.",
+      "No figure, figure_spec or figure_scene is present, so there is no diagram geometry to verify."
+    ]
+  }
+}
