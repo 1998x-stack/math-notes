@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S2-C05-002",
+  "fingerprint": "28a739fa8454d220572f7aef67dbd87e42a61747175f83fb1f751ce601750c61",
+  "call_id": "121402d2cbe44294833c63b60604a92d",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "ffd62668379e5dd1ed1fa4a39baff0cb19eb0e03fe27d5888af91ed8569cfcfb",
+  "image_sha256": [],
+  "usage": {
+    "input": 52397,
+    "output": 23041,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 22511,
+    "totalTokens": 75438
+  },
+  "outcome": "completed",
+  "output_sha256": "39dc30f8326ed2c1c9399bd2afe9adaf779be1c43b093daf4361bc10fc73664b",
+  "completed_at": "2026-12-04T06:24:55.065524+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English deck-level goal is ungrammatical and loses the approximation: 'feel how heavy about 1 gram is' should be 'show about how heavy 1 gram is' (or 'get a sense of how heavy 1 gram is'), and 'find the mass of 4 such coins' should say 'find the approximate mass of 4 such coins' to match zh-CN '约重多少克'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English practice prompt says 'What is the mass of 4 such coins?' but zh-CN asks '约重多少克' (about how many grams). Since each coin is only about 1 g, change it to 'About how many grams do 4 such coins weigh?' or 'What is the approximate total mass of 4 such coins?' to preserve the approximation and the requested unit."
+      }
+    ],
+    "evidence": [
+      "Page 1/zh+en: cover correctly introduces gram (g) as a unit of mass for light objects; no unsupported claim.",
+      "Page 2/zh+en: 1 g benchmark is stated with a 2-fen coin and a peanut kernel; both use 'about/约'; figure contains one coin circle within bounds.",
+      "Page 3/zh+en: 5 coins × 1 g = 5 g is correct; figure contains exactly 5 non-overlapping coin circles; explanation '5 groups of 1 g' is correct.",
+      "Page 4/zh+en: figure contains exactly 4 coin circles; expected result is 4 × 1 g = 4 g; the practice page does not show the answer.",
+      "Page 5/zh+en: answer page gives 4 g with unit, matching the page-4 result; '4 groups of 1 g make 4 g' is correct.",
+      "Page 6/zh+en: recap correctly limits gram to lighter objects and repeats the 1 g benchmark.",
+      "Source scope: the requested topic '认识克' and the 1 g/2-fen coin benchmark are covered; no fake exam provenance or extra curriculum claims.",
+      "Translation check: the mathematical content is otherwise equivalent, but the deck-level goal and page-4 English practice prompt do not fully preserve the approximate nature of the zh-CN wording."
+    ]
+  }
+}
