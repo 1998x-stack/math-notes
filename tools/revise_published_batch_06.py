@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools import revise_primary_first_nine as engine
 IDS = ["PRI-G01-S2-C02-001","PRI-G01-S2-C02-002","PRI-G01-S2-C02-003","PRI-G01-S2-C02-004"]
-EVIDENCE = ["Original card 05 correctly shows ten bundles of ten sticks but only the final state. Clarify 99+1=100 with the formula and avoid overloading the figure.","Original card 04 is text-only despite a place-value comparison. Add MathML expansions 23=20+3 and 32=30+2 to the relevant blocks.","Original diagonal card shows two comma-separated lists, not spatial diagonals. Replace with small aligned real chart excerpts preserving the numerical directions and boundary convention.","Original card 02 shows correctly aligned digits. Make the range 10–99 explicit in the goal, distinguishing 100 from two-digit numbers."]
+EVIDENCE = ["Original card 05 correctly shows ten bundles of ten sticks but only the final state. Clarify 99+1=100 with the formula and avoid overloading the figure.","Original card 04 is text-only despite a place-value comparison. Add MathML expansions 23=20+3 and 32=30+2 to the relevant blocks.","Original diagonal card shows two comma-separated lists, not spatial diagonals. Replace with compact directional rows preserving numerical directions and boundary convention.","Original card 02 shows correctly aligned digits. Make the range 10–99 explicit in the goal, distinguishing 100 from two-digit numbers."]
 
 def revise(topic, deck, lang):
     d = copy.deepcopy(deck)
@@ -23,8 +23,8 @@ def revise(topic, deck, lang):
     elif topic == IDS[2]:
         from tools.revise_primary_next_twelve import grid
         c[3]["lead"] = "看两条斜线，注意每次移动方向。" if zh else "Follow each diagonal; check the direction."
-        # Put both diagonals in one full-width formula rather than narrow block columns.
-        c[3]["formula"] = grid([[12,"·","·","|","·","·",20],["·",23,"·","|","·",29,"·"],["·","·",34,"|",38,"·","·"]])
+        # Use two short directional rows rather than a seven-column chart.
+        c[3]["formula"] = '<math display="block"><mtable><mtr><mtd><mn>12</mn><mo>↘</mo><mn>23</mn><mo>↘</mo><mn>34</mn></mtd></mtr><mtr><mtd><mn>20</mn><mo>↙</mo><mn>29</mn><mo>↙</mo><mn>38</mn></mtd></mtr></mtable></math>'
         for block in c[3]["blocks"]:
             block.pop("math",None)
     elif topic == IDS[3]:
