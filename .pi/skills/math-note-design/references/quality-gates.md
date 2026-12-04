@@ -32,3 +32,9 @@ Verify exact channel identity on every page and no cross-platform leakage. Valid
 
 
 For parameterized diagrams, inspect browser label overlap warnings and run the boundary regression suite. Run check_variants.py for six-variant decks; it verifies structural/figure parity only. Use check_sync.py to verify portable Skill directories byte-for-byte.
+
+
+For composite scenes, validate mathematical constraints, check the visible dependency graph and answer-role masking, inspect label collisions, and run the actual browser export audit. Scene checks are numerical, not proof or general semantics verification.
+
+
+Use numeric applicability witnesses only for supported rules; independently verify universal conditions and prose/MathML. Verify storyboards and template sequence when selected. Topic routing is advisory.
