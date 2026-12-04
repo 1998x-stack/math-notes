@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M11-03",
+  "fingerprint": "60f51342922ce4efee2b49b8035f396a93791360f155022ab13d54716dd44bb0",
+  "call_id": "66cc49d2aa294b829ae075d861e85eab",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d8006adeaf7a7c2539bb3b9e2c1801a9db8bc97a23f2939e490aadedecda89f1",
+  "image_sha256": [],
+  "usage": {
+    "input": 50263,
+    "output": 10438,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10074,
+    "totalTokens": 60701
+  },
+  "outcome": "completed",
+  "output_sha256": "7e4232baa27297a788174b8a6ed02947e9bbbb7deb8143a5ffca545ac3613dc3",
+  "completed_at": "2026-12-04T16:00:52.542091+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English instruction says 'cross out its row and column' after filling ○; literally this includes the ○ cell and omits the Chinese '其余格' (other cells). Change to 'cross out the other cells in that row and column' to preserve the correct elimination procedure."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English practice instruction says 'mark × in that row and column' after putting ○ for Fang, again omitting 'other cells'; change to 'mark × in the other cells of that row and column' so learners do not eliminate the confirmed match."
+      }
+    ],
+    "evidence": [
+      "Page 3 zh/en: Hong cannot be red or blue, so Hong=green; remaining red/blue for Ming/Gang; Ming not red => Ming=blue, Gang=red. The listed grid has exactly one ○ in each row and each column.",
+      "Pages 4–5 zh/en: Fang=purple; Yun cannot be yellow and purple is taken, so Yun=orange; Le=yellow. The answer grid is the unique completion and has one ○ per row/column.",
+      "Page 2 and page 4 Chinese instructions correctly require crossing out the '其余格' (other cells); the English wording is not equivalent because it can be read as crossing out/eliminating the selected ○ cell.",
+      "All six pages in both languages were checked for definitions, assumptions, bijection/one-to-one constraints, practice-answer adjacency (q1), and source scope; no exam provenance is claimed."
+    ]
+  }
+}
