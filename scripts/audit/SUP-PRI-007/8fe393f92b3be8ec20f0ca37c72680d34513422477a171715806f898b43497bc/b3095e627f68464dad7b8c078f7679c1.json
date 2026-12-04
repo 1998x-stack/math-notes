@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-007",
+  "fingerprint": "8fe393f92b3be8ec20f0ca37c72680d34513422477a171715806f898b43497bc",
+  "call_id": "b3095e627f68464dad7b8c078f7679c1",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "cb0f625a70afb81d523c0ff772740a205960fe26457fce552f3cd2a143666c51",
+  "image_sha256": [],
+  "usage": {
+    "input": 50596,
+    "output": 23116,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 22306,
+    "totalTokens": 73712
+  },
+  "outcome": "completed",
+  "output_sha256": "a57062771a5a0756e1d2eb1d7655830b6980700f800b43927597d15c69cc40ed",
+  "completed_at": "2026-12-04T16:43:27.277684+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English deck-level metadata does not preserve the Chinese source scope: series 'Primary calculation · whole numbers and decimals' drops '补充/supplement' from '小学计算补充 · 整数与小数运算补充'. Since this topic is an editorial primary supplement with grade null, the English deck should say 'Primary calculation supplement · whole numbers and decimals' (or equivalent) so bilingual source-scope labeling is equivalent."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title/lead are broader and more ambiguous than the Chinese: 'Two-digit arithmetic' does not match '两位数加减整十数与一位数', and 'Add or subtract tens and one-digit numbers' can mean adding tens to one-digit numbers rather than adding/subtracting multiples of ten or one-digit numbers to/from a two-digit number. Use a precise title/lead such as 'Two-digit numbers: adding and subtracting whole tens and one-digit numbers' / 'Add or subtract a multiple of ten or a one-digit number to/from a two-digit number.'"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Both languages skip the intermediate subtraction after borrowing: '52−6: 2<6, borrow 1 ten; 40+6=46' does not show 12−6=6. Add '52=40+12; 12−6=6; 40+6=46' (or equivalent) so the origin of the 6 is visible."
+      },
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "Practice card 8 gives the intermediate regrouping result in the takeaway: '借后个位变13 / Ones become 13' while the cue says '独立试做 / Try it'. This reduces independent practice; keep the decision cue (3<7, borrow) and move 13 to the answer page or replace it with a strategy cue."
+      },
+      {
+        "page": 9,
+        "severity": "P1",
+        "message": "English final takeaway 'Check ones, then tens' is not fully equivalent to Chinese '先看个位，再处理进位或退位'; it omits the carrying/borrowing focus. Use 'Check the ones first, then carry or borrow.'"
+      }
+    ],
+    "evidence": [
+      "Re-solved all examples: 23=2×10+3; 37+20=57; 37−20=17; 37+8=45 (7+8=15, 30+15=45); 52−6=46 (52=40+12, 12−6=6, 40+6=46); 46+7=53 (6+7=13, 40+13=53); 63−7=56 (63=50+13, 13−7=6, 50+6=56).",
+      "Checked figure sticks-23: 2 bundles of ten plus 3 ones equals 23; caption is mathematically consistent and the card is conceptual, not answer-revealing practice.",
+      "Checked practice/answer pairing: q1 on page 6 answered on page 7 with 53; q2 on page 8 answered on page 9 with 56; both answers are correct and immediately follow.",
+      "Checked all pages in both languages: arithmetic formulas are identical across languages and correct; issues are the English scope/title ambiguity, the missing borrowing intermediate, the practice hint, and the reduced page-9 takeaway.",
+      "Source-scope check: topic is a primary supplement with grade null and planned status; Chinese series says '补充', but English series omits 'supplement', so the bilingual source-scope labeling is not equivalent."
+    ]
+  }
+}
