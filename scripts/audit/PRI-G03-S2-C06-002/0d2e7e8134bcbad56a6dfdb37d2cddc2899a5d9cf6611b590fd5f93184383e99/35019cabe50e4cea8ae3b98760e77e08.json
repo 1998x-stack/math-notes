@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G03-S2-C06-002",
+  "fingerprint": "0d2e7e8134bcbad56a6dfdb37d2cddc2899a5d9cf6611b590fd5f93184383e99",
+  "call_id": "35019cabe50e4cea8ae3b98760e77e08",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "345cd28d12a7e1a8dde658743adec5169a53e2ea61f0c304dd87717dca762059",
+  "image_sha256": [],
+  "usage": {
+    "input": 51140,
+    "output": 13532,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13013,
+    "totalTokens": 64672
+  },
+  "outcome": "completed",
+  "output_sha256": "3a40f5dd0a04e8b718435444cfc541046f3d5cf3df9eb497cc283e0babaa8f3d",
+  "completed_at": "2026-12-04T11:19:30.167698+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English step “First multiply side by side” is ambiguous and nonstandard for grade 3; it can be read as multiplying adjacent sides rather than a side length by itself. Replace with “First multiply the side length by itself, then write cm²” to match 中文 “先算边长乘边长”."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English hint and takeaway repeat “Multiply side by side,” which does not clearly convey “边长乘边长.” Use “Multiply the side length by itself” consistently so the independent practice is clear."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "In both languages the practice prompt supplies the target unit (“单位写 cm²” / “write cm²”), so the independent task only checks 4×4 and does not assess the stated goal of writing or choosing the correct area unit. Ask for the area and the correct unit without giving cm²; page 6 can confirm cm²."
+      }
+    ],
+    "evidence": [
+      "Page 2: 1 cm² definition verified; the 1×1 area-grid matches 1 cm × 1 cm = 1 cm².",
+      "Page 3: 1 dm² and 1 m² definitions verified; no conversion claims such as 1 dm² = 100 cm² are made, so no unsupported equality is asserted.",
+      "Page 4: 3 cm × 3 cm = 9 cm²; formula and answer are correct in both languages.",
+      "Page 5/6: 4 cm × 4 cm = 16 cm²; answer page correctly distinguishes cm² from cm.",
+      "Page 7: summary mapping 1 cm²↔1 cm, 1 dm²↔1 dm, 1 m²↔1 m is correct; the “near 1 cm²” action is feasible but only given for cm².",
+      "Cross-language formulas, numbers, question_id/answer_to links match; page 4/5 English instructional wording and page 5 unit scaffold do not fully preserve the Chinese pedagogical intent.",
+      "Scope check: deck remains within recognition of cm², dm², and m²; no out-of-scope conversions or unverified exam claims found. No mathematical P0 found."
+    ]
+  }
+}
