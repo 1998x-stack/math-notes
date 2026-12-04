@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M11-07",
+  "fingerprint": "8ba157c8a9f5036d6fc13814f98f61c4cd178e6ebdc6710392df95b584cea413",
+  "call_id": "f5b56ba38e664b14aa41fa522ef9f7e3",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "56f111753f7215535e86b6730c84a5c4818ccd3e8856a0fbb26b218b2f9296f5",
+  "image_sha256": [],
+  "usage": {
+    "input": 50671,
+    "output": 13943,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13260,
+    "totalTokens": 64614
+  },
+  "outcome": "completed",
+  "output_sha256": "eeda400cccb7f26005dc2624d7a3aae277ce85ab12a6cc312cfba9971dda4968",
+  "completed_at": "2026-12-04T16:01:05.667772+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The formula I(x0)=I(xn) uses function/subscript notation that is not defined and is too abstract for the intended primary 3–6 audience. Replace it with a plain-language invariant statement, or explicitly define I as the parity of the number of heads and use I(start)=I(target)."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English block 'Count odd or even; ignore amount.' is ambiguous and ungrammatical. Change it to 'Count only whether the number of heads is odd or even; ignore the exact count.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The statement that heads 'change by 0 or 2' omits the decrease case. The net change is −2, 0, or +2; state 'changes by an even number (0 or ±2)' or directly state that the parity of the number of heads is unchanged."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English takeaway 'Even to even is allowed' is stronger than the Chinese '偶到偶不冲突'. It can imply that matching parity guarantees reachability. Change it to 'Even to even is not ruled out, but a sequence is still needed.'"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English takeaway 'Parity only allows; a sequence proves it.' suggests parity is sufficient. Change it to 'Parity is only a necessary check; a sequence proves reachability.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English takeaway 'Different invariants mean impossible' should refer to values of the same invariant, not different invariant functions. Change it to 'A different invariant value means impossible.'"
+      }
+    ],
+    "evidence": [
+      "Page 3: start H=5 (odd), target H=0 (even); flipping exactly two coins changes H by an even amount, preserving parity, so the target is impossible. The core conclusion is correct.",
+      "Pages 4–5: start H=6 (even), target H=0 (even); sequence (1,2), (3,4), (5,6) flips each coin exactly once in 3 moves and reaches all tails. The core answer and construction are correct.",
+      "Page 6: the necessary-vs-sufficient invariant logic is correct; matching invariant values only fail to rule out a target, while differing values rule it out.",
+      "No figures are present. Both language decks were checked page by page. No exam-board or external source provenance is claimed; the topic source is an editorial Olympiad outline."
+    ]
+  }
+}
