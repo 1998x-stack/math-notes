@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S1-C09-006",
+  "fingerprint": "3bc6aa23827e022992a1c061d8c9db26c2e5140dccbb8c5393f32aebd4655d9d",
+  "call_id": "c1276234fde24503ba85f5e65f3edca5",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "32990ee88850699f57f56c80ddcbe6e1de66de57cd51332467bd25e5cd4104a6",
+  "image_sha256": [],
+  "usage": {
+    "input": 52550,
+    "output": 12079,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11424,
+    "totalTokens": 64629
+  },
+  "outcome": "completed",
+  "output_sha256": "fe0469cfce76f81f3a78a5c88aad9fba7e4fa583aae803106be4bdfa663ef00f",
+  "completed_at": "2026-12-04T18:29:53.902506+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 8,
+        "severity": "P0",
+        "message": "Both languages reverse the direction of the summary identity. The displayed formula is a²−b²=(a+b)(a−b), so factorising is left-to-right and expanding is right-to-left. The lead says '展开从左到右；因式分解从右到左' / 'Expand left to right; factorise right to left', which is the opposite; the 'forward' block is also right-to-left relative to the displayed equation. Correct the lead or display both directions with labelled arrows."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both languages: the structural description is imprecise. '中间是减号' / 'the middle sign is minus' ignores the plus sign in the first factor; the identity requires one binomial with + and one with −. Replace with an explicit statement that the same two terms appear with opposite signs."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Chinese takeaway '同两个字母' is narrower and not equivalent to English 'Same two terms'; later a=3x shows that a and b can be whole terms, not only letters. Change to '同两个式子/整体' or '相同两项' to preserve the intended structural cue."
+      }
+    ],
+    "evidence": [
+      "Page 2: (a+b)(a−b)=a²−ab+ab−b²=a²−b²; the identity is correct over the intended middle-school domain.",
+      "Pages 3–4: the four-term expansion and cancellation of −ab with +ab are correct in both languages.",
+      "Page 5: (x+2)(x−2)=x²−2²=x²−4; correct.",
+      "Page 6: (3x+5)(3x−5)=? is an appropriate independent practice and does not display the answer.",
+      "Page 7: (3x+5)(3x−5)=(3x)²−5²=9x²−25; the answer is correct, and writing (3x)² as 3x² is a valid misconception.",
+      "Page 8: a²−b²=(a+b)(a−b) verified; however, (a+b)(a−b)→a²−b² is expansion, which is right-to-left in the displayed equation, while a²−b²→(a+b)(a−b) is factorisation, which is left-to-right. The lead states the opposite.",
+      "Both languages keep the same mathematical sequence, worked example, practice/answer pairing, and no figure or caption geometry is involved."
+    ]
+  }
+}
