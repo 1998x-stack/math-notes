@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G01-S2-C05-001
 
-Carry: align tens and ones, write ones remainder, carry one ten; 38+27=65; 46+38=84; 57+29=86; 100 may require hundreds.
+Original 46+38 vertical table aligned correctly but carry is only stated in prose; add a separate place-value carry annotation in a top row and specify the carry represents one ten. Verify 38+27=65, 46+38=84, 57+29=86, 54+46=100.
 
 Edition: zh-CN/douyin
 
-- Content SHA-256: 43adeb5f090d262aa6d54bece24b8830129ea556145be67f0e0cc090cbb7b01a
-- HTML SHA-256: 902b0c1c6015e8b28b7a8c3f7eba4664d4134b0641ab69ce48cb3001ea1cc01b
-- PNG manifest SHA-256: 008e362073139f2a991b220144d92a529ace8f27144d24181440cff6e1820069
-- Prior review SHA-256: 04538fdc002a2dee12d856badb1abe73e8975b77a20236da4a08218a2b9eb1f3 (historical only; available in Git)
+- Content SHA-256: 18dead49e24ca4db6f8dcd84f2f0e0ac66d5be134732d01b6348ba53f6531fdb
+- HTML SHA-256: 94178415f90d00cccf409dcdd3cb26672c057ba958b752eb553ffa08b74104be
+- PNG manifest SHA-256: b536bf12ca0c905ed5e5a8de6379b1dc87c7dac6ad5157d2b405be88c52697c3
+- Prior review SHA-256: 4bd91645926b3b1ce14c55f311e488dca580aef04cf85c8cc236f9009548feef (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
