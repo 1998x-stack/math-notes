@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S2-C06-001",
+  "fingerprint": "48a18925cc2273fc7b31b45fcae648de39efdd14ecf54e9e5691288eb88c2c8c",
+  "call_id": "73b248bceab4490f810e3364e8452521",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f9e9817cf448b13f56dd1aa2b79ff76479c51d4b1c39bc741f135d6b18d64185",
+  "image_sha256": [],
+  "usage": {
+    "input": 52325,
+    "output": 12966,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12489,
+    "totalTokens": 65291
+  },
+  "outcome": "completed",
+  "output_sha256": "0bfb892a4ecfaa5af106177af9a25a6c3b8d198e180566345879defdc123a8a5",
+  "completed_at": "2026-12-04T06:35:36.517634+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The English goal is broader than the Chinese goal and the deck: “Identify line-symmetric shapes” implies general classification, while the Chinese goal asks learners to state the features and find axes for a square and rectangle. Change it to “State the features of line-symmetric shapes and find the lines of symmetry in a square and a rectangle.”"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English deck uses “coincide” on pages 2, 3, 5, 6 and “candidate line” on page 5; these are above grade-2 reading level and less concrete than the Chinese “完全重合”. Replace with “match exactly” / “fit exactly on top of each other” and “possible line” consistently."
+      }
+    ],
+    "evidence": [
+      "Page 2: square vertices (-1,-1),(1,-1),(1,1),(-1,1); reflection in x=0 maps (x,y) to (-x,y), so the square is invariant and the drawn vertical line is a valid symmetry axis.",
+      "Page 3: the square's four axes are x=0, y=0, y=x, y=-x; each maps the square to itself, so “4 lines of symmetry” is correct.",
+      "Pages 4-5: the rectangle has vertices (0,0),(3,0),(3,2),(0,2), so it is 3 by 2, not a square. Its only symmetry axes are x=1.5 and y=1; diagonal reflections fail because adjacent side lengths 3 and 2 are unequal. The answer “2” and the two drawn midlines are correct.",
+      "Page 6: “square: 4; a rectangle with different length and width: 2” is correct with the non-square qualifier.",
+      "Translation check: zh-CN and en use the same figures, page order, q1/answer_to q1 pairing, definitions and numerical answers; the P1 issues are wording and objective-alignment defects, not mathematical disagreements."
+    ]
+  }
+}
