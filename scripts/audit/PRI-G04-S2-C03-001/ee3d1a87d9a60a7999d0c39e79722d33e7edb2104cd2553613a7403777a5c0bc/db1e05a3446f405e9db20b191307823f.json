@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S2-C03-001",
+  "fingerprint": "ee3d1a87d9a60a7999d0c39e79722d33e7edb2104cd2553613a7403777a5c0bc",
+  "call_id": "db1e05a3446f405e9db20b191307823f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "bc720a40a95a36ee6d69646aa0c221df4976e5a85c96dfb5c7100ecc8115d52d",
+  "image_sha256": [],
+  "usage": {
+    "input": 51849,
+    "output": 21243,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20846,
+    "totalTokens": 73092
+  },
+  "outcome": "completed",
+  "output_sha256": "53e7905b65a6930ed787acdcbb21944fe9491d91cba62eadaf9df9ef1b34a344",
+  "completed_at": "2026-12-04T12:30:28.975049+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Both languages: the takeaway “变化用后数减前数” / “change: later minus earlier” conflicts with the decrease feedback on page 6. For Day 4→5, later−earlier gives 40−45=−5, while page 6 reports “减少5页” / “down 5 pages” (45−40=5). At Grade 4, negative differences are not assumed. Replace this with an increase/decrease rule such as “increase: later−earlier; decrease: earlier−later” or “use larger−smaller, then state up/down,” and align both languages; optionally show 45−40=5 on the answer page."
+      }
+    ],
+    "evidence": [
+      "zh-CN p2: plotted points (1,20),(2,30),(3,25),(4,40) match the caption; p4 correctly identifies Day 4 highest (40) and 40−25=15 increase.",
+      "zh-CN p5: plotted points (1,20),(2,35),(3,30),(4,45),(5,40); highest is Day 4 at 45, and Day 4→5 is a decrease of 45−40=5. p6 answers match the question and question_id/answer_to link.",
+      "en pages 1–7 mirror the zh-CN card order, figures, question_id/answer_to, values, and answers; arithmetic and graph coordinates are otherwise consistent.",
+      "All seven pages in both languages were checked. The only release-blocking issue found is the page 4 subtraction cue, which does not match the decrease calculation modeled on page 6."
+    ]
+  }
+}
