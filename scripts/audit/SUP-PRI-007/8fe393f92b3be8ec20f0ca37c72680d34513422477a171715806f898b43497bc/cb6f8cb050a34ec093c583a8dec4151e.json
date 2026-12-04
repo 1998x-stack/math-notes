@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-007",
+  "fingerprint": "8fe393f92b3be8ec20f0ca37c72680d34513422477a171715806f898b43497bc",
+  "call_id": "cb6f8cb050a34ec093c583a8dec4151e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b49593f4c2d09e15f007a1916fd9e06fafbc9064f8a3dfe83996b9643fbee8b0",
+  "image_sha256": [],
+  "usage": {
+    "input": 51037,
+    "output": 9654,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 8753,
+    "totalTokens": 60691
+  },
+  "outcome": "completed",
+  "output_sha256": "173f84f23207c52d5c695e9748291580eadc31b9e1c805472fb0cf7208cd7438",
+  "completed_at": "2026-12-04T16:41:18.366709+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Scope mismatch: the topic title is '两位数加减整十数与一位数' (two-digit numbers adding/subtracting whole tens and one-digit numbers), but the deck goal and every worked/practice item use only a one-digit addend or subtrahend (37±8, 46+7, 52−6). Add at least one whole-ten example such as 37+20=57 and 37−20=17, or narrow the title/goal to one-digit carry/borrow explicitly."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English eyebrow 'tens and ones' is not equivalent to Chinese '整十数与一位数' (whole tens/multiples of ten and one-digit numbers); it names place-value columns. Also the cover title 'Two-digit add/sub' is an informal abbreviation. Use wording such as 'Primary maths · multiples of ten and one-digit numbers' and a full title such as 'Two-digit addition and subtraction' (or the narrowed one-digit scope)."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English '15 reaches ten' and 'if the ones reach ten' are imprecise for sums greater than ten: 15 is one ten and five ones, not exactly ten. Correct to 'the ones sum is 15, so carry 1 ten' and 'if the ones sum is 10 or more, carry 1 ten'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "After borrowing, both languages say '十位剩20' / 'the tens become 20'. The tens digit becomes 2, representing 2 tens = 20; the tens place itself cannot 'be 20'. Correct to '借1个十后，十位剩2个十（20）' and 'After borrowing 1 ten, 2 tens remain (20)'."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The primary deck is entirely symbolic and lacks a concrete or pictorial representation of exchanging 1 ten for 10 ones. For this primary carry/borrow concept, add a base-ten-blocks, ten-frame, place-value-chart, or number-line visual on pages 2/4 before the symbolic algorithm."
+      }
+    ],
+    "evidence": [
+      "Page 2: 7+8=15 = 1 ten + 5 ones; carrying one ten is mathematically correct.",
+      "Page 3: 37+8 = 30+(7+8) = 30+15 = 45; the intermediate values and final answer are correct.",
+      "Page 4: 37−8 = 20+(17−8) = 20+9 = 29; borrowing one ten is correctly applied.",
+      "Page 6: 46+7 = 40+(6+7) = 40+13 = 53; the paired practice answer is correct.",
+      "Page 8: 52−6 = 40+(12−6) = 40+6 = 46; the paired practice answer is correct.",
+      "Pages 5 and 7 withhold answers; pages 6 and 8 immediately provide the correct paired answers, so no answer leakage was found.",
+      "Translation/scope checks found page 1 zh '整十数与一位数' vs en 'tens and ones', page 4 zh '十位剩20' vs en 'tens become 20', and page 2 en '15 reaches ten' as concrete wording defects.",
+      "The deck goal itself narrows to '两位数加减一位数', while the selected topic title includes '整十数', confirming a deck-level scope inconsistency."
+    ]
+  }
+}
