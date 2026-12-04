@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S1-C09-003",
+  "fingerprint": "1ede1cf88180b643cdfac432e831672930b527939d9b88d38d66916fbdc0f46f",
+  "call_id": "a8178e75fbd44254874694112b6b42a2",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a103d90dcdf63a0cad74383d1d415e6d443c435c033fa6ff72b671e472a74f17",
+  "image_sha256": [],
+  "usage": {
+    "input": 51888,
+    "output": 11501,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10892,
+    "totalTokens": 63389
+  },
+  "outcome": "completed",
+  "output_sha256": "0fe6ee5429470863331def8a83062e33ea23578941904cdf96b7ff3169fb0b7d",
+  "completed_at": "2026-12-04T18:26:22.207605+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Both decks say to subtract the x coefficients (zh: x 项系数相减; en: Subtract the x coefficients). In 2x+3−x+1 the like terms are 2x and −x, with coefficients 2 and −1; the correct combination is 2+(−1)=1. A literal subtraction 2−(−1) gives 3 and conflicts with the correct summary rule 'add coefficients'. Replace with '把系数连同符号相加' / 'add the coefficients with their signs' or show 2x−x=(2−1)x."
+      },
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "The summary's like-term criterion 'same letters and exponents' omits constant terms, which are also like terms. This matters because the worked example combines constants 3 and 1. Add '常数项也是同类项' / 'constant terms are also like terms' and state that each corresponding letter's exponent must match."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover title 'Polynomial signs' is not equivalent to the Chinese '整式的加减法' and can be read as sign analysis of polynomial values. Use 'Adding and subtracting polynomials' or 'Polynomial addition and subtraction' to preserve the topic scope."
+      }
+    ],
+    "evidence": [
+      "Page 2: +(a+b)=a+b and −(a+b)=−a−b are correct for all real a,b; no extra domain restriction is needed.",
+      "Page 3: (2x+3)−(x−1)=2x+3−x+1=x+4; both terms in the second bracket change sign correctly.",
+      "Page 6: (3x+2)−(x−5)=3x+2−x+5=2x+7; page 7 gives the same answer, so practice/answer pairing is correct and page 6 does not leak the answer.",
+      "Page 5: 2x+3−x+1=(2+(−1))x+(3+1)=x+4; the final formula is correct, but the prose 'coefficients subtract' is inconsistent with signed-coefficient addition and with page 8's 'add coefficients'.",
+      "Page 8: 3+1=4 and 2x−x=x are correct; however, the recap does not state that constant terms are like terms even though page 5 combines constants.",
+      "Pages 1–8 match the grade-7 source scope of bracket removal and like-term combination; no exam provenance is claimed. The 8-card student-feed deck satisfies the worked-example, practice, and next-page feedback sequence."
+    ]
+  }
+}
