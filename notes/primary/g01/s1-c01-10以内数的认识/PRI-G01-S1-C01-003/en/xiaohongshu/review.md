@@ -1,61 +1,14 @@
-# Automated bilingual bundle review (human approval NOT_RUN)
+# Editorial revision: PRI-G01-S1-C01-003
 
-Topic: PRI-G01-S1-C01-003
+Direction matters: the second object from the left in a row of five is fourth from the right. Queue feedback: four children, Fang second from the front.
 
-Edition: xhs-en
+Edition: en/xiaohongshu
 
-Fingerprint: 535155a2ec8e34a601b73ac19d00d913edea8f1da2ecf9982b271eb1bdf3d443
-
-Bilingual bundle hash: 96ae47acbdfc217b94069d06085ddb3696aa56c77588897fe48d53f0e38f52fe
-
-## Independent math agent (both languages)
-
-{
-  "verdict": "pass",
-  "checked_languages": [
-    "zh-CN",
-    "en"
-  ],
-  "checked_pages": [
-    1,
-    2,
-    3,
-    4,
-    5
-  ],
-  "issues": [],
-  "evidence": [
-    "zh-CN p2: row ①–⑤ has 5 objects; ③ is third from the left; total 5 and position 3 are both correct.",
-    "zh-CN p3: order 小云1, 小方2, 小华3, 小安4, 小乐5; total 5; 小华 is 3rd; correct.",
-    "zh-CN p4/p5: order 小云1, 小方2, 小安3, 小乐4; total 4; 2nd is 小方; answer page correctly distinguishes 4人 from 第2个.",
-    "en p2: five symbols; total 5; ③ is 3rd from the left; correct.",
-    "en p3: ordered queue Yun1, Fang2, Hua3, An4, Le5; total 5; Hua is 3rd; correct under the stated queue order.",
-    "en p4/p5: ordered queue Yun1, Fang2, An3, Le4; total 4; 2nd is Fang; answer matches and explains 4 children vs 2nd.",
-    "Translation check: both languages preserve the same examples, name order, counts, positions, practice answer, and cardinal/ordinal contrast; English 'Queue:' plus list order supplies the ordered-queue condition and 'from the front' matches the Chinese counting direction.",
-    "Source/difficulty check: all counts stay within 10 and are appropriate for grade 1; no unsupported exam provenance or advanced notation is claimed."
-  ]
-}
-
-## Visual review (this edition)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: human visual review required"
-  ]
-}
-
-## Cross-edition comparison (first edition reviewer)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: human visual review required"
-  ]
-}
-
-## Limits
-
-Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+- Content SHA-256: 193dd2183d90b8b997a16078f3e1c899324d4b607f49d974ad4cef18417f03aa
+- HTML SHA-256: ee3c1ae3945f0df5e8911f462b3d2c3e0e5749076f8b80b57df992c59b2c74a7
+- PNG manifest SHA-256: 5fb91360d0c7b813f48af0acd1d882b1c5376adf2cd0439816b9c39d873f394e
+- Prior review SHA-256: 39e4c6e13555fca406e3bfa3a9bf019327ab9fdba432b6f0e289d25a12515fef (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.
