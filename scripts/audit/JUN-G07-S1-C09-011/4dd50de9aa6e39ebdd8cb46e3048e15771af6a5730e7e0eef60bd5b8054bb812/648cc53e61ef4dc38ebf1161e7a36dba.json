@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S1-C09-011",
+  "fingerprint": "4dd50de9aa6e39ebdd8cb46e3048e15771af6a5730e7e0eef60bd5b8054bb812",
+  "call_id": "648cc53e61ef4dc38ebf1161e7a36dba",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a18190de7a52e8963a5be35faa089ca9e0ff3c16e561e161806c74084aa9f810",
+  "image_sha256": [],
+  "usage": {
+    "input": 51664,
+    "output": 16528,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15977,
+    "totalTokens": 68192
+  },
+  "outcome": "completed",
+  "output_sha256": "529a9fd20a4db46f4fcd423b56de0b6fb5141fb8ae07a34dca79ed9f6ac86783",
+  "completed_at": "2026-12-04T18:35:57.646619+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English title 'Example: spot squares' is not equivalent to Chinese '例：先找平方差' and is ambiguous about the difference of squares; change it to 'Example: spot the difference of squares' or 'Example: find the difference of squares first'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English task 'Write the full factorization' asks for the final result, while Chinese '写出完整因式分解过程' asks students to show the complete factorization process; change the English to 'Write the complete factorization process' or 'Show the full factorization process'."
+      }
+    ],
+    "evidence": [
+      "Page 2: independently expanded a(x+y)+b(x+y) to ax+ay+bx+by, confirming (a+b)(x+y); no domain or equality restriction applies.",
+      "Pages 3–5: independently computed x²−y²+x−y = (x+y)(x−y)+(x−y) = (x−y)(x+y+1); expanding (x−y)(x+y+1) returns x²−y²+x−y, so the worked example is correct.",
+      "Pages 6–7: independently computed 3x+3y+ax+ay = 3(x+y)+a(x+y) = (x+y)(3+a); expansion returns the original. The alternative grouping (3x+ax)+(3y+ay) gives x(3+a)+y(3+a) = (3+a)(x+y), confirming the same factorization up to factor order.",
+      "Page 7 answer_to matches page 6 question_id, and the answer follows immediately; no answer is exposed on the practice page.",
+      "Translation equivalence holds on pages 1, 2, 4, 5 and 7 in the mathematical steps and most instructional prose; the concrete inequivalences are the page 3 title and page 6 task wording listed above.",
+      "Scope/difficulty: the deck stays within middle-school factorization by grouping, uses a standard near-transfer practice item, and claims no exam provenance, official curriculum alignment or real engagement data. No figures, endpoints, or parameter domains are present."
+    ]
+  }
+}
