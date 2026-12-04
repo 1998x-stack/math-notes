@@ -58,6 +58,8 @@ jobs:
           name: browser-screenshots
           path: browser-artifacts/
           if-no-files-found: ignore
+      - name: Stamp exact build revision and representative route hashes
+        run: python tools/pages_provenance.py stamp --site _site --revision "$GITHUB_SHA"
       - name: Upload static preview
         uses: actions/upload-artifact@v4
         with:
@@ -83,3 +85,16 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+  verify-live:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify deployed revision and live HTTP assets
+        run: python tools/pages_provenance.py verify --revision "$GITHUB_SHA"

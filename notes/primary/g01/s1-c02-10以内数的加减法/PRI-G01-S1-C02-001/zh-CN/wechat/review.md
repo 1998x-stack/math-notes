@@ -1,59 +1,14 @@
-# Automated bilingual bundle review (human approval NOT_RUN)
+# Editorial revision: PRI-G01-S1-C02-001
 
-Topic: PRI-G01-S1-C02-001
+Join disjoint parts; 2+1=3, 3+2=5. Both sides of the equals sign have the same value; count on 4, 5.
 
-Edition: wechat-zh-cn
+Edition: zh-CN/wechat
 
-Fingerprint: f9583da0bb94566f5318cc97122ab2b80c564a6594bf487fd006e59e876f57fc
-
-Bilingual bundle hash: f2f2c471ef181a02b7ca1ea5735db54a2ac9d15f5e8a1a901a7447dd8f9af204
-
-## Independent math agent (both languages)
-
-{
-  "verdict": "pass",
-  "checked_languages": [
-    "zh-CN",
-    "en"
-  ],
-  "checked_pages": [
-    1,
-    2,
-    3,
-    4,
-    5
-  ],
-  "issues": [],
-  "evidence": [
-    "Page 3 zh-CN/en: 2 balloons + 1 balloon = 3 balloons; the formula 2+1=3 matches the left/right story and the stated total 3.",
-    "Page 4 zh-CN/en: the practice asks for 3 balloons + 2 balloons and does not disclose the answer; question_id and answer_to correctly pair with page 5.",
-    "Page 5 zh-CN/en: 3+2=5 is correct; counting on from 3 by 2 gives 4,5 and total 5, with consistent units ('个' / balloons).",
-    "Page 2 zh-CN/en: the plus sign is correctly presented as joining two parts; '加数 + 加数 = 和' / 'Addend + addend = sum' is correct for the combining model. All values stay within 10, so the prerequisite 0–10 knowledge is sufficient.",
-    "Pages 1–5 zh-CN/en: sentence-by-sentence comparison preserves numbers, left/right order, joining meaning, cues, takeaways, and question/answer pairing; difficulty remains grade 1 and source scope is initial addition within 10.",
-    "No figures are present, so no figure geometry or label check is applicable; no unsupported exam provenance or external verification is claimed. Deck-level sequence includes hook, explanation, worked example, independent practice, and immediate feedback."
-  ]
-}
-
-## Visual review (this edition)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: human visual review required"
-  ]
-}
-
-## Cross-edition comparison (first edition reviewer)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: human visual review required"
-  ]
-}
-
-## Limits
-
-Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+- Content SHA-256: 7fb528bb22b21f791544c137d5293ce0550edee3e5f72539aa8029ee6d7084be
+- HTML SHA-256: 699a448e1c37502bb9307b1e1d10a068761b7054456d1e3d639790ee2bdbfab6
+- PNG manifest SHA-256: 739194c0a41d345f479505a893576bc6d91c78881ea31d87632ff6985ee012e1
+- Prior review SHA-256: 3c5fecb18e26037ec2d288746c0062188106c57370da64f59ed38e7132019cd7 (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.
