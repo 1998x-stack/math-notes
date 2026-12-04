@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S2-C06-002",
+  "fingerprint": "65eeb084df0fda2f7e56562fa582bfbc5d6ccbb7624da77cdb7e359c760bf94f",
+  "call_id": "fcec9fe229414b79a019312261dc5d7a",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "8626852020c4acac40ae0b066d47e290e708c00a82bdaafcc5b570dae840a342",
+  "image_sha256": [],
+  "usage": {
+    "input": 52463,
+    "output": 16050,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15140,
+    "totalTokens": 68513
+  },
+  "outcome": "completed",
+  "output_sha256": "87e36a26ac8401def7b559c5edd0221e7fc2ae127ff68ea20ff5fabc7a1a960c",
+  "completed_at": "2026-12-04T04:28:45.184317+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P0",
+        "message": "The practice asks '4条边都相等，4个角都是直角。它是什么图形？' with page 6 answering '正方形'. Under the deck's own rectangle definition ('对边相等，4个角都是直角'), a square also satisfies the rectangle definition, so the question does not force a unique name unless the deck explicitly teaches that a square is a special rectangle or asks for the most specific name. Add that inclusion note and/or accept both '正方形' and '长方形' with explanation."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The English deck goal 'Name the sides and angles of 4 shapes' is not equivalent to the Chinese goal '能按边和角说出4种图形的特点'. It asks students to name/label sides and angles rather than describe shape properties. Change to 'Describe 4 shapes using their sides and angles' or 'State the properties of 4 shapes using sides and angles'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English card 2 says 'Rectangle: 4 sides, opposite equal, 4 right angles.' The phrase 'opposite equal' is incomplete and less precise than the Chinese '对边相等'; write 'Rectangle: 4 sides; opposite sides are equal; 4 right angles.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English card 3 omits the Chinese property '圆：由曲线围成' and reduces the circle to 'no angles'; the takeaway 'Triangle: angles; circle: none.' is also ambiguous. Add 'Circle: enclosed by one curve; no angles' and make the takeaway explicit, e.g. 'Triangle: 3 sides and 3 angles; circle: no angles.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English card 4's explanation 'Long sides match; short sides match; 4 right angles.' omits the Chinese conclusion '所以是长方形' and uses 'match' rather than 'equal'. Change to 'The long sides are equal; the short sides are equal; all 4 angles are right angles, so it is a rectangle.'"
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "Both language summaries omit the side-equality features of rectangles and squares, although the deck goal is to describe shapes by sides and angles. Add '长方形对边相等；正方形四条边都相等' / 'Rectangle: opposite sides equal; square: all sides equal' to the recap."
+      }
+    ],
+    "evidence": [
+      "Page 2: rectangle R has side lengths 3.0 and 1.6 with opposite sides equal and four axis-aligned right angles; square S has four sides of length 1.6 and four right angles.",
+      "Page 3: triangle I(1,0.8), J(3.8,0.8), K(2.4,2.8) has three sides and three angles; circle center (6.2,1.8), radius 1 is a curved boundary with no vertices/angles.",
+      "Page 4: rectangle A(0.8,0.8), B(4.2,0.8), C(4.2,2.4), D(0.8,2.4) has AB=CD=3.4, AD=BC=1.6 and four right angles, so the rectangle conclusion is mathematically valid.",
+      "Page 6: square E(1,0.8), F(3,0.8), G(3,2.8), H(1,2.8) has four sides of length 2 and four right angles.",
+      "Page 5/6: the condition 'all four sides equal and all four angles right' identifies a square, but under the deck's inclusive rectangle definition it also satisfies 'opposite sides equal and four right angles'; the answer is not unique without an explicit inclusion/most-specific-name note.",
+      "Page 7: the Chinese recap mentions rectangle/square right angles but omits their side-equality properties; the English recap has the same omission and also omits the circle's curved boundary."
+    ]
+  }
+}
