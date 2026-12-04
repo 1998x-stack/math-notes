@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S2-C06-006",
+  "fingerprint": "fee33af17e133091f3e3706be2cf436beffb4425b1773ffa79864ccc55b26906",
+  "call_id": "66d2e0f9591845298c256be250bce0b5",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "2d06e8dab96ec7a2b75945a29403c64f9a36e85d05017c3c6f9c9156649bc8e2",
+  "image_sha256": [],
+  "usage": {
+    "input": 50938,
+    "output": 21605,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21081,
+    "totalTokens": 72543
+  },
+  "outcome": "completed",
+  "output_sha256": "12877a753b63b8e6d8776e50df65058f9a1603f9409949e4f31c31f6a1d716be",
+  "completed_at": "2026-12-04T18:06:08.365560+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English lead says 'a linear system', which is broader than 二元一次方程组; specify 'a system of two linear equations in two unknowns'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English takeaway 'solve a linear equation' omits 'one-variable'; match 一元一次方程 with 'solve the resulting one-variable linear equation'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English takeaway 'Write the eliminated equation' means the equation that was removed; it should say 'Write the equation obtained after elimination' or 'the resulting equation'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English step 'solve one linear equation' is ambiguous and not equivalent to 一元一次方程; say 'solve the resulting one-variable linear equation'."
+      }
+    ],
+    "evidence": [
+      "Page 3: (3,2) satisfies x+y=5 and x−y=1; adding gives 2x=6, so x=3 and y=2.",
+      "Pages 4-5: (4,2) satisfies 2x+y=10 and x−y=2; adding gives 3x=12, so x=4 and y=2; both checks are correct.",
+      "Page 2: xy=1 has a degree-2 term, so the non-example correctly rejects a nonlinear system; the example solution (3,2) is correct.",
+      "Page 4 has no answer leakage; page 5 follows with answer_to q-solve-1 and correct verification.",
+      "Page 4 translation: zh '消元后的方程' = equation after elimination, while en 'eliminated equation' = equation that was removed; these are not equivalent.",
+      "Page 6 translation: zh '解一元一次方程' = solve a one-variable linear equation; en 'solve one linear equation' does not encode 'one-variable'."
+    ]
+  }
+}
