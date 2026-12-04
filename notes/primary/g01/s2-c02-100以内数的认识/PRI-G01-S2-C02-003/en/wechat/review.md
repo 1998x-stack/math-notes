@@ -1,64 +1,14 @@
-# Automated bilingual bundle review (human approval NOT_RUN)
+# Editorial revision: PRI-G01-S2-C02-003
 
-Topic: PRI-G01-S2-C02-003
+Hundred chart convention: 1–10 on first row; right +1, down +10, diagonals +11/+9 only if the actual adjacent cell exists; row-end multiples of ten have different tens digits.
 
-Edition: wechat-en
+Edition: en/wechat
 
-Fingerprint: 62244b498d9be85d7ac61a011ef51180b781c71a8f92130d6932f182bcf3ee08
-
-Bilingual bundle hash: 5c4a1b77d56324899a4c11fa7da4647fe3fa5cb90c2dad1a5b4937ce35016e0b
-
-## Independent math agent (both languages)
-
-{
-  "verdict": "pass",
-  "checked_languages": [
-    "zh-CN",
-    "en"
-  ],
-  "checked_pages": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6
-  ],
-  "issues": [],
-  "evidence": [
-    "Deck-level: both editions target Grade 1 hundred-chart patterns using a standard 1–100 ten-column chart; no exam-board or source-verification overclaim is made.",
-    "Page 1: cover cues are direction cues only, not numerical assertions; zh-CN and en have the same instructional intent.",
-    "Page 2: 12,13,14 all have tens digit 1; 12,22,32 all have ones digit 2; the excerpt is consistent with rows 12–14, 22–24, 32–34. English matches.",
-    "Page 3: 35 is at row 4, column 5; left 34, right 36, above 25, below 45; 34/35/36 tens=3 and 25/35/45 ones=5. English matches.",
-    "Page 4: 12→23→34 is down-right +11; 20 (row 2, col 10)→29 (row 3, col 9)→38 (row 4, col 8) is down-left +9, all inside the chart. English matches.",
-    "Page 5: practice asks for 47's four orthogonal neighbours and 47 plus two down-right numbers; no answer is leaked; question_id q1 links to page 6. English preserves the same task.",
-    "Page 6: 47 is row 5, column 7; neighbours 46,48,37,57; down-right 58,69; 47+11=58 and 58+11=69; 46/48 tens=4 and 37/57 ones=7. English matches.",
-    "Translation check: card titles, leads, block labels, math, cues, takeaways and answers correspond without changed numbers, directions, conditions or order.",
-    "Pedagogy: worked example (35), diagonal-pattern explanation, independent practice (47), and next-page feedback are present; difficulty is aligned to Grade 1 pattern work.",
-    "No figure fields are present in either deck, so no SVG coordinate or geometry claims were asserted. No human or external verification is claimed."
-  ]
-}
-
-## Visual review (this edition)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: human visual review required"
-  ]
-}
-
-## Cross-edition comparison (first edition reviewer)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: human visual review required"
-  ]
-}
-
-## Limits
-
-Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+- Content SHA-256: 000166500821dd972ef18266d79d1d9cfba562e79d00dfb3ee8b7df98f357f76
+- HTML SHA-256: 130eb485975467e09ce02b914e99650cbc61d367a83cacf366b96f11daf4904b
+- PNG manifest SHA-256: 24550ae1d1feedd148b4b65b11fcaf23db3a6ce7128161fe7e0a9c93052b0848
+- Prior review SHA-256: c7bfa919db2cc8d7c6037f566b4cc17b0163349402acd75e79617117e0ce1935 (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.
