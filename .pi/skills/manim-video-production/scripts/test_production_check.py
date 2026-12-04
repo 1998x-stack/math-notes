@@ -56,6 +56,17 @@ class ProductionGateTests(unittest.TestCase):
             self.assertEqual(result["status"], "fail")
             self.assertIn("actual dimensions", result["reason"])
 
+    def test_ffprobe_rejects_wrong_fps(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            payload = {"streams": [{"codec_type": "video", "width": 270, "height": 480,
+                                    "r_frame_rate": "30/1"}], "format": {"duration": "2"}}
+            def fake(cmd, log, **kwargs):
+                log.write_text(json.dumps(payload))
+                return {"status": "pass"}
+            with patch.object(production_check, "run_command", side_effect=fake):
+                self.assertEqual(production_check.probe_video(root/"v.mp4", root/"probe", 270, 480, 15)["status"], "fail")
+
     def test_checkpoint_log_cannot_pass_with_failures(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "results.jsonl"

@@ -8,6 +8,7 @@ This gate never deletes or replaces old media, and cannot certify visual quality
 from __future__ import annotations
 
 import argparse
+from fractions import Fraction
 import ast
 from datetime import datetime, timezone
 import importlib.util
@@ -23,19 +24,19 @@ import uuid
 import audit_scene
 
 
-def run_command(command, log, *, cwd=None, env=None):
+def run_command(command, log, *, cwd=None, env=None, timeout=900):
     try:
         completed = subprocess.run(command, cwd=cwd, env=env, capture_output=True,
-                                   encoding="utf-8", errors="replace", check=False)
+                                   encoding="utf-8", errors="replace", check=False, timeout=timeout)
         log.write_text(completed.stdout + "\n" + completed.stderr, encoding="utf-8")
         return {"status": "pass" if completed.returncode == 0 else "fail",
                 "exit_code": completed.returncode, "command": command, "log": str(log)}
-    except OSError as exc:
+    except (OSError, subprocess.TimeoutExpired) as exc:
         log.write_text(str(exc), encoding="utf-8")
         return {"status": "blocked", "command": command, "log": str(log), "reason": str(exc)}
 
 
-def probe_video(path, log, width, height):
+def probe_video(path, log, width, height, fps=None):
     result = run_command(["ffprobe", "-v", "error", "-show_entries",
                           "stream=codec_type,width,height,r_frame_rate", "-show_entries",
                           "format=duration", "-of", "json", str(path)], log)
@@ -50,10 +51,12 @@ def probe_video(path, log, width, height):
             raise ValueError("requires one video stream and positive finite duration")
         if (videos[0].get("width"), videos[0].get("height")) != (width, height):
             raise ValueError(f"actual dimensions: {videos[0].get('width')}x{videos[0].get('height')}, expected {width}x{height}")
+        if fps is not None and abs(float(Fraction(videos[0].get("r_frame_rate", "0/1"))) - fps) >= 0.1:
+            raise ValueError("unexpected frame rate")
         result.update({"video": str(path), "duration_s": duration,
                        "resolution": [width, height], "frame_rate": videos[0].get("r_frame_rate"),
                        "audio_streams": sum(s.get("codec_type") == "audio" for s in streams)})
-    except (OSError, ValueError, TypeError, KeyError) as exc:
+    except (OSError, ValueError, TypeError, KeyError, ZeroDivisionError) as exc:
         result.update({"status": "fail", "reason": str(exc)})
     return result
 
@@ -77,7 +80,7 @@ def main(argv=None):
     parser.add_argument("scene_class")
     parser.add_argument("--math-test", type=Path)
     parser.add_argument("--render", action="store_true")
-    parser.add_argument("--preview", action="store_true")
+    parser.add_argument("--preview", action="store_true", help="render preview only; no final output")
     parser.add_argument("--out-dir", type=Path, default=Path("skill-runs"))
     args = parser.parse_args(argv)
     if not re.fullmatch(r"[A-Za-z_]\w*", args.scene_class, flags=re.ASCII) or args.preview and not args.render:
@@ -132,19 +135,20 @@ def main(argv=None):
         checks["frame_review"] = {"status": "not_run", "reason": "human review required"}
         checks["audio_review"] = {"status": "not_run", "reason": "human review required"}
         return finish()
-    if importlib.util.find_spec("manim") is None or shutil.which("ffprobe") is None:
-        checks["manim_render"] = {"status": "blocked", "reason": "manim or ffprobe unavailable in current environment"}
+    if importlib.util.find_spec("manim") is None or shutil.which("ffprobe") is None or shutil.which("ffmpeg") is None:
+        checks["manim_render"] = {"status": "blocked", "reason": "manim, ffprobe or ffmpeg unavailable in current environment"}
         return finish()
     media = run_dir / "media"
     media.mkdir()
     checkpoint_file = run_dir / "scene_checkpoints.jsonl"
     env = dict(os.environ, MANIM_PROBE_REPORT=str(checkpoint_file))
     env["PYTHONPATH"] = str(Path(__file__).resolve().parent) + os.pathsep + env.get("PYTHONPATH", "")
-    stages = ([("preview", 270, 480, 15)] if args.preview else []) + [("final", 1080, 1920, 30)]
+    stages = [("preview", 270, 480, 15)] if args.preview else [("final", 1080, 1920, 30)]
     for stage, width, height, fps in stages:
         output_name = f"skill_{stage}_{uuid.uuid4().hex}"
         command = [sys.executable, "-m", "manim", "render", "-r", f"{width},{height}",
-                   "--fps", str(fps), "--media_dir", str(media), "-o", output_name,
+                   "--fps", str(fps), "--media_dir", str(media), "--renderer", "cairo",
+                   "--format", "mp4", "--disable_caching", "--seed", "42", "-o", output_name,
                    str(lesson), args.scene_class]
         checks[f"{stage}_render"] = run_command(command, run_dir / f"{stage}_render.log", env=env)
         if checks[f"{stage}_render"]["status"] != "pass":
@@ -153,10 +157,17 @@ def main(argv=None):
         if len(videos) != 1:
             checks[f"{stage}_ffprobe"] = {"status": "fail", "reason": "expected exactly one newly named MP4"}
             return finish()
-        checks[f"{stage}_ffprobe"] = probe_video(videos[0], run_dir / f"{stage}_ffprobe.log", width, height)
+        checks[f"{stage}_ffprobe"] = probe_video(videos[0], run_dir / f"{stage}_ffprobe.log", width, height, fps)
         if checks[f"{stage}_ffprobe"]["status"] != "pass":
             return finish()
-    checks["manim_render"] = {"status": "pass", "video": checks["final_ffprobe"]["video"]}
+        decode = run_command(["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-i", str(videos[0]),
+                              "-map", "0:v:0", "-map", "0:a?", "-f", "null", "-"],
+                             run_dir / f"{stage}_decode.log")
+        checks[f"{stage}_decode"] = decode
+        if decode["status"] != "pass":
+            return finish()
+    checks["manim_render"] = {"status": "pass", "video": checks[f"{stages[-1][0]}_ffprobe"]["video"],
+                              "profile": stages[-1][0]}
     checks["runtime_checkpoints"] = inspect_checkpoints(checkpoint_file)
     checks["frame_review"] = {"status": "not_run", "reason": "visually inspect initial, middle, extremal and ending frames"}
     checks["audio_review"] = {"status": "not_run", "reason": "listen to original narration and any mixed audio"}

@@ -29,3 +29,7 @@ python -m scripts.video.cli verify --topic JUN-G07-S1-C09-001
 - 构建身份升级到 v2：加入运行器 SHA、工具二进制与版本、Python 包版本清单和字体清单；旧收据不会被当作 v2 命中。此机制不能覆盖任意外部导入、系统库或未声明资产，生产需固定镜像。
 - Manim 真实运行后检查实际 ffprobe、完整 FFmpeg 解码、Skill AST 与 checkpoint 证据；失败保留日志，缓存复用重新探测媒体。未生成 checkpoint 为 not_run，不是视觉通过。
 - CI 中 `real-manim` 使用锁定的 Manim CE 0.22.1，独立 fixture 验证中文、TeX、updater、ReplacementTransform、关键帧、预览/正式画幅和重复执行。它并非实际课程审核。
+
+### 中断恢复与发布边界
+
+`python -m scripts.video.cli recover ID` 在独占版本锁下处理遗留 `.incomplete-*`：未封存的日志和资产归档，完整收据经哈希校验后重新提升，不重复渲染；有冲突时保留现场并返回 blocked。SIGTERM 走中断路径，Manim 子进程持有版本锁并在正常超时/中断时终止进程组。SIGKILL/系统断电后的外部孤儿进程仍应由操作者确认，不把目录隔离称为沙箱。publication 仅校验、不会自动发布；手工写 published 而没有完整成片、权利与绑定证据的状态会被拒绝。`status` 中 reusable 是静态材料/收据匹配候选，只有 `render` 会再验证实时运行环境并实际跳过。独立 Skill 的 `production_check.py --render --preview` 现在只进行低清预览，不自动生成正式成片；每个渲染均有完整解码检查。
