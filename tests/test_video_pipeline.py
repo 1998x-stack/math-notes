@@ -121,6 +121,15 @@ class VideoTest(unittest.TestCase):
             self.assertEqual(vid.read_bytes(), b"tampered")
             with self.assertRaises(core.Blocked):
                 core.verify(self.topic)
+            # Even when new sources make the old build stale, tampered old
+            # evidence must remain a hard block rather than silently pass verify.
+            vid.write_bytes(b"old")
+            folder = core.video_dir(self.topic)
+            (folder / "scene.py").write_text(
+                "class Lesson:\n    pass\n# next version\n", encoding="utf-8")
+            (self.root / first["receipt"]).with_name("render.log").write_bytes(b"bad log")
+            with self.assertRaises(core.Blocked):
+                core.verify(self.topic)
 
     def test_published_edition_is_write_protected(self):
         _, folder = self.draft()
