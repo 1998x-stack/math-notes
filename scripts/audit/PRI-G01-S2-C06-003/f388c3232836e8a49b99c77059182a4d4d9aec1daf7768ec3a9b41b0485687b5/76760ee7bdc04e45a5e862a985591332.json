@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S2-C06-003",
+  "fingerprint": "f388c3232836e8a49b99c77059182a4d4d9aec1daf7768ec3a9b41b0485687b5",
+  "call_id": "76760ee7bdc04e45a5e862a985591332",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f27e734c3e7513541a1181b39a42fab677dcb3c2beb80212e62d62800791f703",
+  "image_sha256": [],
+  "usage": {
+    "input": 49823,
+    "output": 17309,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16286,
+    "totalTokens": 67132
+  },
+  "outcome": "completed",
+  "output_sha256": "84f90bf6d698df0aa729510d4f96fb9c03bed2d1c9b4b93a71843877d8a8a40f",
+  "completed_at": "2026-12-04T04:31:30.034069+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "Both languages state that '完全一样、边对齐、无缝隙，才能拼成新图形' / 'Same shape, matching sides, no gaps' are necessary to compose a new figure. This is false: different shapes can be joined along part of an edge to form a new simple polygon, and congruent pieces can meet partially. Scope the rule to this construction: two congruent isosceles right triangles must have their full longest sides (hypotenuses) coincident, with no gap and no overlap, to make a square; add 'no overlap' to the takeaway."
+      },
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "The exercise asks whether '2 congruent small triangles in a tangram' can make a square and page 5 answers yes, but the prompt does not state or show that the two pieces are the standard tangram isosceles right triangles or that their longest sides must coincide. For arbitrary congruent triangles the answer is not determined (two congruent equilateral triangles cannot form a square). State the isosceles-right/hypotenuse condition explicitly or restrict the wording to the two specific small tangram pieces."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example is text-only. For a Grade 1 spatial-composition lesson, asserting that two congruent isosceles right triangles joined along the longest side make a square does not make the construction or the four right angles observable. Add an exact validated diagram (shared hypotenuse, equal legs, right-angle marks, no gap/overlap) or a concrete tangram manipulation step."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The answer restates the conclusion ('2 triangles make 1 square') and lists square properties but does not derive them from the shared hypotenuse. Show that the four triangle legs become four equal sides and that at each acute vertex 45°+45°=90°, while the two original right angles remain 90°, or provide a diagram. Tie this explicitly to the two small tangram triangles."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The cover takeaway '一样、对齐、无缝隙' / 'Same, match, no gaps' omits the necessary no-overlap condition, and the page-2 takeaway has the same omission even though its block mentions '没有缝或重叠' / 'no gap, no overlap'. Make the condition list consistent across cover, explanation, and summary."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Pedagogical register is not equivalent across languages. Chinese uses the child-friendly '完全一样' while English uses 'congruent' in the goal and summary, and both versions use 'isosceles right triangles' without a visual definition for Grade 1. Use child-friendly English such as 'same size and shape' and, if the term is needed, 'two identical triangles with two equal sides and a right angle', with a diagram; keep the mathematical conditions identical in both languages."
+      }
+    ],
+    "evidence": [
+      "Page 3 coordinate check: A(0,1), B(-1,0), C(1,0) and D(0,-1) give congruent isosceles right triangles ABC and BCD sharing hypotenuse BC; the union A-B-D-C has four sides of length sqrt(2) and four 90° angles, so the square result is true under the stated hypotenuse-sharing/no-overlap conditions.",
+      "Page 2 counterexample: a square and a triangle can be joined along part of one side to form a new simple polygon, so congruence and full-edge alignment are not necessary for '拼成新图形'.",
+      "Page 4: In a standard tangram the two small triangles are isosceles right, so the answer is yes only when that standard-piece fact and hypotenuse sharing are supplied; two congruent equilateral triangles, for example, cannot form a square.",
+      "Page 5: The listed square properties are true for the constructed square (legs equal; 45°+45°=90° at the acute vertices), but the text does not show this derivation.",
+      "Translation check: page 2/6 Chinese '完全一样' vs English 'congruent'; page 4/5 both fail to state the isosceles-right/hypotenuse condition explicitly."
+    ]
+  }
+}
