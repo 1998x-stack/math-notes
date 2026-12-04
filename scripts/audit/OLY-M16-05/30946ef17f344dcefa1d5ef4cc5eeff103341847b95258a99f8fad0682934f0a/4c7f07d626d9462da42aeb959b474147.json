@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M16-05",
+  "fingerprint": "30946ef17f344dcefa1d5ef4cc5eeff103341847b95258a99f8fad0682934f0a",
+  "call_id": "4c7f07d626d9462da42aeb959b474147",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "cc5f538292ba87e50488dc7a55a386c8a0dfdc8e3eff4b558a81c17de02eeb2e",
+  "image_sha256": [],
+  "usage": {
+    "input": 50599,
+    "output": 11006,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10477,
+    "totalTokens": 61605
+  },
+  "outcome": "completed",
+  "output_sha256": "7e0afc324d1655991abe559fec001101b0efda13f9075d906cb2e257b6c9003f",
+  "completed_at": "2026-12-04T16:32:41.856179+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both decks define F and c only as 'nonnegative costs in yuan' and never explicitly define C(q) as total cost or q as number of items. In C(q)=F+cq, c must be yuan per item; the current unit wording is dimensionally wrong and conflicts with the page's own 'state units' takeaway. Correction: define C(q) as total cost, q as the nonnegative integer number of items, F as fixed cost in yuan, and c as cost per item in yuan/item."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English lead 'Choose variables, then write the conditions' omits the Chinese lead's explicit '写成等式或不等式' (write as equations or inequalities), weakening the modelling instruction. Correct the English to: 'Choose variables first, then write the conditions as equations or inequalities.'"
+      }
+    ],
+    "evidence": [
+      "Page 3 independently checked: 20+3q≤50 ⇒ 3q≤30 ⇒ q≤10. q=10 gives 20+3(10)=50, so it is feasible; q=11 gives 53>50. The stated maximum 10 is correct.",
+      "Pages 4-5 independently checked: 18+4q≤46 ⇒ 4q≤28 ⇒ q≤7. q=7 gives 18+4(7)=46, q=8 gives 50>46. The answer 7 is correct, and question_id/answer_to 'budget-46' are matched with no answer leakage on the practice page.",
+      "Page 2 issue confirmed in both languages: zh says 'F、c 为非负费用（元）'; en says 'F and c are nonnegative costs in yuan.' Neither states c is per item or that C(q) is total cost, so the unit of c q is not mathematically defined.",
+      "Page 2 translation comparison: zh lead says '把条件写成等式或不等式'; en lead says only 'write the conditions,' omitting the equation/inequality requirement. The mathematical sequence and worked examples are otherwise equivalent across languages.",
+      "Page 1, 3, 4, 5, 6: no additional arithmetic, endpoint, equality, figure, or source-provenance defects found; the deck does not claim a real exam source."
+    ]
+  }
+}
