@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S1-C04-003",
+  "fingerprint": "399d95bcee4697321ad5c328e51704ce6fc49f54d762016b6225144e9bc5c76e",
+  "call_id": "1c4dc51015fb4449b5e61f8cd6e06e25",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b018c2ea37da93497802d27ce8eef6cb9febb4e6b816bcac189811a42c6586a5",
+  "image_sha256": [],
+  "usage": {
+    "input": 51190,
+    "output": 23347,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 22671,
+    "totalTokens": 74537
+  },
+  "outcome": "completed",
+  "output_sha256": "65acdd848bd7561687c1c2a5c31e4283cbdf7405347dec82a6dafb6c55216517",
+  "completed_at": "2026-12-04T12:50:37.140165+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Cover promises a balance visual ('等式像天平', '用天平看懂...', cue '先看平衡'), but no figure, figure_spec or figure_scene exists on any card. For primary this leaves the key concrete representation unfulfilled. Add an exact balance diagram with numbers (e.g. 5=5, add 3 to both sides) or revise the cover/lead/cue to a text-only claim."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The first content card uses formal a,b,c and implication before any concrete or pictorial example; primary guidance requires concrete -> pictorial -> abstract. Precede the general property with a balance/number example (e.g. 5=5; add 3 to both sides) and then generalise."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Chinese cover title/lead '等式像天平' / '用天平看懂等式两边要同时变' are not equivalent to English 'Balance and Equality' / 'Balance keeps both sides equal.' The English loses the simile and the key idea that both sides must change together. Use 'An equation is like a balance' and 'Use the balance to see that both sides must change together.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Card 3 correctly gives a=b => ac=bc for all c, but the goal and lead only state the divisor nonzero condition. For equivalent equation solving the multiplier must also be nonzero; the takeaway only hints at this. Explicitly state 'for an equivalent step, multiply/divide both sides by the same nonzero number' and explain that multiplying by 0 loses information."
+      }
+    ],
+    "evidence": [
+      "Page 2: a=b => a+c=b+c is valid; subtracting the same c is the inverse step and preserves equality.",
+      "Page 3: a=b => a*c=b*c is valid for all real c; the division formula a/c=b/c correctly requires c != 0.",
+      "Page 4: x+3=8; subtract 3 from both sides gives x=5; 5+3=8, so the check passes.",
+      "Pages 5-6: x-4=6; add 4 to both sides gives x=10; 10-4=6, so the check passes; question_id eq-sub-1 matches answer_to.",
+      "The JSON contains no figure, figure_spec or figure_scene on pages 1-6; the cover's balance promise is text-only in both languages.",
+      "Page 1 Chinese lead says both sides must change together; English lead says balance keeps both sides equal, which is a different pedagogical statement."
+    ]
+  }
+}
