@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S2-C02-002",
+  "fingerprint": "481d4a29c489e8caf65d65b1d8df58d77fbe638ed7366b635f7ddd55833ed3a7",
+  "call_id": "f6f72ef6056147f7b0c0f81d345df13e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "448cb7dec9b706d5f289c0c711c9595f4e1d1fc8afc306422bdf4a2935d95e7b",
+  "image_sha256": [],
+  "usage": {
+    "input": 50464,
+    "output": 12004,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11473,
+    "totalTokens": 62468
+  },
+  "outcome": "completed",
+  "output_sha256": "6e4d7477d3ee68554a963ab547c833165525b729ded91f072e8c6b3828d65fbd",
+  "completed_at": "2026-12-04T13:12:24.599220+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English practice says “Draw a line, mark the three numbers” while the Chinese says “画数轴” (draw a number line). This drops the required origin, positive direction and unit-length structure, so the two editions are not pedagogically equivalent. Change the English to “Draw a number line, mark the three numbers, then write them from least to greatest.”"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example has no number-line figure and only asserts that −5 and −2 lie left of 0. It does not show that −5 is farther left than −2, so the key negative-ordering reasoning behind −5<−2<0<3<5 is not modelled. Add an exact number line with ticks and points for −5, −2, 0, 3, 5, and explicitly note that −5 is farther left than −2."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The answer checks only the inequality order; it does not show the number line the practice asked students to draw. Feedback for the drawing/marking objective is therefore incomplete. Add a correct number line with −3, 0 and 4 marked, and state their positions."
+      }
+    ],
+    "evidence": [
+      "Page 2 correctly states the three number-line elements: 0 as origin, arrow right as positive direction, and equal intervals as unit length.",
+      "Page 3 example both languages: −5 < −2 < 0 < 3 < 5 is mathematically correct; re-solving confirms the negative numbers increase moving right.",
+      "Page 4 practice set {4, −3, 0} has correct ascending order −3 < 0 < 4, consistent with page 5.",
+      "Page 5 answer −3 < 0 < 4 is correct: −3 is left of 0 and 0 is left of 4.",
+      "Page 6 correctly states positive numbers are right of 0, negative numbers left of 0, and right is greater, implying positive > 0 > negative.",
+      "Translation comparison is mostly aligned card-by-card, but the page-4 English “line” vs Chinese “数轴” is a substantive instructional mismatch.",
+      "No P0 mathematical error or answer leak found; the practice answer appears only on the following feedback page."
+    ]
+  }
+}
