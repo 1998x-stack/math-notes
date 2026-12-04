@@ -26,8 +26,9 @@ def revise(topic, deck, lang):
     elif topic == IDS[2]:
         c[6].pop("figure_scene")
         c[6]["layout"] = "concept"
-        c[6]["formula"] = engine.dots("●●●●●　●●●●","●●●●●　●●●●")
-        c[7]["lead"] = "左边10个，右边8个，合起来是18个。" if zh else "10 on the left, 8 on the right: 18 altogether."
+        # Four short rows: left group 10 above, right group 8 below; no total on practice.
+        c[6]["formula"] = engine.dots("●●●●●","●●●●●","","●●●●","●●●●")
+        c[7]["lead"] = "上面10个，下面8个，合起来是18个。" if zh else "10 above, 8 below: 18 altogether."
     else:
         raise ValueError(topic)
     return d
