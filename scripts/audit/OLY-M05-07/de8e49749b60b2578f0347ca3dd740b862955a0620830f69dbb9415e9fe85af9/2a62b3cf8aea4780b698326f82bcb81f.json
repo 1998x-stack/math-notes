@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M05-07",
+  "fingerprint": "de8e49749b60b2578f0347ca3dd740b862955a0620830f69dbb9415e9fe85af9",
+  "call_id": "2a62b3cf8aea4780b698326f82bcb81f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "20a751faa7f448368eb4419d1175ea603c2f92dcaa2e89e8c7ab323f8dc5e73e",
+  "image_sha256": [],
+  "usage": {
+    "input": 50418,
+    "output": 13275,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12878,
+    "totalTokens": 63693
+  },
+  "outcome": "completed",
+  "output_sha256": "4b7fd6b2795223ff751733a10a69683d9989f87b52386e7e87da6540ab3c7969",
+  "completed_at": "2026-12-04T14:56:40.076281+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Cover takeaway states the prohibition unconditionally in both languages: '合并两组，不能直接平均两个平均数' / 'Combining groups: do not average the two averages directly.' This is false when the two groups have equal size. Correct it to condition on different group sizes, or say to use the weighted average by total people; equal-size groups are the special case where averaging the two averages is valid."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover lead omits the Chinese clause '合并时看人数' ('when combining groups, check the group sizes'). Add that condition to the English lead so the bilingual hook is mathematically and pedagogically equivalent."
+      }
+    ],
+    "evidence": [
+      "Page 2: 12 ÷ 3 = 4, matching the stated average.",
+      "Page 3: (2×80 + 3×90)/(2+3) = 430/5 = 86, correct.",
+      "Pages 4–5: (3×8 + 2×13)/(3+2) = 50/5 = 10; the practice answer is correct and immediately follows the question.",
+      "Equal-size counterexample to page 1: averages 8 and 13 for two groups of 3 give (3×8+3×13)/6 = 63/6 = 10.5, which equals (8+13)/2 = 10.5.",
+      "Both decks have the same six-page sequence; the worked examples, conditions, and answers otherwise agree, and no figures are used.",
+      "The decks present original examples and do not claim official competition or exam provenance; scope matches weighted averages for groups of people."
+    ]
+  }
+}
