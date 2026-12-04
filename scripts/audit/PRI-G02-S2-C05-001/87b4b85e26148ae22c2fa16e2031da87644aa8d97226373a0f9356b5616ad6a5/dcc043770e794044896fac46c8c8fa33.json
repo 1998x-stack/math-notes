@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S2-C05-001",
+  "fingerprint": "87b4b85e26148ae22c2fa16e2031da87644aa8d97226373a0f9356b5616ad6a5",
+  "call_id": "dcc043770e794044896fac46c8c8fa33",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "732b0f0c4df36c8be531fdab2d0927edd44cd99eccbcbb70b7ee8be8bb3845aa",
+  "image_sha256": [],
+  "usage": {
+    "input": 50440,
+    "output": 30433,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 29718,
+    "totalTokens": 80873
+  },
+  "outcome": "completed",
+  "output_sha256": "27ef52a03fb18329318592f32fe58a75522fcdaa3d050c8491dc3bcf71dde1fd",
+  "completed_at": "2026-12-04T06:18:10.507249+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English deck series is 'Primary Grade Two · Measurement' while the Chinese series is '小学二年级 · 质量' and the English eyebrow is 'Grade Two · Mass'. This changes/broadens the topic and is not translation-equivalent. Use 'Primary Grade Two · Mass' (or an explicit 'Mass Measurement' wording) consistently."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English block 'Kilogram is written kg.' is ungrammatical and does not faithfully render '千克记作 kg。'. Change to 'The kilogram is written as kg.' (or 'A kilogram is written as kg.')."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English takeaway 'Kilograms measure mass.' shifts the Chinese definition '千克用来表示质量。' A unit represents/expresses mass; it does not itself measure. Change to 'Kilograms are used to measure mass' or 'A kilogram is a unit of mass.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English formula renders as '1kilogram=1kg' without the standard space between the number and the unit word, unlike the summary text '1 kilogram = 1 kg'. Add spacing so it reads '1 kilogram = 1 kg'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English title 'Practice: 8 apples' omits 'Independent' from '独立练习：8个苹果'. The student-feed sequence requires independent practice; while the cue 'Try first' helps, the main title should preserve the instruction: 'Independent practice: 8 apples'."
+      }
+    ],
+    "evidence": [
+      "Re-solved page 4: 2 bottles of 500 mL water ≈ 1 kg; 4 bottles = 2 groups of 2 bottles, so 2 × 1 kg = 2 kg. Page 6 answer 'about 2 kg' is correct under the stated approximation.",
+      "Re-solved page 5/6: 4 apples ≈ 1 kg; 8 apples = 2 groups of 4 apples, so 2 × 1 kg = 2 kg. The practice answer is correctly placed on the next card and gives 'about 2 kg'.",
+      "Page 2 unit identity 1 kilogram = 1 kg is correct; no domain/endpoint/counterexample issue applies to these finite estimation examples.",
+      "Translation check: Chinese series '小学二年级 · 质量' vs English series 'Primary Grade Two · Measurement'; English eyebrow 'Grade Two · Mass' confirms the English series is inconsistent.",
+      "Page 1 translation check: '千克记作 kg。' vs 'Kilogram is written kg.'; English requires an article and 'as'.",
+      "Page 1 definition check: '千克用来表示质量。' vs 'Kilograms measure mass.'; the English wording changes the definition.",
+      "Page 2 formula check: English MathML is <mn>1</mn><mtext>kilogram</mtext>... with no spacing; summary text correctly uses '1 kilogram = 1 kg'.",
+      "Page 5 translation/pedagogy check: Chinese title explicitly says '独立练习'; English title says only 'Practice'."
+    ]
+  }
+}
