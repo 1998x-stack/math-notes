@@ -1,13 +1,14 @@
-# Editorial recovery: PRI-G01-S2-C03-003
+# Editorial revision: PRI-G01-S2-C03-003
 
-Source: https://github.com/1998x-stack/manim_math/blob/313f1c0b2265640651795ec4ea65b91886c6ffb3/files/grade1.json (row 25). Original teaching examples authored for this recovery.
-
-At h:30, minute angle 180 and hour angle 30(h mod 12)+15. 3:30 between 3,4; 8:30 between 8,9; practice 11:30 between 11,12. No nearest-number shortcut.
+Original 3:30 PNG shows correct halfway hour hand. Clarify halfway position on 8:30 example and retain 11:30 practice.
 
 Edition: zh-CN/wechat
-- Content SHA-256: 889544a3b097de92084e8f26b621e9247a921759f1e239c82d39ab0ceb7187f5
-- HTML SHA-256: d11dfa140d729bb0cde9292f89cc74aea2d113697c9ade5f33c37aa1fdd09a0c
-- PNG manifest SHA-256: da3b86f40dc86551807e80be84da1da30ac8a8db9edcf292b8a84df7d8d4ab6b
-- Schema, communication, deterministic export and manifest: PASS.
-- Independent Pi math review: NOT_RUN. Human visual review: NOT_RUN.
-- Both publication reviews remain pending. Local queue and seals were not changed.
+
+- Content SHA-256: 485335383c3b358570045d877f7c43acf0563707db81ec6d0508855803635b04
+- HTML SHA-256: 8898df3d27081c2b1544f169215a94094d7db5deca5672f9a82327dd6eaee068
+- PNG manifest SHA-256: 0fb48f36ddccddeafcffbf50a83ed292519fbe8d748fb9d45e079bfdc8d46068
+- Prior review SHA-256: ccebbfab0d337a8eddeba6e6400774b43e59cf9e49061790c602f3e63de70696 (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.
