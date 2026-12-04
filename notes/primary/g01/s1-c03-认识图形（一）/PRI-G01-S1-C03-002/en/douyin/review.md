@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G01-S1-C03-002
 
-Cube: distinguish six congruent square faces from three visible projected faces; net shows six.
+Original card 03 shows a valid six-square net but refers to unfolding a Rubik's cube; use a paper cube instead.
 
 Edition: en/douyin
 
-- Content SHA-256: 0434c3f637193526e6aea01c732daf16591fe0c8b0c25f29fa13863ace339ea8
-- HTML SHA-256: 6abdd4144bdfd56b8486aaa37e49b16446d40d24752ec5d4520cb7fa5bbddb99
-- PNG manifest SHA-256: a8be5621c18e9964b9479ea5be7be6a2ba9f9dd3554872c69aac19ea0de6e727
-- Prior review SHA-256: f275744a88e58b9864e53540c1f809efa4900af744ce873d54a830db7ec3d50d (historical only; available in Git)
+- Content SHA-256: f3acbb1564cbc4e33e2fe1e7ed22052799c5a9bad33cb855164c2bc0430fbaa9
+- HTML SHA-256: 7675088a66223e3a373a1aa56715be79622cc64b619800f1444921ae17cde8a9
+- PNG manifest SHA-256: bf24a1b51ce3554667d7939c536905669dfbf63ddd47c6aac512abcaeefc8e81
+- Prior review SHA-256: 645d1e7864c29ae030e4bfef5d625fa6eb0dbf859e16572ded0c16ba8fe91e2c (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.

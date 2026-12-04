@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G01-S1-C03-002
 
-Cube: distinguish six congruent square faces from three visible projected faces; net shows six.
+Original card 03 shows a valid six-square net but refers to unfolding a Rubik's cube; use a paper cube instead.
 
 Edition: en/xiaohongshu
 
-- Content SHA-256: 8a5edcdfcff6ee8859c1035648a1151180003be4a03e368af0aa0c94c359c33d
-- HTML SHA-256: d76c1dda43ebceb9f2403fd73181fbf9a853fb72e1b8b5b20cc09d0403bf72a9
-- PNG manifest SHA-256: 071258d069b51ded258b8854270daf16f94a539516c031b96c95d9ff78ef6d87
-- Prior review SHA-256: af36b6d4a2c8b0ea5c4c08f733a62f6592305f113b476a1d26842f09df3fd263 (historical only; available in Git)
+- Content SHA-256: bb261e25f7d5cdb9be70c5978a9ba47c166e4e352d1b00ba393aa06c6fb28af6
+- HTML SHA-256: a9903f76836b1d136db2fd63eb2c0240b3c9972c9d1bc00b679cba7b3c9b4db8
+- PNG manifest SHA-256: 652a0cd54c21e1fe1e1ea0a4a0fa76d9db0a53d1200d2174201a9bf4d643a7e7
+- Prior review SHA-256: bec21f813ff9f2e56bd76600da498daeeb15566f668d38b14352244298a59bf1 (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
