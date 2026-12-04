@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C06-001",
+  "fingerprint": "adbad316155a6cbd0c122a1b223afa7c2b4ab7737432f5c0eded4d79f83b7bc8",
+  "call_id": "f844bd925a27427d83a7ca1ee86d72f6",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a0b91fc8dafcdba7a8a2bde9097b82aea15b07a39ee47911c52cac4aa08cf39a",
+  "image_sha256": [],
+  "usage": {
+    "input": 51900,
+    "output": 27783,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 27023,
+    "totalTokens": 79683
+  },
+  "outcome": "completed",
+  "output_sha256": "a85466efd75bdeb43bb3b1be41fbd5388c8cf325ae3b8f39e36efa176d687883",
+  "completed_at": "2026-12-04T12:10:04.419072+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The grouped-bar figure is built from histogram objects on a numeric x-axis (0–8), with no category labels or proper in-figure legend. The only key is the floating B/G points at (0.8, 9.2) and (1.8, 9.2); G sits over the first/accent bar (x = 1–2), and the bars themselves are distinguished only by colour. Use a validated categorical grouped-bar figure with Reading/Art category labels, a clear B = boys / G = girls legend outside the plot, and direct or pattern labels; apply the same fix on page 5."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English lead 'B boys, G girls; Reading left, Art right.' is ambiguous and ungrammatical. Use 'B = boys; G = girls. Reading is on the left, Art on the right.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The scale statement '图中1格=1人' / 'Here 1 step = 1 person' is not tied to a visible grid or axis unit; page 3 has no figure. Replace it with 'one unit on the vertical axis represents 1 person' and show or read that unit on the chart."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The English practice title 'In Sports: boys minus girls?' is a fragment and is not equivalent to '体育组男生比女生多几人？'. Use 'In Sports, how many more boys than girls?' and repeat the B = boys / G = girls key on this independent practice page."
+      }
+    ],
+    "evidence": [
+      "Page 4: re-solved Reading 8 − 6 = 2 boys more; Art 7 − 5 = 2 girls more; both correct.",
+      "Pages 5–6: Sports B = 9, G = 4; Music B = 3, G = 8; requested Sports difference 9 − 4 = 5; page 6 formula and answer match; 5 is not printed on the practice page.",
+      "Page 2: scene bars are RB = 8 accent, RG = 6 secondary, AB = 5 accent, AG = 7 secondary; no x-axis category labels; B/G points at (0.8, 9.2) and (1.8, 9.2).",
+      "Page 3: 3 × 2 = 6 is arithmetically correct, but no figure or grid is present on that page to define '格/step'.",
+      "Translation check: all numbers, MathML, page order and figure parameters match between zh-CN and en; the defects above are wording and legend issues.",
+      "Source scope: grade 4 grouped bar charts, primary student-feed, 7 cards; no invented exam-board provenance found.",
+      "Figure checks use the supplied figure_scene coordinates; no PNG or browser rendering was supplied, so pixel-level label overlap is not claimed as checked."
+    ]
+  }
+}
