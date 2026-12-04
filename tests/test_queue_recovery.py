@@ -103,3 +103,29 @@ class RecoveryTests(unittest.TestCase):
                 ops.resume_exhausted(self.db,self.row(),self.current,self.cfg,path)
         self.assertEqual(self.row()["status"],"BLOCKED")
         self.assertEqual(core.read(self.work/"checkpoint.json"),self.before)
+
+    def test_crash_after_checkpoint_before_queue_update_replays(self):
+        from scripts import recovery_journal as journal
+        original=journal.atomic_json
+        def interrupt(path,value):
+            original(path,value)
+            if Path(path)==self.work/"checkpoint.json":
+                raise RuntimeError("injected interruption after checkpoint write")
+        with patch("scripts.recovery_journal.atomic_json",side_effect=interrupt):
+            with self.assertRaises(RuntimeError):
+                ops.resume_exhausted(self.db,self.row(),self.old,self.cfg)
+        self.assertEqual(self.row()["status"],"BLOCKED")
+        self.assertEqual(core.read(self.work/"checkpoint.json")["round"],0)
+        got=ops.resume_exhausted(self.db,self.row(),self.old,self.cfg)
+        self.assertEqual(got["status"],"PENDING")
+        self.assertEqual(self.row()["status"],"PENDING")
+        self.assertIsNone(journal.pending(self.root/"state",self.key))
+
+    def test_exhausted_sync_preserves_checkpoint(self):
+        from scripts import sync
+        with patch("scripts.sync.STATE",self.root/"state"), patch("scripts.sync.guard_dest",side_effect=lambda ep:Path(ep["dest"])):
+            report=sync.reconcile(self.db,[self.current],refresh=True)
+        self.assertEqual(self.row()["status"],"BLOCKED")
+        self.assertEqual(self.row()["fingerprint"],self.old["fingerprint"])
+        self.assertEqual(core.read(self.work/"checkpoint.json"),self.before)
+        self.assertEqual(len(report["blocked"]),1)

@@ -12,6 +12,7 @@ from .core import (STATE, ROOT, Blocked, atomic_json, canonical, digest, edition
 from .bundle import derive, validate_bundle
 from .workflow import check_assets, check_platform_bodies, validate_deck
 from .sync import _seal_matches
+from . import recovery_journal, checkpoint_migration
 
 
 def _packet_identity(packet):
@@ -32,8 +33,7 @@ def _row_packet(row, current):
         raise Blocked("queue packet mismatch")
     # Only runner/Skill fingerprint drift is eligible for this explicit migration.
     # Source, routing, runtime, prerequisite and destination changes need separate review.
-    fields=lambda p:{k:v for k,v in p.items() if k not in ("skill_hash","fingerprint")}
-    if fields(old)!=fields(current):
+    if not checkpoint_migration.compatible(old,current):
         raise Blocked("source, routing, runtime or destinations changed; inspect before recovery")
     return old
 
@@ -70,6 +70,10 @@ def resume_exhausted(conn,row,current,c,candidate_path=None):
     New fingerprint never imports review/render caches or runtime identity.
     """
     key,fp=_packet_identity(current)
+    pending=recovery_journal.pending(STATE,key)
+    if pending is not None:
+        if pending["packet"]!=current: raise Blocked("pending recovery uses another packet")
+        return recovery_journal.apply(conn,STATE,pending)
     if row["status"]!="BLOCKED" or "repair budget exhausted" not in (row["error"] or ""):
         raise Blocked("only repair-budget BLOCKED jobs qualify")
     old=_row_packet(row,current)
@@ -85,8 +89,10 @@ def resume_exhausted(conn,row,current,c,candidate_path=None):
             or before["round"]<=c["repair_rounds"] or before.get("candidate") is not None):
         raise Blocked("checkpoint does not show an exhausted repair budget")
     previous=before.get("previous")
-    if not isinstance(previous,dict) or set(previous)!={"zh-CN","en"}:
-        raise Blocked("no recoverable bilingual draft; inspect or explicitly restart")
+    if previous is None and candidate_path is None:
+        raise Blocked("no recoverable bilingual draft; provide --candidate or explicitly restart")
+    if previous is not None and (not isinstance(previous,dict) or set(previous)!={"zh-CN","en"}):
+        raise Blocked("invalid previous bilingual draft")
     feedback=before.get("feedback")
     if not isinstance(feedback,dict):
         raise Blocked("missing repair feedback")
@@ -94,7 +100,7 @@ def resume_exhausted(conn,row,current,c,candidate_path=None):
     if candidate_path is not None:
         candidate=read(candidate_path)
         validate_bundle(candidate,current)
-    state={"round":0,"candidate":candidate,"previous":previous,"feedback":feedback}
+    state=checkpoint_migration.checkpoint_state(before,renew=True,candidate=candidate)
     # Do not overwrite any existing new-fingerprint work, except an exact checkpoint
     # left by an interrupted identical recovery before the database transition.
     if target!=source and target.exists():
@@ -103,17 +109,9 @@ def resume_exhausted(conn,row,current,c,candidate_path=None):
                 or read(target/"checkpoint.json")!=state):
             raise Blocked("new fingerprint work already exists; inspect first")
     saved=_archive_snapshot(row,before,"explicit repair budget renewal; original work retained")
-    atomic_json(target/"checkpoint.json",state)
-    with conn:
-        cur=conn.execute("UPDATE jobs SET packet=?,fingerprint=?,status='PENDING',attempts=0,error=NULL,updated=? "
-                         "WHERE key=? AND fingerprint=? AND status='BLOCKED'",
-                         (canonical(current),fp,time.time(),key,row["fingerprint"]))
-        if cur.rowcount!=1:
-            raise Blocked("queue changed during recovery")
-    return {"ok":True,"topic_id":key,"status":"PENDING","old_round":before["round"],
-            "new_round":0,"old_fingerprint":row["fingerprint"],"fingerprint":fp,
-            "archive":str(saved),"candidate_supplied":candidate is not None,
-            "review":"NOT_RUN: normal workflow must validate, review and render"}
+    target_before=read(target/"checkpoint.json") if (target/"checkpoint.json").exists() else None
+    return recovery_journal.begin(conn,STATE,row,current,state,target_before,saved,before["round"])
+
 
 
 def inspect_existing(packet,c):

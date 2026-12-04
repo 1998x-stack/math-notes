@@ -5,6 +5,8 @@ from pathlib import Path
 from .core import (STATE, Blocked, atomic_json, canonical, edition_packets, guard_dest,
                    inventory, read)
 
+from .checkpoint_migration import preserve_on_sync
+
 DONE={"VERIFIED","MANUAL_REVIEW","VISUAL_SKIPPED","REUSED"}
 
 def _slots(packet,missing_ok=False):
@@ -99,6 +101,9 @@ def reconcile(conn,packets,refresh=False):
                 _flag_source_changed(report,key,old,packet)
                 continue
             if row["fingerprint"]!=packet["fingerprint"]:
+                if preserve_on_sync(row):
+                    report["blocked"].append({"key":key,"reason":"exhausted checkpoint preserved; explicit retry --repair required"})
+                    continue
                 if not refresh:
                     # Never silently mix changed task inputs with an old checkpoint.
                     changed_without_refresh.append(key)

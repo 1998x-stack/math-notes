@@ -10,6 +10,7 @@ from .sync import reconcile
 from .workflow import execute
 from .git_journal import Journal
 from .recovery_ops import resume_exhausted, inspect_existing, recover_known_seal
+from . import recovery_journal
 
 @contextlib.contextmanager
 def controller_lock():
@@ -169,6 +170,7 @@ def main(argv=None):
             with contextlib.closing(db.connect()) as conn:
                 # Every run path verifies completed seals and protects unknown assets.
                 # Only --sync may refresh genuinely changed unpromoted fingerprints.
+                recovery_journal.replay_all(conn,STATE)
                 sync_report=reconcile(conn,packets,refresh=bool(a.sync))
                 db.recover(conn)
                 reused=sync_report["reused"]; source_changed=sync_report["source_changed"]
@@ -211,6 +213,12 @@ def main(argv=None):
         if a.candidate is not None and not a.repair:
             raise ValueError("--candidate requires --repair")
         with controller_lock(),contextlib.closing(db.connect()) as conn:
+            pending=recovery_journal.pending(STATE,a.key)
+            if pending is not None:
+                if not a.repair: raise Blocked("pending repair transaction; use retry --repair")
+                result=recovery_journal.apply(conn,STATE,pending)
+                print(json.dumps(result,ensure_ascii=False,indent=2))
+                return 0
             row=conn.execute("SELECT * FROM jobs WHERE key=?",(a.key,)).fetchone()
             if not row or row["status"] not in ("FAILED","BLOCKED"): raise ValueError("only FAILED/BLOCKED can be retried")
             if a.repair:
@@ -233,6 +241,7 @@ def main(argv=None):
     if a.cmd=="replan":
         packet=plan(c,a.topic)[0]
         with controller_lock(),contextlib.closing(db.connect()) as conn:
+            if recovery_journal.pending(STATE,a.topic): raise Blocked("pending recovery transaction")
             require_empty(packet)
             row=conn.execute("SELECT * FROM jobs WHERE key=?",(a.topic,)).fetchone()
             if row:
