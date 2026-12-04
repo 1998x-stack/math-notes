@@ -103,3 +103,7 @@ python -m unittest discover -s tests -v
 建议先从 main 创建生产分支：`git switch -c production/math-notes`。请设置 Git user.name/user.email，确保没有已有暂存变更。运行器将本地队列绑定当前分支；运行过程中不要切分支、手工 git add/commit 或编辑成品。每个实际 Pi 调用（初次生成、修复、数学审核、逐页视觉审核、probe，包括失败退出）都先将独立审计 JSON 写入 `scripts/audit/<topic>/<fingerprint>/<call-id>.json` 并立即 commit，再推进流水线。记录角色、模型、thinking、输入/输出摘要、页码、结果和安全 usage；只保存通过结构校验且大小受限的教学 JSON 或审核结果，不提交 raw JSONL、thinking、prompt、凭据或 stderr。校验失败的输出仅保留摘要/状态。缓存命中不重复发起 Pi，也不产生虚假 Agent commit。六版本通过整体 gate 后，另外提交全部实际 JSON/HTML/PNG/审核文件，不包含其它任务或用户文件。所有 commit 均为本地，绝不自动 push。Git 提交使用串行锁、明确路径白名单、独立 durable pending/outbox 和 HEAD/index 内容校验；禁止 git add .、reset、force 或 amend。外部 Git 短暂占用 `index.lock` 时只做有界等待重试，绝不删除锁、reset 或 amend。Git hooks 为确保隔离而在运行器 Git 命令中禁用，已有 Git 签名配置仍生效。若 Git 失败停止继续调用，重跑在相同分支恢复 pending commit；不要手动删除 outbox 或 reset。进程被强制终止在模型返回与持久 outbox 之间的极短窗口时，可能需重新调用该 Agent；不宣称与远程 API 存在原子事务。旧 v2 已完成且未提交的任务不会自动迁移，须人工检查。审计记录会增加仓库大小，逐页审核的 commit 数随卡片数增加。
 
 生产运行期间，root 只应监控本地日志和 SQLite，不要在活跃模型调用中运行 `git status` 或其他会刷新 Git index 的命令。main 新增 topic Schema 校验；doctor 已适配，网站按完整有效成品自动提供下载，编辑审核状态仍为 reviewing。
+
+### 网站 BLOCKED 快照
+
+生产控制器停止后运行 `python -m scripts.export_blocked`，从本地 SQLite 只读导出 BLOCKED ID（不包含原始错误、prompt 或凭据）。检查并提交 `data/production-blocked.json`；main 构建自动更新仪表盘。当前队列未覆盖的既有条目保留；六版本资产通过校验后自动从网站 BLOCKED 列表移除。该快照不是实时队列。
