@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C04-003",
+  "fingerprint": "859f792d4ac4d1c72425b09432afbeea601df9a2c68d7a7649936ea0cda396e5",
+  "call_id": "d1cd33628076441eac7a0a6336cacd82",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "38c83a1084f2b9f6b02955aa58ce6265124825224bfd65d34235019eb5367143",
+  "image_sha256": [],
+  "usage": {
+    "input": 51132,
+    "output": 24372,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23919,
+    "totalTokens": 75504
+  },
+  "outcome": "completed",
+  "output_sha256": "4d09969928b1ad70414be8fbea6bc6d2fed7f21ce5e28d82ce9c25659bb0b518",
+  "completed_at": "2026-12-04T11:53:13.566488+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "Cards 2-3 state the quotient-change rules universally, but the exact-division/no-remainder condition appears only on card 4. In grade-4 integer division with remainder the rules fail: 5÷3=1 r2, yet (5×2)÷3=10÷3=3 r1, so the quotient is 3, not 2×1. Add 'for exact division (no remainder)' before the first rule on card 2 and carry it to card 3 in both languages."
+      }
+    ],
+    "evidence": [
+      "Card 2 exact example is correct: 12÷3=4 and (12×2)÷3=8.",
+      "Card 2 counterexample with remainder: 5÷3=1 r2; doubling the dividend gives 10÷3=3 r1, quotient 3 is not 2×1.",
+      "Card 3 exact example is correct: 12÷3=4 and 12÷(3×2)=2; with remainder, 10÷3=3 r1 and 10÷6=1 r4, quotient 1 is not 3÷2, so the same missing condition applies.",
+      "Card 4 is correct: 6÷2=3 and 12÷4=3; it explicitly says exact division, but this condition is not stated before cards 2-3.",
+      "Cards 5-7 are correct: 360÷40=36÷4=9; 480÷60=48÷6=8; 60×8=480.",
+      "Chinese and English cards 1-7 match in operations, answers, practice/answer pairing, and both languages share the same missing condition on cards 2-3."
+    ]
+  }
+}
