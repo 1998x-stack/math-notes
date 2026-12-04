@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-027",
+  "fingerprint": "7f92f8e99d8c5468f2a6c93698b591280b0e6efee8e39fb9c75e6406e456c182",
+  "call_id": "0f628f59e74e42769dde236051615e2e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e05111951bda8045a25cb9e703c923935bb2bffd8f877b9dc889e64c0d535739",
+  "image_sha256": [],
+  "usage": {
+    "input": 49788,
+    "output": 8531,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 8028,
+    "totalTokens": 58319
+  },
+  "outcome": "completed",
+  "output_sha256": "94209be8069294d0282fa0b31a842f94661d23da76cf537b7361b668a05e2e22",
+  "completed_at": "2026-12-04T17:00:49.475412+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The symbol V_o is used in the formula and deck goal but is never defined in the visible cards in either language. Add an explicit definition, e.g. “V_o is the object’s volume” / “V_o 是物体体积”, at first use."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English card 2 says “V_f is after; V_i is before. Read at eye level.” This omits the Chinese meaning “放入后/放入前” and “与液面齐平”. Replace with unambiguous wording such as “V_f is the reading after the object is placed; V_i is the reading before. Align your eye with the liquid level.”"
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The source description explicitly notes reading error and safety, but the deck has no safety reminder and only a minimal eye-level instruction. Add a brief primary-appropriate safety/reading note, e.g. lower the object gently, do not drop it into the cylinder, and read at eye level with the liquid surface."
+      }
+    ],
+    "evidence": [
+      "Pages 1–5 were checked in both zh-CN and en; the six platform editions share the same card content and numerical examples, with only owner branding differing.",
+      "Page 3 example: 74−50=24 mL; 1 mL=1 cm³, so 24 mL=24 cm³. Correct under the stated conditions: fully submerged, non-dissolving, non-absorbing, no overflow.",
+      "Pages 4–5 practice/answer: 165−120=45 mL; 45 mL=45 cm³. Correct, and the answer card correctly follows practice question q1.",
+      "Page 2 defines V_f and V_i but not V_o; the formula V_o=V_f−V_i therefore contains an undefined symbol for the learner.",
+      "Page 2 English wording is less explicit than the Chinese: “after/before” does not state after/before placing the object, and “at eye level” does not state eye level with the liquid surface.",
+      "Deck-level source scope includes reading error and safety; no card addresses safe handling of the measuring cylinder."
+    ]
+  }
+}
