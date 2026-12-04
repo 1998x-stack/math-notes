@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S1-C05-004",
+  "fingerprint": "33d6ab0661f0f4302bbbaa5407ee5e8c12b05d8ca50050936088ef6aee2d7b2e",
+  "call_id": "87ac6efa5b76404580bbde76ae15ffa3",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e21237c2ac5fc7a5aed786d4b98863cb1239f7836f54090f01f1f1043b425328",
+  "image_sha256": [],
+  "usage": {
+    "input": 53199,
+    "output": 25798,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 25218,
+    "totalTokens": 78997
+  },
+  "outcome": "completed",
+  "output_sha256": "4d3091ac453ccdb7858434f266a78d4e8c51f7342380496ea70d74b29b8e9072",
+  "completed_at": "2026-12-04T13:03:10.060763+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English page 2 lead drops the zh-CN instruction '分成两个长方形' and the nouns 'rectangle' in 'lower height'/'upper width'; for Grade 5 the referents are unclear. Restore explicit wording, e.g. 'Split into two rectangles: the lower rectangle has height 5−2=3 cm, and the upper-left rectangle has width 6−3=3 cm; then add.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The worked example on pages 2 and 3 ends at 24 without area units; neither the formula nor nearby prose states 24 cm². Add '24平方厘米' / '24 cm²' to the example result, and use consistent area notation on page 5 (prefer 'cm²' or 'square centimetres' rather than 'square cm')."
+      }
+    ],
+    "evidence": [
+      "Page 2: example L-shape vertices A(0,0), B(6,0), C(6,3), D(3,3), E(3,5), F(0,5) give split area 6×3+3×2=18+6=24 and completion 6×5−3×2=30−6=24.",
+      "Page 3: outer 6×5=30, cut-out 3×2=6, so 30−6=24; this agrees with page 2.",
+      "Page 4: practice L-shape vertices A(0,0), B(8,0), C(8,4), D(4,4), E(4,6), F(0,6) have completion area 8×6−4×2=48−8=40 and split check 8×4+4×2=32+8=40.",
+      "Page 5: 8×6−4×2=48−8=40; check 40+8=48; question_id 'area-practice-1' matches answer_to in both languages.",
+      "Page 6: summary correctly states splitting adds basic-shape areas and completing subtracts the extra part, consistent with pages 2–5.",
+      "Page 1: cover task and goal match the topic; no false exam provenance is claimed; examples appear original and within Grade 5 scope.",
+      "Translation comparison: page order, layouts, purposes, captions, formulas, cues, takeaways and answer linkage match; the only substantive exceptions are the English page 2 lead wording and the area-unit omissions noted above."
+    ]
+  }
+}
