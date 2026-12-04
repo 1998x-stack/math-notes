@@ -1,3 +1,24 @@
+# 4.0.0 — Solid/statistics and layout planning refinement
+
+- Add triangular prism, cylinder, horizontal sections and cumulative frequency. Refine cone generators, localize browser sample, add density/split advisory and regression tests.
+
+# 4.0.0 — Production assistance gates
+
+- Add topic routing, bounded numeric applicability checks, stable storyboard verification and opt-in teaching templates; integrate six-variant parity and build.
+
+# 4.0.0 — Composite scene DSL foundation
+
+- Add a bounded composite figure_scene input, geometry construction and checks, sampled functions/tangents, statistics, schematic solids, step/solution visibility, label placement and regression tests.
+- Integrate with build, schema, communication, browser audit and six-variant comparison. Preserve old figure interfaces.
+
+- Follow-up quality refinement: mask number-line target tick, correct axis labels and integral bounds, and strengthen same-language and symbolic MathML variant checks.
+
+# 4.0.0 — Parameterized quality and consistency extension
+
+- Add six models (32 parameterized total), axis ticks, equal-scale conic viewport, asymptote guides, seven question-mode diagrams and boundary tests.
+- Add portable file parity and six-variant structural checks; parameterized SVG label-overlap warnings.
+- Keep the legacy fixed registry, platform branding and version unchanged; no publication claim.
+
 # 4.0.0 — Parameterized figure extension
 
 - Preserve fixed presets; add 26 bounded parameterized models across all four stages, schema/runtime checks, bilingual SVG, fixtures and regression tests.

@@ -110,4 +110,21 @@ Read the stage-specific mathematical checks in references/math-accuracy.md. In a
 
 ## Parameterized figures (4.0.0 compatible extension)
 
-Use `figure_spec` for bounded mathematical parameters, or the existing `figure` string for a fixed preset, never both. Read [parameterized figures](references/parameterized-figures.md) before selecting a model. Keep the same specification across all language/platform variants. Validate mathematical constraints and answer leakage; never use arbitrary SVG or a mismatched diagram. The extension has 26 model families; it is not a generic equation plotter. Run `python -m unittest discover -s evals -v` plus the existing browser/export checks. Explicit batch visual-review skips remain NOT_RUN.
+Use `figure_spec` for bounded mathematical parameters, or the existing `figure` string for a fixed preset, never both. Read [parameterized figures](references/parameterized-figures.md) before selecting a model. Keep the same specification across all language/platform variants. Validate mathematical constraints and answer leakage; never use arbitrary SVG or a mismatched diagram. The extension has 32 model families; it is not a generic equation plotter. Run `python -m unittest discover -s evals -v` plus the existing browser/export checks. Explicit batch visual-review skips remain NOT_RUN.
+
+
+## Second quality extension (required for new parameterized decks)
+
+Read [parameterized figures](references/parameterized-figures.md) for the 32 model families, graph windows, answer masking and consistency checks. Use question=true on supported independent practice diagrams. For six-version production, run `python scripts/check_variants.py` with all six JSON files; a structural pass does not prove translated mathematical prose. Use `scripts/check_sync.py` to verify portable Skill copies (including README and CHANGELOG). Never report an unrun browser or visual check as PASS.
+
+Six-version parity additionally requires identical same-language source content (except platform/legacy footer) and matching symbolic MathML structure across languages; localized mtext is excluded from symbolic comparison. Review translated prose independently.
+
+
+## Composite scenes (L5)
+Use exactly one of figure, figure_spec, figure_scene. Read [figure-scene](references/figure-scene.md) for bounded composite geometry, constraints, analytic curves, proof marks, statistics, solid schematics and step/solution visibility. Prefer explicit mathematical constraints over visual guessing. Do not claim a general symbolic solver. Run unit tests plus browser audit; preserve identical scene specifications across all language/platform variants.
+
+
+## Production assistance
+Read [production assistance](references/production-assistance.md). Use topic_router.py for candidate mapping (not proof of coverage), optional math_checks for supported numeric domain checks, storyboard for stable scene sequences, and teaching_template for opt-in difficulty/teaching purpose sequence. No arbitrary mathematical semantics are certified.
+
+Use layout_planner.py before rendering dense decks; treat its report as advisory, preserve mathematical conditions and practice/answer adjacency if splitting pages. For statistics, use validated cumulative frequencies rather than arbitrary visually guessed points. For 3D, use supported schematic horizontal sections only; projected lengths are not actual lengths.
