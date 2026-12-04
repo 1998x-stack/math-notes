@@ -1,0 +1,3 @@
+# Published asset review batch 03
+
+Base: 3219eeef60823b16ca0e109c6087de07efc9b942. Original bilingual Xiaohongshu source decks read in full; original Chinese HTML inspected for card, MathML and footer counts. One original PNG per topic visually sampled (batch 02: 001 zh card 03, 002 zh card 03, 003 zh card 02; batch 03: 004 zh card 04, 005 en card 01). Findings recorded in revision script. All six editions regenerated using existing Skill, not manually edited HTML. No human review asserted. No promotion of source publication status. Generated branch commits pushed only after all topics pass and library/browser checks pass. Review new assets before merge. No catalog/Skill changes.
