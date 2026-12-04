@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G01-S2-C02-001
 
-Counting: 19+1=20, 99+1=100; 58 through 62 are five successive numbers; 100 is three digits.
+Original card 05 correctly shows ten bundles of ten sticks but only the final state. Clarify 99+1=100 with the formula and avoid overloading the figure.
 
 Edition: en/douyin
 
-- Content SHA-256: 43f2b8cbb5dc2261ee53598e326071f6163c9236ab10e032376e76d2ad04e7dd
-- HTML SHA-256: bb37771bc50b0b2192c7707802020a14a04811d526e6e66712c8e54fc0639166
-- PNG manifest SHA-256: 83bd02a4067721063424a5cceed9dfc12015a984fceb07dbf861c4407e1c49af
-- Prior review SHA-256: c1d6dde12c89b7dcdba9778015c207a618ca5677c9761fc2e3f19554365c4683 (historical only; available in Git)
+- Content SHA-256: b315f146c33a4e2662171a663e7d6f8f2cdb457b38063faa89c1a63cb79d154b
+- HTML SHA-256: 04f28d1dbf02b89bc05d79562137b8ac61f864e90246b146a597289925070e6f
+- PNG manifest SHA-256: 88880843688eb54644c8c8133a469ffe08e27c95fb11eebcc376e7b044173e3e
+- Prior review SHA-256: f58aa0b327229a08a390b5e17685ec36c585e0b77e56506ee2cb3b20b4e1ca1c (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
