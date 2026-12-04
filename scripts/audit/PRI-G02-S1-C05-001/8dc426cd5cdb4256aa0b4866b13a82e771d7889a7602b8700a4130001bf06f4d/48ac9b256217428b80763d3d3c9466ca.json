@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S1-C05-001",
+  "fingerprint": "8dc426cd5cdb4256aa0b4866b13a82e771d7889a7602b8700a4130001bf06f4d",
+  "call_id": "48ac9b256217428b80763d3d3c9466ca",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f625f0ee77dadaa3c3e9465e972f1d491beec7ce885c6a69e914022d6f3f4fc7",
+  "image_sha256": [],
+  "usage": {
+    "input": 52431,
+    "output": 20050,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19384,
+    "totalTokens": 72481
+  },
+  "outcome": "completed",
+  "output_sha256": "3294fb96b225e21db3760c5c7c1f6e471c567c39758bdb1b3e55d871fb808922",
+  "completed_at": "2026-12-04T05:28:38.500029+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "The independent-practice page shows a fully labelled direction cross and its caption ('E 右'/'E right'), and the hint tells learners to draw a cross that is already fully drawn. Since Xiaohua faces north, the right arm being E directly reveals the answer 'east' before the learner applies the relation. Mask east/right on the practice page, for example by showing only north or a forward arrow, and keep the full cross for the answer page."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example uses Xiaoming's egocentric left/right ('his left is north, his right is south'), but the reused figure is a map cross whose left arm is W/west and whose caption says 'W 左'. With no person or facing arrow, 'left' refers to two different frames on the same page. Add an orientation arrow or person facing east and label his left/right, or reword/caption the figure to distinguish map-left from Xiaoming's left."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The English lead and block are elliptical: 'Left north, right south' and 'Left north, right south, behind west.' This is ambiguous for a primary English deck and is not equivalent in clarity to the Chinese. Use complete sentences: 'His left is north, his right is south, and west is behind him.'"
+      }
+    ],
+    "evidence": [
+      "Page 1: 'north up, south down; west left, east right' matches the standard north-up map convention; no directional error.",
+      "Page 2: coordinates N(0,3), S(0,-3), W(-3,0), E(3,0); NS and WE are perpendicular and meet at O; clockwise order N→E→S→W is correct in both languages.",
+      "Page 3: re-solving facing east gives forward E, left N, right S, behind W; the Chinese and English statements agree mathematically, but the figure's labelled left arm is W, creating the frame ambiguity.",
+      "Page 4: re-solving facing north gives forward N, right E, left W, behind S; the intended answer 'east' is correct, but the figure/caption already labels the right arm E/east, so the practice leaks the answer.",
+      "Page 5: answer_to 'q-facing-north-right' matches the page 4 question_id; the feedback 'facing north, right is east' is correct in both languages.",
+      "Translation/sequence check: page order, question IDs, and directional answers match across zh-CN and en; the page 3 English fragments are the only translation-clarity defect noted."
+    ]
+  }
+}
