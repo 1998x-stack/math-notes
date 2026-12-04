@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GITIGNORE = ROOT / ".gitignore"
 
 CORE_TREES = ("notes", "data", "site", "schemas", "tools", "tests",
-              ".pi", ".claude", "scripts", ".github")
+              ".pi", ".claude", "scripts", ".github", "videos")
 
 # Paths that must never reach version control.
 DERIVED = (
@@ -25,6 +25,7 @@ DERIVED = (
     "browser-artifacts/desktop.png",
     "notes/primary/g01/x/PRI-X/en/xiaohongshu/images.zip",
     "scripts/state/bundle-v2/jobs.sqlite3",
+    "scripts/state/video-v1/cache/JUN-X/zh-CN/douyin/preview/deadbeef/video.mp4",
     "scripts/.venv/pyvenv.cfg",
     "tests/__pycache__/test_site.cpython-312.pyc",
     "scripts/local.json",
@@ -52,6 +53,9 @@ CANONICAL = (
     "tests/test_site.py",
     ".pi/skills/math-note-design/SKILL.md",
     ".claude/skills/math-note-design/SKILL.md",
+    ".pi/skills/manim-video-production/SKILL.md",
+    ".claude/skills/curriculum-prompt-suite/agents/openai.yaml",
+    "videos/junior/g07/JUN-X/zh-CN/douyin/publication.json",
 )
 
 
