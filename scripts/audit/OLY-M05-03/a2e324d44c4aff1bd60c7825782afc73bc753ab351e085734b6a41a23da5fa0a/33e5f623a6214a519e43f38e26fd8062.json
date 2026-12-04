@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M05-03",
+  "fingerprint": "a2e324d44c4aff1bd60c7825782afc73bc753ab351e085734b6a41a23da5fa0a",
+  "call_id": "33e5f623a6214a519e43f38e26fd8062",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "26ac0a22b7988ca188c264adcd7b06b17feb7e05aa80c1ae06192bb2669636b1",
+  "image_sha256": [],
+  "usage": {
+    "input": 50736,
+    "output": 20726,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20311,
+    "totalTokens": 71462
+  },
+  "outcome": "completed",
+  "output_sha256": "9761a82e02d5b0daf972cfb6f1918643c85e97c1fbac14d5bc6fdafb92701f23",
+  "completed_at": "2026-12-04T14:55:31.899830+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "The summary formula 差÷(倍数−1)=一份 and its English mirror omit the source's required restriction 倍数>1 (multiple > 1). At 倍数=1 the denominator is zero and the larger/smaller difference-multiple premise fails. Add the restriction on page 2 first use and page 6, in both languages."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English lead 'larger has the multiple parts' is ambiguous/nonstandard for primary learners; replace it with wording such as 'the larger amount has as many parts as the multiple' and state multiple > 1."
+      }
+    ],
+    "evidence": [
+      "Page 3: let younger = x, older = 3x; 3x − x = 12 gives x = 6 and older = 18; both languages show 12 ÷ (3 − 1) = 6 and the same result.",
+      "Page 4–5: let science = x, story = 4x; 4x − x = 18 gives x = 6; the practice page does not reveal the answer, and page 5 gives 18 ÷ (4 − 1) = 6 in both languages.",
+      "Page 2: gap = (multiple − 1) × part is algebraically correct for multiple > 1; page 6's check part × multiple = larger is also correct under that condition.",
+      "The canonical catalog formula includes (倍数>1), but pages 2 and 6 do not state the restriction; this is the defect flagged above.",
+      "Pedagogical sequence is otherwise complete: worked example, independent practice, immediate answer/feedback, recap; source is honestly marked as original examples; no figure inputs require geometric verification."
+    ]
+  }
+}
