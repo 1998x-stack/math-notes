@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G01-S1-C01-003
 
-Direction matters: the second object from the left in a row of five is fourth from the right. Queue feedback: four children, Fang second from the front.
+Original zh-CN/xiaohongshu card 02 PNG broke 第几 across lines. Use a shorter heading in both languages and retain the correct second-from-left/fourth-from-right example.
 
 Edition: en/wechat
 
-- Content SHA-256: f228ea538b93285bf6f1d3dafa226b3f77afdb368282591e2f3eb852fe4883c4
-- HTML SHA-256: 503092f943a0d04a8a400ad6ac80a773e4f3b02d0382cd8eef98e4ef901a62c6
-- PNG manifest SHA-256: 6213ce88b77bdb914521d4f3bbb0816ea9c297dfb973e64f92e5bae1ca9a6ff4
-- Prior review SHA-256: 4892e3d0f0a10332c1bcea10ea7375a7cc037cc8251e91d43ba0b95bef0ce993 (historical only; available in Git)
+- Content SHA-256: 17c7e2099759e44302b8704137ce98d2c62c1d3c26a34ca0c9ca3fbceed33ae4
+- HTML SHA-256: 3dd413951116a4a3ef67d7a1effb274e1f358ecc8e07b0d5ffb6e4ff7631d543
+- PNG manifest SHA-256: 229172a2c7cbdea3958d334e2f7f50ea0a52c9f06f3022bf34f35ea8e2bdfa9e
+- Prior review SHA-256: 5bf55eb9b941d52fec03230f91c35835e16ad0b6312d9fdf45cd10f3799249cc (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.

@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G01-S1-C01-004
 
-Pair before comparing; the open end faces the larger number. Four circles and four squares match exactly; the practice does not display the equality sign.
+Original zh-CN and en/xiaohongshu card 02 PNGs showed three apples and two pears correctly. Clarify one unmatched apple (not removed) and replace ambiguous English 'check left' with explicit unmatched-object language.
 
 Edition: zh-CN/xiaohongshu
 
-- Content SHA-256: d98767514563df4a330bcb35a5d9f09db9d9062417b23406ccca58de6348e2d4
-- HTML SHA-256: ca61bfa77d6dddf40cfeaa442a0c390dad4c52aa08c215eb5331d3858a5560b6
-- PNG manifest SHA-256: e93ff5b723e76fa106448a3af71f3f0f4a38b2db987a76f608d74ec28e5af5a8
-- Prior review SHA-256: ecbadf65415e3a38d9fb80502ac1b5015da105016c354294b9d974d18a642d71 (historical only; available in Git)
+- Content SHA-256: 48e15bd3723f6b824f359e28e3dc18338c408ad7b575ce517a2b70c8dc1fabc9
+- HTML SHA-256: 0a841a17a91631600e4b73003346ca3f9dcf6b35da3154f97768cada32f8543e
+- PNG manifest SHA-256: 9b108f4d3ad91f832abe32ab3979387ab9186b64db3852f877bb624d9b9b5086
+- Prior review SHA-256: 4c1c8c3a8aa77ad0d6260fe9e9a0d09ecb493129985e84f97599d53e51f395eb (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.

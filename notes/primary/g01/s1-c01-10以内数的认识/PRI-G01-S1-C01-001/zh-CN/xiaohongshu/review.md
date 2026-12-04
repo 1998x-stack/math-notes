@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G01-S1-C01-001
 
-Count each object once; the last count gives the total only after all objects have been counted. Five dots match numerals 1–5; practice has eight dots.
+Original zh-CN/xiaohongshu cover PNG had a 525px inter-section gap per manifest. Replace the abstract sequence with ten counters, each paired with its number in two rows of five. This is a proposed composition repair; inspect the newly exported cover before claiming visual improvement.
 
 Edition: zh-CN/xiaohongshu
 
-- Content SHA-256: 73421ab3cf7d052f4c40ce0e1e40baf4c822912269231f48b3fafbbb6ec19551
-- HTML SHA-256: e726e7d8cdbaf2e880569eb58adf118415460bad1db7cc9aec579fb15d511d9a
-- PNG manifest SHA-256: b628385472d471b992c90cec84c8a38412ecb702ead871d15e312197fdb1b15d
-- Prior review SHA-256: 9fa246441eaf7f6b4c6603580a03212fed00416de3bcfd34cd737413373d680b (historical only; available in Git)
+- Content SHA-256: ff05d63f408d821de59041fda7b5936575825165c917f0a82c2362ebe100720a
+- HTML SHA-256: ef17e7f8b05ad6c2dd316fca7d135640787fb1157d7500876d98b4e999734aa2
+- PNG manifest SHA-256: f9be422e435aaaa8e01e5e4fc8841e520c0136051e4148535ecde64d3fb6047f
+- Prior review SHA-256: b81e22d5f524e0cef17bdd8117a6d6180c09e8eff3f39355ff5a665fdc5d8c5a (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
