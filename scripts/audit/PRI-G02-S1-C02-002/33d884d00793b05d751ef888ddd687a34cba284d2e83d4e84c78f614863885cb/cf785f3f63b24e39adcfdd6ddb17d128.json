@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S1-C02-002",
+  "fingerprint": "33d884d00793b05d751ef888ddd687a34cba284d2e83d4e84c78f614863885cb",
+  "call_id": "cf785f3f63b24e39adcfdd6ddb17d128",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "bb7b05072555870b3838d3855bd2f58c250546b284677cb065208c7d326173b9",
+  "image_sha256": [],
+  "usage": {
+    "input": 50501,
+    "output": 19119,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18629,
+    "totalTokens": 69620
+  },
+  "outcome": "completed",
+  "output_sha256": "5c3367aff7f2726fb1df44c8fcbeb4ab311ed48560064c731808948de38a70e7",
+  "completed_at": "2026-12-04T04:43:40.158291+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The cover states the learning order 2,5,4,3,6, but the deck's examples do not follow it: card 2 starts with 4×6, card 3 uses 3×6, card 4 uses 5×6, and the only 2-table fact appears in the card 6 summary. Correction: either reorder the examples to match the stated order or relabel the cover as selected examples rather than a lesson sequence."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The summary introduces the new fact 2×5=10, which is not explained or shown in any earlier card. A summary should recap already-taught content. Correction: replace 2×5=10 with a previously taught fact such as 4×6=24, 3×6=18, or 5×6=30, or introduce 2×5=10 earlier in the deck."
+      }
+    ],
+    "evidence": [
+      "Re-solved all arithmetic: 4×6=24; 3×6=18 and 6+6+6=18; 5×6=30 and 6+6+6+6+6=30; 2×5=10; 6×4=24; inverse checks 30÷6=5 and 24÷6=4.",
+      "Checked practice/answer pairing: card 4 asks q1 5×6=? with no answer shown, and card 5 immediately gives 5×6=30, satisfying the feedback requirement.",
+      "Checked Chinese/English mathematical equivalence: 四六二十四 ↔ Four sixes: twenty-four; 三六十八 ↔ Three sixes: eighteen; 五六三十 ↔ five sixes make thirty; 倒着想 ↔ Backwards; 正背、逆背 ↔ both directions.",
+      "Checked source scope: topic is grade-2 2–6 multiplication tables; no prerequisites are listed; the deck uses selected facts and no figure is required for this mnemonic lesson.",
+      "No P0 mathematical errors found; the issues are P1 pedagogical sequencing and recap-content problems."
+    ]
+  }
+}
