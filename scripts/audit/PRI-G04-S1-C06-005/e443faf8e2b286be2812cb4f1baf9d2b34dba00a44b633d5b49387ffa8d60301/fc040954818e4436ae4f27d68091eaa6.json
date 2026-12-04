@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C06-005",
+  "fingerprint": "e443faf8e2b286be2812cb4f1baf9d2b34dba00a44b633d5b49387ffa8d60301",
+  "call_id": "fc040954818e4436ae4f27d68091eaa6",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a9ecf617cddbb9d931a936ee3caf57de2fe3406c3e3857b4404d67fd79c3144f",
+  "image_sha256": [],
+  "usage": {
+    "input": 50793,
+    "output": 26233,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 25288,
+    "totalTokens": 77026
+  },
+  "outcome": "completed",
+  "output_sha256": "be6d0f2c5fd094deca87561fcbc1df296a9dba8e6a3e09a3b80c765f9f550020",
+  "completed_at": "2026-12-04T12:13:21.485985+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Chinese goal/cover says '四个图形' and page 5 orders only four names, but the topic has five classes: quadrilateral, parallelogram, trapezoid, rectangle, square. Page 2 and page 6 introduce the trapezoid branch, so the stated goal and independent practice narrow the source scope. English goal also changes scope/cognitive demand ('which shapes', 'explain why') versus Chinese ('四个图形', '判断'). Correction: use 'these shapes' or include trapezoid explicitly in the goal and practice, and align the English goal with the Chinese."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The topic requires a set diagram, but page 2 only gives the chain S⊂R⊂P⊂Q plus text blocks; no nested-set visual is present. Correction: add an exact nested diagram with Q outer, P and T inside Q as disjoint branches, R inside P, and S inside R."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "S, R, P, Q are introduced as individual shapes ('Let S be square') but used as sets in S⊂R⊂P⊂Q. The notation is ambiguous and can be read as one square being a subset of one rectangle. Correction: define S as the set of all squares, R the set of all rectangles, etc., in both languages."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The prompt lists '四边形、平行四边形、长方形、正方形', which is already a valid outer-to-inner inclusion order; the answer shows the reverse inner-to-outer chain S⊂R⊂P⊂Q. The direction is not specified, so copying the prompt is correct but does not match the answer. Correction: scramble the names, specify 'from most special to most general' (or vice versa), and make the answer match that direction."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English page 4 changes the Chinese question title '正方形算长方形吗' to the statement 'Example: square as rectangle', and the takeaway 'It meets the conditions.' omits the Chinese inference '满足条件，就是长方形'. Correction: use 'Example: Is a square a rectangle?' and 'It meets the conditions, so it is a rectangle.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English page 6 states 'Trapezoid: A quadrilateral, not a parallelogram' without the 'in this lesson' qualification used on page 2. Trapezoid definitions vary; the exclusive-definition claim needs qualification. Correction: add 'with exactly one pair of parallel sides' or 'in this lesson' in both languages."
+      }
+    ],
+    "evidence": [
+      "Page 2: S⊂R⊂P⊂Q is true when S, R, P, Q denote sets of all squares, rectangles, parallelograms and quadrilaterals; T⊂Q and T∩P=∅ is correct under the exclusive trapezoid definition stated on page 2.",
+      "Page 4: A square with side 5 cm and four right angles is a rectangle: in a quadrilateral, four right angles imply both pairs of opposite sides are parallel, so the conclusion is correct.",
+      "Page 5: The prompt order Q→P→R→S is already a correct inclusion order; the answer S⊂R⊂P⊂Q is also correct, confirming an ambiguity rather than a mathematical error.",
+      "Page 6: The most special shape is the square; the trapezoid block is correct only under the exclusive definition, which page 6 does not restate.",
+      "Page 1/0: Chinese '四个图形' conflicts with the five classes in the source; English goal 'which shapes/explain why' is not equivalent to Chinese '四个图形/判断'."
+    ]
+  }
+}
