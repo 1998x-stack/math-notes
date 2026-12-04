@@ -50,6 +50,11 @@ class TestLibrary(unittest.TestCase):
         self.assertEqual(production["produced_topics"],self.stats["published_topics"])
         self.assertEqual(production["automated_asset_validated_variants"],self.stats["published_variants"])
         self.assertEqual(production["editorial_approved_variants"],self.stats["editorial_published_variants"])
+        raw=json.loads((ROOT/"data/production-blocked.json").read_text(encoding="utf-8"))
+        self.assertEqual(production["snapshot_blocked_topics"],len(raw["blocked"]))
+        self.assertEqual(production["asset_complete_snapshot_topics"],len(raw["blocked"])-len(production["blocked"]))
+        self.assertFalse(production["is_live_queue"])
+        self.assertIn("0 不代表本地队列无 BLOCKED",(SITE/"dashboard/index.html").read_text(encoding="utf-8"))
         self.assertNotIn("error",production)
     def test_catalog(self):
         views(self.rows)
@@ -103,6 +108,17 @@ class TestLibrary(unittest.TestCase):
             m=json.loads((dst/"manifest.json").read_text())
             (dst/"card-01.png").write_bytes(b"not PNG")
             with self.assertRaises(ValueError):read_cards(dst,m)
+    def test_corrupt_png_with_matching_manifest_rejected(self):
+        import tempfile, shutil
+        source=SITE/"downloads/demo/primary-fractions"
+        with tempfile.TemporaryDirectory() as tmp:
+            dst=Path(tmp)/"bad";shutil.copytree(source,dst)
+            m=json.loads((dst/"manifest.json").read_text(encoding="utf-8"))
+            p=dst/"card-01.png"
+            p.write_bytes(p.read_bytes()[:24])
+            m["files"][0]["sha256"]=hashlib.sha256(p.read_bytes()).hexdigest()
+            with self.assertRaises(ValueError):read_cards(dst,m)
+
     def test_reader_assets_preserve_mathml(self):
         html=(SITE/"downloads/demo/primary-fractions/note.html").read_text(encoding="utf-8")
         raw=(ROOT/".pi/skills/math-note-design/examples/rendered/primary-fractions.html").read_text(encoding="utf-8")
