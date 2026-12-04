@@ -37,6 +37,20 @@ class TestLibrary(unittest.TestCase):
             page=(SITE/"topics"/topic/"index.html").read_text(encoding="utf-8")
             self.assertIn("downloads/"+topic+"/"+variant+"/note.html",page)
             if state!="published":self.assertIn("自动上线 / 审核未完成",page)
+    def test_production_status_and_all_live_routes(self):
+        from pages_provenance import production_routes
+        statuses=json.loads((SITE/"data/publication-status.json").read_text(encoding="utf-8"))
+        production=json.loads((SITE/"data/production-status.json").read_text(encoding="utf-8"))
+        routes=production_routes(statuses,self.stats)
+        self.assertEqual(sum(p.endswith("/note.html") for p in routes),self.stats["published_variants"])
+        self.assertEqual(sum(p.endswith("/images.zip") for p in routes),self.stats["published_variants"])
+        self.assertEqual(sum(p.endswith(".png") for p in routes),self.stats["published_images"])
+        self.assertTrue(all((SITE/p).is_file() for p in routes))
+        self.assertEqual(production["blocked_topics"],len(production["blocked"]))
+        self.assertEqual(production["produced_topics"],self.stats["published_topics"])
+        self.assertEqual(production["automated_asset_validated_variants"],self.stats["published_variants"])
+        self.assertEqual(production["editorial_approved_variants"],self.stats["editorial_published_variants"])
+        self.assertNotIn("error",production)
     def test_catalog(self):
         views(self.rows)
         self.assertEqual(len(self.rows),len({r["id"] for r in self.rows}))

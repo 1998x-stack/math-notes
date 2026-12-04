@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Stamp a built Pages artifact and verify the exact deployed revision over HTTPS."""
 import argparse, hashlib, json, re, time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.parse import quote, urlsplit
@@ -8,32 +9,37 @@ BASE="https://1998x-stack.github.io/math-notes/"
 MARKER="data/deployment.json"
 REQUIRED=("index.html","dashboard/index.html","catalog/index.html","examples/index.html",
           "grades/primary/g01/index.html","topics/PRI-G01-S1-C01-001/index.html",
-          "topics/PRI-G01-S2-C04-002/index.html","data/stats.json","data/publication-status.json","assets/library.css","assets/library.js")
+          "topics/PRI-G01-S2-C04-002/index.html","data/stats.json","data/publication-status.json","data/production-status.json","assets/library.css","assets/library.js")
 def sha(b):return hashlib.sha256(b).hexdigest()
 def safe_route(p):
     return isinstance(p,str) and not p.startswith("/") and all(x not in ("",".","..") for x in p.split("/")) and "\\" not in p
+def production_routes(statuses,stats):
+    available=[v for v in statuses if v["available"]]
+    topics=set(); routes=set(); image_count=0; editions=set()
+    for v in available:
+        topic=v["topic_id"]; variant=v["variant"]; route="downloads/"+topic+"/"+variant
+        if (topic,variant) in editions or not safe_route(route):raise ValueError("Invalid or duplicate edition "+route)
+        editions.add((topic,variant)); topics.add(topic)
+        names=v["files"]
+        if not names or names!=[f"card-{i:02d}.png" for i in range(1,len(names)+1)]:raise ValueError("Invalid PNG list "+route)
+        routes.update(route+"/"+name for name in ["note.html","images.zip","manifest.json",*names])
+        routes.add("topics/"+topic+"/index.html")
+        image_count+=len(names)
+    if (len(topics),len(editions),image_count)!=(stats["published_topics"],stats["published_variants"],stats["published_images"]):
+        raise ValueError("Production asset count mismatch")
+    return routes
 def stamp(site,revision):
-    routes=list(REQUIRED)
+    routes=set(REQUIRED)
     for pattern in ("downloads/demo/**/note.html","downloads/demo/**/*.png","downloads/demo/**/*.zip"):
         candidates=sorted(site.glob(pattern))
         if not candidates:raise ValueError("Missing demo asset: "+pattern)
-        routes.append(candidates[0].relative_to(site).as_posix())
-    # Verify every available edition HTML plus PNG/ZIP of one edition per topic.
+        routes.add(candidates[0].relative_to(site).as_posix())
     statuses=json.loads((site/"data/publication-status.json").read_text(encoding="utf-8"))
     stats=json.loads((site/"data/stats.json").read_text(encoding="utf-8"))
-    available=[v for v in statuses if v["available"]]
-    if len(available)!=stats["published_variants"]:raise ValueError("Available edition count mismatch")
-    seen=set()
-    for v in available:
-        topic=v["topic_id"]; route="downloads/"+topic+"/"+v["variant"]
-        routes.append(route+"/note.html")
-        if topic not in seen:
-            seen.add(topic)
-            routes.extend((route+"/card-01.png",route+"/images.zip"))
-    if len(seen)!=stats["published_topics"]:raise ValueError("Available topic count mismatch")
-    manifest={"revision":revision,"routes":{p:sha((site/p).read_bytes()) for p in routes}}
+    routes.update(production_routes(statuses,stats))
+    manifest={"revision":revision,"routes":{p:sha((site/p).read_bytes()) for p in sorted(routes)}}
     (site/MARKER).write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print("Stamped",revision,len(routes),"representative routes")
+    print("Stamped",revision,len(routes),"routes including all production HTML, PNG, ZIP and manifests")
 def get(path,revision):
     if not safe_route(path):raise ValueError("unsafe route")
     url=BASE+quote(path,safe="/")+"?rev="+revision
@@ -52,19 +58,21 @@ def verify(revision):
             if not set(REQUIRED)<=set(routes) or len(routes)<len(REQUIRED)+3:raise ValueError("incomplete route manifest")
             statuses=json.loads(get("data/publication-status.json",revision))
             stats=json.loads(get("data/stats.json",revision))
-            available=[v for v in statuses if v["available"]]
-            if len(available)!=stats["published_variants"]:raise ValueError("Live edition count mismatch")
-            seen=set()
-            for v in available:
-                topic=v["topic_id"]; route="downloads/"+topic+"/"+v["variant"]
-                if route+"/note.html" not in routes:raise ValueError("Missing live edition "+route)
-                if topic not in seen:
-                    seen.add(topic)
-                    if not {route+"/card-01.png",route+"/images.zip"}<=set(routes):raise ValueError("Missing live topic assets "+route)
-            if len(seen)!=stats["published_topics"]:raise ValueError("Live topic count mismatch")
-            for path,expected in routes.items():
-                if not re.fullmatch(r"[0-9a-f]{64}",expected) or sha(get(path,revision))!=expected:raise ValueError("Hash mismatch: "+path)
-                print("HTTP 200 SHA-256 PASS",path,flush=True)
+            expected_routes=production_routes(statuses,stats)
+            if not expected_routes<=set(routes):raise ValueError("Incomplete live production asset routes")
+            def check(item):
+                path,expected=item
+                if not re.fullmatch(r"[0-9a-f]{64}",expected):raise ValueError("Invalid hash: "+path)
+                for n in range(3):
+                    try:
+                        if sha(get(path,revision))!=expected:raise ValueError("Hash mismatch: "+path)
+                        print("HTTP 200 SHA-256 PASS",path,flush=True)
+                        return
+                    except Exception:
+                        if n==2:raise
+                        time.sleep(2*(n+1))
+            with ThreadPoolExecutor(max_workers=6) as pool:
+                list(pool.map(check,routes.items()))
             print("Live deployment verified",revision,flush=True)
             return
         except Exception as exc:

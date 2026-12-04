@@ -118,8 +118,28 @@ def publications(out, byid):
         asset=package(out,route,folder/"png",folder/"note.html",x)
         published[rid].append(asset)
         variants[-1]["available"]=True
+        variants[-1]["files"]=asset["files"]
+        variants[-1]["automated_asset_validation"]="pass"
         work["auto_available" if state!="published" else "editorial_published"]+=1
     return published,work,variants
+def production_status(rows,pub):
+    """Only report BLOCKED from a committed snapshot, never infer from missing files."""
+    path=DATA/"production-blocked.json"
+    snapshot=jsread(path)
+    require(snapshot.get("schema_version")==1 and isinstance(snapshot.get("blocked"),list),"invalid production status snapshot")
+    ids={r["id"] for r in rows}; seen=set(); blocked=[]
+    for entry in snapshot["blocked"]:
+        rid=entry["topic_id"]
+        require(rid in ids and rid not in seen,"invalid/duplicate blocked topic "+rid)
+        seen.add(rid)
+        if len(pub.get(rid,[]))<len(LANGUAGE_SLOTS)*len(PLATFORM_SLOTS):
+            blocked.append(entry)
+    return {"source":snapshot["source"],"blocked":blocked,
+            "blocked_topics":len(blocked),
+            "produced_topics":len(pub),
+            "complete_topics":sum(len(v)==len(LANGUAGE_SLOTS)*len(PLATFORM_SLOTS) for v in pub.values()),
+            "automated_asset_validated_variants":sum(len(v) for v in pub.values()),
+            "editorial_approved_variants":sum(a["status"]=="published" for v in pub.values() for a in v)}
 def demos(out):
     # Reuse previously rendered skill examples as clearly labelled sample assets.
     rendered=SKILL/"examples/rendered"; results=[]
@@ -197,6 +217,7 @@ def main():
     out.mkdir();(out/"assets").mkdir();(out/".nojekyll").touch()
     for name in ["library.css","library.js","note-reader.css","note-reader.js"]:shutil.copyfile(ROOT/"site"/name,out/"assets"/name)
     pub,work,variants=publications(out,byid);examples=demos(out)
+    production=production_status(rows,pub)
     grades,domains,units,stages=defaultdict(list),defaultdict(list),defaultdict(list),defaultdict(list)
     for r in rows:
         grades[group(r)].append(r);domains[r["domain"]].append(r);units[key(r)].append(r);stages[r["stage"]].append(r)
@@ -298,8 +319,9 @@ def main():
     domain_names={DOMAINS[d]:rr for d,rr in domains.items()};domain_routes={DOMAINS[d]:route_domain(d) for d in domains}
     grade_names={STAGES[rr[0]["stage"]]+" / "+group_title(g,rr)+" ("+g.split("/")[-1]+")":rr for g,rr in grades.items()};grade_routes={STAGES[rr[0]["stage"]]+" / "+group_title(g,rr)+" ("+g.split("/")[-1]+")":route_grade(g) for g,rr in grades.items()}
     edge_count=sum(len(r["prerequisite_ids"]) for r in rows);candidate_count=sum(len(r["prerequisite_candidates"]) for r in rows)
-    metrics='<div class="metrics">'+metric("总知识点",len(rows))+metric("知识点覆盖率",str(pct(done,len(rows)))+"%",f"{done} / {len(rows)}")+metric("已发布版本",variant_count)+metric("已发布 PNG",images)+metric("规划版本槽位",len(rows)*6,f"{variant_count} 已发布 · {pct(variant_count,len(rows)*6)}%")+metric("草稿版本",work["draft"])+metric("审核中版本",work["reviewing"],"可能已经上线")+metric("自动上线待审核版本",work["auto_available"])+metric("正式审核通过版本",work["editorial_published"])+metric("无详细描述或提纲",sum(not r["description"] for r in rows))+metric("补写奥数提纲",sum(r["source"].get("description_origin")=="editorial_outline" for r in rows),"原始详细描述缺失")+metric("前置候选",candidate_count,f"另有 {edge_count} 条明确录入关系")+'</div>'
-    body=head("PRODUCTION DASHBOARD","建设仪表盘","基于实际仓库数据与通过校验的发布清单生成；不收集访问量或下载量，也不把示例计入生产进度。")+metrics+'<section class="section"><h2>学段完成率</h2>'+table_rows(page,stage_names,stage_routes,pub)+'</section><section class="section"><h2>领域分布与完成率</h2>'+table_rows(page,domain_names,domain_routes,pub)+'</section><section class="section"><h2>年级与课程体系</h2>'+table_rows(page,grade_names,grade_routes,pub)+'</section><section class="section"><h2>数据出口</h2><p>CSV 与 JSONL 为知识点数据，不包含图片。</p><div class="actions">'+link(page,"data/knowledge_points.jsonl","全部 JSONL","button")+link(page,"data/knowledge_points.csv","全部 CSV","secondary")+link(page,"data/stats.json","机器可读统计","secondary")+'</div></section>'
+    metrics='<div class="metrics">'+metric("总知识点",len(rows))+metric("已生产知识点",production["produced_topics"])+metric("六版本齐全知识点",production["complete_topics"])+metric("自动资产校验通过版本",production["automated_asset_validated_variants"],"非数学或人工视觉审核")+metric("已登记 BLOCKED 知识点",production["blocked_topics"],"仓库快照，非实时本地队列")+metric("知识点覆盖率",str(pct(done,len(rows)))+"%",f"{done} / {len(rows)}")+metric("已发布版本",variant_count)+metric("已发布 PNG",images)+metric("规划版本槽位",len(rows)*6,f"{variant_count} 已发布 · {pct(variant_count,len(rows)*6)}%")+metric("草稿版本",work["draft"])+metric("审核中版本",work["reviewing"],"可能已经上线")+metric("自动上线待审核版本",work["auto_available"])+metric("正式审核通过版本",work["editorial_published"])+metric("无详细描述或提纲",sum(not r["description"] for r in rows))+metric("补写奥数提纲",sum(r["source"].get("description_origin")=="editorial_outline" for r in rows),"原始详细描述缺失")+metric("前置候选",candidate_count,f"另有 {edge_count} 条明确录入关系")+'</div>'
+    blocked_html='<section class="section"><h2>已登记 BLOCKED 知识点</h2><p class="muted">来源：'+esc(production["source"])+'。本地队列尚未提交的状态不可见；六版本通过资产校验后自动从此列表移除。</p>'+('<ul>'+''.join('<li>'+link(page,route_topic(byid[e["topic_id"]]),byid[e["topic_id"]]["title"])+': '+esc(e.get("reason","已登记阻塞"))+'</li>' for e in production["blocked"])+'</ul>' if production["blocked"] else '<p>当前快照无未解决的 BLOCKED 条目。</p>')+'</section>'
+    body=head("PRODUCTION DASHBOARD","建设仪表盘","基于实际仓库数据与通过校验的发布清单生成；不收集访问量或下载量，也不把示例计入生产进度。")+metrics+blocked_html+'<section class="section"><h2>学段完成率</h2>'+table_rows(page,stage_names,stage_routes,pub)+'</section><section class="section"><h2>领域分布与完成率</h2>'+table_rows(page,domain_names,domain_routes,pub)+'</section><section class="section"><h2>年级与课程体系</h2>'+table_rows(page,grade_names,grade_routes,pub)+'</section><section class="section"><h2>数据出口</h2><p>CSV 与 JSONL 为知识点数据，不包含图片。</p><div class="actions">'+link(page,"data/knowledge_points.jsonl","全部 JSONL","button")+link(page,"data/knowledge_points.csv","全部 CSV","secondary")+link(page,"data/stats.json","机器可读统计","secondary")+'</div></section>'
     write(out,page,"仪表盘","实时构建时统计",body,"dashboard",breadcrumb(page,[("仪表盘",None)]))
     page="examples/index.html"
     examples_header=head("EXAMPLE DASHBOARD","示例看板","四套 Skill 实际渲染样例 · 支持左右翻页阅读、查看 HTML、逐张 PNG 与完整 ZIP；不计入正式发布进度。")
@@ -314,6 +336,8 @@ def main():
     shutil.copyfile(DATA/"taxonomy.json",data/"taxonomy.json")
     stats={"topics":len(rows),"published_topics":done,"published_variants":variant_count,"published_images":images,"planned_variant_slots":len(rows)*6,"editorial_outlines":sum(r["source"].get("description_origin")=="editorial_outline" for r in rows),"missing_descriptions":sum(not r["description"] for r in rows),"published_by_language":{l:sum(language_slot(a["language"])==l for v in pub.values() for a in v) for l in LANGUAGE_SLOTS},"published_by_platform":{p:sum(a["platform"]==p for v in pub.values() for a in v) for p in PLATFORM_SLOTS},"draft_variants":work["draft"],"reviewing_variants":work["reviewing"],"auto_available_variants":work["auto_available"],"editorial_published_variants":work["editorial_published"],"demo_decks":len(examples),"demo_images":sum(len(x["files"]) for x in examples),"units":len(units),"domains":len(domains),"grade_groups":len(grades),"domain_grade_groups":len({(r["domain"],group(r)) for r in rows}),"dependency_edges":edge_count,"prerequisite_candidates":candidate_count,"by_stage":{s:{"total":len(rr),"published":sum(r["id"] in pub for r in rr)} for s,rr in stages.items()},"by_domain":{d:{"total":len(rr),"published":sum(r["id"] in pub for r in rr)} for d,rr in domains.items()}}
     (data/"note-paths.json").write_text(json.dumps({r["id"]:note_dir(r).relative_to(ROOT).as_posix() for r in rows},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    stats.update({k:v for k,v in production.items() if k not in ("source","blocked")})
+    (data/"production-status.json").write_text(json.dumps(production,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     (data/"publication-status.json").write_text(json.dumps(variants,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     (data/"stats.json").write_text(json.dumps(stats,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     write(out,"404.html","页面未找到","返回数学知识库",head("404","这个页面还没有找到","请回到知识库，按标题或知识点 ID 搜索。")+link("404.html","catalog/index.html","返回知识库","button"))

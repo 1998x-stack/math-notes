@@ -210,3 +210,7 @@ A-Level P1/P2/P3/M1/S1/S2 共 143 条的 `formulas` 与 `related_terms` 现均�
 ## 数学公式声明库（增量语义迁移）
 
 [data/formulas/](data/formulas/) 与权威知识点并列，源字符串保持不变。每条公式有来源定位与文本哈希；明确纯数字关系自动精确验证，人工确认恒等式复用 Skill CAS，未确认语义保留待审。执行 `python scripts/formulas/compile_registry.py --write` 生成逐学段记录及汇总，`--check` 检查漂移。详情见[公式声明契约](data/formulas/README.md)。
+
+### 生产状态与线上验收
+
+仪表盘区分已生产知识点、六版本齐全知识点、自动资产校验、编辑审核、上线及已登记 BLOCKED。BLOCKED 来源为 `data/production-blocked.json` 的可追溯快照，不假装能读取本地 SQLite；六版本齐全时自动移除相应阻塞。用 `python -m scripts.export_blocked` 从本地生产队列更新快照并提交。部署后的 CI 对每个可用版本的 HTML、PNG、ZIP、manifest 和知识点入口逐一校验 HTTP 200 与 SHA-256。
