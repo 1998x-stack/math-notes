@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S2-C04-001",
+  "fingerprint": "47033b744932180e60d3d50287d94bc4234fd5f4191b21af5d801fcc89ebba32",
+  "call_id": "6b314ff5a0e942b696f5171c90cd0a5a",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6f8be47db95b178eb50a900e4d62e3c63c89005e331a70c38e2d587f05098520",
+  "image_sha256": [],
+  "usage": {
+    "input": 25496,
+    "output": 25901,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 25083,
+    "totalTokens": 51397
+  },
+  "outcome": "completed",
+  "output_sha256": "101ba51b4e6e488c08ee57e32f4dbbdfc21411fb0f9e64ea0e5cd335b71a99a5",
+  "completed_at": "2026-12-04T01:38:27.428098+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The source description requires recognizing notes and coins and classifying by material (纸币/硬币), but the deck only lists denominations and sorts by unit; no note/coin recognition or material classification appears. Add a card with representative notes/coins and a material-sorting example, or explicitly narrow the topic and goal and record the reduced scope."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The practice list '10元、2角、5分' is already in the same order as the target groups '元、角、分', and the answer repeats that order. Students can solve by position without reading units. Shuffle the list (e.g., 2角、5分、10元) or include multiple items per group."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The stated goal includes applying 1元=10角 and 1角=10分, but the only example/practice/answer (pp. 4–6) is unit sorting; conversion is taught on p. 3 but never assessed. Add a conversion worked example and paired practice/answer, or remove conversion from the goal."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English page 3 localization is less precise than the Chinese: the heading 'Yuan, Jiao, Fen' omits '换算' (conversion), the MathML renders '1yuan=10jiao' without standard spacing, and 'Each step between neighbouring units is ten' is vague. Use a heading such as 'Converting Yuan, Jiao and Fen', write '1 yuan = 10 jiao' and '1 jiao = 10 fen', and state 'Ten of each smaller unit make one of the next larger unit'."
+      }
+    ],
+    "evidence": [
+      "zh-CN/en p.2: the denomination lists match the topic exactly: yuan 1,2,5,10,20,50,100; jiao 1,2,5; fen 1,2,5.",
+      "zh-CN/en p.3: 1 yuan = 10 jiao and 1 jiao = 10 fen are correct; the reverse statements 10 jiao = 1 yuan and 10 fen = 1 jiao are also correct.",
+      "zh-CN/en p.4: the example correctly places 2 yuan in yuan, 5 jiao in jiao and 1 fen in fen.",
+      "zh-CN/en p.5-p.6: the practice items 10 yuan, 2 jiao and 5 fen are correctly answered as yuan, jiao and fen; the answer is not printed on p.5.",
+      "Sentence-by-sentence comparison found the same values, units and answers in both languages; the only material localization defect is the p.3 heading/formula wording noted above.",
+      "Source scope check: the topic description includes '纸币和硬币' and classification by material, but the deck pages 1-6 only cover unit classification and conversions and never mention notes or coins.",
+      "Goal alignment check: the goal includes applying the two conversion equalities, but pages 4-6 assess only unit sorting; no conversion practice or feedback is present.",
+      "Practice design check: the p.5 list order matches the p.6 group order, so position alone can produce the correct answer without reading the units."
+    ]
+  }
+}
