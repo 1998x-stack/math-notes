@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G02-S2-C06-002",
+  "fingerprint": "ce4b348c3f8faa3e11166511c9c28bc61dc972a15948147df6cdb3f3f7792593",
+  "call_id": "efae795badb8475babe1839e778866df",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "c7b4ab75938a0bc38a12475c113c2f5b264591483259e677801e2a78a016d140",
+  "image_sha256": [],
+  "usage": {
+    "input": 50048,
+    "output": 13843,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13469,
+    "totalTokens": 63891
+  },
+  "outcome": "completed",
+  "output_sha256": "8bf820a11029ba69ef1e752c4db297b0d4bdd2017523dc60a29f9e13d3614780",
+  "completed_at": "2026-12-04T06:41:39.759930+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The lead says rotation is about a fixed point or axis, but the key/takeaway and page 6 summary reduce rotation to a single fixed point ('旋转有固定点' / 'Rotation has a fixed point'). For axis rotation (e.g. a spinning top), the fixed set is the axis, not one point. Revise both languages to 'fixed centre or axis' / '固定的中心或轴' and keep the figure/text consistent."
+      }
+    ],
+    "evidence": [
+      "Page 4 (both languages): sliding window moves along a straight track with unchanged orientation, size and shape, so translation; clock hand turns about its centre, so rotation. Both classifications are correct.",
+      "Page 5 q1 (both languages): A elevator moves straight up/down, so translation; B pinwheel blades turn about the centre, so rotation. Page 6 answer_to=q1 immediately gives the same answers with reasons; no answer is printed on the practice page.",
+      "Pages 2-3 figure_spec use geometry-transform translation/rotation respectively, matching the two motions; the practice page has no figure, so no figure-based answer leak.",
+      "Text-level ZH/EN parity: card order, q1/answer_to q1, examples and answer statements correspond; the translation preserves the same mathematics, with only the page-3 axis omission noted above.",
+      "Definition check: translation preserves direction/size/shape; point rotations preserve size/shape and have a fixed centre. The only uncovered case is the axis wording introduced on page 3 but not carried into the key/takeaway."
+    ]
+  }
+}
