@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S1-C03-005",
+  "fingerprint": "81706d88406c83b5f7b43d0b81d4cae9440250f31fa9a0a781a1c4cf96a5fc10",
+  "call_id": "e33c70976e2147bc9ba5358c5ce6ce22",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e9803e87094eac9bf4e931d4452b668727cee20c3c0bce6314d880b38e5c1955",
+  "image_sha256": [],
+  "usage": {
+    "input": 50876,
+    "output": 17614,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17141,
+    "totalTokens": 68490
+  },
+  "outcome": "completed",
+  "output_sha256": "935796784214f1934dfb46f121033462e5aa2c63aea7e0c863d8df59504bd63a",
+  "completed_at": "2026-12-04T17:35:53.383043+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "The inverse formulas “部分 ÷ 整体 × 100%” and “部分 ÷ 百分比” are stated without denominator restrictions. Add 整体≠0 for the first; add 百分比≠0 for the second. Counterexamples: 整体=0 makes the first undefined; 百分比=0 with 部分=0 leaves the whole undetermined."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The method prompts are not mathematically/translationally parallel. Chinese “求整体：12是40%的多少” is malformed; English “Percentage: 15 out of 60” is only a label, not the question “what percentage,” and “Whole: 12 is 40% of what” is a fragment. Replace with “求整体：12是一个数的40%，求这个数” and “Percentage: 15 is what percent of 60?” / “Whole: 12 is 40% of what number?”"
+      }
+    ],
+    "evidence": [
+      "Page 3: 80×25%=20 and 20÷80=25%, so the worked example is correct.",
+      "Page 4: 15÷60×100%=25%; 12÷40%=30 and 30×40%=12, so the arithmetic is correct, but the Chinese and English prompts are not parallel.",
+      "Page 5: whole=200, part=150; 150÷200×100%=75%; the practice page does not reveal 75%.",
+      "Page 6: 150÷200×100%=75%; 200×75%=150; question_id pct-practice-1 matches answer_to pct-practice-1.",
+      "Page 2: without 整体≠0, 部分÷整体 is undefined at 整体=0; without 百分比≠0, 部分÷百分比 is undefined at 0%, and if 部分=0 the whole is not unique.",
+      "Both languages use the same six-card sequence, same quantities, and same final answers; no figure or exam-provenance claim is present."
+    ]
+  }
+}
