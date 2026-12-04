@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C05-001",
+  "fingerprint": "e67275e56babc405eda28337c962fc4964882ab8ef65e353716c595763fa50a4",
+  "call_id": "8a2130138c124076b982c922db69b51f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b13b6294317dbc50ec9062ebdb8ee29b96ef43e0506ed791c199ba6d2e20118e",
+  "image_sha256": [],
+  "usage": {
+    "input": 50432,
+    "output": 15967,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15401,
+    "totalTokens": 66399
+  },
+  "outcome": "completed",
+  "output_sha256": "f45435c2cfeb5aaa5298dd78ed11c03770b13c4de575cdf5a5ee9e1ccb9c35f1",
+  "completed_at": "2026-12-04T11:52:34.998546+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead says 'Tell them apart by endpoints' while the Chinese says '用端点和延伸方向来分辨'; it drops the direction criterion. Change to 'Tell them apart by endpoints and direction of extension' so the cover matches the lesson goal and the Chinese wording."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English ray/line definitions say only 'extends one way/both ways', omitting 'infinitely' (Chinese: 无限延伸; source: 无限延伸). Add 'infinitely' or 'without end' to both definitions; the same omission recurs in the page 6 recap."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English answer A says 'extends toward Q' but the Chinese says '向Q方向无限延伸'; add 'infinitely' so the answer's reason states the defining unbounded property of a ray. Also keep the line description on this page consistent with 'extends infinitely both ways'."
+      }
+    ],
+    "evidence": [
+      "Page 2 zh-CN: segment = 2 endpoints, measurable; ray = 1 endpoint, extends infinitely one way; line = 0 endpoints, extends infinitely both ways. These endpoint counts and infinite extension match the source row.",
+      "Page 3: AB = 5 cm is a finite segment with 2 endpoints; 'from A through B continues' is ray AB with endpoint A; 'through A and B both ways' is line AB with no endpoints. The identification is mathematically correct.",
+      "Pages 4-5: A (starts at P, through Q, continues) = ray PQ; B (through P and Q both ways) = line PQ; C (between P and Q, 3 cm) = segment PQ. The answer page matches, and page 4 does not reveal the answer.",
+      "Page 6 zh-CN recap: endpoint counts and infinite extension for ray/line are correct. English comparison found the missing 'infinitely' wording and the narrower page 1 lead; no contradictory endpoint count or mislabeled object was found.",
+      "No figure or figure_spec fields are present, so there is no diagram geometry to recompute; the deck's mathematical claims are verbal."
+    ]
+  }
+}
