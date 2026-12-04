@@ -1,0 +1,26 @@
+"""Checkpoint migration eligibility; never import stale review/render caches."""
+import re
+from .core import Blocked, digest, read
+
+def compatible(old,current):
+    strip=lambda p:{k:v for k,v in p.items() if k not in ("skill_hash","fingerprint")}
+    return strip(old)==strip(current)
+
+def checkpoint_state(before,*,renew=False,candidate=None):
+    if not isinstance(before,dict) or type(before.get("round")) is not int or before["round"]<0:
+        raise Blocked("invalid checkpoint")
+    previous=before.get("previous")
+    active=before.get("candidate")
+    feedback=before.get("feedback")
+    for draft in (previous,active):
+        if draft is not None and (not isinstance(draft,dict) or set(draft)!={"zh-CN","en"}):
+            raise Blocked("invalid bilingual checkpoint draft")
+    if renew:
+        # A failed first generation may have no usable previous; an explicit renewal
+        # may start fresh, but no automatic fresh generation is inferred.
+        return {"round":0,"candidate":candidate,"previous":previous,"feedback":feedback}
+    return {"round":before["round"],"candidate":active,"previous":previous,"feedback":feedback}
+
+def preserve_on_sync(row):
+    # Keep exhausted jobs terminal and recoverable; never silently renew a budget.
+    return row["status"]=="BLOCKED" and "repair budget exhausted" in (row["error"] or "")

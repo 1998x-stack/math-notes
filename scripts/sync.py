@@ -5,6 +5,9 @@ from pathlib import Path
 from .core import (STATE, Blocked, atomic_json, canonical, edition_packets, guard_dest,
                    inventory, read)
 
+from .checkpoint_migration import preserve_on_sync, compatible, checkpoint_state
+from . import recovery_journal
+
 DONE={"VERIFIED","MANUAL_REVIEW","VISUAL_SKIPPED","REUSED"}
 
 def _slots(packet,missing_ok=False):
@@ -84,9 +87,8 @@ def reconcile(conn,packets,refresh=False):
             row=dict(row); old=json.loads(row["packet"])
             if row["status"] in DONE:
                 match=None
-                for seal in _seals(key):
-                    ok,_=_seal_matches(old,seal)
-                    if ok: match=seal; break
+                seal=STATE/"work"/key/row["fingerprint"]/"seal.json"
+                if seal.is_file() and not seal.is_symlink() and _seal_matches(old,seal)[0]: match=seal
                 if match is None:
                     _archive(key,row,move_work=False,reason="completed slot differs from seal")
                     with conn:
@@ -99,6 +101,9 @@ def reconcile(conn,packets,refresh=False):
                 _flag_source_changed(report,key,old,packet)
                 continue
             if row["fingerprint"]!=packet["fingerprint"]:
+                if preserve_on_sync(row):
+                    report["blocked"].append({"key":key,"reason":"exhausted checkpoint preserved; explicit retry --repair required"})
+                    continue
                 if not refresh:
                     # Never silently mix changed task inputs with an old checkpoint.
                     changed_without_refresh.append(key)
@@ -113,6 +118,24 @@ def reconcile(conn,packets,refresh=False):
                                      ("existing unpromoted assets without matched seal; protected, manual inspection required ("+reason[:300]+")",time.time(),key))
                     report["blocked"].append({"key":key,"reason":reason[:300]})
                     continue
+                # Carry unsealed compatible drafts without resetting attempts, status
+                # or budget. Invalid/changed-input work stays subject to explicit sync.
+                source=STATE/"work"/key/row["fingerprint"]
+                target=STATE/"work"/key/packet["fingerprint"]
+                cp=source/"checkpoint.json"
+                if compatible(old,packet) and cp.is_file() and not cp.is_symlink() and not (source/"seal.json").exists():
+                    before=read(cp)
+                    try: state=checkpoint_state(before)
+                    except Blocked: state=None
+                    if state is not None and (state["candidate"] is not None or state["previous"] is not None):
+                        if target.exists():
+                            raise Blocked("new fingerprint work already exists; inspect first")
+                        saved=_archive(key,row,move_work=False,reason="preserve compatible checkpoint")
+                        atomic_json(saved/"checkpoint.json",before)
+                        recovery_journal.begin(conn,STATE,row,packet,state,None,saved,before["round"],
+                                               status=row["status"],error=row["error"],attempts=row["attempts"])
+                        report["refreshed"].append(key)
+                        continue
                 _archive(key,row,move_work=True,reason="refresh old fingerprint/checkpoint")
                 with conn:
                     conn.execute("UPDATE jobs SET packet=?,fingerprint=?,status='PENDING',attempts=0,error=NULL,updated=? WHERE key=?",
