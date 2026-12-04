@@ -107,3 +107,21 @@ python -m unittest discover -s tests -v
 ### 网站 BLOCKED 快照
 
 生产控制器停止后运行 `python -m scripts.export_blocked`，从本地 SQLite 只读导出 BLOCKED ID（不包含原始错误、prompt 或凭据）。检查并提交 `data/production-blocked.json`；main 构建自动更新仪表盘。当前队列未覆盖的既有条目保留；六版本资产通过校验后自动从网站 BLOCKED 列表移除。该快照不是实时队列。
+
+### 显式耗尽恢复与历史资产保护（2026-12-04）
+
+先优雅停止 controller 并确认 finished=true，再更新代码。**不要先全量 --sync**：代码变更会改变 fingerprint，并可能归档尚可恢复的旧 checkpoint。
+
+```bash
+scripts/.venv/bin/python -m scripts.cli inspect --topic PRI-G02-S1-C04-003
+scripts/.venv/bin/python -m scripts.cli retry --key PRI-G02-S1-C04-003 --repair
+# 或提交修订后的完整双语源 JSON（不要直接改 ready 单版）
+scripts/.venv/bin/python -m scripts.cli retry --key PRI-G02-S1-C04-003 --repair --candidate /path/to/bilingual.json
+scripts/.venv/bin/python -m scripts.cli inspect-existing --topic PRI-G01-S1-C01-001
+scripts/.venv/bin/python -m scripts.cli recover-seal --topic PRI-G01-S1-C01-001
+scripts/.venv/bin/python -m scripts.cli verify --topic PRI-G01-S1-C01-001
+```
+
+普通 retry 不会重置 exhausted round；--repair 显式续写一次有界预算。仅 repair budget exhausted、checkpoint 确实耗尽、六槽位为空、无 seal、原双语草稿与反馈存在时允许。若仅 runner/Skill 哈希漂移，保留旧工作、日志、审核缓存，新目录仅继承未验证草稿及反馈；源、路由、runtime 或目标路径变化则拒绝。--candidate 在入队前检查双语 schema/结构，仍必须执行正常独立数学审核及真实渲染。另存 archive/recovery 快照，不删除原 work。入队不等于启动任务。
+
+inspect-existing 检查六版本 schema、路由、publication、PNG 真文件/哈希/解码/尺寸、跨语言结构及同语言三平台正文；不生成 seal，不宣称独立数学或视觉通过。recover-seal 仅恢复原始 fingerprint 的可信 seal、原 ready inventory、实际六槽位完全匹配并通过资产检查的 BLOCKED 记录，保留原 fingerprint，状态 MANUAL_REVIEW。没有可信原 seal 的历史作品继续保护，必须另行提供独立复核及接纳证据。以上命令均使用 controller_lock，不手改 SQLite、不中途重启或覆盖笔记。
