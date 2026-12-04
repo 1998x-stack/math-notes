@@ -1,8 +1,24 @@
-# Derived site build output — never committed (see AGENTS.md "Website")
-_site/
-_site-*/
-_p0_audit/
-browser-artifacts/
+# ---------------------------------------------------------------------------
+# Math Notes ignore contract
+#
+# Canonical, non-reproducible content must NEVER be ignored:
+#   data/topics/**/*.jsonl   authoritative catalog
+#   notes/**                 Skill-rendered content.json / note.html / png/ / manifest
+#   .pi/skills + .claude/skills  the two Skill mirrors that must stay identical
+#   site/ schemas/ tools/ tests/  site shell, contracts, build logic, regression tests
+#
+# Only derived build output, caches, logs, local configuration and OS junk belong
+# here. git applies the LAST matching pattern, so the "core asset guard" block at
+# the bottom re-asserts canonical file types after every broad rule.
+# Enforced by tests/test_gitignore_contract.py.
+# ---------------------------------------------------------------------------
+
+# Derived site output. tools/build_site.py refuses any --out other than _site or
+# a root-level _site-* directory, so anchor these instead of matching any depth.
+/_site/
+/_site-*/
+/_p0_audit/
+/browser-artifacts/
 *.zip
 
 # Python
@@ -17,9 +33,8 @@ venv/
 .coverage.*
 htmlcov/
 
-# Node / browser tooling
+# Browser automation output (Playwright is pinned in scripts/requirements.txt)
 node_modules/
-npm-debug.log*
 playwright-report/
 test-results/
 .lighthouse/
@@ -37,9 +52,38 @@ local.json
 *.local.json
 .claude/settings.local.json
 
-# OS / editor
+# OS / editor junk
 .DS_Store
 ._*
 Thumbs.db
 .idea/
 .vscode/
+
+# ---------------------------------------------------------------------------
+# Core asset guard — deliberately last.
+#
+# These negations return canonical file types to version control even if a broad
+# rule above (or one added later, such as "*.png" or "*.jsonl") would otherwise
+# swallow the catalog or a rendered note. They cannot resurrect build output:
+# git never re-includes a file whose parent directory is excluded, and every
+# generated tree (_site/, _p0_audit/, browser-artifacts/, __pycache__/, .venv/,
+# scripts/state/) is excluded as a directory.
+#
+# Keep this list equal to the set of extensions tracked under the core trees;
+# tests/test_gitignore_contract.py fails when a new asset type is unguarded.
+# ---------------------------------------------------------------------------
+!*.gitkeep
+!*.json
+!*.jsonl
+!*.csv
+!*.md
+!*.txt
+!*.html
+!*.png
+!*.jpg
+!*.css
+!*.js
+!*.py
+!*.yml
+!*.gitignore
+!*.dockerignore
