@@ -37,7 +37,7 @@ def revise(topic,deck,lang):
     def f(i,name,zh,en):
         c[i]["figure"]=name; s(i,"caption",zh,en)
     if n==0:
-        c[1]["formula"]='<math display="block"><mtable><mtr>'+'<mtd><mtext>●</mtext></mtd>'*5+'</mtr><mtr>'+''.join(f'<mtd><mn>{i}</mn></mtd>' for i in range(1,6))+'</mtr></mtable></math>'
+        c[1]["formula"]='<math><mrow>'+''.join(f'<munder><mtext>●</mtext><mn>{i}</mn></munder>' for i in range(1,6))+'</mrow></math>'
         s(2,"takeaway","全部数完，最后一个数就是总数。","After counting every object, the last number is the total.")
         s(5,"lead","全部数完，最后一个数就是总数。","After counting every object, the last number is the total.")
     elif n==1:
@@ -69,30 +69,32 @@ def revise(topic,deck,lang):
         c[2]["formula"]=eq("9","−","4","=","5")
         m(3,0,"●"*6+"○"*3)
     elif n==6:
-        s(0,"lead","有5个圆片，添上0个会怎样？","You have 5 counters. What happens when you add 0?")
+        s(0,"lead","5个圆片，添0个？","5 counters; add 0?")
         s(1,"lead","5个圆片，再添0个，还是5个。","5 counters, add 0 counters, still 5 counters.")
         c[1]["formula"]=eq("5","+","0","=","5")
         b(1,0,"反过来，0+5=5。","Reverse the parts: 0+5=5.")
-        m(1,1,"●"*5)
+        b(1,1,"●●●●● 没有增加。","●●●●● None added.")
         s(2,"lead","5个圆片，拿走0个，还剩5个。","5 counters, take away 0, still 5 counters.")
         c[2]["formula"]=eq("5","−","0","=","5")
-        m(2,1,"●"*5)
+        b(2,1,"●●●●● 没有拿走。","●●●●● None removed.")
         s(3,"lead","盘子里有5个圆片，全部拿走。","There are 5 counters on the plate; take them all away.")
         c[3]["formula"]=eq("5","−","5","=","0")
-        m(3,1,"⊗"*5)
+        b(3,1,"⊗⊗⊗⊗⊗ 全部拿走。","⊗⊗⊗⊗⊗ All removed.")
     elif n==7:
-        s(0,"lead","只有加法和减法、没有括号，从左往右算。","Only addition and subtraction, no brackets: work left to right.")
-        c[2]["blocks"][1]["math"]=eq("5","−","2","−","1","=","2")
-        s(5,"lead","没有括号、只有加减时，从左往右算。","With only addition and subtraction and no brackets, work left to right.")
+        s(0,"lead","只有加减、无括号：从左往右。","Only add/sub, no brackets: left to right.")
+        b(2,1,"5−2−1=2。先算5−2=3，再算3−1=2。","5−2−1=2. First 5−2=3, then 3−1=2.")
+        s(5,"lead","只有加减、无括号：从左往右。","Only add/sub, no brackets: left to right.")
     elif n==8:
-        f(0,"cuboid","长方体示意图","A cuboid")
-        f(1,"cuboid","图中看见3个面，实物一共有6个面。","3 faces are visible here; the solid has 6 in total.")
-        s(1,"lead","长方体有6个平面；相对的面形状、大小相同。","A cuboid has 6 flat faces; opposite faces match in shape and size.")
+        c[1]["layout"]="visual"
+        f(1,"cuboid","图中可见3个面。","3 faces are visible.")
+        s(1,"lead","长方体一共有6个平面。","A cuboid has 6 flat faces.")
         s(1,"takeaway","相对的面形状、大小相同。","Opposite faces match in shape and size.")
-        b(1,0,"摸一摸纸盒平平的表面，再转动盒子。","Touch a flat face, then turn the box.")
-        f(2,"cuboid-net","展开后数6个面；不是立体中同时看见的面。","Count 6 unfolded faces; they are not all visible at once on the solid.")
-        s(2,"takeaway","展开图帮助找相对面，实物上再确认。","Use the net to find opposite faces, then check on the box.")
-        f(4,"cuboid-net","按面的位置找相对面。","Find opposite faces by their positions.")
+        c[1]["blocks"]=[c[1]["blocks"][1]]
+        c[2]["layout"]="visual"
+        f(2,"cuboid-net","展开图，不是同时可见的面。","A net, not faces seen all at once.")
+        s(2,"lead","展开后数6个面。","Count the 6 unfolded faces.")
+        c[2]["blocks"]=[c[2]["blocks"][1]]
+        s(2,"takeaway","展开图帮助找相对面。","Use the net to find opposite faces.")
     return d
 def load(p): return json.loads(p.read_text(encoding="utf-8"))
 def dump(p,d): p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
@@ -134,7 +136,13 @@ def process(topic,apply):
                     ("communication.py",[dest/"content.json"]),
                     ("build.py",[dest/"content.json","--out",dest/"note.html"]),
                     ("export.py",[dest/"note.html","--out",dest/"png"])]:
-                    run(sys.executable,SKILL/"scripts"/name,*args)
+                    try:
+                        run(sys.executable,SKILL/"scripts"/name,*args)
+                    except subprocess.CalledProcessError:
+                        mf=dest/"png/manifest.json"
+                        if mf.exists():
+                            print("FAILED EXPORT:",topic,lang,platform,json.dumps(load(mf)["pages"],ensure_ascii=False),flush=True)
+                        raise
                 manifest=load(dest/"png/manifest.json")
                 names=[f"card-{i:02d}.png" for i in range(1,len(d["cards"])+1)]
                 if (manifest["status"]!="PASS" or len(manifest["pages"])!=len(names)
