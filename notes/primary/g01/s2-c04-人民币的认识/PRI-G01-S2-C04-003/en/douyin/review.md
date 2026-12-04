@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G01-S2-C04-003
 
-Money: same-unit operations; 1 yuan 2 jiao minus 5 jiao equals 7 jiao, 1 yuan 5 jiao plus 6 jiao equals 2 yuan 1 jiao.
+Original carrying example correct (12+9=21 jiao). Clarify two alternative methods in concise prose and explicit same-unit inverse check.
 
 Edition: en/douyin
 
-- Content SHA-256: 791d1b436f07b17d00aa35afa6c92abb5cb10a560bc4551f6f35d1ee8aba0598
-- HTML SHA-256: 88abe04db2ed63e6358b4f63d7b05a4c0e3e770b4e03ac73db0103a0be08d5a2
-- PNG manifest SHA-256: bec0320b9849c37908af59d2b3be17d9e12694c70c57363adeba495cda9de1f5
-- Prior review SHA-256: ec90496c49ef8907e4986372a606b73e2cd2cb26efdbf375f7cb31ceb93c1b00 (historical only; available in Git)
+- Content SHA-256: c705729b3f5d95b69fc458e9d74151c07b42d7bc5a7f8085e0203300456f12a1
+- HTML SHA-256: 5a7f5c83bce92d9cc8fd1a71075181b300cdf25a84b8d9aa6e97707beb77c944
+- PNG manifest SHA-256: ec5d999a55fc5f0d2201be310319768a38c6b631c27cb4720ff4e1d232862247
+- Prior review SHA-256: e77d82f82a4b310d2de76008d7eabc894a3b3e171c1dfd7aca8a31af4416dbdf (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
