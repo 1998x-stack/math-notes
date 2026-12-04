@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G01-S2-C04-003",
+  "fingerprint": "69e5ecc88cf91fe537902cb1d3b57a4450df7c293f7b19cde756e4a8e78370c0",
+  "call_id": "95f1bc7ded2f4b98944d1829eaeaf726",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "7daf4da61c0865d0a18a22d5174ba84da7ea748904c3321d5062a086914b5bdc",
+  "image_sha256": [],
+  "usage": {
+    "input": 25818,
+    "output": 19670,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19046,
+    "totalTokens": 45488
+  },
+  "outcome": "completed",
+  "output_sha256": "fa0cf2235039223b1dcb096bfbd34bd9298abb5ebd52ff2e88b54654d1aa4a9f",
+  "completed_at": "2026-12-04T02:05:24.036328+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Both decks assert 1 yuan 2 jiao = 12 jiao without stating the necessary conversion 1 yuan = 10 jiao; add this fact visibly on the conversion page, and define yuan/jiao in English so the method is self-contained."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The English title 'Different units: change first' omits the target unit and is not equivalent to 中文 '不同单位，先换角'; change it to 'Different units: convert to jiao first'."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English MathML concatenates numbers and unit words (e.g. 3jiao, 1yuan2jiao) on pages 2-6 because the unit mtext has no leading space; insert a thin space or a leading space in the unit text so formulas read '3 jiao', '1 yuan 2 jiao'."
+      }
+    ],
+    "evidence": [
+      "p2 zh/en: 3 jiao + 5 jiao = 8 jiao; same-unit addition is correct.",
+      "p3 zh/en: 1 yuan 2 jiao = 12 jiao; 12 + 5 = 17 jiao = 1 yuan 7 jiao; arithmetic is correct, but the 1 yuan = 10 jiao conversion is not shown.",
+      "p4 zh/en: 2 + 9 = 11 jiao = 1 yuan 1 jiao; 1 yuan + 1 yuan 1 jiao = 2 yuan 1 jiao; correct.",
+      "p5 zh/en: 1 yuan 5 jiao + 6 jiao = 15 + 6 = 21 jiao = 2 yuan 1 jiao; the practice page does not expose the answer.",
+      "p6 zh/en: 5 + 6 = 11 jiao = 1 yuan 1 jiao; 1 yuan + 1 yuan 1 jiao = 2 yuan 1 jiao; matches the p5 exercise.",
+      "No figures are used, so there is no diagram geometry to verify.",
+      "Sentence-by-sentence comparison: zh/en are equivalent except the p3 English title omission; English formulas also lack standard spacing between number and unit.",
+      "Source scope: the source row's listed formulas are addition/carry and are covered; the broader description also mentions 加减, but both decks are explicitly addition-oriented."
+    ]
+  }
+}
