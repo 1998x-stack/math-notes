@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M16-04",
+  "fingerprint": "781b6929ac538ca1b5ef67b860aa1bfaece42e82b1ecfddd899d47c2cccb7212",
+  "call_id": "f1c63969ec30481caefd6ce56cc1872b",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "0ad8d88d649200c14b03e650a8e8c29eea9d6c56158d260b94bcf3985f47fb0f",
+  "image_sha256": [],
+  "usage": {
+    "input": 51176,
+    "output": 16083,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15477,
+    "totalTokens": 67259
+  },
+  "outcome": "completed",
+  "output_sha256": "5721bf3fe0f7ec60a27a71fae1aec5e228be1e612d0faa3fc48ac763b7de6abf",
+  "completed_at": "2026-12-04T16:34:07.064462+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English consistently uses 'weekday(s)' for 星期/星期几 (cover title, card 2 title, card 3 lead, card 5 lead). In English, 'weekday' commonly means Monday–Friday, so 'What weekday is ...?' is ambiguous. Replace with 'day(s) of the week' and 'What day of the week is ...?' throughout."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead 'Use the 7-day cycle and leap rule.' omits the Chinese learning outcome '推算星期与经过天数'. Add the omitted outcome, e.g. 'Use the 7-day cycle and leap-year rule to work out days of the week and elapsed days.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English leap-year rule 'divisible by 4, not by 100, or by 400' is ambiguous/incomplete. Rewrite as 'A leap year is divisible by 4 and not by 100, or divisible by 400.'"
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English hint 'Check if each is divisible by 100 and 400' can be read as requiring divisibility by both. Rewrite as 'Check separately whether each year is divisible by 100 and by 400.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: d=14 gives 14 mod 7=0, so the weekday is unchanged; the 7-day cycle statement is correct.",
+      "Page 3: 2024-03-01 is Friday; 15−1=14; 14 mod 7=0; therefore 2024-03-15 is Friday. The note correctly excludes counting the start day.",
+      "Page 4: 2024 is divisible by 4 and not by 100, so it is a leap year; the Gregorian rule is correctly illustrated.",
+      "Page 5: 2024-02-28 is Wednesday; 2024-02-29 is Thursday; 2024-03-01 is Friday. The date difference is 2 days and 2 mod 7=2, matching the answer page.",
+      "Pages 7–8: 1900 is divisible by 100 but not by 400, so it is not a leap year; 2000 is divisible by 400, so it is a leap year.",
+      "Page 6: The answer 'Friday' follows from the page 5 practice, and the practice card does not state the answer prematurely.",
+      "No figure or figure_spec is used, so no diagram geometry needed verification; both decks share the same mathematical values and answers."
+    ]
+  }
+}
