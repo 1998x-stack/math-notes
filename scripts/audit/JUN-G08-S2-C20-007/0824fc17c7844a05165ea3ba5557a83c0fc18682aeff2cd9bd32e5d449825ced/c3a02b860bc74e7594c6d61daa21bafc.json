@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G08-S2-C20-007",
+  "fingerprint": "0824fc17c7844a05165ea3ba5557a83c0fc18682aeff2cd9bd32e5d449825ced",
+  "call_id": "c3a02b860bc74e7594c6d61daa21bafc",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "1d2f4f297fec4511e866de5e4de33f76c5072d2d42b08910b87f6890ea615afc",
+  "image_sha256": [],
+  "usage": {
+    "input": 51478,
+    "output": 22088,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21356,
+    "totalTokens": 73566
+  },
+  "outcome": "completed",
+  "output_sha256": "aae3db8375e28c482a4e4500237a5a8ad3d9507767f51c144d2046adca73cbb5",
+  "completed_at": "2026-12-04T19:41:40.391880+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Pages 3–4: the deck goal says students will write a linear model, but the water-tank example presents V=20+5t without showing how it is constructed, and the taxi practice already supplies y=8+2x. Students only practise substitution, not modelling. Show the construction from initial value and rate in the example, and remove the model from the practice prompt (or revise the goal to using a given model)."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The practice asks '费用为20元时，最多乘多少千米？' / 'With a cost of 20 yuan, what is the maximum distance?' but the answer solves 8+2x=20. If the intended condition is a 20-yuan budget, write 8+2x≤20 and justify x≤6; if the cost is exactly 20, remove '最多/maximum' and ask for the distance. As written, equality and maximum are mixed."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English lead 'Let x be input, y output.' omits the Chinese instruction '先判断关系是否一次' (first decide whether the relationship is linear). Add this decision step to preserve the modelling procedure."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English takeaway 'Check the real range' is imprecise: the check 0≤6≤10 is on the real-world domain of x, not the mathematical range of y. Change it to 'Check against the real-world domain'."
+      }
+    ],
+    "evidence": [
+      "Page 3: V=20+5t; capacity V≤60 gives t≤8, and V=45 gives 20+5t=45, so t=5, which satisfies 0≤5≤8.",
+      "Page 4/5: y=8+2x; y=20 gives x=6, and 0≤6≤10. The numerical answer is correct, but the prompt says 'maximum' while the solution uses equality; under a budget interpretation the condition is 8+2x≤20, giving x≤6.",
+      "Page 2: Chinese lead includes '先判断关系是否一次'; the English lead stops at 'Let x be input, y output', omitting that key modelling decision.",
+      "Page 5: the check 0≤6≤10 verifies x is in the allowed interval; this is the domain of the model, not the range of y.",
+      "Pages 3–4: V=20+5t and y=8+2x are supplied directly; the example and practice only ask for domain and substitution, so the stated goal of writing a model is not practised.",
+      "Page 6: the formula y=kx+b, k≠0 is consistent with the examples k=5 for the water tank and k=2 for the taxi; no formula error was found."
+    ]
+  }
+}
