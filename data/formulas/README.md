@@ -46,3 +46,8 @@ Do not edit generated records. Review additions to curated.jsonl, require CAS pr
 - CI checks committed records without regenerating them. The migration was materialized on an isolated branch; the one-time write job has been removed.
 
 Curated declarations now pin `source_context_sha256` as well as the exact source text. A change in title, description, stage or domain invalidates the curation until explicitly reviewed; use the generated context digest only after checking the new source. `query_registry.py TOPIC_ID --verified-only --reverify` optionally reruns supported math assertions. Numeric evaluation also bounds intermediate rational sizes and AST work. A different checkout's verifier cannot be attributed to the currently imported one.
+
+
+## P0 assumptions, inequalities and semantic candidates
+
+The registry mirrors the expanded Skill claim schema (inequality, counterexample and explicit assumptions). A counterexample is verified only when its exact witness refutes the stated relation. `semantic_triage` is an advisory source-text classification, independent of verified claims and always review-required; ambiguous equalities are never automatically certified. The summary contains semantic candidate counts and fingerprints for both new verification/triage modules. Curated assumptions stay in the statement AST; no omitted restrictions. Unsupported equality cases, coupled hypotheses and general theorem proofs remain in review.

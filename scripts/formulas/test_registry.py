@@ -50,3 +50,13 @@ class FormulaRegistryTests(unittest.TestCase):
             self.assertEqual(len(rows),3)
             data=p.read_text();p.write_text(data.replace('"rhs":"a"','"rhs":0',1),encoding='utf-8')
             with self.assertRaises(ValueError):lookup('PRI-G01-S1-C02-004',root,True)
+
+    def test_assumption_registry(self):
+        files,s=compile_registry()
+        self.assertGreater(s['verified_by_kind']['inequality'],0)
+        self.assertEqual(sum(s['semantic_candidates'].values()),s['entries'])
+        rows=[json.loads(line) for line in files['records/primary/g05.jsonl'].splitlines()]
+        row=next(x for x in rows if x['source']['topic_id']=='PRI-G05-S2-C04-001' and x['source']['index']==1)
+        self.assertEqual(row['status'],'VERIFIED_SYMBOLIC')
+        self.assertEqual(row['statements'][0]['assumptions'],[{'kind':'ne','lhs':'c','rhs':0}])
+        self.assertTrue(row['semantic_triage']['review_required'])
