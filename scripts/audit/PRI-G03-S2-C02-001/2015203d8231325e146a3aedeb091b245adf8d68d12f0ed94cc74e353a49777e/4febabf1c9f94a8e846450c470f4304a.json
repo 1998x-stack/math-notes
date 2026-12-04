@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G03-S2-C02-001",
+  "fingerprint": "2015203d8231325e146a3aedeb091b245adf8d68d12f0ed94cc74e353a49777e",
+  "call_id": "4febabf1c9f94a8e846450c470f4304a",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a61733891b5cff1612d2fb4be178bd9551f2bf519f6fbb3882c176a2835dd494",
+  "image_sha256": [],
+  "usage": {
+    "input": 50811,
+    "output": 19639,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19276,
+    "totalTokens": 70450
+  },
+  "outcome": "completed",
+  "output_sha256": "e2e1fe70823f72a7e266cb91de3de9130d199269005759c83a414187e5c75ad9",
+  "completed_at": "2026-12-04T11:08:31.235972+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English practice takeaway is not mathematically/pedagogically equivalent to the Chinese. zh-CN says '先分步计算，按数位对齐后再相加。' while en says 'Work in parts; do not add the rows too early.' The English omits the required place-value alignment before addition and introduces an unpaired 'rows' warning. Replace it with an equivalent instruction such as 'Calculate in parts, align by place value, then add.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: 14=10+4; the 1 in 14 is in the tens place and has value 10; both languages agree.",
+      "Page 3: 23×4=92, 23×10=230, 92+230=322; both languages state the same partial products and alignment.",
+      "Pages 4–5: practice asks 32×13 and withholds the final answer; independent check: 32×3=96, 32×10=320, 96+320=416; the answer page gives 416 and uses answer_to q-32x13.",
+      "Page 6: alignment and carrying rules are consistent with the worked arithmetic; no P0 arithmetic error found.",
+      "No figure, figure_spec, or figure_scene is present in either deck, so no figure geometry could be checked.",
+      "Sentence-by-sentence comparison found the page 4 takeaway mismatch; other checked instructional sentences preserve the same arithmetic and method. No human or external verification is claimed."
+    ]
+  }
+}
