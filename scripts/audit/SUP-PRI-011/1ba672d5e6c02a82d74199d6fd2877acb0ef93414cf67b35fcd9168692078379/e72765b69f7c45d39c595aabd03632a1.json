@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-011",
+  "fingerprint": "1ba672d5e6c02a82d74199d6fd2877acb0ef93414cf67b35fcd9168692078379",
+  "call_id": "e72765b69f7c45d39c595aabd03632a1",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "cc4658e4978b05d956bb21c9af612eb8b90b68e418e281b3ca0b8d1f78e302eb",
+  "image_sha256": [],
+  "usage": {
+    "input": 51853,
+    "output": 22911,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 22128,
+    "totalTokens": 74764
+  },
+  "outcome": "completed",
+  "output_sha256": "b0be061afd89534c88081957b25a12354a442838a2b3821a5d598437306c60b8",
+  "completed_at": "2026-12-04T16:46:56.275750+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The statement \"弧长 < 整圆周长\" / \"arc < full circle\" does not specify which full circle. If read as the base circle, it is false because the sector arc equals the base circumference 2πr. Clarify: \"arc 2πr < 2πl, the circumference of the full circle of radius l\" (true because r<l)."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The \"lateral net\" figure draws a complete circle of radius 5 with two radii and an angle, not a highlighted sector. It does not visually isolate the 144° sector arc or label its length 4π, so learners may misread the net as a full circle. Draw or shade the sector bounded by two generators and the minor arc, and label the arc length 4π alongside the base circumference 4π."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The worked example uses S=½×5×4π without introducing the sector-area formula. Card 2 gives only S=πrl, so this alternative formula is an unexplained prerequisite, especially for primary learners. Either derive S=½ l × arc length from the sector or use S=πrl only."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Units are not explicit on r and l in the example (\"r=2, l=5\"; \"l=5, r=2\") while the result is 10π cm². For primary measurement, state r=2 cm and l=5 cm consistently, and add units to the page 3 caption if it is the same measured example."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English terminology shifts between \"generator\" (lead) and \"slant height\" (block). In English, a generator is the segment and slant height is its length; for primary, define or use one term consistently, e.g. \"cut along a generator; its length is the slant height l\"."
+      }
+    ],
+    "evidence": [
+      "Page 4: r=2, l=5 gives sector angle 2πr/l=4π/5=144°, arc=2πr=4π, and S=πrl=10π cm²; ½·5·4π=10π cm², so the arithmetic is correct.",
+      "Pages 5–6: r=3, l=4 satisfies l>r; arc=2πr=6π, sector angle=6π/4=3π/2=270°<360°, and S=πrl=12π cm²; ½·4·6π=12π cm², correct.",
+      "Page 3: large radius 5 with central angle 144° gives arc 5·(144π/180)=4π; small radius 2 gives circumference 4π; C at 144° on radius 5 is approximately (-4.045, 2.939), matching the scene. The equality is mathematically correct, but the figure does not isolate the sector arc.",
+      "Both languages have the same six-card order, formulas, numerical answers, and q1 practice-to-answer linkage. The translations are mathematically equivalent except for the noted terminology and ambiguity issues.",
+      "The topic is an editorial primary supplement with grade null and math_review_status not_reviewed; the deck labels itself as a primary geometry supplement and does not claim official exam provenance, so no source overclaim was found."
+    ]
+  }
+}
