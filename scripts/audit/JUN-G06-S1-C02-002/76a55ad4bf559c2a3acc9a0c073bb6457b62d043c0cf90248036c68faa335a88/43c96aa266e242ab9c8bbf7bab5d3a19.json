@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S1-C02-002",
+  "fingerprint": "76a55ad4bf559c2a3acc9a0c073bb6457b62d043c0cf90248036c68faa335a88",
+  "call_id": "43c96aa266e242ab9c8bbf7bab5d3a19",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "30c13bc0e0d7ac4b44920a0fe97704c25e221e489fcf9db98baadf6771cddf02",
+  "image_sha256": [],
+  "usage": {
+    "input": 51263,
+    "output": 30005,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 29368,
+    "totalTokens": 81268
+  },
+  "outcome": "completed",
+  "output_sha256": "6dae078b1c14d9136639ad097e2716910043870b3c68c05c56a8eac0de1c854c",
+  "completed_at": "2026-12-04T17:24:46.871775+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English card 2 uses 'top and bottom' in 'Multiply top and bottom by k' and 'k must divide both top and bottom.' The Chinese uses 分子/分母, and the Skill's English localization guide says use numerator/denominator for middle-school, reserving top/bottom as a primary bridge. Use 'Multiply the numerator and denominator by k' and 'k must divide both the numerator and denominator' (or 'be a common factor of')."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Chinese card 3 cue '看倍数' uses 倍数 (multiple) for the multiplier 2 in 2/3=(2×2)/(3×2). The number 2 is a multiplier/factor, not a multiple. The English 'See factor' is also not equivalent to '看倍数'. Use '看乘数' or '看因数' in Chinese, and align English to 'See multiplier' or 'See factor' accordingly."
+      }
+    ],
+    "evidence": [
+      "Page 1: cover states equivalent fractions and that only the written form changes; no numerical claim to recompute.",
+      "Page 2: formula a/b=(a×k)/(b×k) is valid under b≠0 and k≠0, both stated; division note that k must divide both numerator and denominator is consistent with staying within integer-numerator/denominator fractions.",
+      "Page 3: 2/3=(2×2)/(3×2)=4/6; 2≠0; both languages have the same numerical content.",
+      "Page 4: 12/18=(12÷6)/(18÷6)=2/3; 12 and 18 are divisible by 6; 2/3 is simplest; 6≠0; both languages have the same numerical content.",
+      "Page 5: 3/5=?/20 gives multiplier 20÷5=4, so numerator 3×4=12; the practice page does not print 12; question_id equiv-1 is present.",
+      "Page 6: 3/5=(3×4)/(5×4)=12/20 and 12/20 simplifies to 3/5; answer_to equiv-1 matches; the common-error statement is correct for nonzero fractions and multipliers other than 0 or 1.",
+      "Both language decks have the same 6-page sequence, same numbers, same conditions, and the same practice/answer pairing.",
+      "No figure, figure_spec, or figure_scene elements are present, so no diagram coordinate or label audit applies."
+    ]
+  }
+}
