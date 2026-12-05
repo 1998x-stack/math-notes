@@ -59,13 +59,13 @@ def revise(topic, deck, lang):
         c[2]["formula"] = column(28, 4, 112, 3)
         c[2]["blocks"][1]["text"] = tr(
             "2×4+3=11：十位写1，百位写1。",
-            "2×4+3=11: write 1 in tens and 1 in hundreds.")
+            "2×4+3=11: 1 ten, 1 hundred.")
         c[2]["takeaway"] = tr("十位上方标进位3；28×4=112。",
                                "Mark carry 3 above tens; 28×4=112.")
         c[4]["formula"] = column(36, 4, 144, 2)
         c[4]["blocks"][1]["text"] = tr(
             "3×4+2=14：十位写4，百位写1。",
-            "3×4+2=14: write 4 in tens and 1 in hundreds.")
+            "3×4+2=14: 4 tens, 1 hundred.")
         c[4]["takeaway"] = tr("十位上方标进位2；36×4=144。",
                                "Mark carry 2 above tens; 36×4=144.")
         c.insert(3, dict(layout="concept", purpose="explain",
