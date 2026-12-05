@@ -60,9 +60,11 @@ def revise(topic, deck, lang):
         set_(2, "takeaway", "先平均分，再数每份。", "Split equally, then count each group.")
         c[2]["formula"] = divide(4, 4, 1)
         set_(3, "lead", "同样是苹果，整体数量不同，每份可能不同。", "Same objects, different totals: each share may differ.")
-        c[3].pop("formula")
-        c[3]["blocks"][0]["math"] = rows((symbols("●"), symbols("●")), (symbols("●"), symbols("●")))
-        c[3]["blocks"][1]["math"] = rows((symbols("●●"), symbols("●●")), (symbols("●●"), symbols("●●")))
+        c[3]["layout"] = "concept"
+        c[3]["formula"] = rows(
+            (symbols("(●) (●) (●) (●)"),),
+            (symbols("(●●) (●●) (●●) (●●)"),))
+        set_(3, "lead", "每行是一个整体，括号内是等量的一组。", "Each row is a whole; brackets mark equal groups.")
         c[3]["blocks"][0]["title"] = tr("4个苹果", "4 apples")
         c[3]["blocks"][1]["title"] = tr("8个苹果", "8 apples")
         block(3, 0, "4组，每组1个。", "4 groups, 1 each.")
