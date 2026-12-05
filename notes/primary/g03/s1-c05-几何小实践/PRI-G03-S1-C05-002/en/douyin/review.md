@@ -1,63 +1,14 @@
-# Automated bilingual bundle review (human approval NOT_RUN)
+# Editorial revision: PRI-G03-S1-C05-002
 
-Topic: PRI-G03-S1-C05-002
+State that side lengths must be positive and measured in the same unit. For an inverse problem check that the known side is shorter than half the perimeter.
 
-Edition: douyin-en
+Edition: en/douyin
 
-Fingerprint: 44c93a1f83e2a72616b114fa7f205cf568bb81767f9dfcf2e3ef6829d6a51595
-
-Bilingual bundle hash: 71c57094287aef2e43f81f2e96c0481cc7936a4532f77981a6aed64c66c3b5a2
-
-## Independent math agent (both languages)
-
-{
-  "verdict": "pass",
-  "checked_languages": [
-    "zh-CN",
-    "en"
-  ],
-  "checked_pages": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8
-  ],
-  "issues": [],
-  "evidence": [
-    "zh-CN p2: rectangle coordinates A(0,0), B(6,0), C(6,4), D(0,4) give AB=CD=6 and BC=DA=4; 6+4+6+4=20 cm, matching the caption and takeaway.",
-    "zh-CN p3: (6+4)×2=20, consistent with p2's four-side sum and the general formula C=2(a+b).",
-    "zh-CN p4: 20÷2−4=10−4=6 cm; substituting gives 2(6+4)=20, so the inverse step is correct.",
-    "zh-CN p5/p6: practice (8+3)×2 is not answered on p5; the p6 answer 11×2=22 cm is correct and immediately follows.",
-    "zh-CN p7/p8: practice 24÷2−5 is not answered on p7; the p8 answer 12−5=7 cm is correct and verifies 2(7+5)=24.",
-    "en deck: pages 2–8 use the same coordinates, formulas, numbers, question IDs and answers as zh-CN; translations preserve the forward and inverse reasoning and the cm units.",
-    "Definitions and scope: perimeter as the total length of four sides and C=2(a+b) are correct for Grade 3; examples are valid rectangles with positive side lengths; no unsupported exam-provenance claim appears in the supplied content."
-  ]
-}
-
-## Visual review (this edition)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: visual review explicitly skipped for production"
-  ]
-}
-
-## Cross-edition comparison (first edition reviewer)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: visual review explicitly skipped for production"
-  ]
-}
-
-## Limits
-
-Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+- Content SHA-256: 86e54557a89a9b23b0e5d6372e3b3fa6e06c69a843014e0159b7813c06353dac
+- HTML SHA-256: e303a31ca45c82572afd85be1b42502af9b6debad47ccb09c4373073443e2294
+- PNG manifest SHA-256: 55dc70f69a4a09bf1b734a4aceb31a650a3802b5403b802353a2f5bf7b5e0587
+- Prior review SHA-256: a78856a955fe0d45e139cb2e30b6c255f582c7b6eda9a6be055748e1c866f9c5 (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.
