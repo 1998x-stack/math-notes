@@ -1,0 +1,78 @@
+name: Video pipeline and mirrored Manim Skills
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/video/**'
+      - 'tests/test_video_pipeline.py'
+      - 'tests/test_video_real_manim.py'
+      - 'tests/test_gitignore_contract.py'
+      - '.gitignore'
+      - '.pi/skills/manim-video-production/**'
+      - '.claude/skills/manim-video-production/**'
+      - '.pi/skills/curriculum-prompt-suite/**'
+      - '.claude/skills/curriculum-prompt-suite/**'
+      - '.github/workflows/video-pipeline.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/video/**'
+      - 'tests/test_video_pipeline.py'
+      - 'tests/test_video_real_manim.py'
+      - 'tests/test_gitignore_contract.py'
+      - '.gitignore'
+      - '.pi/skills/manim-video-production/**'
+      - '.claude/skills/manim-video-production/**'
+      - '.pi/skills/curriculum-prompt-suite/**'
+      - '.claude/skills/curriculum-prompt-suite/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-and-cache:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile video workflow
+        run: python -m compileall -q scripts/video
+      - name: Run isolated idempotency and Skill mirror tests
+        run: python -m unittest discover -s tests -p 'test_video_pipeline.py' -v
+      - name: Verify tracked/ignored content contract
+        run: python -m unittest discover -s tests -p 'test_gitignore_contract.py' -v
+      - name: Run upstream Manim production skill tests (no actual render)
+        run: |
+          python -m pip install numpy
+          python -m unittest discover -v -s .pi/skills/manim-video-production/scripts -p 'test_*.py'
+      - name: Run curriculum prompt contract tests
+        run: python -m unittest discover -v -s .pi/skills/curriculum-prompt-suite/scripts -p 'test_*.py'
+
+  real-manim:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Cairo, Pango, FFmpeg, CJK fonts and TeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends build-essential pkg-config libcairo2-dev libpango1.0-dev ffmpeg fonts-noto-cjk texlive-latex-base texlive-latex-extra texlive-fonts-recommended dvisvgm
+      - name: Install the explicitly reviewed Manim CE release
+        run: python -m pip install manim==0.22.1
+      - name: Confirm actual runtime and render both portrait profiles
+        env:
+          MATH_NOTES_REAL_MANIM: '1'
+        run: |
+          python -m manim --version
+          ffmpeg -version | head -n 1
+          fc-match 'Noto Sans CJK SC'
+          python -m unittest discover -s tests -p 'test_video_real_manim.py' -v
