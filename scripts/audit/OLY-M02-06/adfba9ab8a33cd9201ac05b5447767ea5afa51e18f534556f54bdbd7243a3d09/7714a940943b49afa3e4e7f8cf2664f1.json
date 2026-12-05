@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M02-06",
+  "fingerprint": "adfba9ab8a33cd9201ac05b5447767ea5afa51e18f534556f54bdbd7243a3d09",
+  "call_id": "7714a940943b49afa3e4e7f8cf2664f1",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6fba00394b642dd07d4dc59516ed641b40423f3f323e569b1324a766834f9201",
+  "image_sha256": [],
+  "repair_round": 7,
+  "usage": {
+    "input": 53553,
+    "output": 3940,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 1761,
+    "totalTokens": 57493
+  },
+  "outcome": "completed",
+  "output_sha256": "80defdf4a9dc02e21e328036e4555801697b0095e3af10929c5ae171063e7220",
+  "completed_at": "2026-12-04T14:36:18.394126+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "最大公因数",
+      "series": "小学奥数 · 数论与整数性质",
+      "theme": "matcha",
+      "mode": "student-feed",
+      "stage": "primary",
+      "language": "zh-CN",
+      "platform": "xiaohongshu",
+      "content_type": "notes",
+      "goal": "能求正整数的最大公因数，并解释等长切割中的最长长度。",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "最大公因数",
+          "eyebrow": "小学奥数 · 数论",
+          "lead": "用列举、分解与辗转相除，求等长切割的最长长度。",
+          "cue": "先看问题",
+          "takeaway": "公因数同时整除两个数。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "公因数与最大公因数",
+          "lead": "同时整除两个数的数叫公因数；最大的叫最大公因数。",
+          "formula": "<math display=\"block\"><mrow><mtext>GCF</mtext><mo>(</mo><mn>12</mn><mo>,</mo><mn>18</mn><mo>)</mo><mo>=</mo><mn>6</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "列举",
+              "text": "12 的因数：1，2，3，4，6，12；18 的因数：1，2，3，6，9，18。"
+            }
+          ],
+          "cue": "先列举",
+          "takeaway": "公因数可多，最大公因数只有一个。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "辗转相除法",
+          "lead": "设 a、b 为正整数，a=bq+r，0≤r<b。",
+          "formula": "<math display=\"block\"><mrow><mi>a</mi><mo>=</mo><mi>b</mi><mi>q</mi><mo>+</mo><mi>r</mi><mo>,</mo><mn>0</mn><mo>≤</mo><mi>r</mi><mo>&lt;</mo><mi>b</mi></mrow></math>",
+          "blocks": [
+            {
+              "title": "关键等式",
+              "math": "<math display=\"block\"><mrow><mtext>GCF</mtext><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>=</mo><mtext>GCF</mtext><mo>(</mo><mi>b</mi><mo>,</mo><mi>r</mi><mo>)</mo></mrow></math>",
+              "text": "因为 r=a−bq，公因数相同。"
+            }
+          ],
+          "cue": "看余数",
+          "takeaway": "余数为 0 时，GCF 就是 b。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "算一遍",
+          "lead": "用 48 和 18 连续除，直到余数为 0。",
+          "blocks": [
+            {
+              "title": "步骤",
+              "text": "48=18×2+12；18=12×1+6；12=6×2+0。所以 GCF(48,18)=6。"
+            }
+          ],
+          "cue": "跟着算",
+          "takeaway": "最后的非零余数 6 就是答案。"
+        },
+        {
+          "layout": "methods",
+          "purpose": "example",
+          "title": "例题：等长切割",
+          "lead": "24 米和 36 米绳子等长剪完且无剩余，每段最长多少米？",
+          "formula": "<math display=\"block\"><mrow><mtext>GCF</mtext><mo>(</mo><mn>24</mn><mo>,</mo><mn>36</mn><mo>)</mo><mo>=</mo><mn>12</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "分解",
+              "text": "24=2×2×2×3，36=2×2×3×3；公共质因数取最小指数得 12。"
+            }
+          ],
+          "cue": "先分解",
+          "takeaway": "无剩余，所以长度要同时整除 24 和 36。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "练习：等长彩带",
+          "lead": "30 厘米和 45 厘米彩带整根等长剪完且无剩余，每段最长多少厘米？",
+          "blocks": [
+            {
+              "title": "提示",
+              "text": "先求 30 和 45 的最大公因数。"
+            }
+          ],
+          "cue": "独立试做",
+          "takeaway": "整根剪完且无剩余，就是求 GCF。",
+          "question_id": "gcf-practice-1"
+        },
+        {
+          "layout": "summary",
+          "purpose": "answer",
+          "title": "答案：每段 15 厘米",
+          "lead": "30 和 45 的最大公因数是 15。",
+          "formula": "<math display=\"block\"><mrow><mtext>GCF</mtext><mo>(</mo><mn>30</mn><mo>,</mo><mn>45</mn><mo>)</mo><mo>=</mo><mn>15</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "验证",
+              "text": "15 整除 30 和 45；更大的数不能同时整除二者。"
+            }
+          ],
+          "cue": "对照答案",
+          "takeaway": "等长且无剩余时，最长长度就是 GCF。",
+          "answer_to": "gcf-practice-1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Greatest common factor",
+      "series": "Primary olympiad · Number theory and integers",
+      "theme": "matcha",
+      "mode": "student-feed",
+      "stage": "primary",
+      "language": "en",
+      "platform": "xiaohongshu",
+      "content_type": "notes",
+      "goal": "Find the greatest common factor of positive integers and explain the longest equal length in cutting problems.",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "Greatest common factor",
+          "eyebrow": "Primary olympiad · Number theory",
+          "lead": "Use listing, factors or Euclid to find equal-cut lengths.",
+          "cue": "Start here",
+          "takeaway": "A common factor divides both numbers."
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "Common factors and GCF",
+          "lead": "A common factor divides both numbers; the greatest is the GCF.",
+          "formula": "<math display=\"block\"><mrow><mtext>GCF</mtext><mo>(</mo><mn>12</mn><mo>,</mo><mn>18</mn><mo>)</mo><mo>=</mo><mn>6</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "Listing",
+              "text": "12: 1, 2, 3, 4, 6, 12; 18: 1, 2, 3, 6, 9, 18."
+            }
+          ],
+          "cue": "List first",
+          "takeaway": "Many common factors; only one is greatest."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "Euclid's algorithm",
+          "lead": "For positive integers a, b, a=bq+r with 0≤r<b.",
+          "formula": "<math display=\"block\"><mrow><mi>a</mi><mo>=</mo><mi>b</mi><mi>q</mi><mo>+</mo><mi>r</mi><mo>,</mo><mn>0</mn><mo>≤</mo><mi>r</mi><mo>&lt;</mo><mi>b</mi></mrow></math>",
+          "blocks": [
+            {
+              "title": "Key equality",
+              "math": "<math display=\"block\"><mrow><mtext>GCF</mtext><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>=</mo><mtext>GCF</mtext><mo>(</mo><mi>b</mi><mo>,</mo><mi>r</mi><mo>)</mo></mrow></math>",
+              "text": "Since r=a−bq, the common factors are the same."
+            }
+          ],
+          "cue": "Follow r",
+          "takeaway": "When the remainder is 0, the GCF is b."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "Worked steps",
+          "lead": "Apply it to 48 and 18 until the remainder is 0.",
+          "blocks": [
+            {
+              "title": "Steps",
+              "text": "48 = 18×2+12; 18 = 12×1+6; 12 = 6×2+0. So GCF(48, 18) = 6."
+            }
+          ],
+          "cue": "Follow steps",
+          "takeaway": "The last nonzero remainder 6 is the answer."
+        },
+        {
+          "layout": "methods",
+          "purpose": "example",
+          "title": "Example: equal cuts",
+          "lead": "24 m and 36 m ropes are cut equally with no waste. Find the greatest length.",
+          "formula": "<math display=\"block\"><mrow><mtext>GCF</mtext><mo>(</mo><mn>24</mn><mo>,</mo><mn>36</mn><mo>)</mo><mo>=</mo><mn>12</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "Factors",
+              "text": "24 = 2×2×2×3, 36 = 2×2×3×3; least powers give 12."
+            }
+          ],
+          "cue": "Factor first",
+          "takeaway": "No waste means the length divides both 24 and 36."
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "Practice: equal ribbons",
+          "lead": "30 cm and 45 cm ribbons are cut equally with no waste. Find the greatest length.",
+          "blocks": [
+            {
+              "title": "Hint",
+              "text": "Find the GCF of 30 and 45."
+            }
+          ],
+          "cue": "Try it",
+          "takeaway": "Whole pieces, no waste: find the GCF.",
+          "question_id": "gcf-practice-1"
+        },
+        {
+          "layout": "summary",
+          "purpose": "answer",
+          "title": "Answer: 15 cm per piece",
+          "lead": "The GCF of 30 and 45 is 15.",
+          "formula": "<math display=\"block\"><mrow><mtext>GCF</mtext><mo>(</mo><mn>30</mn><mo>,</mo><mn>45</mn><mo>)</mo><mo>=</mo><mn>15</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "Check",
+              "text": "15 divides 30 and 45; no larger number divides both."
+            }
+          ],
+          "cue": "Check answer",
+          "takeaway": "Equal pieces with no waste use the GCF.",
+          "answer_to": "gcf-practice-1"
+        }
+      ]
+    }
+  }
+}

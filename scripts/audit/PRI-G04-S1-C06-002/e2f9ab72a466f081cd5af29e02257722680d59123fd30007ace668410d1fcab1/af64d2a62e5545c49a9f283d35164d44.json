@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C06-002",
+  "fingerprint": "e2f9ab72a466f081cd5af29e02257722680d59123fd30007ace668410d1fcab1",
+  "call_id": "af64d2a62e5545c49a9f283d35164d44",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3f8cfb778343f4c327370448d886fbdd692e5ce1fc57403ad6438eb028b95395",
+  "image_sha256": [],
+  "usage": {
+    "input": 53069,
+    "output": 20496,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19987,
+    "totalTokens": 73565
+  },
+  "outcome": "completed",
+  "output_sha256": "4b8361a01f89af1ddb6ef7a953583d52f0329183f332a44fbe046a4bcfd65979",
+  "completed_at": "2026-12-04T12:05:58.353112+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Parallel & right angle' is not equivalent to the Chinese '平行与垂直' or the topic title 'Parallel and perpendicular lines'; it names a right angle rather than the perpendicular-line relation. Change the English deck/cover title to 'Parallel and perpendicular lines' (or 'Parallel & perpendicular')."
+      }
+    ],
+    "evidence": [
+      "Page 2: AB direction is (6,0) and CD direction is (6,0), so AB∥CD; the horizontal lines y=1 and y=-1 do not intersect. The parallel constraint and figure are mathematically consistent.",
+      "Page 3: AB direction is (6,0) and CD direction is (0,3); their dot product is 0, so AB⊥CD. The intersection is O=(0,0), the marked angle A-O-C is exactly 90°, and O is the foot.",
+      "Page 4: AB direction is (6,0), CD direction is (6,0), EF direction is (0,-3.4); EF·AB=0. Given AB∥CD, EF⊥CD at (0,-1). The figure marks the given right angle at AB and the parallel marks, not the conclusion, so the guided example does not leak its answer.",
+      "Page 5: From EF⊥AB and AB∥CD in one plane, EF⊥CD follows; the stated conclusion EF⊥CD is correct.",
+      "Pages 6-7: Given a∥b and c⊥a in one plane, c is not parallel to b, and the angle between c and b equals the angle between c and a, so c⊥b. The answer c⊥b is correct; q1 and answer_to q1 are unique and adjacent.",
+      "Pedagogy: The 7-card primary student-feed sequence contains a worked example (pages 4-5), independent practice (page 6), and immediate feedback (page 7). No P0 mathematical error was found; the identified issue is a cover-title translation defect."
+    ]
+  }
+}

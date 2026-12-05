@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-011",
+  "fingerprint": "1ba672d5e6c02a82d74199d6fd2877acb0ef93414cf67b35fcd9168692078379",
+  "call_id": "3e20b4c0a3b241ba8d77f8ff7bda20f9",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "35a46541b3f05da18a016b7fa1b59dd5674937baa412dfc862d81401ce1eadbc",
+  "image_sha256": [],
+  "usage": {
+    "input": 52598,
+    "output": 29231,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 28095,
+    "totalTokens": 81829
+  },
+  "outcome": "completed",
+  "output_sha256": "be503e9d53bf4cce08a1ebf3ac4e37532051ee2403dc1174c20380f4a942e834",
+  "completed_at": "2026-12-04T16:49:20.144174+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The canonical topic title is 圆锥的侧面展开与表面积直观, but both decks narrow the lesson to 侧面积/lateral area and never handle the base area πr² or total surface area. If the canonical title is authoritative, the lesson is incomplete; either add base/total surface area or explicitly align the canonical title and scope to lateral area. The deck also assumes π, circle circumference, variables, sector and arc length for a primary audience while prerequisites are empty."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The English deck title 'Cone lateral surface and lateral area' omits the Chinese title's '展开' (unfolding) and '直观' (intuitive) while repeating 'lateral'. Use a title such as 'Cone lateral surface unfolding and lateral area (intuitive)' to preserve scope and pedagogical emphasis."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English renders 母线 as 'straight side' ('Cut along one straight side'). A cone's lateral surface is curved; the cut is along a slant height/generatrix, a straight segment from apex to base edge. Use 'slant height (generatrix)' consistently on pages 1–3."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English uses 'arc' as a length on pages 2,3,4,6: 'arc=2πr', 'highlighted arc 4π cm', 'arc 6π cm'. Chinese says 弧长. Use 'arc length' consistently. Also page 6's 'angle <360°' should be 'central angle <360°'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Card 2's lead defines l and S but not r, yet the formula S=πrl uses r; r is only defined in the block below the formula. The cue '看对应' is answered by the takeaway '弧长2πr<2πl', not the key correspondence. For primary, define r before the formula and make the takeaway the correspondence: 扇形半径=l，弧长=2πr=底面圆周长."
+      },
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "The accent path S1–S6 is a six-chord polyline, not the circular arc. Its length is 6·2·5·sin12°≈12.475 cm, while the claimed arc length is 4π≈12.566 cm. The caption/takeaway call it '高亮弧长'/'highlighted arc'. This is not exact geometry. Use an actual arc (or a dedicated arc scene object) or clearly label the diagram schematic and rely on guide circle L; do not call the chord path the arc."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The only visual shows the final sector plus a detached base circle; it does not show the cone or the cut, so the cover's promise '看看它怎样铺平'/'see it flatten' is not represented. Add a simple cone/cut or before-after scene to make the unfolding process visible."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "For r=3,l=4 the central angle is exactly 2πr/l=6π/4=3π/2=270°. The answer page says only '圆心角<360°'/'angle <360°' and introduces 圆心角 without definition. Either give 270° and define central angle, or omit this extra statement."
+      }
+    ],
+    "evidence": [
+      "Independent check for r=2,l=5: l>r>0; h=√(25−4)=√21; sector radius 5; central angle 2πr/l=4π/5=144°; arc length 5·4π/5=4π; lateral area πrl=π·2·5=10π cm². Both language decks state these values correctly.",
+      "Independent check for r=3,l=4: h=√(16−9)=√7; sector radius 4; arc length 2πr=6π; central angle 6π/4=3π/2=270°; lateral area πrl=π·3·4=12π cm². Both language decks state the lateral area correctly.",
+      "Figure coordinates: B=(5,0), C=(5cos144°,5sin144°)≈(−4.0451,2.9389); the 144° constraint is consistent. However the accent S1–S6 chords total 6·2·5·sin12°≈12.475 cm, not 4π≈12.566 cm; only the guide circle L is the true arc.",
+      "Translation check: Chinese 弧长 is consistently rendered as 'arc', and 母线 is rendered as 'straight side'; both change mathematical precision in English even though the numerical results remain correct.",
+      "Scope check: the canonical title names 表面积 (surface area), but the cards explicitly say 'S只算侧面'/'side only' and never include base area πr². Primary prerequisites for π, circumference, variables, sector and arc length are not declared."
+    ]
+  }
+}

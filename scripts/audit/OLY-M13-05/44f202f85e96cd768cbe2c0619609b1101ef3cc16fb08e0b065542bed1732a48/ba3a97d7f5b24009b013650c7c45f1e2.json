@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M13-05",
+  "fingerprint": "44f202f85e96cd768cbe2c0619609b1101ef3cc16fb08e0b065542bed1732a48",
+  "call_id": "ba3a97d7f5b24009b013650c7c45f1e2",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "5bcad39745aeb6a0b69457551369a12a8be311a0e32d7073f740b63aac36644d",
+  "image_sha256": [],
+  "usage": {
+    "input": 50724,
+    "output": 10538,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10138,
+    "totalTokens": 61262
+  },
+  "outcome": "completed",
+  "output_sha256": "8d7f9b960933ff29fedffe1eb8ab2816150b10d659eb6daa37254b92238c900f",
+  "completed_at": "2026-12-04T16:10:54.165240+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level: the topic's core model is a flowchart of forward/reverse operations, but no card shows a flow diagram or concrete bar model; pages 2–3 move directly to the algebraic equation. Add a simple forward/reverse flow (x → +3 → ×2 → 14 and 14 → ÷2 → −3 → x) or a bar model, especially on the explain/example cards."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English cue 'Take away' is ambiguous in a primary mathematics context because 'take away' commonly means subtraction. Replace it with 'Key takeaway' or 'Remember' so it matches the Chinese cue '带走方法' and does not introduce a false mathematical association."
+      }
+    ],
+    "evidence": [
+      "Page 3 example: (4+3)×2=14; inverse 14÷2=7, 7−3=4. Correct in zh-CN and en.",
+      "Pages 4–5 practice/answer: (10−4)×3=18; inverse 18÷3=6, 6+4=10; check block (10−4)×3=18 is correct in both languages.",
+      "Page 2 states the correct reverse-order rule: undo the last operation first; addition/subtraction and multiplication/division are inverse operations. No mathematical error found.",
+      "Page 6 zh-CN '带走方法' vs en 'Take away': translation is not equivalent in a math context; 'take away' signals subtraction.",
+      "Both language decks have identical page order, formulas, answers, practice/answer linkage q1, and equivalent worked-example prose; no answer leakage on page 4."
+    ]
+  }
+}

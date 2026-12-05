@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M07-05",
+  "fingerprint": "19696d6706beae4293102439c1b2a0edfba7ee347c5d1dab4ab931a6ecd8e398",
+  "call_id": "dfd42d26cf104228a561863ad6a3fe19",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "c06657d0592eaadf898f9ba882128581abb10006361e3fba1e4b3afed90f40d6",
+  "image_sha256": [],
+  "usage": {
+    "input": 50974,
+    "output": 17365,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16706,
+    "totalTokens": 68339
+  },
+  "outcome": "completed",
+  "output_sha256": "51df5475812bb45a0ba63ee41d3e257d9a5fe78f091230b2d1dbe4d9eb3ec898",
+  "completed_at": "2026-12-04T15:15:02.318028+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Both languages state net change 3−8=−5 L/min, then calculate 40−5×5=15 and show 40−(8−3)×5=15. The arithmetic is correct, but the positive 5 is the magnitude of net outflow, not the signed net change; this conflicts with V=V0+(qi−qo)t and the `Check signs` cue. Use 40+(3−8)×5=40+(−5)×5=15, or explicitly relabel 5 as net outflow and use V=40−5×5 consistently."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English condition `tank not empty or overflowing` is logically ambiguous and can be read as `not empty OR overflowing`, which would admit overflow. Use `neither empty nor overflowing` or `not empty and not overflowing` to match the Chinese `水未空、未溢出` and the formula's validity condition."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Both languages say the result should be `between 0 and capacity` / `在0与容量之间` without specifying inclusive endpoints or the rule at a boundary. State 0≤V≤capacity and explain that if the formula would cross a boundary, the volume is capped and the rate model must be reapplied."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level scope gap: the topic description includes capacity and piecewise changes, but the deck has only one constant-rate example and one constant-rate practice, both staying inside the tank. The summary asserts `If rates change, calculate stage by stage` without a worked example or practice. Add a boundary/piecewise example or narrow the title/goal/summary to the constant-rate, no-boundary case."
+      }
+    ],
+    "evidence": [
+      "zh-CN p3: 20+(8−3)×6=20+5×6=50 L; 0<50<80, so the constant-rate model applies for the shown interval.",
+      "zh-CN p4/p5 and en p4/p5: 40+(3−8)×5=40−25=15 L; the final volume is positive, so the tank does not empty in 5 min. The displayed 40−(8−3)×5=15 is arithmetically true but uses outflow magnitude rather than signed net change.",
+      "en p2 condition check: Chinese `水未空、未溢出` is a conjunction; English `not empty or overflowing` is ambiguous and differs in logical force.",
+      "Translation comparison: all six page purposes, numbers, units, practice/answer linkage and formulas match between zh-CN and en; no figure fields are present, so there is no diagram geometry to verify.",
+      "Source scope check: the source description mentions piecewise changes, but the deck only has constant-rate segments and a summary assertion, with no worked boundary or piecewise case."
+    ]
+  }
+}

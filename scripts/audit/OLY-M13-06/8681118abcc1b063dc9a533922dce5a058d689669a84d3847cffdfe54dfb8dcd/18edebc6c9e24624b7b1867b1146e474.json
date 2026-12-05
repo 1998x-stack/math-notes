@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M13-06",
+  "fingerprint": "8681118abcc1b063dc9a533922dce5a058d689669a84d3847cffdfe54dfb8dcd",
+  "call_id": "18edebc6c9e24624b7b1867b1146e474",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d62a478461f3a7ca8eb1935f3c232a0eba57c88cd350e1e88b5755a772fa55be",
+  "image_sha256": [],
+  "usage": {
+    "input": 51208,
+    "output": 20139,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19461,
+    "totalTokens": 71347
+  },
+  "outcome": "completed",
+  "output_sha256": "e09df1e2e48eaa19db0b318d688cbf4d9513afcbd3a0ee9da9d8c8c9a60d454c",
+  "completed_at": "2026-12-04T16:14:04.322315+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "The example says '相差'/'Difference' but writes x−y=2 without stating that x is the larger number. If the clue is only an absolute difference, the model is incomplete: x=4,y=6 also fits sum 10 and |x−y|=2. State '甲比乙多2颗' or '设 x 为较大数' before the equation, and mirror this in English."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Chinese '甲有 x 颗，乙有 y 颗' lacks the counted noun, while English adds 'sweets'. Specify the object in both languages (e.g., 糖/sweets) or remove it consistently so the bilingual context is equivalent."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The independent practice already supplies both '设' and '列式' with x+y=14, x−y=4, so it only assesses solving, not the stated goal of turning two clues into two equations. Remove the filled equations (and optionally the variable setup) from the practice page and place the setup on the answer/feedback page, or narrow the goal."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The feedback page jumps from '14+4=18' to '2x=18' without showing the added left sides and gives no typical error/correction. Show (x+y)+(x−y)=14+4, then 2x=18, and add a common-error note (e.g., subtracting instead of adding, or forgetting to check)."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead 'Let x and y turn two clues into equations' is ungrammatical and omits the Chinese instruction '再相加消元'. Rewrite as 'Use x and y to turn the two clues into equations, then add to eliminate.'"
+      }
+    ],
+    "evidence": [
+      "Page 3-4: independently re-solved x+y=10, x−y=2 by adding to get 2x=12, x=6, then y=4; checks 6+4=10 and 6−4=2 are correct in both languages.",
+      "Page 5-6: independently re-solved x+y=14, x−y=4 by adding to get 2x=18, x=9, then y=5; checks 9+5=14 and 9−5=4 are correct in both languages.",
+      "Page 2: the practice card later explicitly says '较大的数为 x，较小的数为 y', but the example card does not; this confirms the missing direction condition in the example.",
+      "Page 3 and 6: verified the addition-elimination algebra is valid and no answer is leaked on the practice card; the answer page immediately follows with answer_to q1.",
+      "No figures/endpoints/domains are present beyond positive integer count contexts; the numerical solutions are positive integers. No exam provenance or source claim is made."
+    ]
+  }
+}

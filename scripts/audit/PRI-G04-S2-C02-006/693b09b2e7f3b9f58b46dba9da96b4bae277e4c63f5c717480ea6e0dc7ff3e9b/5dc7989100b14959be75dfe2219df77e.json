@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S2-C02-006",
+  "fingerprint": "693b09b2e7f3b9f58b46dba9da96b4bae277e4c63f5c717480ea6e0dc7ff3e9b",
+  "call_id": "5dc7989100b14959be75dfe2219df77e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "084cea6aa575b943eecd1c91e3fb7691b9228f90c7eba7184449cb926c8aae05",
+  "image_sha256": [],
+  "usage": {
+    "input": 51519,
+    "output": 11456,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10918,
+    "totalTokens": 62975
+  },
+  "outcome": "completed",
+  "output_sha256": "3bb71d4a697120b2dab4e48bf30aed25bbe6d2459738571aca6462d84fa0d8f4",
+  "completed_at": "2026-12-04T12:29:57.148123+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover says 'Align points' instead of 'Align decimal points'; the same ambiguous shorthand appears on page 2 ('Check points') and page 7 ('Line up points'). In a primary decimal lesson, 'points' is not equivalent to '小数点' and can be misread. Use 'decimal points' consistently."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The deck teaches the core sequence inconsistently: page 2 and page 7 say to align decimal points then fill missing 0s, but page 3 takeaway says 'fill places, then align' and page 5 lead/cue says 'fill places first.' Reorder to the standard sequence: align decimal points, then fill missing 0s, then calculate."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English block heading 'Calculate' omits the 'and place the decimal point' part of the Chinese heading '计算与点小数点'; the body text includes it, but the heading is not sentence-equivalent. Use 'Calculate and place the decimal point' or equivalent."
+      }
+    ],
+    "evidence": [
+      "zh-CN p3: 2.50 + 1.36 = 3.86; p4: 3.00 − 1.25 = 1.75; p5: 4.7 + 2.35 = 4.70 + 2.35 = 7.05; p6 check: 7.05 − 2.35 = 4.70. All arithmetic is correct.",
+      "zh-CN p2: 3 = 3.00 preserves value and makes the tenths/hundredths places explicit; p4 correctly pads the minuend before subtracting.",
+      "Both languages use the same numerical examples, the same practice q1/answer_to q1 pairing, and page 6 immediately follows page 5 with the answer; no practice answer is leaked on page 5.",
+      "Page 1/2/7 English wording uses 'points' without 'decimal' in several places; this is a localization/pedagogy defect rather than a calculation error.",
+      "Page 2 and page 7 state the correct order 'align decimal points, fill missing 0s'; page 3 and page 5 state 'fill places first, then align', creating an internal sequence conflict."
+    ]
+  }
+}

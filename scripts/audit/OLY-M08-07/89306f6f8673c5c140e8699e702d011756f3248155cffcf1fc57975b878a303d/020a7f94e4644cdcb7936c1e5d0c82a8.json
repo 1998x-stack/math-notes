@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M08-07",
+  "fingerprint": "89306f6f8673c5c140e8699e702d011756f3248155cffcf1fc57975b878a303d",
+  "call_id": "020a7f94e4644cdcb7936c1e5d0c82a8",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "8fc6a1e348a7227c3fdd41fc2bad359636ace9f28f1d9a5c10cc0093cc8d3027",
+  "image_sha256": [],
+  "usage": {
+    "input": 51824,
+    "output": 25516,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 24783,
+    "totalTokens": 77340
+  },
+  "outcome": "completed",
+  "output_sha256": "4deaa344f8b3ddbcdc7fafefb6e79254bc67886b7de9140d22c6c90ae746c941",
+  "completed_at": "2026-12-04T15:25:31.360546+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "Practice and answer use O without defining it for trapezoid EFGH. Both languages say 'trapezoid EF∥GH' but do not state that the trapezoid is EFGH or that diagonals EG and FH meet at O. Under the stated data, S△EOF=5 does not determine S△GOH. Correction: write 'In trapezoid EFGH, EF∥GH; diagonals EG and FH meet at O' in both languages, and carry the definition to the answer page."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover is not sentence-equivalent to the Chinese. The Chinese lead states both equal side-triangle areas and the upper/lower area ratio equals the squared base ratio; the English lead states only equal side triangles, and the takeaway 'Area ratio uses squared bases' is vague about which ratio and omits the equality. Correction: state both results explicitly, e.g. 'In an AB∥CD trapezoid, the diagonals form two equal side triangles; the upper:lower area ratio equals AB²:CD².'"
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "No diagram of trapezoid ABCD/EFGH with diagonals and O is present. For a primary Olympiad lesson on the butterfly model, the same-base/equal-height configuration and the equal-area wings are left entirely to prose. Correction: add an accurate labeled figure (AB∥CD, diagonals AC and BD meeting at O, equal-area wings marked) on the concept/derivation pages; keep any practice diagram answer-free."
+      }
+    ],
+    "evidence": [
+      "Page 2: AB∥CD makes the distances of C and D from AB equal, so [ABD]=[ABC]. Correct.",
+      "Page 3: O lies on BD and AC, so [ABD]=[ABO]+[AOD] and [ABC]=[ABO]+[BOC]; subtracting [ABO] gives [AOD]=[BOC]. Correct.",
+      "Page 4: AB∥CD and vertical angles at O make △AOB∼△COD; corresponding bases AB and CD give [AOB]:[COD]=AB²:CD². Correct.",
+      "Page 5: AB:CD=2:6=1:3, so area ratio 1:9 and S△COD=3×9=27. Correct.",
+      "Pages 6–7: If O is the intersection of EG and FH, EF:GH=4:8=1:2, so area ratio 1:4 and S△GOH=5×4=20. The numerical answer is correct only under that unstated definition of O.",
+      "Page 1: Chinese cover lead/takeaway both mention equal wings and the squared-base upper/lower ratio; English cover weakens/splits these claims, so the translation is not sentence-equivalent.",
+      "No figure or figure_scene fields are present in either deck for the geometric configuration."
+    ]
+  }
+}

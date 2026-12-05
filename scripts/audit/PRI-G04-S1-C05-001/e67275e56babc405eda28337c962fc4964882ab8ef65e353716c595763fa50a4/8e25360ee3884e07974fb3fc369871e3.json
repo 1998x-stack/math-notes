@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C05-001",
+  "fingerprint": "e67275e56babc405eda28337c962fc4964882ab8ef65e353716c595763fa50a4",
+  "call_id": "8e25360ee3884e07974fb3fc369871e3",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3afdc8a77fb3d6f1b491496006de70053e0698e70c2e5e25b29942819b0a32e8",
+  "image_sha256": [],
+  "usage": {
+    "input": 50320,
+    "output": 24289,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23265,
+    "totalTokens": 74609
+  },
+  "outcome": "completed",
+  "output_sha256": "5190abcda75f31e4eefb7dbcc977ed01ea4e85d5c6870f6334c266d1f6ec41f2",
+  "completed_at": "2026-12-04T11:58:16.216757+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "Example: the Given block describes only a ray from A through B and a line through A and B. The Decide block then asserts segment AB has length 5 cm, but no AB=5 cm is given and the segment is not among the givens. This is an unsupported quantitative datum and a mismatch between givens and answer in both languages. Remove the 5 cm or add AB=5 cm (and the segment object) to the givens."
+      },
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "Practice item C is not stated as a geometric object: P、Q之间3厘米 / between P and Q, 3 cm can mean the distance PQ=3 cm rather than the line segment PQ. The task asks students to name each object, so C is under-specified. Rewrite as 线段PQ长3厘米 / line segment PQ is 3 cm long, or supply an exact diagram, so the intended answer is uniquely segment PQ."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "No card contains a diagram. For a grade-4 geometry lesson on segments, rays and lines, the defining differences are spatial: two endpoint dots for a segment, one endpoint dot plus one arrowhead for a ray, and two arrowheads for a line. The text-only deck does not give students a pictorial representation to check endpoint counts or infinite extension. Add at least one exact figure with labeled endpoints and extension arrows in both languages."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The ray/line definitions omit the source's explicit infinite-extension and non-measurability properties in the concept and summary. The Chinese concept lead says 无限延伸, but the English lead says only check extension; both summaries say one way/both ways without infinite or not measurable. Add extends infinitely one way/both ways and not measurable to the ray/line blocks and summary in both languages. This is a definitional completeness and translation-equivalence issue."
+      }
+    ],
+    "evidence": [
+      "Page 1: Independent check: segment has 2 endpoints and finite measurable length; ray has 1 endpoint and extends infinitely one way; line has 0 endpoints and extends infinitely both ways. The cover's endpoint counts and mnemonic are correct in both languages.",
+      "Page 2: Independently checked definitions. Segment: 2 endpoints, measurable. Ray: 1 endpoint, one infinite direction. Line: 0 endpoints, two infinite directions. Both decks get the counts right, but the English concept card and both summaries omit the explicit infinite wording; the source row states ray and line are infinitely extending and not measurable.",
+      "Page 3: The first given (from A through B continues) is ray AB with endpoint A; the second (through A and B both ways) is line AB with no endpoints. The asserted segment AB length 5 cm is not in the givens and no AB length is supplied; this is the P0 unsupported datum.",
+      "Page 4: A (from P through Q continues) is ray PQ with endpoint P. B (through P and Q both ways) is line PQ with 0 endpoints. C (P、Q之间3厘米 / between P and Q, 3 cm) is a distance statement, not explicitly the segment PQ; the practice asks to name objects, so C is under-specified.",
+      "Page 5: Answer A is correct: ray PQ, endpoint P, extends infinitely toward Q. Answer B is correct: line PQ, 0 endpoints, both ways. Answer C is correct only under the intended reading segment PQ = 3 cm; it does not resolve the page-4 ambiguity. The practice page 4 does not leak the answer.",
+      "Page 6: Summary counts are correct: segment 2 endpoints and measurable, ray 1 endpoint and one way, line 0 endpoints and two ways. It repeats the omission of infinite and not measurable for ray and line; this is a definitional completeness issue, not a count error.",
+      "Page 0: No card has a figure. For primary geometry, the endpoint/arrowhead differences are spatial; the text-only deck does not provide a pictorial representation. Add at least one exact diagram with two endpoint dots for a segment, one dot and one arrowhead for a ray, two arrowheads for a line, with labels A/B and a caption.",
+      "Source scope: Topic row PRI-G04-S1-C05-001 describes segment/ray/line with 2/1/0 endpoints and says ray/line are infinitely extending and not measurable. The deck is in scope, but the example adds an unsupported 5 cm length and the English/summary omit the infinite/non-measurable wording."
+    ]
+  }
+}

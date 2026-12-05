@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C02-003",
+  "fingerprint": "7a9ba70d792da5fd5a6d5d7b90565ca3bbe1899892c50d835b0f521b965b7eb0",
+  "call_id": "f9ddfc5793804c4cb41b3c61ec3e15ef",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "4081ea12b2022caaa3c496b0a4264ff0a169a163d222b0d712cb2fda6c45dc05",
+  "image_sha256": [],
+  "usage": {
+    "input": 49969,
+    "output": 12846,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12389,
+    "totalTokens": 62815
+  },
+  "outcome": "completed",
+  "output_sha256": "2257405d847020497dfcdc628de003a65fda1eeed20a9f6ee13aea2e40e4bd9a",
+  "completed_at": "2026-12-04T11:32:57.574339+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The rule '最高位0不写' / 'omit a leading 0' is overbroad and conflicts with the required middle group 0050 in 3|0050|0000. Clarify that only a zero before the entire numeral is omitted; zeros inside each four-digit group must be kept."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The source formula '三亿零五十万写作:305000000' is arithmetically wrong: 305000000 is 三亿零五百万. The deck's 300500000 is correct, but the source record/provenance should be corrected or annotated."
+      }
+    ],
+    "evidence": [
+      "Page 1: cover goal and lead are consistent with the source rule; no computation.",
+      "Page 2: four-digit groups are 个级/万级/亿级; the answer 3|0050|0000 requires keeping the two leading zeros inside 0050, so the blanket 'omit a leading 0' wording is unsafe.",
+      "Page 3: 二千五百万 = 25,000,000 = 2500|0000; English 'twenty-five million' = 25,000,000, so the example is correct in both languages.",
+      "Page 4: 三亿零五十万 = 300,000,000 + 500,000 = 300,500,000; English 'three hundred million five hundred thousand' = 300,500,000, so the practice prompt is correct.",
+      "Page 5: answer 300500000 groups as 3|0050|0000; the 5 is in the hundred-thousands place and the zeros in 0050 are placeholders, so the answer is correct.",
+      "Source check: 305000000 groups as 3|0500|0000 and reads 三亿零五百万, not 三亿零五十万; therefore the source formula is inconsistent with the deck."
+    ]
+  }
+}

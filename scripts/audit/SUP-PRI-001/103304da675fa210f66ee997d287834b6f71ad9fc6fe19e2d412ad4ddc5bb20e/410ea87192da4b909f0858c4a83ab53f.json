@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-001",
+  "fingerprint": "103304da675fa210f66ee997d287834b6f71ad9fc6fe19e2d412ad4ddc5bb20e",
+  "call_id": "410ea87192da4b909f0858c4a83ab53f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b600fb99a5c4c5d8dd790af254576f14f5f695e1f975abf644b23e1d8ec63289",
+  "image_sha256": [],
+  "usage": {
+    "input": 50256,
+    "output": 15185,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14724,
+    "totalTokens": 65441
+  },
+  "outcome": "completed",
+  "output_sha256": "82c2e4a855996f6e8f657fe9e4172be2a7fced0064d393fb08ed657078b3f85f",
+  "completed_at": "2026-12-04T16:35:20.830167+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "Both language decks: the worked example writes `10−3=7 cm` without units on 10 and 3, and the caption says the ruler starts at 3 cm (EN: `The ruler starts at 3 cm`; ZH: `尺的起点在 3 cm`). The ruler scale starts at 0; the measured object/segment spans from the 3 cm mark to the 10 cm mark. Correct the equation to `10 cm − 3 cm = 7 cm` and the caption to `The object spans from the 3 cm mark to the 10 cm mark` / `物体从 3 cm 刻度到 10 cm 刻度`."
+      }
+    ],
+    "evidence": [
+      "Page 2: 1 m=100 cm, 1 km=1000 m, 1 dm=10 cm and 1 cm=10 mm are all correct.",
+      "Page 3: figure_spec start=3, length=7 gives end=10 and measured length 10−3=7 cm. The numerical result is correct, but the equation omits units on the operands and the caption mislabels the ruler's start.",
+      "Page 4: 30 mm=3 cm is correct; a 400 m running track is a plausible example; no exact grade or exam claim is made.",
+      "Pages 5–6: with options mm/cm/m, 18 cm is the plausible pencil length; 18 mm=1.8 cm is too short and 18 m is too long. 2 m=200 cm is correct. q1 is paired with answer_to q1.",
+      "Translation comparison: both decks use the same numbers, units, figure_spec, question_id/answer_to and answer values; the page 3 caption/notation defect is present in both languages.",
+      "Source scope: the topic is a primary editorial supplement with grade=null; the deck says primary only and does not claim an exact grade or official curriculum alignment."
+    ]
+  }
+}

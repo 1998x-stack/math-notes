@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S2-C03-002",
+  "fingerprint": "d52b8be57833b4d3f37e559ce12d18fa3cbd934c3548b0beb5587044a2ae419f",
+  "call_id": "abdf7f9f22c4433c951a390dd2edfb48",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "42913e2bc0f46e05c9dac169ab038033e2fe3bd5e709fcf845484c6e864b5f04",
+  "image_sha256": [],
+  "usage": {
+    "input": 50738,
+    "output": 18985,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18240,
+    "totalTokens": 69723
+  },
+  "outcome": "completed",
+  "output_sha256": "e5fb88b6b04982d72fa89c35bfc8c3710d92dd6062c28305b2553889025ed7f2",
+  "completed_at": "2026-12-04T12:30:11.634521+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English example drops the Chinese context “借出” and the unit “本”: “storybooks 30, science books 20, picture books 45, comics 35” is not fully equivalent to “故事书30本，科普书20本，绘本45本，漫画书35本” and leaves the quantities ambiguous. Fix to e.g. “Four types of books borrowed: 30 storybooks, 20 science books, 45 picture books, 35 comics” or “storybooks: 30 books; …”."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English example drops the unit “本” and labels only Monday–Wednesday as “this week”; the Chinese “本周借出：周一…周三…” also leaves the week incomplete. Fix to “Books of one type borrowed from Monday to Wednesday: Monday 10 books, Tuesday 20 books, Wednesday 30 books” or supply the missing days."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English water-use data drops the unit “桶”: “Mon 8, Tue 10, Wed 9, Thu 12” is ambiguous. Fix to “Mon 8 buckets, Tue 10 buckets, Wed 9 buckets, Thu 12 buckets”."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The rule “compare amounts → bar chart; observe change → line graph” omits the condition that line graphs require time-ordered/continuous data; the page-2 categorical book data would not be appropriate as a line graph. The cover/page-4 claim “same data, different questions” is also not demonstrated because each example uses a different data set. Fix by using one time-ordered data set for two questions or qualifying the rule."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Neither deck contains an actual bar-chart or line-graph figure; the topic’s core visual distinction is only described in prose. Add at least one paired bar chart and line graph with axes/units using the given counts, or a comparison figure, so learners can see how the same time-ordered data appears in both forms."
+      }
+    ],
+    "evidence": [
+      "Page 5 re-solved: water counts 8,10,9,12; the task asks comparison of daily amounts, so a bar chart is a valid and direct choice.",
+      "Pages 6–7 re-solved: temperatures 18,20,19,22,21; the task asks Monday–Friday trend, so a line graph is valid. Thursday is hottest at 22°C; the answer note that a bar chart could also compare the hottest day is true, not answer leakage.",
+      "Pages 2–3 data are internally consistent: 30/20/45/35 and 10/20/30. Page 2 is categorical and suits a bar chart; page 3 is time-ordered and suits a line graph.",
+      "Page 7 answer_to “q1” matches page 6 question_id “q1”; the practice answer appears only after the practice page.",
+      "Line-by-line bilingual check found missing English units: zh page 2 “30本” etc. vs en “30”; zh page 3 “10本” etc. vs en “10”; zh page 5 “8桶” etc. vs en “8”."
+    ]
+  }
+}

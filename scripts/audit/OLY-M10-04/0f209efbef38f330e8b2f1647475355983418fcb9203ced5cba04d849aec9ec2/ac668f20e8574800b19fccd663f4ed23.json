@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M10-04",
+  "fingerprint": "0f209efbef38f330e8b2f1647475355983418fcb9203ced5cba04d849aec9ec2",
+  "call_id": "ac668f20e8574800b19fccd663f4ed23",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "1aa4def93a9de8203a7c74ccdba34e3ac091c9dee4bd9424abff99e55e4bdf90",
+  "image_sha256": [],
+  "usage": {
+    "input": 49900,
+    "output": 5484,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 4978,
+    "totalTokens": 55384
+  },
+  "outcome": "completed",
+  "output_sha256": "c9a3fd0b4e863c86b567f0fe37d1a4fd18439e7fc44afa89b84e74daaac16bcb",
+  "completed_at": "2026-12-04T15:46:16.141464+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The deck title and method card promise tree diagrams, but the tree method is only described in one sentence and no actual tree diagram or table is shown. Add a concrete two-level tree (for example, shirts A/B branching to trousers 1/2/3) or a table so the method is modeled, not merely named."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The English title 'List: 2 shirts, 3 trousers' is not idiomatic or precise for counting pairs of trousers. Use '2 shirts and 3 pairs of trousers' (and consistently 'pair of trousers' in the task) to match the Chinese 3条裤子 and avoid ambiguity."
+      }
+    ],
+    "evidence": [
+      "Page 1: cover correctly identifies the topic and primary grade range; no mathematical claim to verify.",
+      "Page 2: statements '每个选择分一支' / 'One branch per choice' and '同一层写同一步' / 'Same layer, same step' are conceptually consistent with two-step listing, but no tree diagram or table is actually drawn; flagged as a pedagogical gap.",
+      "Page 3: independently checked 2 shirts × 3 trousers = 6; the listed outcomes A1, A2, A3, B1, B2, B3 are exactly 6 unique pairings with no repeat or omission.",
+      "Page 4: practice asks for one shirt from A, B, C and one pair from trousers 1–4; the answer is not revealed on the practice page, and question_id oly-m10-04-q1 is present.",
+      "Page 5: answer_to matches oly-m10-04-q1; the list A1–A4, B1–B4, C1–C4 contains exactly 12 unique outcomes, and 3 × 4 = 12 is correct.",
+      "Both zh-CN and en decks have identical page order, numbers, labels, and answer pairing; the only translation defect found is the imprecise English '3 trousers' on page 3.",
+      "Source scope: the examples are generic counting examples, not claimed as real exam questions; the primary 3–6 grade framing matches the supplied topic metadata."
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C06-003",
+  "fingerprint": "9349c6acb6307e09faa20250a098a8bcbf3ad3a6f8c75439d854a0992f6a34d0",
+  "call_id": "d0172eeba47c4911978c42523be774d2",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "37c0b24a772ad6ec60396af20a76bf73ea70c9f2f7644b423fea692309b41599",
+  "image_sha256": [],
+  "usage": {
+    "input": 51811,
+    "output": 14235,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13487,
+    "totalTokens": 66046
+  },
+  "outcome": "completed",
+  "output_sha256": "5cbd03514784382e8174e4f2a6fdf196a0cc1d9483c2c56288a679faf2f464b2",
+  "completed_at": "2026-12-04T12:04:40.356311+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both decks label '两组对边分别平行且相等 / Both pairs of opposite sides are parallel and equal' as the definition. This treats the derived equality of opposite sides as part of the defining condition and omits that the object is a quadrilateral. Correct to: '两组对边分别平行的四边形是平行四边形；平行四边形的对边相等。' / 'A quadrilateral with both pairs of opposite sides parallel is a parallelogram; its opposite sides are then equal.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The comparison uses '斜边 / slant side' for a parallelogram side, which is nonstandard, and states only that height is perpendicular to the base. The source definition requires the height to be the perpendicular distance between the lines containing the two parallel sides, with the foot allowed on an extension of the base. Replace '斜边' with '侧边' (or '斜着的边') and add the line/extension condition in both languages."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The independent practice uses base 6 cm and height 4 cm, giving area 24 cm²—the same answer as the worked example on page 3 (8×3=24 cm²). A learner can copy/reuse the example's numeric answer without doing the new calculation. Change the practice dimensions to produce a different product, for example base 7 cm and height 3 cm (21 cm²), and update the figure and page 6 answer consistently."
+      }
+    ],
+    "evidence": [
+      "Page 3: recomputed scene A(0,0), B(8,0), D(2,3), C(10,3), E(2,0); AB=8, DE=3, AD=sqrt(13); height is perpendicular to AB and area 8×3=24. The figure and answer are mathematically correct.",
+      "Page 5: recomputed scene A(0,0), B(6,0), D(2,4), C(8,4), E(2,0); AB=6, DE=4, AD=sqrt(20); height is perpendicular to AB and area 6×4=24. The figure and answer are mathematically correct, but the area duplicates page 3's answer.",
+      "Page 6: 6×4=24 and the unit cm² are correct in both languages; the answer card is correctly linked to question p1.",
+      "Page 2: both languages state opposite sides are parallel and equal under the heading Definition/定义; this is a true property of a parallelogram but not the minimal defining condition used by the source row.",
+      "Page 4: both languages do not state that the height foot may lie on an extension of the base, and they use the nonstandard term '斜边/slant side'; the source description explicitly allows the foot on the extension.",
+      "Page-by-page bilingual comparison: pages 1–6 have matching card purposes, order, figure specifications, and numeric formulas; the only substantive differences are the Chinese/English prose and the issues above."
+    ]
+  }
+}

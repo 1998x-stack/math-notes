@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M12-01",
+  "fingerprint": "470b5144ff95808b5f48a397b787c0831e5e9ac6f5c9c3e2aebe74614ceae6dd",
+  "call_id": "89f932d0ff724ef696892aed0544f1af",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d2a81f3785419ef56dd37cdf3fa34f9d0bc5abd9deb34dd8394171594a9a3a80",
+  "image_sha256": [],
+  "usage": {
+    "input": 50675,
+    "output": 9833,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9117,
+    "totalTokens": 60508
+  },
+  "outcome": "completed",
+  "output_sha256": "9d200e4ee41acea3e6b0fa7f607c84dd2208b925b65526b634b8368f85f2818f",
+  "completed_at": "2026-12-04T16:00:14.417632+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The deck never renders a Venn diagram; page 2 only describes circles in prose, and pages 3–5 use formulas/text. For a primary lesson titled 'Sets and Venn diagrams', add an accurate two-circle Venn diagram with U and labeled A-only/B-only/both/neither regions (and a masked version for the practice page) so learners can map the abstract symbols to regions."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The complement definition is incomplete in both languages: '不属A是补集' / 'Not A: complement' omits the universal set. State 'A的补集是在全集U中不属于A的元素' / 'the complement of A in U is U∖A (or A^c within U)'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English terminology is inaccurate: '符号' is translated as 'Signs', which suggests plus/minus signs rather than set notation. Use 'Symbols' or 'Notation'; also replace vague 'either side/both sides' with 'in A or B' and 'in both A and B'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English pages 3–4 translate '全集' as 'in all' ('20 students in all', '18 students in all'), losing the explicit universal set U. Use 'the universal set U has 20 students' and 'U has 18 students' to preserve the Chinese set-theoretic condition and support the complement definition."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The English takeaway 'The 4 in both counts once' is ambiguous/awkward. Rewrite as 'The 4 in the overlap is counted once' or 'The 4 in both sets is counted once'."
+      }
+    ],
+    "evidence": [
+      "Page 3 zh/en: |U|=20, |A|=12, |B|=10, |A∩B|=5; A-only 12−5=7; B-only 10−5=5; union 12+10−5=17; neither 20−17=3; region sum 7+5+5+3=20.",
+      "Pages 4–5 zh/en: |U|=18, |A|=11, |B|=9, |A∩B|=4; A-only 11−4=7; B-only 9−4=5; union 11+9−4=16; neither 18−16=2; region sum 7+5+4+2=18.",
+      "Page 4 practice q1 is followed immediately by page 5 answer_to q1; both languages use the same question_id/answer_to pairing.",
+      "Pages 1–6 have matching layouts and purposes across zh-CN and en; the six card sequence is hook→explain→example→practice→answer→recap.",
+      "No figure, figure_spec, or figure_scene appears on any card in either language; the Venn-diagram topic is represented only by text/formulas.",
+      "The deck uses planned editorial-outline source scope and does not claim a real exam provenance; no fabricated source issue was found."
+    ]
+  }
+}

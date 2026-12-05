@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M09-04",
+  "fingerprint": "ca2faeae317e22f591011683ad978b8916094c93d106b2620fde5c8dacfead97",
+  "call_id": "0ac3768f2e014328a8c4aa97292ab162",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3443cb728c9699c9dd05ad351764be8a25ed1eaec31ef6ab62713177a268d5b4",
+  "image_sha256": [],
+  "usage": {
+    "input": 50370,
+    "output": 18748,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18214,
+    "totalTokens": 69118
+  },
+  "outcome": "completed",
+  "output_sha256": "ee5817be729c0f5c25f3fa4e341b65498f954f3107c1a7e4afa6b00790fb07eb",
+  "completed_at": "2026-12-04T15:41:43.387326+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Both languages state '矮块不会改变投影轮廓' / 'Shorter stacks do not change the projected outline' without qualification. This is false when a short stack is the only or tallest block on a sightline. Correct to: a shorter stack hidden by a taller stack on the same sightline does not change that view; the view records the maximum height per column/row."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The 2×3 answer says '3列和2行各需一个高2的格子' / '3 columns and 2 rows each need a cell of height 2', which can imply five distinct height-2 cells. The intended minimum uses three height-2 cells because one cell can satisfy one column and one row simultaneously. Add that sharing argument and state the lower bound is three because each of the three columns needs a height-2 cell."
+      }
+    ],
+    "evidence": [
+      "zh-CN/en card 3: 2×2 top view full, front/side maxima 2 and 2. Re-solved min=6 with heights [[2,1],[1,2]]; max=8 with all four cells height 2. Formula 6≤total≤8 is correct.",
+      "zh-CN/en cards 5-6: 2×3 top view full, front maxima 2,2,2 and side maxima 2,2. Re-solved min=9: six cells at least 1 plus three extra blocks for three columns, feasible as [[2,2,1],[1,1,2]]; max=12 with all six cells height 2. Formula 9≤total≤12 is correct.",
+      "Figure_spec area-grid rows=2 columns=3 question=true shows the given top-view footprint and withholds only the computed area, not the 9/12 answer; the caption supplies front/side maxima. No answer leak found.",
+      "Both languages preserve page order, formulas, numerical data, example/practice/answer sequence, and conclusions. The two flagged sentences are equally imprecise in both languages; no translation-specific mathematical divergence found.",
+      "Topic is a primary Olympiad editorial outline, and the deck does not claim exam provenance; scope matches orthographic views, block stacks, occlusion/non-uniqueness, and least/greatest counts."
+    ]
+  }
+}

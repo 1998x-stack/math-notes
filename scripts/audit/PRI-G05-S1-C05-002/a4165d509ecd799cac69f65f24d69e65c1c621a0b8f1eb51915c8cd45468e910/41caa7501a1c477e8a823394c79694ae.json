@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S1-C05-002",
+  "fingerprint": "a4165d509ecd799cac69f65f24d69e65c1c621a0b8f1eb51915c8cd45468e910",
+  "call_id": "41caa7501a1c477e8a823394c79694ae",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "896538bb740aa5d9f1beb6b149ba2535c2d1008415efc173745cdc222bc3eb2a",
+  "image_sha256": [],
+  "usage": {
+    "input": 50801,
+    "output": 16699,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16166,
+    "totalTokens": 67500
+  },
+  "outcome": "completed",
+  "output_sha256": "8ae4bec3e2947bbddcf0b1c890cc880ef3c3a9de80dbcbf400365109ed31f429",
+  "completed_at": "2026-12-04T12:54:22.068345+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The pairing derivation is underspecified and has no diagram. '沿对应边拼在一起' / 'joined along matching sides' does not state that one copy must be rotated 180° about the midpoint of the shared side (corresponding endpoints reversed), nor that the chosen triangle base becomes a parallelogram side with the same perpendicular height. A simple reflection along a corresponding side can produce a kite or larger triangle, not a parallelogram. Without showing this, the step from the parallelogram area a×h to the triangle area a×h÷2 is not fully justified for Grade 5. Correction: add an exact figure and sentence showing the 180° pairing, the resulting parallelogram, and mark the common base a and corresponding height h on both shapes."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The independent practice only asks the learner to compute the area and write the unit. It does not assess the stated goal '能通过拼合法说明三角形面积公式' because the learner is never asked to explain or select the reason for ÷2. Correction: add a short explanation prompt or diagram-ordering check (for example, '为什么这个三角形面积是平行四边形的一半？') with feedback on page 6."
+      }
+    ],
+    "evidence": [
+      "Checked both zh-CN and en decks page by page; page order, formulas, numbers, purposes, and answer linkage are aligned across languages.",
+      "Page 4 worked example: 8×5÷2 = 40÷2 = 20 cm², correct.",
+      "Pages 5–6 practice/feedback: 6×4÷2 = 24÷2 = 12 cm², correct; the practice has question_id tri-area-1 and the answer card has answer_to tri-area-1, so the answer is not leaked before the practice.",
+      "Page 3 formula S=a×h÷2 is correct when a is a base and h is the corresponding perpendicular height; page 6's reason that the triangle is half of a same-base, same-height parallelogram is mathematically correct.",
+      "No fabricated exam/source provenance or out-of-scope content found; the content stays within Grade 5 triangle area.",
+      "The defects are pedagogical/derivation clarity, not numerical errors: page 2 omits the precise pairing/base-height correspondence, and page 5 does not assess the explanation half of the stated goal."
+    ]
+  }
+}

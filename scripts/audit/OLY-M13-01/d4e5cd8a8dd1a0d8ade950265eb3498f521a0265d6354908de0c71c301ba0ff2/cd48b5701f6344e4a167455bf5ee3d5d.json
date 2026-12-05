@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M13-01",
+  "fingerprint": "d4e5cd8a8dd1a0d8ade950265eb3498f521a0265d6354908de0c71c301ba0ff2",
+  "call_id": "cd48b5701f6344e4a167455bf5ee3d5d",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d2ab3419622deac5f0dc2b0de2707a305f8be02ee5dd8bb0688680e5588133a9",
+  "image_sha256": [],
+  "usage": {
+    "input": 53045,
+    "output": 29412,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 28701,
+    "totalTokens": 82457
+  },
+  "outcome": "completed",
+  "output_sha256": "8fa1552e7721da3877e602e215053b374d4e0efa29566f0dd67a8d67e81bcb9c",
+  "completed_at": "2026-12-04T16:12:42.847736+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The example names the ropes '蓝绳/红绳' and English 'blue/red', but the figure_scene segments use only theme accent/secondary styles; with the matcha theme the accent is green, and no segment labels are visible. The colour names therefore do not reliably identify the 1-part and 3-part bars. Use length-based labels (short/long) or add a visible legend/labels; in English also write 'red rope'/'blue rope' rather than colour adjectives alone."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English lead 'Long is 4 times short. Together they are 40 m. How long is short?' uses adjectives as nouns and omits 'rope'; it is not self-contained/idiomatic. Change to 'The long rope is 4 times the short rope. Together they are 40 m. How long is the short rope?'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English summary says 'Add 1 part to the multiplier'; the multiplier is a number (e.g. 4), while total parts are multiplier + 1. Change to 'Add 1 to the multiplier to get the total number of parts, then divide the total by that number.'"
+      }
+    ],
+    "evidence": [
+      "p2: blue=1 part, red=3 parts, total=4 parts; 24÷4=6, blue=6 m, red=18 m; 6+18=24 and 18=3×6. Figure coordinates: blue 0–1, red 0–3 in three unit segments, total 0–4 in four unit segments, all inside bounds [0,4.5,-4.5,0.5].",
+      "p4: short=1 part, long=4 parts, total=5 parts; 40÷5=8, short=8 m, long=32 m; 8+32=40 and 32=4×8. Figure: short 0–1, long 0–4 in four unit segments, inside bounds [0,4.5,-2.5,0.5].",
+      "p3: 24÷(3+1)=6; p5: 40÷(4+1)=8 and check 8+32=40 with 32=4×8. Arithmetic is correct in both languages.",
+      "Source scope: OLY-M13-01 is a planned Olympiad editorial outline, not an official exam problem; the deck labels it as Olympiad and does not claim exam provenance. The note is a focused multiples-and-total bar-model lesson; difference relationships from the broader topic description are not claimed.",
+      "Translation: p2 and p4 English use colour/adjective nouns without the noun 'rope'; p6 wording 'Add 1 part to the multiplier' is dimensionally ambiguous."
+    ]
+  }
+}

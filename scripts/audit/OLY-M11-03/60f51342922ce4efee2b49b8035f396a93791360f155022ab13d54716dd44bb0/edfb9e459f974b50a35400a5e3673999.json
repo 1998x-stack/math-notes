@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M11-03",
+  "fingerprint": "60f51342922ce4efee2b49b8035f396a93791360f155022ab13d54716dd44bb0",
+  "call_id": "edfb9e459f974b50a35400a5e3673999",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "752c2447598e79982a628eb80b44ae00b9d6620bcfd21fbd9ffa27796dfc8bb4",
+  "image_sha256": [],
+  "usage": {
+    "input": 49997,
+    "output": 12685,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12169,
+    "totalTokens": 62682
+  },
+  "outcome": "completed",
+  "output_sha256": "9ecfcbe8dea947f340c417e76dbb8c92f0cf0dd2b60668f0a1f82654eb218779",
+  "completed_at": "2026-12-04T15:54:26.606850+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The elimination rule is under-specified in both languages: '只剩一格就是答案' / 'the only empty cell is the answer' does not say 'in that row or column'. In a 3×3 matching there are three matches, so a learner could read this as a single global answer. Correction: 'If a row or column has exactly one empty cell, fill it, then cross out the rest of its row and column.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English 'all colours differ' is not equivalent to Chinese '三人不同色'; it can read as a tautology about the three colours. Correction: 'the three children choose different colours' or 'no two children choose the same colour'. Also replace 'most limited person' with 'person with the fewest options' / 'most constrained person'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English 'Start with the colour already given' mismatches Chinese '先确定已给颜色的人' and the block title 'Who first?'. It should say 'Start with the person whose colour is already given.'"
+      }
+    ],
+    "evidence": [
+      "Chinese example solved independently: Hong cannot be red or blue, so Hong=green; remaining red/blue for Ming/Gang; Ming≠red, so Ming=blue and Gang=red. Unique.",
+      "English example has the same assignments: Hong=green, Ming=blue, Gang=red. Consistent.",
+      "Chinese practice solved independently: Fang=purple; remaining yellow/orange; Yun≠yellow, so Yun=orange and Le=yellow. Unique and matches the answer page.",
+      "English practice has the same assignments: Fang=purple, Yun=orange, Le=yellow. Consistent.",
+      "The one-to-one premise is supplied by '三人不同色' / 'all different' and the 3×3 row/column rule; no endpoint, domain, equality-case, or counterexample issue arises in this finite matching task.",
+      "The topic source is a proposed editorial Olympiad outline with no original problem text; the deck uses independently authored examples and does not claim exam provenance.",
+      "Translation comparison found the page 3 and page 4 mismatches; the page 2 rule ambiguity affects both languages."
+    ]
+  }
+}

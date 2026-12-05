@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-017",
+  "fingerprint": "65716d7d186d8102d7a9aed310fe56baffe89642dfda3f594c315757fcd79923",
+  "call_id": "ff95f166cb10487cba0e9886069368e6",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6e0485795054794f1c910e03ac8aee51f2870d400b26a312184fbad0901da5e3",
+  "image_sha256": [],
+  "usage": {
+    "input": 50693,
+    "output": 16100,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15400,
+    "totalTokens": 66793
+  },
+  "outcome": "completed",
+  "output_sha256": "4d7581519f86dd57453aa323864ec9b530f124c15feeffd095999721bfe1732c",
+  "completed_at": "2026-12-04T16:51:50.172600+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both decks display '偶:0,2,4; 奇:1,3,5' / 'even:0,2,4; odd:1,3,5' as a complete-looking classification. This list is incomplete: 6 and 8 are even, 7 and 9 are odd. Use the remainder classes ('even: remainder 0; odd: remainder 1') or mark the numbers explicitly as examples with an ellipsis."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The English title/takeaway say 'Same parity gives even; mixed parity gives odd' without the Chinese scope '和差' (sum and difference). Under multiplication, odd×odd=odd, so the English statement is overbroad. Restore 'for sum and difference' in the English title/takeaway."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The English lead 'then decide the product' mistranslates '再判断积' (decide the product's parity). It can be read as asking for the value 690 instead of even/odd. Change to 'then decide whether the product is even or odd' or 'then decide the product's parity'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English deck uses 'remainder mod 2' on the cover and again in the p2 title. For a primary deck this is a more advanced register than the Chinese '除以2的余数' and is not explained. Use 'the remainder when dividing by 2' consistently."
+      }
+    ],
+    "evidence": [
+      "p1-p7 reviewed in both languages. p2 correctly states that remainder 0 means even and remainder 1 means odd; however, its displayed finite list is not exhaustive because 6, 8 are even and 7, 9 are odd.",
+      "p3: 3 and 5 have the same parity, but 3×5=15 is odd, so 'same parity gives even' is only valid for sum and difference, as the Chinese title states.",
+      "p4: even×integer=even and odd×odd=odd are correct. p5: 38+27=65, and 65 is odd; 38 is even and 27 is odd. p7: 46×15=690, and 690 is even; 46 is even.",
+      "p6: the exercise asks for the parity of 46×15, and the answer page gives 690, even. The English lead should explicitly name parity rather than 'decide the product'.",
+      "p1/p2: the Chinese uses the primary-level phrase '除以2的余数'; the English 'mod 2' is a less equivalent, more advanced term."
+    ]
+  }
+}

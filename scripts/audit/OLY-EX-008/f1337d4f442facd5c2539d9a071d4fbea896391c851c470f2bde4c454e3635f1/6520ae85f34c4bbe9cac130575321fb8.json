@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-EX-008",
+  "fingerprint": "f1337d4f442facd5c2539d9a071d4fbea896391c851c470f2bde4c454e3635f1",
+  "call_id": "6520ae85f34c4bbe9cac130575321fb8",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "512c74d374ff392fa2007880dab6642db68f01a0b3994194ec27b391b18e1667",
+  "image_sha256": [],
+  "repair_round": 1,
+  "usage": {
+    "input": 53207,
+    "output": 2459,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 622,
+    "totalTokens": 55666
+  },
+  "outcome": "completed",
+  "output_sha256": "c971314daae297b5bcd273b5440531329f7eb6ff5955bdf14bd4aef82fb334f0",
+  "completed_at": "2026-12-04T14:20:44.027770+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "方格最短路径",
+      "series": "小学奥数 · 方格计数",
+      "theme": "matcha",
+      "mode": "student-feed",
+      "platform": "xiaohongshu",
+      "stage": "primary",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "goal": "给定小方格，能逐格相加求最短路线数。",
+      "cards": [
+        {
+          "title": "方格最短路径",
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "小学奥数 · 中高年级",
+          "lead": "只向右或向上，用加法数清最短路线。",
+          "blocks": [
+            {
+              "title": "核心动作",
+              "text": "看左边和下方，两格相加。"
+            }
+          ],
+          "cue": "先看走法",
+          "takeaway": "只向右或向上，路线才最短。"
+        },
+        {
+          "title": "每个格点的路数",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "先看相邻格。",
+          "formula": "<math display=\"block\"><msub><mi>f</mi><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>f</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>f</mi><mrow><mi>i</mi><mo>,</mo><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub></math>",
+          "blocks": [
+            {
+              "title": "起点",
+              "text": "空路线算1条。"
+            },
+            {
+              "title": "边界",
+              "text": "越界没有路线，记0。"
+            }
+          ],
+          "cue": "先记规则",
+          "takeaway": "每个格点 = 左边 + 下边。"
+        },
+        {
+          "title": "2×2 方格示范",
+          "layout": "derivation",
+          "purpose": "example",
+          "lead": "从左下到右上，只向右或向上。",
+          "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>6</mn></math>",
+          "blocks": [
+            {
+              "title": "逐行填",
+              "text": "底行 1,1,1；第二行 1,2,3；顶行 1,3,6。"
+            },
+            {
+              "title": "终点",
+              "text": "右上角得到6条路线。"
+            }
+          ],
+          "cue": "跟着填",
+          "takeaway": "先填边界，再逐格相加。"
+        },
+        {
+          "title": "遇到障碍写0",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "障碍格不能经过，先把它的路数记0。",
+          "blocks": [
+            {
+              "title": "为什么",
+              "text": "所有经过障碍的路线都作废。"
+            },
+            {
+              "title": "接着算",
+              "text": "旁边格只从可通行方向来。"
+            }
+          ],
+          "cue": "记住例外",
+          "takeaway": "障碍格写0，再重新相加。"
+        },
+        {
+          "title": "练习：3×2 方格",
+          "layout": "concept",
+          "purpose": "practice",
+          "lead": "从(0,0)到(3,2)，只向右或向上。共有多少条最短路线？",
+          "blocks": [
+            {
+              "title": "提示",
+              "text": "先填边界，再逐格相加。"
+            },
+            {
+              "title": "注意",
+              "text": "不能斜走，也不能回头。"
+            }
+          ],
+          "cue": "独立填表",
+          "takeaway": "先做，再看下一页答案。",
+          "question_id": "q1"
+        },
+        {
+          "title": "答案：10条路线",
+          "layout": "summary",
+          "purpose": "answer",
+          "lead": "到(3,2)有10条最短路线。",
+          "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>10</mn></math>",
+          "blocks": [
+            {
+              "title": "填表",
+              "text": "底行 1,1,1,1；第二行 1,2,3,4；顶行 1,3,6,10。"
+            },
+            {
+              "title": "核对",
+              "text": "10来自左方6与下方4相加。"
+            }
+          ],
+          "cue": "核对加法",
+          "takeaway": "10=6+4，路线数不是步数。",
+          "answer_to": "q1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Grid Shortest Paths",
+      "series": "Primary Olympiad · Grid Counting",
+      "theme": "matcha",
+      "mode": "student-feed",
+      "platform": "xiaohongshu",
+      "stage": "primary",
+      "language": "en",
+      "content_type": "notes",
+      "goal": "Given a small grid, add cell by cell to count shortest routes.",
+      "cards": [
+        {
+          "title": "Grid Shortest Paths",
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "Primary Olympiad · Upper Primary",
+          "lead": "Go right or up; count every shortest route.",
+          "blocks": [
+            {
+              "title": "Core move",
+              "text": "Add the left and lower cells."
+            }
+          ],
+          "cue": "Start",
+          "takeaway": "Only right or up keeps it shortest."
+        },
+        {
+          "title": "Where each value comes from",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "Look at neighbouring cells.",
+          "formula": "<math display=\"block\"><msub><mi>f</mi><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>f</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>f</mi><mrow><mi>i</mi><mo>,</mo><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub></math>",
+          "blocks": [
+            {
+              "title": "Start",
+              "text": "The empty route counts as 1."
+            },
+            {
+              "title": "Edge",
+              "text": "Out of the grid means 0 paths."
+            }
+          ],
+          "cue": "Rule",
+          "takeaway": "Each cell = left + below."
+        },
+        {
+          "title": "Worked example: 2×2 grid",
+          "layout": "derivation",
+          "purpose": "example",
+          "lead": "From bottom-left to top-right, right or up only.",
+          "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>6</mn></math>",
+          "blocks": [
+            {
+              "title": "Fill rows",
+              "text": "Bottom: 1,1,1; middle: 1,2,3; top: 1,3,6."
+            },
+            {
+              "title": "End point",
+              "text": "The top-right cell gives 6 routes."
+            }
+          ],
+          "cue": "Follow",
+          "takeaway": "Fill edges first, then add cell by cell."
+        },
+        {
+          "title": "Blocked cell: write 0",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "A blocked cell cannot be used: set its count to 0.",
+          "blocks": [
+            {
+              "title": "Why",
+              "text": "Every route through a blocked cell is invalid."
+            },
+            {
+              "title": "Then",
+              "text": "Neighbouring cells use only open directions."
+            }
+          ],
+          "cue": "Exception",
+          "takeaway": "Write 0 in blocked cells, then add again."
+        },
+        {
+          "title": "Practice: 3×2 grid",
+          "layout": "concept",
+          "purpose": "practice",
+          "lead": "From (0,0) to (3,2), moving only right or up, how many shortest routes are there?",
+          "blocks": [
+            {
+              "title": "Hint",
+              "text": "Fill the edges first, then add cell by cell."
+            },
+            {
+              "title": "Note",
+              "text": "No diagonals and no backtracking."
+            }
+          ],
+          "cue": "Try first",
+          "takeaway": "Try it before the next answer page.",
+          "question_id": "q1"
+        },
+        {
+          "title": "Answer: 10 routes",
+          "layout": "summary",
+          "purpose": "answer",
+          "lead": "To (3,2) there are 10 shortest routes.",
+          "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>10</mn></math>",
+          "blocks": [
+            {
+              "title": "Fill table",
+              "text": "Bottom: 1,1,1,1; middle: 1,2,3,4; top: 1,3,6,10."
+            },
+            {
+              "title": "Check",
+              "text": "The 10 comes from 6 on the left plus 4 below."
+            }
+          ],
+          "cue": "Check sums",
+          "takeaway": "10=6+4; route count is not step count.",
+          "answer_to": "q1"
+        }
+      ]
+    }
+  }
+}

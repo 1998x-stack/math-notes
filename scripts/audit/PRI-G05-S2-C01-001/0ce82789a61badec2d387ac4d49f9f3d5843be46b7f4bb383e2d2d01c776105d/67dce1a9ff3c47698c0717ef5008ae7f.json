@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S2-C01-001",
+  "fingerprint": "0ce82789a61badec2d387ac4d49f9f3d5843be46b7f4bb383e2d2d01c776105d",
+  "call_id": "67dce1a9ff3c47698c0717ef5008ae7f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d9d227e6252b6c0c9bfd14ec4da53746fd654b531c1d7c675a2c880bfe87c807",
+  "image_sha256": [],
+  "usage": {
+    "input": 50429,
+    "output": 13819,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12934,
+    "totalTokens": 64248
+  },
+  "outcome": "completed",
+  "output_sha256": "ff851505a4172a45a8569627a1a41f79f7307c9fbe24930aa292025cab7d9884",
+  "completed_at": "2026-12-04T13:07:53.005447+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P0",
+        "message": "The cover definition in both decks omits the positive-integer domain: '在a=b×c中...' / 'In a = b × c...' is false or incomplete for arbitrary integers (e.g. 12=(-3)(-4), so -3 and -4 divide 12; if 0 is included, 0 is also a multiple). The topic source restricts the lesson to positive integers and positive multiples. Add '在正整数范围内' / 'for positive integers a,b,c' and say positive factors/multiples."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead says 'Find factors of 12', while Chinese says '找出12的正因数' and the goal says positive factors. Use 'Find the positive factors of 12' for translation and mathematical equivalence."
+      },
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "English card 3 drops the 'positive' qualifier: title 'Find factors of 12', block headings 'Factors' and 'Multiples', and list 'Multiples: 12, 24, 36, …'. The listed sets are only the positive factors and positive multiples. Over the integers the factor list is incomplete and the multiple list excludes 0 and negative multiples. Change to 'Find the positive factors of 12', 'Positive factors', and 'Positive multiples'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English practice title 'Practice: factors of 18' omits 'positive' although Chinese title says '18的正因数' and the English lead correctly says 'positive factors'. Use 'Practice: positive factors of 18'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cue 'Start' is not equivalent to Chinese '先看乘法' ('look at multiplication first'); the intended strategy cue is lost. Use a cue such as 'Look at multiplication first'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English cue 'Rows' omits the column check in Chinese '看行列'. Use 'Look at rows and columns'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English cue 'Try it' omits '独立' from Chinese '独立试做'. Use 'Try it independently'."
+      }
+    ],
+    "evidence": [
+      "Page 2: area-grid rows=3 and columns=4 gives 3×4=12 cells; the caption and formula 12=3×4 agree.",
+      "Page 3: 12 = 1×12 = 2×6 = 3×4; positive divisors are 1, 2, 3, 4, 6, 12; positive multiples begin 12, 24, 36.",
+      "Pages 4-5: 18 = 1×18 = 2×9 = 3×6; positive divisors are 1, 2, 3, 6, 9, 18; least positive factor 1, greatest 18; page 5 answer_to matches page 4 question_id.",
+      "Deck-level: topic source restricts the lesson to positive integers and positive multiples; the cover definition must preserve that restriction.",
+      "Translation check: Chinese uses 正因数/正倍数 consistently; English card 3 uses bare factors/multiples, so the two decks are not mathematically equivalent sentence by sentence.",
+      "No exam provenance is claimed; the examples 12 and 18 are generic and the difficulty is appropriate for Grade 5."
+    ]
+  }
+}

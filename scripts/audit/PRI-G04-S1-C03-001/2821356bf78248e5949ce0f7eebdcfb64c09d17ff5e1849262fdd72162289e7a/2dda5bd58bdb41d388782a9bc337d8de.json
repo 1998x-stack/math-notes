@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C03-001",
+  "fingerprint": "2821356bf78248e5949ce0f7eebdcfb64c09d17ff5e1849262fdd72162289e7a",
+  "call_id": "2dda5bd58bdb41d388782a9bc337d8de",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "8f85f209ce630b27d5e7f963512ecca1dfc5e1372084e81247d486ba804ddfac",
+  "image_sha256": [],
+  "usage": {
+    "input": 51227,
+    "output": 16704,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16056,
+    "totalTokens": 67931
+  },
+  "outcome": "completed",
+  "output_sha256": "02b68976fa28ff19fa958f7e85d2320bf2247b8e067b8dc3b73080f5d4bb610c",
+  "completed_at": "2026-12-04T11:48:01.472726+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English deck goal is not equivalent to the zh-CN goal: it omits “处理进位” (handle carrying) and the explicit “中间或末尾” (middle or end) zero scope. Correction: use a full equivalent such as “Use column steps for three-digit by two-digit multiplication; align correctly, handle carrying, and handle a zero in the middle or at the end of a factor.”"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Cue mismatch: zh-CN cue “注意对位” (watch alignment) vs en “Write zero”. These direct learners to different actions. Correction: make the English cue equivalent, e.g. “Watch alignment”."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Cue mismatch: zh-CN cue “核对结果” (check the result) vs en “Watch alignment”. The English cue does not match the addition/check page and appears displaced from page 5. Correction: use en “Check the result”."
+      },
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "Feedback for 208×34 does not explicitly show the zero-place step: after 4×8=32 carry 3, the tens digit is 4×0+3=3. The parenthetical jumps from the units carry to 832. Correction: add “4×0+3=3” in both languages so the zero-in-factor handling is visible."
+      }
+    ],
+    "evidence": [
+      "Pages 2–6, both languages: 45=5+40; 123×5=615; 123×4=492; 123×40=4920; 615+4920=5535; 5535÷45=123. All correct.",
+      "Pages 7–8, both languages: 208×34=208×30+208×4=6240+832=7072; 4×208=832; 7072÷34=208. All correct.",
+      "Page 3 carrying rule checked: 4×8=32 means write 2 and carry 3; valid for the stated example.",
+      "Page-by-page translation check found the goal and cue mismatches listed above; other problem statements, hints, formulas, and answer blocks are mathematically and pedagogically equivalent across zh-CN and en.",
+      "No figure, figure_spec, or figure_scene is present in either deck, so there is no diagram geometry or figure-answer leakage to verify; no exam provenance is claimed."
+    ]
+  }
+}

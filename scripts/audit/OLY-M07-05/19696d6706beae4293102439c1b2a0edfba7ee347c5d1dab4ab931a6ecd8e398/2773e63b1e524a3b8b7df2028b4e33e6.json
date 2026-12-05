@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M07-05",
+  "fingerprint": "19696d6706beae4293102439c1b2a0edfba7ee347c5d1dab4ab931a6ecd8e398",
+  "call_id": "2773e63b1e524a3b8b7df2028b4e33e6",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d74c86e70c86b52ab9a2a6c58ed7ae55150124cac45ce42654b42da136becf04",
+  "image_sha256": [],
+  "usage": {
+    "input": 50944,
+    "output": 25723,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 25159,
+    "totalTokens": 76667
+  },
+  "outcome": "completed",
+  "output_sha256": "40f394de86422ec98fbd7d5acc19c34ef1f0a0917876d997b40e88f8934e59da",
+  "completed_at": "2026-12-04T15:13:21.558479+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover is not fully equivalent to the Chinese/topic title: 'Filling and draining' omits the tank (水池), and the lead's 'then the water' omits the volume (水量). Use 'Filling and draining tanks' and 'then find the water volume after some time' to match the Chinese and topic.title_en."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both languages introduce V(t)=V0+(q_i−q_o)t without explicitly defining V(t), V0, q_i, q_o, or t. Add a concise symbol key or label the worked-example values (V0=20 L, q_i=8 L/min, q_o=3 L/min, t=6 min) so primary learners can map the formula to the numbers."
+      }
+    ],
+    "evidence": [
+      "Page 3 example: V0=20 L, q_i=8 L/min, q_o=3 L/min, t=6 min, capacity=80 L; V=20+(8−3)×6=50 L; net inflow=5 L/min; time to full=(80−20)/5=12 min>6, and volume remains >0, so the formula's conditions hold.",
+      "Pages 4–5 practice: V0=40 L, q_i=3 L/min, q_o=8 L/min, t=5 min; V=40+(3−8)×5=15 L; net outflow=5 L/min; 40−5×5=15 L; time to empty=40/5=8 min>5, so the tank does not empty before 5 min.",
+      "Page 5 signed check: 3−8=−5 L/min; applying −5 L/min for 5 min gives 40−25=15 L; the lead's 'net outflow 5 L/min' is the positive magnitude and is consistent with the formula.",
+      "Formula dimensional check: L + (L/min − L/min)·min = L; both language decks use the same MathML formula and the same numerical data.",
+      "Page 6 summary: the condition 'result between 0 and capacity' is consistent with the constant-rate linear model when the result and all intermediate volumes stay within the tank bounds.",
+      "Page 1 English/Chinese comparison found the title/lead object omission; page 2 symbol comparison found the same unlabeled V(t), V0, q_i, q_o, t in both languages."
+    ]
+  }
+}

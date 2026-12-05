@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S2-C04-006",
+  "fingerprint": "4d18f579c2ea2f8b6f0f9afbf0874ae28e2590ea966d74cc99c7e496ea2024e9",
+  "call_id": "3f89bdfd01d048a695ec1a6e4de548ba",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f07b1439e3c0ad4b60ceea60118ca93a90f646f74aba1520e89ca8a6f98f5426",
+  "image_sha256": [],
+  "usage": {
+    "input": 50921,
+    "output": 18714,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18157,
+    "totalTokens": 69635
+  },
+  "outcome": "completed",
+  "output_sha256": "79cb59c764e7e80f8912fe38eb47cbfe5d790863e51089ead0562c9771d1be85",
+  "completed_at": "2026-12-04T12:37:25.502124+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English blocks use ambiguous 'It' ('It must be less than a+b'; 'It must exceed the difference of the other two sides'). Because the headings are 'Sum of two sides' and 'Difference of two sides', 'It' can be read as the sum/difference rather than the third side. Replace with 'The third side must be less than a+b' and 'The third side must be greater than the difference of the other two sides' to match the Chinese '第三边' and prevent misreading."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "For a Grade 4 student-feed deck, the abstract absolute-value inequality |a−b|<c<a+b is introduced without a concrete or pictorial model. The primary-stage guidance calls for concrete/pictorial before abstract and does not favor absolute-value notation at this grade. Replace it with a verbal rule ('the third side is greater than the difference between the other two sides and less than their sum') plus a segment/triangle diagram; keep the symbolic inequality only as an optional summary for older students."
+      }
+    ],
+    "evidence": [
+      "Page 2: |a−b|<c<a+b with a,b,c>0 is mathematically correct; equality c=|a−b| or c=a+b gives a degenerate triple. However the English 'It' references are ambiguous and the absolute-value notation is not stage-appropriate for Grade 4.",
+      "Page 3: For sides 3 and 5, 5−3=2 and 3+5=8, so 2<c<8. c=7 is valid: 3+5>7, 3+7>5, 5+7>3.",
+      "Page 4: With c the longest side and positive side lengths, c<a+b is sufficient because the other two triangle inequalities follow automatically; the page states the longest-side condition in prose.",
+      "Pages 5–6: 3,4,8 gives 3+4=7<8, so the longest side exceeds the sum of the other two; no nondegenerate triangle. The answer page consistently gives 8>3+4 and 3+4=7.",
+      "Bilingual comparison: pages 1,3,4,5,6 have equivalent mathematical content; page 2 Chinese says '第三边' but English loses that subject. No figures are present, so no figure geometry or label checks apply; no source problem is claimed."
+    ]
+  }
+}

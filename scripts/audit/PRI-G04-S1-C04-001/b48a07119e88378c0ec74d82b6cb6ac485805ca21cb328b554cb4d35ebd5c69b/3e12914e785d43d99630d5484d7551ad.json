@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C04-001",
+  "fingerprint": "b48a07119e88378c0ec74d82b6cb6ac485805ca21cb328b554cb4d35ebd5c69b",
+  "call_id": "3e12914e785d43d99630d5484d7551ad",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "4755e55e993cce4d33c3c118be4f72c6eab265dd6f5272858f05baa8f2f7aec4",
+  "image_sha256": [],
+  "usage": {
+    "input": 50176,
+    "output": 18804,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17800,
+    "totalTokens": 68980
+  },
+  "outcome": "completed",
+  "output_sha256": "ca1b7551c7eea4cdde68e047f4952c226218b20e44d62bb1fe83693b9abeb591",
+  "completed_at": "2026-12-04T11:47:40.676573+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck-level goal says students will check by written division (用笔算检验), but no card demonstrates a written-division check. Extend the example/answer or add a check card to show 382÷19 = 20 remainder 2 and 243÷19 = 12 remainder 15, and explicitly distinguish the estimate from the exact quotient."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example stops at 380÷20=19 and labels 19 the estimate. For 382÷19, 19 is only a trial quotient: 19×19=361 leaves remainder 21>19, so the quotient is 20 remainder 2 (20×19=380, remainder 2). Show the adjustment from 19 to 20 and the written check; otherwise students may mistake 19 for the quotient."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover title 'Estimating division' omits the 'mental division' part of the Chinese title '口算与估算除法' and the source title_en 'Mental division and estimation'. Align the English title/series with the intended scope, or narrow the Chinese title if the deck is only about estimation."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English card 2 translates '再口算' as 'then divide', and card 3 translates the block title '口算' as 'Step'. This removes the explicit mental-calculation objective. Use 'then calculate mentally' and retain a mental-calculation label."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The English summary is not sentence-equivalent to the Chinese. Chinese lead '先估商，再笔算检验' says estimate, then check by written division; English 'Use tens to estimate the quotient' drops the written check. Chinese title '先估商，再试商' uses trial quotient; English 'Estimate, then divide' loses that step. Align the English wording with the Chinese teaching sequence."
+      }
+    ],
+    "evidence": [
+      "Independent division: 382÷19 = 20×19 + 2 = 380 + 2, so quotient 20 remainder 2 (≈20.105). Also 19×20=380 < 382 < 19×21=399, so the exact quotient lies between 20 and 21; 19 is a lower trial quotient, not the quotient.",
+      "Trial check: 19×19=361 leaves remainder 21, which is greater than 19, so trial quotient 19 must be increased; 20×19=380 leaves remainder 2, so 20 is correct. This adjustment is missing from page 3.",
+      "Independent division: 243÷19 = 12×19 + 15 = 228 + 15, so quotient 12 remainder 15 (≈12.789). 12×19=228 < 243 < 13×19=247, so 12 is the integer quotient.",
+      "Rounding checks: 382 to nearest ten is 380; 19 to nearest ten is 20; 243 to nearest ten is 240. 380÷20=19 and 240÷20=12 are exact arithmetic; the rounding choices are grade-4 appropriate.",
+      "Both language decks have the same six-page sequence and identical MathML formulas; the practice card's question_id 'practice-243-19' is matched by answer_to 'practice-243-19' in both languages. No figure, figure_spec, or figure_scene is used, so there is no diagram geometry to verify.",
+      "The source description itself uses 380÷20=19 for 382÷19, but independent division gives 20 remainder 2; the deck must present 19 as an intermediate trial value, not as the final quotient.",
+      "Translation checks: page 1 English title omits '口算/mental division'; page 2 English 'then divide' vs Chinese '再口算'; page 3 English 'Step' vs Chinese '口算'; page 6 English lead/title drop '笔算检验' and '试商'. These affect mathematical/pedagogical equivalence."
+    ]
+  }
+}

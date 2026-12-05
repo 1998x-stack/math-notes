@@ -1,0 +1,360 @@
+{
+  "title": "Euler trails",
+  "series": "Primary olympiad · Graph starters",
+  "theme": "matcha",
+  "mode": "student-feed",
+  "goal": "Count odd points and decide whether a connected graph has a one-stroke trail.",
+  "platform": "xiaohongshu",
+  "stage": "primary",
+  "language": "en",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "title": "One-stroke: odd points",
+      "purpose": "hook",
+      "eyebrow": "Primary olympiad · Enrichment",
+      "lead": "Count odd points to test a one-stroke drawing.",
+      "cue": "Goal",
+      "takeaway": "Count odd points first."
+    },
+    {
+      "layout": "concept",
+      "title": "Degree",
+      "purpose": "explain",
+      "lead": "The number of edges at a point.",
+      "figure_scene": {
+        "bounds": [
+          0,
+          4,
+          0,
+          4
+        ],
+        "axes": false,
+        "objects": [
+          {
+            "kind": "point",
+            "id": "A",
+            "x": 0.6,
+            "y": 1.0
+          },
+          {
+            "kind": "point",
+            "id": "B",
+            "x": 2.0,
+            "y": 3.0
+          },
+          {
+            "kind": "point",
+            "id": "C",
+            "x": 3.4,
+            "y": 1.0
+          },
+          {
+            "kind": "segment",
+            "id": "AB",
+            "points": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "kind": "segment",
+            "id": "BC",
+            "points": [
+              "B",
+              "C"
+            ]
+          }
+        ]
+      },
+      "caption": "Path A—B—C; A and C: 1 each; B: 2.",
+      "cue": "Look",
+      "takeaway": "An odd point has odd degree."
+    },
+    {
+      "layout": "concept",
+      "title": "Decision rule",
+      "purpose": "explain",
+      "lead": "Ignore isolated points; the rest must be connected. Use each edge once; points may repeat. With 2 odd points, start at one and end at the other.",
+      "formula": "<math display=\"block\"><mtext>odd points</mtext><mo>=</mo><mn>0</mn><mtext> or </mtext><mn>2</mn></math>",
+      "cue": "Rule",
+      "takeaway": "0 odd: closed; 2 odd: open; otherwise no trail."
+    },
+    {
+      "layout": "visual",
+      "title": "Example: from D",
+      "purpose": "example",
+      "lead": "Count degrees, then trace to C.",
+      "figure_scene": {
+        "bounds": [
+          0,
+          4,
+          0,
+          4
+        ],
+        "axes": false,
+        "objects": [
+          {
+            "kind": "point",
+            "id": "D",
+            "x": 0.5,
+            "y": 2.0
+          },
+          {
+            "kind": "point",
+            "id": "C",
+            "x": 2.0,
+            "y": 2.0
+          },
+          {
+            "kind": "point",
+            "id": "A",
+            "x": 3.5,
+            "y": 1.0
+          },
+          {
+            "kind": "point",
+            "id": "B",
+            "x": 3.5,
+            "y": 3.0
+          },
+          {
+            "kind": "segment",
+            "id": "DC",
+            "points": [
+              "D",
+              "C"
+            ]
+          },
+          {
+            "kind": "segment",
+            "id": "CA",
+            "points": [
+              "C",
+              "A"
+            ]
+          },
+          {
+            "kind": "segment",
+            "id": "CB",
+            "points": [
+              "C",
+              "B"
+            ]
+          },
+          {
+            "kind": "segment",
+            "id": "AB",
+            "points": [
+              "A",
+              "B"
+            ]
+          }
+        ]
+      },
+      "formula": "<math display=\"block\"><mi>D</mi><mo>→</mo><mi>C</mi><mo>→</mo><mi>A</mi><mo>→</mo><mi>B</mi><mo>→</mo><mi>C</mi></math>",
+      "caption": "4 edges; odd points C, D.",
+      "cue": "Trace it",
+      "takeaway": "Each edge once: D→C→A→B→C."
+    },
+    {
+      "layout": "visual",
+      "title": "Try it",
+      "purpose": "practice",
+      "lead": "Connected graph. Each edge once: is it possible?",
+      "figure_scene": {
+        "bounds": [
+          0,
+          4,
+          0,
+          4
+        ],
+        "axes": false,
+        "objects": [
+          {
+            "kind": "point",
+            "id": "A",
+            "x": 0.5,
+            "y": 0.5
+          },
+          {
+            "kind": "point",
+            "id": "B",
+            "x": 3.5,
+            "y": 0.5
+          },
+          {
+            "kind": "point",
+            "id": "C",
+            "x": 2.0,
+            "y": 3.5
+          },
+          {
+            "kind": "point",
+            "id": "D",
+            "x": 2.0,
+            "y": 1.7
+          },
+          {
+            "kind": "segment",
+            "id": "AB",
+            "points": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "kind": "segment",
+            "id": "BC",
+            "points": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "kind": "segment",
+            "id": "CA",
+            "points": [
+              "C",
+              "A"
+            ]
+          },
+          {
+            "kind": "segment",
+            "id": "DA",
+            "points": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "kind": "segment",
+            "id": "DB",
+            "points": [
+              "D",
+              "B"
+            ]
+          },
+          {
+            "kind": "segment",
+            "id": "DC",
+            "points": [
+              "D",
+              "C"
+            ]
+          }
+        ]
+      },
+      "cue": "Try it",
+      "takeaway": "Count each point's degree.",
+      "question_id": "oly-m15-04-practice-1"
+    },
+    {
+      "layout": "concept",
+      "title": "Answer: no",
+      "purpose": "answer",
+      "lead": "A, B, C, D each have 3 edges; 4 odd points, so no one-stroke trail.",
+      "figure_scene": {
+        "bounds": [
+          0,
+          4,
+          0,
+          4
+        ],
+        "axes": false,
+        "objects": [
+          {
+            "kind": "point",
+            "id": "A",
+            "x": 0.5,
+            "y": 0.5
+          },
+          {
+            "kind": "point",
+            "id": "B",
+            "x": 3.5,
+            "y": 0.5
+          },
+          {
+            "kind": "point",
+            "id": "C",
+            "x": 2.0,
+            "y": 3.5
+          },
+          {
+            "kind": "point",
+            "id": "D",
+            "x": 2.0,
+            "y": 1.7
+          },
+          {
+            "kind": "segment",
+            "id": "AB",
+            "points": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "kind": "segment",
+            "id": "BC",
+            "points": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "kind": "segment",
+            "id": "CA",
+            "points": [
+              "C",
+              "A"
+            ]
+          },
+          {
+            "kind": "segment",
+            "id": "DA",
+            "points": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "kind": "segment",
+            "id": "DB",
+            "points": [
+              "D",
+              "B"
+            ]
+          },
+          {
+            "kind": "segment",
+            "id": "DC",
+            "points": [
+              "D",
+              "C"
+            ]
+          }
+        ]
+      },
+      "cue": "Feedback",
+      "takeaway": "4 odd points: no one-stroke trail.",
+      "answer_to": "oly-m15-04-practice-1"
+    },
+    {
+      "layout": "summary",
+      "title": "Checklist",
+      "purpose": "recap",
+      "lead": "Ignore isolated points; the remaining graph must be connected. 0 odd: closed. 2 odd: open, starting at one odd point and ending at the other.",
+      "blocks": [
+        {
+          "title": "Final check",
+          "text": "Any other odd count: no one-stroke trail."
+        }
+      ],
+      "cue": "Keep",
+      "takeaway": "Connected first; the 2 odd points are the endpoints."
+    }
+  ]
+}

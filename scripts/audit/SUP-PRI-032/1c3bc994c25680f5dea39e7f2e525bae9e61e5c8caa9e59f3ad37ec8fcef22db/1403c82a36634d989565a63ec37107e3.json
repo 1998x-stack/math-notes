@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-032",
+  "fingerprint": "1c3bc994c25680f5dea39e7f2e525bae9e61e5c8caa9e59f3ad37ec8fcef22db",
+  "call_id": "1403c82a36634d989565a63ec37107e3",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "eae5d71fcd32847e13dc4999ae3329af570e7dae59e1b2fefe66166498f42ca2",
+  "image_sha256": [],
+  "usage": {
+    "input": 50043,
+    "output": 10113,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9523,
+    "totalTokens": 60156
+  },
+  "outcome": "completed",
+  "output_sha256": "ab255e0b4646ad67a118620308439c67fc7aa91ad1afe2117ab3b8ab0712edc6",
+  "completed_at": "2026-12-04T17:09:11.496546+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Source scope is under-covered: the topic is 条形统计图与统计表互换 and the source description also warns about different groupings/units, but the deck only teaches table→bar and scale. It never converts an actual bar chart back to a table or demonstrates the grouping/unit caution. Add a chart→table card or explicitly narrow the title/scope."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "No actual bar chart or grid appears in either deck; the worked example and practice are prose-only. Since the stated goal is to draw and read values from a scale, include an exact chart/grid with a labelled zero-based vertical axis, unit and scale, and use the same chart on the answer page."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English cards 4–6 omit the unit 'people' from table/count statements although Chinese explicitly says 人 (e.g. 'jump rope 8' vs 跳绳8人). Add 'people' consistently to preserve unit equivalence."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The answer page is titled 答案与纠错/Answers and fixes but contains only the correct answer and calculation; no typical error or correction is presented. Add a concrete wrong response, such as using 6 intervals instead of 3, and explain the fix."
+      }
+    ],
+    "evidence": [
+      "Re-solved example in both languages: 8, 5, 3 people at 1 person per interval → 8, 5, 3 intervals; correct, and the zero baseline is stated.",
+      "Re-solved practice in both languages: 6, 4, 2 people at 2 people per interval → 3, 2, 1 intervals; 6÷2=3, 4÷2=2, 2÷2=1; answer page matches and follows practice page with answer_to bar-scale-1.",
+      "Checked all 6 cards in zh-CN and en: numerical values, operations, question/answer pairing and scale statements are equivalent; no P0 arithmetic or answer-leak error found.",
+      "Translation check found no changed numerical values or operations, but English cards 4–6 lose the explicit 'people' unit.",
+      "Source/topic check: source description includes table→bar, reading bars by scale, and caution for different groupings/units; deck demonstrates only table→bar and scale caution, not chart→table or grouping/unit differences.",
+      "No figure or figure_spec is present in either language deck, so the bar-chart drawing/reading goal is not visually demonstrated."
+    ]
+  }
+}

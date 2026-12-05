@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G06-S2-C02-003",
+  "fingerprint": "853fb98a84303d4177daf53c29d49de4bd3be14e62212b4dcb37f4ccae12d4d5",
+  "call_id": "46ab611beaeb405e813a791349517f1a",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "71c5552a2069d056f8f0fc597cad584764050633e6398fcf5055fde2ec5e6aa1",
+  "image_sha256": [],
+  "usage": {
+    "input": 51228,
+    "output": 17036,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15970,
+    "totalTokens": 68264
+  },
+  "outcome": "completed",
+  "output_sha256": "055b88f0fa81670f16c303f6512003988534e7c05cc02dae059c45b6fb5d996f",
+  "completed_at": "2026-12-04T14:12:41.716468+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English deck title 'Enlarge or reduce' is a verb phrase and does not match the Chinese noun phrase '图形的放大与缩小' or the catalog title_en 'Enlarging and reducing figures'. Use 'Enlarging and reducing figures'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover/goal are not sentence-by-sentence equivalent: 'Find sides and lengths' omits 'corresponding' and 'new', and 'Shape stays.' is incomplete. Use 'Find corresponding sides and calculate the new side lengths.' and 'The shape stays the same.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English takeaway 'Each side by 2; angles stay.' is ungrammatical and ambiguous. Use 'Multiply each corresponding side by 2; the angles stay the same.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English blocks/takeaway use fragments and omit 'corresponding': 'All angles stay.' and 'Sides proportional; same shape.' Use 'All angles stay the same.' and 'Corresponding sides are proportional, so the shape is the same.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English title 'Area becomes 4 times' and takeaway 'Sides 2 times; area 4 times.' are ambiguous/incomplete. Use 'The area becomes 4 times the original area' and 'When the side lengths are doubled, the area is 4 times the original area.'"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English title 'Example: 2:1' omits the operation. Use 'Example: enlargement with ratio 2:1' or 'Example: scale by 2'; the lead should say 'enlarge in the ratio 2:1'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English title 'Practice: reduce 1:3' is not standard English. Use 'Practice: reduce in the ratio 1:3' or 'Practice: scale down by a factor of 3'. Replace 'New sides; angles same.' with 'Find the new side lengths; the angles stay the same.'"
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English takeaway 'New sides 2, 3, 4; shape same.' is telegraphic. Use 'The new side lengths are 2, 3, 4; the shape is the same.'"
+      },
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "English recap loses the key term 'corresponding' and uses incomplete phrases: 'Sides / Same positive factor' and 'Sides 2 times; area 4 times.' Use 'Corresponding sides are multiplied by the same positive factor' and 'When side lengths are doubled, the area is 4 times the original area.'"
+      }
+    ],
+    "evidence": [
+      "Page 2 Chinese and English: 6÷3=8÷4=10÷5=2, so the scale factor is 2; the 3-4-5 triangle maps to 6-8-10. Correct.",
+      "Page 4 Chinese and English: original rectangle area 3×2=6; enlarged rectangle 6×4=24; area factor 24÷6=4=2². Correct for scale factor 2.",
+      "Page 5 Chinese and English: 3×2=6, 4×2=8, 5×2=10; new sides 6, 8, 10; angles unchanged. Correct.",
+      "Pages 6-7 Chinese and English: 6÷3=2, 9÷3=3, 12÷3=4; new sides 2, 3, 4; angles unchanged. Correct; the answer is on the following card and the practice card only gives the method hint, so no answer leakage.",
+      "The figure_spec similar-triangles base=3, height=4, scale=2 is consistent with the 3-4-5 example and is identical in both languages. The mathematical values are preserved in English, but the English prose is not sentence-by-sentence equivalent and repeatedly uses incomplete or ambiguous phrasing."
+    ]
+  }
+}

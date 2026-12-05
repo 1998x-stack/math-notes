@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S1-C06-001",
+  "fingerprint": "8865ffa303bb601f1e008b41004b85b6bfa55fa495dafe9dd177dfef2811fb6a",
+  "call_id": "a6052a00aa864d589d0748cfb759d04e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3d37be313f699162639d51697ca71221b568631bc76d224e80d9dc490a7969db",
+  "image_sha256": [],
+  "usage": {
+    "input": 50237,
+    "output": 14098,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13497,
+    "totalTokens": 64335
+  },
+  "outcome": "completed",
+  "output_sha256": "a57db99be848df65ac88471edb9ee46574d037e265235a0229fdf405d0c12229",
+  "completed_at": "2026-12-04T13:02:28.244322+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The cover block says '先找等量关系，再设未知数', while page 2 says '先设未知数，再找等量关系'; this contradicts the deck's own five-step order. The English block also omits the 'then set unknown' half, and the English lead compresses '等量关系，再列方程' to 'an equation'. Align both languages to one order, e.g. 设未知数 → 找等量关系 → 列方程 → 解方程 → 检验作答."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The card is titled '五步列方程' / 'Five Steps' but only presents two steps (set unknown; find equal relation). The remaining list-equation, solve-equation, and check/answer steps are not labelled on this method card. Either show all five steps within the primary budget or retitle the card as the first two steps."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The 'check' steps on pages 3 and 5 verify only the sum (12+36=48; 12+48=60) and do not explicitly verify the multiple condition (36=3×12; 48=4×12). Since the takeaway says to check in the original problem, add both original conditions to each check."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Chinese wording '两树共 48 棵' is ambiguous/ungrammatical for primary readers; use '两种树共 48 棵' or '苹果树和梨树共 48 棵'. The English 'total 48' is clear."
+      }
+    ],
+    "evidence": [
+      "Page 3 example: pear = x, apple = 3x; x+3x=48 gives 4x=48, x=12, apple=36; 12+36=48. Mathematically correct.",
+      "Page 5 practice feedback: science = x, story = 4x; x+4x=60 gives 5x=60, x=12, story=48; 12+48=60. Mathematically correct.",
+      "Page 4 practice has no answer; page 5 answer_to q1 matches question_id q1. No answer leakage found.",
+      "No figures are used, so no figure geometry, endpoint, or label checks apply.",
+      "English and Chinese page 3/5 equations and numerical answers match; page 1 English block is not sentence-equivalent to the Chinese because it drops 'then set unknown'.",
+      "No fabricated exam provenance found; examples are original and the topic source is a curriculum directory."
+    ]
+  }
+}

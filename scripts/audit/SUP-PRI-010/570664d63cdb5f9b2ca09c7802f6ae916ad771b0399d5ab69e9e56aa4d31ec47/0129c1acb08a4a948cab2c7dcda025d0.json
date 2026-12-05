@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-010",
+  "fingerprint": "570664d63cdb5f9b2ca09c7802f6ae916ad771b0399d5ab69e9e56aa4d31ec47",
+  "call_id": "0129c1acb08a4a948cab2c7dcda025d0",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "5a47333f7858d416e533fe1cf10c026c940b237858e2cdc699c06eca50cddc20",
+  "image_sha256": [],
+  "usage": {
+    "input": 49980,
+    "output": 14968,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14655,
+    "totalTokens": 64948
+  },
+  "outcome": "completed",
+  "output_sha256": "2b12bba115cef0b6c2335996c1439e5ca0d633ba8944fac017e645d3037f7901",
+  "completed_at": "2026-12-04T16:45:28.326757+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "Both editions: the page 4 example explicitly states that top/bottom and left/right are opposite pairs ('上/下、左/右也同样相对' / 'Top/bottom and left/right pair'), which directly gives the answer to page 5's question about the left face's opposite (the right face). Remove the left/right clause from the example or change the practice to a pair not disclosed."
+      }
+    ],
+    "evidence": [
+      "zh-CN p4: '上/下、左/右也同样相对'; en p4: 'Top/bottom and left/right pair.'",
+      "zh-CN p5 asks '与‘左面’相对的是哪一面？'; en p5 asks 'Which face is opposite the left face?'",
+      "In the drawn cube-net row left-front-right-back, left and right are separated by front and fold to opposite cube faces; p6's answer '右面' / 'right face' is mathematically correct but already disclosed on p4.",
+      "p2's cube-net condition is consistent with six equal edge-joined squares and no overlap; p3's cuboid net has six faces in three congruent opposite pairs.",
+      "The source is an editorial primary supplement with grade null; the deck does not claim official exam-board provenance."
+    ]
+  }
+}

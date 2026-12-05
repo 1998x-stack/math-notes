@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M16-05",
+  "fingerprint": "30946ef17f344dcefa1d5ef4cc5eeff103341847b95258a99f8fad0682934f0a",
+  "call_id": "ccdd060072da4da88874aea62e04314f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "895b5588f882032ffb25214a97a3e9f66cf8cc82f79070736141fa94ea541402",
+  "image_sha256": [],
+  "usage": {
+    "input": 50550,
+    "output": 20131,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19559,
+    "totalTokens": 70681
+  },
+  "outcome": "completed",
+  "output_sha256": "700d88fda9ac564cbfbd095126fe8ef2178e969361e4587e45bc1d4b2c0e560e",
+  "completed_at": "2026-12-04T16:36:34.410746+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example gives fixed cost 20 and unit cost 3 but never states the question (maximum number of items) or explicitly declares q; it jumps to the inequality and answer. Add '设购买 q 个，求最多买几个' / 'Let q be the number of items; find the maximum number of items' to complete the example and model the first step."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The deck's modelling framework and page 6 checklist omit an explicit assumptions step, although the topic requires '变量、假设及约束' and C(q)=F+cq assumes constant F and c and no bulk discounts. Add an assumption step and checklist item."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English page 2 lead says 'Choose variables, then write conditions' instead of 'write the conditions as equations or inequalities', and defines 'q: nonnegative integer items' instead of 'q: number of items (nonnegative integer)'. Align with Chinese to preserve the modelling instruction and variable definition."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English page 4 asks 'maximum number?' and page 5 titles the answer 'At Most 7' without 'items'; add 'of items' / 'Items' to match the Chinese and make the question and answer self-contained."
+      }
+    ],
+    "evidence": [
+      "Page 3 zh/en: 20+3q≤50 gives 3q≤30 and q≤10; with q a nonnegative integer the maximum is 10; 20+3×10=50 and 20+3×11=53>50.",
+      "Page 4/5 zh/en: 18+4q≤46 gives 4q≤28 and q≤7; the maximum is 7; 18+4×7=46 and 18+4×8=50>46.",
+      "Page 2 zh/en: C(q)=F+cq units are yuan + (yuan/item)×items = yuan; q is declared a nonnegative integer; no arithmetic or domain error found.",
+      "Page 3 zh/en: the practice page 4 explicitly declares q and asks the maximum-number question, but the worked example page 3 does not; this is the concrete pedagogical omission.",
+      "Page 2 en: the lead omits the Chinese '等式或不等式' and the q definition is 'nonnegative integer items' rather than 'number of items (nonnegative integer)'; translation is not fully equivalent."
+    ]
+  }
+}

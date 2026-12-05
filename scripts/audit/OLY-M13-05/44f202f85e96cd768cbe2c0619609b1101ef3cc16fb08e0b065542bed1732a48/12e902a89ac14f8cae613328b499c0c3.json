@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M13-05",
+  "fingerprint": "44f202f85e96cd768cbe2c0619609b1101ef3cc16fb08e0b065542bed1732a48",
+  "call_id": "12e902a89ac14f8cae613328b499c0c3",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "abd860cb5a2dbd3fd275cd5d305e753bcfb1cefee78d38d6b969a3754e32a095",
+  "image_sha256": [],
+  "usage": {
+    "input": 50723,
+    "output": 18050,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17596,
+    "totalTokens": 68773
+  },
+  "outcome": "completed",
+  "output_sha256": "85bef03ec0b5059f0493d37e187721cd0dfeea5452c98c357c899ee81dca7a66",
+  "completed_at": "2026-12-04T16:12:09.337460+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "The general rule 'multiplication is undone by division' omits the necessary condition that the multiplier is nonzero. For a forward step ×0, the result does not determine the original number, and division by 0 is undefined. Qualify the rule (e.g. 'multiplying by a nonzero number is undone by dividing by that number') or restrict it explicitly to the worked examples."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example solves x=4 but never displays the promised forward verification. The topic requires final forward checking, and the takeaway says to check. Add a check block '(4+3)×2=7×2=14' (or equivalent) so the example models the full procedure."
+      }
+    ],
+    "evidence": [
+      "Page 2: x→+3→×2→14 reverses correctly as 14÷2=7, 7−3=4; (4+3)×2=14. The counterexample to the unqualified rule is ×0: 0÷0 is undefined and 0 cannot recover x.",
+      "Page 3: (x+3)×2=14 gives x=4; 14÷2=7 and 7−3=4. The forward check would be (4+3)×2=14, but the card omits it.",
+      "Pages 4–5: (x−4)×3=18 gives x−4=6, x=10; 18÷3=6, 6+4=10; check (10−4)×3=18. This is correct in both languages.",
+      "Page 6: summary order and check are consistent with the two-step inverse formula x=T1^{-1}(T2^{-1}(y)).",
+      "Both zh-CN and en use the same equations and answers; no figure endpoints or domains are present in the two-step equations, and all supplied multipliers (2,3) are nonzero."
+    ]
+  }
+}

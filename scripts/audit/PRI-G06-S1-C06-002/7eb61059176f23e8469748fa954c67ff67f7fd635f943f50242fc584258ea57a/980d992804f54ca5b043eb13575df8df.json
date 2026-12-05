@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G06-S1-C06-002",
+  "fingerprint": "7eb61059176f23e8469748fa954c67ff67f7fd635f943f50242fc584258ea57a",
+  "call_id": "980d992804f54ca5b043eb13575df8df",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "302420471c6495ba8c53264d3b3513e848efefb78d588fd62f1723bc1ca4c975",
+  "image_sha256": [],
+  "usage": {
+    "input": 50527,
+    "output": 13859,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13393,
+    "totalTokens": 64386
+  },
+  "outcome": "completed",
+  "output_sha256": "920e52326f113721e15144346d4c5b2df37161f0abab8eff83dca4cc25165c9c",
+  "completed_at": "2026-12-04T13:52:18.105428+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Card 2 starts with elimination strategies but never states the defining conditions of a system of two linear equations in two unknowns: two unknowns, with every unknown term of degree 1. Add a concise definition before the methods in both languages; the English cover title 'Two Linear Equations' should also make clear that the object is a system."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The deck goal names 加减消元法 / elimination, and the worked example uses addition, but the independent practice and answer explicitly use substitution. Align the goal, example, and practice: either broaden the goal to both elimination methods or change the practice to an addition/subtraction system with a matching solution."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example stops at x=3, y=2 and does not verify by substituting into both original equations, although the deck goal requires checking both. Add a check line such as 3+2=5 and 3−2=1, plus the English equivalent."
+      }
+    ],
+    "evidence": [
+      "Page 3: x+y=5 and x−y=1; adding gives 2x=6, x=3; substituting gives 3+y=5, y=2; check 3+2=5 and 3−2=1. The mathematics is correct, but the both-equation check is not shown on this card.",
+      "Page 4: x+y=7 and x−y=3; substitution x=7−y gives 7−2y=3, so y=2 and x=5; check 5+2=7 and 5−2=3. The mathematics is correct, but the prompt uses substitution while the stated goal names addition/subtraction elimination.",
+      "Both languages contain the same systems and solutions; the English card titles and leads otherwise track the Chinese mathematical steps. The deck lacks an explicit definition of '二元一次方程组' and the worked example omits the required both-equation check."
+    ]
+  }
+}

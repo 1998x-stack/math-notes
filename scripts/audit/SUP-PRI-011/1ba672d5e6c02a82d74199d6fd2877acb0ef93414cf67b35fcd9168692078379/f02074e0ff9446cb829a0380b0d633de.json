@@ -1,0 +1,483 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-011",
+  "fingerprint": "1ba672d5e6c02a82d74199d6fd2877acb0ef93414cf67b35fcd9168692078379",
+  "call_id": "f02074e0ff9446cb829a0380b0d633de",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "249dd4995cf52bb405eecbd0fcd1040449f7475fd4fcadeddb6a1a9f498b2ddf",
+  "image_sha256": [],
+  "repair_round": 1,
+  "usage": {
+    "input": 52776,
+    "output": 29743,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 27241,
+    "totalTokens": 82519
+  },
+  "outcome": "completed",
+  "output_sha256": "76220b57c4fe84bb74951f359e4467ceda7f9d454de71d4d5bb4cbab2e902fd5",
+  "completed_at": "2026-12-04T16:45:53.169937+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "圆锥的侧面展开与侧面积直观",
+      "series": "小学几何补充 · 立体图形",
+      "theme": "matcha",
+      "mode": "student-feed",
+      "goal": "能说出直圆锥侧面展开为扇形的对应关系，并在l>r>0时用πrl求侧面积。",
+      "platform": "xiaohongshu",
+      "stage": "primary",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "title": "圆锥侧面：扇形",
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "小学几何补充 · 圆锥",
+          "lead": "沿母线剪开侧面，看看它怎样铺平成扇形。",
+          "cue": "观察",
+          "takeaway": "圆锥的侧面能展开成扇形。"
+        },
+        {
+          "title": "侧面展开图是扇形",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "沿一条母线剪开，再铺平侧面。",
+          "formula": "<math display=\"block\"><mi>S</mi><mo>=</mo><mi>π</mi><mi>r</mi><mi>l</mi></math>",
+          "blocks": [
+            {
+              "title": "对应",
+              "text": "直圆锥；l为母线（顶点到底面圆周），l>r>0；扇形半径=l，弧长=2πr。"
+            },
+            {
+              "title": "范围",
+              "text": "S只算侧面，不含底面；弧长 < 整圆周长。"
+            }
+          ],
+          "cue": "看对应",
+          "takeaway": "扇形半径是母线l，弧长是2πr。"
+        },
+        {
+          "title": "看图：侧面展开",
+          "layout": "visual",
+          "purpose": "explain",
+          "lead": "直圆锥，l>r>0；沿一条母线剪开。",
+          "figure_scene": {
+            "bounds": [
+              -6,
+              12,
+              -6,
+              7
+            ],
+            "axes": false,
+            "objects": [
+              {
+                "kind": "point",
+                "id": "O",
+                "x": 0,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "B",
+                "x": 5,
+                "y": 0
+              },
+              {
+                "kind": "point",
+                "id": "C",
+                "x": -4.0450849719,
+                "y": 2.9389262615
+              },
+              {
+                "kind": "point",
+                "id": "D",
+                "x": 9,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "E",
+                "x": 11,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "circle",
+                "id": "L",
+                "center": "O",
+                "radius": 5,
+                "style": "accent"
+              },
+              {
+                "kind": "circle",
+                "id": "M",
+                "center": "D",
+                "radius": 2,
+                "style": "secondary"
+              },
+              {
+                "kind": "segment",
+                "id": "S1",
+                "points": [
+                  "O",
+                  "B"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "segment",
+                "id": "S2",
+                "points": [
+                  "O",
+                  "C"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "segment",
+                "id": "S3",
+                "points": [
+                  "D",
+                  "E"
+                ],
+                "style": "secondary"
+              },
+              {
+                "kind": "angle",
+                "id": "A1",
+                "points": [
+                  "B",
+                  "O",
+                  "C"
+                ],
+                "style": "accent"
+              }
+            ],
+            "constraints": [
+              {
+                "kind": "on_circle",
+                "point": "B",
+                "circle": "L"
+              },
+              {
+                "kind": "on_circle",
+                "point": "C",
+                "circle": "L"
+              },
+              {
+                "kind": "on_circle",
+                "point": "E",
+                "circle": "M"
+              },
+              {
+                "kind": "angle_degrees",
+                "points": [
+                  "B",
+                  "O",
+                  "C"
+                ],
+                "degrees": 144
+              }
+            ]
+          },
+          "caption": "示例：r=2，l=5；扇形半径5，弧长4π；底面圆周4π。",
+          "cue": "看对应",
+          "takeaway": "扇形弧长=底面圆周长。"
+        },
+        {
+          "title": "例题：r=2，l=5",
+          "layout": "derivation",
+          "purpose": "example",
+          "lead": "先核对直圆锥条件，再找扇形半径和弧长。",
+          "formula": "<math display=\"block\"><mi>S</mi><mo>=</mo><mi>π</mi><mi>r</mi><mi>l</mi><mo>=</mo><mi>π</mi><mo>×</mo><mn>2</mn><mo>×</mo><mn>5</mn><mo>=</mo><mn>10</mn><mi>π</mi></math>",
+          "blocks": [
+            {
+              "title": "对应",
+              "text": "直圆锥，l=5，r=2，l>r；扇形半径5 cm，弧长2π×2=4π cm。"
+            },
+            {
+              "title": "结果",
+              "text": "S=½×5×4π=10π cm²，只算侧面。"
+            }
+          ],
+          "cue": "跟我算",
+          "takeaway": "代入前先写清对应量。"
+        },
+        {
+          "title": "练习：r=3，l=4",
+          "layout": "concept",
+          "purpose": "practice",
+          "lead": "先想：扇形半径、弧长各是多少？",
+          "blocks": [
+            {
+              "title": "已知",
+              "text": "直圆锥，底面半径3 cm，母线4 cm。"
+            },
+            {
+              "title": "求",
+              "text": "侧面积S。"
+            }
+          ],
+          "cue": "独立试做",
+          "takeaway": "先核对l>r，再画扇形。",
+          "question_id": "q1"
+        },
+        {
+          "title": "答案：12π cm²",
+          "layout": "summary",
+          "purpose": "answer",
+          "lead": "l=4，r=3，l>r；扇形半径4 cm，弧长2π×3=6π cm。",
+          "formula": "<math display=\"block\"><mi>S</mi><mo>=</mo><mi>π</mi><mi>r</mi><mi>l</mi><mo>=</mo><mi>π</mi><mo>×</mo><mn>3</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>12</mn><mi>π</mi></math>",
+          "blocks": [
+            {
+              "title": "侧面展开图",
+              "text": "扇形半径4 cm，弧长6π cm，圆心角 < 360°。"
+            },
+            {
+              "title": "计算",
+              "text": "S=½×4×6π=12π cm²；不含底面。"
+            }
+          ],
+          "cue": "对答案",
+          "takeaway": "别忘了单位cm²。",
+          "answer_to": "q1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Cone lateral surface and lateral area",
+      "series": "Primary geometry supplement · Solids",
+      "theme": "matcha",
+      "mode": "student-feed",
+      "goal": "Explain how a right cone's lateral surface unfolds to a sector, and use πrl for lateral area when l>r>0.",
+      "platform": "xiaohongshu",
+      "stage": "primary",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "title": "Cone side: a sector",
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "Primary geometry · Cones",
+          "lead": "Cut along a generator and see the side flatten into a sector.",
+          "cue": "Notice",
+          "takeaway": "A cone's lateral surface unfolds to a sector."
+        },
+        {
+          "title": "Lateral net: a sector",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "Cut one generator; flatten the side.",
+          "formula": "<math display=\"block\"><mi>S</mi><mo>=</mo><mi>π</mi><mi>r</mi><mi>l</mi></math>",
+          "blocks": [
+            {
+              "title": "Match",
+              "text": "Right cone; l is the slant height (apex to base circle), l>r>0; sector radius=l, arc=2πr."
+            },
+            {
+              "title": "Scope",
+              "text": "S is side only, no base; arc < full circle."
+            }
+          ],
+          "cue": "See match",
+          "takeaway": "Sector radius l; arc 2πr."
+        },
+        {
+          "title": "See the lateral net",
+          "layout": "visual",
+          "purpose": "explain",
+          "lead": "Right cone, l>r>0; cut along a generator.",
+          "figure_scene": {
+            "bounds": [
+              -6,
+              12,
+              -6,
+              7
+            ],
+            "axes": false,
+            "objects": [
+              {
+                "kind": "point",
+                "id": "O",
+                "x": 0,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "B",
+                "x": 5,
+                "y": 0
+              },
+              {
+                "kind": "point",
+                "id": "C",
+                "x": -4.0450849719,
+                "y": 2.9389262615
+              },
+              {
+                "kind": "point",
+                "id": "D",
+                "x": 9,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "E",
+                "x": 11,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "circle",
+                "id": "L",
+                "center": "O",
+                "radius": 5,
+                "style": "accent"
+              },
+              {
+                "kind": "circle",
+                "id": "M",
+                "center": "D",
+                "radius": 2,
+                "style": "secondary"
+              },
+              {
+                "kind": "segment",
+                "id": "S1",
+                "points": [
+                  "O",
+                  "B"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "segment",
+                "id": "S2",
+                "points": [
+                  "O",
+                  "C"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "segment",
+                "id": "S3",
+                "points": [
+                  "D",
+                  "E"
+                ],
+                "style": "secondary"
+              },
+              {
+                "kind": "angle",
+                "id": "A1",
+                "points": [
+                  "B",
+                  "O",
+                  "C"
+                ],
+                "style": "accent"
+              }
+            ],
+            "constraints": [
+              {
+                "kind": "on_circle",
+                "point": "B",
+                "circle": "L"
+              },
+              {
+                "kind": "on_circle",
+                "point": "C",
+                "circle": "L"
+              },
+              {
+                "kind": "on_circle",
+                "point": "E",
+                "circle": "M"
+              },
+              {
+                "kind": "angle_degrees",
+                "points": [
+                  "B",
+                  "O",
+                  "C"
+                ],
+                "degrees": 144
+              }
+            ]
+          },
+          "caption": "Example: r=2, l=5; sector radius 5, arc 4π; base circumference 4π.",
+          "cue": "See match",
+          "takeaway": "Sector arc = base circumference."
+        },
+        {
+          "title": "Example: r=2, l=5",
+          "layout": "derivation",
+          "purpose": "example",
+          "lead": "Check the right-cone condition; find sector radius and arc.",
+          "formula": "<math display=\"block\"><mi>S</mi><mo>=</mo><mi>π</mi><mi>r</mi><mi>l</mi><mo>=</mo><mi>π</mi><mo>×</mo><mn>2</mn><mo>×</mo><mn>5</mn><mo>=</mo><mn>10</mn><mi>π</mi></math>",
+          "blocks": [
+            {
+              "title": "Match",
+              "text": "Right cone, l=5, r=2, l>r; sector radius 5 cm, arc 2π×2=4π cm."
+            },
+            {
+              "title": "Result",
+              "text": "S=½×5×4π=10π cm², side only."
+            }
+          ],
+          "cue": "Follow",
+          "takeaway": "Write matching quantities before substituting."
+        },
+        {
+          "title": "Practice: r=3, l=4",
+          "layout": "concept",
+          "purpose": "practice",
+          "lead": "First: what are the sector radius and arc?",
+          "blocks": [
+            {
+              "title": "Given",
+              "text": "Right cone; base radius 3 cm; slant height 4 cm."
+            },
+            {
+              "title": "Find",
+              "text": "Lateral area S."
+            }
+          ],
+          "cue": "Try it",
+          "takeaway": "Check l>r, then sketch the sector.",
+          "question_id": "q1"
+        },
+        {
+          "title": "Answer: 12π cm²",
+          "layout": "summary",
+          "purpose": "answer",
+          "lead": "l=4, r=3, l>r; sector radius 4 cm, arc 2π×3=6π cm.",
+          "formula": "<math display=\"block\"><mi>S</mi><mo>=</mo><mi>π</mi><mi>r</mi><mi>l</mi><mo>=</mo><mi>π</mi><mo>×</mo><mn>3</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>12</mn><mi>π</mi></math>",
+          "blocks": [
+            {
+              "title": "Lateral net",
+              "text": "Sector radius 4 cm, arc 6π cm; angle < 360°."
+            },
+            {
+              "title": "Calculate",
+              "text": "S=½×4×6π=12π cm²; no base."
+            }
+          ],
+          "cue": "Check",
+          "takeaway": "Remember the unit: cm².",
+          "answer_to": "q1"
+        }
+      ]
+    }
+  }
+}

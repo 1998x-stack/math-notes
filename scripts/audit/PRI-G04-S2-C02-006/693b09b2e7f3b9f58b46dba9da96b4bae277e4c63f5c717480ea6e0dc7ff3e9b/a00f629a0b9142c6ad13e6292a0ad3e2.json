@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S2-C02-006",
+  "fingerprint": "693b09b2e7f3b9f58b46dba9da96b4bae277e4c63f5c717480ea6e0dc7ff3e9b",
+  "call_id": "a00f629a0b9142c6ad13e6292a0ad3e2",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b2a9fd4e4ee85c7ba73fda67d208d678b90c93e7e2d2438c7d64c094f41623db",
+  "image_sha256": [],
+  "usage": {
+    "input": 51493,
+    "output": 7813,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 7358,
+    "totalTokens": 59306
+  },
+  "outcome": "completed",
+  "output_sha256": "ce7e2a4918fe323bba3bdc5a57b7a0f2298bb07e4b232cb19655087b6a548827",
+  "completed_at": "2026-12-04T12:29:16.277150+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English takeaway omits two required steps present in the zh-CN takeaway: “calculate as with whole numbers” and “finally place the decimal point in the answer.” Correction: “Align the decimal points, fill missing 0s, calculate as with whole numbers, then place the decimal point in the answer.”"
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The English summary block for “Calculate” is incomplete and unclear: “Then align the answer point.” It drops the zh-CN instruction “按整数计算” and does not clearly say to place the decimal point in the result so it lines up with the points above. Correction: “Calculate as with whole numbers; place the decimal point in the answer so it lines up.”"
+      }
+    ],
+    "evidence": [
+      "Page 1 references 3.00−1.25 and 2.50+1.36; independent checks give 1.75 and 3.86.",
+      "Page 3 vertical addition: 2.50+1.36=3.86.",
+      "Page 4 vertical subtraction: 3.00−1.25=1.75.",
+      "Pages 5–6 practice/answer: 4.7=4.70; 4.70+2.35=7.05; check 7.05−2.35=4.70.",
+      "Place-value alignments 3=3.00, 2.5=2.50, and 4.7=4.70 are valid; there are no figures, intervals, endpoints, or counterexample claims to verify.",
+      "Source scope matches grade 4 second-semester decimal addition/subtraction, including the stated difficulty 3−1.25; examples are appropriate and no fake exam provenance appears.",
+      "Both languages have identical numerals/MathML and seven corresponding cards; the only substantive inequivalences found are the English takeaway/summary omissions above."
+    ]
+  }
+}

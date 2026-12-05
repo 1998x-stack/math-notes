@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S2-C05-005",
+  "fingerprint": "a15e8d9f2f0daa8abb40c3b26bbb2e81c471e690d46394e70957b6b6c1666fc1",
+  "call_id": "00df8ac6222247b2ad423daf555ad5e1",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6aa1d5b6020bdca35c17edd97f736644228e0a87eea14c9d12b9ee8686dcdb75",
+  "image_sha256": [],
+  "usage": {
+    "input": 50565,
+    "output": 14620,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14029,
+    "totalTokens": 65185
+  },
+  "outcome": "completed",
+  "output_sha256": "3b1c72af4f136170a99ba57872752b7363b94199c01060000dea8b2e41c9a11b",
+  "completed_at": "2026-12-04T13:23:33.105228+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The lead '大单位换小单位，乘 1000' / 'Large unit to small unit: multiply by 1000' is overgeneralized. It is only correct here for L→mL; other metric conversions use different factors (e.g. m→cm is ×100). Revise to '升换毫升，乘1000' / 'To convert litres to millilitres, multiply by 1000.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The check '单位先统一，结果写升' / 'Unify units first; write the result in litres' conflicts with the worked method. All given quantities are already in mL; the intended method is 250×4=1000 mL, then convert to 1 L. Revise to '先算总毫升，再换算成升' / 'Multiply in millilitres, then convert the total to litres.'"
+      }
+    ],
+    "evidence": [
+      "Pages 1–2 (both languages): capacity is defined as the internal volume a container can hold and is distinguished from external volume; no unsupported claim beyond the packet's source description. No figures or geometry claims are present.",
+      "Page 3 (both languages): independently checked 1 L = 1000 mL, 1 L = 1 dm³, and 1 mL = 1 cm³; these relations are correct, but the generic large-to-small ×1000 wording is false outside L→mL.",
+      "Page 4 (both languages): independently computed 250 mL × 4 = 1000 mL = 1 L; the arithmetic and conversion are correct. The 'unify units first' instruction is unnecessary and potentially misleading because the given quantities are already in mL and the stated method multiplies first, then converts.",
+      "Pages 5–6 (both languages): independently computed 1.5 L = 1500 mL and 1500 − 600 = 900 mL; the practice and answer are correctly paired, and page 5 does not leak the answer.",
+      "Translation comparison: zh-CN and en preserve the same numbers, operations, and answers. The two identified wording defects appear in both languages, so both editions need the same correction.",
+      "Source scope: the L/mL and dm³/cm³ relations match the packet's topic description; no exam provenance or figure-based proof is claimed."
+    ]
+  }
+}

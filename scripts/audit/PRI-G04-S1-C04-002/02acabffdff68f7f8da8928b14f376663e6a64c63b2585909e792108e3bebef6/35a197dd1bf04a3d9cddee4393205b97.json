@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C04-002",
+  "fingerprint": "02acabffdff68f7f8da8928b14f376663e6a64c63b2585909e792108e3bebef6",
+  "call_id": "35a197dd1bf04a3d9cddee4393205b97",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d80f162ca8880b2f8b390798bf3f187df82fdc9b4affb47b4e649d2876cdedf0",
+  "image_sha256": [],
+  "usage": {
+    "input": 50445,
+    "output": 19346,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18638,
+    "totalTokens": 69791
+  },
+  "outcome": "completed",
+  "output_sha256": "a9c4a3d658758e5b5a57871aa717614615847ca84ef5207ab765a4ea57bc6040",
+  "completed_at": "2026-12-04T11:49:46.855386+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English series title 'Primary Grade Four · Two-digit division' is ambiguous: it can mean division of a two-digit number rather than division by a two-digit divisor. Correct to 'Primary Grade Four · Division by two-digit numbers' or 'Division with a two-digit divisor'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead 'Estimate, try, adjust, then check the remainder' omits the conditional 'if wrong' in Chinese '错了就调'. It makes adjustment sound unconditional. Correct to 'Estimate, try, adjust if needed, then check the remainder.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English title 'Same lead, too small: try 8, 9' is not a precise or standard translation of '同头无除商8、9'. 'lead' and 'too small' lack clear referents and can be misread as the trial quotient being too small. Correct to an explicit wording such as 'Same leading digit; first two digits less than the divisor: try 8 or 9'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The answer page verifies only 184=24×7+16 and 16<24; it does not show the estimation/adjustment path for the practice (try 9, then 8, then 7), so feedback does not demonstrate why 8 is invalid or how to adjust. Add the trial steps or a typical-error correction."
+      }
+    ],
+    "evidence": [
+      "Page 2, 156÷24: 24×6=144 and 156−144=12<24; 24×7=168>156; 20×7=140≤156<20×8=160. The worked example is mathematically correct in both languages.",
+      "Page 3, 216÷24: 21<24 and 24×9=216, remainder 0<24. The calculation is correct; the issue is the English wording of the mnemonic.",
+      "Pages 4–5, 184÷24: 24×7=168, 184−168=16<24; 24×8=192>184; 24×7+16=184. The practice and answer are mathematically consistent, and the answer is not on the practice page.",
+      "Page 4 uses 184, distinct from the worked values 156 and 216 on pages 2–3; question_id 'q184-24' is answered only on page 5 via answer_to 'q184-24', so no answer leakage was found.",
+      "Translation check: page 2 method and numbers match closely in both languages; page 0 series wording, page 1 conditional adjustment, and page 3 mnemonic title are not equivalent enough for a clean pass."
+    ]
+  }
+}

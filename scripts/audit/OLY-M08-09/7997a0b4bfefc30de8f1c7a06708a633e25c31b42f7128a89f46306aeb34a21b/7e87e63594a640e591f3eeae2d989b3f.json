@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M08-09",
+  "fingerprint": "7997a0b4bfefc30de8f1c7a06708a633e25c31b42f7128a89f46306aeb34a21b",
+  "call_id": "7e87e63594a640e591f3eeae2d989b3f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "48d7c318801c9349e9fe3d1bdd4a30754802705cafcb7e855b9d54330bcac493",
+  "image_sha256": [],
+  "usage": {
+    "input": 51437,
+    "output": 27157,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 26624,
+    "totalTokens": 78594
+  },
+  "outcome": "completed",
+  "output_sha256": "203e0d31e538761543bfcd58de37eae0b9e53777e3a286b3c80985340cab7d0c",
+  "completed_at": "2026-12-04T15:30:17.403222+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The only diagram marks angle A as a right angle via the right-angle object and perpendicular constraint, while the bird-head/equal-angle rule is stated for any shared included angle. This over-specializes the visual and can teach that a right angle is required. Replace it with a non-right shared angle, or explicitly state that the right angle is only one example and the rule works for any equal included angle."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The summary takeaway '只有夹角相等，才能这样比' / 'Use this ratio only when the angles are equal' overstates a necessary condition. The product ratio holds whenever sin α = sin β, e.g. 30° and 150°, not only when α = β. Within the bird-head model, state that the triangles must share the same included angle (or the sine factors must cancel), and remove 'only'."
+      }
+    ],
+    "evidence": [
+      "Page 2: A(0,0), B(6,0), C(0,4), D(3,0), E(0,2); areas are [ABC]=12 and [ADE]=3, so the ratio is 4:1. The right angle is mathematically correct for this instance but is not required by the general equal-angle rule.",
+      "Page 3: The formula S_ABC/S_ADE=(AB×AC)/(AD×AE) is correct for two triangles with a shared included angle because the 1/2 sin(angle) factors cancel.",
+      "Page 4: 6×4=24, 3×2=6, 24:6=4:1, consistent with the actual areas 12:3.",
+      "Pages 5-6: 9×4=36, 3×2=6, 36:6=6:1, correct for S_ABC:S_ADE. The answer is correct for the intended order established by the formula card.",
+      "Page 7: A supplementary-angle check (30° and 150°) gives sin30°=sin150°, so the side-product ratio still equals the area ratio. This supports the objection to the 'only when equal' wording.",
+      "Both zh-CN and en use identical numeric data, figure_scene, and formulas; the two flagged issues occur in both languages."
+    ]
+  }
+}

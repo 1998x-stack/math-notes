@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S1-C05-003",
+  "fingerprint": "de0cfa31cc69ad66d0389ea4255ea5dac1d3e970c4b42c5ea21091514e5bc3f5",
+  "call_id": "0405da2561754e4e9d61c2f1989f47e4",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "629840b24a9b7f7d84ebb8ff432056b7490ee90e5d23fad63b425aec6feb26bc",
+  "image_sha256": [],
+  "usage": {
+    "input": 51035,
+    "output": 9744,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9199,
+    "totalTokens": 60779
+  },
+  "outcome": "completed",
+  "output_sha256": "167560e89431a28e66aeea7d5c3991175298b2536fb01c7af1d5065ee1e7c126",
+  "completed_at": "2026-12-04T12:53:44.869401+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Pages 2–3 assert that two identical trapezia form a parallelogram with base a+b and height h, but no diagram shows the two congruent trapezia, the join, or the resulting parallelogram. For a Grade 5 拼合法 derivation this leaves the central geometric relationship unverified. Add an exact diagram (one copy rotated 180°, joined along a leg, outer base a+b, same height h) and label a, b, h in both languages."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The worked example gives S=((2+6)×3)/2=12 cm² without stating the units of 2, 6, and 3. The cm² answer is therefore unsupported. State a=2 cm, b=6 cm, h=3 cm (or use square units) in both zh-CN and en."
+      }
+    ],
+    "evidence": [
+      "Page 3 formula is algebraically correct: two congruent trapezia give parallelogram area (a+b)h, so one trapezium has area (a+b)h/2.",
+      "Page 4 zh-CN and en: (2+6)×3/2 = 24/2 = 12. The numerical value is correct, but the cm² unit is not justified because the input dimensions are unitless.",
+      "Pages 5–6: practice dimensions 4 cm, 8 cm, 5 cm give (4+8)×5/2 = 30 cm². The stated error 60 matches omission of dividing by 2, and the answer page is paired with question_id trapezoid-practice-1.",
+      "Page 7 formula and takeaway match page 3 and the source formula S=(a+b)×h÷2.",
+      "Bilingual comparison: formulas, numerical values, practice data, answer, and correct/wrong reasoning are mathematically equivalent in zh-CN and en; no contradictory result found.",
+      "No actual figure or figure_scene is present on pages 2–3, so the geometric construction cannot be visually checked; this is a pedagogical omission, not a claimed incorrect drawing.",
+      "Difficulty is consistent with Grade Five: formula recall and direct substitution, with no out-of-scope algebra.",
+      "Source scope: the deck uses the supplied Grade 5 formula and does not claim exam-board or external provenance.",
+      "No human or external platform verification was performed."
+    ]
+  }
+}

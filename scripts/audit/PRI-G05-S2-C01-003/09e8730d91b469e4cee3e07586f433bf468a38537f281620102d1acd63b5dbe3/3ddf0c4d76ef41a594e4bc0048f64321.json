@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S2-C01-003",
+  "fingerprint": "09e8730d91b469e4cee3e07586f433bf468a38537f281620102d1acd63b5dbe3",
+  "call_id": "3ddf0c4d76ef41a594e4bc0048f64321",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e4025145d8ad446f6aa063d07236565811b9a0c1fb7c4d1e64e55341c4b9e907",
+  "image_sha256": [],
+  "usage": {
+    "input": 51593,
+    "output": 24481,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23218,
+    "totalTokens": 76074
+  },
+  "outcome": "completed",
+  "output_sha256": "f5cf87bd4e982366f3421f51f826f5d5d6f216665ca31e5c9a6def6fa37f8a9a",
+  "completed_at": "2026-12-04T13:14:43.225497+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 7,
+        "severity": "P0",
+        "message": "English practice ① says only 'share equally'; the Chinese '平均分完' explicitly requires using all items with none left over, and the intended structure requires each child to receive the same number of pencils and the same number of notebooks. Add those conditions; otherwise the maximum number of children is not fixed by the English wording (for example, 12 children could receive 1 pencil and 1 notebook each while 6 notebooks remain)."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English practice ② says 'every 12 and 18 minutes' without stating which light has which period. The Chinese '每 12、18 分钟' relies on the implied '分别'. Rewrite as 'one light flashes every 12 minutes and the other every 18 minutes' to preserve the condition behind the 36-minute answer."
+      },
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "The English answer says 'so at most 6 children', which is weaker than the Chinese '最多分给 6 人' and does not assert that 6 is attainable. State that the maximum is 6 children and show the allocation (each child gets 2 pencils and 3 notebooks) as a check."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English terminology/localisation is inconsistent: the cover and goal use 'short division', while cards 4–5 and 9 use 'Ladder Method' for the same 短除法; GCF/LCM appear on the cover before being expanded; and 'Maths' with 'Grade Five' and GCF mixes UK/US conventions. Choose one term/convention and define Greatest Common Factor (GCF) and Least Common Multiple (LCM) at first use."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The English heuristic drops the Chinese hedge '常': 'For greatest/equal sharing, use the GCF; for least/repeat again, use the LCM.' This makes the rule absolute. Restore 'often/usually' (or add 'typically') to avoid overgeneralising."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The LCM definition omits 'positive': '最小公倍数是公有倍数中最小的那个' / 'the least of the common multiples' would include 0 if 0 is admitted as a multiple. State 'least positive common multiple' or make the non-zero-natural-number convention explicit."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The source topic explicitly includes '互素' (coprime: common factor only 1), and the deck's stop condition uses exactly that idea ('公因数只有 1'), but neither deck names or defines it. Add at the stop step: '3 and 4 are coprime' / '3 和 4 互素'."
+      }
+    ],
+    "evidence": [
+      "Re-solved all arithmetic: 18=2·3² and 24=2³·3, so gcd(18,24)=2·3=6 and lcm(18,24)=2³·3²=72. The ladder products 2×3=6 and 2×3×3×4=72 are correct in both languages.",
+      "Practice arithmetic: 12=2²·3 and 18=2·3², so gcd(12,18)=6 and lcm(12,18)=36. Sharing all items equally gives 6 children with 2 pencils and 3 notebooks each; the lights coincide at minute 36 (12: 0,12,24,36; 18: 0,18,36).",
+      "Factor and multiple lists on pages 2–3 are correct: factors of 18 are 1,2,3,6,9,18; factors of 24 are 1,2,3,4,6,8,12,24; positive multiples up to 72 include 18,36,54,72 and 24,48,72.",
+      "Page 7 English lacks the explicit 'all items used' and 'same number of each type' condition present in the Chinese '平均分完'; without it the English maximum-children problem is not uniquely fixed.",
+      "Page 7 English also lacks 'respectively' for the two light periods; the Chinese shorthand '每 12、18 分钟' is understood as one light every 12 minutes and the other every 18 minutes.",
+      "Page 6 English turns the Chinese hedged rule '常找' into an absolute 'use'; page 8 'at most 6' does not state that 6 is attainable, although the intended allocation is 2 pencils and 3 notebooks per child.",
+      "Page 3's LCM definition is incomplete unless positive multiples are specified, since 0 is a common multiple in the usual integer sense.",
+      "Page 4 uses the concept of coprime numbers as the stopping condition but does not name/define '互素'/'coprime', despite the source topic description including that term.",
+      "No figure, figure_spec, or figure_scene is present in either bundle, so there is no diagram geometry or practice-answer leakage in an image to check; the review is limited to the provided content JSON and its mathematical/translation claims."
+    ]
+  }
+}

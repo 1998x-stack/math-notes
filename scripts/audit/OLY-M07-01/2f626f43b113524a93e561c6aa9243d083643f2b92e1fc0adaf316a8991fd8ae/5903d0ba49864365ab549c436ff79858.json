@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M07-01",
+  "fingerprint": "2f626f43b113524a93e561c6aa9243d083643f2b92e1fc0adaf316a8991fd8ae",
+  "call_id": "5903d0ba49864365ab549c436ff79858",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f09f434e92ec3d34812bd5f87506d18e054b6ae82fd1dfd7e09c57a5b4fa3a55",
+  "image_sha256": [],
+  "usage": {
+    "input": 50271,
+    "output": 9781,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9355,
+    "totalTokens": 60052
+  },
+  "outcome": "completed",
+  "output_sha256": "a4deb4650b52f8538117bc652c0f3b4ce91dfe1399d370bdc4c5119705f293fc",
+  "completed_at": "2026-12-04T15:07:56.270925+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "English card 2 says 'W: total, r: rate, t: time; use the same units.' This is mathematically false: total work, rate, and time do not share units. The correct condition is that the time unit in the rate must match the time unit, e.g. boxes/hour × hours = boxes. Replace with 'keep units consistent: the time unit in the rate must match the time unit' and ensure the Chinese '单位一致' cannot be read as 'identical units'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The abstract formula W=r×t is introduced before the concrete packing example on page 3. For primary, the sequence should be concrete example then mathematical expression. Move the packing example before the formula or derive W=r×t from 3 boxes/hour × 4 hours = 12 boxes."
+      }
+    ],
+    "evidence": [
+      "zh-CN/en page 3: 3 boxes/hour × 4 hours = 12 boxes; units boxes/hour × hours = boxes, so the example calculation is correct.",
+      "zh-CN/en page 4: 5 pages/hour × 6 hours = 30 pages; page 5 checks 30 pages ÷ 6 hours = 5 pages/hour; question_id q1 and answer_to q1 are correctly paired and the answer follows immediately.",
+      "zh-CN/en page 2 and page 6: W=r×t is stated with the constant-rate condition; symbolic MathML structure is identical across languages. No domain, endpoint, counterexample, or figure claims are present to verify.",
+      "Source scope: the topic is a planned primary Olympiad outline with grade label 3–6 and no fixed grade; the deck does not claim exam provenance or exact grade alignment, and the generic examples stay within primary work-rate scope."
+    ]
+  }
+}

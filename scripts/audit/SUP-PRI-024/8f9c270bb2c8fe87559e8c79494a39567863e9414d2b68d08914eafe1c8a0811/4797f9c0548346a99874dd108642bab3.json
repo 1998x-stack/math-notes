@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-024",
+  "fingerprint": "8f9c270bb2c8fe87559e8c79494a39567863e9414d2b68d08914eafe1c8a0811",
+  "call_id": "4797f9c0548346a99874dd108642bab3",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e54f137382f380b1b5e9b92ebf898b2de84f374311c5148c9e18bffd6efdeee3",
+  "image_sha256": [],
+  "usage": {
+    "input": 50101,
+    "output": 11008,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10565,
+    "totalTokens": 61109
+  },
+  "outcome": "completed",
+  "output_sha256": "523d3c98c3a31f0a7c31d31e2122825e0a0fe76229ac0f6f8c92a6f1fcd1dee7",
+  "completed_at": "2026-12-04T16:59:37.863416+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both languages state the wrong endpoint for the last minute: '最后一分钟到23:59' / 'The last minute ends at 23:59'. 23:59 is the last displayed minute label before midnight; that minute ends at 24:00 (00:00 next day). Replace with '23:59是午夜前最后一分钟' / '23:59 is the last minute before midnight' (or explicitly 'the minute 23:59 ends at 24:00'). Also clarify the lead as minute labels or use the interval 00:00 inclusive to 24:00 exclusive."
+      }
+    ],
+    "evidence": [
+      "Page 3 example: 23:40→24:00 = 20 min; 00:00→00:20 = 20 min; total 40 min. The displayed 24:20−23:40=40 min is correct.",
+      "Pages 4–5 practice/answer: 22:50→24:00 = 70 min; 00:00→00:10 = 10 min; total 80 min. The displayed 24:10−22:50=80 min and 80 min=1 h 20 min are correct.",
+      "Page 2 formula 1 day=24 h is correct, but 00:00–23:59 are minute labels of a day; the last minute's endpoint is 24:00/00:00 next day, so 'ends at 23:59' is a P1 endpoint wording defect.",
+      "Chinese and English cover, example, practice and answer formulas match; page 4 does not leak the answer; the supplement topic has grade=null and the deck does not claim official grade/syllabus coverage."
+    ]
+  }
+}

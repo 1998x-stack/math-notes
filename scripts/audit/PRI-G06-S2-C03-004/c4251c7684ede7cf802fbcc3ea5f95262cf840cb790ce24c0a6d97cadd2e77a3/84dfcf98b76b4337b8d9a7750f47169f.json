@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G06-S2-C03-004",
+  "fingerprint": "c4251c7684ede7cf802fbcc3ea5f95262cf840cb790ce24c0a6d97cadd2e77a3",
+  "call_id": "84dfcf98b76b4337b8d9a7750f47169f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "af4fd67a8c4f077406902ad0b345a550ed7f79d63001cb4ea74b1641667125e2",
+  "image_sha256": [],
+  "usage": {
+    "input": 50116,
+    "output": 17917,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17254,
+    "totalTokens": 68033
+  },
+  "outcome": "completed",
+  "output_sha256": "f2361eb9ce3eb356fa8088170a400cf1319ba8fb02fa34e424d5cd4e02fc4e69",
+  "completed_at": "2026-12-04T14:11:58.448148+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead uses 'side' for 侧面, while page 2 uses 'lateral surface'; 'side' is not the standard term for a cone's curved surface and creates terminology inconsistency. Replace with 'lateral surface' or 'curved surface'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English lead 'Height: 1' is ambiguous and can be read as height = 1 unit rather than 'there is 1 height segment'. Reword to '1 height' or 'one height segment' and align with the Chinese '高有 1 条'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English pages 2, 4 and 6 define/draw the height as 'perpendicular to the base center' (page 2 takeaway; page 4 step 2; page 6 lead/block). A perpendicular must be to the base plane, not to a point, and page 4 step 2 also omits 'from the vertex'. Reword as 'the segment from the vertex perpendicular to the base, meeting it at the center'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The only cone figure is an unlabeled oblique schematic; its base appears as an ellipse, and no page draws or labels the height or identifies base/lateral surface/vertex. Add a labeled diagram or caption clarifying that the ellipse represents the circular base and showing the height from vertex to base center."
+      }
+    ],
+    "evidence": [
+      "Page 2: checked counts and definitions: one circular base, one curved lateral surface, one vertex, one unique height in a right circular cone; the Chinese text is mathematically consistent.",
+      "Page 3: independently verified that rotating a right triangle about one leg by a full turn generates a right circular cone; the axis leg is the height and the other leg is the base radius.",
+      "Pages 5-6: practice asks for the start and end of the height; the answer page correctly gives vertex to base center and is immediately after the practice with no answer leak.",
+      "Page 1 figure_scene: cone has origin [0,0,0], radius 2, height 3; it is an oblique schematic with no visible labels or drawn height segment, so it does not by itself support the 'point out the parts' goal.",
+      "English page 2 'Height: 1' and pages 2/4/6 'perpendicular to the base center' were checked against the Chinese and found to be ambiguous/imprecise translations; these are fixable wording defects, not wrong counts."
+    ]
+  }
+}

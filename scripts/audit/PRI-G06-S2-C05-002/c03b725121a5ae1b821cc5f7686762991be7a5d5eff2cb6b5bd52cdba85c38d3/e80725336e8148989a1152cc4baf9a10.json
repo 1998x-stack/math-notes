@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G06-S2-C05-002",
+  "fingerprint": "c03b725121a5ae1b821cc5f7686762991be7a5d5eff2cb6b5bd52cdba85c38d3",
+  "call_id": "e80725336e8148989a1152cc4baf9a10",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e0f370ba451cafb62a5e2f6739d1bed4d4e4b257011a3491ae483fabc43246d5",
+  "image_sha256": [],
+  "usage": {
+    "input": 50848,
+    "output": 13116,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12663,
+    "totalTokens": 63964
+  },
+  "outcome": "completed",
+  "output_sha256": "b4e7d9520aa54cb320df3acafca872f4f8028b69db5becf3be681922871ea0fc",
+  "completed_at": "2026-12-04T14:18:13.461465+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English lead says 'rear gear 16' but omits 'teeth'; Chinese says '后齿轮16齿'. Add 'teeth' so the given quantity is unambiguous and matches the formula."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English practice lead says 'rear gear 14' but omits 'teeth'; Chinese says '后齿轮14齿'. Add 'teeth' to preserve the exact given data for the practice problem."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English summary is not fully equivalent: '发现问题' becomes 'Notice' and '解释应用' becomes only 'explain'; the block also drops 'conditions' and 'answer' from '检查单位、条件和答案是否合理'. Use 'Identify the problem → build a model → solve and check → explain and apply' and 'Check units, conditions, and whether the answer is reasonable.'"
+      }
+    ],
+    "evidence": [
+      "zh page 3: 48/16=3; wheel turns=3*10=30; distance=2*30=60 m. en page 3 uses the same arithmetic and result.",
+      "zh page 4 practice: 42/14=3; wheel turns=3*12=36; distance=2*36=72 m; zh page 5 confirms 2*3*12=72 m. en pages 4-5 use the same data and result.",
+      "Definitions checked: gear ratio=front teeth/rear teeth; wheel turns=gear ratio*pedal turns; distance=wheel circumference*wheel turns. With positive integer teeth and positive circumference, no domain, equality, or endpoint issue arises.",
+      "Both languages preserve the core model and numerical answers: example 60 m, practice 72 m; card 2 relation matches cards 3-5.",
+      "No figures are present, so no figure geometry or answer-leakage check was applicable; no P0 mathematical error found."
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C06-003",
+  "fingerprint": "9349c6acb6307e09faa20250a098a8bcbf3ad3a6f8c75439d854a0992f6a34d0",
+  "call_id": "8ec402f9e25a49338e9bdc99bc9d51e1",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "4bb35a61e749407e93e235d16fd5844efc97137040fd028656255183917ddd7a",
+  "image_sha256": [],
+  "usage": {
+    "input": 52124,
+    "output": 30207,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 29784,
+    "totalTokens": 82331
+  },
+  "outcome": "completed",
+  "output_sha256": "34799fc0db97ee5a15415bed4eb1a2be69b75ecd2a655d20cea0ca002da1ddd5",
+  "completed_at": "2026-12-04T12:17:05.164914+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The page-4 title/takeaway overgeneralizes the misconception: '倾斜的侧边不是高' / 'A slanted side is not a height' omits the condition 'for the chosen base'. A slanted side can be a height relative to another base (for example, a rotated rectangle), so the takeaway is false without that condition. The block itself correctly says '所选底的高' / 'for the chosen base'. Change the title/takeaway to '倾斜的侧边不是所选底的高' / 'A slanted side is not the height for the chosen base.'"
+      }
+    ],
+    "evidence": [
+      "Page 3 example: A(0,0), B(8,0), C(10,3), D(2,3); AB=CD=8, AD=BC=sqrt(13), height DE=3, area 8×3=24 cm². The figure constraints AB∥CD, AD∥BC, and DE⊥AB are satisfied; the right-angle mark at E is geometrically correct.",
+      "Page 6 practice: A(0,0), B(7,0), C(9,3), D(2,3); AB=CD=7, height DE=3, area 7×3=21 cm². The practice page does not print 21; page 7 gives the matching answer and correction.",
+      "Pages 2, 3, 5, 6, and 7 are mathematically equivalent between zh-CN and en for the checked content; base/height values and cm/cm² units match.",
+      "Page 4 block correctly limits the wrong method to 'using a slanted side as the height for the chosen base'; the defect is only that the title/takeaway drop that limiting condition."
+    ]
+  }
+}

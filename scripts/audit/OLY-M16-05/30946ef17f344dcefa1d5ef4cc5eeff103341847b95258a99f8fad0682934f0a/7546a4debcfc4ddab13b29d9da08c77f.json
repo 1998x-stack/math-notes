@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M16-05",
+  "fingerprint": "30946ef17f344dcefa1d5ef4cc5eeff103341847b95258a99f8fad0682934f0a",
+  "call_id": "7546a4debcfc4ddab13b29d9da08c77f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "628959eb2c36096472662fc84982af5bdd519c7ada9176f803a82c7167c581d8",
+  "image_sha256": [],
+  "usage": {
+    "input": 50632,
+    "output": 26190,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 25750,
+    "totalTokens": 76822
+  },
+  "outcome": "completed",
+  "output_sha256": "b4991e2fa57ad42269fbc670b2847b3797e65691f7e715126c4ef8236af22364",
+  "completed_at": "2026-12-04T16:34:37.053225+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Both language versions show the inequality 18+4q≤46 on the practice card, but the cue/takeaway instruct students to 'write an inequality' / '先写不等式'. This is internally inconsistent and removes the modelling step (setting variables and writing the constraint) from independent practice. Correction: omit the formula on the practice card and let students formulate it from the lead, or change the cue/takeaway to 'solve the given inequality and take the greatest integer'."
+      }
+    ],
+    "evidence": [
+      "Page 3: 20+3q≤50 ⇒ 3q≤30 ⇒ q≤10; q=10 gives 20+30=50, q=11 gives 53, so the maximum is 10.",
+      "Page 4: 18+4q≤46 ⇒ 4q≤28 ⇒ q≤7; q=7 gives 18+28=46, q=8 gives 18+32=50>46. The arithmetic answer 7 is correct; the flagged defect is instructional, not mathematical.",
+      "Page 5: 18+4×7=46; q=8 gives 50>46. Equality at q=7 is allowed by ≤, and the answer card is consistent with the practice constraint.",
+      "Page 2: C(q)=F+cq uses q as a nonnegative integer item count, F fixed cost in yuan, c unit cost in yuan/item; the units and domain are consistent for the worked examples.",
+      "Pages 1-6: zh-CN and en have matching page order, formulas, numerical values, question_id 'budget-46' and answer_to 'budget-46'; no figures are present, so no figure-dependent geometry claims require verification.",
+      "No fabricated exam provenance or official-syllabus claim appears; the content is an original budget-modelling lesson within the primary Olympiad modelling topic."
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M07-03",
+  "fingerprint": "93f97a2705f830e77795cd7b6e4930ff9a834c37a3425b1cfefaf5bb45de655e",
+  "call_id": "690d051fe356458a92ce8363a8dbedeb",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "c1b06ec7cb2b245f6e89a03e16bba56919f5756c4880838024eb44785bc48c71",
+  "image_sha256": [],
+  "usage": {
+    "input": 50199,
+    "output": 8501,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 7947,
+    "totalTokens": 58700
+  },
+  "outcome": "completed",
+  "output_sha256": "1e565f1266edaf0800fe1a00a25de1fd09cb2758230b41c99008960426f035be",
+  "completed_at": "2026-12-04T15:09:31.098374+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English lead says “A does 5 units, B does 4; they alternate,” omitting the explicit daily rate in Chinese “甲每天5份，乙每天4份”. Add “per day” to both rates so 5 and 4 cannot be read as total work amounts."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English title “Example: 50 Units” omits the question “how many days” present in Chinese “例题：50份几天完成”; the English lead also omits “per day.” Retitle or rewrite the lead to state the task explicitly, e.g. “Example: How many days for 50 units?” and give both rates per day."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The independent practice in both languages gives rates and a total but never explicitly asks for the completion time in days. Add “需要多少天完成？” / “How many days does it take to complete 46 units?” and specify that the English rates are per day so the practice problem is self-contained."
+      }
+    ],
+    "evidence": [
+      "Page 2: a full A+B cycle is 5+4=9 units when each works one day; the arithmetic and cycle definition are correct.",
+      "Page 3: 50=9×5+5; 5 cycles give 45 units in 10 days; remainder 5 units are completed by A at 5 units/day in 1 day; total 11 days. Correct in both languages.",
+      "Pages 4-5: cycle is 6+4=10 units; 46=10×4+6; 4 cycles give 40 units in 8 days; remainder 6 units are completed by A at 6 units/day in 1 day; total 9 days. Correct in both languages.",
+      "Practice/answer linkage is correct: question_id “oly-m07-03-p1” is answered by answer_to “oly-m07-03-p1” on the following page; no answer leakage on page 4.",
+      "No figures or geometric claims are used, so no diagram/coordinate/endpoint issue applies. The source is a planned editorial Olympiad outline and the deck does not claim a verified exam source; difficulty and units are appropriate for primary Olympiad work.",
+      "Chinese and English formulas, page order, and arithmetic are aligned; the identified defects are wording and practice-question completeness issues, not mathematical errors."
+    ]
+  }
+}

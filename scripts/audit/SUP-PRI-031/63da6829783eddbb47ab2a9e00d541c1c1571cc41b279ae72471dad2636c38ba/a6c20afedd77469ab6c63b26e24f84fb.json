@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-031",
+  "fingerprint": "63da6829783eddbb47ab2a9e00d541c1c1571cc41b279ae72471dad2636c38ba",
+  "call_id": "a6c20afedd77469ab6c63b26e24f84fb",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f51271f70bf8e1fdbaa03eff8432ccd0cd990ef18609eaa86622ab667ce72e27",
+  "image_sha256": [],
+  "usage": {
+    "input": 49907,
+    "output": 18458,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17880,
+    "totalTokens": 68365
+  },
+  "outcome": "completed",
+  "output_sha256": "e5a5d4a1042e3c052daa4cb5f62e8ffeff7d85f60a280330a243b8b12e9c1477",
+  "completed_at": "2026-12-04T17:06:41.960302+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example only states final counts (4 apples, 3 pears, 1 peach) and the sum; it never shows the eight fruits or the classification/tally step, so the key rule 'record each object once' is asserted rather than demonstrated. For a primary student-feed lesson this is not a complete worked example. Correction: display the eight fruits (or a validated figure) and a simple tally/frequency table with one mark per object, then sum to 8."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The answer card is titled '频数表' / 'frequency table', but the content is a prose list ('圆形3个，三角形2个，正方形1个' / 'Circle 3, triangle 2, square 1'), not a table. This does not deliver the frequency-table representation promised by the title and topic. Correction: present a two-column table (category | frequency) or a tally chart, or retitle the card to '答案：频数' / 'Answer: frequencies' and add the missing table representation."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "In the zh-CN practice prompt the sequence uses '方' while the task and answer use '正方形', and the English says 'square'. '方' is ambiguous for primary readers. Correction: use '正方形' consistently in the sequence."
+      }
+    ],
+    "evidence": [
+      "Page 3: 4+3+1=8 matches the stated 8 fruits; the categories apples/pears/peaches are disjoint and cover the stated set. The arithmetic is correct, but the raw objects and sorting process are absent.",
+      "Page 4-5: the sequence has circles at positions 1,3,5 (frequency 3), triangles at 2,6 (frequency 2), and the square at 4 (frequency 1); 3+2+1=6. The practice page does not reveal these counts, and the answer page is paired by answer_to=q1.",
+      "Page 2: the definitions of mutually exclusive and exhaustive categories are mathematically correct. No relative-frequency formula is used, so the omitted sample-size>0 condition is not a missing condition in this deck.",
+      "Both languages state the same category counts, sum checks, and answer; the only observed translation precision mismatch is zh-CN '方' versus en 'square'.",
+      "No figures are present, so no figure-answer leakage or geometry error exists; the substantive pedagogical gap is the missing tally/frequency-table representation, not an incorrect diagram."
+    ]
+  }
+}

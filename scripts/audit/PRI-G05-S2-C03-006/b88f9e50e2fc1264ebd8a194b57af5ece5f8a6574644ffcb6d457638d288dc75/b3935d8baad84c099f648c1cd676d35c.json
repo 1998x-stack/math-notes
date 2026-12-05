@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S2-C03-006",
+  "fingerprint": "b88f9e50e2fc1264ebd8a194b57af5ece5f8a6574644ffcb6d457638d288dc75",
+  "call_id": "b3935d8baad84c099f648c1cd676d35c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f52e7e04d4a8c18d20704dba9f01d2b8ec21575023edacf4ffc42ddc1ba86931",
+  "image_sha256": [],
+  "usage": {
+    "input": 50357,
+    "output": 18863,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18349,
+    "totalTokens": 69220
+  },
+  "outcome": "completed",
+  "output_sha256": "370d3acede101cba31fe74ec856598ead60d5be75dd09f2cf26ef1bec60f1a7f",
+  "completed_at": "2026-12-04T13:17:19.121904+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P0",
+        "message": "The summary's general fraction-equivalence rule says only 'multiply the numerator and denominator by the same number' (分子分母同乘同一个数). It omits the nonzero condition. Multiplying by 0 makes the denominator 0 and the fraction undefined. Add 'nonzero' / '非零' in both languages, e.g. 'multiply numerator and denominator by the same nonzero number'."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The English deck goal is not equivalent to the Chinese goal: 'Write two fractions with different denominators using a common denominator' is contradictory/ambiguous. Change it to 'Rewrite two fractions with different denominators so that they share a common denominator, then compare them.'"
+      }
+    ],
+    "evidence": [
+      "Page 2 example re-solved in both languages: LCM(2,3)=6; 1/2=3/6 and 1/3=2/6; 3/6>2/6, so 1/2>1/3. Correct.",
+      "Page 3 practice re-solved: LCM(4,6)=12; the page supplies the problem and asks for LCM of 4 and 6 but does not reveal 12. No answer leakage found.",
+      "Page 4 answer re-solved: 1/4=3/12 and 1/6=2/12; 3/12>2/12, so 1/4>1/6. Correct and immediately follows q1 via answer_to.",
+      "Page 5 method is correct for the worked examples and LCM choice, but the stated general fraction-equivalence rule needs the nonzero multiplier condition in both languages.",
+      "Translation comparison found all instructional calculations aligned except the English deck-level goal wording noted above; no figure checks apply because the deck contains no figures.",
+      "Scope/difficulty: Grade 5 primary 通分/common denominators; examples use small denominators and the practice is a near transfer. No invented exam provenance or unsupported source claim found."
+    ]
+  }
+}

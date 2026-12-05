@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G03-S1-C06-001",
+  "fingerprint": "75db3aead39ff02904f53cd7a8220b062d01e2421c5abb086fd8d45ff63af5da",
+  "call_id": "3911196f9b0a46e496b8689963539ad0",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a5f4dfa370398fc07e71e094b3791745c2be8b1577be4f493ba1eaae89569385",
+  "image_sha256": [],
+  "usage": {
+    "input": 51242,
+    "output": 16056,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15522,
+    "totalTokens": 67298
+  },
+  "outcome": "completed",
+  "output_sha256": "94112333a5e4a1aced88b56345d5b9bdf3c4d58ac991f0368e51816e4416892e",
+  "completed_at": "2026-12-04T11:06:06.597192+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover takeaway \"Equal parts match.\" does not clearly translate \"平均分，每份一样大。\" It is ambiguous and should state that equal parts are the same size, e.g. \"Equal parts are the same size.\""
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The fraction bar is named only in the title and is never explicitly defined as showing division into equal parts, although the topic requires understanding 分数线/分母/分子. Add a sentence in both languages that the fraction bar means the whole is divided into equal parts."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The same-numerator explanation \"2份比4份少\" / \"2 parts are fewer than 4\" is ambiguous because \"份/parts\" is used here for total parts (denominators 2 and 4), while page 3 uses it for parts taken (numerators 3 and 2). Rewrite to say the whole is split into 2 parts versus 4 parts and both fractions take 1 part, so 1/2 > 1/4."
+      }
+    ],
+    "evidence": [
+      "Page 3: 3/5 > 2/5 is correct because denominators are equal and 3 > 2.",
+      "Page 4: 1/2 > 1/4 is numerically correct (0.5 > 0.25), but the explanation's use of \"2份/2 parts\" is ambiguous; it compares denominators 2 and 4 without saying \"the whole is divided into\" and without restating that both fractions take 1 part.",
+      "Pages 5-6: practice 3/7 vs 5/7 is correctly answered 3/7 < 5/7; the answer is not exposed on page 5.",
+      "Pages 7-8: practice 1/3 vs 1/6 is correctly answered 1/3 > 1/6; the same-numerator unit-fraction rule is correct.",
+      "Page 2: 3/4 is correctly defined as 4 equal parts with 3 taken, but the fraction bar itself is not explained.",
+      "Page 1: The fraction-circle figure 3/4 is mathematically consistent with the equal-parts message; only the English takeaway wording is defective."
+    ]
+  }
+}

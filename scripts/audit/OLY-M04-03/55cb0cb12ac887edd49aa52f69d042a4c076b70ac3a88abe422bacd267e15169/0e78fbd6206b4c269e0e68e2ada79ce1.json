@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M04-03",
+  "fingerprint": "55cb0cb12ac887edd49aa52f69d042a4c076b70ac3a88abe422bacd267e15169",
+  "call_id": "0e78fbd6206b4c269e0e68e2ada79ce1",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "9a0513cc75baaf56bab91b80c0de8ece0f8d8ca876eeb8ffe1865e4a5b56a32c",
+  "image_sha256": [],
+  "usage": {
+    "input": 51064,
+    "output": 12862,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12308,
+    "totalTokens": 63926
+  },
+  "outcome": "completed",
+  "output_sha256": "ed497db1a92b2563a88067c705fd81211e1b5d82050e3c1e7acb3a48e0e23780",
+  "completed_at": "2026-12-04T14:46:41.015872+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "English lead says 'For positive fractions, a larger numerator makes the fraction larger' without the same-denominator condition. This is false generally, e.g. 2/5 < 1/2 although 2 > 1. Correct to 'With the same denominator, a larger numerator makes the fraction larger.'"
+      },
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "English lead says 'For positive fractions, a smaller denominator makes the fraction larger' without the same-numerator condition. This is false generally, e.g. 1/2 < 2/3 although denominator 2 < 3. Correct to 'With the same numerator, a smaller denominator makes the fraction larger.'"
+      },
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "The recap block '同分母或同分子 / 比较另一个数' and 'Same denominator or numerator — Compare the other number' merges two rules whose inequality direction differs. Split into explicit rows: same denominator → larger numerator gives larger fraction; same numerator → smaller denominator gives larger fraction."
+      }
+    ],
+    "evidence": [
+      "Pages 2–3 (zh-CN): 3/7<5/7 and 3/5>3/8 are correct; the English leads omit the parallel conditions and become false generally.",
+      "Page 4: 3/4=6/8 and 6/8>5/8, so 3/4>5/8; correct in both languages.",
+      "Page 5: 5/6=15/18 and 7/9=14/18, so 5/6>7/9; cross products 5×9=45>42=7×6; correct in both languages.",
+      "Pages 6–7: practice asks 4/7 ? 5/9 without leaking the answer; answer 4×9=36>35=5×7 gives 4/7>5/9; correct and adjacent in both languages.",
+      "Page 8: recap merges same-denominator and same-numerator cases into one instruction, but the direction differs; needs precise split.",
+      "No diagrams or figures are present; all denominators are positive and nonzero, so no diagram/domain endpoint issue arises.",
+      "Card order, practice/answer IDs, and arithmetic match across zh-CN and en on pages 4–7; translation defects are on pages 2–3."
+    ]
+  }
+}

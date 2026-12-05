@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G06-S2-C05-001",
+  "fingerprint": "dc3eb2f7a6df6d730597ed4312fe1571241342d312cc2fa5eab28bef86db1d6f",
+  "call_id": "f53eea45ffa34354bd4eb16ae61678d5",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "106c86a00a8871ba563558900a696f8d8197103515c28052335a50d269b5b8d5",
+  "image_sha256": [],
+  "usage": {
+    "input": 50488,
+    "output": 25136,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 24632,
+    "totalTokens": 75624
+  },
+  "outcome": "completed",
+  "output_sha256": "bea1e18450567c4ba4de00fcf2abbfd95f665994e7bc134eef02494baacd0f82",
+  "completed_at": "2026-12-04T14:21:26.006016+00:00",
+  "result": {
+    "verdict": "pass",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [],
+    "evidence": [
+      "Page 1: 4 apples in 3 drawers is correct; if every drawer had at most 1, total ≤ 3 < 4, so some drawer has ≥ 2. The zh-CN and en wording both convey this existential guarantee.",
+      "Page 2: 4 = 3×1 + 1 correctly models the most-even placement; the n+1 objects in n drawers statement is the standard pigeonhole principle for positive integer drawer counts. Both languages preserve the same logic.",
+      "Page 3: The ceiling formula is correct for positive integer object/drawer counts; n is explicitly stated positive, and round up correctly explains the ceiling. The MathML is identical in both languages.",
+      "Page 4: ⌈7/3⌉ = 3; 7 = 3×2 + 1, so some drawer must contain at least 3. A distribution 3,2,2 shows 3 is attainable, so the stated guaranteed number is the exact worst-case minimum.",
+      "Pages 5-6: q1 asks for 8 apples in 3 drawers; ⌈8/3⌉ = 3 and 8 = 3×2 + 2, so some drawer must contain at least 3. A distribution 3,3,2 shows 3 is attainable. Page 5 does not leak the answer; page 6 is linked by answer_to q1 and gives the correct reason in both languages.",
+      "Bilingual check: Both decks have the same six-page teaching sequence, identical symbolic MathML for all formulas, and equivalent worked example, independent practice, and feedback. Minor cue/label wording differences do not alter the mathematics or the teaching sequence.",
+      "Difficulty/source scope: The concrete apple example precedes variables and ceiling notation, with ceiling explained in words, which is appropriate for a grade-six enrichment note. No exam-board provenance is claimed; the core 4-apple example matches the topic description, and the 7/3 and 8/3 examples are consistent illustrations. No figures are present, so there are no diagram geometry or label issues to check."
+    ]
+  }
+}

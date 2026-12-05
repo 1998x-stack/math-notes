@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S1-C04-003",
+  "fingerprint": "399d95bcee4697321ad5c328e51704ce6fc49f54d762016b6225144e9bc5c76e",
+  "call_id": "a2e6ebbd4a6e41debba455a1203b952b",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "4ace4be29f34c64a0fd39e962eb94aff4fca214e219ef722058cc1b15c14346c",
+  "image_sha256": [],
+  "usage": {
+    "input": 51767,
+    "output": 13642,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12848,
+    "totalTokens": 65409
+  },
+  "outcome": "completed",
+  "output_sha256": "54f6ae3e8ece49d7643dfa26a73b6b25a295b57f10e40588ee773b80b8c30b15",
+  "completed_at": "2026-12-04T12:54:24.297541+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "The multiplication card conflates equality preservation with reversible equivalence. a=b ⇒ ac=bc is true for every c, including c=0; c≠0 is needed only when multiplying for an equivalent solving step, and for division. As written, the title/formula/block and the deck goal's 'nonzero multiplier' teach that multiplying both sides by 0 is not allowed, which is a misconception. Separate the two claims: equality stays true for any c; reversible solving may not multiply by 0, and division requires c≠0."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The card title/lead promise both addition and subtraction, but the displayed formula only states a+c=b+c; no a−c=b−c is shown. Page 6 uses subtraction, so the property is applied but not fully stated. Add an explicit subtraction identity, or clearly define a signed change and explain it at this grade level."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The cue pair is not translationally equivalent: Chinese '非零才可逆' says nonzero is needed for reversibility, while English 'Nonzero needed' drops that scope and can reinforce the idea that multiplication by zero is invalid. '可逆' is also not grade-five-friendly. Use matching concrete wording such as '非零才能还原' / 'Nonzero to reverse' or 'Nonzero for solving'."
+      }
+    ],
+    "evidence": [
+      "Page 1: zh-CN and en cover/routing metadata are internally consistent; no exam provenance is claimed.",
+      "Page 2: 5=5; adding 3 to both sides gives 5+3=5+3, i.e. 8=8; correct in both languages.",
+      "Page 3: a=b ⇒ a+c=b+c is valid, but the promised subtraction form is absent; page 6 later uses subtraction without a stated a−c=b−c formula.",
+      "Page 4: the implication with c≠0 is a true restricted statement, but it omits the true c=0 case. The block's 'cannot recover' supports only non-reversible equivalence; multiplying by 0 gives 0=0, which preserves equality but loses information. Both languages repeat this framing.",
+      "Page 4 translation check: Chinese '为什么不能乘 0' matches English 'Why not multiply by 0?', and Chinese '乘 0 会丢失信息' matches English 'Multiplying by 0 loses information'; the cue pair '非零才可逆' / 'Nonzero needed' does not match in scope.",
+      "Page 5: a=b and c≠0 ⇒ a÷c=b÷c is valid; division by zero is correctly excluded; zh-CN/en wording and MathML agree.",
+      "Page 6: x+3=8; subtracting 3 from both sides gives x=5; check 5+3=8; correct in both languages.",
+      "Page 7: practice x−4=6; hint says add 4 to both sides; the answer 10 is not printed; question_id is present and unique.",
+      "Page 8: x−4=6; adding 4 to both sides gives x=10; check 10−4=6; correct in both languages and linked by answer_to.",
+      "Bilingual comparison: page order, formulas, question/answer IDs, and answers match across zh-CN and en; no figures/SVG are used, so no diagram geometry needed checking. Source scope is a grade-five curriculum row; no invented exam provenance is claimed."
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M09-02",
+  "fingerprint": "2bdce20dd48698d113930b0a2b248ba75d7a04d1da54ee2d42726f7b802ca3ec",
+  "call_id": "b60327450d96466e85a2cf2e18bc44ec",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "18f7a1c483875d7bb434d0e1a01bd805b524393f108c20f9184606c22efdd39a",
+  "image_sha256": [],
+  "usage": {
+    "input": 52080,
+    "output": 27848,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 26904,
+    "totalTokens": 79928
+  },
+  "outcome": "completed",
+  "output_sha256": "e25615ec4e0f9087ee68857e87bd926612cf4827f75cdba62a55f1cd9c5d70dc",
+  "completed_at": "2026-12-04T15:36:33.422564+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Primary teaching sequence is formula-first: pages 2–3 introduce S=2(ab+bc+ca) and V=abc before any concrete example. The Skill primary playbook requires concrete→pictorial→abstract and a concrete example before the mathematical expression. Move the 5×4×3 example or a unit-cube count before the general formulas."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Surface-area formula uses implicit multiplication `ab+bc+ca`. For primary grades 3–6, `ab` can be misread as a two-digit number and is more abstract than the Skill's primary guidance. Use explicit `a×b+b×c+c×a` or a word formula."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Cube card uses `a²` and `a³` without defining exponent notation. This is above lower primary and is not explained. Use `a×a` and `a×a×a`, or add a note that `a²=a×a`, `a³=a×a×a`."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Joined-cube example, practice and answer (pages 6–8) contain no diagram of the joined solid; the hidden-face reasoning is text-only. For primary spatial reasoning, add a figure_scene/diagram showing two cubes joined and shade the two hidden 2×2 or 3×3 faces."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English cue `Area meaning` translates Chinese `表面积含义` but omits `surface`; change to `Surface area meaning`."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English cue `See the case` is an incomplete translation of Chinese `看特例`; use `See the special case`."
+      }
+    ],
+    "evidence": [
+      "Pages 2–3 zh/en: S=2(ab+bc+ca) and V=abc are correct for a cuboid; page 2 captions define a,b,c as length,width,height.",
+      "Page 4 zh/en: 2(5×4+4×3+3×5)=2(20+12+15)=94; 5×4×3=60; units cm² and cm³ are correct.",
+      "Page 5 zh/en: cube S=2(a²+a²+a²)=6a² and V=a·a·a=a³ are correct, but exponent notation is not explained for primary.",
+      "Page 6 zh/en: two edge-2 cubes -> 4×2×2 cuboid; S=2(8+4+8)=40; separate total 2×6×4=48, hidden 2×4=8, 48−8=40.",
+      "Page 8 zh/en: two edge-3 cubes -> 6×3×3 cuboid; S=2(18+9+18)=90; V=6×3×3=54; separate total 2×6×9=108, hidden 2×9=18, 108−18=90.",
+      "Page 7 zh/en: practice asks for exposed area and volume; answer_to oly-m09-02-q1 correctly pairs with page 8; no answer leak on page 7.",
+      "Translation check: page 2 zh cue `表面积含义` vs en `Area meaning` omits `surface`; page 5 zh `看特例` vs en `See the case` is incomplete.",
+      "Figure check: page 2 cuboid is a schematic and caption defines a,b,c; no numerical contradiction found, but pages 6–8 lack a joined-solid diagram for the hidden-face reasoning."
+    ]
+  }
+}

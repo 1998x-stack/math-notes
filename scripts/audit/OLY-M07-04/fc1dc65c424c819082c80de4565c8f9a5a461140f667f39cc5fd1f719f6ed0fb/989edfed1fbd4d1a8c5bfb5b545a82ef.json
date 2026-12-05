@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M07-04",
+  "fingerprint": "fc1dc65c424c819082c80de4565c8f9a5a461140f667f39cc5fd1f719f6ed0fb",
+  "call_id": "989edfed1fbd4d1a8c5bfb5b545a82ef",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "846bc7f6154055f740620f1f46a8b80f77685cad1280022e8a2ed1e54e88c787",
+  "image_sha256": [],
+  "usage": {
+    "input": 50243,
+    "output": 9573,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 8924,
+    "totalTokens": 59816
+  },
+  "outcome": "completed",
+  "output_sha256": "3718144a67ed10da5e442fc370f6f509748b56123b9fe93b0978e8bf850f748e",
+  "completed_at": "2026-12-04T15:11:21.175039+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "In both decks the formula W=r×t does not define t as effective working time, even though this page is specifically distinguishing elapsed time from effective time. A learner could substitute elapsed time (e.g. 6 h) and obtain the wrong output. Define t explicitly as effective working time or write W=r×t_eff in both languages, and align the examples with that notation."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The Chinese lead “有效率只乘有效工作时间” is ungrammatical and ambiguous; it likely should be “效率只乘有效工作时间” or “工作效率只乘有效工作时间”. The English version says “rate uses effective work time only”, so the Chinese does not match it sentence-for-sentence. Correct the Chinese wording in both the deck and any synchronized source."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover is not pedagogically equivalent to the Chinese cover. Chinese promises “用时间轴分清工作与暂停，算对完成量” and says “只把工作时段计入有效时间”; English says only “Separate working time from pause time” and “Only work time counts.” The English takeaway is overbroad because page 5 still counts 6 h elapsed, and no timeline is shown in either deck. Add a timeline or revise both covers, and change the English takeaway to something like “Count only work periods as effective time.”"
+      }
+    ],
+    "evidence": [
+      "Page 3 zh-CN/en: 3 h + 2 h = 5 h effective work; 12 parts/h × 5 h = 60 parts. The 1 h pause is correctly excluded; total elapsed would be 6 h. Correct.",
+      "Page 4/5 zh-CN/en: 2 h + 3 h = 5 h effective work; 8 square metres/h × 5 h = 40 square metres. Total elapsed is 2+1+3=6 h. Practice question_id paint-wall-1 matches answer_to paint-wall-1. Correct.",
+      "Page 2 zh-CN/en: examples use t=5 effective hours, but the displayed formula W=r×t does not define t. If a learner used elapsed t=6, the same examples would give 12×6=72 or 8×6=48, so the missing definition is mathematically material.",
+      "Page 1 zh-CN says “用时间轴” and “算对完成量”; the en card omits the timeline and completed-amount claims, and neither deck contains a timeline figure. Page 5 en also explicitly reports “Elapsed 6 h; effective 5 h,” which conflicts with an unqualified “Only work time counts.”",
+      "Page 2 zh-CN “有效率只乘有效工作时间” does not match en “rate uses effective work time only”; the extra “有” makes the Chinese phrase nonstandard and unclear."
+    ]
+  }
+}

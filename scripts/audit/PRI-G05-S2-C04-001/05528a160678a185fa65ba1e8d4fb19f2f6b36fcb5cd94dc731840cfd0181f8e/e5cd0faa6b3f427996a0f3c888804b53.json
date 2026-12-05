@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S2-C04-001",
+  "fingerprint": "05528a160678a185fa65ba1e8d4fb19f2f6b36fcb5cd94dc731840cfd0181f8e",
+  "call_id": "e5cd0faa6b3f427996a0f3c888804b53",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "fc3d3c991dc55ca5a77efcec8a3e0d13fa606922c33a9b399611a43822980e15",
+  "image_sha256": [],
+  "usage": {
+    "input": 50557,
+    "output": 9659,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 8967,
+    "totalTokens": 60216
+  },
+  "outcome": "completed",
+  "output_sha256": "5596d25dd8e47cc736421f32a7da7dd251c4de8c6ef90fe3cbed5123d6bc7122",
+  "completed_at": "2026-12-04T13:16:14.193856+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level source-scope gap: the source description requires improper results to be converted to mixed numbers or integers, but all worked and practice results in both languages are proper fractions (5/7, 2/3, 1/2). Add a worked or practice example such as 5/8+7/8=12/8=3/2=1 1/2, or explicitly narrow the claimed scope."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover takeaway 'See unit fractions first, then calculate.' mislabels the concept: 2/7 and 3/7 are not unit fractions (a unit fraction is 1/n). Replace with 'Look at the size of each part first, then calculate the numerators.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English card 2 uses 'unit fractions' in the title, lead, and block ('Start with unit fractions'; 'the unit fractions match'; 'Same unit fractions can be combined directly'). The fractions shown are 2/7 and 3/7, not unit fractions; only the fractional unit 1/7 is shared. Rewrite as 'Start with the size of each part'; 'When denominators match, one seventh is the same size in both fractions'; 'Because the parts are the same size, combine the numerators.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The independent practice prompt asks only to write the denominator and calculate the numerator, but the answer page requires simplest form (4/8=1/2). In both languages, state the full task, e.g. zh '计算并约成最简分数', en 'Calculate and write the answer in simplest form', without revealing the answer."
+      }
+    ],
+    "evidence": [
+      "zh-CN p2: 2/7+3/7=(2+3)/7=5/7; p3: 4/9+2/9=6/9=2/3; p4: 5/8−1/8=4/8=1/2; p5 matches p4 and simplifies correctly.",
+      "en p2-p5 formulas are symbolically identical to zh-CN; re-solving gives 5/7, 2/3, 1/2, and 1/2 respectively, so no arithmetic translation error was found.",
+      "p4 does not print the answer; the formula uses '?' and p5 is the paired answer page, so the answer-leakage check passes.",
+      "The English terminology defect is specifically at p1 takeaway and p2 title/lead/block; 2/7 and 3/7 are not unit fractions, only 1/7 is the shared fractional unit.",
+      "All examples and practice results are proper fractions; no card demonstrates the source-described improper-to-mixed/integer conversion.",
+      "Source row is primary grade 5, term 2, chapter 4, same-denominator addition/subtraction; the arithmetic examples are within that scope, but the result-handling rule is only partially covered."
+    ]
+  }
+}

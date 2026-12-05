@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S2-C05-002",
+  "fingerprint": "e23afb1db94cddcb315840f27e8c0676d25ade29f740876b2bd26200e64c769c",
+  "call_id": "7b411e98c4df4c2ca64074a5ce49fa96",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "57c7322a9b654e60505a88ed608758449fea3daea22ba0af53157ed72c54a74f",
+  "image_sha256": [],
+  "usage": {
+    "input": 51015,
+    "output": 18259,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17638,
+    "totalTokens": 69274
+  },
+  "outcome": "completed",
+  "output_sha256": "bc5fe6bdd9e81231010146a98fa80c0781bb5d24d5e2db9a2d9b354da547f5d2",
+  "completed_at": "2026-12-04T13:20:50.464715+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "The worked example ends at 94 with no area unit. With 5 cm, 4 cm and 3 cm, the surface area is 94 cm²; add the unit to the result and to the three face areas (20 cm², 15 cm², 12 cm²)."
+      },
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "The open-top result 74 also has no area unit. Correct it to S = 74 cm² and show the removed top as 20 cm² (5 cm × 4 cm)."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The '贴纸' context does not state that all six faces are covered. The value 94 is the total surface area only under that condition; add '给六个面都贴纸' or change the task to '求长方体表面积'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The formula S = 2(ab + ah + bh) uses a, b, h without defining them as length, width and height; add the definition here and define a as the cube edge in the summary."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The English lead 'Objects may need different faces' is not equivalent to '不同实物，面的数量可能不同' and is mathematically imprecise; use 'Different objects may need different numbers of faces.'"
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover title 'Cuboid & Cube Surface' omits 'Area'; use 'Cuboid & Cube Surface Area' or 'Surface Area of Cuboids and Cubes' to preserve the topic."
+      }
+    ],
+    "evidence": [
+      "Page 3: 5×4=20, 5×3=15, 4×3=12; sum=47; ×2=94. The arithmetic is correct, but the card does not state 94 cm² or specify all six faces.",
+      "Page 4: 94−5×4=74. This is correct for an open-top box with top 5 cm × 4 cm, but the card does not state 74 cm².",
+      "Pages 5–6: cube edge 6 cm gives 6²=36 cm² per face and 6×36=216 cm²; the practice/answer IDs match and no answer is shown on the practice page.",
+      "Pages 2 and 7: the cuboid and cube formulas are algebraically correct, but the symbols a, b, h are not defined in the deck.",
+      "Page 7 English: the translated lead changes 'number of faces' into 'different faces', so the two decks are not pedagogically equivalent at that point."
+    ]
+  }
+}

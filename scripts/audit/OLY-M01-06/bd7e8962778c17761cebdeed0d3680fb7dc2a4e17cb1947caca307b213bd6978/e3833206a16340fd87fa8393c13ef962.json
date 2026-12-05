@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M01-06",
+  "fingerprint": "bd7e8962778c17761cebdeed0d3680fb7dc2a4e17cb1947caca307b213bd6978",
+  "call_id": "e3833206a16340fd87fa8393c13ef962",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "707e00b291e422ab7d8e5aca2830e7763ba8d268a1fa664ffd92d3bbfbfc9743",
+  "image_sha256": [],
+  "usage": {
+    "input": 51334,
+    "output": 16538,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15972,
+    "totalTokens": 67872
+  },
+  "outcome": "completed",
+  "output_sha256": "c97aad062508f07fda53284c5c127069cb780ee557ee95024167f440f9873687",
+  "completed_at": "2026-12-04T14:28:48.561224+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level terminology is imprecise: the goal/cover/page 2/page 3 call the terms '相邻分母的分数'/'consecutive-denominator fractions' and page 2 says '分母必须是两个相邻整数'/'The denominator must be two consecutive integers.' The actual condition is that the denominator is the product of two consecutive integers, i.e. fractions of the form 1/[n(n+1)]; the denominators themselves (2, 6, 12, 20) are not consecutive. Correct to '形如 1/[n(n+1)] 的分数（分母为两个相邻整数的乘积）' / 'fractions of the form 1/[n(n+1)] (the denominator is the product of two consecutive integers)' and '分母必须是两个相邻整数的乘积' / 'the denominator must be the product of two consecutive integers.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: 1/n − 1/(n+1) = ((n+1)−n)/(n(n+1)) = 1/[n(n+1)] for n≥1; denominators are nonzero.",
+      "Pages 3–4: 1/(1×2)+1/(2×3)+1/(3×4) = 1/2+1/6+1/12 = 9/12 = 3/4; telescoping gives (1−1/2)+(1/2−1/3)+(1/3−1/4)=1−1/4=3/4.",
+      "Pages 5–6: 1/(1×2)+1/(2×3)+1/(3×4)+1/(4×5) = 1/2+1/6+1/12+1/20 = 48/60 = 4/5; telescoping gives 1−1/5=4/5; answer page matches and practice page does not leak the answer.",
+      "Page order, formulas, question_id/answer_to pairing, and Chinese/English worked-example and practice content match; no figures are used, so no diagram geometry check applies.",
+      "Source scope is a primary Olympiad extension; the computations and the near-transfer practice are within that scope, subject to the terminology correction above."
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M01-08",
+  "fingerprint": "f6274f2a04a21afd4ccc02915290cb07e29a14b29e41a4bb34f6f6e16b80979f",
+  "call_id": "bd276bbd7e0842bb82ab470e86b26f72",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "20108d7855028708ce13d6c92dec432cb9ab1a250c3b4f63e3e91e4666e75bf5",
+  "image_sha256": [],
+  "usage": {
+    "input": 51440,
+    "output": 26115,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 25437,
+    "totalTokens": 77555
+  },
+  "outcome": "completed",
+  "output_sha256": "0c8d0ba04e95e4c9414174dc471289320c4275e6e7add1356c53c28370d5ea79",
+  "completed_at": "2026-12-04T14:29:58.347769+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Page 3 labels the original expression as 'First step' and page 4 jumps from it to 5/3 without showing the promised common-denominator and inner-division work. Add the intermediate equalities (2/3+4/9)=10/9 and (10/9)÷(2/3)=5/3 before the outer division; otherwise the worked example does not model the key step."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English takeaway says 'Brackets first, then divide,' but the Chinese rule is '先括号，再乘除' (multiply or divide). Because the method uses multiplication by a reciprocal, the English rule is incomplete; change it to 'Brackets first, then multiply or divide.'"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The independent practice also evaluates to 2, identical to the worked example on page 4. This invites guessing from the previous card and weakens independent practice; change one operand so the result differs (e.g. replace the inner 1/4 with 1/8, giving 4) and update page 6."
+      }
+    ],
+    "evidence": [
+      "Page 2 formula: a/b ÷ c/d = ad/(bc) with b,c,d≠0 is correct; b and d are denominators, and c≠0 makes the divisor c/d nonzero.",
+      "Pages 3-4 example: 2/3+4/9=10/9; (10/9)÷(2/3)=10/9×3/2=5/3; (5/3)÷(5/6)=5/3×6/5=2. The final answer 2 is correct, but the 10/9 and 5/3 intermediate steps are not displayed.",
+      "Pages 5-6 practice: 3/4−1/2=1/4; (1/4)÷(1/4)=1; 1÷(1/2)=2. The answer 2 is correct, but it duplicates the example result.",
+      "All denominators and divisors in both decks are nonzero: example uses 3,9,3,6; practice uses 4,2,4,2. No zero-division or domain error was found.",
+      "No figures, endpoints, equality cases, or counterexamples are used. The source is a planned editorial olympiad outline; the decks make no specific exam or contest provenance claim.",
+      "Chinese/English comparison: the page 2 Chinese takeaway '先括号，再乘除' is not fully equivalent to the English 'Brackets first, then divide'; the page formulas otherwise match in both languages."
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M05-08",
+  "fingerprint": "58070df01a91394709a55384093b05ee5d20e2c63b8a9f7a38887635310cbd62",
+  "call_id": "ae59391bccdf49d0b4c6951bca61a7a9",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "c32047f3a24cfa23d830a77abbb4e7566a68c8325e78e37e77ee98763a0a0b53",
+  "image_sha256": [],
+  "usage": {
+    "input": 50695,
+    "output": 6863,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 6377,
+    "totalTokens": 57558
+  },
+  "outcome": "completed",
+  "output_sha256": "d1f6660b76e77ce333ad6b1c3ab2078b849e25db48ef59c8bb05efd7ec239a90",
+  "completed_at": "2026-12-04T14:58:16.063971+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "The recap defines '归总' as the multiplication step after finding one unit ('先归一，再归总；先求一份，再求总量'). In primary Chinese mathematics, 归总问题 is a distinct method: first find the total, then redistribute/divide (e.g. total = 8×6=48; 48÷12=4 rows). The deck never teaches that method, so the core terminology and title are mathematically misleading. Correction: rename this step '再求总量' and retitle to 归一问题, or add a separate 归总 worked example and practice and revise the recap."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The Chinese cover lead promises a second method ('也能先求总量，再分到每一份'), but the English lead omits it ('One unit first, then total.') and no card implements the promised 归总 method. This is both a translation omission and a source-scope mismatch. Correction: align both leads and either add matched 归总 pages or remove the promise and retitle."
+      }
+    ],
+    "evidence": [
+      "p2: 12÷4=3 yuan per notebook; condition '每本价钱相同' is stated.",
+      "p3: 3×7=21 yuan for 7 notebooks; correct under constant unit price.",
+      "p4-p5: practice 15÷5×8; answer withheld on p4 and p5 gives 15÷5=3, 3×8=24 yuan; q1/answer_to pairing is correct.",
+      "p1-p6: all arithmetic is exact integer arithmetic and both language decks use the same formulas/answers; no figure or endpoint/domain issue applies.",
+      "p6: A standard 归总 check would be total 8×6=48 then 48÷12=4, but no such total-then-divide page exists; current recap mislabels the unit-then-multiply step as 归总.",
+      "p1: zh lead contains two clauses; en lead contains only the first, and neither deck's cards implement the second clause."
+    ]
+  }
+}

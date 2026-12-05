@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M14-02",
+  "fingerprint": "2538a1763b74e4ecd1183b3237cd04c11d0b2c9513e2d444223ff6da18b59ed9",
+  "call_id": "be9dfc5e11fc4778bc2366eec1b0c44e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f252e4b081964788319fb6c5b2532ce79f98ec45b6225bc609ad156e760aceaa",
+  "image_sha256": [],
+  "usage": {
+    "input": 50732,
+    "output": 8524,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 8193,
+    "totalTokens": 59256
+  },
+  "outcome": "completed",
+  "output_sha256": "5d9e761b20f8a4411a0167ac094ab7dcb39ada823ea6d7cea894b1a5b37066a5",
+  "completed_at": "2026-12-04T16:17:31.528897+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck is text-only and introduces a_{n+1}=a_n+d before any concrete figure sequence; it never shows the new parts/positions or asks students to draw the next step, although OLY-M14-02 requires observing figure iteration and verifying by drawing. Add an actual figure sequence/position diagram with a draw-next-step prompt and derive the rule from counted figures, or narrow the title/scope."
+      }
+    ],
+    "evidence": [
+      "Page 3: zh-CN and en both use a1=4, d=3; a4=4+3×(4−1)=13; the listed 4,7,10,13 is correct.",
+      "Page 5: zh-CN and en both use a1=5, d=2; a4=5+2×(4−1)=11; the formula, reason, and check agree.",
+      "Pages 2–5: a_{n+1}=a_n+d is applied consistently; q1 is answered immediately on the following page with no answer leakage.",
+      "Pages 1–5: zh-CN and en mathematical statements match in counts and operations; terminology differences do not change the arithmetic.",
+      "Page 0: the packet contains no figure, figure_spec, or figure_scene and no draw-next-step task, so the graphical pattern and position claims cannot be visually verified."
+    ]
+  }
+}

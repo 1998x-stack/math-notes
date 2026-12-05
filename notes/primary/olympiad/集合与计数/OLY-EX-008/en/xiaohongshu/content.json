@@ -1,0 +1,119 @@
+{
+  "title": "Grid Shortest Paths",
+  "series": "Primary Olympiad · Grid Counting",
+  "theme": "matcha",
+  "mode": "student-feed",
+  "platform": "xiaohongshu",
+  "stage": "primary",
+  "language": "en",
+  "content_type": "notes",
+  "goal": "Count shortest routes in grids with or without a blocked point by right/up recursion.",
+  "cards": [
+    {
+      "title": "Grid Shortest Paths",
+      "layout": "cover",
+      "purpose": "hook",
+      "eyebrow": "Primary Olympiad · Upper Primary",
+      "lead": "Right or up only: count shortest routes.",
+      "blocks": [
+        {
+          "title": "Key move",
+          "text": "Add the left and lower counts."
+        }
+      ],
+      "cue": "Start",
+      "takeaway": "Right/up only keeps routes shortest."
+    },
+    {
+      "title": "Number of routes to each point",
+      "layout": "concept",
+      "purpose": "explain",
+      "lead": "Look at the left and lower neighbouring points.",
+      "blocks": [
+        {
+          "title": "Recurrence",
+          "math": "<math display=\"block\"><mi>f</mi><mo>(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo>)</mo><mo>=</mo><mi>f</mi><mo>(</mo><mi>i</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>j</mi><mo>)</mo><mo>+</mo><mi>f</mi><mo>(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo>−</mo><mn>1</mn><mo>)</mo></math>"
+        },
+        {
+          "title": "Start and outside",
+          "text": "f(0,0)=1; terms with negative indices are 0."
+        }
+      ],
+      "cue": "Rule",
+      "takeaway": "Except at the start, each point = left + below."
+    },
+    {
+      "title": "Example: 2 right, 2 up",
+      "layout": "derivation",
+      "purpose": "example",
+      "lead": "From bottom-left to top-right, right or up only.",
+      "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>6</mn></math>",
+      "blocks": [
+        {
+          "title": "Fill rows",
+          "text": "Bottom 1,1,1; middle 1,2,3; top 1,3,6."
+        },
+        {
+          "title": "End point",
+          "text": "The top right point gives 6 routes."
+        }
+      ],
+      "cue": "Follow",
+      "takeaway": "Fill edges first, then add at each point."
+    },
+    {
+      "title": "Blocked point: set 0, add",
+      "layout": "concept",
+      "purpose": "example",
+      "lead": "Right/up only; a left/down detour is not counted.",
+      "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>2</mn></math>",
+      "blocks": [
+        {
+          "title": "Obstacle",
+          "text": "Set (1,1) blocked: f(1,1)=0."
+        },
+        {
+          "title": "Recompute to (2,2)",
+          "text": "Bottom 1,1,1; middle 1,0,1; top 1,1,2."
+        }
+      ],
+      "cue": "Exception",
+      "takeaway": "Right/up only; blocked point: 0; then add left + below."
+    },
+    {
+      "title": "Practice: 3 right, 2 up",
+      "layout": "concept",
+      "purpose": "practice",
+      "lead": "From (0,0) to (3,2), right or up only, with (1,1) blocked. How many routes?",
+      "blocks": [
+        {
+          "title": "Workspace",
+          "text": "Draw a table: 4 columns, 3 rows. Set (1,1) to 0. Fill edges first."
+        }
+      ],
+      "cue": "Try first",
+      "takeaway": "Try it, then check the next page.",
+      "question_id": "q1"
+    },
+    {
+      "title": "Answer: 4 routes",
+      "layout": "summary",
+      "purpose": "answer",
+      "lead": "To (3,2) while avoiding (1,1), there are 4 shortest routes.",
+      "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>4</mn></math>",
+      "blocks": [
+        {
+          "title": "Table",
+          "text": "Bottom 1,1,1,1; middle 1,0,1,2; top 1,1,2,4."
+        },
+        {
+          "title": "Check",
+          "text": "The 4 comes from 2 on the left plus 2 below."
+        }
+      ],
+      "cue": "Check sums",
+      "takeaway": "4=2+2; the blocked point is 0.",
+      "answer_to": "q1"
+    }
+  ]
+}

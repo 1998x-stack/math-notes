@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S2-C01-001",
+  "fingerprint": "286ca61dde11fdee798835f841c6d615a10cac860b63f351edd477c462dc50f7",
+  "call_id": "f5d944f0a05c4285bc5ca5a8c4dc3946",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b4eda37a679f3b6e05be2fd6b01a3c6f277830b9e4fd5c62cb0a440ed694157b",
+  "image_sha256": [],
+  "usage": {
+    "input": 50474,
+    "output": 18256,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17843,
+    "totalTokens": 68730
+  },
+  "outcome": "completed",
+  "output_sha256": "f17c4581bfd79aad9a27657003694a135a574309baa7315b9f15862b5a44092a",
+  "completed_at": "2026-12-04T12:14:44.577795+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English series 'Primary maths · Mental arithmetic' is not equivalent to Chinese '小学数学 · 简便运算'; it changes the scope from simplifying calculations using operation properties to mental arithmetic. Replace with 'Primary maths · Simplifying calculations' or a comparable translation."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Chinese answer-page lead '先减和，再减一次' conflicts with the displayed formula and with the English 'Make the sum first, then subtract once.' It can imply subtracting the sum and then subtracting again. Replace with '先求和，再减一次' or '先算后两个数的和，再减一次'."
+      }
+    ],
+    "evidence": [
+      "Independently re-solved the worked example: 125−36−64 = 125−(36+64) = 125−100 = 25; zh-CN and en formulas/steps agree.",
+      "Independently re-solved the practice/answer: 268−47−53 = 268−(47+53) = 268−100 = 168; check 168+100=268; question_id 'chain-268-47-53' matches answer_to and the answer is on the next card.",
+      "All used values satisfy the primary subtraction condition a≥b+c: 125≥36+64 and 268≥47+53, so both chains are defined; no endpoint/counterexample issue arises in the displayed numbers.",
+      "No figure, figure_spec, or figure_scene is used, so there is no diagram geometry or figure-based answer leakage to validate.",
+      "Checked both languages across all five cards: primary Grade 4 scope, cover→rule→example→practice→answer, no answer shown on the practice card, and no claimed exam provenance."
+    ]
+  }
+}

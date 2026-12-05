@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G06-S1-C06-003",
+  "fingerprint": "c67df1d9e4707048fc24ba585164ee8e3412e42f0d8595041b2f9f2fc21c3b3d",
+  "call_id": "2a0ba6036def4eb48ea2a525540fb526",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f9425e7af985c0bfc8727a39e82127d00c978b8f894d2423605996c0186a5d95",
+  "image_sha256": [],
+  "usage": {
+    "input": 51048,
+    "output": 11527,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11001,
+    "totalTokens": 62575
+  },
+  "outcome": "completed",
+  "output_sha256": "e3719ac01306688f0332da28ac7b0c9d59006ef6e890396a67f33bb026fafa83",
+  "completed_at": "2026-12-04T13:54:10.454494+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The lesson omits the positive multiplier/divisor property from the topic scope: if a>b and c>0, then ac>bc and a/c>b/c, with the inequality direction unchanged. Add an explicit statement and example in both languages, because the source description lists this as property ② and the deck currently teaches only addition/subtraction and negative multiplication."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Cover lead 'keep the direction' / '守住方向' can imply the inequality direction never changes, contradicting the negative-multiplier card. Rephrase to 'track whether the direction changes' or 'watch the inequality direction' in both languages."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The key property ③ is stated imprecisely. Chinese '乘或除以负数，方向反向' and English 'A negative factor flips the sign' omit 'both sides' and 'the same negative number'; the English block also drops division. Replace with a precise statement such as: if a>b and c<0, then ac<bc and a/c<b/c; English should say 'reverses the inequality sign'."
+      }
+    ],
+    "evidence": [
+      "Page 2: all four signs are defined correctly; ≥/≤ include equality and >/< do not.",
+      "Page 3: 5>2; add 3 gives 8>5, so direction is unchanged; correct.",
+      "Page 4: 5>2; multiply both sides by −1 gives −5<−2; correct numeric example, but the general rule is not stated precisely.",
+      "Pages 5-6: −2<4; multiply both sides by −3 gives 6>−12; correct. The listed error 6<−12 is false and loses the reversal.",
+      "Page 0/source scope: the topic description includes the positive-factor property (a>b, c>0 ⇒ ac>bc), but no page states or practices it in either language.",
+      "Language comparison: the Chinese and English versions are mostly parallel, but page 1's lead and page 4's rule are not fully equivalent in precision.",
+      "No figure, figure_spec, or figure_scene fields are present in either deck; figure-accuracy checks are not applicable."
+    ]
+  }
+}

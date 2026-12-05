@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M08-04",
+  "fingerprint": "c049a7bb77527fdc19658439a32efb6da9de97fffe4a57e2ed7e84237cadd17f",
+  "call_id": "79405cc4b7e447b6b4edb20acfc7a217",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "755e5112d6e5ed6148d6ec20500960f672e5a69481905e2459262e8774064472",
+  "image_sha256": [],
+  "usage": {
+    "input": 51598,
+    "output": 32541,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 31874,
+    "totalTokens": 84139
+  },
+  "outcome": "completed",
+  "output_sha256": "5dab43e8684e1d286fc397270eef54e23da7d33a50f779ce6aa6ae39e53f834b",
+  "completed_at": "2026-12-04T15:20:27.081593+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P0",
+        "message": "English cover title 'Same base, same area' omits the equal-height condition and is false as stated; the Chinese title correctly says '等底等高，面积不变'. Change to 'Same base and height, same area' (or 'Equal bases and heights, same area')."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both languages say '平行线/a parallel line' without specifying 'parallel to the base/AB'; the English lead also reduces '顶点在平行线上移动，到底边的距离不变' to 'A parallel move keeps the height unchanged', omitting the vertex and the distance-to-base definition. Write '顶点在与底边平行的直线上移动，到底边的垂直距离不变' / 'Moving the vertex along a line parallel to the base keeps its perpendicular distance to the base (the height) unchanged', and make the caption say 'C、D 在与 AB 平行的直线上' / 'C and D lie on a line parallel to AB'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example gives S=(6×3)/2=9 but never states the area unit in either language. For a primary measurement note, write 9 cm² / 9 square centimetres in the formula or takeaway."
+      }
+    ],
+    "evidence": [
+      "Page 2 scene: A(0,0), B(6,0), C(2,3), D(5,3); AB=6 and height=3, so area ABC=6×3/2=9 and area ABD=6×3/2=9; CD∥AB and CE⊥AB by the scene constraints.",
+      "Page 3 example: 6×3/2=9, but the displayed result is only '9' in both languages.",
+      "Pages 4–5 practice/answer: 10×6/2=30; page 4 has question_id q1 and withholds the result; page 5 has answer_to q1, shows 30, and states 30 square centimetres.",
+      "Page 1 translation check: Chinese title includes both equal base and equal height ('等底等高'); English title mentions only 'same base'. Counterexample: base 6 with heights 3 and 4 gives areas 9 and 12, so 'same base' alone does not imply 'same area'.",
+      "Page 2 translation check: Chinese specifies vertex movement and distance to the base; English says only 'a parallel move' and 'height', and neither language names the base as the parallel reference.",
+      "All six cards' text and scene JSON were inspected; no browser screenshot or human/external verification is claimed."
+    ]
+  }
+}

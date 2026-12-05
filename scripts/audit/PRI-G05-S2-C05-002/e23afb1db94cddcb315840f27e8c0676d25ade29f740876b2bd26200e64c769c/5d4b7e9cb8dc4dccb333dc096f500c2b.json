@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S2-C05-002",
+  "fingerprint": "e23afb1db94cddcb315840f27e8c0676d25ade29f740876b2bd26200e64c769c",
+  "call_id": "5d4b7e9cb8dc4dccb333dc096f500c2b",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b1cc4e0e05386cb6e0cffc1c90c2da483f97ea9144edef77847ee08d3dbfc16b",
+  "image_sha256": [],
+  "usage": {
+    "input": 51029,
+    "output": 16607,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16072,
+    "totalTokens": 67636
+  },
+  "outcome": "completed",
+  "output_sha256": "86861e88b529fbc240bbe902503e28852f324d50a271bd21cb57eb63eb32c900",
+  "completed_at": "2026-12-04T13:23:44.101387+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "English page 4 says '5 cm by 4 cm by 3 cm; no top' and subtracts 20 cm², but never states which dimension is length, width, or height. The top area is 5×4=20 only if 5 and 4 are the base dimensions; if 3 is a base dimension, the missing face could be 15 cm² or 12 cm², giving 79 cm² or 82 cm². State 'length 5 cm, width 4 cm, height 3 cm; no top' as in zh-CN, or label the top face 5 cm × 4 cm."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English summary says 'Different objects need different numbers of faces.' This is stronger and less precise than zh-CN '需要计算的面数可能不同' and is false for a closed cuboid and cube, which both require six faces. Change to 'Different objects may require different numbers of faces to be calculated.'"
+      }
+    ],
+    "evidence": [
+      "Pages 1–2: cuboid and cube each have six faces; S=2(ab+ah+bh) and S=6a² are correct; the net illustrates six faces with equal opposite faces.",
+      "Page 3: 5×4+5×3+4×3 = 20+15+12 = 47; 47×2 = 94 cm²; the zh-CN and en total-surface-area calculation is correct.",
+      "Page 4 zh-CN: explicit length 5 cm, width 4 cm, height 3 cm; open-top top area = 5×4 = 20 cm²; 94−20 = 74 cm²; correct.",
+      "Page 4 en: the same calculation is only valid if the 5 cm and 4 cm dimensions form the top; the statement does not specify that mapping, so the English answer is not uniquely determined.",
+      "Pages 5–6: cube edge 6 cm gives face area 6×6 = 36 cm² and surface area 36×6 = 216 cm²; the practice answer follows the practice page and uses the correct unit.",
+      "Page 7: both displayed formulas are correct; the English lead sentence is the remaining translation/precision defect."
+    ]
+  }
+}

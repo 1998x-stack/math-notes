@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M03-07",
+  "fingerprint": "0ddbb5ef737f46c5a2663f56a06b02682501cedc1e8a9ffb234d71e3660823f4",
+  "call_id": "15fdea8f0e7d490fbd39889aba8c14c3",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d3a6f2b07d397924bcb0dc1a9c3bd04b46e76570440d14b7bb79dfe2bc3119dd",
+  "image_sha256": [],
+  "usage": {
+    "input": 50660,
+    "output": 24123,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23414,
+    "totalTokens": 74783
+  },
+  "outcome": "completed",
+  "output_sha256": "248277a0d70bf7ea172949423334b853da15bd96473d58a26330f99bf77373fe",
+  "completed_at": "2026-12-04T14:46:48.423619+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The title/takeaway '同一个表/One Table' is imprecise: Rule A and Rule B produce different completed 2×2 tables (bottom-right 4 vs 5). Rename to '同一组已知格，不同规则' / 'Same Known Cells, Different Rules' or '同一个残缺表' / 'One Partial Table, Different Rules' so the lesson distinguishes known cells from a completed table."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The labels 规则甲/乙 (Rule A/B) are reused on page 6 for different formulas than on page 4 (page 4: i+j and i×j+1; page 6: i+j−1 and i×j). This breaks cross-page label consistency; rename the page-6 rules (e.g., 规则丙/丁 or C/D) or use unique labels."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Page 6 asserts '其他规则可给5' / 'other rules can give 5' but shows no rule for 5. Add a valid rule, e.g. a_{i,j}=ij+(i−1)(j−1) gives 1,2;2,5 while matching the three known cells, or remove the unsupported assertion."
+      }
+    ],
+    "evidence": [
+      "Both languages, page 2: a_{i,j}=i+j with 1-based row/column indices gives the stated right/down increments of +1; formula and prose match.",
+      "Both languages, page 3: 2×3 table row 1 = 2,3,4; row 2 = 3,4,5; row 2 column 3 = 2+3=5, correct.",
+      "Both languages, page 4: Rule A i+j gives 2,3;3,4 and Rule B i×j+1 gives 2,3;3,5; both fit the known cells 2,3;3,?, so ? is not unique. The completed tables differ, confirming the wording issue.",
+      "Both languages, page 5: known cells 1,2;2,?; Rule A i+j−1 gives ?=3 and Rule B i×j gives ?=4; both pass all three known cells.",
+      "Both languages, page 6: Rule A i+j−1 gives 1,2;2,3 and Rule B i×j gives 1,2;2,4; both fit the practice grid. A valid 5-producing rule is a_{i,j}=ij+(i−1)(j−1): (1,1)=1, (1,2)=2, (2,1)=2, (2,2)=5.",
+      "Translation check: all mathematical statements, tables, formulas, question_id/answer_to pairing, and instructional intent match between zh-CN and en; no figure or source provenance is used, and no exam claim is made.",
+      "Source scope: the deck uses original examples consistent with the olympiad outline and the stated 3–6 grade range; it does not claim official curriculum or exam verification."
+    ]
+  }
+}

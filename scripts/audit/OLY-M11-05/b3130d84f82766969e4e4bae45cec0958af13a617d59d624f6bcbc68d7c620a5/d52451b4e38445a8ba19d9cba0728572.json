@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M11-05",
+  "fingerprint": "b3130d84f82766969e4e4bae45cec0958af13a617d59d624f6bcbc68d7c620a5",
+  "call_id": "d52451b4e38445a8ba19d9cba0728572",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "07be814f7ccc4edf4e2e6b431eeeb171db6688c66505e2eecf80754bc9b90ae4",
+  "image_sha256": [],
+  "usage": {
+    "input": 50562,
+    "output": 19720,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18808,
+    "totalTokens": 70282
+  },
+  "outcome": "completed",
+  "output_sha256": "f8250e542ddb84c751ca3f7974299360e5ed742940e4769fdc9fcafaa61f7c2e",
+  "completed_at": "2026-12-04T15:57:24.123269+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "Both decks title the recap '三步判断'/'Three Steps', but the card gives only two rules and the lead says only '先看终点，再倒推相邻状态'/'Start at the end, then work back'; the block title is '两条规则'/'Two Rules'. This is an internal pedagogical mismatch. Change the title to '两步判断'/'Two Steps' or explicitly enumerate a third step in both languages."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover takeaway 'Know how to win' is not equivalent to zh '先明确怎样算赢' (first clarify the win condition). 'Know how to win' reads as knowing the strategy, not clarifying the winning rule. Replace with 'Clarify the win condition first.'"
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Take-Away: Win First' is ambiguous and does not clearly render zh '取石子：先手必胜' (the first player has a winning strategy). It can be read as the imperative 'win first.' Use 'Take-Away: First Player Wins' or 'Take-Away: Winning Strategy for the First Player.'"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English practice lead 'How many should the first player take?' omits the zh restriction '先手第一步取几枚？' (on the first move) and also omits '每次' (each turn). This can be read as asking for a total over the whole game. Rewrite as 'On each turn take 1 or 2 stones; taking the last stone wins. How many stones should the first player take on the first move?'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English reply 'Reply: if 1, take 2; if 2, take 1' omits the opponent as subject, unlike zh '对手取1你取2；对手取2你取1'. For primary readers this is ambiguous. Rewrite as 'If your opponent takes 1, you take 2; if they take 2, you take 1.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English uses 'L' and 'W' in '0 L, 1 W, 2 W; ... so 3 is L' without defining the abbreviations; zh uses clear '败/胜'. Expand to 'losing/winning' or define L/W on the page before using them."
+      }
+    ],
+    "evidence": [
+      "Re-solved all positions for the 1-or-2 take-away game: 0 is losing (no legal move); 1 and 2 are winning (take all); 3 is losing because its only moves leave 2 or 1, both winning; 4 and 5 are winning by leaving 3; 6 is losing because its moves leave 5 or 4, both winning; 7 is winning by leaving 6; 8 is winning by leaving 6.",
+      "Example 7: first move take 1 leaves 6. The stated reply rule (opponent takes 1 -> take 2; opponent takes 2 -> take 1) makes each pair of moves total 3, so play proceeds 6 -> 3 -> 0 and the first player takes the last stone. Practice 8: take 2 leaves 6 and the same pairing strategy wins.",
+      "Checked answer linkage: page 5 uses question_id q8 and page 6 uses answer_to q8. Page 5 does not print the numeric answer '2'; page 4 intentionally establishes 6 as losing for near-transfer support, which is consistent with the practice design.",
+      "Checked source scope: packet identifies OLY-M11-05 as a planned editorial olympiad outline with math_review_status not_reviewed; the decks do not claim exam-board provenance or external verification.",
+      "No figures or parameterized diagrams are used, so no SVG geometry, coordinate, or label checks apply. The mathematical content of both decks is consistent; the listed defects are language/pedagogy consistency issues, not P0 mathematical errors."
+    ]
+  }
+}

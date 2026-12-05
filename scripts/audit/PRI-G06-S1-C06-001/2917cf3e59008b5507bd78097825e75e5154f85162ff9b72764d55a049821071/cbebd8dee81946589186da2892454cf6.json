@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G06-S1-C06-001",
+  "fingerprint": "2917cf3e59008b5507bd78097825e75e5154f85162ff9b72764d55a049821071",
+  "call_id": "cbebd8dee81946589186da2892454cf6",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "2c7272465be031ef0643bf1bc98b74c948b937a184c26d9b3c4dabd5721ac20c",
+  "image_sha256": [],
+  "usage": {
+    "input": 51264,
+    "output": 9174,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 8715,
+    "totalTokens": 60438
+  },
+  "outcome": "completed",
+  "output_sha256": "6a8e5fdeb7bab5e95230ef0ea60ac79e9d8b0fd914188196ffa728e6b6c28947",
+  "completed_at": "2026-12-04T13:55:22.849464+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'One-Variable Equations' is broader than the Chinese '一元一次方程' and omits 'linear'. Correct it to 'Linear Equations in One Variable' (or equivalent) so the cover preserves the mathematical scope."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English practice lead/cue 'Try it before the next page' / 'Try first' drops the Chinese requirement '独立完成' / '独立试做'. Add an explicit independent-completion instruction, e.g. 'Complete it independently before turning the page' and cue 'Try independently first'."
+      }
+    ],
+    "evidence": [
+      "Page 3: multiplying (x+1)/2=(2x−1)/3 by 6 gives 3(x+1)=2(2x−1); expansion gives 3x+3=4x−2, matching both languages.",
+      "Page 4: 3x+3=4x−2 gives −x=−5, hence x=5; substitution gives (5+1)/2=3 and (2·5−1)/3=3.",
+      "Page 5: practice equation (x−1)/2=(x+2)/3 gives 3(x−1)=2(x+2), then 3x−3=2x+4, hence x=7; substitution gives (7−1)/2=3 and (7+2)/3=3.",
+      "Page 6: answer equation and solution x=7 match the practice item and are correctly linked by question_id/answer_to.",
+      "Denominators 2 and 3 are nonzero, and the clearing multiplier 6 is nonzero, so the displayed transformations preserve equivalence.",
+      "Both languages use the same MathML equations and card sequence; no figures, endpoints, domains, or counterexamples require further diagram checks. The remaining translation/pedagogy gaps are the two P1 issues above."
+    ]
+  }
+}

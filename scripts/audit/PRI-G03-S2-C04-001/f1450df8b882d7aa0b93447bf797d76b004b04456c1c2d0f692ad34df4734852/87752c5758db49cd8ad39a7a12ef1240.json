@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G03-S2-C04-001",
+  "fingerprint": "f1450df8b882d7aa0b93447bf797d76b004b04456c1c2d0f692ad34df4734852",
+  "call_id": "87752c5758db49cd8ad39a7a12ef1240",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "52849f66efb03488bf3a97ee42e2ded95fcaa5e99a7ed1351cb19e44a301b1e7",
+  "image_sha256": [],
+  "usage": {
+    "input": 50247,
+    "output": 15637,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14770,
+    "totalTokens": 65884
+  },
+  "outcome": "completed",
+  "output_sha256": "089ee33f9e2d238ea7b0b81c44bf33beaac81e0b7566f405ce9104e07b3424bc",
+  "completed_at": "2026-12-04T11:16:57.688193+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Both decks state “1/4 is 1 apple” / “1/4 是1个苹果” without restating the whole. In context the intended claim is “1/4 of the 4 apples is 1 apple”; the current wording can be read as equating a fraction with a count. Rewrite Chinese as “4个苹果的1/4是1个苹果” and English as “1/4 of the 4 apples is 1 apple.”"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The answer line “1/3 is 2 sweets” / “1/3是2颗” again omits the whole. The arithmetic 6÷3=2 is correct, but the fraction statement should be “1/3 of the 6 sweets is 2 sweets” / “6颗糖的1/3是2颗.”"
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The cover promises “When the whole changes, 1/4 can mean a different amount,” but the deck never compares two different wholes with the same fraction 1/4. The practice changes both the whole and the fraction to 1/3. Add a same-fraction comparison such as 1/4 of 4 apples vs 1/4 of 8 apples, or change the cover takeaway to match the 1/3 example."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The source topic says a whole can be one object, one figure, or a group of objects. The deck only develops a group; it mentions “one object” in a takeaway but gives no single-object or figure example, and it contains no concrete/pictorial model for the apple or sweet groups. Add a single-object or figure example and a validated group/bar model without leaking the practice answer, or explicitly narrow the taught scope."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English block title “Unit 1” is an ambiguous literal rendering of “单位1.” In English primary mathematics the intended term is “one whole” or “the whole,” not textbook “Unit 1.” Rename it to “One whole” and keep the explanatory text “The whole is the 4 apples.”"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The misconception feedback “Do not take all 6 sweets” / “不是拿走全部6颗” does not target a likely error for 1/3 of 6. A more relevant correction is “Do not take just 1 sweet; split 6 into 3 equal groups, so each group has 2,” aligned in both languages."
+      }
+    ],
+    "evidence": [
+      "Page 3: 4 apples divided into 4 equal groups gives 1 apple per group; the correct statement must retain “of the 4 apples.”",
+      "Page 5: 6 sweets divided into 3 equal groups gives 2 sweets per group; 6÷3=2 is independently verified, but the sentence needs “of the 6 sweets.”",
+      "Page 1/4: only 1/4 of 4 apples is shown; the second example is 1/3 of 6, so the cover’s same-fraction different-whole claim is not tested.",
+      "Page 0/2: source description lists object, figure, and group; the deck has no figure and no single-object/figure worked example.",
+      "Page 2 English: “单位1” is not standardly rendered as “Unit 1” in this context; “one whole” matches the mathematical concept.",
+      "Page 5: common errors for 1/3 of 6 include taking 1 (numerator) or 3 (denominator), not taking all 6; the feedback should target the actual misconception.",
+      "Visual/browser review NOT_RUN; runtime visual=skip, so no visual pass or human/external verification is claimed."
+    ]
+  }
+}

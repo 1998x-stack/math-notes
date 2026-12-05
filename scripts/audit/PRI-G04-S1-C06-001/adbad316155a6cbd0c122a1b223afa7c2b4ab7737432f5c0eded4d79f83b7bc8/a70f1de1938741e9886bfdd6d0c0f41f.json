@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C06-001",
+  "fingerprint": "adbad316155a6cbd0c122a1b223afa7c2b4ab7737432f5c0eded4d79f83b7bc8",
+  "call_id": "a70f1de1938741e9886bfdd6d0c0f41f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "0b96b658553aeaa149030548a6a4ede5ed006ff2ab9e8645168f63a5d5132941",
+  "image_sha256": [],
+  "usage": {
+    "input": 51769,
+    "output": 11873,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11313,
+    "totalTokens": 63642
+  },
+  "outcome": "completed",
+  "output_sha256": "5c2078d76b45499be2274e9f22640c9c81ea845af87e3955130fe6817a609841",
+  "completed_at": "2026-12-04T12:07:01.611867+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P0",
+        "message": "English practice title omits the necessary condition 'in the Sports group'. With both Sports and Music bars present, 'How many more boys than girls?' can mean all boys minus all girls (12 - 12 = 0) rather than Sports only (9 - 4 = 5). Add 'In the Sports group' to the English title."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The worked example displays only 8 + 6 = 14 but asserts Art = 12 and '2 more' without deriving 5 + 7 = 12 and 14 - 12 = 2. The following practice requires within-group subtraction (9 - 4 = 5), so the example does not model the operation students are asked to use. Add the missing calculations or change the practice to match the modeled total comparison."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The scale card is abstract and unillustrated. The charts use counts 8, 6, 5, 7 and 9, 4, 3, 8 with no example of a non-unit grid scale, although the source topic requires determining what one grid represents from the data. Add a concrete scale example or state the unit scale used."
+      }
+    ],
+    "evidence": [
+      "Page 4: Reading 8 + 6 = 14; Art 5 + 7 = 12; 14 - 12 = 2. Only 8 + 6 = 14 is displayed.",
+      "Page 5: Sports boys 9, girls 4, so 9 - 4 = 5. Music boys 3, girls 8; combining both categories gives boys 12, girls 12, difference 0, confirming the English title ambiguity.",
+      "Page 5 answer block explicitly limits the result to Sports: boys 9, girls 4, 5 more.",
+      "Page 2 and page 5 figure parameters are identical across zh-CN and en; page order and data values match.",
+      "Page 3 has no figure or concrete scale example; both charts use y-bounds 0-10 and unit-width histogram bars."
+    ]
+  }
+}

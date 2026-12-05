@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S2-C06-001",
+  "fingerprint": "41050ed3a2d6b0c6819c73848dad9f87b984f2e39f7ddc1332014e1ad98f7cbd",
+  "call_id": "83d72563f4d64577a9ec425a56b124ed",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "8da047e4db514d6b45e6ae6da75578401015cce45797eaf811629744b8c84186",
+  "image_sha256": [],
+  "usage": {
+    "input": 51833,
+    "output": 13261,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12524,
+    "totalTokens": 65094
+  },
+  "outcome": "completed",
+  "output_sha256": "dac436f7cf9d6ff8d2dc2278a19f9a94c6012dcb7184db74d5a54693afbb2cec",
+  "completed_at": "2026-12-04T13:25:20.045624+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The deck teaches readers to use the legend ('先读懂图例' / 'Read the legend first'), but the figure_scene on pages 3 and 4 contains no legend object; the caption only maps A1–A3 to Group A and B1–B3 to Group B. This does not demonstrate the standard multiple-series legend named in the objective. Correction: add an explicit legend (colour/line style → group) to the figure or caption, or change the wording from '图例'/'legend' to '标签/图注'/'labels/caption'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The practice prompt '预测4月件数' / 'Predict Month 4' does not specify whether to predict Group A only or both groups; the English also omits 'number of items'. Group A's next value is 8 if the +2 pattern continues, while Group B remains 3, so the expected answer is ambiguous. Correction: specify '预测甲组4月件数' / 'Predict Group A's number of items in Month 4', or explicitly ask for both groups and include both 8 and 3 in the answer."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The feedback says '甲组4月预计8件，因为每次加2' / 'Group A is predicted to be 8 items, because it adds 2 each month' without stating that the prediction assumes the observed constant increase continues. With only three points, 8 is an inductive prediction, not a certainty. Correction: add '如果按前三个月每月增加2件的趋势继续' / 'if the observed increase of 2 items per month continues'; if the practice asks for both groups, also state Group B's Month 4 value is 3."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English deck title 'Multiple-series graphs' omits 'line', while the Chinese title '复式折线统计图' and the topic title_en 'Multiple-series line graphs' specify a line graph. This weakens translation equivalence. Correction: use 'Multiple-series line graphs' consistently in the English title/cover."
+      }
+    ],
+    "evidence": [
+      "Page 3: A=(2,4,6), B=(1,3,5); same-month differences are 2−1=1, 4−3=1, 6−5=1; both series increase by 2 per month. The displayed 6−5=1 is arithmetically correct.",
+      "Page 4: A=(2,4,6) gives a next value of 8 under a constant +2 pattern; B=(3,3,3) remains 3. The prompt and answer do not unambiguously specify both values.",
+      "Page 5: 2<4<6 is correct; 6+2=8 is correct only under the assumption that the constant increase continues. Group B's April value would be 3, but it is not explicitly stated as an answer.",
+      "Page 2/3: The figure_scene shows points and segments A1–A3 and B1–B3 with a caption, but no legend object; the deck's stated '图例'/'legend' reading step is not actually represented in the figure."
+    ]
+  }
+}

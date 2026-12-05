@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C02-004",
+  "fingerprint": "8000e57e9145c5a9d059caaebbec5d34c37d5a2ad6f33a1d6388aa78316fe7eb",
+  "call_id": "e438f70154c14e599be935bfb5d14f1c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "20d08c7dc4f7691c120a9d8373695d1c2636959d1e911b19e15c2db6692c5397",
+  "image_sha256": [],
+  "usage": {
+    "input": 50760,
+    "output": 20615,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19999,
+    "totalTokens": 71375
+  },
+  "outcome": "completed",
+  "output_sha256": "ee5596c6bfec07555cb4a20fad9acb1f0332636c48c8c0306c1f8325122f93ac",
+  "completed_at": "2026-12-04T11:38:31.290267+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English goal says 'rewrite ten-thousands or hundred millions' and pages 4/7 say 'Rewrite with units' / 'Use ten-thousand or hundred million' without the Chinese restriction '整万、整亿' (whole multiples of 10,000 or 100,000,000). Add 'whole ten-thousands/whole hundred-millions' or 'multiples of 10,000/100,000,000' so the lesson does not imply arbitrary numbers can be rewritten as whole units."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English uses nonstandard unit phrases '25 ten-thousands', '5 hundred million', and '36 ten-thousands' (page 6). They are arithmetically equal to 250000, 500000000 and 360000, but they are not conventional English place-value/unit wording and conflict with singular 'ten-thousand' on page 7. Define the unit explicitly (e.g. 25 × 10,000) and use consistent singular/plural wording."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English recap lead 'Compare digits first; if equal, compare places' omits the Chinese clause '改写只看末尾' (rewriting looks at the trailing zeros). Add the rewriting cue so the bilingual recap has the same teaching scope."
+      }
+    ],
+    "evidence": [
+      "zh-CN p2: 123456 has 6 digits and 98765 has 5, so 123456>98765; p3: 250000 and 249999 both have 6 digits, 2=2 and 5>4, so 250000>249999; p4: 250000=25×10000=25万 and 500000000=5×100000000=5亿; p5 answer 360000=36×10000=36万; p6 check 36×10000=360000. All Chinese arithmetic and the practice/answer pair are correct.",
+      "en p2-p6: the same arithmetic is correct: 123456>98765, 250000>249999, 250000=25×10000, 500000000=5×100000000, 360000=36×10000; q1 practice/answer is paired and not leaked.",
+      "Translation comparison found the English page 0/4/7 wording loses or obscures the 'whole multiple' condition and the page 7 recap omits the rewriting clause present in zh-CN.",
+      "No figures are used; there are no diagram/label checks to perform. Source scope matches the supplied Grade 4 term 1 chapter 2 topic; no exam provenance is claimed."
+    ]
+  }
+}

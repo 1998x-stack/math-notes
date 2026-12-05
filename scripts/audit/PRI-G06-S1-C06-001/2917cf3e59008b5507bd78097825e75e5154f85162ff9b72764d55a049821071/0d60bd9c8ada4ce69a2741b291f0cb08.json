@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G06-S1-C06-001",
+  "fingerprint": "2917cf3e59008b5507bd78097825e75e5154f85162ff9b72764d55a049821071",
+  "call_id": "0d60bd9c8ada4ce69a2741b291f0cb08",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "23b95afb9278677aaef0fe8057f6fb8ef18fb9866bc73dcef47501643dc3b1f2",
+  "image_sha256": [],
+  "usage": {
+    "input": 51223,
+    "output": 18742,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18043,
+    "totalTokens": 69965
+  },
+  "outcome": "completed",
+  "output_sha256": "ff8104addfb1a373e730ecdac2265ae0d1795175f68bada1bf72d8849f082225",
+  "completed_at": "2026-12-04T13:54:22.300745+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English deck/cover titles 'Solving Linear Equations' and 'Linear Equations' omit 'in one variable' from 一元一次方程 and the topic title_en; this broadens the stated scope. Use 'Solving Linear Equations in One Variable' and 'Linear Equations in One Variable'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The check 'at x=5, left side=3, right side=3' is placed beside 3x+3=4x−2; substituting x=5 into that displayed equation gives 18=18, not 3=3. In both languages, specify that the substitution is into the original equation (x+1)/2=(2x−1)/3 and show it."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English lead 'Expand, move terms, then divide' omits 'by the coefficient' from 再除以系数; write 'then divide by the coefficient' to match the Chinese and the five-step method."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The check 'at x=7, both sides equal 3' is placed after the transformed equation 3x−3=2x+4; substituting x=7 there gives 18=18, not 3=3. In both languages, specify substitution into the original practice equation (x−1)/2=(x+2)/3 and show both sides equal 3."
+      }
+    ],
+    "evidence": [
+      "Page 3 zh/en: (x+1)/2=(2x−1)/3; multiplying by 6 gives 3(x+1)=2(2x−1); expanding gives 3x+3=4x−2; solving gives x=5; original check (5+1)/2=(2·5−1)/3=3.",
+      "Page 5 zh/en: (x−1)/2=(x+2)/3; multiplying by 6 gives 3(x−1)=2(x+2); expanding gives 3x−3=2x+4; solving gives x=7; original check (7−1)/2=(7+2)/3=3.",
+      "Page 4: 3(5)+3=18 and 4(5)−2=18, so the 3=3 statement is only true for the original equation, not the transformed equation displayed on that card.",
+      "Page 6: 3(7)−3=18 and 2(7)+4=18, so the both-sides-equal-3 statement is only true for the original practice equation, not the transformed equation displayed on that card.",
+      "Source/title check: the topic title is 一元一次方程 / Solving linear equations in one variable; the English deck title 'Solving Linear Equations' and cover 'Linear Equations' omit the one-variable qualifier.",
+      "No figures are present; both languages use the same six-page sequence and the same equations. The five-step list and worked derivations are otherwise mathematically consistent, with no domain or extraneous-solution issue because no denominator contains the variable."
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C02-005",
+  "fingerprint": "8075335285361d4e7d63d21814d91109c91c20f88170ec5962df8a1af884b804",
+  "call_id": "5a6eb4fadd42471a937051608c4a88c7",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "c97ed690ae1aea7bd6cb119aa00349b5c5e189c85e113bc36ef5cbb4171ae18d",
+  "image_sha256": [],
+  "usage": {
+    "input": 50305,
+    "output": 19326,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18620,
+    "totalTokens": 69631
+  },
+  "outcome": "completed",
+  "output_sha256": "d0fccdbb3b67c23afe6225624c1a7c5d411f42ccc3ea6854f504ad402d84e540",
+  "completed_at": "2026-12-04T11:39:51.542408+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English card 2's method text 'Look at the next digit' is incomplete compared with the Chinese '省略到哪一位，就看它的下一位'; it does not state that the digit inspected is immediately to the right of the target place. Correction: 'Look at the digit immediately to the right of the place you are rounding to.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Card 4 is imprecise in both languages: the Chinese title '进位到亿位' and text '9进1', and the English '9: add 1', do not identify the 千万位/ten-millions digit, which is the relevant 9. Rounding 995000000 to the 亿 place gives 10亿 = 1000000000 because the ten-millions digit 9 causes a carry from the hundred-millions place to the billions place. Correction: state '看千万位，是9，向亿位进1' / 'the ten-millions digit is 9, so add 1 to the hundred-millions digit'; rename the Chinese title to '四舍五入到亿位' or '向十亿位进位'."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The English deck uses literal calques for Chinese place-value units: '23 ten-thousands' (p3), '49 ten-thousands' (p6), '10 hundred-millions' (p4), and the goal 'whole ten-thousands or hundred-millions'. These are not standard English number names and can obscure regrouping. Correction: use standard forms such as '230,000', '490,000', '1,000,000,000 (one billion)', and 'nearest ten thousand / nearest hundred million', adding place-value regrouping only with explicit explanation."
+      }
+    ],
+    "evidence": [
+      "Page 2: 234500 = 23×10000 + 4500 is an exact identity; the deck correctly distinguishes '=' for exact and '≈' for approximate in both languages.",
+      "Page 3: 234500 has thousands digit 4; 4 < 5, so 234500 ≈ 230000 = 23×10000. The result and the '0–4 round down' rule are correct in both languages.",
+      "Page 4: 995000000 has ten-millions digit 9; 9 ≥ 5, so 995000000 ≈ 1000000000 = 10×100000000 = 10亿 = 1,000,000,000. The numerical result is correct, but the wording about the inspected digit and carry place needs correction.",
+      "Pages 5–6: 486000 has thousands digit 6; 6 ≥ 5, so 486000 ≈ 490000 = 49×10000. The practice and answer pair is mathematically correct and the question_id/answer_to match ('round-486000') in both languages.",
+      "Page sequence in both languages includes cover, exact/approximate concept, two worked examples, independent practice, and immediate feedback; no answer leakage on the practice page."
+    ]
+  }
+}

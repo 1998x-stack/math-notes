@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-004",
+  "fingerprint": "2d3a73851be3ca7d55b2f1d3128ea40cd1fe40c5375f9903bd1cef1043ea1549",
+  "call_id": "a8ca93620fff4021b456f9346027fe3e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a9af5477c7ad33d46bab4accc0fc15b8a1b6a428638bd54478db31b0986d2556",
+  "image_sha256": [],
+  "usage": {
+    "input": 49969,
+    "output": 10230,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9706,
+    "totalTokens": 60199
+  },
+  "outcome": "completed",
+  "output_sha256": "e6b773dc867e179dd8c7b3d7ed8b21992476c32ab96349d9b47f4842a3503e4e",
+  "completed_at": "2026-12-04T16:39:10.030059+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The conversion-direction rule omits the 'adjacent units' condition: '大单位换小单位乘60' / 'To a smaller unit, multiply by 60' would mislead for hours→seconds (1 h = 3600 s, not 60 s). Add '相邻' / 'one step at a time' and explicitly show h→min→s, or limit the card to adjacent h↔min and min↔s."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English duration definition is incomplete and not equivalent to '1 小时表示经过多久': '1 hour is how long it takes' lacks the event and reads as if something takes one hour. Replace with '1 hour is a length of time' or '1 hour is a duration'."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Topic description includes day conversions ('小时、分钟、秒及日的换算'), but both editions only cover hours, minutes and seconds. Add 1 day = 24 h with a simple example, or explicitly narrow the title/goal/source scope to h/min/s."
+      }
+    ],
+    "evidence": [
+      "Page 3: 1 h = 60 min and 1 min = 60 s; therefore 1 h = 60×60 = 3600 s. A single ×60 step is valid only between adjacent units.",
+      "Page 4: 2×60 = 120, so 2 h = 120 min. Correct.",
+      "Pages 5–6: practice asks 3 min = ? s; answer gives 3×60 = 180 s. 180÷60 = 3 checks the reverse conversion. Correct, and the answer is on the following page only.",
+      "Page 2: both editions distinguish instant (8:00) from duration (1 hour); the mathematical concept is correct, but the English wording is incomplete as noted.",
+      "Page 0: the topic description mentions 日, while the deck formulas and cards contain only h, min and s; no 1 day = 24 h content appears.",
+      "Pages 1–6: titles, formulas, worked example, practice and answer otherwise match across zh-CN and en; no figures are used, so no diagram geometry check is required."
+    ]
+  }
+}

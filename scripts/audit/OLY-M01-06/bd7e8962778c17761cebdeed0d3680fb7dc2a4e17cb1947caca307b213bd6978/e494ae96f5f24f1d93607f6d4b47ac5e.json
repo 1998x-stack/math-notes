@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M01-06",
+  "fingerprint": "bd7e8962778c17761cebdeed0d3680fb7dc2a4e17cb1947caca307b213bd6978",
+  "call_id": "e494ae96f5f24f1d93607f6d4b47ac5e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "055e53a6fe9914621224f9a28f5b03253f44baeaf9b60b7376a340ef2eff7c88",
+  "image_sha256": [],
+  "usage": {
+    "input": 51029,
+    "output": 16541,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15849,
+    "totalTokens": 67570
+  },
+  "outcome": "completed",
+  "output_sha256": "a81525b157e3d99992d9482ac7d16f2610c60254ec478936f74cdcd319d5ae8a",
+  "completed_at": "2026-12-04T14:30:38.250663+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English goal mistranslates the Chinese scope: 'fractions with consecutive integer denominators' suggests denominators like 2,3,4, but the lesson is about denominators of the form n(n+1), i.e. products of consecutive integers. Correction: 'add fractions whose denominators are products of consecutive integers.'"
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The cover lead is mathematically imprecise in both languages: Chinese says to split the denominator into a difference, and English says 'Split consecutive denominators', omitting that the fraction's denominator is a product of consecutive integers and that the fraction is split into a difference of unit fractions. Correction: '把分母为相邻整数乘积的分数拆成两个单位分数的差' / 'Split fractions whose denominators are products of consecutive integers into differences of unit fractions.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The identity card states n≥1 but not that n is a positive integer, while the takeaway says the denominator must be the product of two consecutive integers. For real n≥1 the identity still holds, but n(n+1) need not be a product of two consecutive integers (e.g. n=1.5 gives 3.75). Correction: state 'n is a positive integer' in both languages, or rephrase the takeaway to avoid the integer condition."
+      }
+    ],
+    "evidence": [
+      "Page 2 identity independently checked: 1/n − 1/(n+1) = ((n+1)−n)/(n(n+1)) = 1/[n(n+1)] for n≥1; denominators are nonzero.",
+      "Page 3 example independently checked: 1/(1×2)+1/(2×3)+1/(3×4) = 1/2+1/6+1/12 = 9/12 = 3/4; each split 1/[k(k+1)] = 1/k − 1/(k+1) is correct for k=1,2,3.",
+      "Page 4 cancellation independently checked: (1−1/2)+(1/2−1/3)+(1/3−1/4) = 1−1/4 = 3/4; stated cancellation of ±1/2 and ±1/3 is correct.",
+      "Page 5 practice independently checked: 1/2+1/6+1/12+1/20 = 30/60+10/60+5/60+3/60 = 48/60 = 4/5; practice page does not reveal the answer.",
+      "Page 6 answer independently checked: telescoping gives 1−1/5=4/5, matching the practice; answer_to OLY-M01-06-Q1 matches question_id on page 5.",
+      "Pages 3–6 Chinese and English calculations are mathematically equivalent; the defects above are in the deck goal, cover lead, and domain wording rather than in the worked arithmetic.",
+      "No fabricated exam provenance was found; the deck presents generic examples consistent with the editorial olympiad outline."
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-014",
+  "fingerprint": "7b1387d20d65da9e927158114e424a79850dde05ef54347e0f197ed61c846ee7",
+  "call_id": "a12d6bb4f1c94effbb488c5ecd0380e6",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "660eb0e04935f71c599dc69503fd78e6c3340fe5eaf5690abd38a19b9e9ee311",
+  "image_sha256": [],
+  "usage": {
+    "input": 50819,
+    "output": 12287,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11798,
+    "totalTokens": 63106
+  },
+  "outcome": "completed",
+  "output_sha256": "696c8d228a5373333635712acec8a1d59705c1138c990d1b3fc7f6853ebf9bb5",
+  "completed_at": "2026-12-04T16:47:57.210251+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English feedback text is grammatically incomplete and mathematically ambiguous: 110 × 0.90 = 99 yuan; 100 yuan, 1% less. It omits than and can read as 100 yuan is 1% less. Correct to 110 × 0.90 = 99 yuan, which is 1% less than 100 yuan."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English practice prompt does not preserve the Chinese condition that 80 yuan and 40 yuan are original prices; Book A: 80 yuan is ambiguous. The title Practice: larger rise? is also incomplete. Rewrite the lead to state both original prices explicitly and use a complete title such as Practice: which rise is larger?."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English takeaway The same 20 yuan: 40 yuan gives 50%; 80 yuan gives 25% omits the comparison-base relation in Chinese 相对40元/80元. Rewrite as The same 20 yuan is 50% of 40 yuan and 25% of 80 yuan."
+      }
+    ],
+    "evidence": [
+      "Page 2: formula is change divided by original base times 100%, with original base not equal to 0; this matches the change-rate examples and no zero base is used.",
+      "Page 3: 10/100×100%=10%; 10/50×100%=20%; calculations are correct in both language decks.",
+      "Page 4: 100×1.10=110; 110×0.90=99; (99−100)/100×100%=−1%; 1.10×0.90=0.99 is correct. The English wording defect does not change the intended calculation.",
+      "Pages 5-6: 20/80×100%=25%; 20/40×100%=50%; B has the larger rise. Both answer pages are mathematically correct.",
+      "All six pages were checked in zh-CN and en. No P0 mathematical error was found; the listed defects are P1 translation and clarity issues."
+    ]
+  }
+}

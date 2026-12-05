@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S2-C04-001",
+  "fingerprint": "05528a160678a185fa65ba1e8d4fb19f2f6b36fcb5cd94dc731840cfd0181f8e",
+  "call_id": "0c07c12536e5495c85b2d33aab5346ef",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e02fc67e5269fb06b0ef0b9dc39c7e9f200d9d434c45f2261ab972c2947d6df8",
+  "image_sha256": [],
+  "usage": {
+    "input": 51160,
+    "output": 14752,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14323,
+    "totalTokens": 65912
+  },
+  "outcome": "completed",
+  "output_sha256": "6952cc5e9c3627b6570d6691682055de36458f05d216c8f7a35195bf9cd4278d",
+  "completed_at": "2026-12-04T13:17:32.116994+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Both zh-CN and en practice leads combine 'simplest form' with 'keep the denominator' without ordering the steps, which is contradictory for 5/8−1/8: the subtraction keeps denominator 8, but simplifying 4/8 to 1/2 changes it. Reword to 'keep denominator 8 while subtracting; then simplify the result' or remove the denominator reminder from this lead."
+      }
+    ],
+    "evidence": [
+      "Page 2: 2/7 + 3/7 = (2+3)/7 = 5/7; 5/7 is already simplest; the same fractional unit justifies adding numerators.",
+      "Page 3: 4/9 + 2/9 = (4+2)/9 = 6/9 = 2/3; division by 3 is correct.",
+      "Page 4: 5/8 + 7/8 = 12/8 = 3/2 = 1 1/2; improper-to-mixed conversion is correct in both languages.",
+      "Page 5: practice is 5/8 − 1/8 = ?; it does not reveal 4/8 = 1/2; question_id 'fraction-practice-1' matches page 6 answer_to.",
+      "Page 6: 5/8 − 1/8 = (5−1)/8 = 4/8 = 1/2; subtraction and simplification are correct in both languages.",
+      "Translation check: formulas/MathML and worked calculations match across zh-CN and en; no mathematical divergence found. The only discrepancy is the page 5 instructional wording noted above.",
+      "Source scope: matches Grade 5 same-denominator fraction addition/subtraction; no unsupported exam-board or provenance claim; no figures are used."
+    ]
+  }
+}

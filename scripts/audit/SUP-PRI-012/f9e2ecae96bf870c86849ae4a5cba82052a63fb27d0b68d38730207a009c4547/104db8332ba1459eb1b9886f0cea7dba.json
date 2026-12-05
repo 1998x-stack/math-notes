@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-012",
+  "fingerprint": "f9e2ecae96bf870c86849ae4a5cba82052a63fb27d0b68d38730207a009c4547",
+  "call_id": "104db8332ba1459eb1b9886f0cea7dba",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "86b42dde946d410ec8f0b5254106a0b5f5cb2efed81dce632a7857f0ef2591bf",
+  "image_sha256": [],
+  "usage": {
+    "input": 50660,
+    "output": 11858,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11052,
+    "totalTokens": 62518
+  },
+  "outcome": "completed",
+  "output_sha256": "b179453a7a36335bd84c12345afe096bd76a596927316d8ac46257624d67f37d",
+  "completed_at": "2026-12-04T16:45:05.672359+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English terminology is nonstandard and inconsistent: deck title 'Fraction units on a number line' and page 2 title 'Fraction unit' should use the standard term 'unit fraction(s)'. The goal and summary already use 'unit fraction'. Correction: 'Unit fractions on a number line' and 'Unit fraction'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The number-line example is only text and formula; no actual number-line diagram shows the equal intervals or the points 0, 1/4, 2/4, 3/4, 1. This leaves the central equidistant-point representation asserted rather than shown. Add a validated number-line figure or explicitly revise the example so it does not claim a visual number-line construction."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English 'the 3rd mark' is ambiguous compared with Chinese '第3个等分点'. If 0 is counted as a mark, a learner could answer 2/5. Correction: say 'the third equal-part mark after 0' or 'after 3 of the 5 equal steps'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English 'points farther right are larger' is not mathematically precise and is not equivalent to Chinese '分数越大'. Points themselves are not larger; their represented fractions/coordinates are greater. Correction: 'a point farther right represents a greater fraction'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The recap formula a/n = a × 1/n states n > 0 and integer but never defines or restricts a as the number of unit fractions. For the primary 'a copies of 1/n' meaning, a should be a nonnegative integer (and within one whole, 0 ≤ a ≤ n). Correction: state the numerator condition or remove the general a-formula from the primary recap."
+      }
+    ],
+    "evidence": [
+      "Page 2: fraction-circle numerator=3, denominator=4 satisfies numerator ≤ denominator; 3/4 = 3 × 1/4, representing 3 of 4 equal parts.",
+      "Page 3: four equal intervals on [0,1] give step 1/4; 1/4 + 1/4 + 1/4 = 3/4, so the third internal mark is 3/4. The arithmetic is correct.",
+      "Pages 4-5: five equal intervals give unit fraction 1/5; three steps from 0 give 3/5, and 3/5 = 3 × 1/5. The practice/answer IDs match and page 5 immediately follows page 4.",
+      "Page 6: n > 0 integer ensures 1/n is defined and nonzero; a/n = a × 1/n is algebraically valid, but a is not defined as a count of unit fractions.",
+      "English page 4 '3rd mark' versus Chinese '第3个等分点': the Chinese refers to the third internal division point, while English 'mark' can include 0 as a mark.",
+      "English page 6 'points ... are larger' translates Chinese '分数越大'; points have no size, so the English statement is imprecise.",
+      "Source scope: the series says '小学补充' and the topic source is a planned editorial syllabus extension with grade null; no exact-grade or official-coverage claim was found, and no false exam provenance was found.",
+      "No answer leakage on page 4; page 5 gives the worked answer and rationale. The fraction-circle figure is appropriate for page 2, not for the missing number-line example."
+    ]
+  }
+}

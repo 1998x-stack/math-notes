@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G06-S1-C03-002",
+  "fingerprint": "ae373f7043b591bb0808e0bcc3672c88f022720f43e3ce2fc81ea13437467417",
+  "call_id": "ee47a65a0539403a85697811ba46cfd4",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "416b29ced1850d53540927e158d16f1461d8633a0391d4f1e260011e1c09d4fc",
+  "image_sha256": [],
+  "usage": {
+    "input": 50616,
+    "output": 15870,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15463,
+    "totalTokens": 66486
+  },
+  "outcome": "completed",
+  "output_sha256": "79f69c3c5cf924f13a8acdce1babc95b74289e547c8a1729f833458584f8075a",
+  "completed_at": "2026-12-04T13:42:52.956172+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "Both language versions state that a ratio's terms can be 'any two numbers' (zh-CN: 前项、后项可为任意两个数; en: its terms can be any two numbers), but the second term cannot be zero. Add '后项不能为0' / 'the second term cannot be 0' to the ratio bullet, or qualify it as 'any two numbers with a nonzero second term'."
+      }
+    ],
+    "evidence": [
+      "Page 2: formula a:b=a÷b=a/b with b≠0 is present in both languages; the fraction-specific integer numerator/denominator condition is stated in the block text.",
+      "Page 4: 6:3=6÷3=6/3=2; arithmetic verified, and the text reads the ratio/quotient consistently in both languages.",
+      "Page 5: practice asks for 8:4 as division and fraction, shows no answer, and carries question_id q-ratio-8-4.",
+      "Page 6: 8:4=8÷4=8/4=2; answer_to q-ratio-8-4 correctly follows page 5, and the reason is mathematically correct.",
+      "Page 3: the ratio bullet omits the nonzero second-term condition already present on page 2; this is the P0 defect in both zh-CN and en.",
+      "Sentence-by-sentence comparison of pages 1–6 found equivalent instructional prose and matching MathML structure; no untranslated instructional text or additional arithmetic error was found.",
+      "No figures are used, so diagram geometry/label checks are not applicable; the deck uses grade-6 arithmetic and stays within the topic's source scope except for the missing condition."
+    ]
+  }
+}

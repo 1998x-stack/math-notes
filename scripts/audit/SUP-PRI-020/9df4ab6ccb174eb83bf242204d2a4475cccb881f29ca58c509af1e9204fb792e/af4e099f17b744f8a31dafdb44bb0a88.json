@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-020",
+  "fingerprint": "9df4ab6ccb174eb83bf242204d2a4475cccb881f29ca58c509af1e9204fb792e",
+  "call_id": "af4e099f17b744f8a31dafdb44bb0a88",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "09974255b8e0969a13ddf50ed25e09ca5c91ebcecc00d9c6bc5e2c2fff9fdefa",
+  "image_sha256": [],
+  "usage": {
+    "input": 50273,
+    "output": 18716,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18188,
+    "totalTokens": 68989
+  },
+  "outcome": "completed",
+  "output_sha256": "23c20a5a2d30f53cacb62c21db20055de5d2f297f7bf3e061244992044368f93",
+  "completed_at": "2026-12-04T16:55:11.997372+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English eyebrow says “Primary · Word problems”, while Chinese says “小学 · 数量关系” and the English series says “Number relationships”. Change the English eyebrow to “Primary · Number relationships” for bilingual equivalence."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English formulas use “each” and “parts” while the lead defines “unit amount” and “number of parts”; “each” is not a quantity and “parts” can mean the objects rather than the count. Replace with “unit amount” and “number of parts” in both equations, preserving “parts ≠ 0”."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English lead “Find the total, then reverse” omits the unknown; Chinese explicitly asks “再反求每盒几支”. Replace with “then use the total to find the number of pencils per box”."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Chinese block title “先找什么？” asks what to find, but the block lists given quantities; English says “What is given?”. Align the prompt to “已知什么？” / “What is given?” or change the block text to match."
+      }
+    ],
+    "evidence": [
+      "Page 3 arithmetic checked independently in both decks: 6 × 4 = 24 pencils; 24 ÷ 4 = 6 pencils per box. Units and inverse operation are correct.",
+      "Page 4 arithmetic checked independently: 21 pens ÷ 3 equal boxes = 7 pens per box. The practice page does not print the answer 7.",
+      "Page 5 check: 7 × 3 = 21, so the answer fits the original total. Both decks give the same correct result and immediately follow the practice item.",
+      "Page 2 relation checked: total = unit amount × number of parts; inverse unit amount = total ÷ number of parts with number of parts ≠ 0. Equal parts are implied by “每份/unit amount” and stated explicitly on page 4.",
+      "No figures are present, so there is no figure geometry, endpoint, or label-alignment audit to perform. The source is an editorial supplement and the deck does not claim official grade or exam provenance.",
+      "Translation comparison found the listed Chinese/English mismatches; the underlying arithmetic and teaching sequence remain correct."
+    ]
+  }
+}

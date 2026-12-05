@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C04-003",
+  "fingerprint": "859f792d4ac4d1c72425b09432afbeea601df9a2c68d7a7649936ea0cda396e5",
+  "call_id": "f0a0d2c633974dc5b5c71e8325e4a6ce",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "1c6e581c25918427641e1d8b86970d3cf4605f5fdf565d9c5a63f3428a3edb17",
+  "image_sha256": [],
+  "usage": {
+    "input": 51185,
+    "output": 29777,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 28939,
+    "totalTokens": 80962
+  },
+  "outcome": "completed",
+  "output_sha256": "742cec64007a6c3fd8f9b0bcc41bc0466c84a71470f58167416e2c22a48ffce9",
+  "completed_at": "2026-12-04T11:57:58.771693+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level scope: the rule text uses '非零数' / 'nonzero number' for the scaling factor, but the grade-4 source uses '几' (nonzero whole number). This broadens the rule to fractions; e.g. 12÷3=4, multiplying the dividend by 1/2 gives 6÷3=2, which the stated rule allows but is out of grade-4 scope. Use '非零整数' / 'nonzero whole number' on pages 2–4."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Both languages' takeaway overgeneralises: '除数变大，商反而变小' / 'A larger divisor gives a smaller quotient.' For dividend 0, 0÷3=0 and 0÷6=0, so increasing the divisor does not make the quotient smaller. The rule text is correct because 0÷2=0, but the takeaway needs 'when the dividend is nonzero' or should say the quotient is divided by the factor."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English page 3 (and page 4) renders '整除' as 'exact'. This is not equivalent: 12÷3=4, scaling the divisor by 1/2 gives 12÷1.5=8, which is exact but not a whole-number division. The English rule should require a nonzero whole-number factor and that the new divisor remains a whole number and the new division has no remainder."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Both languages' takeaway gives the wrong precondition for crossing out a trailing zero. It says this follows when '两次除法都没有余数' / 'both divisions are exact,' but exactness alone does not ensure a trailing zero. The card's own example 6÷2=3 and 12÷4=3 is exact yet has no zero to cross out. The condition should be: both dividend and divisor end in 0 (then cross out one trailing zero, i.e. divide both by 10), with the exact-division context stated separately."
+      }
+    ],
+    "evidence": [
+      "Page 2: 12÷3=4; (12×2)÷3=8, so the divisor-fixed example is arithmetic-correct.",
+      "Page 3: 12÷3=4; 12÷(3×2)=2, so the fixed-dividend example is arithmetic-correct. Counterexample to the takeaway: 0÷3=0 and 0÷6=0.",
+      "Page 4: 6÷2=3; 12÷4=3, so the same-factor example is arithmetic-correct. However, 6÷2 and 12÷4 are exact but have no trailing zero, so the takeaway's stated condition does not match the action.",
+      "Page 4 English scope check: 12÷3=4; scaling the divisor by 1/2 gives 12÷1.5=8, showing 'exact' permits a non-whole-number divisor unless the rule is restricted.",
+      "Page 5: 360÷40=36÷4=9, correct.",
+      "Page 6: 480÷60=? is the practice; page 7 gives 480÷60=48÷6=8 and 60×8=480, correct.",
+      "Page 6–7: practice answer is not leaked on page 6; question_id q1 and answer_to q1 are paired.",
+      "Translation comparison: page-by-page titles, formulas, question_id/answer_to and arithmetic are aligned; the substantive divergences are the page 3 takeaway counterexample, page 4 trailing-zero condition, and English 'exact' vs Chinese '整除' scope."
+    ]
+  }
+}

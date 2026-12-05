@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M12-01",
+  "fingerprint": "470b5144ff95808b5f48a397b787c0831e5e9ac6f5c9c3e2aebe74614ceae6dd",
+  "call_id": "f8001011423047eeb664ea1351e9b239",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f16d3503b5639ddc19cf080f26550bc9b36eb5ccb6c0950f5ac9070725e3e9d4",
+  "image_sha256": [],
+  "usage": {
+    "input": 51929,
+    "output": 29159,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 28402,
+    "totalTokens": 81088
+  },
+  "outcome": "completed",
+  "output_sha256": "a06b2ca87e54fbaa4c00d0e20854f32f05753369bd6181d222e87aa44b07999c",
+  "completed_at": "2026-12-04T16:07:12.273119+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Card 2 is titled '三块区域'/'Three regions', but the full diagram has four regions: A only, B only, A∩B, and inside U but outside A∪B. Later cards count that fourth region. Retitle to '四个区域'/'Four regions' or explicitly say 'A∪B 内的三块区域，外圈为都不属'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The deck uses |A∪B| on page 3 and |U| on page 6 without defining |X| as the number of elements in X. Add a definition such as '|X| 表示集合X中的人数' on the concept card, or replace the bars with words."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English cards 3 and 4 translate '全集U' as simply 'U', omitting 'universal set'. Use 'The universal set U has ...' on both pages so the English terminology matches the Chinese."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example and answer remain symbolic; the only Venn diagrams on pages 2 and 4 are empty. Add a filled Venn diagram on the example or answer page placing 7/5/5/3 (example) and/or 8/2/7/1 (answer) into A only, intersection, B only, and inside-U-outside-A∪B."
+      }
+    ],
+    "evidence": [
+      "zh-CN page 3: U=20, |A|=12, |B|=10, |A∩B|=5; |A∪B|=12+10−5=17; A only=12−5=7; B only=10−5=5; neither=20−17=3; 7+5+5+3=20.",
+      "zh-CN page 5: U=18, |A|=10, |B|=9, |A∩B|=2; |A∪B|=10+9−2=17; A only=8; B only=7; neither=18−17=1; 8+7+2+1=18.",
+      "English pages 3 and 5 use the same numbers, formulas and answers as the Chinese; the arithmetic and answer placement match.",
+      "Figure check: U is radius 4 at (0,0); A and B are radius 2.2 at (±1.5,0), so they overlap and are contained in U; the region inside U but outside A∪B is nonempty, confirming four regions in the full diagram.",
+      "Practice/answer check: page 4 contains no numeric answer in the figure; page 5 follows immediately with question_id/answer_to q1 and no answer leakage.",
+      "Source scope: OLY-M12-01 is an editorial Olympiad plan; the deck does not claim an official exam board or grade, but the visible lesson is a focused two-set counting lesson and the notation/translation gaps above remain."
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M16-05",
+  "fingerprint": "30946ef17f344dcefa1d5ef4cc5eeff103341847b95258a99f8fad0682934f0a",
+  "call_id": "efa7426d8f2a47b29a0a9d1a7d79d5ec",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "54370a952fbe7100a958702072f61005b605448e70452cd6afdd15496756801a",
+  "image_sha256": [],
+  "usage": {
+    "input": 50757,
+    "output": 15028,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14378,
+    "totalTokens": 65785
+  },
+  "outcome": "completed",
+  "output_sha256": "bddfd46cfe9d0f4d5a84b3af038d87d57301d3fb6069813a826e83ad6acf8a3f",
+  "completed_at": "2026-12-04T16:38:29.308925+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Card 2 uses F and c in C(q)=F+cq but never names them; it only says they are constant and gives units. Add explicit definitions: F = fixed cost (yuan), c = cost per item (yuan/item), and state whether q=0 is allowed and whether F applies at q=0. English lead should say 'C be total cost' to match '总费用'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The practice card already displays 18+4q≤46, so it assesses solving only, not the stated goal/takeaway of setting variables and writing the constraint. Remove the inequality from the practice page (or change the prompt to require the learner to write it) and keep the model on the answer page."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English title 'Example: 50 Yuan' drops 'budget' from Chinese '例题：预算50元'. Use 'Example: Budget 50 yuan' so the title identifies 50 as the constraint limit, not the fixed cost."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English title 'Practice: 46 Yuan' drops 'budget' from Chinese '练习：预算46元'. Use 'Practice: Budget 46 yuan' to preserve the same constraint meaning as the Chinese deck."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Model with Variables' loses the Chinese sequencing '先设变量再建模' (first set variables, then model). Use a title such as 'Set Variables, Then Model' to preserve the lesson's pedagogical order."
+      }
+    ],
+    "evidence": [
+      "Page 4 re-solve (both languages): 20+3q≤50 → 3q≤30 → q≤10. q=10 gives total 20+30=50; q=11 gives 53>50. Answer 10 is correct.",
+      "Pages 5–6 re-solve (both languages): 18+4q≤46 → 4q≤28 → q≤7. q=7 gives 18+28=46; q=8 gives 18+32=50>46. Answer 7 is correct.",
+      "Pages 2–3 dimensional check: C(q)=F+cq with C,F in yuan and c in yuan/item is dimensionally consistent; F+cq≤B correctly represents total cost within budget.",
+      "Page 6 feedback checks both the integer condition and the budget: q≤7 and q=8 over budget, so the maximum feasible integer is 7.",
+      "Page 7 checklist covers variable, assumption, constraint, feasibility and units; no figures or counterexample claims are present.",
+      "Sentence-by-sentence comparison found the same formulas and numerical data in zh-CN and en, but the listed definition, practice-alignment and title omissions are not fully equivalent."
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-EX-003",
+  "fingerprint": "070a1fb37ab7d9e8e0ba46f24133647a52f3ffafc2a80ba54087ffa21ed801ca",
+  "call_id": "edfc0e15296c4ee1ba0eb08cbbdac9e7",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "9979674e0afdef29325666d9330abd4734a566aa1b892c15708f73f3a9406e67",
+  "image_sha256": [],
+  "usage": {
+    "input": 50644,
+    "output": 22242,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21556,
+    "totalTokens": 72886
+  },
+  "outcome": "completed",
+  "output_sha256": "11422ac0acde4981ca856a6520dc61bd19f3df4a13bbe689a602a802e95892ff",
+  "completed_at": "2026-12-04T14:22:50.122571+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Cover block says '重叠格就是积' / 'the overlap is the product'; for 3/4×2/3 the overlap is 6 cells but the product is 6/12=1/2. Replace with '重叠部分占整体的比例就是积' / 'the overlap as a fraction of the whole is the product', and make the English takeaway say 'overlap cells ÷ 12'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Fractions: area model' omits the multiplication operation in the Chinese '分数乘法面积模型' and the canonical English title 'Area model for multiplying fractions'. Use 'Multiplying fractions: area model' or 'Area model for multiplying fractions'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English title '12 cells: 4 by 3' is ambiguous and can be read as 4 rows × 3 columns, while the figure_spec is 3 rows × 4 columns. The takeaway '3 of 4, 2 of 3: 6 cells' also omits columns/rows and overlap. Use '12 cells: 4 columns × 3 rows' and '3 of 4 columns and 2 of 3 rows overlap in 6 cells'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English practice card weakens the Chinese task: cue '独立试做' becomes 'Try it', and takeaway '先找重叠，再写最简分数' becomes only 'Find overlap.' Use an independent-practice cue and add 'then write the fraction in simplest form' so the English learner is asked to produce 1/3, not just 2/6 or 2 cells."
+      }
+    ],
+    "evidence": [
+      "Page 3: 3/4×2/3=(3×2)/(4×3)=6/12=1/2; the 4-column by 3-row grid has 12 cells and the selected 3 columns and 2 rows intersect in 6 cells. Correct.",
+      "Page 4: 2/3×1/2=(2×1)/(3×2)=2/6=1/3; the 3-column by 2-row grid has 6 cells, and 2 columns by 1 row intersect in 2 cells. Correct.",
+      "Page 5: 2/6 reduces to 1/3; the stated overlap of 2 cells out of 6 is consistent with page 4. Correct.",
+      "Page 1: the product is a fraction of the whole (6/12=1/2), not the raw cell count 6, so the cover wording needs precision.",
+      "Page 2: the figure_spec is rows=3, columns=4; English '4 by 3' is not an equivalent specification without naming rows/columns.",
+      "Page 4 translation: Chinese requires simplest-form output; English practice only says 'Find overlap', so the answer-page jump to 1/3 is not fully cued."
+    ]
+  }
+}

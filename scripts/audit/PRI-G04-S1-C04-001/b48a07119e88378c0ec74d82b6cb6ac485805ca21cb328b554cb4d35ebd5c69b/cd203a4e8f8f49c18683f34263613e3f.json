@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C04-001",
+  "fingerprint": "b48a07119e88378c0ec74d82b6cb6ac485805ca21cb328b554cb4d35ebd5c69b",
+  "call_id": "cd203a4e8f8f49c18683f34263613e3f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3fef757f1c6379ff43ba9af2cc384beb745f2e84b7b46eda012748a423fdb321",
+  "image_sha256": [],
+  "usage": {
+    "input": 50618,
+    "output": 10579,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10077,
+    "totalTokens": 61197
+  },
+  "outcome": "completed",
+  "output_sha256": "0f4853d837ee0a2612abacaa736c936c0ec379664ebfd0d67319f809db54218a",
+  "completed_at": "2026-12-04T11:49:23.541301+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English deck goal says 'check by written division', but the deck never shows written/long division; pages 4 and 6 check by multiplication. This is not equivalent to the Chinese '笔算检验' (written check) and misstates the method. Change to 'check by written calculation' or 'check by multiplication'."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English recap takeaway 'Check every trial.' does not match Chinese '估算不是最终商。' The Chinese warns that an estimate is not the final quotient; the English replaces this with a checking instruction. Restore 'An estimate is not the final quotient.'"
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead 'Use tens; mental maths.' omits the Chinese action '把数看作整十数，再估商' (use tens to estimate the quotient). It reads as a general mental-maths slogan and does not state the estimation step. Use 'Use tens to estimate the quotient.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: 380÷20=19 is correct for the rounded numbers; 382 is near 380 and 19 is near 20.",
+      "Page 3: trial quotient 19 for 382÷19 gives 19×19=361 and 382−361=21>19, so the quotient must increase to 20; correct.",
+      "Page 4: 20×19+2=382 and 2<19, so 382÷19=20 R2; formula and remainder are correct.",
+      "Page 5: practice 243÷19 does not reveal the answer; estimate 240÷20=12 is valid and appropriate.",
+      "Page 6: 12×19=228 and 243−228=15<19, so 243÷19=12 R15; formula and remainder are correct.",
+      "Page 7: the rule remainder<divisor is mathematically correct; the translation mismatch is noted above.",
+      "Both languages use the same formulas, page order, practice/answer pairing, and question_id/answer_to; no answer leakage found.",
+      "No P0 mathematical errors found in either deck."
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C05-001",
+  "fingerprint": "e67275e56babc405eda28337c962fc4964882ab8ef65e353716c595763fa50a4",
+  "call_id": "654a7502c41343a2885b43e80ba75d1b",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3c976966b59465215378fced9be543fe103ac81b5a3229e613d70cf1af8e595b",
+  "image_sha256": [],
+  "usage": {
+    "input": 51238,
+    "output": 32311,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 31783,
+    "totalTokens": 83549
+  },
+  "outcome": "completed",
+  "output_sha256": "005e9bb05b4198b28d8c8ed941a3210f73b0f207120b399a8171dc4b2fa9e2e7",
+  "completed_at": "2026-12-04T12:05:51.198086+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "Chinese takeaway '射线一端，直线两端；都不可量。' implies a line has two ends/endpoints, contradicting the same card's '直线：0个端点'. Replace with '射线单向延伸，直线双向延伸；都不可量。' or explicitly state '射线1个端点，直线0个端点'."
+      },
+      {
+        "page": 7,
+        "severity": "P0",
+        "message": "The summary repeats '射线一端，直线两端；先数端点，再看延伸。' The first clause still implies a line has two ends/endpoints, and '先数端点' makes the contradiction with '直线：0个端点' explicit. Fix consistently with card 3."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English caption 'AB: segment, 2 endpoints; ray from C right; line through F and G both ways; part shown.' omits the Chinese '可量' for the segment and weakens '延伸' for the ray. It is not sentence-for-sentence equivalent. Use 'AB: line segment, 2 endpoints, measurable; ray starting at C and extending right; line through F and G in both directions; only a part is shown.'"
+      }
+    ],
+    "evidence": [
+      "Cards 4-6 checked: A is ray CD/PQ with endpoint C/P; B is line EF/PQ with 0 endpoints; C is segment GH/PQ with 2 endpoints and 5 cm/3 cm; the answer page is correct and immediately follows the practice.",
+      "Figure scene checked: AB is (1,5)-(4,5); C(1,3) starts R1 (y=3, x>=1); F(2,1) and G(7,1) lie on L1 (y=1); no coordinate or metric inconsistency found. The caption's 'part shown' is necessary because the ray/line are drawn as clipped finite plots.",
+      "Card 3 and card 7 blocks correctly state '射线：1个端点；直线：0个端点'; the P0 is the contradictory mnemonic, not the block definitions.",
+      "Chinese card 2 caption says 'AB是线段：2个端点，可量'; English card 2 caption says 'AB: segment, 2 endpoints' and omits measurable."
+    ]
+  }
+}

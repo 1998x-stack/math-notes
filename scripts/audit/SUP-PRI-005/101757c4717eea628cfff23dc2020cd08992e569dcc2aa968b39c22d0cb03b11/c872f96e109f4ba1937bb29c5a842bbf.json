@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-005",
+  "fingerprint": "101757c4717eea628cfff23dc2020cd08992e569dcc2aa968b39c22d0cb03b11",
+  "call_id": "c872f96e109f4ba1937bb29c5a842bbf",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "784ab0a2e0960c0b68e7676ddad1ff992d65a16621ebb64d72138cd30cc067b6",
+  "image_sha256": [],
+  "usage": {
+    "input": 50417,
+    "output": 8956,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 8410,
+    "totalTokens": 59373
+  },
+  "outcome": "completed",
+  "output_sha256": "5d2274fe6dacad9c4a05e182c96e7879f0899cd776912375b7faabf27115a020",
+  "completed_at": "2026-12-04T16:40:23.222073+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The zh-CN cover says '小学高年级', but the catalog row has grade=null and grade_label='小学补充（年级待核）'. This is an unsupported grade-band claim and conflicts with the English cover's 'Primary · Mass'. Change it to '小学 · 质量单位' or '小学补充 · 质量单位' until the grade is verified."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Both decks overgeneralize unit choice: '日常物品用千克' / 'kilograms for daily items' is false for light daily objects such as a pencil or an egg, which use grams. The English 'Bags' also broadens '书包' (schoolbags). Limit the rule to the tonne-vs-kilogram comparison, e.g. '在吨和千克之间选择时，很重的物体用吨，书包、大米等一般物品用千克；很轻的物品用克' and 'When choosing between tonnes and kilograms, use tonnes for very heavy objects and kilograms for schoolbags, rice and similar items; very light objects use grams.'"
+      }
+    ],
+    "evidence": [
+      "Page 1: the source row has grade=null and grade_label='小学补充（年级待核）'; zh-CN adds '小学高年级', while en says only 'Primary' and does not make that grade-band claim.",
+      "Page 2: 1 t = 1000 kg is the correct exact tonne-kilogram relation; 'multiply by 1000' is a valid conversion rule.",
+      "Page 3: 2 t = 2 × 1000 kg = 2000 kg is correct; the zh-CN and en worked examples use the same values and operation.",
+      "Pages 5–6: the practice asks 4 t = ? kg; feedback gives 4 × 1000 kg = 4000 kg, correct, with no answer printed on the practice page and a consistent question_id/answer_to pair.",
+      "Pages 5–6: the zh-CN and en practice/answer formulas match symbolically; the 4 t elephant example is synthetic, not an exam-provenance claim.",
+      "Page 4: ordinary light objects such as pencils and eggs are measured in grams, so the stated daily-item rule is too broad; this affects both languages.",
+      "No figures are present, so no diagram coordinates, labels, or geometric relations require checking."
+    ]
+  }
+}

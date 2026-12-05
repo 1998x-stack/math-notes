@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C04-002",
+  "fingerprint": "02acabffdff68f7f8da8928b14f376663e6a64c63b2585909e792108e3bebef6",
+  "call_id": "346d7c3796b14fad8b5d8b4b53dcfbbc",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "85d99143f21477bbd7298bb2163c8766b207b6ddb17288656d84698dda9a1780",
+  "image_sha256": [],
+  "usage": {
+    "input": 50427,
+    "output": 18624,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18176,
+    "totalTokens": 69051
+  },
+  "outcome": "completed",
+  "output_sha256": "f4fc66337df31701fc9c38c4c5a16aa62b363cb81c0d3b29d23b1ad206f9ec1e",
+  "completed_at": "2026-12-04T11:48:12.775084+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both decks justify trying 7 for 156÷24 with '15÷2≈7'. Since 15÷2=7.5, this is not a correct approximation and can teach a faulty trial-quotient step. Replace it in both languages with an exact comparison such as '20×7=140≤156<160=20×8' or with '156÷20 has integer part 7'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The English title 'Same leading digit: try 8 or 9' omits the '无除' condition: the leading part 21 is less than divisor 24. Add that condition, e.g. 'Same leading digit and leading part smaller: try 8 or 9', to match the Chinese mnemonic and the page lead."
+      }
+    ],
+    "evidence": [
+      "Page 2: 156÷24 = 6 remainder 12 because 24×6=144 and 156−144=12, with 12<24; 24×7=168>156 correctly motivates adjusting down from 7 to 6. The estimate line 15÷2≈7 is the defect, not the final quotient.",
+      "Page 3: 216÷24 = 9 remainder 0 because 24×9=216 and 0<24; 21<24 is the correct '无除' condition for the mnemonic.",
+      "Page 4: practice 184÷24 is correctly posed; page 5 gives 184=24×7+16 with 16<24, and 24×8=192>184 confirms quotient 7.",
+      "Page 1: cover states the learning goal of estimating, adjusting and checking the remainder; no mathematical calculation to verify.",
+      "Translations: zh-CN and en example, adjustment, practice and answer calculations match page by page, except the page 3 title condition noted above."
+    ]
+  }
+}

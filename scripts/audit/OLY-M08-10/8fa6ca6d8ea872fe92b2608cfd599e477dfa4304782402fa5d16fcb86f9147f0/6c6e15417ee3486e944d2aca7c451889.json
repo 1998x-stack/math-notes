@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M08-10",
+  "fingerprint": "8fa6ca6d8ea872fe92b2608cfd599e477dfa4304782402fa5d16fcb86f9147f0",
+  "call_id": "6c6e15417ee3486e944d2aca7c451889",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "67f3f6fc81d5714c9f9559705c57d637ea85e721ce3575d96608bd6212f0a2a8",
+  "image_sha256": [],
+  "usage": {
+    "input": 51118,
+    "output": 23984,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23043,
+    "totalTokens": 75102
+  },
+  "outcome": "completed",
+  "output_sha256": "10980038b3f8abf2777c355c253b59c5563cbde0c18569286f2e149ce6ede060",
+  "completed_at": "2026-12-04T15:34:03.288103+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Systemic English translation mismatch: Chinese uses '弧长' (arc length) and '边界长' (boundary length), but English repeatedly uses 'arc' and 'boundary' as if they were lengths (pages 1, 5, 6, 7). Examples: page 5 'Sector boundary = arc + two radii' vs '扇形边界=弧长+两条半径'; page 6 'arc is not the full boundary' vs '弧长不是整条边界'; page 7 'Semicircle boundary = arc + diameter' vs '半圆边界=弧长+直径'. Use 'arc length' and 'boundary length/perimeter' consistently."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Cover lead promises '组合图形边界' / 'composite boundaries', but the deck only teaches sector and semicircle boundaries; there is no composite-figure example. Either narrow the promise to '扇形边界长' / 'sector boundary length' or add a genuine composite-figure task."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The lead conflates a central angle with a fraction of the circle: '圆心角 θ 占整圆 θ/360' / 'The central angle θ is the fraction θ/360 of the full circle.' The sector, not the angle, occupies that fraction. The formula also introduces S and L without explicitly defining them. Correct to: 'The sector with central angle θ occupies θ/360 of the full circle; S is its area and L is its arc length.'"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The worked example gives area 4π cm², arc length 2π cm, and two radii 8 cm, but never states the final sector boundary length. Add the conclusion: boundary length = 2π + 8 cm. Also write 'arc length 2π cm' in English, not 'Arc 2π cm'."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The answer-page lead '先求面积，再加直径' / 'Find area, then add the diameter' is misleading for the boundary: the boundary uses the semicircle arc length 6π, not the area 18π. The page also shows only the area formula and gives 6π+12 without the arc-length step. Add '半圆弧长 = 1/2 · 2π · 6 = 6π cm; boundary = 6π + 12 cm' and use 'boundary length' / 'arc length' in English."
+      }
+    ],
+    "evidence": [
+      "Page 5 independently solved: r=4, θ=90°; area=(90/360)π(4²)=4π cm²; arc length=(90/360)2π(4)=2π cm; sector boundary=2π+8 cm. The deck gives the components but omits the final boundary sum.",
+      "Page 6/7 independently solved: r=6, θ=180°; area=(180/360)π(6²)=18π cm²; arc length=(180/360)2π(6)=6π cm; boundary=6π+12 cm. The final values are correct, but the feedback lead/step is unclear.",
+      "Page 4 check: 90°/360°=1/4, so the 1/4-circle figure and caption '90° sector' are consistent.",
+      "Page 2/3 formula checks: C=2πr and A=πr² are correct for r>0; S=(θ/360)πr² and L=(θ/360)2πr are correct for 0°≤θ≤360°.",
+      "Translation check: English 'arc' is used where Chinese says '弧长' (arc length) on pages 1, 5, 6, and 7; 'arc' denotes the curve, not its length, so the two decks are not fully mathematically equivalent.",
+      "Scope check: the topic outline includes composite figures, and the cover says '组合图形边界' / 'composite boundaries', but the seven-card deck contains only a quarter-sector, a sector example, and a semicircle; no composite figure is taught."
+    ]
+  }
+}

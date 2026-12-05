@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M07-05",
+  "fingerprint": "19696d6706beae4293102439c1b2a0edfba7ee347c5d1dab4ab931a6ecd8e398",
+  "call_id": "4751f7db233c408e899279f5963a40ea",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f537a70b36389517da448cb8cf8ba33ab0c6854e5978778460a8c46f68d2b9c5",
+  "image_sha256": [],
+  "usage": {
+    "input": 50944,
+    "output": 16661,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16243,
+    "totalTokens": 67605
+  },
+  "outcome": "completed",
+  "output_sha256": "eda1610b2a5ebd0bc3d7db80ace10ac0d5c05e119e06a5b6028d131a789e436b",
+  "completed_at": "2026-12-04T15:11:36.561838+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "Both language decks state the applicability condition for V(t)=V0+(qi−qo)t as only 'not empty and not overflowing' (page 2, repeated on page 6). The formula also requires qi and qo to remain constant over the interval; otherwise the linear expression is invalid. Add 'flow rates are constant during the interval' or 'within each constant-rate segment' to the condition, and keep the piecewise caveat explicit."
+      }
+    ],
+    "evidence": [
+      "Page 3 zh/en: V(6)=20+(8−3)×6=20+30=50 L; 0≤50≤80, so the example stays within the stated empty/overflow bounds and the arithmetic matches in both languages.",
+      "Pages 4–5 zh/en: V(5)=40+(3−8)×5=40−25=15 L; the tank would empty at t=8 min, so the 5-minute answer is valid; 40−(8−3)×5 also gives 15 L. The practice has q1 and the following answer has answer_to q1, with no answer shown on the practice page.",
+      "Pages 2 and 6 zh/en: the displayed formula is the constant-rate linear model; the stated conditions cover empty/overflow but omit the required constancy of q_i and q_o over the interval. This is the blocking defect.",
+      "Translation check: numbers, units (L, L/min), operations, capacity 80 L, practice timing, and answer sequence match sentence by sentence across zh-CN and en. No figures are present, so no geometric figure check applies.",
+      "Source scope: neither deck claims an official exam source; the cards remain consistent with the editorial Olympiad outline. No fabricated citation or leaked answer was found."
+    ]
+  }
+}

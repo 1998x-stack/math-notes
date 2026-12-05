@@ -1,0 +1,519 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M15-05",
+  "fingerprint": "290fdf9cf37d12e8d3df9f3ecee008277436a022ebefa5d1a9aae9ffa6b988be",
+  "call_id": "d7706a09835c468d83c103694314a917",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e73fb64290c7b72063c7c64b38bb67bb5ea0b368ae470220ec5d2f6438d46999",
+  "image_sha256": [],
+  "repair_round": 1,
+  "usage": {
+    "input": 53147,
+    "output": 9348,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 6711,
+    "totalTokens": 62495
+  },
+  "outcome": "completed",
+  "output_sha256": "39fdf500280de78924b0a57893ddff663346aaf564005a8e76ed84194c230196",
+  "completed_at": "2026-12-04T16:28:17.676357+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "最短路径与网络连通",
+      "series": "小学奥数 · 组合几何与图论启蒙",
+      "theme": "matcha",
+      "mode": "student-feed",
+      "goal": "能列出两条可行路径，计算各边权之和并比较。",
+      "platform": "xiaohongshu",
+      "stage": "primary",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "最短路怎么找？",
+          "eyebrow": "小学奥数 · 网络图",
+          "lead": "算最短路：把经过的边权相加。",
+          "cue": "先认清",
+          "takeaway": "路径长度=各边权重之和。",
+          "blocks": [
+            {
+              "title": "节点和边",
+              "text": "节点是地点，边是道路。"
+            }
+          ]
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "路径长度怎么算",
+          "lead": "一条路径经过的每条边都要加。",
+          "formula": "<math display=\"block\"><mi>L</mi><mo>=</mo><msub><mi>w</mi><mn>1</mn></msub><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>w</mi><mi>k</mi></msub></math>",
+          "cue": "记住",
+          "takeaway": "总长度是各边权重相加。",
+          "blocks": [
+            {
+              "title": "条件",
+              "text": "非负边权时，沿已有路径多绕一条非负边，不会让它更短；不能只按边数判断。"
+            }
+          ]
+        },
+        {
+          "layout": "methods",
+          "purpose": "example",
+          "title": "例题：A 到 D",
+          "lead": "边权：A—B 2，B—D 3，A—C 5，C—D 1。",
+          "figure_scene": {
+            "bounds": [
+              -1,
+              5,
+              -1,
+              3
+            ],
+            "objects": [
+              {
+                "kind": "point",
+                "id": "A",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "kind": "point",
+                "id": "B",
+                "x": 2,
+                "y": 2
+              },
+              {
+                "kind": "point",
+                "id": "C",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "kind": "point",
+                "id": "D",
+                "x": 4,
+                "y": 1
+              },
+              {
+                "kind": "segment",
+                "id": "AB",
+                "points": [
+                  "A",
+                  "B"
+                ]
+              },
+              {
+                "kind": "segment",
+                "id": "BD",
+                "points": [
+                  "B",
+                  "D"
+                ]
+              },
+              {
+                "kind": "segment",
+                "id": "AC",
+                "points": [
+                  "A",
+                  "C"
+                ]
+              },
+              {
+                "kind": "segment",
+                "id": "CD",
+                "points": [
+                  "C",
+                  "D"
+                ]
+              }
+            ]
+          },
+          "caption": "图为网络结构；边权见题干。",
+          "cue": "比较",
+          "takeaway": "最短是5，走A→B→D。",
+          "blocks": [
+            {
+              "title": "路径 1",
+              "math": "<math display=\"block\"><mi>A</mi><mo>→</mo><mi>B</mi><mo>→</mo><mi>D</mi><mo>:</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>5</mn></math>"
+            },
+            {
+              "title": "路径 2",
+              "math": "<math display=\"block\"><mi>A</mi><mo>→</mo><mi>C</mi><mo>→</mo><mi>D</mi><mo>:</mo><mn>5</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>6</mn></math>"
+            }
+          ]
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "轮到你：A 到 E",
+          "lead": "边权：A—B 2，B—E 2，A—C 3，C—E 4。",
+          "figure_scene": {
+            "bounds": [
+              -1,
+              5,
+              -1,
+              3
+            ],
+            "objects": [
+              {
+                "kind": "point",
+                "id": "A",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "kind": "point",
+                "id": "B",
+                "x": 2,
+                "y": 2
+              },
+              {
+                "kind": "point",
+                "id": "C",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "kind": "point",
+                "id": "E",
+                "x": 4,
+                "y": 1
+              },
+              {
+                "kind": "segment",
+                "id": "AB",
+                "points": [
+                  "A",
+                  "B"
+                ]
+              },
+              {
+                "kind": "segment",
+                "id": "BE",
+                "points": [
+                  "B",
+                  "E"
+                ]
+              },
+              {
+                "kind": "segment",
+                "id": "AC",
+                "points": [
+                  "A",
+                  "C"
+                ]
+              },
+              {
+                "kind": "segment",
+                "id": "CE",
+                "points": [
+                  "C",
+                  "E"
+                ]
+              }
+            ]
+          },
+          "caption": "图为网络结构；边权见题干。",
+          "cue": "先找路径",
+          "takeaway": "先写路径，再把边权相加。",
+          "question_id": "q1",
+          "blocks": [
+            {
+              "title": "找两条路径",
+              "text": "从 A 到 E 找出两条路径，并分别把边权相加。"
+            }
+          ]
+        },
+        {
+          "layout": "methods",
+          "purpose": "answer",
+          "title": "答案：最短是 4",
+          "lead": "算两条路径，再比较；注意别漏边。",
+          "cue": "核对",
+          "takeaway": "选 A→B→E，长度 4。",
+          "answer_to": "q1",
+          "blocks": [
+            {
+              "title": "两条路径",
+              "math": "<math display=\"block\"><mi>A</mi><mo>→</mo><mi>B</mi><mo>→</mo><mi>E</mi><mo>:</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>4</mn><mo>,</mo><mi>A</mi><mo>→</mo><mi>C</mi><mo>→</mo><mi>E</mi><mo>:</mo><mn>3</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>7</mn></math>"
+            },
+            {
+              "title": "常见错因",
+              "text": "漏加一条边。先把每条边权写全，再相加。"
+            }
+          ]
+        },
+        {
+          "layout": "summary",
+          "purpose": "recap",
+          "title": "最短路小口诀",
+          "lead": "先列可行路径，再把边权相加，最后比大小。",
+          "cue": "带走",
+          "takeaway": "列路径 → 相加 → 比较。",
+          "blocks": [
+            {
+              "title": "连通",
+              "text": "有路径到达，才比较长度。"
+            },
+            {
+              "title": "非负边权",
+              "text": "绕路不会减少已有路径长度；不能只按边数比较。"
+            }
+          ]
+        }
+      ]
+    },
+    "en": {
+      "title": "Shortest paths and connectivity",
+      "series": "Primary olympiad · Combinatorics, geometry & graph starter",
+      "theme": "matcha",
+      "mode": "student-feed",
+      "goal": "List two feasible paths, add edge weights, and compare the lengths.",
+      "platform": "xiaohongshu",
+      "stage": "primary",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "Shortest path basics",
+          "eyebrow": "Primary · Networks",
+          "lead": "Find a shortest path: add the edge weights.",
+          "cue": "Start",
+          "takeaway": "Path length = sum of edge weights.",
+          "blocks": [
+            {
+              "title": "Nodes, edges",
+              "text": "Nodes are places; edges are roads."
+            }
+          ]
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "How to add path length",
+          "lead": "Add every edge on the path.",
+          "formula": "<math display=\"block\"><mi>L</mi><mo>=</mo><msub><mi>w</mi><mn>1</mn></msub><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>w</mi><mi>k</mi></msub></math>",
+          "cue": "Remember",
+          "takeaway": "Path length is the sum of edge weights.",
+          "blocks": [
+            {
+              "title": "Condition",
+              "text": "With nonnegative weights, adding a nonnegative detour to a route cannot shorten it; do not compare by edge count alone."
+            }
+          ]
+        },
+        {
+          "layout": "methods",
+          "purpose": "example",
+          "title": "Worked example: A to D",
+          "lead": "Weights: A—B 2, B—D 3, A—C 5, C—D 1.",
+          "figure_scene": {
+            "bounds": [
+              -1,
+              5,
+              -1,
+              3
+            ],
+            "objects": [
+              {
+                "kind": "point",
+                "id": "A",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "kind": "point",
+                "id": "B",
+                "x": 2,
+                "y": 2
+              },
+              {
+                "kind": "point",
+                "id": "C",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "kind": "point",
+                "id": "D",
+                "x": 4,
+                "y": 1
+              },
+              {
+                "kind": "segment",
+                "id": "AB",
+                "points": [
+                  "A",
+                  "B"
+                ]
+              },
+              {
+                "kind": "segment",
+                "id": "BD",
+                "points": [
+                  "B",
+                  "D"
+                ]
+              },
+              {
+                "kind": "segment",
+                "id": "AC",
+                "points": [
+                  "A",
+                  "C"
+                ]
+              },
+              {
+                "kind": "segment",
+                "id": "CD",
+                "points": [
+                  "C",
+                  "D"
+                ]
+              }
+            ]
+          },
+          "caption": "Network structure; weights are listed above.",
+          "cue": "Compare",
+          "takeaway": "Shortest is 5 via A→B→D.",
+          "blocks": [
+            {
+              "title": "Route 1",
+              "math": "<math display=\"block\"><mi>A</mi><mo>→</mo><mi>B</mi><mo>→</mo><mi>D</mi><mo>:</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>5</mn></math>"
+            },
+            {
+              "title": "Route 2",
+              "math": "<math display=\"block\"><mi>A</mi><mo>→</mo><mi>C</mi><mo>→</mo><mi>D</mi><mo>:</mo><mn>5</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>6</mn></math>"
+            }
+          ]
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "Your turn: A to E",
+          "lead": "Edge weights: A—B 2, B—E 2, A—C 3, C—E 4.",
+          "figure_scene": {
+            "bounds": [
+              -1,
+              5,
+              -1,
+              3
+            ],
+            "objects": [
+              {
+                "kind": "point",
+                "id": "A",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "kind": "point",
+                "id": "B",
+                "x": 2,
+                "y": 2
+              },
+              {
+                "kind": "point",
+                "id": "C",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "kind": "point",
+                "id": "E",
+                "x": 4,
+                "y": 1
+              },
+              {
+                "kind": "segment",
+                "id": "AB",
+                "points": [
+                  "A",
+                  "B"
+                ]
+              },
+              {
+                "kind": "segment",
+                "id": "BE",
+                "points": [
+                  "B",
+                  "E"
+                ]
+              },
+              {
+                "kind": "segment",
+                "id": "AC",
+                "points": [
+                  "A",
+                  "C"
+                ]
+              },
+              {
+                "kind": "segment",
+                "id": "CE",
+                "points": [
+                  "C",
+                  "E"
+                ]
+              }
+            ]
+          },
+          "caption": "Network structure; weights are listed above.",
+          "cue": "Find routes",
+          "takeaway": "Write each route, then add its edge weights.",
+          "question_id": "q1",
+          "blocks": [
+            {
+              "title": "Find two routes",
+              "text": "Find two routes from A to E, then add the edge weights on each."
+            }
+          ]
+        },
+        {
+          "layout": "methods",
+          "purpose": "answer",
+          "title": "Answer: shortest is 4",
+          "lead": "Work out both routes, compare, and check for missing edges.",
+          "cue": "Check",
+          "takeaway": "Choose A→B→E; length 4.",
+          "answer_to": "q1",
+          "blocks": [
+            {
+              "title": "Two routes",
+              "math": "<math display=\"block\"><mi>A</mi><mo>→</mo><mi>B</mi><mo>→</mo><mi>E</mi><mo>:</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>4</mn><mo>,</mo><mi>A</mi><mo>→</mo><mi>C</mi><mo>→</mo><mi>E</mi><mo>:</mo><mn>3</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>7</mn></math>"
+            },
+            {
+              "title": "Common error",
+              "text": "Missing an edge. Write every edge weight before adding."
+            }
+          ]
+        },
+        {
+          "layout": "summary",
+          "purpose": "recap",
+          "title": "Shortest-path checklist",
+          "lead": "List routes, add edge weights, then compare.",
+          "cue": "Key point",
+          "takeaway": "List → add → compare.",
+          "blocks": [
+            {
+              "title": "Connectivity",
+              "text": "Compare only when a route exists."
+            },
+            {
+              "title": "Nonnegative weights",
+              "text": "A detour cannot shorten an existing route; do not compare by edge count alone."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

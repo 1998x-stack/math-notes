@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M04-01",
+  "fingerprint": "4aeab702d55f44f5da00367404a9ae5e5c6639f65243b33acc11f5bbe16146fb",
+  "call_id": "be3c444570de4072939383938782fc76",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e172d18fd1ba55bcd3aac8d77c0bb8a04836fb386458b4ad9d84b5d1be0c05a6",
+  "image_sha256": [],
+  "usage": {
+    "input": 51288,
+    "output": 7203,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 6625,
+    "totalTokens": 58491
+  },
+  "outcome": "completed",
+  "output_sha256": "42deed34aa2f63b6bbaebd6a6241172867dd426cbbb4d3fd715dde594adb0520",
+  "completed_at": "2026-12-04T14:44:13.011705+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title “Fractions: equal parts” omits the equivalence half of the Chinese title “分数：等分与等价” and of the stated goal. Use a title such as “Fractions: equal parts and equivalence” so both editions announce the same topic."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English card weakens and partly omits the Chinese definition: “4 parts; 4 equal; take 3; 3 used.” is ungrammatical and does not explicitly map denominator 4 / numerator 3, while “fractions match” is not equivalent to “equivalent fractions lie at the same point on the number line.” Rewrite explicitly as “Denominator 4: split the whole into 4 equal parts; numerator 3: take 3 of them” and “Equivalent fractions name the same point on the number line.”"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "“只改一边，分数就变了” / “Change only one side: value changes” is overgeneralized. Counterexample: 0/2 = 0/4, so changing only the denominator does not always change the value when the numerator is 0. Qualify the self-check by restricting to a nonzero numerator or nontrivial change."
+      }
+    ],
+    "evidence": [
+      "Page 2 zh-CN: 3/4 correctly means 4 equal parts with 3 taken; denominator 4 and numerator 3 are correctly identified.",
+      "Page 3 both languages: 1/2 = (1×3)/(2×3) = 3/6; multiplication is by nonzero 3 and the equality is correct.",
+      "Page 4 both languages: 2/3 = ?/9; since 3×3=9, ?=2×3=6, so the intended answer is 6/9. The practice card shows ? and does not leak 6.",
+      "Page 5 both languages: 2/3 = (2×3)/(3×3) = 6/9; the answer is correct and answer_to matches question_id oly-m04-01-q1.",
+      "Page 6: a/b = ak/bk for b≠0 and k≠0 is valid, but the self-check statement has the 0/b counterexample noted above.",
+      "No figure, figure_spec, or figure_scene inputs are present, so there is no diagram geometry to verify. Source scope is a planned editorial olympiad outline, and the deck does not claim a real exam problem."
+    ]
+  }
+}

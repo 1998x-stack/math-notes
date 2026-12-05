@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-032",
+  "fingerprint": "1c3bc994c25680f5dea39e7f2e525bae9e61e5c8caa9e59f3ad37ec8fcef22db",
+  "call_id": "2bc010a286be4c07b11f8b42fff82e08",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "feaf93ca2a5cace6d68b86b50a3dc9c466d189f3e1994af66c12b6748fa643d5",
+  "image_sha256": [],
+  "usage": {
+    "input": 50117,
+    "output": 24750,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23730,
+    "totalTokens": 74867
+  },
+  "outcome": "completed",
+  "output_sha256": "86cdab2e25712260dae77521834c63f3252d086f8673be6109782b080504b77b",
+  "completed_at": "2026-12-04T17:07:29.073781+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level scope mismatch: the zh-CN cover title says '条形统计图与统计表互换' (bidirectional exchange), but the deck and the en title only teach table→bar chart. Either retitle zh-CN to '从统计表到条形图' or add a bar→table conversion card; keep both language titles aligned."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English category labels are not equivalent to the Chinese: 篮球 is translated as generic 'ball' (repeated on page 4 as 'ball 3'), and 踢毽 is rendered as the object 'shuttlecock' rather than the activity. Use 'basketball' and a parallel activity label such as 'shuttlecock kicking'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English terminology is mathematically imprecise/inconsistent: the formula says '1 grid unit = 1 person', but prose and answers use 'tick' ('each tick', '8 ticks', '6 ticks'), including the deck goal. A tick is a mark, not the interval; use 'grid unit/interval' consistently, e.g. 'a bar for 6 people is 6 grid intervals high, reaching the 6 mark'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The English sentence 'do not compare charts with different groups or units' is stronger than the Chinese '不直接比' and the source's '不宜直接比较'. Change to 'do not compare such charts directly' or 'avoid direct comparison'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The worked example is text-only: it lists heights 8/5/3 but does not display a bar chart, vertical axis, zero baseline, or labels. Add a simple 0–8 axis with 1 person per grid unit and bars labelled 8, 5, 3 so the table→chart correspondence is visible."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The practice uses 1 person per grid, so the expected answers 6/4/2 are identical to the raw counts and a student can ignore the scale. Use a non-unit scale (e.g. 1 grid unit = 2 people; 6/4/2 people → 3/2/1 grid units) or add a second scale so the task actually tests reading the scale."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The practice omits the zero-baseline condition; the answer 6/4/2 assumes the axis starts at 0 as in the page-4 example. Add '纵轴从0开始' / 'the vertical axis starts at 0' to the practice or answer."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The feedback's 'do not compare height without the scale' is not matched to the practice, which asks for drawing heights, and on a single chart with a common scale comparing heights is valid for ordering. Replace with a matched error, e.g. confusing raw counts with grid intervals or forgetting the zero baseline."
+      }
+    ],
+    "evidence": [
+      "Independent re-solve: page 4 with 1 grid unit = 1 person and baseline 0 gives 8, 5, 3 grid units for 8, 5, 3 people; page 6 gives 6, 4, 2 for the practice, consistent with the stated 1:1 scale and zero baseline.",
+      "Both languages preserve the same counts and page order; the answer for question_id 'bar-scale-1' appears only on page 6 via answer_to 'bar-scale-1', so there is no answer leakage on page 5.",
+      "Page 2: zh-CN 篮球 has count 3; en 'ball' has count 3. The numeric count is preserved, but the category label is not semantically equivalent.",
+      "Page 3: zh-CN '不直接比' means avoid direct comparison; en 'do not compare' is an overgeneralization.",
+      "Page 3 formula and prose: 'grid unit' and 'tick' are used as if interchangeable; they are not the same mathematical object.",
+      "Page 5: with 1 grid unit = 1 person, the answers 6/4/2 equal the raw counts, so the scale is redundant; a non-1:1 scale is needed to assess the stated goal.",
+      "Page 4 contains no figure/axis object, so the claimed drawing step is only described in prose.",
+      "No human or external verification is claimed; this is an independent desk re-solve and source/translation check."
+    ]
+  }
+}

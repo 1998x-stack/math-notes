@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M09-06",
+  "fingerprint": "9f82a11810d340b5d37aa13795bdda94e96cbb12ab87f8c402e103e7f045520c",
+  "call_id": "ba980248ea0c4b499003d0932fd79265",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "1206ce8fe2cd3302cd035efa7cb0956e2e68f5fdc8bd9abb8a9929a0fce6241c",
+  "image_sha256": [],
+  "usage": {
+    "input": 51112,
+    "output": 12177,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11625,
+    "totalTokens": 63289
+  },
+  "outcome": "completed",
+  "output_sha256": "1dde1f31efdd3c7b38313548900fd2bb2bdf3ea6c633ef768ebf59868fbea4eb",
+  "completed_at": "2026-12-04T15:37:46.124421+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P0",
+        "message": "Deck-level mathematical condition is missing: n is not defined as an integer number of small cubes per edge and n≥2 is not stated. The classification into exactly 0–3 painted faces and the formulas fail at n=1; a single painted cube has 6 painted faces, while the formulas would give a 3-face count of 8 and a 2-face count of −12. Add “n is an integer, n≥2” to the cover/goal and to Card 2."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The English title “2 faces: along each edge” drops the Chinese title’s key method “去掉两端” (remove both ends). The lead does state n−2, but the title/cue should preserve the Chinese teaching point, e.g. “2 faces: remove both ends of each edge”."
+      },
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "The answer page gives the correct result and a verification, but no typical error/remediation as required for student-feed feedback. Add a concrete common-error correction, e.g. do not count border cubes as 1-face cubes; those are edge/corner cubes."
+      }
+    ],
+    "evidence": [
+      "zh/en Card 6: n=3 gives n−2=1; counts are 3-face=8, 2-face=12, 1-face=6, 0-face=1; sum 8+12+6+1=27=3^3.",
+      "zh/en Cards 7–8: n=4 practice asks only 1-face cubes; 6(4−2)^2=6·4=24; each face has 2×2=4 interior cubes, and 6 faces give 24. question_id matches answer_to, and page 7 does not leak the answer.",
+      "n=2 check: formulas give 8, 12·0=0, 6·0^2=0, 0^3=0; all 8 cubes are corner cubes with 3 painted faces, so the counts are consistent.",
+      "Both languages use the same 8-page sequence, formulas, question/answer IDs, and the same n=3 and n=4 computations; translations otherwise preserve the mathematics.",
+      "No exam provenance is claimed; the deck’s scope is consistent with an editorial primary-olympiad outline."
+    ]
+  }
+}

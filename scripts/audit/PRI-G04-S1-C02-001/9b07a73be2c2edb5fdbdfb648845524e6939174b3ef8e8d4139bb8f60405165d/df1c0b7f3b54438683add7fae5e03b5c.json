@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C02-001",
+  "fingerprint": "9b07a73be2c2edb5fdbdfb648845524e6939174b3ef8e8d4139bb8f60405165d",
+  "call_id": "df1c0b7f3b54438683add7fae5e03b5c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "61f12168ef7552167d720a33a24868685cd2e636cbc7645d5125f7637e693bda",
+  "image_sha256": [],
+  "usage": {
+    "input": 51225,
+    "output": 22965,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 22346,
+    "totalTokens": 74190
+  },
+  "outcome": "completed",
+  "output_sha256": "e5e4904ac1c3463cb87d1f67e7e2ae76aaabbc3c8a2e840a25fafba06eaf8b27",
+  "completed_at": "2026-12-04T11:39:33.579481+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Both decks never assemble a consolidated 数位顺序表/place-value chart; all place-value content is split across text-only concept cards, and zh page 5 claims '亿级数位表补齐了'. Add a summary table showing 亿级/万级/个级 with all places and counting units, or revise the claim."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English cover title 'Place-value chart' omits 'counting units' from the Chinese title '计数单位与数位顺序表' and source title_en 'Place-value units and chart'. Use a title such as 'Counting units and place-value chart'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English title 'Level 2: ten-thousands range' misrepresents 万级 as a numeric range; 万级 is the four-place group from ten-thousands through ten-millions. Use 'Group 2: ten-thousands to ten-millions' or 'Ten-thousands period'."
+      },
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "English practice says 'state the digits in the ... group', while the Chinese says '写出...上的数' and the expected answer is the four-digit number 5060/7300. Use 'state the number in the ... group' to avoid prompting individual digits 5,0,6,0."
+      }
+    ],
+    "evidence": [
+      "Page 2-5 zh/en mappings checked: 个/十/百/千 = ones/tens/hundreds/thousands; 万/十万/百万/千万 = ten-thousands/hundred-thousands/millions/ten-millions; 亿/十亿 = hundred-millions/billions; 百亿/千亿 = ten-billions/hundred-billions.",
+      "Page 6: 10 ones = 1 ten, 10 tens = 1 hundred, 10 hundreds = 1 thousand; base-ten rate is correct.",
+      "Page 7: 123456789 groups as 1|2345|6789; highest place is 亿位/hundred-millions place; correct.",
+      "Pages 8-9: 50607300 groups as 5060|7300; 万级=5060, 个级=7300; highest group is 万级, highest place is 千万位/ten-millions place; correct.",
+      "Pages 8-9: practice q1 is followed immediately by answer_to q1; no answer leakage on the practice page.",
+      "Deck-level: no false exam-board provenance; content scope matches grade 4 term 1 chapter 2 and the source formulas."
+    ]
+  }
+}

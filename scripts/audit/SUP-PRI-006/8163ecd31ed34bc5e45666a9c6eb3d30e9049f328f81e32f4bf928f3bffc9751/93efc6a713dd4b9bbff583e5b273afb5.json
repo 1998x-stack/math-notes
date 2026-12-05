@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-006",
+  "fingerprint": "8163ecd31ed34bc5e45666a9c6eb3d30e9049f328f81e32f4bf928f3bffc9751",
+  "call_id": "93efc6a713dd4b9bbff583e5b273afb5",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "63d3d923d089b30ebbbb519b6aed9507fe8012f1e061d43e2f64ea61da40a351",
+  "image_sha256": [],
+  "usage": {
+    "input": 50508,
+    "output": 18692,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18075,
+    "totalTokens": 69200
+  },
+  "outcome": "completed",
+  "output_sha256": "ccbb3d0f79a3fc891124ba5efacbecc370f9a9c1dea854ce44804567060f3033",
+  "completed_at": "2026-12-04T16:41:54.420331+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The cover takeaway in both languages is incomplete: '先拆十，再和个位相加' / 'Break ten first, then add the ones' omits the required subtraction from 10. For 13−8 the method is 13=10+3, 10−8=2, then 2+3=5; the cover should state the subtract-from-10 step, e.g. '先拆十，用10减减数，再加个位' / 'Break ten, subtract the subtrahend from 10, then add the ones'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover title 'Subtraction within 20' is broader than the Chinese '20以内退位减法' and the English deck title 'Borrowing within 20'; it does not state the regrouping/borrowing condition. Change it to 'Subtraction with regrouping within 20' or 'Borrowing within 20'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The English takeaway 'difference + subtrahend = minuend' uses 'subtrahend' and 'minuend', which are not introduced and are not usual primary-level English terms, so it is not pedagogically equivalent to the Chinese primary terms. Replace with 'difference + number subtracted = starting number' or similar."
+      }
+    ],
+    "evidence": [
+      "Page 2, zh-CN and en: 13=10+3, 10−8=2, 2+3=5; formula 13−8=5 and both block sequences agree.",
+      "Page 3, zh-CN and en: 5+8=13, so 13−8=5; the inverse-addition statement is correct.",
+      "Page 4, zh-CN and en: 15=10+5, 10−7=3, 3+5=8; check 8+7=15, so 15−7=8; correct.",
+      "Page 5, zh-CN and en: 14−6 requires 14=10+4, 10−6=4, 4+4=8; the practice page withholds the final 8 and uses question_id q1.",
+      "Page 6, zh-CN and en: 8+6=14, so 14−6=8; answer_to q1 matches the practice page.",
+      "No figure, figure_spec, or figure_scene fields are present, so there are no diagram geometry or label checks to perform.",
+      "The topic source is marked editorial_syllabus_extension with grade null and planned status; the deck does not claim a specific grade or exam provenance."
+    ]
+  }
+}

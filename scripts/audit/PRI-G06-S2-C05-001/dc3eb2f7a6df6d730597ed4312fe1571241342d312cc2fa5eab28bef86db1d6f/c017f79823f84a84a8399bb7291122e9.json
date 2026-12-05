@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G06-S2-C05-001",
+  "fingerprint": "dc3eb2f7a6df6d730597ed4312fe1571241342d312cc2fa5eab28bef86db1d6f",
+  "call_id": "c017f79823f84a84a8399bb7291122e9",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "07bd4dcd593c0c8e044483c208d8825bc56cdd52606d730750fcefc68ebb3d23",
+  "image_sha256": [],
+  "usage": {
+    "input": 50443,
+    "output": 21015,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20102,
+    "totalTokens": 71458
+  },
+  "outcome": "completed",
+  "output_sha256": "98101bcfe428f5dd416934c520f5748f91bb570a027c2f484011833b36dc2968",
+  "completed_at": "2026-12-04T14:18:11.211374+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "Both languages: the takeaway states 'n+1个物体放进n个抽屉，至少有一个抽屉放2个' / 'With n+1 objects in n drawers, one drawer has 2', which asserts exactly 2. This is false: 4 apples in 3 drawers can be distributed 4,0,0, with no drawer containing exactly 2. Correct to 'some drawer has at least 2' / '至少有一个抽屉至少放2个'."
+      },
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "Both languages: the conclusion '所以至少有一个抽屉放3个' / 'So at least one drawer holds 3' asserts exactly 3. For 7 apples in 3 drawers, distribution 7,0,0 has no drawer with exactly 3. Correct to 'some drawer has at least 3' / '至少有一个抽屉至少放3个'."
+      },
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "Both languages: the answer/takeaway '至少有一个抽屉放3个' / 'At least one drawer holds 3' asserts exactly 3. For 8 apples in 3 drawers, distribution 8,0,0 has no drawer with exactly 3. Correct to 'some drawer has at least 3' / '至少有一个抽屉至少放3个'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both languages: the lead '尽量少放' / 'as light as possible' is ambiguous and the English is a mistranslation ('light' refers to weight). It should express distributing as evenly as possible / keeping the largest number as small as possible, e.g. '尽量平均放' / 'keeping the numbers as even as possible'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The general theorem uses ceil(m/n) and therefore assumes n is a positive integer (and m a nonnegative integer); the deck does not state this domain condition. Add 'n是正整数' / 'n is a positive integer' to avoid division by zero and clarify the scope."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English practice question 'At least how many must one drawer hold?' is ambiguous: it can be read as a particular drawer (which could hold 0) rather than 'some drawer'. Use 'What is the least number that some drawer must contain?' or 'At least how many apples must be in one drawer?'"
+      }
+    ],
+    "evidence": [
+      "Page 2: 4 apples in 3 drawers; ceil(4/3)=2, so the guaranteed statement is 'some drawer has at least 2'. The deck's 'one drawer has 2' fails for the distribution 4,0,0.",
+      "Page 4: 7 apples in 3 drawers; ceil(7/3)=3, so the guaranteed statement is 'some drawer has at least 3'. The deck's 'holds 3' fails for 7,0,0.",
+      "Page 6: 8 apples in 3 drawers; ceil(8/3)=3, so the answer 3 is correct only as a guaranteed lower bound; the deck's 'holds 3' fails for 8,0,0.",
+      "Page 3: the formula ceil(m/n) is undefined at n=0; the deck omits the positive-integer condition on n.",
+      "Page 2 English: 'as light as possible' describes weight, not count, and is not equivalent to the Chinese intent of distributing evenly.",
+      "Page 5 English: 'must one drawer hold' does not clearly express the existential guarantee 'some drawer must contain'."
+    ]
+  }
+}

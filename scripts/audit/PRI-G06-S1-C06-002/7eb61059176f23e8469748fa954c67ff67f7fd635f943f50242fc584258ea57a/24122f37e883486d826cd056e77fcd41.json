@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G06-S1-C06-002",
+  "fingerprint": "7eb61059176f23e8469748fa954c67ff67f7fd635f943f50242fc584258ea57a",
+  "call_id": "24122f37e883486d826cd056e77fcd41",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "2e5d196afffbf62c67749f15cdeed73f6765750825427729c7ae213bc10ea301",
+  "image_sha256": [],
+  "usage": {
+    "input": 50776,
+    "output": 16566,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16104,
+    "totalTokens": 67342
+  },
+  "outcome": "completed",
+  "output_sha256": "4564bb096597329e4286ab676bb8c1ccdb6b760ad742cd0e1854f5dd3a2bcbea",
+  "completed_at": "2026-12-04T13:55:57.370265+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English card 3 incompletely translates the Chinese method description: 'addition/subtraction: add or subtract.' The Chinese reads '加减：两式相加或相减，消去一个未知数.' Correction: 'addition/subtraction: add or subtract the two equations to eliminate one unknown.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The student-feed feedback page gives the answer, substitution reason and check, but omits a typical error and its correction. Add a concrete slip, e.g. when substituting x=7−y into x−y=3, keep both y terms: (7−y)−y=3, not 7−y=3, then solve 7−2y=3."
+      }
+    ],
+    "evidence": [
+      "Page 4 zh-CN/en system x+y=5, x−y=1: adding gives (x+y)+(x−y)=6, so 2x=6, x=3; back-substitution gives y=2; checks 3+2=5 and 3−2=1. Correct in both languages.",
+      "Page 5/6 zh-CN/en system x+y=7, x−y=3: expressing x=7−y and substituting into x−y=3 gives (7−y)−y=3, so 7−2y=3, y=2, x=5; checks 5+2=7 and 5−2=3. Correct in both languages.",
+      "Definitions are otherwise mathematically consistent: two unknowns, unknown terms of degree 1, two linear equations, and a solution satisfying both equations.",
+      "Translation comparison found the English page 3 addition/subtraction sentence omits both the object ('the two equations') and the elimination purpose present in the Chinese source.",
+      "Page 6 feedback has answer, reason and check, but no typical error or remedy, which is required for student-feed feedback in the Skill guidance."
+    ]
+  }
+}

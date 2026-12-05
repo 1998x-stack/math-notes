@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G06-S1-C01-002",
+  "fingerprint": "4d421883728ae7ca5955c08a95aada74760b776d417bae9dad1d44f7474fe18f",
+  "call_id": "4519e212895f4d70adaa0528d8f7015e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "122a1638b9e47cc84f209f126ea6a818894907c0ea8dae9725b21aeb0ebe0ed9",
+  "image_sha256": [],
+  "usage": {
+    "input": 50586,
+    "output": 15270,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14670,
+    "totalTokens": 65856
+  },
+  "outcome": "completed",
+  "output_sha256": "7e8d65487edf4bef5ab82a45e0bed124c3855ac833d2ea03bb11eb4ffdbd6f93",
+  "completed_at": "2026-12-04T13:30:18.228781+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example is called 'short division' and the Chinese takeaway refers to 'left-side divisors', but only linear repeated-division equations are shown; no short-division bracket/column is modeled. Add the actual short-division layout (divisor column, dividend, quotient) or rewrite the goal/takeaway as repeated division so the notation matches the text."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The Chinese takeaway '分解结果中的素因数相同' is incomplete (same as what?) and the English 'The prime factors in the result are the same' is equally unclear. Rewrite to state the check explicitly, e.g. 'The divisors in the short division are the prime factors; write repeated factors as powers, usually from smallest to largest.'"
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The English deck goal omits 'independently' from the Chinese goal '能独立用短除法...'. Add 'Independently' (e.g. 'Independently use short division...') to preserve the observable independent-practice objective."
+      }
+    ],
+    "evidence": [
+      "Page 2: 2, 3, 5, 7 and 11 each have exactly two positive factors; 1 has only one positive factor, so '1 is not prime' is correct; 24 has factors beyond 1 and 24, so it is composite.",
+      "Page 3: 24÷2=12, 12÷2=6, 6÷2=3, 3÷3=1; product 2×2×2×3=24=2^3×3; all divisors 2,2,2,3 are prime.",
+      "Page 4: The practice asks for 36 in exponent form and does not display the answer; the hint only says to start with the smallest prime 2, so there is no answer leakage.",
+      "Page 5: 36÷2=18, 18÷2=9, 9÷3=3, 3÷3=1; product 2×2×3×3=36=2^2×3^2; the multiplication check is correct.",
+      "Both languages use the same card order 1–5, same formulas and numbers, and matching question_id 'pf-36' / answer_to 'pf-36'; no figures are used.",
+      "Issue evidence: page 3's 'short division' label and Chinese '左边除数' refer to a layout not shown; page 5's '素因数相同' lacks a comparison; the English goal omits 'independently' present in the Chinese goal."
+    ]
+  }
+}

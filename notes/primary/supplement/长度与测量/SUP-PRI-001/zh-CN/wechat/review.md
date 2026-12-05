@@ -1,0 +1,62 @@
+# Automated bilingual bundle review (human approval NOT_RUN)
+
+Topic: SUP-PRI-001
+
+Edition: wechat-zh-cn
+
+Fingerprint: 103304da675fa210f66ee997d287834b6f71ad9fc6fe19e2d412ad4ddc5bb20e
+
+Bilingual bundle hash: 98bcfb207570bc5e8369c99f54a088dfdc91bb92cd9d88d571d70144c7af4a00
+
+## Independent math agent (both languages)
+
+{
+  "verdict": "pass",
+  "checked_languages": [
+    "zh-CN",
+    "en"
+  ],
+  "checked_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "issues": [],
+  "evidence": [
+    "Pages 1-6 checked in both zh-CN and en; both decks contain the same six-page teaching plan and the same quantities, units, operations, and answers.",
+    "Page 2: 1 m=100 cm, 1 km=1000 m, 1 dm=10 cm, and 1 cm=10 mm are all correct; the relations connect mm, cm, dm, m, and km consistently.",
+    "Page 3: figure_spec ruler start=3 cm and length=7 cm implies the right endpoint is 3+7=10 cm; the stated formula 10 cm−3 cm=7 cm matches the figure and caption in both languages.",
+    "Page 4: 30 mm=3 cm is correct for the eraser example; a 400 m track and km for road lengths are appropriate unit choices, not false numerical claims.",
+    "Page 5: for the pencil, 18 cm is reasonable; 18 mm=1.8 cm is too short and 18 m is too long; for conversion, 2 m=2×100 cm=200 cm. The practice page does not state the answers, and q1 is paired with answer_to q1 on page 6.",
+    "Page 6: the answers 18 cm and 200 cm match independent solutions, and the reasons correctly use 1 m=100 cm; both language versions agree.",
+    "Translation check: each zh-CN/en page pair preserves the same mathematical objects, units, operations, answers, and pedagogical purpose; no mathematical divergence found.",
+    "Source-scope check: the deck is consistent with an editorial primary supplement, grade=null; it does not claim an exact grade, official curriculum coverage, or external verification."
+  ]
+}
+
+## Visual review (this edition)
+
+{
+  "verdict": "pending",
+  "issues": [],
+  "evidence": [
+    "NOT_RUN: visual review explicitly skipped for production"
+  ]
+}
+
+## Cross-edition comparison (first edition reviewer)
+
+{
+  "verdict": "pending",
+  "issues": [],
+  "evidence": [
+    "NOT_RUN: visual review explicitly skipped for production"
+  ]
+}
+
+## Limits
+
+Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.

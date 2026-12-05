@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M11-07",
+  "fingerprint": "8ba157c8a9f5036d6fc13814f98f61c4cd178e6ebdc6710392df95b584cea413",
+  "call_id": "0941c6e043d0448796544f223523919a",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a13f3ce70fb12fa829f441fb3a8027cb5b10d810bf3ea42f1f2897d391757bff",
+  "image_sha256": [],
+  "usage": {
+    "input": 50603,
+    "output": 13431,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13057,
+    "totalTokens": 64034
+  },
+  "outcome": "completed",
+  "output_sha256": "09d689115123c67b5dd6bb386a689d83a8ada4cfaa0b18b1059d38df98b55f32",
+  "completed_at": "2026-12-04T15:59:53.682984+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The practice uses 7 coins, which is odd exactly like the 5-coin worked example. Both are odd-to-even parity mismatches, so the exercise repeats the same strategy and result instead of testing a meaningful variation. Replace it with a contrasting case such as 6 heads to 0 heads (even-to-even), where a construction is needed: flip (1,2), (3,4), (5,6). Update the following answer/feedback to distinguish 'parity allows, and here is a sequence' from 'parity forbids'."
+      }
+    ],
+    "evidence": [
+      "Page 3: flipping two distinct coins changes the number H of heads by -2, 0, or +2. H0=5 is odd and Htarget=0 is even, so the parity invariant correctly proves the target is unreachable.",
+      "Page 5: H0=7 is odd and Htarget=0 is even; the same parity invariant correctly proves 'cannot' in both zh-CN and en.",
+      "Page 4: 7 is odd, the same parity class as the worked example's 5; the exercise reproduces the same odd-to-even impossibility rather than contrasting a permitted vs forbidden target.",
+      "Page 6: the statement 'same invariant = maybe; different = impossible' is mathematically correct as a necessary-condition statement, but the deck's only practice does not exercise the 'maybe' side.",
+      "No figures are used, so there is no figure-label or figure-answer-leakage issue; the translation is mathematically equivalent throughout the six pages."
+    ]
+  }
+}

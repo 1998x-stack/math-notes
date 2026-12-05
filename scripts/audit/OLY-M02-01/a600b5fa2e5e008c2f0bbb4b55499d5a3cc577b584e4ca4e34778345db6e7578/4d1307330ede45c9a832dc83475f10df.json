@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M02-01",
+  "fingerprint": "a600b5fa2e5e008c2f0bbb4b55499d5a3cc577b584e4ca4e34778345db6e7578",
+  "call_id": "4d1307330ede45c9a832dc83475f10df",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b8bc89359412d1024694c260487e20746a3fab32bd563e728ca698298cc372f8",
+  "image_sha256": [],
+  "usage": {
+    "input": 50440,
+    "output": 10486,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10106,
+    "totalTokens": 60926
+  },
+  "outcome": "completed",
+  "output_sha256": "02641c24e13fa9c94ce6d7428ac227fd1b7889a662036e4f30a9fa9f67e69ed7",
+  "completed_at": "2026-12-04T14:29:59.455525+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The English practice requirement says 'then decide the sum,' which is ambiguous and can be read as 'compute 25+38=63,' conflicting with the lead asking for parity and with the takeaway 'Do not rush to add.' Change it to 'then decide the parity of the sum' and make the Chinese block explicit as '再判断和的奇偶性' so both languages state the same task."
+      }
+    ],
+    "evidence": [
+      "Page 2: n=2k with integer k is exactly even; n=2k+1 is exactly odd; the remainder-0/remainder-1 definition is consistent for integers.",
+      "Page 3: checked the stated rules: same parity gives an even sum/difference; one odd and one even gives an odd sum/difference; an even integer factor makes the product even; odd×odd is odd.",
+      "Page 4: 7 is odd and 8 is even, so 7×8 is even; 7×8=56 is correct.",
+      "Page 5: 25 is odd and 38 is even; 25+38=63, which is odd. The intended parity answer is correct, but the English requirement wording is ambiguous.",
+      "Page 6: 63 is odd and the stated reason odd+even=odd is valid; question_id 'parity-sum-25-38' matches answer_to.",
+      "Pages 1–4 and 6 preserve the same mathematical claims across Chinese and English; no exam-board or unverified source provenance is claimed, and the difficulty stays within the planned primary Olympiad parity scope."
+    ]
+  }
+}

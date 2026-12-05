@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M05-05",
+  "fingerprint": "d4db8f44fdacea12700d45810d8daee4a0405982bf0ed1f6b6ea6da51b37907c",
+  "call_id": "53096220cf334f0a974272cabcf7dd23",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3fd4eb9ea044c0c629b9318127f792f80d431f65b5c0f6ad7ecf1f5bc4b8e715",
+  "image_sha256": [],
+  "usage": {
+    "input": 51157,
+    "output": 14309,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13597,
+    "totalTokens": 65466
+  },
+  "outcome": "completed",
+  "output_sha256": "9e4393d0e35e0a636d4a16e75d67d44ff0e086f356b6d1892e30cbe4cb62b6cc",
+  "completed_at": "2026-12-04T14:58:57.357198+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The deck is labelled for Grades 3-6, but pages 3-5 introduce variables n and T and solve linear equations. For lower primary this exceeds the intended stage and bypasses concrete/arithmetic reasoning. Add a bar-model or arithmetic gap explanation before the algebra, or restrict the audience to upper primary."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English concept card is not self-contained: '5 each leaves 12; 7 each is 4 short' omits the pencils present in the Chinese '5支/7支'. 'total unchanged' also does not clearly mean 'the total number of pencils is unchanged'. Add the shared object and clarify the invariant."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The English summary is not an equivalent rendering: 'Share gap' is nonstandard for '每份差', 'different share' is ambiguous for '每份数不同', and 'The Gap Method' drops the '三句话' mnemonic. Use 'gap per person', 'different amount per person', and optionally 'The Gap Method in Three Steps'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The summary rule 'both surplus or both shortage: subtract' / '同多同少相减' does not state that the smaller gap must be subtracted from the larger. Add this condition to prevent a reversed or negative total gap."
+      }
+    ],
+    "evidence": [
+      "Page 3 (zh-CN and en): T=5n+12=7n-4 gives 2n=16, n=8; T=5×8+12=52 and 7×8-4=52. Total gap 12+4=16, per-person gap 7-5=2, 16÷2=8. Both languages use the same correct equation and result.",
+      "Page 4 practice (zh-CN and en): T=3n+8=5n-6 gives 2n=14, n=7; T=3×7+8=29 and 5×7-6=29. Total gap 8+6=14, per-person gap 5-3=2, 14÷2=7. No answer is shown on the practice page; question_id and answer_to pairing is correct.",
+      "Page 5 answer (zh-CN and en): n=(8+6)/(5-3)=7; checks 3×7+8=29 and 5×7-6=29. Correct and immediately follows the practice.",
+      "Page 2 signed-remainder check: s1=+12, s2=-4, a=5, b=7 gives (s2-s1)/(a-b)=(-16)/(-2)=8, consistent with the displayed 12+4=16 total gap.",
+      "No figures are present in either deck, so no SVG geometry, endpoint, or label checks apply. All six pages were inspected in both languages for sequence, variables, units, and translation equivalence.",
+      "The mathematics is correct; the defects are primary-stage and English clarity/equivalence issues, so the verdict is needs_fix rather than blocked."
+    ]
+  }
+}

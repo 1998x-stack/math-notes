@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M02-04",
+  "fingerprint": "371c5e8adb99ef14eab1cdfb29a1776dbe79474cc1e612197a63fdcf8f124c27",
+  "call_id": "f40ffe0289c6483387cc8d20549187d0",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b9e370be74d1fb4aaf22e859d7a36d3c751df0968daa5edd747315bae800f875",
+  "image_sha256": [],
+  "usage": {
+    "input": 50916,
+    "output": 21793,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21095,
+    "totalTokens": 72709
+  },
+  "outcome": "completed",
+  "output_sha256": "b70e28ca3ff5e14d2e9b6ec0fa53bb784ebc9bb6c38005329eb1cfaf6ae9dbab",
+  "completed_at": "2026-12-04T14:34:44.887884+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English title 'Split first, then multiply' is not equivalent to Chinese '先拆，再写成乘积' ('split first, then write as a product'). It changes the instructional step to multiplication, which belongs to the check, not the factorization step. Correct to 'Split first, then write the product' or 'Split, then write as a product.'"
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English cue 'Take away' is ambiguous in a math context (it commonly means subtraction) and is not equivalent to Chinese '带走一句' (take away one sentence/key point). Correct to 'Takeaway' or 'Key point.'"
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level domain gap: the goal and lead state integers greater than 1, but the lesson only says 'every composite' and only demonstrates composites. It never states the prime case, e.g. 7 is already its own prime factorization (7=7). Add one sentence covering primes or narrow the stated goal to composite numbers."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example uses a linear equation chain, not a factor tree or short-division layout. The lesson says to use a factor tree or short division, and the topic description requests one of those representations, but neither is actually shown. Add a simple factor tree for 60 (60 -> 2×30 -> 2×2×15 -> 2×2×3×5) or a short-division layout."
+      }
+    ],
+    "evidence": [
+      "Page 3: 60=2×30=2×2×15=2×2×3×5; 2×2×3×5=60; 2, 3, and 5 are prime.",
+      "Page 4: 36=4×9=2²×3²=36; the alternative 36=6×6=2×3×2×3=2²×3² is also correct.",
+      "Page 5/6: practice 84 has question_id q1 and answer_to q1; 84=2×42=2×2×21=2×2×3×7 and 2×2×3×7=84; 2, 3, and 7 are prime.",
+      "All 7 pages checked in zh-CN and en; page 2 English title and page 7 cue were compared with the Chinese and are not equivalent.",
+      "Source scope checked: topic is a planned primary olympiad extension; the deck labels it as extension and does not claim official curriculum or exam provenance.",
+      "No answer leakage found on page 5; the answer is on page 6 and the factorization is mathematically correct."
+    ]
+  }
+}

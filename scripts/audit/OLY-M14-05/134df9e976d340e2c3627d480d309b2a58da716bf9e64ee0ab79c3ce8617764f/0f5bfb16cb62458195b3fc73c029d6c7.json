@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M14-05",
+  "fingerprint": "134df9e976d340e2c3627d480d309b2a58da716bf9e64ee0ab79c3ce8617764f",
+  "call_id": "0f5bfb16cb62458195b3fc73c029d6c7",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "ce23c89b29426ccedc682769dd2108c5df5cd024d97fae96908a47477cfa4f85",
+  "image_sha256": [],
+  "usage": {
+    "input": 50765,
+    "output": 14001,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13516,
+    "totalTokens": 64766
+  },
+  "outcome": "completed",
+  "output_sha256": "0fed1e5b0d72c79f9c455cdeee5f12d14ad189b5b8de9e689c86b33cedea6230",
+  "completed_at": "2026-12-04T16:23:27.245677+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The lead says '有限项不唯一' / 'finite terms are not unique'. This can be read as the given terms themselves not being distinct; it should say finite terms do not determine a unique continuation (有限项不能唯一确定后续) in both languages."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Page 4 asks for two different next terms, but the answer title/formula on page 5 says '14 或 16' / '14 or 16'. Replace with '14 和 16' / '14 and 16' (or otherwise list both explicitly) so the answer matches the two-answer task."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The method card lists only differences, ratios and alternation, omitting grouping, although the topic description names 差、比、交替和分组 as candidate angles. Add a grouping candidate or explicitly state that this deck is a focused subset."
+      }
+    ],
+    "evidence": [
+      "Page 2: 1,2,4 has differences +1,+2; a +3 next difference gives 7, while doubling gives 8. Both rules explain the given terms, so the non-uniqueness claim is mathematically valid.",
+      "Page 3: 2,5,6,9,10 has differences +3,+1,+3,+1; continuing the alternating pattern with +3 gives 10+3=13. Both language versions state the same rule and result.",
+      "Page 5: 2,4,8 has differences +2,+4; choosing next difference +6 gives 8+6=14. Doubling gives 8×2=16. Both answers are valid, but the page's 'or' wording conflicts with the page 4 instruction asking for two next terms.",
+      "Pages 4–5: The practice/answer linkage q1 is correctly adjacent and no answer is shown on the practice page.",
+      "Pages 1–6: Chinese and English card order, examples, rules and arithmetic match card by card; the identified issues are precision and scope, not contradictory mathematics."
+    ]
+  }
+}

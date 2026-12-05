@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S2-C06-001",
+  "fingerprint": "41050ed3a2d6b0c6819c73848dad9f87b984f2e39f7ddc1332014e1ad98f7cbd",
+  "call_id": "8af5e1da9e894757ae2b31198dd4826f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d430ae374aa078499f066ce9d750ab939d656c2116d9521caffbfada75afa022",
+  "image_sha256": [],
+  "usage": {
+    "input": 51857,
+    "output": 24114,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23103,
+    "totalTokens": 75971
+  },
+  "outcome": "completed",
+  "output_sha256": "bb969aad017b6578556674fa3c30b6628aacd95b742b2c62914e86b4785ab216",
+  "completed_at": "2026-12-04T13:27:03.246653+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English deck goal says 'Read the axes, labels and caption of a line graph' while the Chinese goal specifies '复式折线统计图' (multiple-series line graph). This broadens the scope and omits the multiple-series requirement. Rewrite to 'Read the axes, labels and caption of a multiple-series line graph, compare two trends, and justify a prediction with data.'"
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Multiple line graphs' is ambiguous: it can mean several separate graphs, whereas Chinese '复式折线统计图' is one chart with multiple series. Use 'Multiple-series line graph' or 'Multi-line graph' consistently."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English eyebrow 'Grade Five · Statistics' drops '复习' from Chinese '统计复习'; this changes the pedagogical framing from review to first-time teaching. Use 'Grade Five · Statistics review'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example computes only 6−5=1 and does not label it as Month 3 or explicitly summarize the trend (A: 2→4→6 and B: 1→3→5, both +2 per month), although the takeaway says to compare same month then summarize the trend. Add 'Month 3: 6−5=1 item' and a sentence/formula showing both series increase by 2 per month."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The practice lead supplies the exact data lists '(2,4,6)' and '(3,3,3)', so 'which group is rising?' and the 6+2=8 prediction can be answered without reading the graph. For a multiple-series line graph objective, either make the figure carry the numeric scale/data labels and remove the lists, or reframe the task as using a supplied data table plus graph; keep values in the answer feedback."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English feedback 'Group A rises 2,4,6' is ambiguous/unidiomatic: it can read as 'rises by 2,4,6' rather than 'values are 2,4,6'. Rewrite as 'Group A's values are 2, 4 and 6, increasing by 2 items per month; therefore Month 4 is predicted as 6+2=8 items.'"
+      }
+    ],
+    "evidence": [
+      "zh-CN and en page 3: A1=(1,2), A2=(2,4), A3=(3,6); B1=(1,1), B2=(2,3), B3=(3,5). At Month 3, 6−5=1; both series have +2 differences between consecutive months. Figure points and segments match these coordinates.",
+      "Page 4: A=(2,4,6) has differences +2,+2; B=(3,3,3) has differences 0,0. A is the rising group; Month 4 prediction from 6+2=8 is correct; B remains 3.",
+      "Page 5: 2<4<6 is a true chain for A; 6+2=8 is correct; the conditional trend assumption ('如果...趋势继续') is stated, so the extrapolation is properly qualified.",
+      "Page 2: both languages instruct reading axes and labels first and identify time/quantity/group mapping; no mathematical defect found on this page.",
+      "Translation comparison found concrete mismatches: zh-CN '统计复习' vs en 'Statistics'; zh-CN '复式折线统计图' vs en cover 'Multiple line graphs'; zh-CN goal '复式折线统计图' vs en goal 'a line graph'; en 'Group A rises 2,4,6' is less clear than the Chinese '甲组2,4,6递增'.",
+      "No fabricated exam provenance or source claims were found; data are self-contained. No P0 mathematical error was found in either language, but the P1 pedagogical and translation issues require correction before pass."
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M10-04",
+  "fingerprint": "0f209efbef38f330e8b2f1647475355983418fcb9203ced5cba04d849aec9ec2",
+  "call_id": "d6403a7df99745f6812fa10e433f4d5f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f3c08662db19f16c51db8a11b5f2d76169d1b3332580f029690a7517ba6f7baa",
+  "image_sha256": [],
+  "usage": {
+    "input": 49883,
+    "output": 14694,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13973,
+    "totalTokens": 64577
+  },
+  "outcome": "completed",
+  "output_sha256": "c30e966bda3b459a206066c049f560cffba27cc9694257025cd03f99373cc8e2",
+  "completed_at": "2026-12-04T15:44:41.857782+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The list method on page 2 says '每个结果写一行' / 'One outcome per row', but pages 3 and 5 group several outcomes on one line (e.g., 'A1 A2 A3; B1 B2 B3'). Correct by either formatting one outcome per row or changing the instruction to 'group by the first choice and write each matching outcome in the group'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Chinese '独立试做' and cue '独立试做' are rendered only as 'Practice' and 'Try it', losing the independent-attempt instruction. Use 'Independent practice' and 'Try independently'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Chinese takeaway '先列全，再数' requires listing all outcomes first; English 'List first, then count' omits completeness. Use 'List all outcomes first, then count'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Chinese '小学 · 3–6年级' is grade-specific, but English 'Primary · 3–6' is ambiguous between ages and grades. Use 'Primary · Grades 3–6' or 'Primary · Years 3–6'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English uses 'trousers' as a count noun ('2 shirts, 3 trousers'; page 4 '3 shirts, 4 trousers'). Use 'pairs of trousers' or 'trouser options 1–4' so the English is idiomatic without changing the counts."
+      }
+    ],
+    "evidence": [
+      "Page 3: 2 shirt choices × 3 trouser choices = 6; the listed pairs A1,A2,A3,B1,B2,B3 are six unique outcomes and match the formula.",
+      "Pages 4–5: 3×4=12; the answer list A1–A4, B1–B4, C1–C4 contains twelve unique outcomes, and the practice page withholds the answer before the linked answer_to card.",
+      "Page 2/3/5: the stated 'one outcome per row' rule conflicts with the grouped list presentation; this is a pedagogical clarity defect, not a counting error.",
+      "Chinese/English page 4: '独立试做' and '先列全' are not fully preserved in 'Practice/Try it' and 'List first'; the English weakens independent practice and the anti-omission instruction.",
+      "Page 1: '3–6年级' denotes grades, while English '3–6' can be read as ages; the stage/grade scope is therefore not equivalent.",
+      "No mathematical P0 error found: all examples and the practice answer are correct and unique, and no practice answer is leaked on page 4."
+    ]
+  }
+}

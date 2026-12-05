@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M09-04",
+  "fingerprint": "ca2faeae317e22f591011683ad978b8916094c93d106b2620fde5c8dacfead97",
+  "call_id": "6405f1cafd7d4fcab8f74f709b2f7682",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "57efea95f5b8a9541fa452bef369fd758898ae89c870fc29ea30e06f1d98dd00",
+  "image_sha256": [],
+  "usage": {
+    "input": 50357,
+    "output": 19589,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19045,
+    "totalTokens": 69946
+  },
+  "outcome": "completed",
+  "output_sha256": "b73c2f90860e7fbb50d9d60c20d8e3da366821254a15e193c8495db4b73a9ac7",
+  "completed_at": "2026-12-04T15:40:37.125058+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The explanation on pages 2 and 4 says shorter stacks 'hide behind' the tallest block in the same column or row. This is not always true: in the page 3 minimum arrangement [[2,1],[1,2]], the height-1 cell in row 1, column 2 is in front of the height-2 cell in row 2, column 2. The correct invariant is that lower heights do not change the projected outline; the maximum height in each column/row determines the view. Revise both language versions accordingly."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The practice caption says '侧视图2行高2' / 'side view: 2 rows high 2'. The side view has two columns/positions (one per top-view row), each of height 2; this wording confuses top-view rows with side-view width. Change to '侧视图2列高2' / 'side view: 2 columns of height 2' (or 'two positions, each height 2') in both languages."
+      }
+    ],
+    "evidence": [
+      "Page 3 zh/en: 2×2 full footprint with column maxima [2,2] and row maxima [2,2]. Minimum [[2,1],[1,2]] totals 6 and meets both views; maximum [[2,2],[2,2]] totals 8. The bound 6≤blocks≤8 is correct.",
+      "Page 5 zh/en: 2×3 full footprint, front maxima [2,2,2], side row maxima [2,2]. Minimum needs at least three height-2 cells to cover all three columns; [[2,2,1],[1,1,2]] uses three 2s plus three 1s = 9 and meets both views. Maximum is six 2s = 12. The bound 9≤blocks≤12 is correct.",
+      "Translations are sentence-by-sentence equivalent in mathematical content, but both languages share the page 5 side-view wording defect and the page 4 'hide behind' imprecision.",
+      "Page 5 figure_spec uses area-grid 2×3 with question=true; this hides the area, not the min/max block answer, and the grid still shows the six occupied cells. It does not leak the exercise answer, but the page wording above still needs correction."
+    ]
+  }
+}

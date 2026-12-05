@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G03-S2-C07-002",
+  "fingerprint": "0647756843aba5cf49d294e8e16b80f7610c33954cf1880f64fb9950eff1459d",
+  "call_id": "8bc9b3e631434830863bdcf8da0a88f3",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e2098fb51db3e1e8b8ff559b004df8e40e509317ca0f87cb17ff2801b298be5f",
+  "image_sha256": [],
+  "usage": {
+    "input": 52167,
+    "output": 18169,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17572,
+    "totalTokens": 70336
+  },
+  "outcome": "completed",
+  "output_sha256": "3d26fe10692a82a40c00ee24ef49d50b2078ef4f171478b77a14b49d131a4eef",
+  "completed_at": "2026-12-04T11:25:07.656822+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level scope: the source topic description explicitly includes that equal perimeters do not guarantee equal areas and that length×width is rectangle-specific, but the deck only computes rectangle formulas and never addresses either point. Add a short same-perimeter/different-area comparison (e.g., 5×3 vs 4×4, both P=16) or explicitly state the rectangle-only scope and counterexample."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English editions use S = a × b for area on pages 3, 4 and 6 without defining S. S is the Chinese convention; English primary notes normally use A. Define 'Let S be the area' in English or use A consistently across both language decks and update the symbolic parity check."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English takeaway 'First tell around from inside' is unidiomatic and ambiguous; it does not clearly preserve the Chinese instruction to distinguish the boundary from the interior. Replace with 'First decide: boundary or inside?' or 'First distinguish the boundary from the inside.'"
+      }
+    ],
+    "evidence": [
+      "Pages 2–3: rectangle vertices A(0,0), B(5,0), C(5,3), D(0,3) give side lengths 5 and 3; P=2(5+3)=16 cm and area=5×3=15 cm². The boundary-only and filled-region scenes are geometrically consistent with the captions.",
+      "Page 4: worked example checks out: P=2×(5+3)=16 cm; S=5×3=15 cm²; units are correctly length vs square length.",
+      "Page 5: practice with 6 cm by 4 cm has expected P=2×(6+4)=20 cm and area=6×4=24 cm²; no answer is shown before the feedback page.",
+      "Page 6: feedback answers 20 cm and 24 cm² are correct and correctly linked by answer_to/question_id practice-6-4.",
+      "Chinese and English symbolic structures match (P=2(a+b); area=a×b); no arithmetic, coordinate, endpoint, or answer-leakage error was found. The six platform editions share this content; the issues above are scope/localisation defects rather than calculation errors."
+    ]
+  }
+}

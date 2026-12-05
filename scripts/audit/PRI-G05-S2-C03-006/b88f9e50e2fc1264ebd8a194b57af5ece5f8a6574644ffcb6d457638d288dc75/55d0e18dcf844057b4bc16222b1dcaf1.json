@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S2-C03-006",
+  "fingerprint": "b88f9e50e2fc1264ebd8a194b57af5ece5f8a6574644ffcb6d457638d288dc75",
+  "call_id": "55d0e18dcf844057b4bc16222b1dcaf1",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "7b89ffa0577a096617600a2c6ab102dd7061da2a1d601e60a2e673ea33778bf5",
+  "image_sha256": [],
+  "usage": {
+    "input": 50336,
+    "output": 8690,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 8188,
+    "totalTokens": 59026
+  },
+  "outcome": "completed",
+  "output_sha256": "5c277f1969638751005fd597e154b049096f640dfadf14887f24a8f5871e3ee5",
+  "completed_at": "2026-12-04T13:16:03.780985+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Both language summaries present the LCM as the required common denominator ('取分母的最小公倍数作公分母' / 'Use the least common multiple...'). 通分 only requires a common multiple; the LCM is the usual efficient choice, not the only valid one. Change to '通常取最小公倍数作公分母，也可用其他公倍数' / 'Usually use the LCM; other common multiples also work.'"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The English summary omits the Chinese clause '分数大小不变' in 'Multiply numerator and denominator by the same number.' This is a key equivalence condition for common-denominator rewriting. Add 'The fraction's value stays the same' (or equivalent)."
+      }
+    ],
+    "evidence": [
+      "Page 2: 1/2 = (1×3)/(2×3)=3/6 and 1/3=(1×2)/(3×2)=2/6; since 3/6>2/6, 1/2>1/3. Correct in both decks.",
+      "Page 3: LCM(4,6)=12 is a valid common denominator; the practice card gives the task and a hint without revealing 3/12 and 2/12, so no answer leakage.",
+      "Page 4: 1/4=(1×3)/(4×3)=3/12 and 1/6=(1×2)/(6×2)=2/12; 3/12>2/12, so 1/4>1/6. The answer and answer_to=q1 are correct.",
+      "Page 5: LCM is not mandatory; for example, 24 is also a common denominator for 1/4 and 1/6 (6/24 and 4/24), and 12 is a common denominator for 1/2 and 1/3 (6/12 and 4/12). The summary should not imply the LCM is the only valid choice.",
+      "Bilingual check pages 1–4: instructional prose, formulas, practice, feedback, and answers are mathematically equivalent; page 5 English omits the value-preservation clause present in Chinese."
+    ]
+  }
+}

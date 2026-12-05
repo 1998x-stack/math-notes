@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G06-S1-C06-004",
+  "fingerprint": "738eee1385401af7a060dcafeff73e2ae8adfd7fd8a3bd5a254dcd7326c1c8ee",
+  "call_id": "73f713d6581841d5874fafb67ab89fcf",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "9fc97bd15329ae79ff229db79220920e85ed427b4da9ba0215d858393bbbee84",
+  "image_sha256": [],
+  "usage": {
+    "input": 50709,
+    "output": 7556,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 6863,
+    "totalTokens": 58265
+  },
+  "outcome": "completed",
+  "output_sha256": "64cffdd02dbd3078a011931f9718c98f44ce5c6ae68ff7b1d261421cbf45d7a1",
+  "completed_at": "2026-12-04T13:55:16.686316+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P0",
+        "message": "The practice `-2x+1>7` reduces in one step to `-2x>6`, and page 4 already displays `-2x>6 ⇒ x<-3` as the correct solution. Thus the answer to page 5 is visible before the learner attempts it; this is answer leakage and makes the practice non-independent. Change the practice to a different inequality, e.g. `-2x+1>9` with answer `x<-4`, or move the comparison after the practice and update the answer page."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The deck goal and page 3 title concern representing the solution set on a number line, but no number-line figure is rendered for `x>2`; page 6 also gives only algebra for `x<-3`. Add an accurate number line: open circle at 2 with ray right for `x>2`, and open circle at -3 with ray left for `x<-3`. Keep strict endpoints open; do not use a filled dot."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English wording is mathematically less precise than Chinese: `Positive divisor: keep sign` can be read as keeping the sign of x, and page 4 `Negatives flip the sign` omits the Chinese condition `multiplying or dividing by a negative number`. Use `Dividing by a positive number leaves the inequality direction unchanged` and `Multiplying or dividing by a negative number reverses the inequality sign`. Also use `open circle` consistently instead of `hollow dot`."
+      }
+    ],
+    "evidence": [
+      "Pages 1–2: `2x+3>7` gives `2x>4`, then `x>2`; strict inequality, no endpoint inclusion; division by +2 preserves direction.",
+      "Page 4: `-2x>6` gives `x<-3` after dividing by -2; check `x=-4` gives `8>6` true and `x=-3` gives `6>6` false; the wrong `x>-3` is correctly labelled wrong.",
+      "Pages 5–6: `-2x+1>7` gives `-2x>6`, then `x<-3`; the algebra and answer are correct, but page 4 has already disclosed the same intermediate and final result.",
+      "Page 3: `x>2` requires an open circle at 2 and arrow right; page 6 `x<-3` requires an open circle at -3 and arrow left; neither number line is drawn.",
+      "Both languages use the same inequalities and solutions; no equality or domain issue was found. Source scope is simple grade-6 one-variable linear inequalities, but practice independence and number-line representation need correction."
+    ]
+  }
+}

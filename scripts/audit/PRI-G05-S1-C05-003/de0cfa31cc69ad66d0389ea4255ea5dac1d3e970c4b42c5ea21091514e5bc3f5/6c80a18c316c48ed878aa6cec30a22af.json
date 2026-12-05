@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S1-C05-003",
+  "fingerprint": "de0cfa31cc69ad66d0389ea4255ea5dac1d3e970c4b42c5ea21091514e5bc3f5",
+  "call_id": "6c80a18c316c48ed878aa6cec30a22af",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "25e350fcb30b48c9b1f4cea42a9def406087c054b69fe54825e7957b19ced026",
+  "image_sha256": [],
+  "usage": {
+    "input": 52042,
+    "output": 28813,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 28056,
+    "totalTokens": 80855
+  },
+  "outcome": "completed",
+  "output_sha256": "5d51a5e2e3a9416bdc91a1887258c0c47148cae8b7f7f4912a1fef6a0cc7657b",
+  "completed_at": "2026-12-04T12:57:13.737922+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The figure disables all point labels and does not annotate a, b, or h; the caption says the parallelogram base is a+b, but the visual does not identify the two trapezium bases or the height, so the key geometric meaning of (上底+下底) is not directly checkable. Add labels for upper base a, lower base b, height h, and annotate the combined base as a+b."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The formula S=(a+b)h/2 is introduced without explicitly defining a, b as the two parallel sides and h as the height. Add a short definition such as '其中 a,b 是上、下底，h 是高' / 'where a and b are the parallel sides and h is the height' before or beside the formula."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English cue 'Take this away' is not an equivalent rendering of Chinese '带走这句' and in a primary maths context can be read as subtraction. Replace it with 'Remember this' or 'Key takeaway'."
+      }
+    ],
+    "evidence": [
+      "Page 1: cover has no numerical claim; goal and takeaway align with the derivation.",
+      "Page 2: P1 A(0,0),B(6,0),C(4,3),D(2,3) has bases 6 and 2 and height 3; P2 E(10,3),C(4,3),B(6,0),F(8,0) is its 180-degree rotation about the midpoint of BC; union A(0,0),F(8,0),E(10,3),D(2,3) is a parallelogram with base 8=6+2 and height 3, area 24, so each trapezium area is 12.",
+      "Page 3: parallelogram area (a+b)h and half-area formula are algebraically correct; with a=2,b=6,h=3, (2+6)*3/2=12, matching the figure.",
+      "Page 4: (2+6)*3/2=12 cm^2; units and substitution are consistent.",
+      "Page 5: practice values 4,8,5 give (4+8)*5/2=30 cm^2; no answer is shown on the practice page; question_id matches page 6 answer_to.",
+      "Page 6: answer (4+8)*5/2=30 cm^2 is correct; forgetting division gives (4+8)*5=60, so the stated error and correction are mathematically valid.",
+      "Page 7: summary formula S=(a+b)h/2 and step order 'add bases, multiply height, divide by 2' are correct; the flagged issue is only the English cue.",
+      "Bilingual check: zh-CN and en use the same page order, same figure_scene coordinates, same question_id/answer_to, and equivalent formulas; the flagged cue is the substantive translation mismatch."
+    ]
+  }
+}

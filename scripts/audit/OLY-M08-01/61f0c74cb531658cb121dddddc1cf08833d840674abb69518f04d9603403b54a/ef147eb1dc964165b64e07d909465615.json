@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M08-01",
+  "fingerprint": "61f0c74cb531658cb121dddddc1cf08833d840674abb69518f04d9603403b54a",
+  "call_id": "ef147eb1dc964165b64e07d909465615",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a33a969f16d139ff58f31e950e50135ae19fa8c805075c2858ef01b9595ec42b",
+  "image_sha256": [],
+  "usage": {
+    "input": 52419,
+    "output": 26355,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 25729,
+    "totalTokens": 78774
+  },
+  "outcome": "completed",
+  "output_sha256": "821bded141ab2407bdbcd6453f4b61fc895447427bd572177adfec8f0133bcf1",
+  "completed_at": "2026-12-04T15:16:39.864811+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "The parallel-line worked example is under-specified in both languages. The givens force ∠BPQ=45°, but ∠CQP=45° only for one placement of C on CD; if C is the other endpoint of CD, the same givens allow ∠CQP=135°. Add a diagram or state the relative position of C (e.g., C and A on the same side of transversal PQ), then use the correct parallel-line angle relation."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck goal says students will use 360° to find unknown angles, but 360° is only defined on page 2; no worked example, practice item, or answer applies it. Add a 360° around-a-point task or revise the goal to match the actual 180°/triangle/parallel content."
+      }
+    ],
+    "evidence": [
+      "Page 3 (both languages): with A=(0,0), B=(6,0), C=(2.0471,4.3901), atan(4.3901/2.0471)≈65.0° and atan(4.3901/(6−2.0471))≈48.0°, hence ∠C≈67.0°; 180−65−48=67 is correct. The zh and en captions/formulas agree.",
+      "Page 6 (both languages): with A=(-3,0), O=(0,0), B=(3,0), C=(1.7207,2.4575), cos∠AOC≈−0.5736 gives 125.0° and cos∠COB≈0.5736 gives 55.0°; 180−125=55 is correct and practice q1 is correctly answered on the next page.",
+      "Page 4 counterexample: P=(0,0), A=(-1,0), B=(1,0), Q=(1,−1), C=(2,−1), D=(0,−1) satisfy P∈AB, Q∈CD, AB∥CD, and ∠APQ=135°, but ∠CQP=135°; choosing C=(0,−1) instead gives ∠CQP=45°. The text fixes neither orientation.",
+      "Pages 1–2, 5, 7: straight-angle and triangle-angle-sum statements are mathematically correct; the zh/en sentence pairs preserve the same worked examples and answers. The coverage gap is the unused 360° goal."
+    ]
+  }
+}

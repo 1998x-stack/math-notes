@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S1-C05-002",
+  "fingerprint": "a4165d509ecd799cac69f65f24d69e65c1c621a0b8f1eb51915c8cd45468e910",
+  "call_id": "d3077f3f4a374312ad9ca80682b2bb0f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "cfbc573ebb80c83d9a5dcc8671ce9776fc32b9d2ceb25090766f80e8e00e9496",
+  "image_sha256": [],
+  "usage": {
+    "input": 51562,
+    "output": 20389,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19811,
+    "totalTokens": 71951
+  },
+  "outcome": "completed",
+  "output_sha256": "a1c13b09b8ca53584bf562f341afc813bf993546d3e53a35f7e60409a33c76ad",
+  "completed_at": "2026-12-04T12:59:11.092014+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The Chinese lead '绕 BD 中点转 180°，两个全等三角形拼成平行四边形。' does not say what is being rotated; rotating the whole parallelogram 180° about the midpoint of BD would leave it unchanged. Add '把其中一个三角形' so it matches the English 'Turn one of two identical triangles...' and makes the key transformation unambiguous."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The caption '底 a、高 h 相同；BD 为公共边。' is ambiguous: it does not explicitly state that a=AB and h=DH are the parallelogram's base and height, and only one triangle's height is drawn. Rewrite as '平行四边形的底 a=AB，高 h=DH；BD 是两个三角形的公共对角线。' (and the English equivalent) to tie the symbols to the figure."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Terminology switches from '完全一样'/'identical' on the cover and page 2 to '全等'/'congruent' on pages 2–3 without definition. For grade 5, use one concrete term consistently, or explicitly define '全等/congruent' if it is intended to be introduced."
+      }
+    ],
+    "evidence": [
+      "Page 2 geometry recomputed from coordinates A(0,0), B(5,0), D(2,3), C(7,3): AB=CD=5, AD=BC=√13, BD=√18, so triangles ABD and BCD are congruent. Rotation by 180° about midpoint (3.5,1.5) maps A→C, B→D, D→B; their union is parallelogram ABCD with base 5 and height 3, area 15, and each triangle area 7.5.",
+      "Page 4: 8×5÷2=20 cm² is correct. Pages 5–6: 6×4÷2=12 cm² is correct; the answer-page reason 'parallelogram area 6×4=24, triangle is half' is consistent with the derivation. Page 5 does not leak the answer, and question_id/answer_to match.",
+      "The Chinese and English decks use identical formulas, numbers, page order, question/answer linkage, and figure coordinates. The noted differences are wording/terminology issues, not arithmetic or geometric errors.",
+      "Source scope matches the grade-5 triangle-area derivation described in the topic row; no exam provenance or unsupported external claim is made."
+    ]
+  }
+}

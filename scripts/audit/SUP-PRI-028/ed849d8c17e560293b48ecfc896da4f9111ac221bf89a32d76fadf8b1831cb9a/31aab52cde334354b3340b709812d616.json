@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-028",
+  "fingerprint": "ed849d8c17e560293b48ecfc896da4f9111ac221bf89a32d76fadf8b1831cb9a",
+  "call_id": "31aab52cde334354b3340b709812d616",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "55d3e25bb5f34089767c78e9ffd8fcb51879d69da22f9444c4396cea6c267518",
+  "image_sha256": [],
+  "usage": {
+    "input": 50680,
+    "output": 27708,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 27013,
+    "totalTokens": 78388
+  },
+  "outcome": "completed",
+  "output_sha256": "796df710016df97bf92146c93b3e62ba7611c11397e5cb887c48a01579fdc006",
+  "completed_at": "2026-12-04T17:02:08.588643+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both decks: page 2 states the side becomes a rectangle but provides no net/rectangle diagram; the only figure is the solid cylinder on page 1. For a primary lesson on unfolding, the 2πr-by-h correspondence is asserted only in text. Add a validated diagram of the unfolded lateral rectangle labelled 2πr and h (and the two circular bases if total surface area is taught)."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Both decks: pages 3–5 require total surface area, but the general formula S_total=2πrh+2πr² is never stated. Page 3 jumps to 2π×2² without explaining that each base has area πr² and there are two bases; the takeaway says add 'two bases' instead of 'the areas of the two bases', and English uses 'total area' instead of 'total surface area'. Add an explicit block: one base πr², two bases 2πr², so S_total=S_lateral+2πr²=2πrh+2πr²."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both decks: '母线'/'generator' is an undefined technical term and is too advanced for primary. Replace with '一条与高平行的线'/'a straight line parallel to the height' or define it before use."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Both decks: the worked example displays S_lateral=20π and S_total=28π without cm²; only the check text says 'unit cm²'. Model complete primary answers: 20π cm² and 28π cm² (page 5 already includes units)."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English deck: page 4 'Try it' is weaker than Chinese '独立试做' (try independently). The practice card is meant for independent attempt; change to 'Try independently' or 'Your turn (independent)' to preserve the pedagogical instruction."
+      }
+    ],
+    "evidence": [
+      "Page 3, both languages: r=2 cm, h=5 cm gives lateral area 2π(2)(5)=20π cm²; total area 20π+2π(2²)=28π cm². Correct.",
+      "Page 5, both languages: r=3 cm, h=4 cm gives lateral area 2π(3)(4)=24π cm²; total area 24π+2π(3²)=42π cm². Correct.",
+      "Page 2 formula S_lateral=2πrh is correct: unfolded rectangle length is base circumference 2πr, width is height h.",
+      "Page 4 has question_id cyl-practice-1 and page 5 has matching answer_to; no answer is leaked on page 4.",
+      "Card-by-card zh/en math and answers match; differences noted are terminology/cue issues, not different numerical results.",
+      "Page 1 figure is the cylinder preset (schematic solid); no net/lateral rectangle diagram appears on page 2."
+    ]
+  }
+}

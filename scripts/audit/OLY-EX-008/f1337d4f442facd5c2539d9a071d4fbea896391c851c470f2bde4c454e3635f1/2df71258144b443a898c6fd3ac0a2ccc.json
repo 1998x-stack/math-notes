@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-EX-008",
+  "fingerprint": "f1337d4f442facd5c2539d9a071d4fbea896391c851c470f2bde4c454e3635f1",
+  "call_id": "2df71258144b443a898c6fd3ac0a2ccc",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "fb8c2070d45d7481fd68ffd267312bde8f0395fb810d613cbce7db1f88840357",
+  "image_sha256": [],
+  "repair_round": 4,
+  "usage": {
+    "input": 53719,
+    "output": 12882,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10778,
+    "totalTokens": 66601
+  },
+  "outcome": "completed",
+  "output_sha256": "a7587a06a4e480910160b76623d6ea9022a3ff7a52279fcbef67a481a54c17fd",
+  "completed_at": "2026-12-04T14:24:25.397242+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "方格最短路径",
+      "series": "小学奥数 · 方格计数",
+      "theme": "matcha",
+      "mode": "student-feed",
+      "platform": "xiaohongshu",
+      "stage": "primary",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "goal": "在无障碍或有障碍的方格中，按向右、向上递推数最短路线。",
+      "cards": [
+        {
+          "title": "方格最短路径",
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "小学奥数 · 中高年级",
+          "lead": "只向右或向上，数清最短路线。",
+          "blocks": [
+            {
+              "title": "核心动作",
+              "text": "看左、下两个格点，相加。"
+            }
+          ],
+          "cue": "先看走法",
+          "takeaway": "只向右或向上，路线才最短。"
+        },
+        {
+          "title": "每个格点的路数",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "先看左边和下边的相邻格点。",
+          "formula": "<math display=\"block\"><msub><mi>f</mi><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>f</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>f</mi><mrow><mi>i</mi><mo>,</mo><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub></math>",
+          "blocks": [
+            {
+              "title": "起点与越界",
+              "text": "f(0,0)=1；下标为负的项记0。"
+            },
+            {
+              "title": "递推范围",
+              "text": "除起点外，每个格点=左+下。"
+            }
+          ],
+          "cue": "先记规则",
+          "takeaway": "除起点外，每个格点=左+下。"
+        },
+        {
+          "title": "向右2步、向上2步的示范",
+          "layout": "derivation",
+          "purpose": "example",
+          "lead": "从左下到右上，只向右或向上。",
+          "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>6</mn></math>",
+          "blocks": [
+            {
+              "title": "逐行填",
+              "text": "底行1,1,1；第二行1,2,3；顶行1,3,6。"
+            },
+            {
+              "title": "终点",
+              "text": "右上角格点得到6条路线。"
+            }
+          ],
+          "cue": "跟着填",
+          "takeaway": "先填边界，再逐格点相加。"
+        },
+        {
+          "title": "障碍格点写0再相加",
+          "layout": "concept",
+          "purpose": "example",
+          "lead": "仍只向右或向上；向左/下绕行不算。",
+          "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>2</mn></math>",
+          "blocks": [
+            {
+              "title": "设障碍",
+              "text": "设(1,1)为障碍，记f(1,1)=0。"
+            },
+            {
+              "title": "重算到(2,2)",
+              "text": "底行1,1,1；中行1,0,1；顶行1,1,2。"
+            }
+          ],
+          "cue": "看例外",
+          "takeaway": "仍只右/上；障碍写0，再左+下。"
+        },
+        {
+          "title": "练习：3步右、2步上",
+          "layout": "concept",
+          "purpose": "practice",
+          "lead": "从(0,0)到(3,2)，只向右或向上，且(1,1)不能走。共有多少条？",
+          "blocks": [
+            {
+              "title": "画表并填",
+              "text": "画4列×3行格点表，把(1,1)写0；先填边界。"
+            }
+          ],
+          "cue": "独立填表",
+          "takeaway": "先做，再看下一页答案。",
+          "question_id": "q1"
+        },
+        {
+          "title": "答案：4条路线",
+          "layout": "summary",
+          "purpose": "answer",
+          "lead": "到(3,2)且避开(1,1)，有4条最短路线。",
+          "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>4</mn></math>",
+          "blocks": [
+            {
+              "title": "填表",
+              "text": "底行1,1,1,1；中行1,0,1,2；顶行1,1,2,4。"
+            },
+            {
+              "title": "核对",
+              "text": "4来自左方2与下方2相加。"
+            }
+          ],
+          "cue": "核对加法",
+          "takeaway": "4=2+2；障碍点已写0。",
+          "answer_to": "q1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Grid Shortest Paths",
+      "series": "Primary Olympiad · Grid Counting",
+      "theme": "matcha",
+      "mode": "student-feed",
+      "platform": "xiaohongshu",
+      "stage": "primary",
+      "language": "en",
+      "content_type": "notes",
+      "goal": "Count shortest routes in grids with or without a blocked point by right/up recursion.",
+      "cards": [
+        {
+          "title": "Grid Shortest Paths",
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "Primary Olympiad · Upper Primary",
+          "lead": "Right or up only: count shortest routes.",
+          "blocks": [
+            {
+              "title": "Key move",
+              "text": "Add the left and lower counts."
+            }
+          ],
+          "cue": "Start",
+          "takeaway": "Right/up only keeps routes shortest."
+        },
+        {
+          "title": "Where each value comes from",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "Look at the left and lower neighbouring points.",
+          "formula": "<math display=\"block\"><msub><mi>f</mi><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>f</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>f</mi><mrow><mi>i</mi><mo>,</mo><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub></math>",
+          "blocks": [
+            {
+              "title": "Start and outside",
+              "text": "f(0,0)=1; terms with negative indices are 0."
+            },
+            {
+              "title": "Recurrence scope",
+              "text": "Other points = left + below."
+            }
+          ],
+          "cue": "Rule",
+          "takeaway": "Except at the start, each point = left + below."
+        },
+        {
+          "title": "Example: 2 right, 2 up",
+          "layout": "derivation",
+          "purpose": "example",
+          "lead": "From bottom-left to top-right, right or up only.",
+          "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>6</mn></math>",
+          "blocks": [
+            {
+              "title": "Fill rows",
+              "text": "Bottom 1,1,1; middle 1,2,3; top 1,3,6."
+            },
+            {
+              "title": "End point",
+              "text": "The top right point gives 6 routes."
+            }
+          ],
+          "cue": "Follow",
+          "takeaway": "Fill edges first, then add at each point."
+        },
+        {
+          "title": "Blocked point: set 0, add",
+          "layout": "concept",
+          "purpose": "example",
+          "lead": "Right/up only; a left/down detour is not counted.",
+          "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>2</mn></math>",
+          "blocks": [
+            {
+              "title": "Obstacle",
+              "text": "Set (1,1) blocked: f(1,1)=0."
+            },
+            {
+              "title": "Recompute to (2,2)",
+              "text": "Bottom 1,1,1; middle 1,0,1; top 1,1,2."
+            }
+          ],
+          "cue": "Exception",
+          "takeaway": "Right/up only; blocked point: 0; then add left + below."
+        },
+        {
+          "title": "Practice: 3 right, 2 up",
+          "layout": "concept",
+          "purpose": "practice",
+          "lead": "From (0,0) to (3,2), right or up only, with (1,1) blocked. How many routes?",
+          "blocks": [
+            {
+              "title": "Workspace",
+              "text": "Draw a 4×3 point table; set (1,1) to 0. Fill edges first."
+            }
+          ],
+          "cue": "Try first",
+          "takeaway": "Try it, then check the next page.",
+          "question_id": "q1"
+        },
+        {
+          "title": "Answer: 4 routes",
+          "layout": "summary",
+          "purpose": "answer",
+          "lead": "To (3,2) while avoiding (1,1), there are 4 shortest routes.",
+          "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>4</mn></math>",
+          "blocks": [
+            {
+              "title": "Table",
+              "text": "Bottom 1,1,1,1; middle 1,0,1,2; top 1,1,2,4."
+            },
+            {
+              "title": "Check",
+              "text": "The 4 comes from 2 on the left plus 2 below."
+            }
+          ],
+          "cue": "Check sums",
+          "takeaway": "4=2+2; the blocked point is 0.",
+          "answer_to": "q1"
+        }
+      ]
+    }
+  }
+}
