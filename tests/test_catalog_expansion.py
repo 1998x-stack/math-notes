@@ -7,7 +7,8 @@ from collections import Counter
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"tools"))
-from catalog import load, group, views, note_dir, LANGUAGE_SLOTS, PLATFORM_SLOTS
+from catalog import load, group, views, note_dir, LANGUAGE_SLOTS, PLATFORM_SLOTS, language_slot, variant_id
+from validate_schema import publication_errors
 
 class CatalogExpansionChecks(unittest.TestCase):
     @classmethod
@@ -65,16 +66,36 @@ class CatalogExpansionChecks(unittest.TestCase):
                 self.assertFalse(r["prerequisite_ids"])
                 self.assertFalse(r["successor_ids"])
 
-    def test_workspaces_and_six_empty_edition_slots(self):
+    def test_workspaces_and_six_edition_slots(self):
+        # The catalog defines slots, not a permanent empty-workspace state.
+        # Production must be able to populate a slot without invalidating its
+        # original curriculum/provenance assertions.
         for r in self.new:
+            folder=note_dir(r)
             with self.subTest(topic=r["id"]):
-                folder=note_dir(r)
                 self.assertTrue((folder/"README.md").is_file())
-                for lang in LANGUAGE_SLOTS:
-                    for platform in PLATFORM_SLOTS:
+            for lang in LANGUAGE_SLOTS:
+                for platform in PLATFORM_SLOTS:
+                    with self.subTest(topic=r["id"], language=lang, platform=platform):
                         slot=folder/lang/platform
-                        self.assertTrue((slot/".gitkeep").is_file())
-                        self.assertFalse((slot/"publication.json").exists())
+                        publication=slot/"publication.json"
+                        self.assertTrue(slot.is_dir())
+                        if not publication.exists():
+                            self.assertTrue((slot/".gitkeep").is_file())
+                            continue
+                        self.assertTrue(publication.is_file() and not publication.is_symlink())
+                        record=json.loads(publication.read_text(encoding="utf-8"))
+                        self.assertEqual(publication_errors(record),[])
+                        self.assertEqual(record["topic_id"],r["id"])
+                        self.assertEqual(record["platform"],platform)
+                        self.assertEqual(language_slot(record["language"]),lang)
+                        self.assertEqual(record["variant"],variant_id(platform,record["language"]))
+                        # Incomplete drafts/reviewing slots are legitimate.
+                        # Published slots must carry the full deliverable set;
+                        # build_site independently checks PNG decode and hashes.
+                        if record["status"]=="published":
+                            for name in ("content.json","note.html","review.md","png/manifest.json"):
+                                self.assertTrue((slot/name).is_file(),str(slot/name))
 
     def test_all_a_level_records_have_reference_formulas(self):
         rows=[r for r in self.rows if r["kind"]=="a_level"]
