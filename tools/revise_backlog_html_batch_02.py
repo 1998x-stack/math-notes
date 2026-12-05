@@ -64,11 +64,8 @@ def revise(topic, deck, lang):
         c[3]["formula"] = rows(
             (symbols("(●) (●) (●) (●)"),),
             (symbols("(●●) (●●) (●●) (●●)"),))
-        set_(3, "lead", "每行是一个整体，括号内是等量的一组。", "Each row is a whole; brackets mark equal groups.")
-        c[3]["blocks"][0]["title"] = tr("4个苹果", "4 apples")
-        c[3]["blocks"][1]["title"] = tr("8个苹果", "8 apples")
-        block(3, 0, "4组，每组1个。", "4 groups, 1 each.")
-        block(3, 1, "4组，每组2个。", "4 groups, 2 each.")
+        c[3].pop("blocks")
+        set_(3, "lead", "4个、8个苹果各分4组：每组1个、2个。", "4 and 8 apples; 4 groups each: 1 or 2 per group.")
         set_(3, "takeaway", "求1/4：整体数量除以4。", "Find 1/4: divide the total by 4.")
         set_(5, "takeaway", "能平均分成整组时，用整体数量除以分母。", "For equal whole-number groups, divide the total by the denominator.")
     elif topic == IDS[1]:
