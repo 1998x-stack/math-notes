@@ -4,6 +4,7 @@ import copy
 import json
 import sys
 import tempfile
+import subprocess
 from fractions import Fraction
 from pathlib import Path
 
@@ -67,7 +68,7 @@ def revise(topic, deck, lang):
         block(3, 0, "4组，每组1个。", "4 groups, 1 each.")
         block(3, 1, "4组，每组2个。", "4 groups, 2 each.")
         set_(3, "takeaway", "求1/4：整体数量除以4。", "Find 1/4: divide the total by 4.")
-        set_(5, "takeaway", "求几分之一：用整体数量除以分母。", "To find a unit fraction, divide the total by the denominator.")
+        set_(5, "takeaway", "能平均分成整组时，用整体数量除以分母。", "For equal whole-number groups, divide the total by the denominator.")
     elif topic == IDS[1]:
         if len(c) != 7 or c[2]["purpose"] != "explain" or c[5]["purpose"] != "answer":
             raise ValueError("unexpected comparison baseline")
@@ -146,7 +147,8 @@ def preflight():
         with tempfile.TemporaryDirectory() as tmp:
             for lang in engine.LANGS:
                 source = locate(topic)/lang/"xiaohongshu/content.json"
-                decks[lang] = revise(topic, json.loads(source.read_text()), lang)
+                baseline = subprocess.check_output(["git", "show", "9e095597af8066f042d940d5b2ed5fdd49eabaf6:"+source.relative_to(ROOT).as_posix()], cwd=ROOT, text=True, encoding="utf-8")
+                decks[lang] = revise(topic, json.loads(baseline), lang)
                 jsonschema.Draft202012Validator(schema).validate(decks[lang])
                 path = Path(tmp)/f"{lang}.json"
                 path.write_text(json.dumps(decks[lang], ensure_ascii=False), encoding="utf-8")
