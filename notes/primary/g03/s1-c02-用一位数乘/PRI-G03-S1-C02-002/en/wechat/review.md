@@ -1,61 +1,14 @@
-# Automated bilingual bundle review (human approval NOT_RUN)
+# Editorial revision: PRI-G03-S1-C02-002
 
-Topic: PRI-G03-S1-C02-002
+Show the actual carry above the tens column; write the final hundreds digit in the product, not as another pending carry. Include a no-carry contrast.
 
-Edition: wechat-en
+Edition: en/wechat
 
-Fingerprint: 07c73b28ed8ad143a10609a096864c35cdbbd0cde413685cf26956dd6ad1b4ab
-
-Bilingual bundle hash: fe90534d2d5be9048c76adfc767b7bcfa5909e19f85e1525bd44b34d88a688d7
-
-## Independent math agent (both languages)
-
-{
-  "verdict": "pass",
-  "checked_languages": [
-    "zh-CN",
-    "en"
-  ],
-  "checked_pages": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6
-  ],
-  "issues": [],
-  "evidence": [
-    "Page 2 (zh/en): 8×4=32 is correct; the ones digit 2 is written in the ones place and 3 is carried to the tens place. Both languages state the same rule and result.",
-    "Page 3 (zh/en): 28×4 is re-solved as 8×4=32 → write 2, carry 3; 2×4+3=11 → write 1, carry 1; final product 112. The vertical MathML table matches 28, ×4, and 112, and the carry destinations match the explanation.",
-    "Pages 4–5 (zh/en): 36×4 is re-solved as 6×4=24 → write 4, carry 2; 3×4+2=14 → write 4, carry 1; final product 144. The practice card withholds the answer, and the immediately following answer card gives 144 with matching step-by-step reasoning.",
-    "Page 6 (zh/en): The recap correctly orders alignment, starting at the ones, and adding the carry; this matches the worked examples and supports the stated goal.",
-    "Translation check: zh-CN and en have the same six-card order, same formulas, same q1 question/answer pairing, and the same mathematical carry destinations (ones→tens, tens→hundreds). English terms 'ones', 'tens', 'hundreds', and 'carry' preserve the Chinese meaning without mathematical drift.",
-    "Scope and difficulty: The deck stays within two-digit by one-digit written multiplication with carrying, appropriate for primary grade 3. It uses the supplied immutable GitHub source and does not claim exam provenance or introduce unrelated topics.",
-    "Pedagogical structure: the deck gives a cover goal, a carry concept explanation, a worked example, independent practice, immediate feedback, and a recap. Block counts and page count are within the primary student-feed budget."
-  ]
-}
-
-## Visual review (this edition)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: visual review explicitly skipped for production"
-  ]
-}
-
-## Cross-edition comparison (first edition reviewer)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: visual review explicitly skipped for production"
-  ]
-}
-
-## Limits
-
-Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+- Content SHA-256: 2522f652fdfb68dbe5737fc6d052de2de10c2f6dcf7b2b14e22ba23cc4fb45e7
+- HTML SHA-256: 79f2108ab2700e4672d6a504a90eabea62bff7294ee0693df161c65a4095e742
+- PNG manifest SHA-256: 85239434f0df0c1ead35e325e57f171e73a79d36c952632a636a2dd7283d1894
+- Prior review SHA-256: f2a3022d49f11febac4a741b53d30ce5e60d9f02e8326ccafde826a16a5f23e2 (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.
