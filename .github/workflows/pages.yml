@@ -74,6 +74,18 @@ jobs:
           name: math-notes-preview
           path: _site/
           include-hidden-files: true
+      - name: Enforce Pages deployment size budget
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          root = Path("_site")
+          size = sum(p.stat().st_size for p in root.rglob("*") if p.is_file())
+          limit = 1_000_000_000
+          print(f"Pages payload: {size:,} bytes; budget: {limit:,} bytes")
+          if size > limit:
+              raise SystemExit("Pages size budget exceeded: existing deployed site is retained; move large media to external storage before redeploying.")
+          PY
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
