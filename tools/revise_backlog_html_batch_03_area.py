@@ -14,7 +14,7 @@ IDS = [f"PRI-G03-S2-C06-{n:03d}" for n in range(1, 5)]
 SOURCE = "https://github.com/1998x-stack/manim_math/blob/313f1c0b2265640651795ec4ea65b91886c6ffb3/files/grade3.json"
 EVIDENCE = [
     "Distinguish surface from boundary length. Overlap comparison only settles containment; cut and rearrange without gaps, overlap or discarded material. Count equal square units covering a region exactly. Retain the original practice and answer.",
-    "Define each square unit by its side, not by the displayed pixel size. Replace circular floor-tile analogy with a marked square on the floor. Use a count of unit squares before introducing the next lesson's formula. Distinguish cm from cm squared.",
+    "Define each square unit by its side, not by the displayed pixel size. Replace ambiguous floor-tile analogy with a marked square on the floor. Use a count of unit squares before introducing the next lesson's formula. Distinguish cm from cm squared.",
     "Show how rows of equal unit squares give the rectangle formula and square as a special case. Require positive dimensions in the same length unit. Supply symbolic formulas, exact examples, independent practice and an explicit recap.",
     "Distinguish the physical area (unchanged) from its numerical measure. Derive adjacent conversion factors from two length directions, practise both directions, and show a two-step conversion. Do not claim every area unit pair has factor 100."
 ]
@@ -102,8 +102,8 @@ def revise(topic, deck, lang):
         c[5]["formula"]=mul(6,4,24,"cm")
         set_(5,"lead","长乘宽，面积写平方单位。","Multiply length by width; use square units.")
         c.append(dict(layout="summary",purpose="recap",title=tr("面积公式与条件","Area rules and conditions"),
-            blocks=[dict(title=tr("长方形","Rectangle"),math=math("<mi>S</mi><mo>=</mo><mi>a</mi><mo>×</mo><mi>b</mi>")),
-                    dict(title=tr("正方形","Square"),math=math("<mi>S</mi><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup>")),
+            formula=math("<mtable><mtr><mtd><mi>S</mi><mo>=</mo><mi>a</mi><mo>×</mo><mi>b</mi></mtd></mtr><mtr><mtd><mi>S</mi><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup></mtd></mtr></mtable>"),
+            blocks=[b("公式顺序","Formula order","上式：长方形；下式：正方形。","Top: rectangle; bottom: square."),
                     b("使用条件","Conditions","长、宽均为正，长度单位一致。","Positive lengths in the same unit.")],
             cue=tr("记住","Remember"),takeaway=tr("面积用平方单位，周长用长度单位。","Area uses square units; perimeter uses length units.")))
     else:
@@ -126,7 +126,7 @@ def revise(topic, deck, lang):
                 cue=tr("核对答案","Check"),takeaway=tr("小单位换大单位，数值除以100。","Smaller to larger unit: divide the number by 100."),answer_to="area-convert-reverse"),
             dict(layout="summary",purpose="recap",title=tr("换算方向与进率","Direction and factors"),
                 formula=math(measure(1,"m")+"<mo>=</mo>"+measure(100,"dm")+"<mo>=</mo>"+measure(10000,"cm")),
-                blocks=[b("相邻单位","Adjacent units","大到小乘100，小到大除以100。","Larger to smaller ×100; reverse ÷100.".replace("×","multiply by ").replace("÷","divide by ")),
+                blocks=[b("相邻单位","Adjacent units","大到小乘100，小到大除以100。","Larger to smaller: multiply by 100; reverse: divide by 100."),
                         b("跨级换算","Two steps","跨两级，100 × 100 = 10000。","Two steps: 100 × 100 = 10000.")],
                 cue=tr("总结","Recap"),takeaway=tr("先确定单位方向，再确定跨了几级。","Check direction, then count the unit steps."))])
     if len(c)!=EXPECTED_PAGES[i]:
