@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G09-S1-C26-005",
+  "fingerprint": "f635b678c10cc89ca4e03e9dddd0085e7e8ed1c24466c3a335083af3470a7ce8",
+  "call_id": "8f0b8e9d27f5458f86f8748695a42bcb",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "52c87a02b12501f3545ae2e191c8d96fe0f64c9167e0bc1cd2c0bd68251f5d13",
+  "image_sha256": [],
+  "usage": {
+    "input": 52710,
+    "output": 18682,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17798,
+    "totalTokens": 71392
+  },
+  "outcome": "completed",
+  "output_sha256": "3e2881b842c51cd73605cd557eacdfdbb65cdd6e0180d29c4bd5777ced1258b7",
+  "completed_at": "2026-12-07T05:15:19.902786+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The takeaway '常数项给出顶点的纵坐标' / 'The constant term gives the vertex height' is ambiguous because in y=ax²+bx+c the constant term is c, which is the y-intercept, not the vertex y-coordinate. Specify 'the constant term after completing the square' / 'the constant term in vertex form' (i.e. (4ac−b²)/(4a))."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English 'x is the axis; y is the constant' is not a clear or mathematically equivalent translation of '横坐标看轴，纵坐标看常数'; it can imply the x-coordinate is the axis itself. Rewrite to 'the x-coordinate is given by the axis; the y-coordinate by the constant term in vertex form' and add the explicit vertex formula (−b/(2a), (4ac−b²)/(4a))."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The worked example jumps from y=x²−2x−3 to y=(x−1)²−4 without showing the completing-the-square steps. Both the example and the practice use a=1, so the general factor-out-a case is only stated, not demonstrated or practised. Show the intermediate steps (x²−2x+1−1−3) and add/use an a≠1 example or practice such as y=2x²−4x+1=2(x−1)²−1."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "Cards 7–8 introduce opening/intercept and axis-position after the practice/answer (cards 5–6). The independent practice is therefore not a culminating check, and the new properties are never practised. Move cards 7–8 before card 5 or remove them, keeping the student-feed deck within the recommended 4–7 pages."
+      }
+    ],
+    "evidence": [
+      "Page 2 identity verified: a(x+b/(2a))²+(4ac−b²)/(4a)=ax²+bx+c for a≠0; the vertex y-coordinate is (4ac−b²)/(4a), not c.",
+      "Page 4 calculation: x²−2x−3=(x−1)²−4; vertex (1,−4), axis x=1, y-intercept (0,−3). The figure_spec a=1,h=1,k=−4 matches this algebra.",
+      "Pages 5–6 calculation: x²+4x+1=(x+2)²−3; vertex (−2,−3), axis x=−2, y-intercept (0,1). The practice page does not reveal this answer and the answer page matches it.",
+      "Page 8 sign rule verified: axis x=−b/(2a). Same sign a,b gives x<0 (left of y-axis); opposite signs give x>0 (right); b=0 gives x=0 (the y-axis).",
+      "Page 3 translation check: the vertex x-coordinate is −b/(2a), while the axis is the line x=−b/(2a); the English 'x is the axis' is not equivalent to the Chinese shorthand.",
+      "Pages 4–5 coverage check: both example and practice have a=1; the factor-out-a step in a(x+b/(2a))²+... is not exercised.",
+      "Sequence check: pages 5–6 contain practice and answer, then pages 7–8 introduce new properties; no practice covers opening direction or the sign rule."
+    ]
+  }
+}
