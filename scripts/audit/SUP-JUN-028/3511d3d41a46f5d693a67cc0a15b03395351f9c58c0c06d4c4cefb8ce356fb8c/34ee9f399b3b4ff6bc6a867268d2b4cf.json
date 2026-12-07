@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-028",
+  "fingerprint": "3511d3d41a46f5d693a67cc0a15b03395351f9c58c0c06d4c4cefb8ce356fb8c",
+  "call_id": "34ee9f399b3b4ff6bc6a867268d2b4cf",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "ad90cc916d8321869a4cba8f9fe8f024fc8282452f5520c322102515ea1fc7d9",
+  "image_sha256": [],
+  "usage": {
+    "input": 51514,
+    "output": 20457,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19992,
+    "totalTokens": 71971
+  },
+  "outcome": "completed",
+  "output_sha256": "6f6d67154a8e98431c6c2b6106f3e5585dbdc30d6e0d928a6baa5a1e0cfc1da4",
+  "completed_at": "2026-12-07T09:05:01.094548+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The English answer title 'Answer: mean vs median' does not carry the Chinese title's conclusion '平均数变，中位数不变'. Change it to something like 'Answer: mean changes, median stays' so the page-level teaching point is equivalent in both languages."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The answer page states the new mean is 20 but only derives the original mean; it does not show the new total 100 or (4+5+5+6+80)/5=20, and despite the '核对与纠错'/'Check and correct' label it gives no common error or correction. Add the new mean calculation and one typical mistake/remedy, such as forgetting to update the total or assuming the median must also change."
+      }
+    ],
+    "evidence": [
+      "Page 4: 7+8+9+10+16=50; mean=10; sorted median=9. Correct.",
+      "Page 5: 7+8+9+10+100=134; 134/5=26.8; sorted median=9. Correct.",
+      "Pages 6-7: original 4,5,5,6,30 has sum 50, mean 10, median 5; after replacing 30 with 80, sum 100, mean 20, median 5. Correct.",
+      "Definitions: mean formula with n>=1 is correct; odd/even median rules are correct and require sorting first.",
+      "Translation check: all mathematical quantities and answers match across languages; page 7 title differs in specificity from the Chinese conclusion.",
+      "Source scope: editorial middle-school statistics supplement, no exact grade or official curriculum alignment claimed; appropriate for the stated stage."
+    ]
+  }
+}
