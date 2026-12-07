@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G11-S2-C12-001",
+  "fingerprint": "31b06c7bb5df8b3ab2fdaff3782f71bc730af17943e55b6c961c9da3906cceba",
+  "call_id": "f4bc4f44add04219a93bbfcaff8ea13c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "67baea1671853a446335565731001f7b8f4f3e4391fd3a924f4adf0f7fd67a07",
+  "image_sha256": [],
+  "usage": {
+    "input": 51404,
+    "output": 17342,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16809,
+    "totalTokens": 68746
+  },
+  "outcome": "completed",
+  "output_sha256": "078a2514411c19aca06db4d13f1b8bf4ee9f531b25b336d6843b4932809b9913",
+  "completed_at": "2026-12-07T13:20:08.344063+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead 'Match a curve with its equation, then find a locus' is not equivalent to zh-CN '判断曲线与方程是否等价，并求轨迹方程': it replaces deciding equivalence with simple matching and omits 'equation'. Use 'Decide whether a curve and an equation are equivalent, then find the locus equation.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Chinese '建系设点' block says '设 P(x,y)，建立坐标系', assigning coordinates before establishing axes; this reverses the step order and contradicts the block title and English 'Choose axes and let P(x,y)'. Change to '建立坐标系，设 P(x,y)'."
+      }
+    ],
+    "evidence": [
+      "p2: both required directions are present: every point on C satisfies F(x,y)=0, and every solution of F(x,y)=0 lies on C; formula P∈C⇔F(x,y)=0 is correct when P=(x,y).",
+      "p4: for A(-2,0), B(2,0), PA²=(x+2)²+y² and PB²=(x−2)²+y²; PA=PB gives x²+4x+4=x²−4x+4, so x=0; distances are nonnegative, so squaring adds no extraneous roots and the check holds for all y.",
+      "p5-p6: d(P,F)=sqrt(x²+(y−1)²), d(P,ℓ)=|y+1|; squaring gives x²+(y−1)²=(y+1)², hence x²=4y; this implies y≥0, so |y+1|=y+1 and substitution verifies the original equality; the answer x²=4y is correct.",
+      "p7: recap correctly states the two-way equivalence and the need to check range/restrictions after solving.",
+      "No P0 mathematical error was found in either language; the defects are the zh-CN step-order error and the English cover-task translation mismatch."
+    ]
+  }
+}
