@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-015",
+  "fingerprint": "21888e6a6feb54e4f3d96df7a43ea0bcc994b9ea468fc027085c8ba463985ac7",
+  "call_id": "2d80d97773a24f2ea7fe51a5cdd4aa41",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f29eadbda54e72d923accb0aa931a696cfc2d789daa9d8f065f684c904948b44",
+  "image_sha256": [],
+  "usage": {
+    "input": 50699,
+    "output": 18299,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17755,
+    "totalTokens": 68998
+  },
+  "outcome": "completed",
+  "output_sha256": "cd054af21e78cc9473e214531a89dc23694ae76815fed2fe8c71e3f8411c9ffe",
+  "completed_at": "2026-12-07T08:00:42.085836+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The Chinese cover lead promises learners will '正确写出并计算' the tiered bill, but the English lead only says 'calculate' and the deck has no task asking learners to write the piecewise rule. Align both languages with the stated goal (choose the correct piece and calculate) or add a writing task."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example ends with the bare number 32 under '水费'/'Bill' but does not state '32元'/'32 yuan'; this contradicts the final checklist instruction to include units. Add the unit to the example's final result."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The English checklist labels the input intervals 'Range' and later says 'Check ranges'; in function terminology, the range is the set of outputs. The listed inequalities define the domain. Change 'Range'/'ranges' to 'Domain'/'Intervals' (and consider '定义域/区间' in Chinese)."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The junction check says 'f(10)=20; both sides agree', but the second piece is defined only for x>10. Rephrase precisely: the first piece gives f(10)=20, and the right-hand limit as x→10+ is 20 (or, at middle-school level, the second expression approaches 20 for x just above 10); the second piece is not used at x=10."
+      }
+    ],
+    "evidence": [
+      "Page 2: first piece f(x)=2x on 0≤x≤10 gives f(10)=20; second piece f(x)=20+3(x−10) on x>10 has right-hand limit 20 at x=10 but is not defined at x=10.",
+      "Page 3: x=14 is in x>10; 14−10=4; 20+3×4=32, consistent with 2×10+3×4=32.",
+      "Page 4/5: x=8 satisfies 0≤8≤10; f(8)=2×8=16 yuan; answer matches the practice and immediately follows it.",
+      "Page 6: 0≤x≤10 and x>10 are domain intervals; they are not the output range. The second branch x>10 excludes the endpoint 10."
+    ]
+  }
+}
