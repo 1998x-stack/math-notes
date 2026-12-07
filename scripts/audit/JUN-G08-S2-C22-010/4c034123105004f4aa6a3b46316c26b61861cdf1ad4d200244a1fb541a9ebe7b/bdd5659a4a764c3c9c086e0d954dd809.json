@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G08-S2-C22-010",
+  "fingerprint": "4c034123105004f4aa6a3b46316c26b61861cdf1ad4d200244a1fb541a9ebe7b",
+  "call_id": "bdd5659a4a764c3c9c086e0d954dd809",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "5fa89673a9b54f9884c6a39182e8c746c673679efee240f04e57af9e7f75d193",
+  "image_sha256": [],
+  "usage": {
+    "input": 51592,
+    "output": 21383,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20722,
+    "totalTokens": 72975
+  },
+  "outcome": "completed",
+  "output_sha256": "c61d621a6e55d4ceb61c9a294931ffcd568b12e0ed175eb574d4ee2e4b2fae5e",
+  "completed_at": "2026-12-07T03:45:08.801638+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Both language versions state '同起点：对角线为和' / 'Same start: diagonal is sum' without defining C or specifying which diagonal. In parallelogram OACB only the diagonal from the common start O to the opposite vertex C equals OA+OB; the other diagonal AB/BA is the difference. Correction: explicitly complete OACB and say 'the diagonal from O, OC, is OA+OB' and distinguish the other diagonal."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The key subtraction concept is asserted but not developed: neither deck defines the opposite vector −b (same length, opposite direction) or displays a−b=a+(−b). The page jumps to component subtraction. Correction: add the explicit identity and define −b before or with the coordinate example, ideally with a diagram."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "No card contains a figure, figure_spec, or figure_scene. For a middle-school student-feed lesson on vector addition and subtraction, the triangle rule, parallelogram rule, and opposite vector are spatial and need exact geometric diagrams. Correction: add exact diagrams for AB+BC=AC, OA+OB=OC with C defined, and a−b=a+(−b), with consistent labels and arrow directions."
+      }
+    ],
+    "evidence": [
+      "Page 2: AB+BC=AC is correct for any points A, B, C; the tip-to-tail construction is described correctly in both languages.",
+      "Page 3: OA+OB=OC is correct only when C is the fourth vertex of parallelogram OACB and OC is the diagonal from O; with O=(0,0), A=a, B=b, C=a+b, the other diagonal gives BA=a−b, not the sum. Both language versions are mathematically equivalent but ambiguous about which diagonal.",
+      "Pages 4–5: coordinate arithmetic is correct: (3,1)+(1,2)=(4,3); (3,1)−(1,2)=(2,−1); both languages use the same values.",
+      "Page 6: In parallelogram OACB with OA=a and OB=b, OC=a+b and BA=a−b; both answers are correct.",
+      "Page 7: The answer page matches the practice: OC=a+b and BA=a−b; no sign error. Chinese and English formulas are symbolically aligned.",
+      "Both decks have the required example, independent practice, and immediately following answer; no answer leakage on page 6.",
+      "No geometric figure exists on any page, so the two spatial rules and the opposite-vector construction cannot be visually verified from the deck."
+    ]
+  }
+}
