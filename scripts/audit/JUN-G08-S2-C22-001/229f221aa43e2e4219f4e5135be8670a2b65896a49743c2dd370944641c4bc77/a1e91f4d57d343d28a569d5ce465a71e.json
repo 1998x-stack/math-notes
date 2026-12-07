@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G08-S2-C22-001",
+  "fingerprint": "229f221aa43e2e4219f4e5135be8670a2b65896a49743c2dd370944641c4bc77",
+  "call_id": "a1e91f4d57d343d28a569d5ce465a71e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "7e15ad716491f13b39a9df3c4dfdc079455313f8a937b6947b0eaa42a7c413ea",
+  "image_sha256": [],
+  "usage": {
+    "input": 51514,
+    "output": 17155,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16474,
+    "totalTokens": 68669
+  },
+  "outcome": "completed",
+  "output_sha256": "9aeb21097f9ab035cd3f1265ed1bcc09ebf507fde18ab1572f8a186309dfd5a1",
+  "completed_at": "2026-12-07T02:59:28.113195+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "Chinese card 2 block “正确拆分” claims “凸或星形可从同一顶点连对角线”. This is false for a star-shaped simple polygon whose kernel contains no polygon vertex (e.g. a sufficiently deep five-point star outline); star-shaped only guarantees a common kernel point, not a vertex. Correction: state that a convex polygon can be triangulated from one vertex, while a general non-convex/star-shaped polygon needs diagonals lying inside and not crossing; do not claim a vertex always works."
+      },
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "English card 2 “Condition” only says “no crossing diagonals” and omits the Chinese requirement that triangulation diagonals must lie inside the polygon. A noncrossing diagonal of a concave polygon can lie outside and does not cut it into triangles. Correction: add “the diagonals must lie inside the polygon and must not cross”."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Chinese and English card 2 are not sentence-equivalent: the Chinese lead warns “凹多边形不能总从同一顶点连对角线”, but the English lead omits it; the Chinese block mentions “星形”, while the English block reduces to “Convex: one vertex; concave: no crossings”. After correcting the mathematics, align both languages."
+      }
+    ],
+    "evidence": [
+      "Page 1: cover and goal match the grade-8 scope (simple n-gon interior sum; convex exterior sum as one full turn); no exam-board provenance is claimed.",
+      "Page 2: triangulation count n−2 is correct, but the star-shaped-from-a-single-vertex claim is not generally true; star-shaped polygons need only have a kernel point, which may not be a vertex. The English condition also omits the internal-diagonal requirement.",
+      "Page 3: convex exterior sum checked by n·180° − (n−2)·180° = 360°; the signed-turn caution for concave polygons is correct and does not contradict the convex formula.",
+      "Page 4: regular pentagon: (5−2)·180°/5 = 108°; exterior 180°−108°=72°; 5·72°=360°.",
+      "Pages 5–6: regular hexagon: (6−2)·180°/6 = 120°; 6·120°=720°; practice q-hexagon is followed immediately by answer_to q-hexagon.",
+      "Page 7: recap formulas S=(n−2)·180° and convex same-direction exterior sum 360° match the checked results.",
+      "Translation check: cards 4–7 are mathematically equivalent; card 2 has the omissions/inequivalence noted above."
+    ]
+  }
+}
