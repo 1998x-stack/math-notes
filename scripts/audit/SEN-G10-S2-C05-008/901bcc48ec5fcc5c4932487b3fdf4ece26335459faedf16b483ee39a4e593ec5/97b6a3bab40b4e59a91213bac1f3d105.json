@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G10-S2-C05-008",
+  "fingerprint": "901bcc48ec5fcc5c4932487b3fdf4ece26335459faedf16b483ee39a4e593ec5",
+  "call_id": "97b6a3bab40b4e59a91213bac1f3d105",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "654b73d85a4ef49bf130afd9f7a88fbcc90c06c503330167022c6b0ccfc910fb",
+  "image_sha256": [],
+  "usage": {
+    "input": 51481,
+    "output": 19325,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18701,
+    "totalTokens": 70806
+  },
+  "outcome": "completed",
+  "output_sha256": "4d568a82b04541194a76b22b9a8517d8aa2d63909962a22dd62d3c1555903817",
+  "completed_at": "2026-12-07T11:30:08.268118+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 7,
+        "severity": "P0",
+        "message": "Both language summaries use '内角和<180°' / 'Angle sum <180°' as a check. This is false for a Euclidean triangle: its interior angle sum is exactly 180°. Replace with 'known angle + candidate angle <180° (equivalently the remaining angle C>0); then take the positive root.'"
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover block 'Find sides; check SSA.' is not equivalent to Chinese '求边角；查 SSA 解数。' It drops angles and the number-of-solutions check. Use 'Find sides and angles; check the number of SSA solutions.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English area card weakens the included-angle condition: title 'Area: two sides and angle' and block 'C lies between a and b' vs Chinese '两边与夹角' and 'C 是 a、b 的夹角.' Use 'Area: two sides and included angle' and 'Angle C is included between sides a and b.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English caution 'Use the included angle.' omits the Chinese condition '单位统一.' Add 'Use consistent units' so the formula S=½ab sin C is applied with compatible length units."
+      }
+    ],
+    "evidence": [
+      "Page 2: AAS/ASA -> sine rule after angle sum; SAS/SSS -> cosine rule; SSA -> sine rule with ambiguity check; correct in both languages.",
+      "Page 3: a²=5²+7²−2·5·7·cos60°=25+49−35=39; a=√39>0; triangle inequalities hold. Correct in zh-CN and en.",
+      "Pages 4–5: sin B=(10 sin30°)/6=(10·1/2)/6=5/6. B≈56.44° or 180°−56.44°≈123.56°. With A=30°, C≈93.56° or 26.44°, both positive, so exactly two non-degenerate triangles. Correct.",
+      "Page 6: S=½ab sin C is correct when C is the angle included by sides a and b; the formula itself is correct in both languages.",
+      "Page 7: The recap's '内角和<180°' / 'Angle sum <180°' contradicts the Euclidean theorem that triangle interior angles sum to 180°; the valid SSA check is A+B<180° (or C>0).",
+      "Source scope: the deck focuses on route choice, SSA solution counting, and S=½ab sin C; no false source or exam provenance was found."
+    ]
+  }
+}
