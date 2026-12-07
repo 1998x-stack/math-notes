@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G09-S1-C24-004",
+  "fingerprint": "435be055081c8a6c29cde35c5e3e1b33b12004eaef021bffac12666d8e7de645",
+  "call_id": "5889ef31f41a4ea6b8799eb4e0a60ac3",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d569a864bfddf04a92fd8b543ec6ab33654ba2f5c3464e56725c07b4855a158e",
+  "image_sha256": [],
+  "usage": {
+    "input": 52150,
+    "output": 26548,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 25635,
+    "totalTokens": 78698
+  },
+  "outcome": "completed",
+  "output_sha256": "bc07bd44e5014032b391979404de41d3a8e53c8ed225b14a8150e248e30736f7",
+  "completed_at": "2026-12-07T04:30:31.717121+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Cover lead presents a false either/or: '一般三角形用 AA、SAS、SSS；直角三角形用 HL' / 'Use AA, SAS or SSS for general triangles; use HL for right triangles.' Right triangles can also use AA/SAS/SSS; HL is an additional criterion. Change to '一般三角形可用 AA、SAS、SSS；直角三角形还可使用 HL' and 'right triangles can also use HL'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "SAS/SSS definitions are imprecise in both languages. ZH '两边比相等' and '三边比相等' omit '两组/三组对应边'; EN 'Two side ratios; included angle equal' and 'Three side ratios equal' are fragments and omit that the corresponding ratios are equal. State: SAS = two pairs of corresponding sides are proportional and the included angles are equal; SSS = three pairs of corresponding sides are proportional."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The 'Not SSS' block is incomplete: 'SSS 要三组边的比。' / 'SSS needs three side ratios.' It omits the equality condition and does not explain that only two side pairs are given here. Correct to 'SSS requires three pairs of corresponding sides in equal ratio; here only two pairs are given.' Also the answer lead '两边比相等' / 'Two side ratios and the included angle are equal' should be 'the ratios of two pairs of corresponding sides are equal, and the included angles are equal'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "HL wording is imprecise in both languages. ZH '斜边与一组直角边的比' says a set/pair of legs, but AB/DE=AC/DF uses one corresponding leg from each triangle; change to '斜边与一条对应直角边的比'. EN 'compare hypotenuse and one leg ratios' (p6) and 'hypotenuse and one leg ratios match' (p8) are fragments; say 'the ratios of the hypotenuses and of one pair of corresponding legs are equal'. The same '一组直角边' error recurs on pages 7 and 8."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English lead 'equal right angles and equal hypotenuse-to-leg ratios' is not equivalent to '直角对应'. 'Equal right angles' is trivial and can obscure that the right angles correspond. Say 'the right angles correspond, and the hypotenuse-to-leg ratios are equal' or 'the right angles correspond; the ratio of the hypotenuses equals the ratio of one pair of corresponding legs'."
+      }
+    ],
+    "evidence": [
+      "Page 3: ∠A=∠D and ∠B=∠E give ∠C=∠F, so △ABC∽△DEF by AA with correspondence A↔D, B↔E, C↔F; correct.",
+      "Page 4: AB/DE=AC/DF and ∠A=∠D; AB,AC include ∠A and DE,DF include ∠D, so SAS similarity is correct.",
+      "Page 5: The answer SAS follows from page 4; the main defect is explanation precision, not the answer.",
+      "Page 6: With ∠C=∠F=90°, AB and DE are hypotenuses; AB/DE=AC/DF is the correct HL similarity condition, but the Chinese wording '一组直角边' conflicts with the formula.",
+      "Pages 7-8: Same HL condition; answer HL is mathematically correct. The English page 7 phrase 'equal right angles' is a translation imprecision, not a P0 error.",
+      "No P0 mathematical errors found; issues are precision, translation and pedagogical clarity."
+    ]
+  }
+}
