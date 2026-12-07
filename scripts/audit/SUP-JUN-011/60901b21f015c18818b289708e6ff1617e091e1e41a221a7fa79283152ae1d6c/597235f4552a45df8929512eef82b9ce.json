@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-011",
+  "fingerprint": "60901b21f015c18818b289708e6ff1617e091e1e41a221a7fa79283152ae1d6c",
+  "call_id": "597235f4552a45df8929512eef82b9ce",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "19662335b4bd991217ee50fadf7d3bf65ca877b60e6abcf1cc409b5dbaba2b0d",
+  "image_sha256": [],
+  "usage": {
+    "input": 50756,
+    "output": 11851,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11269,
+    "totalTokens": 62607
+  },
+  "outcome": "completed",
+  "output_sha256": "0a945c19215bfd94326dddb53cd81367708964680bac485e63f4503774668644",
+  "completed_at": "2026-12-07T07:38:58.714006+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "Worked-example check is false in both languages: after the x<2 case it says '两解都在本段' / 'Both belong.' In fact x=5 belongs to x≥2, and only x=−1 belongs to x<2. Replace with 'x=−1 落在此段；x=5 落在上一段' / 'x=−1 lies in this interval; x=5 lies in the first interval,' or 'each solution lies in its own interval.'"
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Cover lead promises solving both equations and inequalities by zero-point splitting, but the learning goal and the worked/practice sequence cover only equations; page 2 only states the distance interval for |x−a|≤r. Either narrow the lead/goal to absolute-value equations or add an inequality worked example with independent practice and a paired answer."
+      }
+    ],
+    "evidence": [
+      "Page 3 zh-CN and en: |x−2|=3 gives x−2=3 or −(x−2)=3, hence x=5 or x=−1. Substitution verifies |5−2|=3 and |−1−2|=3; x=5 satisfies x≥2, while x=−1 satisfies x<2. The statement that both solutions lie in the x<2 case is therefore false.",
+      "Page 4/5 zh-CN and en: |x+1|=4 gives x+1=4 or x+1=−4, hence x=3 or x=−5. Substitution verifies |3+1|=4 and |−5+1|=4; x=3 satisfies x≥−1 and x=−5 satisfies x<−1, so the practice answer and checks are correct.",
+      "Page 2 zh-CN and en: for r≥0, |x−a|≤r is equivalent to a−r≤x≤a+r, with both endpoints included; the displayed interval and the r≥0 condition are correct. No figures or diagram geometry are present.",
+      "Pages 1–6 bilingual comparison: the equations, case splits, answers, and summary steps match between zh-CN and en; no translation changes a mathematical condition. The remaining defects are the page 3 interval-membership wording and the page 1 equation/inequality scope mismatch.",
+      "Source scope: the packet identifies SUP-JUN-011 as an editorial syllabus extension with planned/not_reviewed status and no external exam claim; the deck does not present the examples as official exam questions."
+    ]
+  }
+}
