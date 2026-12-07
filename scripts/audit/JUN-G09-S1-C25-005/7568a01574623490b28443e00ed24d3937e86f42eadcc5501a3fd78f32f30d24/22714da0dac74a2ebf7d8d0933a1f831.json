@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G09-S1-C25-005",
+  "fingerprint": "7568a01574623490b28443e00ed24d3937e86f42eadcc5501a3fd78f32f30d24",
+  "call_id": "22714da0dac74a2ebf7d8d0933a1f831",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "18a8eb9143ab049ddb4ce559f8550cc265664c3eea5560d089f91c7a95e36805",
+  "image_sha256": [],
+  "usage": {
+    "input": 50618,
+    "output": 17858,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17335,
+    "totalTokens": 68476
+  },
+  "outcome": "completed",
+  "output_sha256": "9d25e85147738e9f2099e6641ca040bddb3077408fb9336d81102c4c91f00ebb",
+  "completed_at": "2026-12-07T05:05:04.830545+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English page 2 omits necessary qualifiers from the Chinese definition: 'slope is height over distance' should be 'height over horizontal distance' (d is the horizontal run), and 'label sides' should be 'label the opposite and adjacent sides.' Restore these so the English definition and construction instructions are mathematically equivalent to the Chinese."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck's goal/source scope mentions elevation, depression, slope, and the source description also lists bearing/navigation, but the deck only applies elevation (page 3) and slope (pages 4-5). Depression is defined but never used in an example or practice, and bearing/navigation is absent. Either narrow the title/goal to the subset actually taught or add at least one depression/bearing application with feedback."
+      }
+    ],
+    "evidence": [
+      "Page 3 zh/en: ∠ABC=90°, elevation at C is 45°, BC=20 m; tan45°=AB/20, so AB=20 m. Correct in both languages; units and takeaway are consistent.",
+      "Pages 4-5 zh/en: i=h/d=1/2 with h=4 m gives d=8 m; tan α=1/2 gives α=arctan(0.5)=26.565...°≈26.6°, and to the nearest degree 27°. Correct in both languages. question_id 'slope-practice-1' matches answer_to, and page 4 does not leak the answer.",
+      "Page 2 zh: i=tan α=h/d and 'vertical height over horizontal distance' is correct. Page 2 en: 'height over distance' is ambiguous because distance could mean slant distance; the English also reduces '对边和邻边' to generic 'sides.'",
+      "Page 0: the source description lists elevation/depression, slope, and bearing/navigation; the deck defines depression but gives no depression application and gives no bearing/navigation content, so the broad title 'Applications of solving right triangles' overpromises relative to the five-card content.",
+      "Pages 1-5: both decks follow cover → explain → example → practice → answer and use the same numerical values; no additional mathematical errors were found in the worked example or practice answer."
+    ]
+  }
+}
