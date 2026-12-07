@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G11-S2-C12-001",
+  "fingerprint": "31b06c7bb5df8b3ab2fdaff3782f71bc730af17943e55b6c961c9da3906cceba",
+  "call_id": "0d179c06d216438f96d7b7ea98b86edb",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "77668e11fcf70351d990a4fd95506d787a8be1c85536cedd567ead16322360be",
+  "image_sha256": [],
+  "usage": {
+    "input": 51408,
+    "output": 18812,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18225,
+    "totalTokens": 70220
+  },
+  "outcome": "completed",
+  "output_sha256": "4c769a3b5ee80699dfa84f42776790d1b480837e9dc90948ca017e22f44b2e6f",
+  "completed_at": "2026-12-07T13:21:37.612284+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "English card 2 reverses the two condition labels. 'No extra points' is attached to C⊆S (every curve point satisfies F=0), which does not exclude extra solutions; 'No missing points' is attached to S⊆C (every solution lies on the curve), which is exactly the no-extra-solution condition. Use precise labels such as 'No missing curve points' for C⊆S and 'No extra solution points' for S⊆C."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both leads say the curve and the equation 'contain each other' (Chinese: 曲线 C 与方程 F(x,y)=0 必须互相包含). An equation is not a set; state that curve C and the solution set S={(x,y):F(x,y)=0} must coincide."
+      }
+    ],
+    "evidence": [
+      "Page 2: let S={(x,y):F(x,y)=0}. The required conditions are C⊆S and S⊆C. The first block's text is C⊆S; the second block's text is S⊆C. The English headings put 'No extra points' on C⊆S and 'No missing points' on S⊆C, reversing the standard no-extraneous/no-missing meaning.",
+      "Page 4: A(-2,0), B(2,0); PA=PB gives (x+2)^2+y^2=(x-2)^2+y^2, hence 8x=0 and x=0, the perpendicular bisector. Correct.",
+      "Pages 5-6: distance to F(0,1) is sqrt(x^2+(y-1)^2), distance to y=-1 is |y+1|; squaring gives x^2+(y-1)^2=(y+1)^2, hence x^2=4y. Since x^2=4y forces y>=0, |y+1|=y+1 and the original equality is recovered; correct.",
+      "Pages 1,3,7: cover goal, locus steps, and summary are otherwise consistent with the source topic; no fabricated provenance is claimed.",
+      "No figure, figure_spec, or figure_scene fields are present in either deck, so there is no diagram geometry to audit."
+    ]
+  }
+}
