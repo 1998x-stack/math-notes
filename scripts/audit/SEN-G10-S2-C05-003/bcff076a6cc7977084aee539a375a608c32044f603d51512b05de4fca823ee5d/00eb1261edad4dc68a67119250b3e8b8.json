@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G10-S2-C05-003",
+  "fingerprint": "bcff076a6cc7977084aee539a375a608c32044f603d51512b05de4fca823ee5d",
+  "call_id": "00eb1261edad4dc68a67119250b3e8b8",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a7011635d4e8799a4585097da0407cbd0dba968aef2eab677442e1eae608c2b9",
+  "image_sha256": [],
+  "usage": {
+    "input": 54298,
+    "output": 25062,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 24459,
+    "totalTokens": 79360
+  },
+  "outcome": "completed",
+  "output_sha256": "c44eb24de0a658b96080fda6cd366af77ee313b78f153b77405ba2e65c18429e",
+  "completed_at": "2026-12-07T11:13:45.430955+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The deck uses 'sec 关系' / 'Secant form' and 1+tan²α=sec²α without defining sec α=1/cos α. With empty prerequisites, this is not self-contained. Add the definition and condition cos α≠0, or remove the sec block."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The takeaway '负角只改变正弦的符号' / 'A negative angle flips sine only' is overbroad: tan(−α)=−tan α also changes sign. Scope it to sine and cosine, e.g. '在正弦与余弦中，正弦变号，余弦不变' / 'For sine and cosine, sine changes sign and cosine does not.'"
+      }
+    ],
+    "evidence": [
+      "zh-CN/en pages 2-5 formulas independently checked: sin²α+cos²α=1; tan α=sin α/cos α and 1+tan²α=sec²α require cos α≠0; sin(π−α)=sin α; cos(π−α)=−cos α; sin(π+α)=−sin α; cos(π+α)=−cos α; sin(π/2−α)=cos α; cos(π/2−α)=sin α; sin(π/2+α)=cos α; cos(π/2+α)=−sin α; sin(−α)=−sin α; cos(−α)=cos α.",
+      "Page 6: α in QII and sin α=3/5 gives cos²α=1−9/25=16/25, so cos α=−4/5 and tan α=(3/5)/(−4/5)=−3/4; both languages match.",
+      "Page 7: 7π/6=π+π/6, so sin(7π/6)=−sin(π/6)=−1/2; both languages match.",
+      "Page 8-9: 5π/4=π+π/4, so cos(5π/4)=−cos(π/4)=−√2/2; the practice/answer pairing q1 is immediate and does not leak the answer.",
+      "Translation comparison: pages 1-9 preserve the same formulas, conditions, operations, example values, practice/answer linkage and quadrant-sign reasoning; the material issues are the page 2 undefined sec notation and page 5 overbroad negative-angle takeaway.",
+      "No figures are present, so no diagram geometry to verify; all checked expressions use real angles and standard exact values consistent with π-based radian notation."
+    ]
+  }
+}
