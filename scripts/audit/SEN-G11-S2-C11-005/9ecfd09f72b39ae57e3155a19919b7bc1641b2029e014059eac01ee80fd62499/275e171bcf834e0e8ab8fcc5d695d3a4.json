@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G11-S2-C11-005",
+  "fingerprint": "9ecfd09f72b39ae57e3155a19919b7bc1641b2029e014059eac01ee80fd62499",
+  "call_id": "275e171bcf834e0e8ab8fcc5d695d3a4",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "712264da6881097a6a1b49ee55c5f30f636736dc432e554104214a8d724b0494",
+  "image_sha256": [],
+  "usage": {
+    "input": 52394,
+    "output": 14944,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14250,
+    "totalTokens": 67338
+  },
+  "outcome": "completed",
+  "output_sha256": "5b3e88db7cc9c06ca2fa91ebfae411630d2bcb35d036ccf2b171e1b319e574a8",
+  "completed_at": "2026-12-07T13:14:02.375645+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Cover promises '用垂足推导公式' / 'Derive with the foot', but page 2 simply states the formula and page 3 only applies it. No derivation via the foot H=(x₀−At,y₀−Bt), t=(Ax₀+By₀+C)/(A²+B²) is shown. Add a derivation card or change the cover lead/goal to avoid overpromising."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The deck goal says to explain why absolute value is needed, but page 2 only says the numerator uses absolute value and page 6 only says distance is nonnegative. It never shows that Ax₀+By₀+C can be negative. Add a signed-expression example or an explicit sentence that |…| is needed so d≥0."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English 'If A,B differ' is ambiguous and can be read as A≠B; the intended condition is that the two equations' A and B coefficients are not already identical. Rewrite both languages as 'If the two equations do not already share the same A and B, rescale one equation so they do.'"
+      }
+    ],
+    "evidence": [
+      "Cards 2, 3, 5, 6: the condition A²+B²>0 and the formula d=|Ax₀+By₀+C|/√(A²+B²) are mathematically correct.",
+      "Card 3: for P(3,2) and l:x+y−1=0, |3+2−1|/√2=4/√2=2√2. The foot H=(1,0) gives PH=√((3−1)²+(2−0)²)=√8=2√2; PH has slope 1 and l has slope −1, so PH⊥l. L(0,1), H(1,0), M(2,−1) are collinear.",
+      "Cards 5–6: for P(1,2) and 3x+4y−10=0, |3·1+4·2−10|/√(3²+4²)=1/5. The common-error note that omitting the denominator gives 1 is correct.",
+      "Card 4: d=|C₁−C₂|/√(A²+B²) is correct only after both line equations share identical A and B coefficients; the rescaling condition is mathematically necessary.",
+      "The zh-CN and en decks are otherwise sentence-for-sentence equivalent in formulas, example data, practice question, answer, and takeaway.",
+      "Figure-scene geometry was checked analytically from the supplied coordinates; no raster, human, or external visual verification is claimed."
+    ]
+  }
+}
