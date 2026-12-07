@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-030",
+  "fingerprint": "448a91b4a5912fe2f35132298740dd46fa1e9cd2fdc20777c4a581ffe32cacc1",
+  "call_id": "b33027f21a8d4e23bd591ae13cfd002d",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "8098b9a018865e17154d511423ec2fd97427c8e24514b5df10bdd14dd24feec9",
+  "image_sha256": [],
+  "usage": {
+    "input": 51670,
+    "output": 27091,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 26573,
+    "totalTokens": 78761
+  },
+  "outcome": "completed",
+  "output_sha256": "1c2570261d4f739358547506c41c40cbfcefe8aee78d11760862be0d0db41f93",
+  "completed_at": "2026-12-07T09:13:23.664633+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Both language takeaways write '同色 = 红红 + 蓝蓝' / 'Same colour = RR + BB', which equates an event to a sum of events/probabilities. Correct to 'P(同色)=P(红红)+P(蓝蓝)' / 'P(same colour)=P(RR)+P(BB)'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English lead 'First whether A occurs, then B.' is incomplete/ungrammatical. Correct to 'First consider whether A occurs, then consider B.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English takeaway 'P(B) adds the two exclusive paths.' is imprecise; probabilities are added, not paths. Correct to 'P(B) is the sum of the probabilities of the two mutually exclusive paths.'"
+      }
+    ],
+    "evidence": [
+      "Page 3: 3 red, 2 blue without replacement gives P(RR)=3/5·2/4=3/10 and P(BB)=2/5·1/4=1/10; P(same colour)=3/10+1/10=2/5. Both languages use the same numbers.",
+      "Pages 5-6: P(A∩B)=0.6·0.5=0.3; P(A^c)=1−0.6=0.4; P(A^c∩B)=0.4·0.25=0.1; P(B)=0.3+0.1=0.4. Both languages agree.",
+      "Page 2: P(A∩B)=P(A)P(B|A) is correctly restricted by P(A)>0 in both languages.",
+      "Page 4: the warning against equal branch probabilities and the rule multiply-along/add-across are mathematically correct and equivalent in both languages.",
+      "Page 5 practice q1 is followed immediately by page 6 answer_to q1; the practice page does not reveal P(B) or P(A∩B).",
+      "No figure inputs are present, so no figure geometry or figure-based answer leak is involved.",
+      "Source scope: both decks label the material as a middle-school supplement; no official curriculum coverage or exam provenance is claimed."
+    ]
+  }
+}
