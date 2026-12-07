@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G11-S2-C11-004",
+  "fingerprint": "42e0b52e4c8c9e8f7dd0101310afb356de2c6081148b053d83971a9679a60487",
+  "call_id": "b014375ef84741fc98a82443234be4bd",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "1608b8c5fa436cd4181b9675dc1af2469ea08f4970342b6a78e05e7a26c41394",
+  "image_sha256": [],
+  "usage": {
+    "input": 52537,
+    "output": 19348,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18515,
+    "totalTokens": 71885
+  },
+  "outcome": "completed",
+  "output_sha256": "556fc6cd92863a15095f0237b38c40bf127d3b95827e91ac14ba49619b4c389b",
+  "completed_at": "2026-12-07T13:12:51.721160+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 8,
+        "severity": "P0",
+        "message": "Both languages claim the angle range keeps tan θ positive. Since θ∈[0,π/2], θ=0 gives tan θ=0, so the general statement is false. Replace 'positive' with 'nonnegative' or state θ∈(0,π/2) explicitly, and keep the π/2 undefined case separate."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The English block heading 'Vertical' on pages 3 and 4 translates 垂直 as vertical. In English 'vertical' means a line parallel to the y-axis, not perpendicular. Use 'Perpendicular' or 'Perpendicular case' on both pages."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The English heading 'Scale by 3' is ambiguous and can mean multiplying the whole fraction by 3. The actual operation is multiplying numerator and denominator by 3: (2−1/3)/(1+2/3) → (6−1)/(3+2)=5/5. Use 'Multiply numerator and denominator by 3' or 'Clear fractions'."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The canonical topic requires distinguishing the undirected angle θ∈[0,π/2] from the directed angle. The deck only defines and uses the undirected angle; it never mentions the directed case. Add a short explicit contrast or a scope note that this deck covers only the undirected angle."
+      }
+    ],
+    "evidence": [
+      "p2: general-form perpendicular test checked with normals: x=1 and y=2 have normals (1,0) and (0,1), dot=0, so the lines are perpendicular; slope test for y=2x+1 and y=−1/2x+3 gives 2(−1/2)=−1.",
+      "p3: formula condition k1k2≠−1 is correct; if k1k2=−1, 1+k1k2=0 and tan θ is undefined at θ=π/2.",
+      "p5: k1=2, k2=−1/2; product −1; therefore l1⊥l2 and θ=π/2.",
+      "p6: k1=2, k2=1/3; |(2−1/3)/(1+2/3)|=|(5/3)/(5/3)|=1; the displayed 5/5 is after multiplying numerator and denominator by 3; hence θ=π/4.",
+      "p7-p8: k1=2, k2=1; |(2−1)/(1+2·1)|=1/3; θ=arctan(1/3) is acute, so the example answer is correct.",
+      "p8 sign check: θ=0 (parallel/coincident lines) gives tan θ=0, so 'positive' is false; 'nonnegative' is the correct general statement.",
+      "p3-p4: English 'Vertical' is not a synonym for 'perpendicular'; a vertical line is x=constant.",
+      "p6: 'Scale by 3' applied to the whole fraction would change its value; the actual valid operation is multiplying numerator and denominator by 3.",
+      "Source scope: the topic description explicitly includes distinguishing undirected angle from directed angle; the deck has no directed-angle content."
+    ]
+  }
+}
