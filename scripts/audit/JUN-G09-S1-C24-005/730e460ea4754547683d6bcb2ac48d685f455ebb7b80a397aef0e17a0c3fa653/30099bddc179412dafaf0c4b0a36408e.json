@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G09-S1-C24-005",
+  "fingerprint": "730e460ea4754547683d6bcb2ac48d685f455ebb7b80a397aef0e17a0c3fa653",
+  "call_id": "30099bddc179412dafaf0c4b0a36408e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "2713e753a7ba6f9c0fbf0c20fd59c6b1c4bc59a6d8dc706f442820d469ba03c7",
+  "image_sha256": [],
+  "usage": {
+    "input": 51443,
+    "output": 16698,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16079,
+    "totalTokens": 68141
+  },
+  "outcome": "completed",
+  "output_sha256": "9c5a6185f1f8bd6185bd0a510dd7e4a57d8ac5f1cffefcd1b09cd54267275bac",
+  "completed_at": "2026-12-07T04:21:56.048808+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Similar triangles' omits the 'properties' focus present in the Chinese cover '相似三角形的性质' and the deck title. Change it to 'Properties of similar triangles' (or equivalent) so the English cover states the same lesson."
+      },
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "The statement 'All length ratios in similar triangles use k' and 'Heights, medians and bisectors have ratio k' omits the necessary condition 'corresponding'. Non-corresponding lengths do not generally have ratio k. Add 'corresponding' in the English title/lead/block and align the Chinese lead/takeaway to '对应长度比'."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The formulas P1/P2=k and S1/S2=k² do not define which triangle is 1 or 2, nor the direction of k. The examples use k=large/small (k=9/3=3 and 26/13=2), so students can invert the ratio. Define k and the subscripts explicitly, or label ratios as large/small."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The goal asks students to explain why the area ratio is k², but the page only asserts that area 'scales again' and gives a numeric example. Add the base-height scaling reason: corresponding base and height both scale by k, so area scales by k·k=k², and ask students to state this in the feedback."
+      }
+    ],
+    "evidence": [
+      "Page 5: k=9/3=3; perimeters 3+4+5=12 and 9+12+15=36; 3-4-5 and 9-12-15 are right triangles, so areas are (1/2)(3)(4)=6 and (1/2)(9)(12)=54; 54/6=9=3².",
+      "Pages 6-7: k=26/13=2; small perimeter 5+12+13=30, large perimeter 60; small area (1/2)(5)(12)=30, large area 4×30=120; large sides 10,24,26 give (1/2)(10)(24)=120.",
+      "Page 2: AB/DE=BC/EF=CA/FD=k is consistent with correspondence A↔D, B↔E, C↔F.",
+      "Page 3: corresponding heights, medians, angle bisectors and perimeters scale by k; the qualification 'corresponding' is essential for truth.",
+      "Page 4: area ratio k² follows when both base and height lengths are multiplied by k."
+    ]
+  }
+}
