@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G11-S1-C08-002",
+  "fingerprint": "c6977cedc341391769e3226c31a3a0d20c06f509442bad718a56fb51235f51e2",
+  "call_id": "21eb38a1ba704a859f222452891d677f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "785be343c24348667a8f5d7e5d695dab6e3d0f99a113736c9cca1965eb572785",
+  "image_sha256": [],
+  "usage": {
+    "input": 53065,
+    "output": 15727,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14958,
+    "totalTokens": 68792
+  },
+  "outcome": "completed",
+  "output_sha256": "63089898f9d741b5208b7d4d381d4c06b9383c993d0e17be611182f3b4e975a2",
+  "completed_at": "2026-12-07T12:19:15.444359+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Coordinate vector math' is not equivalent to Chinese '向量的坐标运算' / topic title 'Vector operations in coordinates'; it is vague and misnames the topic. Correct to 'Vector operations in coordinates'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead 'Sums, scaling, parallel, midpoint.' omits subtraction from Chinese '加减、数乘、平行与中点。'. Correct to 'Sums and differences, scalar multiples, parallel condition, midpoint.'"
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English deck goal says 'vector sums' but Chinese goal says '向量加减'; subtraction is omitted. Correct to 'vector sums and differences'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The distance formula d=sqrt(Δx²+Δy²) is valid only in a rectangular/orthonormal coordinate system; the card states only A(x1,y1), B(x2,y2). Add the assumption 'in a plane rectangular coordinate system' or 'with standard orthonormal basis'."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The practice and page-8 feedback cover a+b, 2a, |AB| and midpoint but not the parallel condition, although the deck goal includes parallel tests and page 4 only states the formula. Add a parallel subquestion and answer, e.g. a=(2,−1), b=(−4,2) (det=0)."
+      }
+    ],
+    "evidence": [
+      "Page 3: a=(3,1), b=(1,2); a+b=(4,3), a−b=(2,−1), 3a=(9,3) all verified.",
+      "Pages 7–8: a=(2,−1), b=(−1,3); a+b=(1,2), 2a=(4,−2); A(1,1), B(4,5) gives Δ=(3,4), |AB|=sqrt(9+16)=5, midpoint=(5/2,3), all verified.",
+      "Page 4: with b≠0, x1y2−x2y1=0 is equivalent to a=λb; the nonzero-b condition is stated in the lead and takeaway.",
+      "Page 5: the distance formula is correct for the practice data under rectangular/orthonormal coordinates, but the coordinate-system/basis assumption is not stated.",
+      "Page 1/page 0: Chinese title/lead/goal use '加减'/'向量加减', while English uses 'Coordinate vector math'/'Sums...'/'vector sums', omitting subtraction and changing the topic wording.",
+      "Page 7: practice has q1 and page 8 has answer_to q1; no answer leak on page 7, but no parallel-test item/feedback is present.",
+      "No figures are used in either deck, so there are no figure-label/coordinate checks."
+    ]
+  }
+}
