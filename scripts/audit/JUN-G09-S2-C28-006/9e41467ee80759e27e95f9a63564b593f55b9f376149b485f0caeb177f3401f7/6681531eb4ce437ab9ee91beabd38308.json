@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G09-S2-C28-006",
+  "fingerprint": "9e41467ee80759e27e95f9a63564b593f55b9f376149b485f0caeb177f3401f7",
+  "call_id": "6681531eb4ce437ab9ee91beabd38308",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "9524072f08cfa18cfeb3add7cdde930de0d709f3b1f7e48daf3c08371b83acc8",
+  "image_sha256": [],
+  "usage": {
+    "input": 50810,
+    "output": 21580,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20632,
+    "totalTokens": 72390
+  },
+  "outcome": "completed",
+  "output_sha256": "3ad286d8d42f0e577776a79c8199143d0df6fb1c0584b77f9cd8e01332b4b99c",
+  "completed_at": "2026-12-07T06:33:10.219045+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "Card 6 uses h=f/w and says area=frequency count with total n, but calls it a '频数直方图' and the Chinese cue says '面积表示频率'. A standard frequency histogram (vertical axis=frequency count) has total area n×w, not n; a relative-frequency-density histogram has total area 1. State the vertical axis explicitly as frequency/class width (频数/组距) and rename the chart accordingly, and change the cue to '面积表示频数' / 'Area gives frequency count' (or change the formula and sum if using relative frequency)."
+      },
+      {
+        "page": 7,
+        "severity": "P0",
+        "message": "Card 7 says '频数直方图面积和为 n' without the necessary axis condition. This is true only when the vertical axis is frequency/class width (频数/组距); with the usual frequency-count axis the total is n×w, and with relative frequency/class width it is 1. Add the condition to the first clause and keep the second clause for 频率/组距."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover lead 'Use grouped data to read a histogram' is not equivalent to the Chinese '从极差到直方图，学会用分组整理数据。' It drops the range→histogram route and the goal of organising data by grouping. Use e.g. 'From range to histogram: learn to organise data by grouping.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The practice has range 7 and class width 2, so 7/2=3.5; three classes would end at [1,7) and omit 8. The answer correctly uses four classes but does not explain rounding up. Add the class-count reasoning (round up to 4, or show that three classes do not cover 8) in the example or answer."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Interval notation [a,b) is introduced in the first worked example without a key and may be above the Grade 9 stage. Replace with inequality notation such as 2≤x<4 or add a one-line notation key before first use."
+      }
+    ],
+    "evidence": [
+      "Page 3: data 2,3,3,5,6,7,7,8,9,10; range 10−2=8; width 2; counts [2,4)=3, [4,6)=1, [6,8)=3, [8,10]=3; sum 10. Correct.",
+      "Page 4/5: data 1,2,2,4,5,6,6,8; range 8−1=7; width 2; counts [1,3)=3, [3,5)=1, [5,7)=3, [7,9]=1; sum 8. Correct, but 7/2=3.5 requires rounding up to 4 classes, which is not explained.",
+      "Page 6: standard frequency-count axis would give total area (3+1+3+3)×2=20 for the page 3 example, not 10; frequency/class-width axis gives total 10; relative-frequency/class-width axis gives total 1. The card mixes these labels.",
+      "Page 7: the total-area claim needs the vertical-axis condition; n is correct only for frequency/class-width, not for frequency count (n×w) or relative frequency/class width (1).",
+      "Both languages were checked page by page; the symbolic formulas R=xmax−xmin and f/w=h are structurally identical, and the worked counts and answers match. No figures are present to validate.",
+      "No exam-board provenance or human verification is claimed; the source is a curriculum directory row, and the examples are synthetic."
+    ]
+  }
+}
