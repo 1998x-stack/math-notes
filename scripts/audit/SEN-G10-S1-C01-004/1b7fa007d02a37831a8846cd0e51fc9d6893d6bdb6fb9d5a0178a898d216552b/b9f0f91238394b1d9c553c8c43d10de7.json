@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G10-S1-C01-004",
+  "fingerprint": "1b7fa007d02a37831a8846cd0e51fc9d6893d6bdb6fb9d5a0178a898d216552b",
+  "call_id": "b9f0f91238394b1d9c553c8c43d10de7",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "32b6d559a9f1c0dbd5b9f0fdf53a549524cd11c068292f057506a8d0a65406a4",
+  "image_sha256": [],
+  "usage": {
+    "input": 50610,
+    "output": 18430,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17932,
+    "totalTokens": 69040
+  },
+  "outcome": "completed",
+  "output_sha256": "3c131258345fbeee70617b0ed32bc074ca025bdb6303a3675b2400a53920dfe1",
+  "completed_at": "2026-12-07T09:48:22.652183+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English deck goal says 'using a counterexample or equivalence', while the Chinese goal says '用反例和等价关系' (counterexamples and equivalence). The English weakens the stated goal and is not translation-equivalent. Change the English goal to 'using counterexamples and equivalence' (or align both versions)."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Chinese cover takeaway '先交换，再否定' means 'first swap, then negate' and does not match the English 'Swap, negate, or both'. It can mislead learners about forming the converse/inverse/contrapositive. Replace with '可交换、可否定，也可两者都做；等价关系帮你少判断一次。' or equivalent."
+      }
+    ],
+    "evidence": [
+      "Page 3 zh/en: over R, x>2→x>1 is true; converse x>1→x>2 is false at x=1.5; inverse x≤2→x≤1 is false (e.g. x=1.5 or x=2); contrapositive x≤1→x≤2 is true.",
+      "Pages 4-5 zh/en: with real a,b, a=0→ab=0 is true; converse ab=0→a=0 is false at a=1,b=0; inverse a≠0→ab≠0 is false at a=1,b=0; contrapositive ab≠0→a≠0 is true.",
+      "Page 2 zh/en definitions of converse, inverse and contrapositive are correct, and the two equivalence pairs are stated correctly.",
+      "No figure, figure_spec or figure_scene inputs are present, so no diagram geometry or label-alignment claims require verification.",
+      "Page 5 inherits the real a,b domain stated on page 4 and uses a valid real counterexample; no mathematical error found there.",
+      "The examples and practice are original teaching examples; the deck does not claim exam provenance. Source topic scope is four proposition forms, consistent with the content.",
+      "Translation comparison found the deck-level goal and cover-takeaway mismatches listed above; no other mathematical or domain errors were found."
+    ]
+  }
+}
