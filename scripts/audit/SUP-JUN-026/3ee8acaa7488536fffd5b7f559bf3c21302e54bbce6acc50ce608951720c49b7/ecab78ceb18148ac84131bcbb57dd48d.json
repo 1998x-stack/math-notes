@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-026",
+  "fingerprint": "3ee8acaa7488536fffd5b7f559bf3c21302e54bbce6acc50ce608951720c49b7",
+  "call_id": "ecab78ceb18148ac84131bcbb57dd48d",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "19a9dc52ae9ab5ba879d6a489899048016acb96ec899414c9544de496a76f610",
+  "image_sha256": [],
+  "usage": {
+    "input": 51970,
+    "output": 29567,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 28875,
+    "totalTokens": 81537
+  },
+  "outcome": "completed",
+  "output_sha256": "e8a21a2a61d712e1fb834cd3f0aaf8685babb0091ba4abdb82f112ba3d2faacd",
+  "completed_at": "2026-12-07T09:01:16.637077+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English goal says 'find one from the other', making the task bidirectional; the Chinese goal and deck only require finding the tangent-chord angle from a given inscribed angle. Change to: 'then find the corresponding tangent-chord angle from a given inscribed angle.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English takeaway 'Only the same-arc angle is equal' is incomplete: it omits that the tangent-chord angle is equal to the inscribed angle and omits 'inscribed'. Change to: 'The tangent-chord angle equals only the inscribed angle that intercepts the same arc.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The figure shows two equal angle marks but does not highlight or label arc TA, so the same-arc condition cannot be checked from the figure. Add a highlighted arc TA or an 'arc TA' label."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The independent practice says 'Same setup' and does not restate that PT is tangent at T, TA is a chord, and B lies on the other arc; it is not self-contained. Add a small diagram or restate the full configuration with angle TBA = 35 degrees."
+      }
+    ],
+    "evidence": [
+      "Page 2 coordinates: T=(3,0), A=(-1.5,3√3/2), B=(-1.5,-3√3/2). TP=(0,4), TA=(-4.5,2.598); cos angle PTA = 10.392/(4*5.196)=0.5, so angle PTA=60 degrees. BT=(4.5,2.598), BA=(0,5.196); cos angle TBA = 13.5/(5.196^2)=0.5, so angle TBA=60 degrees. Central angle TOA=120 degrees, half is 60 degrees.",
+      "Page 4: Given angle TBA=60 degrees, the tangent-chord angle intercepting the same arc TA is 60 degrees; the opposite tangent ray gives the supplement 120 degrees, so the acute angle is 60 degrees.",
+      "Page 5: Given angle TBA=35 degrees, the corresponding tangent-chord angle is 35 degrees; the opposite tangent ray gives 145 degrees, so the acute angle is 35 degrees. Page 6 answer 35 degrees and supplement 145 degrees are consistent.",
+      "Translation check: Chinese card 1 goal is direction-specific, while English says 'find one from the other'; English card 2 takeaway omits the inscribed angle and the equality target; both languages' card 5 practice relies on 'same setup' rather than restating the configuration."
+    ]
+  }
+}
