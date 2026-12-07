@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G09-S1-C26-004",
+  "fingerprint": "c7e93d05b6283ee7da73240e9c489c0698da04cc1be113278db0eeada2ad391b",
+  "call_id": "9a30b549eb5c4c7884dbcc93a112bd08",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "bcc5691cfe798b5d33e6e3f0a61bfd0a77240eab765b7823fbf81529a141988d",
+  "image_sha256": [],
+  "usage": {
+    "input": 51412,
+    "output": 21894,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21327,
+    "totalTokens": 73306
+  },
+  "outcome": "completed",
+  "output_sha256": "c6de3175f525ae605d37abdc482016c4dfdc7b9f82df04f5f51f04f8ff716644",
+  "completed_at": "2026-12-07T05:13:13.189150+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover takeaway says 'check a' but the Chinese says '看 a 的符号' (check the sign of a). The missing 'sign' weakens the key decision rule. Change to 'Find h and k, then check the sign of a.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English page 2 uses 'axis' in the title, lead and block title for Chinese '对称轴'. 'Axis' alone is ambiguous (coordinate axis) and inconsistent with 'axis of symmetry' used on later pages. Change to 'axis of symmetry' in all three places."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English practice terminology and action are weaker than the Chinese: 'extremum' is an advanced/calculus term for the stated grade-9 stage, and the takeaway 'then use the sign of a' omits the Chinese '判断最值' (determine the maximum/minimum value). Use 'maximum or minimum value' in the goal/lead, make the task/takeaway explicitly ask for and determine that value, and change page 6 block title 'Extremum' to 'Maximum value' to match the specific answer."
+      }
+    ],
+    "evidence": [
+      "Page 3: y=2(x−1)²−3 has vertex (1,−3) and axis x=1. Since 2>0 and (x−1)²≥0, y≥−3 with equality at x=1; the minimum value is −3. The figure_spec {kind:'quadratic-function', a:2, h:1, k:-3} matches this example.",
+      "Pages 5–6: y=−(x+2)²+4 = −(x−(−2))²+4, so h=−2 and k=4. The vertex is (−2,4), the axis is x=−2. Since a=−1<0, y≤4 with equality at x=−2; the maximum value is 4. The answer page states this correctly.",
+      "Page 2 and page 4 correctly impose a≠0; page 4 correctly states that a>0 gives minimum k at x=h and a<0 gives maximum k at x=h.",
+      "The Chinese and English decks use the same formulas, practice function, question_id/answer_to pairing, and figure parameters. The remaining defects are terminology/localisation and explicitness of the requested extremum value, not wrong algebra."
+    ]
+  }
+}
