@@ -1,0 +1,286 @@
+{
+  "title": "Determining a circle",
+  "series": "Grade Nine · Circles and regular polygons",
+  "theme": "morandi",
+  "mode": "student-feed",
+  "goal": "Given three non-collinear points, find the circumcentre and radius.",
+  "platform": "douyin",
+  "stage": "middle-school",
+  "language": "en",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "purpose": "hook",
+      "title": "3 points, one circle",
+      "eyebrow": "Grade Nine · Circles and regular polygons",
+      "lead": "For three non-collinear points, how do we find the unique circumcentre and radius?",
+      "cue": "First check",
+      "takeaway": "Non-collinear points give one circle."
+    },
+    {
+      "layout": "concept",
+      "purpose": "explain",
+      "title": "Where is the circumcentre?",
+      "eyebrow": "Concept",
+      "lead": "The circumcentre is the same distance from A, B and C.",
+      "formula": "<math display=\"block\"><mi>OA</mi><mo>=</mo><mi>OB</mi><mo>=</mo><mi>OC</mi></math>",
+      "figure_scene": {
+        "bounds": [
+          -4,
+          4,
+          -3,
+          5
+        ],
+        "objects": [
+          {
+            "kind": "point",
+            "id": "A",
+            "x": -3,
+            "y": 0
+          },
+          {
+            "kind": "point",
+            "id": "B",
+            "x": 3,
+            "y": 0
+          },
+          {
+            "kind": "point",
+            "id": "C",
+            "x": 0,
+            "y": 4
+          },
+          {
+            "kind": "point",
+            "id": "O",
+            "x": 0,
+            "y": 0.875
+          },
+          {
+            "kind": "polygon",
+            "id": "T",
+            "points": [
+              "A",
+              "B",
+              "C"
+            ],
+            "style": "accent"
+          },
+          {
+            "kind": "midpoint",
+            "id": "M",
+            "points": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "kind": "midpoint",
+            "id": "N",
+            "points": [
+              "A",
+              "C"
+            ]
+          },
+          {
+            "kind": "segment",
+            "id": "s1",
+            "points": [
+              "M",
+              "O"
+            ],
+            "style": "guide"
+          },
+          {
+            "kind": "segment",
+            "id": "s2",
+            "points": [
+              "N",
+              "O"
+            ],
+            "style": "guide"
+          },
+          {
+            "kind": "circle",
+            "id": "K",
+            "center": "O",
+            "radius": 3.125,
+            "style": "secondary"
+          },
+          {
+            "kind": "segment",
+            "id": "r1",
+            "points": [
+              "O",
+              "A"
+            ],
+            "style": "secondary"
+          },
+          {
+            "kind": "segment",
+            "id": "r2",
+            "points": [
+              "O",
+              "B"
+            ],
+            "style": "secondary"
+          },
+          {
+            "kind": "segment",
+            "id": "r3",
+            "points": [
+              "O",
+              "C"
+            ],
+            "style": "secondary"
+          },
+          {
+            "kind": "right-angle",
+            "id": "R1",
+            "points": [
+              "A",
+              "M",
+              "O"
+            ]
+          },
+          {
+            "kind": "right-angle",
+            "id": "R2",
+            "points": [
+              "A",
+              "N",
+              "O"
+            ]
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "perpendicular",
+            "pairs": [
+              [
+                "A",
+                "M"
+              ],
+              [
+                "O",
+                "M"
+              ]
+            ]
+          },
+          {
+            "kind": "perpendicular",
+            "pairs": [
+              [
+                "A",
+                "N"
+              ],
+              [
+                "O",
+                "N"
+              ]
+            ]
+          },
+          {
+            "kind": "equal_length",
+            "pairs": [
+              [
+                "O",
+                "A"
+              ],
+              [
+                "O",
+                "B"
+              ]
+            ]
+          },
+          {
+            "kind": "equal_length",
+            "pairs": [
+              [
+                "O",
+                "B"
+              ],
+              [
+                "O",
+                "C"
+              ]
+            ]
+          },
+          {
+            "kind": "on_circle",
+            "point": "A",
+            "circle": "K"
+          },
+          {
+            "kind": "on_circle",
+            "point": "B",
+            "circle": "K"
+          },
+          {
+            "kind": "on_circle",
+            "point": "C",
+            "circle": "K"
+          }
+        ]
+      },
+      "caption": "Circle through A, B and C with centre O.",
+      "cue": "Look at O",
+      "takeaway": "The intersection of two perpendicular bisectors is the circumcentre."
+    },
+    {
+      "layout": "derivation",
+      "purpose": "example",
+      "title": "Example: find the centre",
+      "eyebrow": "Coordinates",
+      "lead": "Take A(−3,0), B(3,0) and C(0,4).",
+      "blocks": [
+        {
+          "title": "Set the centre",
+          "math": "<math display=\"block\"><mi>O</mi><mo>=</mo><mrow><mo>(</mo><mn>0</mn><mo>,</mo><mi>k</mi><mo>)</mo></mrow></math>"
+        },
+        {
+          "title": "Write an equation",
+          "math": "<math display=\"block\"><mn>9</mn><mo>+</mo><msup><mi>k</mi><mn>2</mn></msup><mo>=</mo><msup><mrow><mo>(</mo><mn>4</mn><mo>−</mo><mi>k</mi><mo>)</mo></mrow><mn>2</mn></msup></math>"
+        },
+        {
+          "title": "Solve",
+          "math": "<math display=\"block\"><mi>O</mi><mo>=</mo><mrow><mo>(</mo><mn>0</mn><mo>,</mo><mfrac><mn>7</mn><mn>8</mn></mfrac><mo>)</mo></mrow><mo>,</mo><mi>R</mi><mo>=</mo><mfrac><mn>25</mn><mn>8</mn></mfrac></math>"
+        }
+      ],
+      "cue": "Follow steps",
+      "takeaway": "Set the centre, then use equal distances."
+    },
+    {
+      "layout": "concept",
+      "purpose": "practice",
+      "title": "Your turn",
+      "eyebrow": "Another triangle",
+      "lead": "D(0,0), E(6,0), F(0,8). Find the circumcentre and radius of △DEF.",
+      "question_id": "q1",
+      "cue": "Try first",
+      "takeaway": "Write the centre and radius, then check the next card."
+    },
+    {
+      "layout": "summary",
+      "purpose": "answer",
+      "title": "Answer and recap",
+      "eyebrow": "Practice q1",
+      "lead": "The centre is the midpoint of EF.",
+      "formula": "<math display=\"block\"><mi>O</mi><mo>=</mo><mrow><mo>(</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>)</mo></mrow><mo>,</mo><mi>R</mi><mo>=</mo><mn>5</mn></math>",
+      "answer_to": "q1",
+      "blocks": [
+        {
+          "title": "Why",
+          "text": "EF is the hypotenuse; its midpoint is equidistant from all three vertices."
+        },
+        {
+          "title": "Check",
+          "text": "O is 5 units from D, E and F."
+        }
+      ],
+      "cue": "Check",
+      "takeaway": "Circumcircle: fix the centre, then measure the radius."
+    }
+  ]
+}
