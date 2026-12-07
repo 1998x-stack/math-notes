@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G09-S2-C28-007",
+  "fingerprint": "f523414f2bf655466ad5042f1c9856ae552d0b8a3f53f34156041b2feb7f869c",
+  "call_id": "8640ade9b4854b379175dcc07d381ed9",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6ffd07dfe0ba050d561f69cc082cfc14257f8297854dbcd883bf330ce398e8c2",
+  "image_sha256": [],
+  "usage": {
+    "input": 50849,
+    "output": 16153,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15572,
+    "totalTokens": 67002
+  },
+  "outcome": "completed",
+  "output_sha256": "38d12ce17d44f43c606dbe882fb64215741c55b76701f6d77957189fdae8ce6c",
+  "completed_at": "2026-12-07T06:30:33.406586+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English lead says \"Random sampling reduces bias\" while zh-CN says \"随机抽样有助于减少偏差\". The English is stronger: random sampling can help reduce selection bias only with a proper sampling frame and no nonresponse; it does not remove all bias. Use \"Random sampling helps reduce bias\" or \"can help reduce selection bias\" to preserve the Chinese qualification."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English lead \"daily times (min)\" omits \"reading\" from zh-CN \"每日阅读时间（分钟）\" and can be read as clock times. Use \"daily reading times (min)\" to preserve the variable being measured."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English title \"Larger samples: what changes?\" is not equivalent to zh-CN \"样本量增大，误差一定小吗\"; it loses the yes/no misconception about whether error necessarily decreases. Use a title such as \"Larger samples: does error necessarily decrease?\"."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English wrong block \"Bigger sample: each estimate is closer.\" omits \"single\", \"necessarily\", and \"true value\"; English correct block \"Bigger sample cuts random error; bias remains.\" omits zh-CN \"通常\" and states a deterministic reduction. Revise to something like: \"A larger sample usually reduces random error, but it does not guarantee that a single estimate is closer to the true value; bias remains.\""
+      }
+    ],
+    "evidence": [
+      "Page 2: sample-mean formula bar x = (x1+...+xn)/n, n>=1 is correct; both decks state the representative-sample condition.",
+      "Page 3: 4+6+5+7+8 = 30; 30/5 = 6 min. Both decks state 6 min correctly.",
+      "Page 4 zh-CN correctly distinguishes random error from sampling bias and qualifies the correction with \"通常\"; the English correct block loses that qualification.",
+      "Page 5: 12+15+14+13+16+14 = 84; 84/6 = 14 kg. The practice page does not reveal the answer; page 6 feedback matches with 14 kg and the representative-sample condition.",
+      "Page 4 wrong/correct roles are explicitly labelled, so the comparison does not rely on colour alone.",
+      "Page 6 answer and units are consistent in both languages; no arithmetic or unit error found.",
+      "No exam-board provenance is claimed in the deck."
+    ]
+  }
+}
