@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G10-S2-C06-004",
+  "fingerprint": "a6f1193e6d6fda8de95244040fd224479f6d0a2f834dc6957c58b13589332d7e",
+  "call_id": "8e674f0bd1134f169322e0e5f0c5b102",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "89c8dd062c7ba230ba37a29f3f8a4b0c51a6a0a7045688f997f3772afad61cce",
+  "image_sha256": [],
+  "usage": {
+    "input": 53163,
+    "output": 11087,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10340,
+    "totalTokens": 64250
+  },
+  "outcome": "completed",
+  "output_sha256": "19b32280d010d7a7f8305e6e4fba549a6dca872a62480aa2d049212df633c064",
+  "completed_at": "2026-12-07T11:47:26.058793+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The three 'Definition' cards on pages 2–4 list only domain and range; they do not state the defining inverse relation, e.g. y=arcsin x ⇔ sin y=x with y∈[-π/2,π/2], and analogous statements for arccos and arctan. Add these equivalences so the later evaluations and cancellation rule are justified."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The worked example says to confirm both angles lie in their principal ranges, but only prints the values. Add explicit checks: π/6∈[-π/2,π/2] for arcsin(1/2), and 2π/3∈[0,π] for arccos(-1/2)."
+      },
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "The practice prompt asks learners to state the principal interval used, but the answer page only gives arctan(√3)=π/3 and arccos(0)=π/2. Add π/3∈(-π/2,π/2) and π/2∈[0,π] to complete the requested feedback."
+      },
+      {
+        "page": 9,
+        "severity": "P1",
+        "message": "The recap states arcsin x + arccos x = π/2 without its domain. Add x∈[-1,1] explicitly in both languages."
+      }
+    ],
+    "evidence": [
+      "Page 2–4 domain/range checks are mathematically correct: arcsin: [-1,1]→[-π/2,π/2]; arccos: [-1,1]→[0,π]; arctan: ℝ→(-π/2,π/2).",
+      "Page 5: sin(π/6)=1/2 and cos(2π/3)=-1/2; π/6∈[-π/2,π/2] and 2π/3∈[0,π], so both stated values are correct but the requested interval confirmation is not shown.",
+      "Page 6: sin(5π/6)=1/2 and 5π/6∉[-π/2,π/2], hence arcsin(sin(5π/6))=π/6; the cancellation warning is mathematically correct.",
+      "Pages 7–8: tan(π/3)=√3 and cos(π/2)=0; π/3∈(-π/2,π/2) and π/2∈[0,π], so the values are correct, but the answer omits the explicitly requested principal intervals.",
+      "Page 9: arcsin x + arccos x = π/2 is valid for x∈[-1,1], including x=±1; the domain condition should be stated explicitly.",
+      "Sentence-by-sentence comparison of the zh-CN and en decks shows equivalent mathematical statements and parallel pedagogical wording; the identified omissions occur in both languages."
+    ]
+  }
+}
