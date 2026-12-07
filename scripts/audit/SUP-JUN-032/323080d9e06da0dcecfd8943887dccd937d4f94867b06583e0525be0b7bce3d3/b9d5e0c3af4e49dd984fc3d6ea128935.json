@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-032",
+  "fingerprint": "323080d9e06da0dcecfd8943887dccd937d4f94867b06583e0525be0b7bce3d3",
+  "call_id": "b9d5e0c3af4e49dd984fc3d6ea128935",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "17159f9ea4d8d87e88e16abfe26012424a4032cf87522d83fffa7805912ccb59",
+  "image_sha256": [],
+  "usage": {
+    "input": 50948,
+    "output": 12109,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11152,
+    "totalTokens": 63057
+  },
+  "outcome": "completed",
+  "output_sha256": "657058d2802117c1bdfffe050158a981c41ef9ef2cc71c0540123cd203f4f55d",
+  "completed_at": "2026-12-07T09:24:45.339430+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English deck uses 'frequency' for f=N/n throughout; in English statistics 'frequency' commonly means the count N, while N/n is 'relative frequency' (or experimental probability). Use 'relative frequency' consistently in titles, definitions, practice and summary."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Frequency stable?' is not equivalent to '频率越试越稳吗？': it is a fragment and omits the increasing-trials comparison. The English takeaway also drops the key action 'compare the distance from the stable probability'. Replace with an equivalent complete question and takeaway, e.g. 'Does relative frequency stabilize with more trials?' and 'Calculate relative frequency, then compare its distance from the probability.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English definition 'N is the number of A' is ambiguous and can mean the number of outcomes labelled A rather than the number of times event A occurs. Rewrite as 'N is the number of times event A occurs; n is the total number of trials', and state 0≤N≤n when presenting the formula as a definition."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English block title 'One more' is mathematically misleading: the record changes from n=30 to n=100, not by one additional trial. Use 'More trials' or 'Later record'. Also 'stable probability 0.50' should be phrased as the probability P=0.50 to avoid implying the probability itself fluctuates."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English distance statements 'From 0.50: 0.30→0.05' and 'From 0.50: 0.05→0.10' are ambiguous; 0.30 and 0.05 are distances, not values moved from 0.50. Say explicitly 'Distance from 0.50: 0.30→0.05' and similarly for the second row."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English summary lead 'Frequency estimates probability, but still fluctuates' drops the condition 'independent repeated trials under the same conditions' present in the Chinese lead as '独立重复'. Restore the condition and use 'relative frequency' so the summary does not overgeneralize."
+      }
+    ],
+    "evidence": [
+      "Page 2: f=N/n with n≥1; N is an occurrence count and must satisfy 0≤N≤n; all supplied records satisfy this.",
+      "Page 3: 8/10=0.80, 9/20=0.45, 12/30=0.40, 52/100=0.52; distances from 0.50 are 0.30, 0.05, 0.10, 0.02, so 0.80→0.45 is closer, 0.45→0.40 is farther, and 0.40→0.52 is closer; the example's non-monotone point is correct.",
+      "Page 4: |0.80−0.50|=0.30, |0.45−0.50|=0.05, |0.40−0.50|=0.10; the stated 0.30→0.05 and 0.05→0.10 comparisons are arithmetically correct.",
+      "Pages 5–6: 6/10=0.60, 11/20=0.55, 15/40=0.375; distances from 0.50 are 0.10, 0.05, 0.125; the claim 'always gets closer' is false because 0.55→0.375 moves farther.",
+      "Page 6 answer: 0.55 is 0.05 from 0.50 and 0.375 is 0.125 from 0.50; the answer and stated refutation are mathematically correct.",
+      "No figure, figure_spec or figure_scene fields are present, so there is no diagram geometry, endpoint or SVG label to verify; the teaching is carried by text and MathML.",
+      "Source scope: the example is labelled 自编/illustrative and no official curriculum or exam provenance is claimed; no source-scope violation found."
+    ]
+  }
+}
