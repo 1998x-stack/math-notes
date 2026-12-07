@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G09-S1-C25-004",
+  "fingerprint": "a966fd21cd09c6dbd732c1cc31fdb81103fc7b1c9d8221787a87f60e038683c5",
+  "call_id": "538765bda02c42d7a23f60a4d1ad9fed",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3ad1b7ad238e54f05debe7c1d380f452d145684013196cb10d24561405d7fcaf",
+  "image_sha256": [],
+  "usage": {
+    "input": 52517,
+    "output": 25838,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 25246,
+    "totalTokens": 78355
+  },
+  "outcome": "completed",
+  "output_sha256": "85fd6adece40e35c023c6a648260b3cb618b4036295763cc6ddbb3d3540e6fd5",
+  "completed_at": "2026-12-07T05:02:14.498448+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The takeaway '已知两边，先用余弦求一角 / With two sides, use cosine for one angle' is overgeneralized. Cosine is correct for this example because the known sides are b (adjacent to A) and c (hypotenuse). If the known sides are a and c, use sine; if a and b, use tangent. Correction: scope the statement to b and c, or say 'use the trig ratio containing the two known sides'; in English also replace 'then complements' with 'then use complementary angles'."
+      }
+    ],
+    "evidence": [
+      "Page 1: cover lead correctly states two sides or one side plus one angle; no numerical claim to verify.",
+      "Page 2: standard labeling c hypotenuse opposite C, a opposite A, b opposite B; a^2+b^2=c^2 and A+B=90° are correct for a nondegenerate right triangle.",
+      "Page 3: sin A=a/c, cos A=b/c, tan A=a/b match the stated labeling for acute A.",
+      "Page 4: A=30°, c=8 gives B=90°-30°=60° and a=8 sin30°=4; correct.",
+      "Page 5: b=4, c=8 gives cos A=b/c=4/8=1/2, so A=60° and B=30°; the worked example is correct, but the generic takeaway is not valid for arbitrary known side pairs.",
+      "Page 6: a=sqrt(c^2-b^2)=sqrt(8^2-4^2)=sqrt48=4sqrt3; correct.",
+      "Page 7: practice with A=45°, b=7 has a=7 tan45°=7 and c=7/cos45°=7sqrt2; no answer is shown on the practice page.",
+      "Page 8: feedback gives tan45°=a/7=1 so a=7, and cos45°=7/c=sqrt2/2 so c=7sqrt2; correct and immediately follows the practice.",
+      "The English deck matches the Chinese givens, steps, formulas, and answers; the same overgeneralized page-5 takeaway occurs in English.",
+      "No figures are used, so there is no SVG geometry to contradict the text; no exam-board or foreign source provenance is claimed."
+    ]
+  }
+}
