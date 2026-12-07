@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-026",
+  "fingerprint": "3ee8acaa7488536fffd5b7f559bf3c21302e54bbce6acc50ce608951720c49b7",
+  "call_id": "293d08e7686e4058ab6f08e3384119ba",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a2a90020afb08e1114f2590dc46156d1d04772ed0faad2451641285da5555182",
+  "image_sha256": [],
+  "usage": {
+    "input": 52078,
+    "output": 29359,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 28767,
+    "totalTokens": 81437
+  },
+  "outcome": "completed",
+  "output_sha256": "2bc8bcecd9e1ebf25b3e77c71f3e73733650ba1ac6e02c81abde4e9dcfb13958",
+  "completed_at": "2026-12-07T08:54:15.152173+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title is 'Tangent-chord angles', omitting the inscribed-angle half of the topic. The Chinese cover and the deck title say '弦切角与圆周角' / 'Tangent-chord and inscribed angles'. Use the full topic title on the English cover so the first-screen scope matches the Chinese deck."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English lead is a question ('Which inscribed angle matches the tangent-chord angle?') while the Chinese lead is the setup statement ('PT 切圆于 T，TA 为弦，B 在另一段弧上。'). This is a pedagogical mismatch. Align the leads to the same setup/prompt, e.g. use the setup statement in English or the question in Chinese."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The deck writes the angle at T as ∠(PT,TA) on pages 3, 4 and 6. For lower-secondary students, use the standard three-letter angle notation ∠PTA, consistent with ∠TBA already used. The current notation can be read as an angle between two lines/rays and is unnecessarily ambiguous."
+      }
+    ],
+    "evidence": [
+      "Figure recomputation: O=(0,0), T=(3,0), P=(3,4), A=(-1.5,2.598076), B=(-1.5,-2.598076). OT⊥TP; T,A,B lie on the radius-3 circle. ∠PTA = 60° and ∠TBA = 60°, so the tangent-chord pairing and diagram are mathematically correct.",
+      "Example check: ∠TBA=60° gives tangent-chord angle 60°; the opposite tangent ray gives 120°, so the acute angle is 60°. Practice check: ∠TBA=35° gives 35°, with supplement 145°. Both answers are correct.",
+      "Source scope check: SUP-JUN-026 is an editorial junior supplement with grade null; the deck does not claim exact grade, exam provenance, or official curriculum coverage, so no source-scope P0.",
+      "Translation check: the mathematical content and answers match across languages, but page 1 cover scope, page 2 lead mode, and pages 3/4/6 angle notation are not equivalent/standard as noted."
+    ]
+  }
+}
