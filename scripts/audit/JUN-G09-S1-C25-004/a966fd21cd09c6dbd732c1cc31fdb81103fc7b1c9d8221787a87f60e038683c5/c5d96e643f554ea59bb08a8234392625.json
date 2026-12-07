@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G09-S1-C25-004",
+  "fingerprint": "a966fd21cd09c6dbd732c1cc31fdb81103fc7b1c9d8221787a87f60e038683c5",
+  "call_id": "c5d96e643f554ea59bb08a8234392625",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "00dc9f6915ce7dd7c9792edab47e795c5d9ad4d3845dd7e180c1951e69b653bc",
+  "image_sha256": [],
+  "usage": {
+    "input": 51786,
+    "output": 15454,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14689,
+    "totalTokens": 67240
+  },
+  "outcome": "completed",
+  "output_sha256": "83a19510f58c065f755cd1cfdd37b7c2d9b251f9557f06f6819e60f11222d501",
+  "completed_at": "2026-12-07T04:57:12.615711+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The cover '本课目标' block says '写出所用的直角三角形。' / 'Name the right triangle.' This is not the deck's observable goal ('choose and use a trigonometric ratio ...') and the English is only a loose paraphrase. It can mislead students into thinking the task is merely to name the triangle. Correction: state the actual objective, e.g. '能根据已知边角选择正弦、余弦或正切，并求出其余边角。' / 'Choose sine, cosine or tangent from the given sides/angle and find the remaining parts.'"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The takeaway '邻边用余弦，别与正弦混用。' / 'Use cosine for the adjacent side, not sine.' omits the condition that the hypotenuse is known. Cosine is adjacent/hypotenuse; if only the opposite side and an angle are known, the adjacent side is found with tangent, not cosine. Correction: '已知斜边和锐角，求该角的邻边时用余弦；若已知对边，则用正切。' / 'When the hypotenuse and an acute angle are known, use cosine for the adjacent side; if the opposite side is known, use tangent.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The practice cue on p.6 says '先写 tan45° 与 cos45° 的值。' / 'First write tan 45° and cos 45°.' but the answer on p.7 instead uses '∠A=45°, so a=b=7' and Pythagoras, without showing tan45 or cos45. This does not provide feedback for the intended trig-ratio method and bypasses the lesson goal. Correction: show tan45°=1 so a/b=1 and a=7; cos45°=√2/2 so b/c=√2/2 and c=7√2, or show the equivalent sine calculation."
+      }
+    ],
+    "evidence": [
+      "Page 2: the stated labeling is internally consistent: ∠C=90°, c is the hypotenuse, a is opposite A, b is opposite B; a²+b²=c² and A+B=90° are correct.",
+      "Page 4: B=90°−30°=60° and a=8·sin30°=4; both values are correct.",
+      "Page 5: b=8·cos30°=4√3; independently, with a=4 and c=8, b=√(8²−4²)=√48=4√3, so the worked value is correct.",
+      "Pages 6–7: with ∠A=45° and ∠C=90°, ∠B=45°, so a=b=7; c=√(7²+7²)=√98=7√2. The practice answer values are mathematically correct.",
+      "The Chinese and English decks use the same triangle labeling, formulas, numerical values, page order, and practice/answer IDs; no mathematical divergence between languages was found. The issues above concern conditional wording and pedagogical feedback alignment, not calculation errors."
+    ]
+  }
+}
