@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-017",
+  "fingerprint": "b5520f01754c65404f6b6b88017ed90610321e290f820f3b3c81b83ab897f008",
+  "call_id": "42bad9ef67224566b2cf239db7a86306",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b2ed71369be6476493ecd13b0598430e20876848b3500e8c08661391d5c681af",
+  "image_sha256": [],
+  "usage": {
+    "input": 50788,
+    "output": 16287,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15767,
+    "totalTokens": 67075
+  },
+  "outcome": "completed",
+  "output_sha256": "4a9db727d2d52d3a03327b6591526175a44a7f82cbfb492553f8f2576186a2e1",
+  "completed_at": "2026-12-07T08:05:57.906340+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The English summary says both graphs “share a domain” and later “Check domain,” while the Chinese says they have a 公共定义域/共同定义域. “Share a domain” can imply identical domains, but the required condition is a non-empty common domain (intersection of domains). Change to “have a common domain” and “Check the common domain, then find y.”"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The only practice uses two linear functions with domain R, so the stated goal’s common-domain check is never exercised. Add a restricted-domain example or practice, or revise the goal to say this deck only covers polynomials/linear functions where the common domain is R."
+      }
+    ],
+    "evidence": [
+      "Page 3 example: f(x)=x+1, g(x)=−2x+7 gives x+1=−2x+7, so 3x=6, x=2; f(2)=3 and g(2)=−4+7=3, hence (2,3). Correct.",
+      "Page 4–5 practice: f(x)=x−1, g(x)=−2x+8 gives x−1=−2x+8, so 3x=9, x=3; f(3)=2 and g(3)=−6+8=2, hence (3,2). Correct; page 4 does not leak the answer, and page 5 has answer_to q1.",
+      "Page 2 states x must lie in the common domain; for both the example and practice, Dom(f)=Dom(g)=R, so the domain check is vacuous there.",
+      "Page 6 Chinese “适用于两条图像有公共定义域时” and “先查共同定义域” are not mirrored precisely by English “share a domain” and “Check domain.”",
+      "No figures are used, so no figure geometry or label alignment needs checking.",
+      "The deck’s sequence is hook → explain → example → practice → answer → recap, with q1/answer_to q1; student-feed structure is otherwise complete.",
+      "Source scope is an editorial syllabus supplement with grade null; the deck uses generic junior/lower-secondary wording and does not claim a specific textbook edition or exam provenance."
+    ]
+  }
+}
