@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-010",
+  "fingerprint": "d3438c70614d2cef08461b28a16fca39e2ebb4a12772afcde214bd72bc8a7e1e",
+  "call_id": "ba7dff3506984d229b2c1764579dd3dc",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "076df4d7e0b20a33bf62c4f76a4817922c8dbb398129546ac3eb8edbe1d63b51",
+  "image_sha256": [],
+  "usage": {
+    "input": 50705,
+    "output": 13748,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13149,
+    "totalTokens": 64453
+  },
+  "outcome": "completed",
+  "output_sha256": "528a2b839efec0fc55f476098a8eeba52aad88888b744c5b6e6d9582bc9354a6",
+  "completed_at": "2026-12-07T07:36:03.555342+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English lead/takeaway use 'reverse the signs' / 'reverses both signs' for the compound inequality −2 < −2x ≤ 4. 'Signs' is ambiguous (could mean changing +/− of terms) and does not precisely state that the inequality directions reverse. Use 'reverse both inequality signs' (and for the compound inequality, 'divide all parts/each part')."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English hint 'Reverse the signs when dividing by a negative' has the same ambiguity. Use 'Reverse the inequality signs when dividing by a negative.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English summary lead 'A negative factor reverses the sign' omits 'multiplying or dividing both sides by the same negative number' and uses ambiguous singular 'sign'. The Chinese lead states the full rule. Use 'Multiplying or dividing both sides by the same negative number reverses the inequality sign.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: −2 < 1 multiplied by −1 gives 2 > −1; a<b, c<0 ⇒ ac>bc is correct for real a,b,c.",
+      "Page 3: −2 < −2x ≤ 4 gives 1 > x ≥ −2, i.e. −2 ≤ x < 1; figure_spec lo=-2, hi=1, left_closed=true, right_closed=false matches.",
+      "Page 4: 3 ≤ −2x+1 < 7 gives 2 ≤ −2x < 6, then −3 < x ≤ −1; answer page figure_spec lo=-3, hi=-1, left_closed=false, right_closed=true matches.",
+      "Endpoint checks: x=-3 makes 3 ≤ 7 < 7 false, so −3 excluded; x=-1 makes 3 ≤ 3 < 7 true, so −1 included; x=-2 satisfies −2 < 4 ≤ 4, so −2 included; x=1 makes −2 < −2 false, so 1 excluded.",
+      "Page 6 Chinese lead '两边乘或除以同一个负数，不等号方向反转' is precise; the English lead is not fully equivalent. Source scope remains an editorial middle-school supplement with no specific grade or official curriculum claim."
+    ]
+  }
+}
