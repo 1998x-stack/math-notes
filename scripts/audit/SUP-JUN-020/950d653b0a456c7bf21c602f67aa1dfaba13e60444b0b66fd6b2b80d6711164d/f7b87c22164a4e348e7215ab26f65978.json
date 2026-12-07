@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-020",
+  "fingerprint": "950d653b0a456c7bf21c602f67aa1dfaba13e60444b0b66fd6b2b80d6711164d",
+  "call_id": "f7b87c22164a4e348e7215ab26f65978",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f7cc24cf79a995429c517c806341a2c100ba2852bdfabe297a4c181367b57c91",
+  "image_sha256": [],
+  "usage": {
+    "input": 50705,
+    "output": 22303,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21453,
+    "totalTokens": 73008
+  },
+  "outcome": "completed",
+  "output_sha256": "6b8defa2c7b68932461892af85c49d2cc4136e38ad28102abbbcf605cc695c03",
+  "completed_at": "2026-12-07T08:12:40.325370+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P0",
+        "message": "The independent practice in both languages omits the condition D∈BC (or AD meets BC at D). Without it, the angle-bisector theorem does not apply and BD+DC=BC is unjustified. Add 'AD meets BC at D' / 'D lies on BC' to the problem statement."
+      },
+      {
+        "page": 5,
+        "severity": "P0",
+        "message": "The practice hint 'BD、DC按2份、3份设' / 'Use 2 and 3 parts for BD and DC' reveals the theorem result BD:DC=2:3, which is also the answer card's first line. Remove the numeric hint or replace it with 'first find BD:DC from AB/AC' without giving 2 and 3."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The worked example also omits D∈BC in its problem statement. Although the preceding concept card states it, the example should be self-contained: add 'AD meets BC at D' / 'D lies on BC'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The area proof uses the sine area formula, which is outside the middle-school scope, and compresses the argument to 'sine cancels' while omitting the common AD factor. Replace it with the junior equal-distance-to-sides proof: since D is on the internal angle bisector, its distances to AB and AC are equal, so [ABD]/[ACD]=AB/AC; the common altitude from A to BC gives BD/DC. If retaining sine, show the full formula and AD cancellation, and define S as area."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English takeaway 'Angle equality first; ratio second' is not equivalent to '角相等是条件，比例是结论'. It loses the logical condition/conclusion. Use 'Equal angles are the condition; the ratio is the conclusion.'"
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The recap condition block says only 'must be an inner angle; D lies on BC' / 'Must be an inner angle; D lies on BC', omitting that AD itself must bisect ∠A. State the full condition: 'AD bisects ∠A and D lies on BC'."
+      }
+    ],
+    "evidence": [
+      "Page 4: AB=6, AC=8, BC=7 gives BD/DC=6/8=3/4; with D∈BC, BD=3, DC=4 and 3+4=7. The calculation is correct, but the page does not state D∈BC.",
+      "Page 5: AB=6, AC=9, BC=10 gives BD/DC=6/9=2/3; with D∈BC, one part is 10/5=2, so BD=4, DC=6. The hint already gives the 2:3 ratio, so the theorem application is leaked.",
+      "Page 3: S_ABD/S_ACD = (1/2·AB·AD·sin∠BAD)/(1/2·AC·AD·sin∠CAD) = AB/AC because ∠BAD=∠CAD and AD cancels. The card says only 'sine cancels' and does not mention AD; the equal-distance proof avoids sine and is middle-school appropriate.",
+      "Page 2: The Chinese takeaway is a condition/conclusion statement; the English wording is only a procedural order and is not mathematically/pedagogically equivalent.",
+      "Page 6: The answer BD=4, DC=6 is correct under D∈BC; page 7 is correct except for the incomplete recap condition.",
+      "Page 1: The cover correctly states 'D on BC; AD bisects ∠A'; pages 2 and 6 are consistent with the theorem under that condition."
+    ]
+  }
+}
