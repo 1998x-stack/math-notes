@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G10-S1-C03-005",
+  "fingerprint": "299eac4edfd36891637f6802a90128bedc2b2ba9b48177ae539534d126e5dbcd",
+  "call_id": "fb95436ad8be4ab2805d97116c4c9671",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "1393128b320f27e6e44a8ce6da559f5280f8569830a5b06e549574efbe645c23",
+  "image_sha256": [],
+  "usage": {
+    "input": 51390,
+    "output": 20004,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19516,
+    "totalTokens": 71394
+  },
+  "outcome": "completed",
+  "output_sha256": "c39fe78df55bc574d978e36a0ba2fb03632994e319f565f81966dc706b804621",
+  "completed_at": "2026-12-07T10:32:05.662448+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The Chinese cover takeaway says “定义域不对称，不能判定奇偶性” (“parity cannot be determined”), but an asymmetric domain implies the function is neither even nor odd. This is not equivalent to the English “An asymmetric domain blocks parity” and should be corrected to “定义域不对称，函数一定不是奇函数也不是偶函数（无奇偶性）”."
+      }
+    ],
+    "evidence": [
+      "Page 2: D=-D equivalently requires that for every x in D, -x is also in D; [0,2] is not symmetric, so no function on that domain can satisfy the universal even/odd conditions.",
+      "Page 3: Even definition f(-x)=f(x); y=x^2 on R gives f(-x)=(-x)^2=x^2=f(x), and the graph is symmetric about the y-axis.",
+      "Page 4: Odd definition f(-x)=-f(x); y=2x on R gives f(-x)=-2x=-f(x), and the graph is symmetric about the origin.",
+      "Page 5: f(x)=x^3+x on R gives f(-x)=(-x)^3+(-x)=-x^3-x=-(x^3+x)=-f(x), so f is odd.",
+      "Pages 6-7: Practice f(x)=x^3 on R gives f(-x)=(-x)^3=-x^3=-f(x), so f is odd; the answer card matches the practice and follows it immediately.",
+      "Page 2 special case: The zero function on a symmetric domain satisfies f(-x)=0=f(x) and also f(-x)=0=-f(x), so it is both even and odd.",
+      "Translation check: Cards 2-7 are mathematically equivalent between zh-CN and en; the only mismatch found is the page 1 Chinese takeaway versus the English “blocks parity”."
+    ]
+  }
+}
