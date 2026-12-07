@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "topic_id": "EXT-GEO-triangle-four-centers",
+  "fingerprint": "4ac0d73d75f5189c477a9ffa3cd3e19ff7cdc349adf600047272484fbb873545",
+  "call_id": "dc582138d46346d2be9524d97d5ee46d",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b5b45a03567a45ce00d0bce5c45316a3c92a7662b6963ed323968ead0bc7e555",
+  "image_sha256": [],
+  "usage": {
+    "input": 52081,
+    "output": 27055,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 26291,
+    "totalTokens": 79136
+  },
+  "outcome": "completed",
+  "output_sha256": "ca3d48e63f4e7853d64776d8ead9e6011f8a0ef20d05e996a9c390ee52566a88",
+  "completed_at": "2026-12-07T06:49:54.706393+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Cover lead states that four centres come from 'three special lines' / '三条特殊直线'. The deck actually uses four families of special lines (medians, perpendicular bisectors, altitude lines, internal angle bisectors). Change to 'four families of special lines' / '四类特殊直线' (or simply 'special lines') in both languages."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English lead says 'Altitudes give H', which can be read as the altitude segments; for an obtuse triangle the orthocentre is the intersection of the altitude lines. Match the Chinese '高线' and write 'Altitude lines give H' in the English lead."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English caption omits the Chinese caption's statement '三条中线交于 G' and gives only 'AG:GM=2:1.' Add 'The three medians meet at G; AG:GM=2:1.' so the English example preserves the concurrency statement shown by the figure and present in the Chinese deck."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The example result is written as 'GM=8÷2=4' without the unit, although AG=8 cm and the later practice answer uses cm. State the example result as GM=4 cm (and keep units in the check) in both languages."
+      }
+    ],
+    "evidence": [
+      "Pages 2–3 definitions checked: medians → centroid G; perpendicular bisectors → circumcentre O with OA=OB=OC; altitude lines → orthocentre H; internal angle bisectors → incentre I with equal distances to the three side lines. These are correct for non-degenerate triangles.",
+      "Pages 4–5 example checked independently: A(0,4), B(-3,0), C(3,0); M=(0,0), N=(3/2,2), P=(-3/2,2); G=AM∩BN=(0,4/3); AG=8/3, GM=4/3, so AG:GM=2:1; scaling AG=8 cm gives GM=4 cm. The figure constraints (midpoints and collinearity A,G,M; B,G,N; C,G,P) are consistent.",
+      "Pages 7–8 practice checked: AG=6 cm and centroid ratio 2:1 give GM=6÷2=3 cm; check 6=2×3. The answer page is paired with question_id q-centroid and is correct.",
+      "Page 6 position cases checked: acute triangle O,H inside; right triangle O at hypotenuse midpoint and H at right-angle vertex; obtuse triangle O,H outside; equilateral triangle all four centres coincide. All stated cases are correct.",
+      "Translation comparison found the page 1 line-count error in both languages, the page 3 English 'Altitudes' precision issue, the page 4 English caption omission, and the page 5 unit omission. Source is an editorial summary; the deck does not claim exam provenance."
+    ]
+  }
+}
