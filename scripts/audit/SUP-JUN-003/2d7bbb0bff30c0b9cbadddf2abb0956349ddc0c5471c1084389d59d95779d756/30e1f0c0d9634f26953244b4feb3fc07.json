@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-003",
+  "fingerprint": "2d7bbb0bff30c0b9cbadddf2abb0956349ddc0c5471c1084389d59d95779d756",
+  "call_id": "30e1f0c0d9634f26953244b4feb3fc07",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "18eeb721051f57dfad6828d435a9293f9c6268597eb336fc9f0e84862d64be7a",
+  "image_sha256": [],
+  "usage": {
+    "input": 50971,
+    "output": 14188,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13690,
+    "totalTokens": 65159
+  },
+  "outcome": "completed",
+  "output_sha256": "e31da060d5db73e0c3b02c3e90e226271f01479c086dab500f90091de488bdac",
+  "completed_at": "2026-12-07T07:07:43.538132+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English deck goal says 'from equal sides' rather than 'from three equal sides'. 'Equal sides' can mean an isosceles triangle with only two equal sides, which is not sufficient. Change to 'from three equal sides or three 60° angles'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English title '60° angles ⇒ equal sides' omits the explicit 'three' from the Chinese title and can be read as an isosceles statement. Change to 'Three 60° angles ⇒ three equal sides' or 'All three angles are 60° ⇒ equilateral' to match the formula and body."
+      }
+    ],
+    "evidence": [
+      "Card 2: a=b=c gives equal opposite angles, and the angle sum 180° gives 60° each; the Chinese and English formula/body are correct.",
+      "Card 3: A=B=C=60° gives BC=CA and CA=AB, hence a=b=c; the formula and explanatory block are correct, but the English title is imprecise.",
+      "Card 4: perimeter 24 cm gives 3s=24, so s=8 cm; an equilateral triangle has three 60° interior angles; correct.",
+      "Cards 5–6: AB=BC gives ∠A=∠C; with ∠B=60°, ∠A=∠C=(180°−60°)÷2=60°, so all three angles are 60° and the triangle is equilateral; correct.",
+      "Card 7: the equivalence is correctly restricted to non-degenerate triangles; no figures are used, so no figure geometry checks apply.",
+      "Source scope is an editorial middle-school supplement with no fabricated exam-board or textbook provenance.",
+      "Translation comparison found the two P1 precision defects above: Chinese '三边相等' vs English 'equal sides', and Chinese '三个60°角' vs English '60° angles'."
+    ]
+  }
+}
