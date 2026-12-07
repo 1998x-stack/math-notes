@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-009",
+  "fingerprint": "3c31bc015499d294b96fc0eb537910894b9097e9fd92c025bb72e8eb5705aa88",
+  "call_id": "b0676b39b3044365b5d10f2168a53a74",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "5c8ff517d14e41b9b4b0000527cbf1772addc607d7417f8058abae6085c4d442",
+  "image_sha256": [],
+  "usage": {
+    "input": 50304,
+    "output": 13279,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12812,
+    "totalTokens": 63583
+  },
+  "outcome": "completed",
+  "output_sha256": "b5a0b5699cb7bf9eb26034ca76fd4d03b97b4a550a04c7c35a6c6f86fe090625",
+  "completed_at": "2026-12-07T07:31:00.018107+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Check rational roots' is ambiguous and not equivalent to the Chinese '分式方程先检验'. In English, 'rational roots' conventionally means rational-number roots, not candidate solutions of a rational equation, so the first-screen message can mislead. Change it to e.g. 'Check rational-equation candidates' or 'Rational equations: check candidates first'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both decks state x≠2 on the concept page before showing the denominator x−2 or the equation, and the block refers to '原方程' before any equation is visible. This can be read as a universal restriction rather than the example-specific condition. Show x−2≠0 (or the equation) on the page, or move x≠2 to the example after the equation; the English heading should also say 'denominator restriction' rather than only 'the restriction'."
+      }
+    ],
+    "evidence": [
+      "zh-CN/en p3: x/(x−2)=2/(x−2) has domain x≠2; multiplying by x−2 gives x=2, which violates the domain, so the original equation has no solution. Both decks state this correctly.",
+      "zh-CN/en p4–p5: (x+3)/(x−1)=2 with x≠1 gives x+3=2x−2, hence x=5; at x=5, x−1=4≠0, so x=5 is valid. Both decks give x=5 and keep it, with no answer leak on p4.",
+      "Cross-language page order, formulas, practice/answer pairing, and final answers are aligned; the English deck is not a silent machine translation of different mathematics.",
+      "Source metadata is an editorial syllabus supplement with grade null; the decks do not claim official curriculum coverage or exam provenance, so source scope is not overstated.",
+      "Page 2 and the English cover title are the only substantive defects found; the mathematical examples and practice are otherwise correct."
+    ]
+  }
+}
