@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G09-S2-C28-005",
+  "fingerprint": "98312ac465ee781e57cf9fa8aa490d6a74dfbe1cd102199151bb113f61923978",
+  "call_id": "82bdf137704948daa951c4b302bce941",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d9e18819e3b758eb56548b28ed638dc9d0df9ca1b229eaf73cf5ccd62c557ccf",
+  "image_sha256": [],
+  "usage": {
+    "input": 51159,
+    "output": 13423,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12805,
+    "totalTokens": 64582
+  },
+  "outcome": "completed",
+  "output_sha256": "e0d00a5825b8b40c6723b840375589be931292320ead16e65839b1dc6c8b1b8b",
+  "completed_at": "2026-12-07T06:18:52.565518+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The cover lead says the comparison uses one set of five data values (‘用一组5个数据’ / ‘Use one set of 5 data values’), but pages 3–4 compare two sets A and B, each with five values. Change to ‘用两组各5个数据…’ / ‘Use two sets of five data values…’ so the stated task matches the worked comparison."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English deck uses ‘SD’ in the title/goal and card blocks before expanding it, while the Chinese deck consistently says ‘标准差’. At first use write ‘standard deviation (SD)’ (for example, title ‘Variance and standard deviation (SD)’ or in the card 2 block), then abbreviate later."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "On page 6, English ‘Common error’ says ‘…; divide by 4.’ This mistranslates Chinese ‘漏除以 4’ (omitting the division by 4) and turns a correct step into an error entry. Change to ‘…; forgetting to divide by 4’ or ‘…; omitting the division by 4’."
+      }
+    ],
+    "evidence": [
+      "Page 2: variance formula s²=(1/n)Σ(x_i−m)² and s=√(s²) agree with the source’s population variance definition using denominator n; no figure is present to verify.",
+      "Page 3: A = 6,7,7,8,7; mean = 7; deviations −1,0,0,1,0; squared sum 2; variance 2/5=0.4; SD √0.4≈0.63. Correct.",
+      "Page 4: B = 3,5,7,9,11; mean = 7; squared deviations 16+4+0+4+16=40; variance 40/5=8; SD √8≈2.83; B has greater spread than A. Correct.",
+      "Pages 5–6: C = 2,4,4,6; mean = 4; squared deviations 4+0+0+4=8; variance 8/4=2; SD √2≈1.41. The practice answer follows page 5 and is mathematically correct.",
+      "Source scope: the topic is grade 9 ‘方差与标准差’ with denominator n in the source description; the deck’s population-variance convention is consistent and does not claim sample variance n−1.",
+      "Translation check found the page 6 English error-feedback mismatch and the page 1 singular/plural task mismatch; the numerical examples and answers are equivalent across languages."
+    ]
+  }
+}
