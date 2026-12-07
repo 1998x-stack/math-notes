@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G08-S2-C22-007",
+  "fingerprint": "9d350953da30463e5242996f1b120ab6c65ca812fbd7a8937726b86bd61cb3d8",
+  "call_id": "92976a4902bd41abb9686a0981ab66e3",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "1b40e8eb0e75fa5013511bb465d8b77e682c606a29c070d9860a9dad47924577",
+  "image_sha256": [],
+  "usage": {
+    "input": 50360,
+    "output": 26929,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 26216,
+    "totalTokens": 77289
+  },
+  "outcome": "completed",
+  "output_sha256": "57a88112d30dc96df000782bed98eadd29c5e8f4ba6e9a915970867c7c605735",
+  "completed_at": "2026-12-07T03:26:42.680219+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English definition is imprecise: 'exactly one parallel pair' (and the cover's 'One parallel pair') omits 'of opposite sides' and the quadrilateral context. Chinese '只有一组对边平行' means exactly one pair of opposite sides is parallel. Use 'A trapezium is a quadrilateral with exactly one pair of parallel sides' and update the cover key."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The base-angle property is incomplete: '两底角相等' / 'Two base angles equal' does not specify that the equal angles are the two angles on the same base. For an isosceles trapezium with bases AB∥CD, the correct property is ∠A=∠B and ∠C=∠D. Change to '同一底上的两个底角相等' and 'The two angles at each base are equal; the diagonals are equal.'"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The practice gives lengths 5, 9, 3 without a length unit, but the hint/takeaway say '单位写平方' / 'Keep the unit' and the answer card says '答案带平方单位' / 'use square units' while the formula shows only 21. Specify a unit and answer 21 cm², or explicitly state '21 square units' and remove the unanchored 'keep the unit' instruction."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Scope gap: the source topic description includes the right trapezoid ('直角梯形是有一个角是直角的梯形'), but the deck never mentions it while the title '梯形：定义、性质与面积' is broad. Add a right-trapezoid card/block or narrow the title/goal to the isosceles/area scope actually covered."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Goal/practice misalignment: the goal includes '识别等腰梯形的性质' / 'identify isosceles properties,' but the only independent practice and feedback are for area. Add a property-identification check with immediate answer/feedback, or narrow the goal to area computation."
+      }
+    ],
+    "evidence": [
+      "Page 4 calculation: 1/2×(6+10)×4 = 32, correct.",
+      "Page 6 calculation: 1/2×(5+9)×3 = 21, correct.",
+      "Page 3 property check: for an isosceles trapezium with AB∥CD and AD=BC, ∠A=∠B and ∠C=∠D; the deck's wording does not identify the same-base pair.",
+      "Page 5/6 unit check: no length unit is supplied, so the only valid dimensionless answer is 21 square units; 'keep the unit' is unanchored.",
+      "Page 2 translation check: Chinese '只有一组对边平行' explicitly says opposite sides; English 'exactly one parallel pair' does not.",
+      "Page 0 scope check: the topic description includes a right trapezoid; the deck contains no right-trapezoid content. The goal includes isosceles properties, but only area is practiced.",
+      "Pages 1-6 checked in both languages; page order and question_id/answer_to pairing are consistent."
+    ]
+  }
+}
