@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G11-S1-C08-005",
+  "fingerprint": "1c23e4ab944ca3540c5e8ed3c7a1f9becb20d8c6a797d456f150db9afdcee97a",
+  "call_id": "0f6ae9bc78c344d9992f68c369479a7b",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e65fab8446335cc092efa00e7fc69c51bd3952801e4dfca8eac2b50c091b8069",
+  "image_sha256": [],
+  "usage": {
+    "input": 52030,
+    "output": 29668,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 28882,
+    "totalTokens": 81698
+  },
+  "outcome": "completed",
+  "output_sha256": "d5da7c6ce43fbd1e00beab213b5a9e56e3031904f0ee814d0772a3037e3f842b",
+  "completed_at": "2026-12-07T12:29:34.175047+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level scope gap: the goal and page 6 takeaway promise finding angles and distances, but no page defines or computes |AB|, and the only angle worked is the special 90° case. Page 6 also says 'then angle and distance', although distance does not depend on the parallel/perpendicular tests. Add |AB|=sqrt((x2-x1)^2+(y2-y1)^2) with a non-right angle example, or narrow the goal/takeaway."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The coordinate dot-product and cosine formulas (x1x2+y1y2 and cosθ=a·b/(|a||b|)) require a standard orthonormal coordinate system, but the lead only says a=(x1,y1), b=(x2,y2) and 'nonzero'. State the standard orthonormal basis/rectangular coordinate assumption explicitly."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The recap drops necessary conditions/quantifiers: x1x2+y1y2=0 is equivalent to a⊥b only for nonzero a,b (page 2 states this), and the collinearity test should state ∃λ∈R with AB=λAC. Restore 'for nonzero vectors' and the existential quantifier."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The cover's 'parallel: check ratios' and the ratio language on pages 4-5 are unsafe when a coordinate is zero; proportionality is correctly tested by x1y2-x2y1=0. Replace ratio language with 'coordinates are proportional / determinant zero' and note the zero-component case."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Bilingual pedagogical mismatch: Chinese title '例题：垂直与夹角' says 'perpendicular and angle', while English says only 'Example: perpendicular'. Use equivalent titles, e.g. 'Example: perpendicular and angle'."
+      }
+    ],
+    "evidence": [
+      "Page 2: for nonzero a=(x1,y1), b=(x2,y2) in an orthonormal coordinate system, a∥b iff x1y2-x2y1=0 and a⊥b iff a·b=x1x2+y1y2=0; cosθ=a·b/(|a||b|) is correct.",
+      "Page 3: a=(3,4), b=(4,-3) gives a·b=3·4+4·(-3)=12-12=0 and |a|=|b|=5, so a⊥b and θ=90°; the arithmetic is correct.",
+      "Pages 4-5: AB=(3-1,6-2)=(2,4), AC=(5-1,10-2)=(4,8), and AC=2AB; the three points are collinear and the feedback is correct.",
+      "Page 6: the parallel/perp formulas are algebraically correct for nonzero vectors, but the recap omits the nonzero condition for perpendicular and the ∃λ quantifier for collinearity.",
+      "No page contains a distance formula or a non-right angle calculation; page 6 only mentions 'distance' in the takeaway.",
+      "Both languages have identical symbolic MathML for the shared formulas; the material pedagogical difference found is the page 3 title.",
+      "The ratio wording on pages 1, 4 and 5 is not a general test because vectors such as (0,2) and (0,3) are parallel while a coordinate ratio is undefined."
+    ]
+  }
+}
