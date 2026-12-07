@@ -1,0 +1,156 @@
+{
+  "title": "三阶行列式",
+  "series": "高中数学 · 矩阵与行列式",
+  "theme": "academic",
+  "mode": "student-feed",
+  "goal": "能用代数余子式展开三阶行列式，并说明符号来源。",
+  "platform": "xiaohongshu",
+  "stage": "high-school",
+  "language": "zh-CN",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "purpose": "hook",
+      "eyebrow": "高中 · 矩阵专题",
+      "title": "三阶行列式：符号先定",
+      "lead": "按一行展开，分清余子式与代数余子式。",
+      "cue": "先看符号",
+      "takeaway": "符号由位置决定，展开时不能重复乘。"
+    },
+    {
+      "layout": "concept",
+      "purpose": "explain",
+      "title": "余子式与代数余子式",
+      "lead": "划去行列得到 Mᵢⱼ；再加位置符号得到 Cᵢⱼ。",
+      "formula": "<math><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msup><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mi>i</mi><mo>+</mo><mi>j</mi></mrow></msup><msub><mi>M</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></math>",
+      "blocks": [
+        {
+          "title": "余子式 Mᵢⱼ",
+          "text": "划去第 i 行、第 j 列后剩下的二阶行列式，不带额外符号。"
+        },
+        {
+          "title": "代数余子式 Cᵢⱼ",
+          "text": "Cᵢⱼ=(−1)^(i+j)Mᵢⱼ，已含交替符号；代入时不要再乘一次。"
+        }
+      ],
+      "cue": "分清两者",
+      "takeaway": "Mᵢⱼ不含位置符号；Cᵢⱼ含位置符号。"
+    },
+    {
+      "layout": "derivation",
+      "purpose": "example",
+      "title": "第一行的三个余子式",
+      "lead": "先写矩阵 A，再分别算 M₁₁、M₁₂、M₁₃。",
+      "formula": "<math><mi>A</mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>−1</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>5</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>",
+      "blocks": [
+        {
+          "title": "三个余子式",
+          "text": "M₁₁=−9，M₁₂=−20，M₁₃=5。"
+        },
+        {
+          "title": "检查 M₁₂",
+          "text": "划去第 1 行、第 2 列，得 −20。"
+        }
+      ],
+      "cue": "逐项算",
+      "takeaway": "三个余子式分别为 −9、−20、5。"
+    },
+    {
+      "layout": "derivation",
+      "purpose": "example",
+      "title": "符号转成 C",
+      "lead": "位置符号依次为 +、−、+；每个余子式乘自己的位置符号。",
+      "blocks": [
+        {
+          "title": "代数余子式 C₁₁",
+          "math": "<math><msub><mi>C</mi><mn>11</mn></msub><mo>=</mo><mn>−9</mn></math>"
+        },
+        {
+          "title": "代数余子式 C₁₂",
+          "math": "<math><msub><mi>C</mi><mn>12</mn></msub><mo>=</mo><mn>20</mn></math>"
+        },
+        {
+          "title": "代数余子式 C₁₃",
+          "math": "<math><msub><mi>C</mi><mn>13</mn></msub><mo>=</mo><mn>5</mn></math>"
+        }
+      ],
+      "cue": "核对符号",
+      "takeaway": "C₁₂=20，与 M₁₂=−20 相差一个负号。"
+    },
+    {
+      "layout": "derivation",
+      "purpose": "example",
+      "title": "第一行求和",
+      "lead": "用第一行元素乘对应 C，再相加。",
+      "blocks": [
+        {
+          "title": "第一项",
+          "math": "<math><mn>2</mn><mo>(</mo><mn>−9</mn><mo>)</mo><mo>=</mo><mn>−18</mn></math>"
+        },
+        {
+          "title": "后两项",
+          "math": "<math><mn>1</mn><mo>(</mo><mn>20</mn><mo>)</mo><mo>+</mo><mn>3</mn><mo>(</mo><mn>5</mn><mo>)</mo><mo>=</mo><mn>35</mn></math>"
+        },
+        {
+          "title": "相加",
+          "math": "<math><mo>det</mo><mi>A</mi><mo>=</mo><mn>−18</mn><mo>+</mo><mn>35</mn><mo>=</mo><mn>17</mn></math>"
+        }
+      ],
+      "cue": "代数和",
+      "takeaway": "det A=17。"
+    },
+    {
+      "layout": "concept",
+      "purpose": "practice",
+      "title": "独立练一题",
+      "lead": "计算 det B；先按第一行写代数余子式，再求和。",
+      "blocks": [
+        {
+          "title": "矩阵 B",
+          "math": "<math><mi>B</mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>−1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>4</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>"
+        }
+      ],
+      "cue": "独立试做",
+      "takeaway": "先写三个代数余子式，再核对符号。",
+      "question_id": "det-b-first-row"
+    },
+    {
+      "layout": "concept",
+      "purpose": "answer",
+      "title": "答案与依据",
+      "lead": "按第一行展开，得到 det B=−15。",
+      "blocks": [
+        {
+          "title": "易错点",
+          "text": "M₁₂=3，C₁₂=−3，所以 2C₁₂=−6。"
+        },
+        {
+          "title": "求和",
+          "math": "<math><mo>det</mo><mi>B</mi><mo>=</mo><mn>1</mn><mo>(</mo><mn>−9</mn><mo>)</mo><mo>+</mo><mn>2</mn><mo>(</mo><mn>−3</mn><mo>)</mo><mo>+</mo><mn>0</mn><mo>(</mo><mn>12</mn><mo>)</mo><mo>=</mo><mn>−15</mn></math>"
+        }
+      ],
+      "cue": "核对",
+      "takeaway": "det B=−15；符号由位置决定。",
+      "answer_to": "det-b-first-row"
+    },
+    {
+      "layout": "summary",
+      "purpose": "recap",
+      "title": "展开检查表",
+      "lead": "每次先定符号阵，再乘元素与代数余子式。",
+      "blocks": [
+        {
+          "title": "符号阵",
+          "math": "<math><mtable><mtr><mtd><mo>+</mo></mtd><mtd><mo>−</mo></mtd><mtd><mo>+</mo></mtd></mtr><mtr><mtd><mo>−</mo></mtd><mtd><mo>+</mo></mtd><mtd><mo>−</mo></mtd></mtr><mtr><mtd><mo>+</mo></mtd><mtd><mo>−</mo></mtd><mtd><mo>+</mo></mtd></mtr></mtable></math>"
+        },
+        {
+          "title": "流程",
+          "text": "选一行 → 写余子式 → 乘位置符号得 Cᵢⱼ → 用该行元素乘 Cᵢⱼ → 各项相加。"
+        }
+      ],
+      "cue": "要点",
+      "takeaway": "Mᵢⱼ不含位置符号；Cᵢⱼ已含位置符号，不能再乘一次。"
+    }
+  ]
+}
