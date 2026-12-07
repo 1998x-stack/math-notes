@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-017",
+  "fingerprint": "b5520f01754c65404f6b6b88017ed90610321e290f820f3b3c81b83ab897f008",
+  "call_id": "14032e5156224912910190fd70991914",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b137769654c1835a96d72ffc864b497ecb2e0da6b00af3b8b573e98b2a47e0bf",
+  "image_sha256": [],
+  "usage": {
+    "input": 50788,
+    "output": 18190,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17728,
+    "totalTokens": 68978
+  },
+  "outcome": "completed",
+  "output_sha256": "4171aac7861d769733bd039967b3db1b24a47c012ca1abb39e3772a7c7f1f816",
+  "completed_at": "2026-12-07T08:03:21.022001+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Intersection x solves' is an incomplete and ungrammatical translation of '交点横坐标是方程解'; it omits the equation/object. Replace with a complete phrase such as 'Intersection x solves equation' or 'Intersection x-coordinate solves equation'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English title 'Intersection satisfies both' omits the object of 'both'; the Chinese '两式' means both equations. Replace with 'Intersection satisfies both equations' or 'Intersection lies on both graphs.'"
+      }
+    ],
+    "evidence": [
+      "p2: The definition is correct: an intersection (x,y) has y=f(x)=g(x), so solving f(x)=g(x) and checking x in Dom(f)∩Dom(g) is valid; both decks state the common-domain check.",
+      "p3: f(x)=x+1 and g(x)=−2x+7 give x+1=−2x+7, hence 3x=6 and x=2; y=f(2)=3 and g(2)=3, so (2,3) is correct. Both domains are R.",
+      "p4-p5: The practice f(x)=x−1, g(x)=−2x+8 is correctly withheld on p4 and paired by question_id/answer_to with p5; x−1=−2x+8 gives 3x=9, x=3; y=3−1=2 and g(3)=−6+8=2, so (3,2) is correct. Both domains are R.",
+      "p6: The three-step summary 'set, solve, check common domain, back-substitute' is mathematically consistent; no false official-curriculum or exam provenance is claimed for this editorial supplement.",
+      "Translation check: the examples, practice, answer, and summary calculations match across languages; the material equivalence defects are the incomplete English headings on p1 and p2."
+    ]
+  }
+}
