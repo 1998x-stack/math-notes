@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G09-S2-C28-002",
+  "fingerprint": "983117c1656c8dd8c50115ba850527f4b71d933bfc62e4bff3b2c7e0f2ccbc03",
+  "call_id": "0ca3672b510640b08f4b480694f8b4db",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "863da6bf7cb8ad5209dade6ded1d1764a51ed18cbc0bcbc8e1b5168ab87ade0a",
+  "image_sha256": [],
+  "usage": {
+    "input": 51647,
+    "output": 27347,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 26428,
+    "totalTokens": 78994
+  },
+  "outcome": "completed",
+  "output_sha256": "b1c8ebf09e2fee6429a34b1b887e128ce1af1ea7469b7f8675ad099a870c2d99",
+  "completed_at": "2026-12-07T06:14:28.307915+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "EN takeaway says 'line chart to track change over time', adding a time condition absent from the Chinese '观察同一对象变化'. Line charts can represent ordered change that is not time. Change to 'line chart to track change in one quantity' or 'ordered change'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The line-chart figure has axes but no axis labels or scale, contrary to the middle-school requirement that graphs label axes and scale. Add labels/scale or state them in the caption (e.g., horizontal categories/time, vertical value)."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The histogram figure has no axis labels or scale; for edges [0,2,4,6] and counts [3,5,2] the scene contract renders heights as frequency/width = 1.5,2.5,1.0. The caption 'frequencies by interval' does not explain that area, not height, represents frequency. Label axes and clarify area/height, or use equal-width heights equal to frequencies."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "EN cue 'Whole first' mistranslates the Chinese transition '再看整体' ('next, look at the whole'). It reads as a priority rather than a next step. Change to 'Next: the whole' or 'Now the whole'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "EN cover takeaway omits the explicit pedagogical contrast 'not by appearance' from the Chinese '按任务选图，而不是按外观。' Add 'not by appearance' to preserve the warning."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "EN terminology for the pie-chart angle is inconsistent: 'pie-chart angle' (goal), 'sector angle' (page 4), 'pie angle' (page 7). Standardize to 'sector angle' or 'central angle of a sector'."
+      }
+    ],
+    "evidence": [
+      "Page 4 example independently recomputed: 16/40 = 2/5; (2/5)×360° = 144°, matching both decks.",
+      "Page 5 data independently summed: 10+15+20+5 = 50; categories are exhaustive for the stated class.",
+      "Page 6 answer independently recomputed: 10/50 = 1/5; (1/5)×360° = 72°. Checks: shares 20%+30%+40%+10%=100%; angles 72°+108°+144°+36°=360°.",
+      "Page 2 scene points T1=(0.5,1), T2=(1.5,3), T3=(2.5,2), T4=(3.5,4), T5=(4.5,3) are within bounds [0,5,0,5]; L1–L4 connect them in order, so the schematic trend is valid.",
+      "Page 3 histogram edges [0,2,4,6] give equal widths 2; counts [3,5,2] total 10. Under the scene histogram contract, bar heights are 3/2,5/2,2/2 = 1.5,2.5,1.0 and bar areas are 3,5,2; the distribution is correct but the vertical scale/area meaning is not labelled.",
+      "Translation comparison found the page 2 'over time' addition, page 3 cue mistranslation, page 1 omitted 'not by appearance', and inconsistent EN angle terminology; these are concrete equivalence/consistency defects, not claims of human review."
+    ]
+  }
+}
