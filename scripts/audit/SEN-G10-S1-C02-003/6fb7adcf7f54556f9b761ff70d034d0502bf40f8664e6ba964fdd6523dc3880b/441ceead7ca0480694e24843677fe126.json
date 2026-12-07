@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G10-S1-C02-003",
+  "fingerprint": "6fb7adcf7f54556f9b761ff70d034d0502bf40f8664e6ba964fdd6523dc3880b",
+  "call_id": "441ceead7ca0480694e24843677fe126",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "db6af08c566729964587f62d18776276e010c27179a4263b6f885ced8ef0c5a3",
+  "image_sha256": [],
+  "usage": {
+    "input": 50934,
+    "output": 22202,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21457,
+    "totalTokens": 73136
+  },
+  "outcome": "completed",
+  "output_sha256": "7d8e5cae3be32a8ad6c5c3b6b768a50b4390b71b3c255df3ba8a9bda92fa500f",
+  "completed_at": "2026-12-07T10:07:29.457480+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "English recap mistranslates '奇重根/偶重根' as 'Odd roots change sign; even roots do not.' This is not equivalent and is false if read literally: e.g. x=1 is a root of (x−1)^2 with even multiplicity, and the sign does not change; 'odd root' is also standardly used for cube/fifth roots. Replace with 'A root of odd multiplicity changes sign; a root of even multiplicity does not' (or factor-exponent wording)."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English recap omits the Chinese clause '分子零点看不等号'. Add: 'Include numerator zeros for ≤/≥; exclude them for </>,' while still excluding denominator zeros."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Title says 'three steps' but the lead lists four stages (standard form, roots, signs, domain check). Make the count consistent, e.g. 'standard form → sign chart (roots and signs) → domain/endpoints' or change the title to four steps."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The stated goal says students can convert a rational inequality to standard form, and card 2 says to do this first, but the worked example and practice are already in standard form with 0 on the right. Add a nonstandard example/practice (e.g. (x−1)/(x+2) ≥ 1) or narrow the goal to solving standard-form inequalities."
+      }
+    ],
+    "evidence": [
+      "Page 2: f/g>0 ⇔ fg>0 with g≠0 is correct: multiplying by g²>0 on g≠0 preserves direction and gives fg>0; no cross-multiplication by g is used.",
+      "Page 3: (x−1)/(x+2)≥0 has zeros x=1 and x=−2; signs on (−∞,−2), (−2,1), (1,∞) are +, −, +; solution (−∞,−2)∪[1,∞), with −2 excluded and 1 included. Correct.",
+      "Pages 4–5: (x+1)/(x−3)≤0 has zeros x=−1 and x=3; signs are +, −, +; solution [−1,3), with −1 included and 3 excluded. Correct, and the answer is not leaked on page 4.",
+      "Page 6: the English line 'Odd roots change sign; even roots do not' is not equivalent to the Chinese '奇重根变号，偶重根不变号'; the correct English is about multiplicity, e.g. (x−1)^2 has a root of even multiplicity at x=1 and no sign change.",
+      "Page 6: the title 'three steps' and the lead 'standard form → roots → signs → domain check' disagree in both languages.",
+      "Pages 2–4: both the worked example and the practice already have 0 on the right-hand side, so the goal's 'convert to standard form' is not demonstrated.",
+      "No figure, figure_spec, or figure_scene is used, so there is no diagram geometry to verify. No exam-board or source provenance is claimed, and the deck does not present a fabricated source problem."
+    ]
+  }
+}
