@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G10-S2-C06-004",
+  "fingerprint": "a6f1193e6d6fda8de95244040fd224479f6d0a2f834dc6957c58b13589332d7e",
+  "call_id": "ecc3d7f674c444caa47172ff4df579ee",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "1fbacede67073f6f07e8035bc9c3dc4f3cd17a05927d6c6c899be1bf9a72eab0",
+  "image_sha256": [],
+  "usage": {
+    "input": 53299,
+    "output": 25007,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 24287,
+    "totalTokens": 78306
+  },
+  "outcome": "completed",
+  "output_sha256": "b4c92a795029131e17a6644c169f4d44ee4652773e237b07f94210bd0e6bee14",
+  "completed_at": "2026-12-07T11:51:29.545598+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English lead says 'confirm principal ranges', which is not equivalent to zh-CN '确认两角都在主值区间内'; it can be read as asking students to confirm the ranges themselves rather than that the computed angles lie in those ranges. Change to 'confirm that both angles lie in their principal ranges' or equivalent in the en deck."
+      },
+      {
+        "page": 9,
+        "severity": "P1",
+        "message": "The summary takeaway introduces arcsin x + arccos x = π/2 for x∈[−1,1] without prior explanation or practice. The Skill requires summary pages to collect only already-explained content. Remove this identity or add a preceding derivation/practice card in both languages."
+      }
+    ],
+    "evidence": [
+      "Page 1: cover claim '先看主值区间，再求反三角函数值' is consistent with the lesson; no mathematical assertion beyond principal-range priority.",
+      "Page 2: arcsin domain [−1,1] and range [−π/2,π/2] are correct; restricted sine on [−π/2,π/2] is one-to-one.",
+      "Page 3: arccos domain [−1,1] and range [0,π] are correct; cos(2π/3)=−1/2 supports the later example.",
+      "Page 4: arctan domain ℝ and range (−π/2,π/2) are correct; open endpoints are appropriate because tan is undefined at ±π/2.",
+      "Page 5: arcsin(1/2)=π/6 because sin(π/6)=1/2 and π/6∈[−π/2,π/2]; arccos(−1/2)=2π/3 because cos(2π/3)=−1/2 and 2π/3∈[0,π]. Both answers are mathematically correct; only the English lead instruction is mistranslated.",
+      "Page 6: sin(5π/6)=1/2, so arcsin(sin(5π/6))=arcsin(1/2)=π/6. Since 5π/6∉[−π/2,π/2], the stated cancellation condition is correct.",
+      "Page 7: practice inputs arctan(√3) and arccos(0) are valid; √3∈ℝ and 0∈[−1,1]. No answer is shown on this practice page.",
+      "Page 8: arctan(√3)=π/3 because tan(π/3)=√3 and π/3∈(−π/2,π/2); arccos(0)=π/2 because cos(π/2)=0 and π/2∈[0,π]. Both answers and interval checks are correct.",
+      "Page 9: listed domains/ranges for arcsin, arccos, arctan are correct. The identity arcsin x + arccos x = π/2 for x∈[−1,1] is mathematically true, but it is first introduced on the summary page and is not derived earlier. No figures are present, so no figure-geometry defect applies."
+    ]
+  }
+}
