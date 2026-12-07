@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G08-S2-C22-010",
+  "fingerprint": "4c034123105004f4aa6a3b46316c26b61861cdf1ad4d200244a1fb541a9ebe7b",
+  "call_id": "fe407e8ff4be4ef28fe384ef327636a8",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "4766f277c34030f3c6ac3ea2e4bc0365180e205cee9a708dd28109cab48e09cd",
+  "image_sha256": [],
+  "usage": {
+    "input": 54079,
+    "output": 31067,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 30402,
+    "totalTokens": 85146
+  },
+  "outcome": "completed",
+  "output_sha256": "7db53289fcfea3577ad74f7ae28ebac0d5805f5c8ebd1b449c87a0bec8a2d21b",
+  "completed_at": "2026-12-07T03:51:33.335180+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "The parallelogram caption mislabels the directed difference. With O(0,0), A(3,1)=a, B(1,2)=b, the ordered diagonal sAB is A→B = b−a, whereas a−b = B→A = BA. The caption says “AB 是差（方向看 B→A）” / “AB gives a difference (direction B→A)” and sAB is ordered A→B. Correct it to BA, and reverse the segment/arrow or explicitly label the diagonal B→A, so it agrees with page 7."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The vector figures on pages 2, 3 and 5 are built from `segment` objects; the supplied figure specification has no arrow/vector object or arrow property, so direction is not explicitly encoded. If the renderer draws plain segments, the diagrams do not visually demonstrate tail-to-head addition or the sign/direction of the difference. Use a validated arrow/vector representation, or add arrowheads if supported, matching the formulas exactly."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The coordinate-component example introduces a coordinate-vector method not present in the source topic formulas and not marked as an extension. Its arithmetic is correct, but for the claimed Grade 8 geometric introduction it needs source/edition scope verification; otherwise replace it with a geometric example or label it as an extension with the coordinate convention stated."
+      }
+    ],
+    "evidence": [
+      "Page 2: AB=(3,1), BC=(1,2), so AB+BC=(4,3)=AC; the triangle-rule statement is correct in both languages.",
+      "Page 3: OA=(3,1)=a, OB=(1,2)=b, OC=(4,3)=a+b; the parallelogram constraints hold. But AB=B−A=(-2,1)=b−a, while BA=A−B=(2,-1)=a−b; the caption and sAB ordering are inconsistent with the answer BA=a−b.",
+      "Page 4: a+b=(3,1)+(1,2)=(4,3); the arithmetic is correct, but the component method is not evidenced in the source formulas and is not marked as an extension.",
+      "Page 5: −b=(-1,-2); a+(−b)=(3,1)+(-1,-2)=(2,-1)=OD; ON and AD are both −b, and O→D is correctly a−b.",
+      "Pages 6–7: OC=a+b and BA=a−b correctly answer q1; the answer_to/q1 linkage is correct and both languages match.",
+      "Translation check: no mathematical translation drift found across pages 1–7; the page 3 AB/BA defect is shared by both languages. Pages 2, 3 and 5 use segment objects with no explicit arrow/vector object in the supplied scene specifications."
+    ]
+  }
+}
