@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G10-S2-C05-008",
+  "fingerprint": "901bcc48ec5fcc5c4932487b3fdf4ece26335459faedf16b483ee39a4e593ec5",
+  "call_id": "2e55b31d4c694c0ba09c9e6f79b26f07",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "57031344b43038f2cf7e467105e4d421f27200f9e35c74e8b96d7bee9fcdcdfc",
+  "image_sha256": [],
+  "usage": {
+    "input": 51509,
+    "output": 26045,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 25479,
+    "totalTokens": 77554
+  },
+  "outcome": "completed",
+  "output_sha256": "c2c8101d2931aa3d68d3feb95e16eaa1eb495a22d3491ee0cf340f897c59fd5b",
+  "completed_at": "2026-12-07T11:32:55.878774+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English title 'Four route types' is not equivalent to the Chinese title '四种已知条件的路线' ('routes for four condition types') and conflicts with the card's three route groups (AAS/ASA, SAS/SSS, SSA). Retitle the English card as 'Routes for four condition types' or similar, or split SAS and SSS into separate blocks if four route groups are intended."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The answer check states only '153.6°<180°，两解都成立' / '153.6°<180°: both valid'. It does not identify 153.6° as A+B for the obtuse candidate B≈123.6° and omits the check for B≈56.4°. Although the larger sum being <180° is sufficient, the feedback is ambiguous. Show both sums explicitly: 30°+123.6°=153.6°<180° and 30°+56.4°=86.4°<180°."
+      }
+    ],
+    "evidence": [
+      "Page 1: cover states the lesson goal and scope; no unsupported mathematical claim beyond that goal.",
+      "Page 2: the mathematical route mapping is correct: AAS/ASA and SSA use the sine rule, while SAS/SSS use the cosine rule; the issue is the English title's 'four route types' wording versus the three displayed route groups.",
+      "Page 3: a²=5²+7²−2·5·7·cos60°=25+49−35=39, so a=√39>0; the SAS cosine-rule example is correct.",
+      "Pages 4–5: the sine rule gives sin B=10 sin30°/6=5/6. The two angles in (0°,180°) are B≈56.44° and 123.56°; A+B≈86.44° and 153.56°, both <180°, so exactly two valid triangles. The count and rounded values are correct; only the feedback wording is incomplete.",
+      "Page 6: S=½ab sin C is stated with C as the included angle between sides a and b; the area formula is correct.",
+      "Page 7: checking A+B<180° is equivalent to C>0 for positive A and B, and taking the positive square root for a side is correct. No figure fields are present, so no figure geometry needed verification."
+    ]
+  }
+}
