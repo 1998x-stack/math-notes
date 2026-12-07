@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G09-S1-C25-004",
+  "fingerprint": "a966fd21cd09c6dbd732c1cc31fdb81103fc7b1c9d8221787a87f60e038683c5",
+  "call_id": "e4439e9dbd0646328a9abc7be031015e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f6b5e6c653176dd1c27ac809ed363faa1df86c7c3ba0ac2b7ace4c63c6d7e0e9",
+  "image_sha256": [],
+  "usage": {
+    "input": 52041,
+    "output": 20471,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19932,
+    "totalTokens": 72512
+  },
+  "outcome": "completed",
+  "output_sha256": "5a2800e2058338d629ed1cd5c6d39c916f695d6fb24cca68b83c6671b1974e64",
+  "completed_at": "2026-12-07T04:59:14.897454+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "The practice card is not independent: the cue says '先用正切，再用余弦'/'Use tan, then cos', and the takeaway states '用 tan45°=1 求 a，用 cos45°=√2/2 求 c'/'Use tan 45°=1 for a and cos 45°=√2/2 for c'. This reveals the method and exact trigonometric values needed, so the learner only performs arithmetic before the answer page. Remove the method/value hints from the practice card and move all solution details to page 7."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck is titled and framed as the general topic '解直角三角形'/'Solve right triangles' and states the Pythagorean theorem, but all worked examples and the practice use only one known side plus one acute angle. There is no two-sides case (e.g. a=3, b=4 -> c=5, A=arctan(3/4)) and the Pythagorean theorem is never used to solve a triangle. Add a two-sides example/variation or narrow the title and goal to the one-side-one-angle case."
+      }
+    ],
+    "evidence": [
+      "Page 2: C=90°, a opposite A, b opposite B, c hypotenuse; a²+b²=c² and A+B=90° are correct.",
+      "Page 3: sin A=a/c, cos A=b/c, tan A=a/b match the stated side labels in both languages.",
+      "Page 4: A=30°, c=8 gives B=60° and a=8 sin30°=4.",
+      "Page 5: b=8 cos30°=8(√3/2)=4√3; the calculation is correct.",
+      "Page 6: practice A=45°, b=7 gives a=7 and c=7√2; these values are correct, but the visible cue/takeaway outlines the solution.",
+      "Page 7: tan45°=a/7=1 gives a=7; cos45°=7/c=√2/2 gives c=7√2; check 7²+7²=98=(7√2)².",
+      "Both languages use the same mathematical objects and values; no figure geometry is present to validate; no invented exam provenance is claimed."
+    ]
+  }
+}
