@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G10-S1-C03-005",
+  "fingerprint": "299eac4edfd36891637f6802a90128bedc2b2ba9b48177ae539534d126e5dbcd",
+  "call_id": "35b73be197c3407fa5ad2abf499aefae",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "bf53dcd85154f9712f430a2490e6b1e3df6fabeadfc5055ebb16162bf3c9dcae",
+  "image_sha256": [],
+  "usage": {
+    "input": 51398,
+    "output": 23795,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23177,
+    "totalTokens": 75193
+  },
+  "outcome": "completed",
+  "output_sha256": "33d8cb1e862693311e36f1ade42f6fafa3a25d1f7499f1210559ab67371a42b0",
+  "completed_at": "2026-12-07T10:34:34.196350+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The practice hint only says to compare f(−x) with f(x). For the requested even/odd decision, it must also direct comparison with −f(x); otherwise a learner can see f(−x)≠f(x) and wrongly stop at “neither”. Change the hint in both languages to require checking f(−x)=f(x) and f(−x)=−f(x), or comparing f(−x) with both f(x) and −f(x)."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The feedback page gives the correct answer and reason but lacks the required typical-error/remedy block; the comparison layout has only a correct block. Add a wrong-role block in both languages, e.g. “Mistake: stopping after f(−x)≠f(x); remedy: first verify domain symmetry, then test both definitions.”"
+      }
+    ],
+    "evidence": [
+      "Page 2: D=−D matches the stated condition; D=[0,2] is not symmetric because 1∈D but −1∉D, so no even/odd function can have that domain. The zero function on a symmetric domain satisfies both f(−x)=f(x) and f(−x)=−f(x).",
+      "Page 3: with a=1,h=0,k=0 the figure is y=x²; f(−x)=(−x)²=x²=f(x), so the caption and evenness claim are correct.",
+      "Page 4: with m=2,b=0 the figure is y=2x; f(−x)=−2x=−f(x), so the caption and oddness claim are correct.",
+      "Page 5: f(x)=x³+x has domain R; f(−x)=(−x)³+(−x)=−x³−x=−(x³+x)=−f(x), so the worked example is correct.",
+      "Pages 6–7: f(x)=x³ has domain R; f(−x)=(−x)³=−x³=−f(x), so it is odd. The answer formula f(−x)=−x³=−f(x) is correct, but page 6’s hint omits the −f(x) comparison and page 7 omits the typical-error/remedy block.",
+      "Translation check: zh-CN and en use identical MathML and figure_spec parameters; card-by-card mathematical meaning is equivalent. The two P1 pedagogical gaps occur in both languages."
+    ]
+  }
+}
