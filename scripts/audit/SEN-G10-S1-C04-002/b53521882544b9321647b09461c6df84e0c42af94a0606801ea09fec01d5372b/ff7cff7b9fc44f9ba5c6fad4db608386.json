@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G10-S1-C04-002",
+  "fingerprint": "b53521882544b9321647b09461c6df84e0c42af94a0606801ea09fec01d5372b",
+  "call_id": "ff7cff7b9fc44f9ba5c6fad4db608386",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "816d3c366420c7a7a8bd80d7138edf8e415d91adf2a78185f55883ae091a0726",
+  "image_sha256": [],
+  "usage": {
+    "input": 53457,
+    "output": 9157,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 8666,
+    "totalTokens": 62614
+  },
+  "outcome": "completed",
+  "output_sha256": "2e52c7f01734aaab27f0503aba97ff249dc612386120415fd3d476249f975467",
+  "completed_at": "2026-12-07T10:49:47.138506+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "Both language versions misstate the numerator operation: zh-CN says “把分子中的同底数幂相加” and en says “add the same-base powers in the numerator”. The numerator is a^3·a^{-1}, so the exponents are added, not the powers; a^3+a^{-1} is not a^2. Replace with “把分子中同底数幂的指数相加（合并为 a^2）” / “add the exponents of the same-base factors in the numerator (combine them as a^2)”."
+      }
+    ],
+    "evidence": [
+      "Page 1: a^m a^n = a^{m+n} for a>0 is valid; the positive-base condition is stated.",
+      "Page 2: a^0=1 and a^{-n}=1/a^n are correct for a≠0 in the stated negative-integer-exponent context; zero base is excluded.",
+      "Page 3: a^{m/n}=ⁿ√(a^m) is correct for a>0 and integer root index n≥2; the deck states a>0 and n≥2.",
+      "Pages 4-5: product/quotient and power laws are correct under the stated positive-base conditions.",
+      "Page 6 calculation: a^3·a^{-1}=a^{3+(-1)}=a^2, then a^2/a^{1/2}=a^{2-1/2}=a^{3/2}; the displayed lead incorrectly says to add the powers, while the block correctly adds exponents.",
+      "Page 7: a^{2-1/2}=a^{3/2} matches the simplified expression.",
+      "Pages 8-9 practice: b^2·b^{-3}=b^{-1}; b^{-1}/b^{1/2}=b^{-3/2}=1/b^{3/2}; answer and intermediate exponent arithmetic are correct.",
+      "Translation check: zh-CN and en match page-for-page and symbol-for-symbol except for the shared page-6 wording defect; no other mathematical equivalence discrepancy found."
+    ]
+  }
+}
