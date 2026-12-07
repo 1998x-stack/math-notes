@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-029",
+  "fingerprint": "2847787e3a1178f043a2837f5085ea289a0a2b87914c6295b42a2a92b28ac868",
+  "call_id": "567a67a90a564f02997d02800553bb8e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b43c7369a94328e1adbc17f652a82f1597a406a10dbdec3ac0838710a6d92d30",
+  "image_sha256": [],
+  "usage": {
+    "input": 51046,
+    "output": 22219,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21461,
+    "totalTokens": 73265
+  },
+  "outcome": "completed",
+  "output_sha256": "bea05c248f142aaf1b0bfbd44826a5d6aefd1f195c5d409cb3a4220f38ba03a4",
+  "completed_at": "2026-12-07T09:18:59.265641+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English series 'Middle-school statistics · Samples and surveys' omits the Chinese '补充' (supplement) and changes '抽样' (sampling) to 'surveys'; this weakens source-scope and topic equivalence. Preserve 'supplement' and use 'sampling' (e.g. 'Middle-school statistics supplement · Samples and sampling')."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English 'Larger random samples vary less' (and the lead 'Bigger samples reduce noise') omits the Chinese hedge '通常' and the object '随机波动/sampling variability'; it can be misread as raw-data variability. Correct to 'Estimates from larger random samples tend to vary less' or 'Sampling variability is usually smaller'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English 'cannot represent all 600' is stronger than Chinese '不能假定其代表全校600人' (cannot be assumed to represent). Correct to 'cannot be assumed to represent all 600' to preserve the statistical caveat."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English 'selection decides who the sample represents' loses the Chinese '可能代表谁' (whom it may represent). Correct to 'selection determines whom the sample may represent'."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English 'larger samples vary less' again omits '随机波动通常越小' and can be misread as raw-data variability. Correct to 'sampling variability is usually smaller with larger samples'."
+      }
+    ],
+    "evidence": [
+      "Page 1: cover claim is appropriately framed as a question; no mathematical assertion beyond checking selection before size.",
+      "Page 2: n is correctly defined as the number of observations; the distinction between random fluctuation and selection bias is correct, and increasing n within a biased mechanism does not remove bias.",
+      "Page 3: 18/30=60%; Plan A is a random sample from all 600, while Plan B is library-only with 200; A is correctly preferred for the whole-school target despite its smaller n.",
+      "Page 4: the simple-random-sample equal-chance check and the coverage/representativeness check are valid; the card does not claim equal individual chance alone proves simple random sampling.",
+      "Page 5: 10/40=25% and 48/160=30%; Survey A is random from all 500, Survey B is basketball-team-only with 160; A is correctly chosen for the whole-school myopia rate.",
+      "Page 6: the answer correctly notes A's remaining sampling variability and B's selection bias; no arithmetic or logical error found.",
+      "Page 7: the checklist order population -> selection -> size is pedagogically sound; the Chinese conditional statement about larger n usually reducing random fluctuation is correct.",
+      "English calculations and card sequence match the Chinese; the remaining defects are the listed English hedging/source-scope inequivalences."
+    ]
+  }
+}
