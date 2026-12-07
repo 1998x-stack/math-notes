@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G09-S1-C25-001",
+  "fingerprint": "f5b88914ad35ad80df115f35a0a75613b097c906f4257bcebda1537d4ad413bd",
+  "call_id": "423b527ca33d483cad1d2fc6705c50d4",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f2cadc4eda1d774e30e20fe020c6b4782366838500ba801bfa06a8d26845dbb2",
+  "image_sha256": [],
+  "usage": {
+    "input": 52444,
+    "output": 24516,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23941,
+    "totalTokens": 76960
+  },
+  "outcome": "completed",
+  "output_sha256": "de313bea87ba91dc7920cdf6aa88e015c8ab3c326fcb4115f5ce96a75fd69556",
+  "completed_at": "2026-12-07T04:47:49.061196+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The Chinese cover block title '先认边' says to recognize sides first, while the cover takeaway says '先看角，再找边' and the deck teaches angle-first. Change the block title to '认边' or '三条边' (and keep the angle-first takeaway) to remove the contradictory sequence."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The Chinese title '边比先认清楚' refers to side ratios, but this card only identifies opposite/adjacent/hypotenuse; side-ratio definitions are introduced on page 3. Change it to '先认清三条边' or '边先认清楚' to match the card content and the English title 'Sides for the angle'."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The English recap takeaway 'Start with the angle, then choose the side ratio' is not equivalent to the Chinese '先找角，再选对边、邻边、斜边' (identify the sides). Revise the English to 'Start with the angle, then identify the opposite, adjacent and hypotenuse' (or otherwise include the side-identification step)."
+      }
+    ],
+    "evidence": [
+      "Page 2 geometry checked independently: A=(0,0), B=(4,0), C=(4,3); AB=4, BC=3, AC=5; BA·BC=0, so ∠B=90°; for ∠A, opposite BC=3, adjacent AB=4, hypotenuse AC=5.",
+      "Page 3 definitions checked: sin A=BC/AC=3/5, cos A=AB/AC=4/5, tan A=BC/AB=3/4; all correct.",
+      "Page 4 example checked: same triangle and same ratios for ∠A are correct.",
+      "Pages 5–6 checked: for ∠C, opposite AB=4, adjacent BC=3, hypotenuse AC=5; sin C=4/5, cos C=3/5, tan C=4/3; q-angle-c is correctly paired with answer_to q-angle-c and no answer is shown on the practice page.",
+      "Page 7 checked: summary definitions are correct; 'enlarging the right triangle does not change the ratios' is true for similar right triangles with the same acute angle.",
+      "Translation comparison found the page 2 Chinese title and page 7 English takeaway mismatches noted above; the numerical formulas and practice/answer pairing are otherwise preserved across languages."
+    ]
+  }
+}
