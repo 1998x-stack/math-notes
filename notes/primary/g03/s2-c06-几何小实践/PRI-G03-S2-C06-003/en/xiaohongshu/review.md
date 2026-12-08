@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G03-S2-C06-003
 
-Tie the grid's rows and columns to the multiplication factors consistently with the rendered SVG. Specify the square side in the worked example. Lengths must be positive, in the same unit; the formula is for rectangles, not arbitrary shapes.
+Preserve grid-derived row and column reasoning. The length and width must be positive and measured in the same unit. The answer uses a dimensioned equality, and the final card distinguishes the rectangle and square symbolic formulas.
 
 Edition: en/xiaohongshu
 
-- Content SHA-256: e3515453d1e8d2060e81dd13832ccf69cc5ff7cdce41f90b441f7c8bbc670325
-- HTML SHA-256: baa77432385b781512a6c10747170871c1d00aaaaf283db48db3486c8740170c
-- PNG manifest SHA-256: 8f7efddfb80bf5f81e77da926880473069ceec6625abace8bbc50eb1b8bbb1de
-- Prior review SHA-256: 00763cf97b6331161bb880a90588b271f0503bc9b3f74b6bfec9a39d37677673 (historical only; available in Git)
+- Content SHA-256: 7053ee6d6f9c720fe673d78877032af2fc9bf2832615c82ad4157e2cb04646d5
+- HTML SHA-256: 178488286ec7786ada5c2ce28bc4e735949d0ebbaff8ae3f93365eebc30a0927
+- PNG manifest SHA-256: 25c79fc14e51dcd66b1b6b3048692bedfb1a0db43c7daf40eaa3794c3cc62b37
+- Prior review SHA-256: a17752ec587ef369c9fb4cd5f6b32c31bc3c6660efa3bce17dc32b117371de3f (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
