@@ -46,8 +46,11 @@ jobs:
               already=1
             else
               already=0
+              git diff --quiet "$BASE" HEAD -- "$dir"
+              python -c 'import sys; from tools.catalog import load; from tools.audit_backlog_html import topic_audit; r=topic_audit(next(t for t in load() if t["id"]==sys.argv[1]),True); assert r["complete_editions"]==6 and not r["findings"],r' "$id"
               python tools/revise_backlog_html_batch_03_area.py --topic "$id" --apply
             fi
+            python -c 'import sys; from tools.catalog import load; from tools.audit_backlog_html import topic_audit; r=topic_audit(next(t for t in load() if t["id"]==sys.argv[1]),True); assert r["complete_editions"]==6 and not r["findings"],r' "$id"
             python - "$dir" <<'PY'
           import json, sys
           from pathlib import Path

@@ -48,14 +48,22 @@ def revise(topic, deck, lang):
             raise ValueError("unexpected original deck; review again")
     if topic == IDS[0]:
         expect("hook explain example practice answer recap")
+        # Consolidate PR #46: distinguish area and perimeter; avoid the tiny cover grid label.
+        c[0].pop("figure_spec", None)
+        c[0].pop("figure", None)
+        c[0].pop("caption", None)
+        put(0,"lead","面积看面，周长看边。","Area measures the surface; perimeter measures the boundary.")
         put(1,"lead","平面图形或物体某个表面的大小，叫作面积。",
             "Area measures a flat region or a specified surface.")
-        put(1,"takeaway","比较面积，可以重叠，也可以用同样大的单位格。",
-            "Compare by overlaying or using equal unit squares.")
-        put(2,"lead","长方形无空隙、无重叠地铺满3行，每行4格。",
-            "Cover the rectangle without gaps or overlaps: 3 rows of 4.")
-        put(2,"takeaway","每格是一个面积单位，面积共12个单位。",
-            "Each square is a unit; area is 12 square units.")
+        put(1,"takeaway","完全覆盖且有多余时，面积更大。",
+            "Complete coverage with extra area shows which is larger.")
+        # The diagram already labels the product. Keep a short title and no competing MathML row.
+        c[2].pop("formula", None)
+        put(2,"title","数单位格","Count squares")
+        put(2,"lead","铺满不重叠：3行，每行4格。",
+            "Cover without overlaps: 3 rows of 4.")
+        put(2,"takeaway","3 × 4 = 12个面积单位。",
+            "3 × 4 = 12 square units.")
         c.insert(3, dict(layout="concept",purpose="explain",
             title=tr("剪拼不改变面积","Rearrange, same area"),
             lead=tr("把长方形剪成两块，再拼成新图形。","Cut a rectangle into two pieces, then rearrange."),
@@ -125,11 +133,9 @@ def revise(topic, deck, lang):
             lead=tr("把整个正方形分成上下两半，每半5行。",
                     "Split the square in half, with 5 rows in each half."),
             figure_spec=dict(kind="area-grid",rows=5,columns=10),
-            caption=tr("图示上半部分：每格1 cm²，下半相同。",
-                       "Top half only: each square is 1 cm²; bottom is identical."),
-            formula=engine.eq("50","+","50","=","100"),
+            caption=tr("上半部分：每格1 cm²。","Top half: each square is 1 cm²."),
             cue=tr("数单位格","Count squares"),
-            takeaway=tr("整个正方形有100个单位格。","The full square has 100 unit squares.")))
+            takeaway=tr("上下相同：50 + 50 = 100格。","Equal halves: 50 + 50 = 100 squares.")))
         put(6,"takeaway","cm²、dm²、m²相邻换算：大换小乘100。",
             "For cm², dm², m²: larger to next smaller, multiply by 100.")
         c += [
