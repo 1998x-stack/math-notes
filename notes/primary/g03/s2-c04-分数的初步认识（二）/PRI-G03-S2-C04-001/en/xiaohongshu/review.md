@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G03-S2-C04-001
 
-Distinguish the reference whole from the fraction value. Compare the same type of object (four and eight apples), show four equal groups with exact counters, and link unit fractions to division. Different wholes need not imply different absolute amounts.
+Distinguish whole, fraction and actual count. Counterexample: one half of four apples and one quarter of eight apples both equal two apples. Whole-number equal grouping requires a positive denominator and exact divisibility; this does not restrict fractions of continuous quantities. Recap: identify whole, split equally, select parts.
 
 Edition: en/xiaohongshu
 
-- Content SHA-256: d3392a887ea5535f4e9c29fe7529987c45fce717a08ff5b73a82c55a4b102c7b
-- HTML SHA-256: 963b557754f018d152aaff30add8fd2ece4d5ab6462300f3bf3c42b1fe322474
-- PNG manifest SHA-256: 447ffe23dc33eb07f05b7cf60543720b39458d93cfcdc2942ce184e0ec0aadac
-- Prior review SHA-256: 312784ea1bfcc355da3d6fd9f7904ef5b1c30ccb7e542efeeae6970aa3cc7a26 (historical only; available in Git)
+- Content SHA-256: 3b9249b0bd00b33433dadeab1c65871eacc38db0e91f1b1287b339d275ddcdd4
+- HTML SHA-256: 466d0d3472e52aeb6e0aad92deca06fa4beffd847f7086e624dc6dcbb063561e
+- PNG manifest SHA-256: 7c4c092937c10c4b5f34bed54e3c13de6e3542aeb5e6e67ce7222a384f4cb5ef
+- Prior review SHA-256: 2cb6e008ddca7bc05bef0efd82b66a3e09d34ced25d4f90600a0a14f785a1bee (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
