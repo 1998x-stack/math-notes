@@ -114,3 +114,44 @@ class MigrationTests(unittest.TestCase):
             self.assertTrue(result["binding_changed"])
             self.assertEqual(conn.execute("SELECT status FROM jobs").fetchone()[0],"BLOCKED")
             conn.close()
+
+    def test_rollback_replays_and_rejects_changed_queue(self):
+        from scripts import branch_migration as m
+        with tempfile.TemporaryDirectory() as d:
+            state=Path(d);(state/"controller.lock").touch()
+            original={"branch":"refs/heads/production"}
+            core.atomic_json(state/"git-branch.json",original)
+            conn=queue_db.connect(state/"jobs.sqlite3")
+            queue_db.enqueue(conn,[{"key":"TEST","fingerprint":"a"*64}])
+            def git(root,*args):
+                if args[0]=="symbolic-ref":return b"refs/heads/main\n"
+                if args==("rev-parse","--show-object-format"):return b"sha1\n"
+                if args[0]=="rev-parse":return ((("a" if args[-1].startswith("refs/heads/") else "b")*40)+"\n").encode()
+                return b""
+            with patch("scripts.branch_migration._git",side_effect=git):
+                p=m.preflight("a"*40,"b"*40,state=state)
+                applied=m.apply("a"*40,"b"*40,p["plan_sha"],state=state)
+                receipt=core.sha(Path(applied["receipt"]))
+                with self.assertRaises(core.Blocked):m.rollback(p["plan_sha"],"0"*64,state=state)
+                with conn:
+                    conn.execute("UPDATE jobs SET attempts=1")
+                with self.assertRaisesRegex(core.Blocked,"evidence changed"):
+                    m.rollback(p["plan_sha"],receipt,state=state)
+                with conn:
+                    conn.execute("UPDATE jobs SET attempts=0")
+                write=m.atomic_json
+                def crash(path,value):
+                    write(path,value)
+                    if path==state/"git-branch.json":raise RuntimeError("rollback crash")
+                with patch("scripts.branch_migration.atomic_json",side_effect=crash):
+                    with self.assertRaisesRegex(RuntimeError,"rollback crash"):m.rollback(p["plan_sha"],receipt,state=state)
+                self.assertTrue((state/"branch-migration-pending.json").is_file())
+                with self.assertRaisesRegex(core.Blocked,"pending rollback"):
+                    m.apply("a"*40,"b"*40,p["plan_sha"],state=state)
+                result=m.rollback(p["plan_sha"],receipt,state=state)
+                self.assertTrue(result["ok"])
+                self.assertEqual(core.read(state/"git-branch.json"),original)
+                self.assertFalse((state/"branch-migration-pending.json").exists())
+                self.assertTrue(m.rollback(p["plan_sha"],receipt,state=state)["already_rolled_back"])
+                self.assertEqual(conn.execute("SELECT attempts FROM jobs").fetchone()[0],0)
+            conn.close()
