@@ -40,7 +40,9 @@ def diagnose(bundle,packet,work,c):
         try:
             result=json.loads(run_tool([sys.executable,str(SKILL/"scripts/communication.py"),str(source)],c["render_timeout"]))
             check("communication",lang,result["status"])
-            if result["status"]!="PASS":
+            # The Skill explicitly skips the communication proxy in editorial mode.
+            allowed_skip=result["status"]=="SKIP" and deck.get("mode","editorial")=="editorial" and result.get("mode")=="editorial" and not result.get("errors")
+            if result["status"]!="PASS" and not allowed_skip:
                 errors=result.get("errors") or []
                 if errors:
                     for message in errors:issue("communication",lang,message)

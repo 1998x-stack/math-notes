@@ -144,8 +144,8 @@ class SyncProgressTests(unittest.TestCase):
             self.assertEqual(got["C"]["status"],"BLOCKED"); self.assertIn("seal",got["C"]["error"])
             self.assertEqual(got["D"]["status"],"BLOCKED"); self.assertEqual(got["E"]["status"],"PENDING")
             archived=list((state/"archive"/"sync").glob("B-*")); self.assertTrue(archived)
-            self.assertTrue(any((p/"job.json").is_file() and (p/"work").is_dir() for p in archived))
-            self.assertFalse((state/"work"/"B"/("2"*64)).exists())
+            self.assertTrue(any((p/"job.json").is_file() and (p/"note.json").is_file() for p in archived))
+            self.assertEqual(core.read(state/"work"/"B"/("2"*64)/"checkpoint.json"),{})
             self.assertTrue(list((state/"sync"/"source-changed").glob("A.json")))
             db.close()
 

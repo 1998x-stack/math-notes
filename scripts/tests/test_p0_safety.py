@@ -42,6 +42,16 @@ class SafetyTests(unittest.TestCase):
             self.assertEqual(got["gate"],"communication")
             self.assertEqual(len(got["diagnostics"]["issues"]),2)
 
+    def test_editorial_skip_is_explicit_but_student_feed_skip_is_not(self):
+        result=json.dumps({"status":"SKIP","mode":"editorial","errors":[]})
+        with tempfile.TemporaryDirectory() as d,patch("scripts.workflow.run_tool",return_value=result):
+            self.assertIsNone(diagnose(sample(),packet(),Path(d),{"render_timeout":10,"diagnostic_browser":False}))
+            b=sample()
+            for lang in b:b[lang]["mode"]="student-feed"
+            p=packet();p["routing"]["mode"]="student-feed"
+            got=diagnose(b,p,Path(d),{"render_timeout":10,"diagnostic_browser":False})
+            self.assertEqual(got["gate"],"communication")
+
     def test_typed_issue_identity_excludes_measured_message(self):
         with tempfile.TemporaryDirectory() as d:
             work=Path(d)
