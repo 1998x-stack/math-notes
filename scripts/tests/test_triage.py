@@ -51,6 +51,23 @@ class TriageTests(unittest.TestCase):
                     main(["inspect","--topic","TEST"])
             self.assertFalse(path.parent.exists())
 
+    def test_evidence_based_repair_eligibility(self):
+        from scripts.tests.test_pipeline import packet
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);conn=queue_db.connect(root/"q.db");p=packet()
+            queue_db.enqueue(conn,[p]);queue_db.update(conn,p["key"],"BLOCKED","repair budget exhausted")
+            work=root/"work"/p["key"]/p["fingerprint"]
+            core.atomic_json(work/"checkpoint.json",{"round":9,"previous":{"zh-CN":{},"en":{}},"feedback":{"gate":"math"}})
+            slot=root/"slot";slot.mkdir()
+            with patch("scripts.triage.guard_dest",return_value=slot):
+                x=triage.report(conn,state=root,repair_rounds=8)["items"][0]
+                self.assertEqual(x["eligibility"],"REPAIR_CANDIDATE_REVALIDATE_CURRENT_PACKET")
+                self.assertFalse(x["execution_authorized"])
+                (slot/"note.html").write_text("protected")
+                x=triage.report(conn,state=root,repair_rounds=8)["items"][0]
+                self.assertEqual(x["eligibility"],"PROTECT_ASSETS")
+            conn.close()
+
     def test_cli_requires_scope(self):
         self.assertTrue(parser().parse_args(["triage","--all"]).all)
 

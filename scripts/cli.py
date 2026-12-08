@@ -328,7 +328,7 @@ def main(argv=None):
         print(json.dumps(result,ensure_ascii=False,indent=2)); return int(not result["eligible_for_next_phase"])
     if a.cmd=="triage":
         from .triage import inspect
-        print(json.dumps(inspect(a.topic),ensure_ascii=False,indent=2)); return 0
+        print(json.dumps(inspect(a.topic,c["repair_rounds"]),ensure_ascii=False,indent=2)); return 0
     if a.cmd=="inspect":
         with contextlib.closing(db.connect_readonly()) as conn:
             rows=[dict(r) for r in conn.execute("SELECT * FROM jobs WHERE key=?", (a.topic,))]
