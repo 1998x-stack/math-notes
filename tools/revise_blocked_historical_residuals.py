@@ -47,7 +47,7 @@ def revise(topic,deck,lang):
         assert [x["purpose"] for x in c]==["hook","explain","example","practice","answer","action"]
         put(4,"takeaway","三角形3条边；圆没有角。长方形和正方形看下面的比较。","A triangle has 3 sides; a circle has no corners. Compare rectangles and squares below.")
         # Keep the existing final action card; insert a comparison just before it.
-        c.insert(5,recap(("长方形和正方形","Rectangles and squares"),[(("长方形","Rectangle"),("有4条边，4个角都像纸的方角。","4 sides and 4 square corners.")),(("正方形","Square"),("4个角都像纸的方角，4条边一样长。","4 square corners and 4 equal sides."))],("看边和角","Check sides and corners"),("正方形也是一种特殊的长方形。","A square is a special rectangle.")))
+        c.insert(5,recap(("长方形和正方形","Rectangles and squares"),[(("长方形","Rectangle"),("有4条边，4个角都像纸的方角。","4 sides and 4 square corners.")),(("正方形","Square"),("4个角都像纸的方角，4条边一样长。","4 square corners and 4 equal sides."))],("看边和角","Check the corners"),("正方形也是一种特殊的长方形。","A square is a special rectangle.")))
     return d
 
 def preflight(topic):
