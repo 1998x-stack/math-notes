@@ -68,6 +68,16 @@ def revise(topic, deck, lang):
         set_(3, "lead", "4个、8个苹果各分4组：每组1个、2个。", "4 and 8 apples; 4 groups each: 1 or 2 per group.")
         set_(3, "takeaway", "求1/4：整体数量除以4。", "Find 1/4: divide the total by 4.")
         set_(5, "takeaway", "能平均分成整组时，用整体数量除以分母。", "For equal whole-number groups, divide the total by the denominator.")
+        # Consolidate PR #45's explicit numerator/denominator teaching.
+        c.insert(2, dict(layout="concept", purpose="explain",
+            title=tr("分子与分母", "Numerator and denominator"),
+            formula=math(frac(1,4)),
+            blocks=[dict(title=tr("分母", "Denominator"),
+                         text=tr("平均分成4份。", "Split into 4 equal parts.")),
+                    dict(title=tr("分子", "Numerator"),
+                         text=tr("取其中1份。", "Take 1 of those parts."))],
+            cue=tr("认一认", "Read it"),
+            takeaway=tr("分数表示所取份数与整体的关系。", "A fraction relates the selected parts to the whole.")))
     elif topic == IDS[1]:
         if len(c) != 7 or c[2]["purpose"] != "explain" or c[5]["purpose"] != "answer":
             raise ValueError("unexpected comparison baseline")
@@ -104,10 +114,14 @@ def revise(topic, deck, lang):
             raise ValueError("unexpected fraction calculation baseline")
         set_(0, "lead", "同分母加减：再学习把1写成分数。", "Same-denominator sums: then write 1 as a fraction.")
         set_(1, "lead", "同一整体分成7等份，2份加3份。", "One whole split into 7 equal parts; add 2 parts and 3 parts.")
-        c[1]["layout"] = "visual"
-        c[1].pop("blocks")
-        c[1]["figure_spec"] = dict(kind="fraction-circle", numerator=5, denominator=7)
-        c[1]["caption"] = tr("结果图：5/7", "Result shown: 5/7")
+        # Keep the equation on a text/math card; a second, short card shows only its result.
+        # Do not combine the large fraction circle with a formula and a synthetic block.
+        c[1]["layout"] = "concept"
+        c[1].pop("figure_spec", None)
+        c[1].pop("figure", None)
+        c[1].pop("caption", None)
+        c[1]["blocks"] = [dict(title=tr("等份", "Equal parts"),
+                               text=tr("同一整体的等份大小相同。", "Equal parts of the same whole have equal size."))]
         set_(1, "takeaway", "分母相同且为正，只算分子。", "Same positive denominator: calculate the numerators only.")
         set_(2, "takeaway", "3/3=1：取完全部等份。", "3/3=1: all equal parts are taken.")
         set_(4, "takeaway", "先按同分母规则计算：结果为3/5。", "Apply the same-denominator rule first: result 3/5.")
@@ -122,6 +136,12 @@ def revise(topic, deck, lang):
         block(6, 0, "分母相同且为正，计算时只加减分子。", "Same positive denominator: add or subtract numerators.")
         block(6, 1, "整体1可写成分子分母相同的正分母分数。", "Write 1 using equal numerator and positive denominator.")
         set_(6, "takeaway", "先计算，再看结果能否约分。", "Calculate first, then simplify if possible.")
+        c.insert(2, dict(layout="visual", purpose="explain",
+            title=tr("看结果图", "See the result"),
+            lead=tr("涂色部分是5/7。", "Shaded part: 5/7."),
+            figure_spec=dict(kind="fraction-circle", numerator=5, denominator=7),
+            cue=tr("观察", "Observe"),
+            takeaway=tr("分母不变。", "Keep the denominator.")))
     else:
         raise ValueError(topic)
     return d

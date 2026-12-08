@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 10
+          fetch-depth: 32
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -46,6 +46,7 @@ jobs:
               already=1
             else
               already=0
+              git diff --quiet 9e095597af8066f042d940d5b2ed5fdd49eabaf6 HEAD -- "$dir"
               python tools/revise_backlog_html_batch_02.py --topic "$id" --apply
             fi
             python - "$dir" <<'PY'
@@ -70,12 +71,12 @@ jobs:
               assert len(signatures) == 1, f"{lang}: platform body drift"
           assert structural(decks["zh-CN"]) == structural(decks["en"]), "bilingual structure drift"
           PY
+            python tools/validate_schema.py
             if [ "$already" = 0 ]; then
               git add -A -- "$dir"
               git commit -m "notes($id): revise fraction teaching and regenerate six editions"
+              git push origin HEAD:refs/heads/review/backlog-html-batch-02-2026-12-05
             fi
           done
       - name: Validate schemas before pushing
         run: python tools/validate_schema.py
-      - name: Push validated revision commits to review branch only
-        run: git push origin HEAD:refs/heads/review/backlog-html-batch-02-2026-12-05
