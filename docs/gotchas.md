@@ -569,3 +569,45 @@ scripts/.venv/bin/python data/research/2026-12-04/blocked-13/harness/replay.py <
 - 102/102 变体 `review.visual=pending`：`VISUAL_SKIPPED` 不含视觉结论（G-062）。
 - 30 个 seal 拦截主题尚未逐个 inspect，无法与 14 个 blocked 做同口径比较（G-005）。
 - 英文预算提到 160 后是否引起新的版式溢出（字数↑但容器不增），需实测。
+
+---
+
+## 95 · 阻塞面专项：BLOCKED 分类与处置（2026-12-05 实测，n=118）
+
+### G-066 BLOCKED 不是单一原因：先按 error 前缀分组再动手
+
+- **实测分布**（`jobs.sqlite3`，status='BLOCKED'，共 118）：
+  - `repair budget exhausted` — **71**（60%）
+  - `existing unpromoted assets without matched seal` — **36**（31%，另见 G-005 / G-068）
+  - `malformed model review output after bounded retries` — **8**
+  - `Pi authentication/permission failure (401/403)` — **2**（另见 G-070 的全局 fatal）
+  - `bilingual math reviewer blocked` — **1**
+- **判定规则**：`select substr(error,1,45) t,count(*) n from jobs where status='BLOCKED' group by t order by n desc`。
+- **处置**：不同前缀的处置完全不同，禁止一律 `retry`；先分组再对症。
+
+### G-067 「repair budget exhausted」是预算耗尽，不能靠无限 retry 空转
+
+- **症状**：71/118 阻塞于此；`work/<KEY>/<fp>/checkpoint.json` 的 `round` 已到上限（9）。
+- **处置**：`inspect --topic <K>` 看 `checkpoint.round` 与 `math-review.json`；确需续跑用 `retry --key <K> --repair`（可带 `--candidate <修正后的完整双语 JSON>`）**显式续预算**；先按 G-016 / G-017 / G-065 读 `final_gate` 定位卡在哪道门禁，别把"再试一次"当修复。
+
+### G-068 批量确认「existing unpromoted assets」→ 走 adopt-existing 补 seal，绝不删资产
+
+- **症状**：36 个一入队即 BLOCKED，error 列出既有 6 个 slot（xhs/douyin/wechat × zh/en）。
+- **前置**：需 owner 明确"既有资产已确认通过"。adoption 会跑一次独立数学复核 + 渲染校验并补 `seal`，状态转 `MANUAL_REVIEW`（**仍非人工认证**）。
+- **执行约束**：`adopt-existing` 需要 controller 锁，并与 runner 的 Git journal 冲突，**必须先安全停控制器**；逐条 `adopt-existing --topic <K>`，不能并发。
+- **禁止**：删除/覆盖既有笔记资产；没有可信 seal 时不能用当前文件"造 seal"（`recover-seal` 仅在原 seal 仍匹配时可用）。
+
+### G-069 「malformed model review output」是模型输出格式问题，不是数学错
+
+- **症状**：8 个；error 前缀 `malformed model review output after bounded retries`。
+- **处置**：排查 provider/模型输出的 JSON 稳定性、输出约束与模型版本；**不要**据此改题目内容。凭据与模型稳定后对这些 key `retry` 即可。
+
+### G-070 Pi 401/403 会让控制器 fatal 全局停摆（不是单条 BLOCKED）
+
+- **实测**：2026-12-04 19:49Z（本地 12-05 03:49）控制器 `fatal = "Pi authentication/permission failure (401/403); check provider credential configuration"`，整轮停止（`drained=false, all_completed=false`），当时 `PENDING 634 / VISUAL_SKIPPED 386 / BLOCKED 118`；另有 2 条 job 级 401/403。
+- **处置**：先修 `~/.pi/agent/models.json` 的 provider 配置与 `IAUTO_API_KEY`/权限，确认鉴权有效后再用 `run --all --sync --concurrency 4` 重启；否则一启动就再次全挂。重启与 caffeinate 见 `docs/pi-agent-restart-2026-12-04.md`。
+
+### G-071 统计口径：`VISUAL_SKIPPED` 是完成，别和 BLOCKED 混算
+
+- **实测**：截至 2026-12-05 04:12Z：`VISUAL_SKIPPED 386`（完成）、`BLOCKED 118`、`PENDING 634`，合计 1138。
+- **处置**：完成率用 `VISUAL_SKIPPED`（及 `MANUAL_REVIEW/VERIFIED`，如存在）；阻塞率用 `BLOCKED`；`PENDING` 是未动。`VISUAL_SKIPPED` 仅表示数学审校 pass、视觉按策略跳过（G-062），不是视觉验收。
