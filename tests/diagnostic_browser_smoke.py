@@ -19,6 +19,7 @@ def main():
     r=run(good)
     assert r["status"]=="PASS",r
     assert len(r["capacity"])==1 and r["capacity"][0]["content_height"]>0,r
+    assert isinstance(r["typed_issues"],list),r
     # Deliberately overload a valid draft (not an invalid schema).
     bad=deepcopy(good)
     block={"title":"Long explanation","text":"Wide explanatory words. "*7}

@@ -67,7 +67,10 @@ def diagnose(bundle,packet,work,c):
         for message in result.get("errors",[]):issue("layout",lang,message)
         for page in result["pages"]:
             for message in page["errors"]:
-                issue("layout",lang,message,page=page["page"])
+                typed=[x for x in result.get("typed_issues",[]) if x.get("page")==page["page"] and x.get("message")==message and x.get("code") in {"LAYOUT_HORIZONTAL_OVERFLOW","LAYOUT_CLIPPED_VERTICAL_OVERFLOW"}]
+                if typed:
+                    for x in typed:issue("layout",lang,message,**{k:x[k] for k in ("page","code","element","metric","measured","allowed","excess_px")})
+                else:issue("layout",lang,message,page=page["page"])
         if result["status"]!="PASS" and not result.get("errors") and not any(x["errors"] for x in result["pages"]):
             issue("layout",lang,"draft layout returned non-PASS without evidence")
     report={"candidate_hash":candidate_hash,"checks":checks,"issues":issues,"advisories":advisories}

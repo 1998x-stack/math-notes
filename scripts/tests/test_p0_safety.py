@@ -62,3 +62,27 @@ class SafetyTests(unittest.TestCase):
             self.assertEqual(a["introduced"],b["persistent"])
             self.assertEqual(b["introduced"],[])
             self.assertEqual(b["resolved"],[])
+
+    def test_improving_measured_issue_does_not_trigger_plateau(self):
+        with tempfile.TemporaryDirectory() as d:
+            work=Path(d)
+            for i,px in enumerate((24,16,8)):
+                feedback={"gate":"render","diagnostics":{"issues":[{"gate":"layout","edition":"en","page":1,"element":"div:0/p:1","code":"LAYOUT_HORIZONTAL_OVERFLOW","message":"horizontal overflow: P","metric":"overflow_px","excess_px":px}]}}
+                result=record_failure(work,{"candidate":i},feedback,i)
+            self.assertFalse(result["stagnant_issues"])
+            self.assertEqual(result["best_round"],2)
+            self.assertEqual(len(result["measured_improved"]),1)
+            for i in range(3,6):
+                result=record_failure(work,{"candidate":i},feedback,i)
+            self.assertTrue(result["stagnant_issues"])
+
+    def test_typed_layout_diagnostic_preserves_distinct_elements(self):
+        result={"status":"FAIL","errors":[],"pages":[{"page":1,"errors":["horizontal overflow: P"]}],"typed_issues":[
+            {"page":1,"code":"LAYOUT_HORIZONTAL_OVERFLOW","element":f"div:{i}/p:0","metric":"overflow_px","measured":8,"allowed":3,"excess_px":5,"message":"horizontal overflow: P"} for i in range(2)]}
+        def fake(cmd,timeout):
+            return json.dumps(result if "diagnostic_browser.py" in cmd[1] else {"status":"PASS","errors":[]})
+        with tempfile.TemporaryDirectory() as d,patch("scripts.workflow.run_tool",side_effect=fake):
+            got=diagnose(sample(),packet(),Path(d),{"render_timeout":10,"diagnostic_browser":True})
+            issues=got["diagnostics"]["issues"]
+            self.assertEqual(len(issues),4)
+            self.assertEqual(len({x["element"] for x in issues}),2)

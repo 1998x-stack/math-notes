@@ -18,6 +18,16 @@ def record_failure(work,candidate,feedback,round_index,epoch="initial"):
         keys=("gate","edition","page","path","validator","code","card_id","element") if item.get("code") else ("gate","edition","severity","page","path","message","validator")
         return digest({k:item[k] for k in keys if k in item})
     ids=sorted({identity(item) for item in issues})
+    def measurements(entries):
+        import math
+        values={}
+        for item in entries:
+            v=item.get("excess_px")
+            if item.get("metric")=="overflow_px" and type(v) in (float,int) and math.isfinite(v) and v>=0:
+                k=identity(item)
+                values[k]=max(values.get(k,0),v)
+        return values
+    metrics=measurements(issues)
     path=folder/(str(round_index)+"-"+key+".json")
     entry={"candidate_hash":key,"round":round_index,"issue_ids":ids,"feedback":feedback,"candidate":candidate}
     if path.exists():
@@ -29,7 +39,15 @@ def record_failure(work,candidate,feedback,round_index,epoch="initial"):
         fb=x["feedback"]
         entries=(fb.get("diagnostics") or {}).get("issues") or (fb.get("review") or {}).get("issues") or []
         return (sum(i.get("severity")=="P0" for i in entries),len(x["issue_ids"]),x["round"])
+    def prior_metrics(x):
+        f=x["feedback"]
+        return measurements((f.get("diagnostics") or {}).get("issues") or (f.get("review") or {}).get("issues") or [])
+    # Quantitative evidence breaks ties only when candidate issue identities
+    # match; otherwise different missing measurements are not comparable.
     best=min(history,key=score)
+    comparable=[x for x in history if x["issue_ids"]==best["issue_ids"] and set(prior_metrics(x))==set(prior_metrics(best)) and score(x)[:2]==score(best)[:2]]
+    if comparable and prior_metrics(best):
+        best=min(comparable,key=lambda x:(sum(prior_metrics(x).values()),x["round"]))
     old=set(previous[-1]["issue_ids"]) if previous else set()
     current=set(ids)
     repeated=any(x["candidate_hash"]==key and x["issue_ids"]==ids for x in previous)
@@ -37,7 +55,14 @@ def record_failure(work,candidate,feedback,round_index,epoch="initial"):
     # with exactly the same nonempty issue set. New issues never count as progress.
     last=[*previous[-2:],entry]
     stagnant=len(last)==3 and bool(ids) and all(x["issue_ids"]==ids for x in last) and len({x["candidate_hash"] for x in last})==3
-    summary={"repair_epoch":epoch,"current_candidate":key,"best_candidate":best["candidate_hash"],"best_round":best["round"],
+    # Do not stop a candidate solely because a measured persistent issue
+    # remains when its deficit is improving. This is still a heuristic.
+    old_metrics=prior_metrics(previous[-1]) if previous else {}
+    improved=sorted(k for k in metrics.keys()&old_metrics.keys() if old_metrics[k]-metrics[k]>=1)
+    worsened=sorted(k for k in metrics.keys()&old_metrics.keys() if metrics[k]-old_metrics[k]>=1)
+    if stagnant and improved and not worsened:
+        stagnant=False
+    summary={"measured_improved":improved,"measured_worsened":worsened,"repair_epoch":epoch,"current_candidate":key,"best_candidate":best["candidate_hash"],"best_round":best["round"],
              "resolved":sorted(old-current),"introduced":sorted(current-old),"persistent":sorted(current&old),
              "repeated_candidate":repeated,"stagnant_issues":stagnant,"assessment":"heuristic, not approval"}
     atomic_json(work/"convergence.json",summary)
