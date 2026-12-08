@@ -1,60 +1,14 @@
-# Automated bilingual bundle review (human approval NOT_RUN)
+# Editorial revision: PRI-G03-S2-C06-004
 
-Topic: PRI-G03-S2-C06-004
+Changing units preserves the physical area; adjacent cm/dm/m area units differ by 100 because both dimensions have a factor of 10. The half-grid is explicitly a half, not a full 100-square picture. Add reverse conversion and a two-step conversion recap.
 
-Edition: xhs-zh-cn
+Edition: zh-CN/xiaohongshu
 
-Fingerprint: 49f94342f111d3aef474a5d3a40d3b7e1218192751ee3731e4cf2dcf4f4723d2
-
-Bilingual bundle hash: 96d1d3902574fa24b0270c70bc85f6a9dbb813bfc3752c38900ee216212c1ad3
-
-## Independent math agent (both languages)
-
-{
-  "verdict": "pass",
-  "checked_languages": [
-    "zh-CN",
-    "en"
-  ],
-  "checked_pages": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6
-  ],
-  "issues": [],
-  "evidence": [
-    "Page 2: 1 dm = 10 cm, so a 1 dm square has area 10 cm × 10 cm = 100 cm²; the stated 1 dm² = 100 cm² is correct.",
-    "Page 3: 1 m = 10 dm, so (10 dm)² = 100 dm²; the stated 1 m² = 100 dm² is correct.",
-    "Page 4: 2 dm² = 2 × 100 cm² = 200 cm²; the worked example is arithmetically correct.",
-    "Pages 5–6: practice asks 3 dm² = ? cm² with question_id q1 and no answer shown; the next page gives 3 × 100 = 300 cm² and answer_to q1, so feedback is immediate and the answer is not leaked.",
-    "Both languages preserve the same six-page sequence, formulas, q1/answer_to linkage, and conversion reasoning; no extra mathematical claims are introduced.",
-    "No figures, domains, endpoints, or counterexamples are used; the standard metric length relations and area = side × side are appropriate for this Grade 3 area-unit conversion topic, and the content matches the topic scope without exam-provenance claims."
-  ]
-}
-
-## Visual review (this edition)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: visual review explicitly skipped for production"
-  ]
-}
-
-## Cross-edition comparison (first edition reviewer)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: visual review explicitly skipped for production"
-  ]
-}
-
-## Limits
-
-Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+- Content SHA-256: 156ea827a925d5a9229ace45121a3db1083931826425bfd5616d4461484801ac
+- HTML SHA-256: 2238eb0b57837a3e751a1abf6f96d52377ef1994dcafd1ce9314166e619a0eb0
+- PNG manifest SHA-256: 2b2193ee3b92b8745ba869c45ac37590fcb98c40ca46ccdb5d18fd677185312c
+- Prior review SHA-256: 79342eca54f23323b33f34a7d5dad2b4a4b3aa803c5f60aec1fbd0ab26ebda7a (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.
