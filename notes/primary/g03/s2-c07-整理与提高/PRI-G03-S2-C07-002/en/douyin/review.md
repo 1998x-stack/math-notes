@@ -1,60 +1,14 @@
-# Automated bilingual bundle review (human approval NOT_RUN)
+# Editorial revision: PRI-G03-S2-C07-002
 
-Topic: PRI-G03-S2-C07-002
+Separate the perimeter of the rectangular boundary from the enclosed planar region. Require positive side lengths in the same unit for the formulas. Verify both counterexample directions: equal perimeter need not give equal area; equal area need not give equal perimeter.
 
-Edition: douyin-en
+Edition: en/douyin
 
-Fingerprint: 0647756843aba5cf49d294e8e16b80f7610c33954cf1880f64fb9950eff1459d
-
-Bilingual bundle hash: 979e0cb853be55354fc94361b65f354d6c0ef54adf4414dc218668c4429f17d8
-
-## Independent math agent (both languages)
-
-{
-  "verdict": "pass",
-  "checked_languages": [
-    "zh-CN",
-    "en"
-  ],
-  "checked_pages": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7
-  ],
-  "issues": [],
-  "evidence": [
-    "Re-solved the rectangle examples in both languages: 5 cm × 3 cm gives P=2(5+3)=16 cm and A=5×3=15 cm²; 4 cm × 4 cm gives P=2(4+4)=16 cm and A=4×4=16 cm², so the same-perimeter/different-area comparison is correct; 6 cm × 4 cm gives P=2(6+4)=20 cm and A=6×4=24 cm², matching the answer page.",
-    "Verified pages 2–3 definitions and units in zh-CN and en: perimeter is the sum of boundary lengths in cm; area is the size of the plane region in cm²; formulas P=2(a+b) and S=ab are correctly used for rectangles.",
-    "Checked figure geometry from the supplied scene coordinates on pages 2–3: A(0,0), B(5,0), C(5,3), D(0,3) form a 5-by-3 rectangle; AB=CD=5, BC=DA=3; the area polygon uses the same four vertices; captions match the dimensions.",
-    "Compared both decks page by page: same 7-card sequence, same formulas, same practice/answer IDs, same numerical answers and units; the English prose preserves the Chinese distinction between boundary and interior and the caution that length×width is not for general shapes.",
-    "No P0/P1 mathematical or pedagogical defect found in either language. The 4×4 square is a valid special rectangle; the practice page does not leak its answer. This is an independent desk review; no human/external verification is claimed."
-  ]
-}
-
-## Visual review (this edition)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: visual review explicitly skipped for production"
-  ]
-}
-
-## Cross-edition comparison (first edition reviewer)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: visual review explicitly skipped for production"
-  ]
-}
-
-## Limits
-
-Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+- Content SHA-256: 0d3e659567db569cbb09acda809972b089bd40a8ff4a86b7b1b0dff34f694f6e
+- HTML SHA-256: 39a1991d1cca7742180210302562cf9bdab4d44114b75b6974654755211ac386
+- PNG manifest SHA-256: 3e5c7d08e97f47c3629798a1eb5807cb4614f92a41d3c02086caf712299126db
+- Prior review SHA-256: 9621e3333896f3ba5d2eeb4dc9c2df5254ffa4bb33be1ea8c7d9e20a2d2788ca (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.
