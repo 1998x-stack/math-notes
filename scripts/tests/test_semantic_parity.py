@@ -21,3 +21,15 @@ class SemanticParityTests(unittest.TestCase):
         a="<math><mn>5</mn><mtext>厘米</mtext></math>"
         b="<math><mn>5</mn><mtext>m</mtext></math>"
         self.assertEqual(conflicts(self.deck(a,b,"formula"))[0]["code"],"SEMANTIC_MATHML_UNIT")
+
+    def test_measurement_v2_advisory_scope(self):
+        from scripts.semantic_parity import measurement_advisories
+        for a,b in [("面积 5 平方厘米","Area 5 m²"),("体积 3 cm³","Volume 3 dm³"),("时间 5 分钟","Time 5 hours"),("质量 5 千克","Mass 5 g")]:
+            with self.subTest(a=a,b=b):
+                report=measurement_advisories(self.deck(a,b))
+                self.assertEqual(len(report),1)
+                self.assertFalse(report[0]["blocking"])
+        for a,b in [("面积 5 平方厘米","Area 5 cm²"),("1 米","100 cm"),("速度 5 m/s","Speed 5 km/h"),("速度 5 m / s","Speed 5 km / h"),("3 cm²","3 cm^2"),("5 分钟","5 minutes")]:
+            self.assertEqual(measurement_advisories(self.deck(a,b)),[],(a,b))
+    def test_compound_v1_not_partially_matched(self):
+        self.assertEqual(conflicts(self.deck("速度 5 m / s","Speed 5 km / h")),[])

@@ -8,7 +8,7 @@ def diagnose(bundle,packet,work,c):
     import xml.etree.ElementTree as ET
     from .workflow import run_tool,RenderFailure,feedback_from_exception
     schema=jsonschema.Draft202012Validator(read(SKILL/"assets/content.schema.json"))
-    issues=[];checks=[]
+    issues=[];checks=[];advisories=[]
     candidate_hash=digest(bundle)
     folder=work/"diagnostics"/candidate_hash
     def issue(gate,language,message,**details):
@@ -27,7 +27,8 @@ def diagnose(bundle,packet,work,c):
         except (ValueError,KeyError,TypeError,jsonschema.ValidationError) as e:
             issue("render_or_consistency","bilingual",e);check("parity","bilingual","FAIL")
         else:
-            from .semantic_parity import conflicts
+            from .semantic_parity import conflicts,measurement_advisories
+            advisories.extend(measurement_advisories(bundle))
             found=conflicts(bundle)
             for item in found:issue("render_or_consistency","bilingual",item["message"],code=item["code"],path=item["path"])
             check("parity","bilingual","FAIL" if found else "PASS",semantic_scope="explicit supported paired claims only")
@@ -69,7 +70,7 @@ def diagnose(bundle,packet,work,c):
                 issue("layout",lang,message,page=page["page"])
         if result["status"]!="PASS" and not result.get("errors") and not any(x["errors"] for x in result["pages"]):
             issue("layout",lang,"draft layout returned non-PASS without evidence")
-    report={"candidate_hash":candidate_hash,"checks":checks,"issues":issues}
+    report={"candidate_hash":candidate_hash,"checks":checks,"issues":issues,"advisories":advisories}
     atomic_json(folder/"report.json",report)
     if not issues:return None
     # Legacy gate/path contract remains available to the existing text repair.
