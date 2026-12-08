@@ -26,7 +26,11 @@ def diagnose(bundle,packet,work,c):
         try:validate_bundle(bundle,packet)
         except (ValueError,KeyError,TypeError,jsonschema.ValidationError) as e:
             issue("render_or_consistency","bilingual",e);check("parity","bilingual","FAIL")
-        else:check("parity","bilingual","PASS")
+        else:
+            from .semantic_parity import conflicts
+            found=conflicts(bundle)
+            for item in found:issue("render_or_consistency","bilingual",item["message"],code=item["code"],path=item["path"])
+            check("parity","bilingual","FAIL" if found else "PASS",semantic_scope="explicit supported paired claims only")
     else:check("parity","bilingual","NOT_RUN",reason="schema dependency")
     for lang in ("zh-CN","en"):
         if not valid[lang]:
@@ -37,8 +41,10 @@ def diagnose(bundle,packet,work,c):
             result=json.loads(run_tool([sys.executable,str(SKILL/"scripts/communication.py"),str(source)],c["render_timeout"]))
             check("communication",lang,result["status"])
             if result["status"]!="PASS":
-                for message in result.get("errors") or ["communication returned non-PASS without evidence"]:
-                    issue("communication",lang,message,code="COMMUNICATION_NON_PASS")
+                errors=result.get("errors") or []
+                if errors:
+                    for message in errors:issue("communication",lang,message)
+                else:issue("communication",lang,"communication returned non-PASS without evidence",code="COMMUNICATION_NON_PASS")
         except RenderFailure as e:
             detail=feedback_from_exception(e,lang)
             errors=(e.details or {}).get("errors") or [str(e)]
