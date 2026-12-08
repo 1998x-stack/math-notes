@@ -133,9 +133,12 @@ def revise(topic, deck, lang):
                          text=tr("2/6的分子、分母同时除以2，得到1/3。", "For 2/6, divide both numerator and denominator by 2 to get 1/3."))],
             cue=tr("分清步骤", "Separate the steps"),
             takeaway=tr("约分不改变分数的值。", "Simplifying does not change the value.")))
-        block(6, 0, "分母相同且为正，计算时只加减分子。", "Same positive denominator: add or subtract numerators.")
-        block(6, 1, "整体1可写成分子分母相同的正分母分数。", "Write 1 using equal numerator and positive denominator.")
-        set_(6, "takeaway", "先计算，再看结果能否约分。", "Calculate first, then simplify if possible.")
+        # Recap keeps the existing identity MathML; avoid two long blocks beside it.
+        set_(6, "title", "同分母加减", "Same denominator")
+        set_(6, "lead", "分子分母相同且分母为正，分数等于1。", "Equal numerator and positive denominator give 1.")
+        c[6]["blocks"] = [dict(title=tr("规则", "Rule"),
+                               text=tr("分母相同且为正，只加减分子。", "Same positive denominator: add/subtract numerators."))]
+        set_(6, "takeaway", "先计算，再看能否约分。", "Calculate, then simplify if possible.")
         c.insert(2, dict(layout="visual", purpose="explain",
             title=tr("看结果图", "See the result"),
             lead=tr("涂色部分是5/7。", "Shaded part: 5/7."),
