@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G03-S2-C06-002
 
-Define each square unit by its side length. Use measurable paper/floor constructions instead of equating variable palm or tile sizes to exact units. Explicitly mark the diagram as not actual size; retain the computation and unit-selection task.
+Count a congruent 3 by 3 unit-square covering before introducing the multiplication shortcut. Each square represents 1 cm², no gaps or overlaps, diagram not actual size. Preserve unit selection and practice; count four rows of four squares to get 16 cm².
 
 Edition: en/douyin
 
-- Content SHA-256: 93e4273187448e06451d60dc1ee1c6ef7d147fb66cf0c8e46e7129f89f676f44
-- HTML SHA-256: d872bd8870c29219cd33dd92be51f553a98e43b18a4e5584925b1423693402e0
-- PNG manifest SHA-256: 29921fae9be600ac4ad42d0ff378eceb31a9e143ab32dd1cec0ebd285d03af12
-- Prior review SHA-256: af7e925c6acdebf96af6874427b7e89761201c787dcedcef7e3850c1e6a56bc5 (historical only; available in Git)
+- Content SHA-256: ac9f724fcef3d3a2fd71db971b73cd0bf8a361b4d3e32ff0659f6025dfd1829b
+- HTML SHA-256: 70cd2e839dd97c93c790dc449b86f95ad90ff5271133fd7f131e95f28e839e85
+- PNG manifest SHA-256: 6392aef2fe61acc091868d3b3f632af71298b842d22abf376a3d20850559e608
+- Prior review SHA-256: 0de12ac21a073b35cd61d19f49c89743daaedfbbccf680c49355f23ed7fa55cc (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
