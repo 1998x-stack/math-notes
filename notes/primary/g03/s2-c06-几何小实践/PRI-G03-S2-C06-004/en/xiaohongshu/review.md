@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G03-S2-C06-004
 
-Changing units preserves the physical area; adjacent cm/dm/m area units differ by 100 because both dimensions have a factor of 10. The half-grid is explicitly a half, not a full 100-square picture. Add reverse conversion and a two-step conversion recap.
+Area is invariant under changing measurement unit. For the cm²/dm²/m² sequence, adjacent conversion multiplies or divides by 100; across two steps multiply or divide by 10000. Preserve both forward and reverse worked practice.
 
 Edition: en/xiaohongshu
 
-- Content SHA-256: a14f2951ab8842b08f7a53d8456a9212e4bc25f2ce80f26b958c904a61ab952b
-- HTML SHA-256: ba8a825182471d678e43cc002d0133f73b9d94034d2936f4c3bb99a5bd7904c7
-- PNG manifest SHA-256: ac05946c1285544f8d0f197f5d4376a1825fa3a26b82473f6a5a7568f428f79c
-- Prior review SHA-256: edc6cbbc090e821483950dcbcb640687e4feca7c991cef70dd585b0f48c3aaf4 (historical only; available in Git)
+- Content SHA-256: f643ba558c5ad003725dd4b601ef60b268fe1465fc46d8e3fe9b83750ebaf8f2
+- HTML SHA-256: 3502fd6a979f92246d1292122fda19d1dd58e5d8d0e5fac513a5a9d9cfd37ea9
+- PNG manifest SHA-256: 1bf716d433a29a62df4aee63a6033ca09e273be5ab64379f0703edbbbf07932b
+- Prior review SHA-256: 696f4cf94a187bda076eb4d9709db9a51eaaec3820869225c58d9ff9062a4997 (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
