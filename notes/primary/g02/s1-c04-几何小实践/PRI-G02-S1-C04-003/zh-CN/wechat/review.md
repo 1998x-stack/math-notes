@@ -1,59 +1,14 @@
-# Automated bilingual bundle review (human approval NOT_RUN)
+# Editorial revision: PRI-G02-S1-C04-003
 
-Topic: PRI-G02-S1-C04-003
+Additional editorial issue in historical recovery: a comparison to the right angle alone does not define obtuse angles beyond 180°. State the strict intervals in a separate recap; retain concrete set-square comparisons and practice.
 
-Edition: wechat-zh-cn
+Edition: zh-CN/wechat
 
-Fingerprint: 82dcbf622f174dce19e7ebe3ffd9a9db06525d5eaf0c152c61686f7d42559a36
-
-Bilingual bundle hash: b3119549558ec1db0ffe59b4dc1a56f133cf5a2fbe4543b96fc21477d50091cb
-
-## Independent math agent (both languages)
-
-{
-  "verdict": "pass",
-  "checked_languages": [
-    "zh-CN",
-    "en"
-  ],
-  "checked_pages": [
-    1,
-    2,
-    3,
-    4,
-    5
-  ],
-  "issues": [],
-  "evidence": [
-    "Page 2: O(2,1), A(6,1), C(2,5); OA=(4,0), OC=(0,4), OA·OC=0, so ∠AOC=90°; the perpendicular constraint and right-angle mark at O agree.",
-    "Page 3: O(2,1), A(6,1), B(5,4), C(2,5); OA=(4,0), OB=(3,3); cos∠AOB=12/(4·3√2)=1/√2, so ∠AOB=45°, acute; OB lies inside the 90° sector AOC.",
-    "Page 4: O(4,1), A(8,1), B(1,4); OA=(4,0), OB=(-3,3); cos∠AOB=-12/(4·3√2)=-1/√2, so ∠AOB=135°, obtuse; the practice card has q1 and does not display the answer.",
-    "Page 5: same O,A,B plus C(4,5); ∠AOC=90°, ∠AOB=135°; OB is outside the 90° sector AOC, so the stated answer 'obtuse' and answer_to q1 are correct.",
-    "Both languages preserve page order and purposes (hook, explain, example, practice, answer), identical figure_scene coordinates/constraints, and the same mathematical comparisons and conclusions without adding source or exam claims beyond grade-2 scope.",
-    "The acute/right/obtuse comparisons are stage-appropriate for the supplied grade-2 topic; all posed cases are positive angles below 180°, so the right-angle benchmark inferences used on the pages are valid, and the right angle itself is not misclassified."
-  ]
-}
-
-## Visual review (this edition)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: visual review explicitly skipped for production"
-  ]
-}
-
-## Cross-edition comparison (first edition reviewer)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: visual review explicitly skipped for production"
-  ]
-}
-
-## Limits
-
-Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+- Content SHA-256: 0ad1c3813490b11014cec4c849d6a7c5f5662d9077ca9a94d594506bfabe4427
+- HTML SHA-256: a8de04df9add54c86a7592e6ab38e17040905a8964ef1bd2bcec98e22f4c93b2
+- PNG manifest SHA-256: 6329be9aa1c07fd31569a65dcbf288d23aa6fb7278db1eb64e9889620a0f235e
+- Prior review SHA-256: 4b18092e6b42c40de8ac806f424d9966a17ae3bb0ab101b5f31470efb32cc5c8 (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.
