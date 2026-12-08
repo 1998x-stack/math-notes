@@ -1,0 +1,58 @@
+name: Production branch integration preflight (pinned replay)
+on:
+  push:
+    branches: [integration/production-preflight-2026-12-08]
+    paths:
+      - '.github/workflows/production-merge-preflight.yml'
+      - 'tools/production_merge_preflight.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    # Historical replay: the pinned baseline predates production merge #48.
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/integration/production-preflight-2026-12-08'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BASELINE_MAIN: ace1e0c9c802d7a3c55f644572d75e6233ab8058
+      SOURCE: b7d10108fb2c28ab55960ab249c79b043fc0c7db
+      EXPECTED_ANCESTOR: 11205daffa7aabd8d3e75ad2abd8c9ee9b14a66e
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/production_merge_preflight.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Prepare isolated partial clone and real three-way merge tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/production-preflight /tmp/production-report
+          git init /tmp/production-preflight
+          cd /tmp/production-preflight
+          git remote add origin https://github.com/1998x-stack/math-notes.git
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git -c protocol.version=2 fetch --no-tags --filter=blob:none origin "$BASELINE_MAIN" "$SOURCE"
+          test "$(git merge-base "$BASELINE_MAIN" "$SOURCE")" = "$EXPECTED_ANCESTOR"
+          git merge-tree --write-tree "$BASELINE_MAIN" "$SOURCE" > /tmp/production-report/merge-tree.txt
+          tree=$(head -n 1 /tmp/production-report/merge-tree.txt)
+          test "$(git cat-file -t "$tree")" = tree
+          printf 'MERGED_TREE=%s\n' "$tree" >> "$GITHUB_ENV"
+          git sparse-checkout init --cone
+          git sparse-checkout set scripts/audit
+          git checkout --detach "$SOURCE"
+      - name: Validate pinned merge inventory and scan current audit JSON
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /tmp/production-preflight
+          python "$GITHUB_WORKSPACE/tools/production_merge_preflight.py" --main "$BASELINE_MAIN" --source "$SOURCE" --tree "$MERGED_TREE" --report /tmp/production-report/inventory.json
+      - name: Upload redacted preflight results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-integration-preflight
+          path: /tmp/production-report/
+          if-no-files-found: warn
