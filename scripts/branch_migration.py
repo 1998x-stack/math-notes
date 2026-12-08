@@ -1,4 +1,4 @@
-"""Conservative local branch migration preflight. No queue, binding or seal writes."""
+"""Conservative local branch migration with explicit plan authorization and replay."""
 import contextlib
 import fcntl
 import hashlib

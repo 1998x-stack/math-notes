@@ -1,4 +1,4 @@
-"""Read-only migration guard fixtures; no actual checkout or local queue changes."""
+"""Migration tests using isolated temporary queue state and Git repositories."""
 import tempfile
 import unittest
 from pathlib import Path
@@ -84,3 +84,33 @@ class MigrationTests(unittest.TestCase):
                 conn=queue_db.connect_readonly(state/"jobs.sqlite3")
                 try:self.assertEqual(conn.execute("SELECT status FROM jobs").fetchone()[0],"PENDING")
                 finally:conn.close()
+
+    def test_real_git_ancestry_and_stale_plan(self):
+        import subprocess
+        from scripts import branch_migration as m
+        with tempfile.TemporaryDirectory() as d:
+            base=Path(d);root=base/"repo";root.mkdir();state=base/"state";state.mkdir()
+            def git(*args):
+                return subprocess.check_output(["git","-C",str(root),*args],stderr=subprocess.STDOUT).decode().strip()
+            git("init","-b","main")
+            git("config","user.name","Fixture")
+            git("config","user.email","fixture@example.invalid")
+            (root/"file").write_text("source")
+            git("add","file");git("commit","-m","source");git("branch","production")
+            source=git("rev-parse","HEAD")
+            (root/"file").write_text("target")
+            git("commit","-am","target");target=git("rev-parse","HEAD")
+            (state/"controller.lock").touch()
+            core.atomic_json(state/"git-branch.json",{"branch":"refs/heads/production"})
+            conn=queue_db.connect(state/"jobs.sqlite3")
+            queue_db.enqueue(conn,[{"key":"TEST","fingerprint":"a"*64}])
+            p=m.preflight(source,target,root=root,state=state)
+            queue_db.update(conn,"TEST","BLOCKED","changed")
+            with self.assertRaisesRegex(core.Blocked,"stale"):
+                m.apply(source,target,p["plan_sha"],root=root,state=state)
+            self.assertEqual(core.read(state/"git-branch.json"),{"branch":"refs/heads/production"})
+            p=m.preflight(source,target,root=root,state=state)
+            result=m.apply(source,target,p["plan_sha"],root=root,state=state)
+            self.assertTrue(result["binding_changed"])
+            self.assertEqual(conn.execute("SELECT status FROM jobs").fetchone()[0],"BLOCKED")
+            conn.close()

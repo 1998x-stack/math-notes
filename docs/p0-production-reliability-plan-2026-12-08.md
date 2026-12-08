@@ -42,3 +42,7 @@ For each topic: read both canonical decks and all six manifests; validate candid
 ## Merge gates
 
 Focused tests and full CI success, diff reviewed against exact main, no unrelated asset or policy changes. Prior CI success is not proof of this PR. Any local migration remains opt-in and separately evidenced. Pages size protection remains unchanged.
+
+## Phase 2 implementation update
+
+The PR now includes explicit plan-hash migration apply, a SQLite backup with quick_check and logical row hash, committed Git blob byte verification, binding intent/receipt replay, and pending migration guards. Explicit restart now uses the existing recovery journal, exact archived work inventory, and before/after queue comparison. Sealed work refuses destructive restart and fingerprint refresh. Migration backup is local-only; automatic rollback is not implemented. No actual owner queue migration has occurred. Tests include synthetic interrupted binding writes, SQLite update failure after work rename, and a temporary real Git repo. Current CI must be rechecked for the exact final head.
