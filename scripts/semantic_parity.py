@@ -154,3 +154,36 @@ def measurement_advisories(bundle):
                                    "zh":x,"en":y,"status":"REVIEW_REQUIRED","blocking":False})
     walk(bundle["zh-CN"],bundle["en"],[])
     return issues
+
+
+# Explicit, isolated solution-count assertions. Broader natural-language
+# quantification requires scope resolution and remains for independent review.
+_SOLUTION_COUNT={
+    "zh-CN":{"无解":"zero","没有解":"zero","恰有一个解":"one","有且仅有一个解":"one","有唯一解":"one","有无穷多个解":"infinite","有无限多个解":"infinite"},
+    "en":{"no solution":"zero","has no solution":"zero","exactly one solution":"one","has exactly one solution":"one","a unique solution":"one","has a unique solution":"one","infinitely many solutions":"infinite","has infinitely many solutions":"infinite"},
+}
+def _solution_count(text,lang):
+    # Only whole clauses/fields. Avoid hypothetical or negated statements,
+    # questions and compound claims whose quantifier scopes are ambiguous.
+    s=_normalize(text).strip().rstrip("。.!").strip().casefold()
+    return _SOLUTION_COUNT[lang].get(s)
+
+def claim_advisories(bundle):
+    issues=[]
+    def walk(a,b,path):
+        if isinstance(a,dict) and isinstance(b,dict):
+            for k in sorted(a.keys()|b.keys()):
+                if k=="symbolic_claim":
+                    x,y=a.get(k),b.get(k)
+                    if x!=y:
+                        fields=sorted({field for field in set(x or {})|set(y or {}) if (x or {}).get(field)!=(y or {}).get(field)}) if all(v is None or isinstance(v,dict) for v in (x,y)) else ["invalid_type"]
+                        issues.append({"code":"SEMANTIC_SYMBOLIC_DECLARATION","path":path+[k],"differing_fields":fields,"blocking":False,"status":"REVIEW_REQUIRED"})
+                elif k in a and k in b and k not in {"source","language","platform"}:walk(a[k],b[k],path+[k])
+        elif isinstance(a,list) and isinstance(b,list) and len(a)==len(b):
+            for i,(x,y) in enumerate(zip(a,b)):walk(x,y,path+[i])
+        elif isinstance(a,str) and isinstance(b,str) and path and path[-1] in {"title","lead","takeaway","text","caption"}:
+            x,y=_solution_count(a,"zh-CN"),_solution_count(b,"en")
+            if x and y and x!=y:
+                issues.append({"code":"SEMANTIC_SOLUTION_COUNT","path":path,"zh":x,"en":y,"blocking":False,"status":"REVIEW_REQUIRED"})
+    walk(bundle["zh-CN"],bundle["en"],[])
+    return issues

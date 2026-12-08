@@ -27,8 +27,9 @@ def diagnose(bundle,packet,work,c):
         except (ValueError,KeyError,TypeError,jsonschema.ValidationError) as e:
             issue("render_or_consistency","bilingual",e);check("parity","bilingual","FAIL")
         else:
-            from .semantic_parity import conflicts,measurement_advisories
+            from .semantic_parity import conflicts,measurement_advisories,claim_advisories
             advisories.extend(measurement_advisories(bundle))
+            advisories.extend(claim_advisories(bundle))
             found=conflicts(bundle)
             for item in found:issue("render_or_consistency","bilingual",item["message"],code=item["code"],path=item["path"])
             check("parity","bilingual","FAIL" if found else "PASS",semantic_scope="explicit supported paired claims only")

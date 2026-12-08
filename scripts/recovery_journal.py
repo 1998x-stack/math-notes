@@ -35,6 +35,7 @@ def _row(conn,key):
 def _after(row,tx):
     return (row is not None and row["fingerprint"]==tx["packet"]["fingerprint"]
             and row["status"]==tx["status"] and row["attempts"]==tx.get("attempts",0)
+            and row["key"]==tx["key"] and row["position"]==tx["row"]["position"]
             and row["error"]==tx["error"] and row["packet"]==canonical(tx["packet"]))
 
 def apply(conn,state,tx):
@@ -58,7 +59,7 @@ def apply(conn,state,tx):
             conn.execute("UPDATE jobs SET packet=?,fingerprint=?,status=?,attempts=?,error=?,updated=? WHERE key=?",
                          (canonical(tx["packet"]),tx["packet"]["fingerprint"],tx["status"],tx.get("attempts",0),tx["error"],time.time(),key))
     # Immutable completed receipt. An interrupted receipt write can be replayed.
-    receipt=Path(state)/"archive"/"recovery"/("transaction-"+digest(tx)+".json")
+    receipt=_safe(Path(state)/"archive"/"recovery"/("transaction-"+digest(tx)+".json"),Path(state))
     if receipt.exists():
         if read(receipt)!=tx: raise Blocked("recovery receipt collision")
     else: atomic_json(receipt,tx)

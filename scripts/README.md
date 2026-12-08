@@ -169,3 +169,9 @@ revise 要求完成状态及原 seal 匹配，先做独立数学、通信、六�
 - New production diagnostics reject explicit bilingual conflicts in supported numerical comparisons, percent changes, numeric bounds and recognized length units. Unsupported grammar, quantifiers and compound units still require independent review.
 
 - `retry --restart` now journals the exact old work inventory and original queue row before archive rename; replay accepts only matching before/after states. Sealed work must use promotion recovery even if slots are empty. Do not delete pending receipts.
+
+### P0 closeout: rollback and semantic corpus audit
+
+- `migration-rollback --plan-sha PLAN --receipt-sha SHA256`: explicit binding-only rollback while exact target main remains checked out. It verifies the original completed receipt and backup, unchanged queue, original source ref and exact sealed bytes in both trees. If any evidence changed, stop for manual reconciliation. Do not restore the SQLite backup over newer production data. A pending rollback is replayed with the identical arguments.
+- `python tools/audit_semantic_corpus.py --output /tmp/semantic-corpus.json`: read-only catalog and all tracked content coverage; reports structural, unit, solution-count and symbolic declaration candidates. No raw model logs and no publication or state mutation. Hits are unadjudicated, not measured false positives or proof of correctness.
+- Typed layout issue identity can survive page reorder for unique title/purpose or linked question/answer anchors. Exact block/formula/figure hashes expose potential split lineage; ambiguous duplicate units and changed anchors are not inferred to be identical. Curriculum coverage delta is advisory.

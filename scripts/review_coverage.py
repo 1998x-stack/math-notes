@@ -17,3 +17,15 @@ def report(topic,bundle):
             "unmatched_terms":[x["term"] for x in rows if not x["literal_pages"]],
             "status":"EDITORIAL_REVIEW_REQUIRED",
             "limitations":"Literal hits are not semantic coverage; verify each source objective and bilingual teaching scope independently."}
+
+
+def compare(topic,before,after):
+    """Show lost literal curriculum terms, never assert semantic coverage."""
+    if not isinstance(before,dict) or not isinstance(after,dict) or "zh-CN" not in before or "zh-CN" not in after:
+        return {"status":"NOT_RUN","lost_terms":[]}
+    try:prior=report(topic,before);now=report(topic,after)
+    except (AttributeError,KeyError,TypeError,ValueError):
+        return {"status":"NOT_RUN","lost_terms":[],"reason":"prior or current candidate has invalid coverage structure"}
+    old=set(prior["unmatched_terms"]);new=set(now["unmatched_terms"])
+    return {"status":"EDITORIAL_REVIEW_REQUIRED","lost_terms":sorted(new-old),
+            "newly_matched_terms":sorted(old-new),"limitations":"Literal term difference only; independent math review remains mandatory."}

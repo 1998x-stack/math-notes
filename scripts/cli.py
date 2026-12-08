@@ -21,8 +21,15 @@ def controller_lock():
     with (STATE/"controller.lock").open("a") as f:
         try: fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError: raise Blocked("another controller is running")
-        if (STATE/"branch-migration-pending.json").exists():
-            raise Blocked("pending branch migration; replay migration-apply before queue changes")
+        marker=STATE/"branch-migration-pending.json"
+        if marker.exists() or marker.is_symlink():
+            raise Blocked("pending branch migration; replay migration-apply or migration-rollback before queue changes")
+        binding=STATE/"git-branch.json"
+        if binding.is_symlink():raise Blocked("unsafe queue branch binding")
+        if binding.exists():
+            from .branch_migration import _git
+            current=_git(ROOT,"symbolic-ref","--quiet","HEAD").decode().strip()
+            if read(binding)!={"branch":current}:raise Blocked("local queue is bound to another branch; no queue mutation")
         yield
 
 class RunState:
@@ -144,6 +151,7 @@ def parser():
     sub.add_parser("status")
     a=sub.add_parser("migration-preflight"); a.add_argument("--source-sha",required=True); a.add_argument("--target-sha",required=True)
     a=sub.add_parser("migration-apply"); a.add_argument("--source-sha",required=True); a.add_argument("--target-sha",required=True); a.add_argument("--plan-sha",required=True)
+    a=sub.add_parser("migration-rollback"); a.add_argument("--plan-sha",required=True); a.add_argument("--receipt-sha",required=True)
     a=sub.add_parser("triage"); group=a.add_mutually_exclusive_group(required=True)
     group.add_argument("--all",action="store_true"); group.add_argument("--topic")
     a=sub.add_parser("inspect"); a.add_argument("--topic",required=True)
@@ -319,6 +327,9 @@ def main(argv=None):
         print(json.dumps(view,ensure_ascii=False,indent=2))
         print("progress.json + live SQLite queue only; Git was not consulted",file=sys.stderr)
         return 0
+    if a.cmd=="migration-rollback":
+        from .branch_migration import rollback
+        print(json.dumps(rollback(a.plan_sha,a.receipt_sha),ensure_ascii=False,indent=2)); return 0
     if a.cmd=="migration-apply":
         from .branch_migration import apply
         print(json.dumps(apply(a.source_sha,a.target_sha,a.plan_sha),ensure_ascii=False,indent=2)); return 0

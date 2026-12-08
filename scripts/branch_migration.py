@@ -48,7 +48,7 @@ def _validate_shas(source_sha,target_sha):
     if not all(isinstance(x,str) and re.fullmatch(r"[0-9a-f]{40}",x) for x in (source_sha,target_sha)):
         raise ValueError("full lowercase source and target commit SHAs required")
 
-def _plan_locked(source_sha,target_sha,root,state,original_binding):
+def _plan_locked(source_sha,target_sha,root,state,original_binding,*,inventory_sha=None):
     """Caller holds controller lock. No writes."""
     old=original_binding.get("branch") if isinstance(original_binding,dict) else None
     if not isinstance(old,str) or not old.startswith("refs/heads/") or old=="refs/heads/main":
@@ -97,7 +97,7 @@ def _plan_locked(source_sha,target_sha,root,state,original_binding):
             editions=edition_packets(packet)
             paths=[ep["dest"] for ep in editions]
             tracked={}
-            for item in _git(root,"ls-tree","-r","-z",target_sha,"--",*paths).split(b"\0"):
+            for item in _git(root,"ls-tree","-r","-z",inventory_sha or target_sha,"--",*paths).split(b"\0"):
                 if not item: continue
                 info,name=item.split(b"\t",1)
                 mode,kind,oid=info.decode("ascii").split()
@@ -173,6 +173,7 @@ def apply(source_sha,target_sha,plan_sha,*,root=ROOT,state=STATE):
         new_binding={"branch":"refs/heads/main"}
         if marker.exists():
             tx=read(marker)
+            if tx.get("kind")=="rollback":raise Blocked("pending rollback; replay migration-rollback")
             if tx.get("plan",{}).get("plan_sha")!=plan_sha or tx["plan"].get("source_sha")!=source_sha or tx["plan"].get("target_sha")!=target_sha:
                 raise Blocked("pending migration differs from supplied plan")
             original=tx["before"]
@@ -205,3 +206,62 @@ def apply(source_sha,target_sha,plan_sha,*,root=ROOT,state=STATE):
         return {"ok":True,"binding_changed":True,"plan_sha":plan_sha,"receipt":str(receipt),
                 "queue_mutated":False,"production_authorized":False,
                 "next":"run read-only triage and verify before starting production"}
+
+
+def rollback(plan_sha,receipt_sha,*,root=ROOT,state=STATE):
+    """Undo only a completed binding migration whose evidence has not changed.
+
+    Keep main checked out until this transaction finishes. No checkout, database
+    restore, seal rewrite, work removal or Git mutation is performed. If either
+    commit, the queue, completed assets or the receipt differs, stop. In
+    particular, a source branch with older completed notes must be reconciled
+    separately, not blindly restored.
+    """
+    if not all(isinstance(x,str) and re.fullmatch(r"[0-9a-f]{64}",x) for x in (plan_sha,receipt_sha)):
+        raise ValueError("full plan and original receipt SHA-256 required")
+    root,state=Path(root).resolve(),Path(state).absolute()
+    with stopped_lock(state):
+        marker=_marker(state)
+        parent=_safe(state/"archive"/"branch-migration",state)
+        matches=[]
+        for folder in sorted(parent.glob(plan_sha+"-*")):
+            path=_safe(folder/"receipt.json",state)
+            if path.is_file() and sha(path)==receipt_sha:matches.append(path)
+        if len(matches)!=1:raise Blocked("expected exactly one matching completed migration receipt")
+        receipt=matches[0];tx=read(receipt);plan=tx["plan"]
+        if plan.get("plan_sha")!=plan_sha or digest({k:v for k,v in plan.items() if k not in {"plan_sha","eligible_for_next_phase"}})!=plan_sha or not plan.get("eligible_for_next_phase"):
+            raise Blocked("migration receipt plan invalid")
+        if tx["after"]!={"branch":"refs/heads/main"} or tx["before"]!={"branch":plan["old_branch"]} or tx["backup_dir"]!=receipt.parent.relative_to(state).as_posix():
+            raise Blocked("migration receipt identity invalid")
+        backup=_safe(receipt.parent/"jobs.sqlite3",state)
+        if not backup.is_file() or sha(backup)!=tx["backup_sha"]:raise Blocked("migration backup missing or changed")
+        _validate_shas(plan["source_sha"],plan["target_sha"])
+        binding_path=_safe(state/"git-branch.json",state)
+        binding=read(binding_path)
+        done=_safe(receipt.parent/"rollback-receipt.json",state)
+        intent={"kind":"rollback","plan_sha":plan_sha,"receipt_sha":receipt_sha,
+                "before":tx["after"],"after":tx["before"]}
+        if marker.exists():
+            if read(marker)!=intent:raise Blocked("another migration transaction is pending")
+            if binding not in (intent["before"],intent["after"]):raise Blocked("rollback binding changed")
+        elif binding!=intent["before"]:
+            if done.is_file() and read(done)==intent and binding==intent["after"]:
+                return {"ok":True,"already_rolled_back":True,"binding":binding,"queue_mutated":False,"production_authorized":False}
+            raise Blocked("current binding differs from migration target")
+        elif done.exists():
+            raise Blocked("rollback receipt already exists; inspect history")
+        # Require exact original evidence on both target and source trees. This
+        # rejects old production branches lacking newer sealed topic revisions.
+        for inventory in (plan["target_sha"],plan["source_sha"]):
+            reviewed=_plan_locked(plan["source_sha"],plan["target_sha"],root,state,tx["before"],inventory_sha=inventory)
+            if reviewed!=plan or not reviewed["eligible_for_next_phase"]:
+                raise Blocked("rollback evidence changed or source asset mismatch")
+        if not marker.exists():atomic_json(marker,intent)
+        if binding!=intent["after"]:atomic_json(binding_path,intent["after"])
+        if done.exists():
+            if read(done)!=intent:raise Blocked("rollback receipt collision")
+        else:atomic_json(done,intent)
+        marker.unlink();_fsync_dir(state)
+        return {"ok":True,"binding":intent["after"],"receipt":str(done),
+                "queue_mutated":False,"production_authorized":False,
+                "next":"switch to the original exact local branch only after inspecting receipt; do not start production automatically"}

@@ -1,0 +1,37 @@
+name: P0 corpus semantic audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/semantic_parity.py'
+      - 'scripts/bundle.py'
+      - 'tools/audit_semantic_corpus.py'
+      - 'notes/**/content.json'
+      - '.github/workflows/p0-corpus-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /tools/
+            /data/
+            /schemas/
+            /.pi/skills/math-note-design/
+            /notes/**/content.json
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r scripts/requirements.txt
+      - run: python tools/audit_semantic_corpus.py --output _p0_audit/semantic-corpus.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: semantic-corpus-audit
+          path: _p0_audit/semantic-corpus.json
