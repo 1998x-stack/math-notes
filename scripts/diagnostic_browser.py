@@ -13,6 +13,22 @@ CAPACITY_JS=r"""() => [...document.querySelectorAll('.card')].map((card,i)=>{
  headline_lines:rect(c.querySelector('h1')).height/parseFloat(getComputedStyle(c.querySelector('h1')).lineHeight)};
 })"""
 
+# Typed measurements mirror only the specified existing audit predicates.
+# Element identity is a DOM structural path within the page, not a persistent
+# card identity across split/reorder operations. The original audit is authoritative.
+TYPED_JS=r"""() => [...document.querySelectorAll('.card')].flatMap((card,i)=>{
+ const issues=[], root=card.querySelector('.content');
+ const identity=e=>{const path=[];while(e&&e!==root){let parent=e.parentElement;if(!parent)return null;path.unshift(e.tagName.toLowerCase()+':'+[...parent.children].indexOf(e));e=parent;}return path.join('/');};
+ const emit=(code,e,value,limit,message)=>{const element=identity(e);if(element!==null)issues.push({code,page:i+1,element,metric:'overflow_px',measured:value,allowed:limit,excess_px:Math.max(0,value-limit),message});};
+ for(const e of card.querySelectorAll('.content > *, .block, math, h1, h2, p, figcaption, .takeaway, .eyebrow')){
+  if(!root.contains(e))continue;
+  const cs=getComputedStyle(e);
+  if(e.scrollWidth>e.clientWidth+3&&e.clientWidth>0)emit('LAYOUT_HORIZONTAL_OVERFLOW',e,e.scrollWidth-e.clientWidth,3,'horizontal overflow: '+e.tagName);
+  if(e.scrollHeight>e.clientHeight+3&&e.clientHeight>0&&['hidden','clip','scroll','auto'].includes(cs.overflowY))emit('LAYOUT_CLIPPED_VERTICAL_OVERFLOW',e,e.scrollHeight-e.clientHeight,3,'clipped vertical overflow: '+e.tagName);
+ }
+ return issues;
+})"""
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("source",type=Path);p.add_argument("--skill",required=True,type=Path)
@@ -38,9 +54,9 @@ def main():
             page=browser.new_page(viewport={"width":1150,"height":1500},device_scale_factor=1)
             page.route("**/*",lambda route:route.continue_() if route.request.url.startswith("file:") else route.abort())
             page.set_content(html,wait_until="load");page.evaluate("document.fonts.ready")
-            pages=page.evaluate(AUDIT_JS);capacity=page.evaluate(CAPACITY_JS)
+            pages=page.evaluate(AUDIT_JS);capacity=page.evaluate(CAPACITY_JS);typed=page.evaluate(TYPED_JS)
             print(json.dumps({"status":"PASS" if pages and all(not x["errors"] for x in pages) else "FAIL",
-                 "errors":[] if pages else ["no cards"],"pages":pages,"capacity":capacity,
+                 "errors":[] if pages else ["no cards"],"pages":pages,"capacity":capacity,"typed_issues":typed,
                  "browser_version":browser.version,"scope":"DRAFT_ONLY"},ensure_ascii=False))
         finally:browser.close()
     return 0

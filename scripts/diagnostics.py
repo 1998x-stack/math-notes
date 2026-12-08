@@ -8,7 +8,7 @@ def diagnose(bundle,packet,work,c):
     import xml.etree.ElementTree as ET
     from .workflow import run_tool,RenderFailure,feedback_from_exception
     schema=jsonschema.Draft202012Validator(read(SKILL/"assets/content.schema.json"))
-    issues=[];checks=[]
+    issues=[];checks=[];advisories=[]
     candidate_hash=digest(bundle)
     folder=work/"diagnostics"/candidate_hash
     def issue(gate,language,message,**details):
@@ -19,14 +19,19 @@ def diagnose(bundle,packet,work,c):
     for lang in ("zh-CN","en"):
         deck=bundle.get(lang) if isinstance(bundle,dict) else None
         errors=list(schema.iter_errors(deck))
-        for e in errors:issue("schema",lang,e.message,path=list(e.absolute_path),validator=e.validator)
+        for e in errors:issue("schema",lang,e.message,path=list(e.absolute_path),validator=e.validator,code="SCHEMA_"+str(e.validator))
         valid[lang]=not errors
         check("schema",lang,"PASS" if valid[lang] else "FAIL")
     if all(valid.values()):
         try:validate_bundle(bundle,packet)
         except (ValueError,KeyError,TypeError,jsonschema.ValidationError) as e:
             issue("render_or_consistency","bilingual",e);check("parity","bilingual","FAIL")
-        else:check("parity","bilingual","PASS")
+        else:
+            from .semantic_parity import conflicts,measurement_advisories
+            advisories.extend(measurement_advisories(bundle))
+            found=conflicts(bundle)
+            for item in found:issue("render_or_consistency","bilingual",item["message"],code=item["code"],path=item["path"])
+            check("parity","bilingual","FAIL" if found else "PASS",semantic_scope="explicit supported paired claims only")
     else:check("parity","bilingual","NOT_RUN",reason="schema dependency")
     for lang in ("zh-CN","en"):
         if not valid[lang]:
@@ -36,6 +41,13 @@ def diagnose(bundle,packet,work,c):
         try:
             result=json.loads(run_tool([sys.executable,str(SKILL/"scripts/communication.py"),str(source)],c["render_timeout"]))
             check("communication",lang,result["status"])
+            # The Skill explicitly skips the communication proxy in editorial mode.
+            allowed_skip=result["status"]=="SKIP" and deck.get("mode","editorial")=="editorial" and result.get("mode")=="editorial" and not result.get("errors")
+            if result["status"]!="PASS" and not allowed_skip:
+                errors=result.get("errors") or []
+                if errors:
+                    for message in errors:issue("communication",lang,message)
+                else:issue("communication",lang,"communication returned non-PASS without evidence",code="COMMUNICATION_NON_PASS")
         except RenderFailure as e:
             detail=feedback_from_exception(e,lang)
             errors=(e.details or {}).get("errors") or [str(e)]
@@ -55,10 +67,13 @@ def diagnose(bundle,packet,work,c):
         for message in result.get("errors",[]):issue("layout",lang,message)
         for page in result["pages"]:
             for message in page["errors"]:
-                issue("layout",lang,message,page=page["page"])
+                typed=[x for x in result.get("typed_issues",[]) if x.get("page")==page["page"] and x.get("message")==message and x.get("code") in {"LAYOUT_HORIZONTAL_OVERFLOW","LAYOUT_CLIPPED_VERTICAL_OVERFLOW"}]
+                if typed:
+                    for x in typed:issue("layout",lang,message,**{k:x[k] for k in ("page","code","element","metric","measured","allowed","excess_px")})
+                else:issue("layout",lang,message,page=page["page"])
         if result["status"]!="PASS" and not result.get("errors") and not any(x["errors"] for x in result["pages"]):
             issue("layout",lang,"draft layout returned non-PASS without evidence")
-    report={"candidate_hash":candidate_hash,"checks":checks,"issues":issues}
+    report={"candidate_hash":candidate_hash,"checks":checks,"issues":issues,"advisories":advisories}
     atomic_json(folder/"report.json",report)
     if not issues:return None
     # Legacy gate/path contract remains available to the existing text repair.

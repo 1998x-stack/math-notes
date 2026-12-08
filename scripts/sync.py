@@ -122,6 +122,8 @@ def reconcile(conn,packets,refresh=False):
                 # or budget. Invalid/changed-input work stays subject to explicit sync.
                 source=STATE/"work"/key/row["fingerprint"]
                 target=STATE/"work"/key/packet["fingerprint"]
+                if (source/"seal.json").exists() or (source/"seal.json").is_symlink():
+                    raise Blocked("sealed old work must use original promotion recovery before fingerprint refresh")
                 cp=source/"checkpoint.json"
                 if compatible(old,packet) and cp.is_file() and not cp.is_symlink() and not (source/"seal.json").exists():
                     before=read(cp)
@@ -136,7 +138,12 @@ def reconcile(conn,packets,refresh=False):
                                                status=row["status"],error=row["error"],attempts=row["attempts"])
                         report["refreshed"].append(key)
                         continue
-                _archive(key,row,move_work=True,reason="refresh old fingerprint/checkpoint")
+                # Preserve old fingerprint work in place until a separate explicit GC.
+                # Moving it before SQLite commits creates a crash window; retaining
+                # it also keeps old seals, logs and candidate evidence addressable.
+                if target.exists() or target.is_symlink():
+                    raise Blocked("new fingerprint work already exists; inspect first")
+                _archive(key,row,move_work=False,reason="refresh old fingerprint; retain original work in place")
                 with conn:
                     conn.execute("UPDATE jobs SET packet=?,fingerprint=?,status='PENDING',attempts=0,error=NULL,updated=? WHERE key=?",
                                  (canonical(packet),packet["fingerprint"],time.time(),key))

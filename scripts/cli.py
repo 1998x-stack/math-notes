@@ -21,6 +21,8 @@ def controller_lock():
     with (STATE/"controller.lock").open("a") as f:
         try: fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError: raise Blocked("another controller is running")
+        if (STATE/"branch-migration-pending.json").exists():
+            raise Blocked("pending branch migration; replay migration-apply before queue changes")
         yield
 
 class RunState:
@@ -140,6 +142,10 @@ def parser():
             a.add_argument("--resume",action="store_true",help="recover interrupted jobs (also default)")
             a.add_argument("--sync",action="store_true",help="reconcile current catalog/runner fingerprints for unpromoted empty-slot jobs; reuse completed seals")
     sub.add_parser("status")
+    a=sub.add_parser("migration-preflight"); a.add_argument("--source-sha",required=True); a.add_argument("--target-sha",required=True)
+    a=sub.add_parser("migration-apply"); a.add_argument("--source-sha",required=True); a.add_argument("--target-sha",required=True); a.add_argument("--plan-sha",required=True)
+    a=sub.add_parser("triage"); group=a.add_mutually_exclusive_group(required=True)
+    group.add_argument("--all",action="store_true"); group.add_argument("--topic")
     a=sub.add_parser("inspect"); a.add_argument("--topic",required=True)
     a=sub.add_parser("retry"); a.add_argument("--key",required=True)
     recovery=a.add_mutually_exclusive_group()
@@ -249,7 +255,9 @@ def main(argv=None):
             asset_lifecycle.assert_idle()
             pending=recovery_journal.pending(STATE,a.key)
             if pending is not None:
-                if not a.repair: raise Blocked("pending repair transaction; use retry --repair")
+                if pending.get("kind")=="restart":
+                    if not a.restart: raise Blocked("pending restart transaction; use retry --restart")
+                elif not a.repair: raise Blocked("pending repair transaction; use retry --repair")
                 result=recovery_journal.apply(conn,STATE,pending)
                 print(json.dumps(result,ensure_ascii=False,indent=2))
                 return 0
@@ -261,13 +269,9 @@ def main(argv=None):
                 print(json.dumps(result,ensure_ascii=False,indent=2))
                 return 0
             if a.restart:
-                packet=json.loads(row["packet"])
-                require_empty(packet)
-                work=STATE/"work"/row["key"]/row["fingerprint"]
-                if work.exists():
-                    archived=STATE/"archive"/(row["key"]+"-"+uuid.uuid4().hex)
-                    archived.parent.mkdir(parents=True,exist_ok=True)
-                    work.rename(archived)
+                result=recovery_journal.begin_restart(conn,STATE,dict(row))
+                print(json.dumps(result,ensure_ascii=False,indent=2))
+                return 0
             if not a.restart and "repair budget exhausted" in (row["error"] or ""):
                 raise Blocked("repair budget exhausted; use retry --repair to preserve the draft or --restart to archive it")
             db.retry(conn,a.key)
@@ -315,8 +319,18 @@ def main(argv=None):
         print(json.dumps(view,ensure_ascii=False,indent=2))
         print("progress.json + live SQLite queue only; Git was not consulted",file=sys.stderr)
         return 0
+    if a.cmd=="migration-apply":
+        from .branch_migration import apply
+        print(json.dumps(apply(a.source_sha,a.target_sha,a.plan_sha),ensure_ascii=False,indent=2)); return 0
+    if a.cmd=="migration-preflight":
+        from .branch_migration import preflight
+        result=preflight(a.source_sha,a.target_sha)
+        print(json.dumps(result,ensure_ascii=False,indent=2)); return int(not result["eligible_for_next_phase"])
+    if a.cmd=="triage":
+        from .triage import inspect
+        print(json.dumps(inspect(a.topic,c["repair_rounds"]),ensure_ascii=False,indent=2)); return 0
     if a.cmd=="inspect":
-        with contextlib.closing(db.connect()) as conn:
+        with contextlib.closing(db.connect_readonly()) as conn:
             rows=[dict(r) for r in conn.execute("SELECT * FROM jobs WHERE key=?", (a.topic,))]
         print(json.dumps(rows,ensure_ascii=False,indent=2)); return 0
 

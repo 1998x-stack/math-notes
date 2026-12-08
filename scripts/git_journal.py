@@ -111,6 +111,8 @@ class Journal:
             self.git("var","GIT_AUTHOR_IDENT"); self.git("var","GIT_COMMITTER_IDENT")
             if self.git("rev-parse","--show-toplevel").decode().strip()!=str(self.root):
                 raise UnsafeRuntime("runner root is not Git checkout root")
+            if (self.state/"branch-migration-pending.json").exists():
+                raise UnsafeRuntime("pending branch migration; replay migration-apply")
             binding=self.state/"git-branch.json"
             if binding.exists() and read(binding)!={"branch":self.branch}:
                 raise UnsafeRuntime("local queue is bound to another branch; use the original branch")
