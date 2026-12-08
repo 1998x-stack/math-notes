@@ -163,10 +163,12 @@ def revise(topic, deck, lang):
         ]
     elif topic == IDS[4]:
         expect("hook explain explain explain example practice answer")
-        put(1,"lead","长方形长a、宽b，均为正且单位相同。",
-            "Rectangle sides a and b are positive, in the same unit.")
-        put(1,"takeaway","长方形周长是四边长度之和。",
-            "Rectangle perimeter is the sum of all four sides.")
+        # Keep the geometric conditions while giving the diagram and formula enough room.
+        put(1,"title","长方形周长","Perimeter")
+        put(1,"lead","边长a、b均为正，单位相同。",
+            "Sides a, b: positive, same unit.")
+        put(1,"takeaway","四边长度之和。",
+            "Sum of all four sides.")
         put(2,"lead","长方形内部的大小是面积S，用平方单位。",
             "Area S measures the inside of the rectangle; use square units.")
         put(2,"takeaway","长方形面积 = 长 × 宽。",
