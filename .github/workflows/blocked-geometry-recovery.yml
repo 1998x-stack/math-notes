@@ -1,0 +1,61 @@
+name: Historical BLOCKED geometry recovery
+on:
+  push:
+    branches: [review/blocked-geometry-recovery-2026-12-08]
+    paths:
+      - 'tools/recover_blocked_geometry.py'
+      - 'tools/blocked-geometry-decks.json'
+      - 'tools/audit_blocked_reconciliation.py'
+      - '.github/workflows/blocked-geometry-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: blocked-geometry-recovery
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.ref == 'refs/heads/review/blocked-geometry-recovery-2026-12-08'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 32
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install -r scripts/requirements.txt -r .pi/skills/math-note-design/requirements.txt
+          python -m playwright install --with-deps chromium
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk
+      - name: Recover only empty topic groups and verify each before committing
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          BASE=dd321ced0068419f3823306a8fa2ec1c1e0fb5da
+          for id in PRI-G01-S2-C06-003 PRI-G02-S2-C06-001; do
+            dir=$(find notes/primary -mindepth 3 -maxdepth 3 -type d -name "$id")
+            test -n "$dir"
+            msg="notes($id): recover historical geometry blocker in six editions"
+            if ! git log --format=%s "$BASE"..HEAD -- "$dir" | grep -Fxq "$msg"; then
+              git diff --quiet "$BASE" HEAD -- "$dir"
+              python tools/recover_blocked_geometry.py --topic "$id" --apply
+              python -c 'import sys; from tools.catalog import load; from tools.audit_backlog_html import topic_audit; r=topic_audit(next(t for t in load() if t["id"]==sys.argv[1]),True); assert r["complete_editions"]==6 and not r["findings"],r' "$id"
+              git add -A -- "$dir"
+              git commit -m "$msg"
+              git push origin HEAD:refs/heads/review/blocked-geometry-recovery-2026-12-08
+            fi
+            python -c 'import sys; from tools.catalog import load; from tools.audit_backlog_html import topic_audit; r=topic_audit(next(t for t in load() if t["id"]==sys.argv[1]),True); assert r["complete_editions"]==6 and not r["findings"],r' "$id"
+          done
+          python tools/validate_schema.py
+      - name: Reconcile all identifiable historical BLOCKED and audit risk topics
+        run: |
+          python tools/audit_blocked_reconciliation.py --output _blocked_audit/reconciliation.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blocked-reconciliation
+          path: _blocked_audit/reconciliation.json
