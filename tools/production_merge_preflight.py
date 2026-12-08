@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Read-only pinned production merge inventory and redacted audit scan.
 
-This scans current incoming audit files, not every historical blob. A clean
+This scans current incoming audit files and source-only historical audit blobs.
+Pattern-based scanning is not a comprehensive security certification. A clean
 result is not a seal, mathematical review, visual approval, or deployment.
 """
 import argparse
@@ -107,6 +108,36 @@ def main():
                 call_ids.add(cid)
         except (OSError, UnicodeError, ValueError):
             audit_findings["unreadable_json"] += 1
+    # Walk source-only reachable objects rather than trusting the current tree:
+    # an edited/deleted audit blob can still become reachable through a merge.
+    history = {}
+    for line in git("rev-list", "--objects", "--filter=object:type=blob",
+                    a.source, "^" + a.main, "--", "scripts/audit").splitlines():
+        oid, sep, name = line.partition(b" ")
+        if not sep:
+            audit_findings["historical_missing_path"] += 1
+            continue
+        path = name.decode("utf-8")
+        if not path.startswith("scripts/audit/") or not path.endswith(".json"):
+            audit_findings["historical_unexpected_path"] += 1
+        history[oid.decode("ascii")] = path
+    current_blobs = {incoming[k][1] for k in audit_paths}
+    historical_only = set(history) - current_blobs
+    if not current_blobs <= set(history):
+        audit_findings["historical_inventory_mismatch"] += len(current_blobs - set(history))
+    for oid in sorted(historical_only):
+        try:
+            raw = git("cat-file", "blob", oid).decode("utf-8")
+            for label, pattern in PATTERNS.items():
+                if pattern.search(raw):
+                    audit_findings["historical_" + label] += 1
+            doc = json.loads(raw)
+            if not isinstance(doc, dict):
+                audit_findings["historical_non_object"] += 1
+            else:
+                audit_findings["historical_sensitive_field"] += secret_fields(doc)
+        except (UnicodeError, ValueError, subprocess.CalledProcessError):
+            audit_findings["historical_unreadable_json"] += 1
     report = {
         "main": a.main, "source": a.source, "merge_tree": a.tree,
         "added": len(added), "modified": len(modified), "removed": len(removed),
@@ -115,8 +146,10 @@ def main():
         "unexpected_paths": unexpected, "source_mismatch_paths": source_mismatch,
         "missing_paths": missing, "incomplete_groups": incomplete,
         "incoming_audit_files": len(audit_paths),
+        "unique_source_only_audit_blobs": len(history),
+        "historical_only_audit_blobs": len(historical_only),
         "audit_findings_counts_only": {k: n for k, n in audit_findings.items() if n},
-        "limitations": ["current incoming audit tree only, not historical secret scan",
+        "limitations": ["pattern-based audit scan only, not a comprehensive repository-wide secret scan",
                         "path inventory only, not PNG decoding or mathematical validation",
                         "Pages size budget remains a separate deployment blocker"],
     }
@@ -129,7 +162,7 @@ def main():
             or len(groups) != 226 or sum(map(len, groups.values())) != 1356
             or report["new_pngs"] != 9114 or any(audit_findings.values())):
         raise SystemExit("Preflight found discrepancies; inspect the redacted report before integration.")
-    print("Pinned merge inventory and current audit scan passed; NOT a deployment or release approval.")
+    print("Pinned merge inventory and reachable audit-history scan passed; NOT a deployment or release approval.")
 
 if __name__ == "__main__":
     main()
