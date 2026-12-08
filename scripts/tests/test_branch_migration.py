@@ -22,6 +22,7 @@ class MigrationTests(unittest.TestCase):
             core.atomic_json(state/"git-pending.json",{})
             def git(root,*args):
                 if args[0]=="symbolic-ref":return b"refs/heads/main\n"
+                if args==("rev-parse","--show-object-format"):return b"sha1\n"
                 if args[0]=="rev-parse":return ((("a" if args[-1].startswith("refs/heads/") else "b")*40)+"\n").encode()
                 return b""
             with patch("scripts.branch_migration._git",side_effect=git):
@@ -38,6 +39,7 @@ class MigrationTests(unittest.TestCase):
             conn=queue_db.connect(state/"jobs.sqlite3");conn.close()
             def git(root,*args):
                 if args[0]=="symbolic-ref":return b"refs/heads/main\n"
+                if args==("rev-parse","--show-object-format"):return b"sha1\n"
                 if args[0]=="rev-parse":return ((("a" if args[-1].startswith("refs/heads/") else "b")*40)+"\n").encode()
                 return b""
             with patch("scripts.branch_migration._git",side_effect=git):
@@ -46,3 +48,39 @@ class MigrationTests(unittest.TestCase):
             self.assertFalse(result["binding_changed"])
             self.assertFalse(result["production_authorized"])
             self.assertEqual(core.read(state/"git-branch.json"),old)
+
+    def test_apply_replays_after_binding_write_and_preserves_queue(self):
+        from scripts import branch_migration as m
+        with tempfile.TemporaryDirectory() as d:
+            state=Path(d)
+            (state/"controller.lock").touch()
+            original={"branch":"refs/heads/production"}
+            core.atomic_json(state/"git-branch.json",original)
+            conn=queue_db.connect(state/"jobs.sqlite3")
+            queue_db.enqueue(conn,[{"key":"TEST","fingerprint":"a"*64}])
+            conn.close()
+            def git(root,*args):
+                if args[0]=="symbolic-ref":return b"refs/heads/main\n"
+                if args==("rev-parse","--show-object-format"):return b"sha1\n"
+                if args[0]=="rev-parse":return ((("a" if args[-1].startswith("refs/heads/") else "b")*40)+"\n").encode()
+                return b""
+            with patch("scripts.branch_migration._git",side_effect=git):
+                p=m.preflight("a"*40,"b"*40,state=state)
+                original_write=m.atomic_json
+                def crash(path,value):
+                    original_write(path,value)
+                    if path==state/"git-branch.json":raise RuntimeError("injected binding crash")
+                with patch("scripts.branch_migration.atomic_json",side_effect=crash):
+                    with self.assertRaisesRegex(RuntimeError,"injected binding crash"):
+                        m.apply("a"*40,"b"*40,p["plan_sha"],state=state)
+                self.assertTrue((state/"branch-migration-pending.json").is_file())
+                self.assertEqual(core.read(state/"git-branch.json"),{"branch":"refs/heads/main"})
+                with self.assertRaises(core.Blocked):
+                    m.preflight("a"*40,"b"*40,state=state)
+                result=m.apply("a"*40,"b"*40,p["plan_sha"],state=state)
+                self.assertFalse((state/"branch-migration-pending.json").exists())
+                self.assertTrue(Path(result["receipt"]).is_file())
+                self.assertFalse(result["queue_mutated"])
+                conn=queue_db.connect_readonly(state/"jobs.sqlite3")
+                try:self.assertEqual(conn.execute("SELECT status FROM jobs").fetchone()[0],"PENDING")
+                finally:conn.close()

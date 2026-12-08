@@ -21,6 +21,8 @@ def controller_lock():
     with (STATE/"controller.lock").open("a") as f:
         try: fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError: raise Blocked("another controller is running")
+        if (STATE/"branch-migration-pending.json").exists():
+            raise Blocked("pending branch migration; replay migration-apply before queue changes")
         yield
 
 class RunState:
@@ -141,6 +143,7 @@ def parser():
             a.add_argument("--sync",action="store_true",help="reconcile current catalog/runner fingerprints for unpromoted empty-slot jobs; reuse completed seals")
     sub.add_parser("status")
     a=sub.add_parser("migration-preflight"); a.add_argument("--source-sha",required=True); a.add_argument("--target-sha",required=True)
+    a=sub.add_parser("migration-apply"); a.add_argument("--source-sha",required=True); a.add_argument("--target-sha",required=True); a.add_argument("--plan-sha",required=True)
     a=sub.add_parser("triage"); group=a.add_mutually_exclusive_group(required=True)
     group.add_argument("--all",action="store_true"); group.add_argument("--topic")
     a=sub.add_parser("inspect"); a.add_argument("--topic",required=True)
@@ -318,6 +321,9 @@ def main(argv=None):
         print(json.dumps(view,ensure_ascii=False,indent=2))
         print("progress.json + live SQLite queue only; Git was not consulted",file=sys.stderr)
         return 0
+    if a.cmd=="migration-apply":
+        from .branch_migration import apply
+        print(json.dumps(apply(a.source_sha,a.target_sha,a.plan_sha),ensure_ascii=False,indent=2)); return 0
     if a.cmd=="migration-preflight":
         from .branch_migration import preflight
         result=preflight(a.source_sha,a.target_sha)
