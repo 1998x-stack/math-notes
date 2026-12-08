@@ -15,3 +15,11 @@ Read all 18 original HTML source files and both canonical-language source decks 
 The code is a deterministic editorial candidate, not regenerated assets yet. CI must validate schema, exact numerical examples, bilingual parity, communication, existing renderer, PNG decode/hash/order, platform HTML body parity and publication state. Keep review status pending. No external publication, no queue mutation, no Skill modification. A failure is not a pass; inspect the workflow logs and fix the specific page before merging. The site-derived ZIPs are rebuilt by the normal site builder, not committed here.
 
 Separately, main Pages run 47480664707 stopped at the deployment size gate: 2,523,847,322 bytes vs 1,000,000,000 bytes. This batch does not relax that gate.
+
+## 2026-12-08 consolidated repair evidence
+
+- PR #45 is superseded; its original branch remains available. The canonical revision adds an explicit numerator/denominator card.
+- The initial repair run [47997638922](https://github.com/1998x-stack/math-notes/actions/runs/47997638922) validated and pushed C04-001 and C04-002; C04-003 exposed an English recap overflow after the original figure/equation issue was removed.
+- Follow-up run [47998011717](https://github.com/1998x-stack/math-notes/actions/runs/47998011717) passed: all three candidates passed preflight, both previously committed topics were revalidated, and C04-003 rendered and committed all six editions at `27195674b5726280d313be5241bdd0f6a844dd7b`.
+- Total: 3 topics / 18 rendered editions; schema and deterministic asset gates passed. Independent math-agent and human visual approval on these revisions remain NOT_RUN; publication remains reviewing. The main Pages size gate is unchanged.
+- This evidence-only commit triggers general PR CI against the final rendered asset tree, not merely the candidate scripts. Do not merge until that check is green.
