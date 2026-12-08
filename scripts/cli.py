@@ -255,7 +255,9 @@ def main(argv=None):
             asset_lifecycle.assert_idle()
             pending=recovery_journal.pending(STATE,a.key)
             if pending is not None:
-                if not a.repair: raise Blocked("pending repair transaction; use retry --repair")
+                if pending.get("kind")=="restart":
+                    if not a.restart: raise Blocked("pending restart transaction; use retry --restart")
+                elif not a.repair: raise Blocked("pending repair transaction; use retry --repair")
                 result=recovery_journal.apply(conn,STATE,pending)
                 print(json.dumps(result,ensure_ascii=False,indent=2))
                 return 0
@@ -267,13 +269,9 @@ def main(argv=None):
                 print(json.dumps(result,ensure_ascii=False,indent=2))
                 return 0
             if a.restart:
-                packet=json.loads(row["packet"])
-                require_empty(packet)
-                work=STATE/"work"/row["key"]/row["fingerprint"]
-                if work.exists():
-                    archived=STATE/"archive"/(row["key"]+"-"+uuid.uuid4().hex)
-                    archived.parent.mkdir(parents=True,exist_ok=True)
-                    work.rename(archived)
+                result=recovery_journal.begin_restart(conn,STATE,dict(row))
+                print(json.dumps(result,ensure_ascii=False,indent=2))
+                return 0
             if not a.restart and "repair budget exhausted" in (row["error"] or ""):
                 raise Blocked("repair budget exhausted; use retry --repair to preserve the draft or --restart to archive it")
             db.retry(conn,a.key)

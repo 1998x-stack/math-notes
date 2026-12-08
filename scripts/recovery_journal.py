@@ -5,8 +5,8 @@ one atomic transaction: replay accepts only the recorded before/after values.
 Never remove receipts or recover by guessing.
 """
 from pathlib import Path
-import os, re, time
-from .core import Blocked, atomic_json, canonical, digest, read
+import os, re, stat, time, uuid
+from .core import Blocked, atomic_json, canonical, digest, read, sha, edition_packets, guard_dest
 
 def _path(state,key):
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]*",key):
@@ -38,6 +38,8 @@ def _after(row,tx):
             and row["error"]==tx["error"] and row["packet"]==canonical(tx["packet"]))
 
 def apply(conn,state,tx):
+    if tx.get("kind")=="restart": return _apply_restart(conn,Path(state),tx)
+    if tx.get("kind") is not None: raise Blocked("unknown recovery transaction kind")
     key=tx["key"]; path=_path(state,key)
     if pending(state,key)!=tx: raise Blocked("recovery journal changed")
     current=_row(conn,key)
@@ -81,3 +83,91 @@ def replay_all(conn,state):
     folder=Path(state)/"recovery-journal"
     if folder.is_symlink(): raise Blocked("symlink in recovery journal directory")
     return [apply(conn,state,read(p)) for p in sorted(folder.glob("*.json"))]
+
+
+def _safe(path,state):
+    for p in (path,*path.parents):
+        if p.is_symlink(): raise Blocked("symlink in restart transaction")
+        if p==state: break
+    return path
+
+def _work_inventory(path):
+    if path.is_symlink(): raise Blocked("symlink in restart work")
+    if not path.exists(): return None
+    if not path.is_dir(): raise Blocked("restart work is not a directory")
+    result={}
+    for p in sorted(path.rglob("*")):
+        mode=p.lstat().st_mode
+        rel=p.relative_to(path).as_posix()
+        if stat.S_ISDIR(mode): result[rel]={"kind":"directory"}
+        elif stat.S_ISREG(mode): result[rel]={"kind":"file","sha256":sha(p)}
+        else: raise Blocked("nonregular entry in restart work")
+    return result
+
+def _restart_slots(packet):
+    for ep in edition_packets(packet):
+        dest=guard_dest(ep)
+        if any(p.name!=".gitkeep" or p.is_symlink() for p in dest.iterdir()):
+            raise Blocked("existing edition; restart would risk overwrite")
+
+def _syncdir(path):
+    fd=os.open(path,os.O_RDONLY)
+    try:os.fsync(fd)
+    finally:os.close(fd)
+
+def _apply_restart(conn,state,tx):
+    key=tx["key"];path=_path(state,key)
+    if pending(state,key)!=tx: raise Blocked("restart journal changed")
+    before=tx["row"]; packet=tx["packet"]
+    fp=before["fingerprint"]
+    if before["key"]!=key or packet["key"]!=key or packet["fingerprint"]!=fp or digest({k:v for k,v in packet.items() if k!="fingerprint"})!=fp:
+        raise Blocked("restart packet identity mismatch")
+    source=_checkpoint(state,key,fp).parent
+    if not re.fullmatch(r"[0-9a-f]{32}",tx["archive_id"]):raise Blocked("invalid restart archive id")
+    folder=_safe(state/"archive"/"recovery"/("restart-"+key+"-"+tx["archive_id"]),state)
+    archived=_safe(folder/"work",state)
+    receipt=_safe(folder/"receipt.json",state)
+    current=_row(conn,key)
+    after=(current is not None and all(current[k]==before[k] for k in ("key","packet","fingerprint","position"))
+           and current["status"]=="PENDING" and current["attempts"]==0 and current["error"] is None)
+    if current!=before and not after:raise Blocked("queue changed since restart intent")
+    _restart_slots(packet)
+    original=tx["work_inventory"]
+    src=_work_inventory(source);dst=_work_inventory(archived)
+    if original is None:
+        if src is not None or dst is not None:raise Blocked("unexpected work appeared during restart")
+    elif src==original and dst is None and current==before:
+        if (source/"seal.json").exists() or (source/"seal.json").is_symlink():
+            raise Blocked("sealed work cannot be restarted")
+        folder.mkdir(parents=True,exist_ok=True)
+        source.rename(archived)
+        _syncdir(source.parent);_syncdir(folder)
+        if _work_inventory(archived)!=original:raise Blocked("restart archive differs after rename")
+    elif not (src is None and dst==original):
+        raise Blocked("restart work/archive changed; preserve intent")
+    if current==before:
+        with conn:
+            conn.execute("UPDATE jobs SET status='PENDING',attempts=0,error=NULL,updated=? WHERE key=?",(time.time(),key))
+    if receipt.exists():
+        if read(receipt)!=tx:raise Blocked("restart receipt collision")
+    else:atomic_json(receipt,tx)
+    path.unlink();_syncdir(path.parent)
+    return {"ok":True,"topic_id":key,"status":"PENDING","archive":str(folder),
+            "review":"NOT_RUN: explicit restart; normal workflow must validate, review and render"}
+
+def begin_restart(conn,state,row):
+    """Explicit same-fingerprint restart. Caller holds controller lock."""
+    state=Path(state);key=row["key"];fp=row["fingerprint"]
+    if row["status"] not in {"FAILED","BLOCKED"}:raise Blocked("restart requires failed or blocked job")
+    if pending(state,key) is not None:raise Blocked("pending recovery transaction; replay first")
+    packet=__import__("json").loads(row["packet"])
+    if packet["key"]!=key or packet["fingerprint"]!=fp or digest({k:v for k,v in packet.items() if k!="fingerprint"})!=fp:
+        raise Blocked("restart packet identity mismatch")
+    _restart_slots(packet)
+    source=_checkpoint(state,key,fp).parent
+    if (source/"seal.json").exists() or (source/"seal.json").is_symlink():
+        raise Blocked("sealed work cannot be restarted")
+    tx={"kind":"restart","key":key,"row":row,"packet":packet,
+        "archive_id":uuid.uuid4().hex,"work_inventory":_work_inventory(source)}
+    atomic_json(_path(state,key),tx)
+    return apply(conn,state,tx)

@@ -122,6 +122,8 @@ def reconcile(conn,packets,refresh=False):
                 # or budget. Invalid/changed-input work stays subject to explicit sync.
                 source=STATE/"work"/key/row["fingerprint"]
                 target=STATE/"work"/key/packet["fingerprint"]
+                if (source/"seal.json").exists() or (source/"seal.json").is_symlink():
+                    raise Blocked("sealed old work must use original promotion recovery before fingerprint refresh")
                 cp=source/"checkpoint.json"
                 if compatible(old,packet) and cp.is_file() and not cp.is_symlink() and not (source/"seal.json").exists():
                     before=read(cp)
