@@ -1,59 +1,14 @@
-# Automated bilingual bundle review (human approval NOT_RUN)
+# Editorial revision: PRI-G02-S1-C02-001
 
-Topic: PRI-G02-S1-C02-001
+Historical math-review P1: explicitly introduce ×, its reading, the general factor × factor = product relation, the addend-first convention used here, and why exchanging factors preserves the product. Preserve the same examples and practice.
 
-Edition: xhs-zh-cn
+Edition: zh-CN/xiaohongshu
 
-Fingerprint: cb4c8ad892c6d4d1630dd3ec3a8144b13c7cbf2127303d68af877fc53c0989a8
-
-Bilingual bundle hash: 4b3f25426c44d80d8d11833e0cc37ad5fb47d81b7e82b7db5726a61b04bd9d55
-
-## Independent math agent (both languages)
-
-{
-  "verdict": "pass",
-  "checked_languages": [
-    "zh-CN",
-    "en"
-  ],
-  "checked_pages": [
-    1,
-    2,
-    3,
-    4,
-    5
-  ],
-  "issues": [],
-  "evidence": [
-    "Page 1: zh-CN “3个4” and en “3 groups of 4” both mean 4+4+4=4×3=12, matching the source’s repeated-addition introduction to multiplication.",
-    "Page 2: area-grid rows=3 and columns=4 gives 12 cells; zh-CN “每行4个，共3行” and en “4 in each row; 3 rows” correctly describe the figure and the takeaway.",
-    "Page 3: 2+2+2+2=8=2×4; zh-CN names 2 and 4 as 乘数 and 8 as 积, while en names them factors and product; the arithmetic and terminology are consistent.",
-    "Page 4: practice uses 3+3+3+3=? with question_id q1; the answer is withheld, and both languages ask for the total and the multiplication expression.",
-    "Page 5: answer_to q1 follows the practice page; 3+3+3+3=12=3×4 in both languages, with matching title, formula, and feedback.",
-    "Deck-level: the five-card sequence, figure_spec, formulas, and q1/answer_to pairing match across languages; content stays within Grade 2 equal-group multiplication and makes no unsupported source or exam claim."
-  ]
-}
-
-## Visual review (this edition)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: visual review explicitly skipped for production"
-  ]
-}
-
-## Cross-edition comparison (first edition reviewer)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: visual review explicitly skipped for production"
-  ]
-}
-
-## Limits
-
-Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+- Content SHA-256: 9e3cd5c5c4fb8bb7a29e26b1da027a490664f8b2156199b2bdb2432372735dd0
+- HTML SHA-256: aece83df3297abfd980e83e4edc1dc5f1be28ae34da9fc140ae3a4787416009f
+- PNG manifest SHA-256: 129bd9bbc05c7c8a248f9515e9c02c8db8e5db2ff5f0e2c0b0184eb624e199b3
+- Prior review SHA-256: 2bc2b7445dc1e1c18d415701bde9ac1e7ab794de423ec800b417d856258cf8f0 (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.

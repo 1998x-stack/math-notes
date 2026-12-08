@@ -1,0 +1,84 @@
+name: Historical BLOCKED residual teaching fixes
+on:
+  push:
+    branches: [review/blocked-historical-residuals-2026-12-08]
+    paths:
+      - '.github/workflows/blocked-historical-residuals.yml'
+      - 'tools/revise_blocked_historical_residuals.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: blocked-historical-residuals
+  cancel-in-progress: false
+jobs:
+  review:
+    if: github.ref == 'refs/heads/review/blocked-historical-residuals-2026-12-08'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 16
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing renderer and dependencies
+        run: |
+          python -m pip install -r scripts/requirements.txt -r .pi/skills/math-note-design/requirements.txt
+          python -m playwright install --with-deps chromium
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk
+      - name: Validate, regenerate and commit each topic separately
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          BASE=dd321ced0068419f3823306a8fa2ec1c1e0fb5da
+          for id in PRI-G02-S1-C02-001 PRI-G02-S1-C05-001 PRI-G02-S1-C04-003 PRI-G01-S2-C06-001; do
+            dir=$(find notes/primary -mindepth 3 -maxdepth 3 -type d -name "$id")
+            test -n "$dir"
+            msg="notes($id): resolve historical review residual in six editions"
+            python tools/revise_blocked_historical_residuals.py --preflight "$id"
+            prior=$(git log --format=%s "$BASE"..HEAD -- "$dir")
+            if grep -Fxq "$msg" <<<"$prior"; then
+              already=1
+            else
+              already=0
+              git diff --quiet "$BASE" HEAD -- "$dir"
+              python -c 'import sys; from tools.catalog import load; from tools.audit_backlog_html import topic_audit; r=topic_audit(next(t for t in load() if t["id"]==sys.argv[1]),True); assert r["complete_editions"]==6 and not r["findings"],r' "$id"
+              python tools/revise_blocked_historical_residuals.py --topic "$id" --apply
+            fi
+            python -c 'import sys; from tools.catalog import load; from tools.audit_backlog_html import topic_audit; r=topic_audit(next(t for t in load() if t["id"]==sys.argv[1]),True); assert r["complete_editions"]==6 and not r["findings"],r' "$id"
+            python - "$dir" <<'PY'
+          import json, sys
+          from pathlib import Path
+          from scripts.bundle import structural
+          from scripts.workflow import check_assets, body_html_signature
+          root = Path(sys.argv[1])
+          decks = {}
+          for lang in ("zh-CN", "en"):
+              signatures = set()
+              for platform in ("xiaohongshu", "douyin", "wechat"):
+                  slot = root/lang/platform
+                  deck = json.loads((slot/"content.json").read_text())
+                  assert deck["platform"] == platform and deck["language"] == lang
+                  check_assets(slot)
+                  signatures.add(body_html_signature(slot, deck))
+                  pub = json.loads((slot/"publication.json").read_text())
+                  assert pub["status"] == "reviewing"
+                  assert pub["review"]["math"] == pub["review"]["visual"] == "pending"
+                  decks.setdefault(lang, deck)
+              assert len(signatures) == 1, f"{lang}: platform body drift"
+          assert structural(decks["zh-CN"]) == structural(decks["en"]), "bilingual structure drift"
+          PY
+            python tools/validate_schema.py
+            if [ "$already" = 0 ]; then
+              git add -A -- "$dir"
+              git commit -m "$msg"
+              # Preserve verified prior topics even if a later topic fails.
+              # Ordinary fast-forward only: never overwrite concurrent updates.
+              git push origin HEAD:refs/heads/review/blocked-historical-residuals-2026-12-08
+            fi
+          done

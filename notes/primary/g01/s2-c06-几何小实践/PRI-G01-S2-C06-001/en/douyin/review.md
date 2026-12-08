@@ -1,60 +1,14 @@
-# Automated bilingual bundle review (human approval NOT_RUN)
+# Editorial revision: PRI-G01-S2-C06-001
 
-Topic: PRI-G01-S2-C06-001
+Additional editorial issue in historical recovery: four equal sides alone do not identify a square, and four sides alone do not identify a rectangle. Use the familiar square corner of a sheet of paper, retain the recognition task and add a short shape comparison.
 
-Edition: douyin-en
+Edition: en/douyin
 
-Fingerprint: a28ba65eaa6b06cb7e326e7adc7fcdd8731145b1087a173a0fb9f45ac3872455
-
-Bilingual bundle hash: 26066a923eff3d29613ef2827f7a3e31912c0223524868b14324c8af61ea942b
-
-## Independent math agent (both languages)
-
-{
-  "verdict": "pass",
-  "checked_languages": [
-    "zh-CN",
-    "en"
-  ],
-  "checked_pages": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6
-  ],
-  "issues": [],
-  "evidence": [
-    "Page 2: rectangle vertices (1,4.2),(5,4.2),(5,5.4),(1,5.4) give side lengths 4 and 1.2; square vertices (7,4.2),(8.4,4.2),(8.4,5.6),(7,5.6) give side 1.4; triangle base 2.5 and height 1.8; circle center (7.8,1.9) radius 1.1. All lie within bounds [0,10]×[0,6] and match the four names.",
-    "Page 3: the cube has side 1.5; the traced square from (4.5,1) to (6,2.5) has side 1.5. A cube face is a square, so the example is mathematically correct.",
-    "Pages 4-5: practice order is top-left rectangle, top-right square, bottom-left triangle, bottom-right circle; page 5 gives the same order. Page 4 does not reveal the answer, and page 5 immediately supplies feedback.",
-    "Page 5: rectangle has 4 sides, square has 4 equal sides, triangle has 3 sides, and circle has no corners; these statements are true at the intended primary-recognition level.",
-    "Page 6: book cover as a rectangle and clock face as a circle are valid everyday examples, and the Chinese/English use of '常/often' avoids overgeneralization.",
-    "Bilingual parity: zh-CN and en have the same page order, figure parameters, question_id q1, answer_to q1, shape names, answer order, and example claims; no mathematical or pedagogical contradiction was found."
-  ]
-}
-
-## Visual review (this edition)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: visual review explicitly skipped for production"
-  ]
-}
-
-## Cross-edition comparison (first edition reviewer)
-
-{
-  "verdict": "pending",
-  "issues": [],
-  "evidence": [
-    "NOT_RUN: visual review explicitly skipped for production"
-  ]
-}
-
-## Limits
-
-Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+- Content SHA-256: 8db08a2e914d4352fdc52ae444efbe38642682de63be4172b512c3e3e778e189
+- HTML SHA-256: 4d18d017135ca08a4a7188f17e35b28e3bcf831dd41f2f4e26d1e6d68b3d1a44
+- PNG manifest SHA-256: c5b2e4e0ebbcff7abcd1c01f44c5764fb5b0fe05044f9ce6922e4f70792a449c
+- Prior review SHA-256: b211b81d75b7543d3cffecd479b5d271b89e2193378bff3dfcda1a243c2713aa (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.
