@@ -21,8 +21,15 @@ def controller_lock():
     with (STATE/"controller.lock").open("a") as f:
         try: fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError: raise Blocked("another controller is running")
-        if (STATE/"branch-migration-pending.json").exists():
-            raise Blocked("pending branch migration; replay migration-apply before queue changes")
+        marker=STATE/"branch-migration-pending.json"
+        if marker.exists() or marker.is_symlink():
+            raise Blocked("pending branch migration; replay migration-apply or migration-rollback before queue changes")
+        binding=STATE/"git-branch.json"
+        if binding.is_symlink():raise Blocked("unsafe queue branch binding")
+        if binding.exists():
+            from .branch_migration import _git
+            current=_git(ROOT,"symbolic-ref","--quiet","HEAD").decode().strip()
+            if read(binding)!={"branch":current}:raise Blocked("local queue is bound to another branch; no queue mutation")
         yield
 
 class RunState:
