@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      deploy_pages:
+        description: 'Explicitly deploy Pages (size budget still enforced)'
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -75,7 +80,7 @@ jobs:
           path: _site/
           include-hidden-files: true
       - name: Enforce Pages deployment size budget
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.deploy_pages == true
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -87,12 +92,12 @@ jobs:
               raise SystemExit("Pages size budget exceeded: existing deployed site is retained; move large media to external storage before redeploying.")
           PY
       - name: Upload Pages artifact
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.deploy_pages == true
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.deploy_pages == true
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -106,7 +111,7 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
   verify-live:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.deploy_pages == true
     needs: deploy
     runs-on: ubuntu-latest
     permissions:
