@@ -136,6 +136,10 @@ def revise(topic, deck, lang):
             caption=tr("上半部分：每格1 cm²。","Top half: each square is 1 cm²."),
             cue=tr("数单位格","Count squares"),
             takeaway=tr("上下相同：50 + 50 = 100格。","Equal halves: 50 + 50 = 100 squares.")))
+        # The full three-term MathML chain exceeds the real phone card width.
+        # Keep the short dimensional equality; existing lead/blocks explain the factor.
+        c[4]["formula"] = equality(2,"dm",200,"cm")
+        c[6]["formula"] = equality(3,"dm",300,"cm")
         put(6,"takeaway","cm²、dm²、m²相邻换算：大换小乘100。",
             "For cm², dm², m²: larger to next smaller, multiply by 100.")
         c += [
