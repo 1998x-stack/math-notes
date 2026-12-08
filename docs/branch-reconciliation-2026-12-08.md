@@ -2,7 +2,7 @@
 
 ## Scope and baseline
 
-All 32 remote branch refs (31 non-main) were compared against main at `725e969603439f343b153e973d4af0e437cef4cf`. No open PR remained after PR #48. Twenty-eight non-main refs were already ancestors of main. Three remaining refs had six source-only commits combined.
+All 33 remote branch refs (32 non-main) were compared against main at `725e969603439f343b153e973d4af0e437cef4cf`. No open PR remained after PR #48. Twenty-nine non-main refs were already ancestors of main. Three remaining refs had six source-only commits combined.
 
 | Ref | Source-only commits | Resolution |
 | --- | ---: | --- |
