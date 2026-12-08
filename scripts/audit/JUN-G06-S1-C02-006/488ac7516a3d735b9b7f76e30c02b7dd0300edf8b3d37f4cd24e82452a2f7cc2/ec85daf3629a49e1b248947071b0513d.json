@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S1-C02-006",
+  "fingerprint": "488ac7516a3d735b9b7f76e30c02b7dd0300edf8b3d37f4cd24e82452a2f7cc2",
+  "call_id": "ec85daf3629a49e1b248947071b0513d",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "043e01efe04bb38c8bc59911d23abdf90f8d511cfb2953c03ab01a330a75b01b",
+  "image_sha256": [],
+  "usage": {
+    "input": 52337,
+    "output": 16880,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16266,
+    "totalTokens": 69217
+  },
+  "outcome": "completed",
+  "output_sha256": "d9d93f8b406727ad362575b777427c125134691dc4985484e6a8551ad5f786f0",
+  "completed_at": "2026-12-04T17:24:35.110740+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Mixed-number subtraction and borrowing are not taught even though the topic/source description includes 带分数的加减. Page 5 only demonstrates addition; page 8's “带分数可分开算” omits the borrowing condition. Add a worked mixed-number subtraction with borrowing (e.g. 3 1/4 − 1 1/2 = 3 1/4 − 1 2/4 = 2 5/4 − 1 2/4 = 1 3/4) or explicitly narrow the deck's scope."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The independent practice does not assess the stated simplification goal: 5/6 + 3/8 = 29/24 = 1 5/24, and 29/24 is already in lowest terms. Replace or add a practice that requires reduction, e.g. 1/2 + 1/6 = 3/6 + 1/6 = 4/6 = 2/3, with the simplification shown on the answer page."
+      },
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "The English recap takeaway “Check denominator first; simplify.” is not equivalent to the Chinese “先看分母；异分母先通分；结果约成最简分数。” It omits the key unlike-denominator step and mixed-number handling. Align it to: “Check denominators first; for different denominators, find a common denominator; simplify the result.”"
+      }
+    ],
+    "evidence": [
+      "zh-CN p2: a/c ± b/c = (a±b)/c with c≠0; correct.",
+      "zh-CN p3: 1/2 + 1/3 = 3/6 + 2/6 = 5/6; correct.",
+      "zh-CN p4: 3/4 − 1/6 = 9/12 − 2/12 = 7/12; correct.",
+      "zh-CN p5: 2 1/4 + 1 1/2 = 2 1/4 + 1 2/4 = 3 3/4; correct but only addition and no carry case.",
+      "zh-CN p6-p7: 5/6 + 3/8 = 20/24 + 9/24 = 29/24 = 1 5/24; gcd(29,24)=1 and gcd(5,24)=1, so already simplest.",
+      "en deck uses the same eight page purposes and the same arithmetic formulas; no arithmetic P0 found, but the page 8 takeaway and topic coverage are not fully equivalent."
+    ]
+  }
+}

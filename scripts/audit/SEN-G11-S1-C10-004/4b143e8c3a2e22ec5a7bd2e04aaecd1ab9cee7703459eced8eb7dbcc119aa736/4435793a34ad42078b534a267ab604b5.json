@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G11-S1-C10-004",
+  "fingerprint": "4b143e8c3a2e22ec5a7bd2e04aaecd1ab9cee7703459eced8eb7dbcc119aa736",
+  "call_id": "4435793a34ad42078b534a267ab604b5",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "0e9a6b4964af2f72d8573ec120122192ddfc6be637d2ed15c4eb637488ba4428",
+  "image_sha256": [],
+  "repair_round": 4,
+  "usage": {
+    "input": 54354,
+    "output": 9972,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 6807,
+    "totalTokens": 64326
+  },
+  "outcome": "completed",
+  "output_sha256": "c5955e241ea175d45540d4fba077e32335ec0432f9840f204a8b33adc6134492",
+  "completed_at": "2026-12-07T12:56:45.782906+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "经典算法案例",
+      "series": "高中数学 · 算法初步",
+      "theme": "academic",
+      "mode": "student-feed",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "goal": "能用辗转相除法求最大公约数，并识别秦九韶算法与进制转换的关键步骤。",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "经典算法案例",
+          "purpose": "hook",
+          "eyebrow": "高中 · 算法",
+          "lead": "手算三个经典案例：最大公约数、多项式求值、进制转换。",
+          "cue": "学习路线",
+          "takeaway": "辗转相除、秦九韶、进制转换。"
+        },
+        {
+          "layout": "derivation",
+          "title": "辗转相除法",
+          "purpose": "example",
+          "lead": "求正整数 a、b 的最大公约数：用余数继续除。",
+          "formula": "<math display=\"block\"><mi>gcd</mi><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>=</mo><mi>gcd</mi><mo>(</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo>mod</mo><mi>b</mi><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "开始",
+              "math": "<math display=\"block\"><mn>84</mn><mo>=</mo><mn>2</mn><mo>×</mo><mn>30</mn><mo>+</mo><mn>24</mn><mo>,</mo><mn>30</mn><mo>=</mo><mn>1</mn><mo>×</mo><mn>24</mn><mo>+</mo><mn>6</mn></math>",
+              "tone": "accent"
+            },
+            {
+              "title": "结论",
+              "math": "<math display=\"block\"><mn>24</mn><mo>=</mo><mn>4</mn><mo>×</mo><mn>6</mn><mo>+</mo><mn>0</mn><mo>,</mo><mi>gcd</mi><mo>(</mo><mn>84</mn><mo>,</mo><mn>30</mn><mo>)</mo><mo>=</mo><mn>6</mn></math>",
+              "tone": "accent"
+            }
+          ],
+          "cue": "关键一步",
+          "takeaway": "余数为0时，除数就是最大公约数。"
+        },
+        {
+          "layout": "concept",
+          "title": "秦九韶算法",
+          "purpose": "explain",
+          "lead": "把多项式改写成嵌套形式；每层只做一次乘法和一次加法。",
+          "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>(</mo><mo>(</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo><mi>x</mi><mo>−</mo><mn>5</mn></math>",
+          "cue": "结构",
+          "takeaway": "由内向外计算。"
+        },
+        {
+          "layout": "derivation",
+          "title": "逐层求值",
+          "purpose": "example",
+          "lead": "取 x=2，从最内层开始依次计算。",
+          "blocks": [
+            {
+              "title": "前两层",
+              "math": "<math display=\"block\"><mn>2</mn><mo>×</mo><mn>2</mn><mo>−</mo><mn>3</mn><mo>=</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>×</mo><mn>2</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>6</mn></math>",
+              "tone": "neutral"
+            },
+            {
+              "title": "最后一层",
+              "math": "<math display=\"block\"><mn>6</mn><mo>×</mo><mn>2</mn><mo>−</mo><mn>5</mn><mo>=</mo><mn>7</mn></math>",
+              "tone": "accent"
+            }
+          ],
+          "cue": "算法口诀",
+          "takeaway": "先乘后加，按括号由内向外。"
+        },
+        {
+          "layout": "methods",
+          "title": "进制转换",
+          "purpose": "explain",
+          "lead": "十进制转 k 进制用除 k 取余；k 进制转十进制按权展开。",
+          "blocks": [
+            {
+              "title": "十进制转二进制",
+              "text": "43 除以 2，余数依次 1,1,0,1,0,1；逆序得 101011。",
+              "tone": "neutral"
+            },
+            {
+              "title": "按权展开求和",
+              "math": "<math display=\"block\"><msub><mn>101011</mn><mn>2</mn></msub><mo>=</mo><mn>32</mn><mo>+</mo><mn>8</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>43</mn></math>",
+              "tone": "accent"
+            }
+          ],
+          "cue": "易错点",
+          "takeaway": "余数逆序排列，0 也要保留。"
+        },
+        {
+          "layout": "concept",
+          "title": "独立练习",
+          "purpose": "practice",
+          "lead": "用辗转相除法求 gcd(1071,462)。",
+          "blocks": [
+            {
+              "title": "要求",
+              "text": "写出每一步的商和余数，最后给出最大公约数。",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "先自己算",
+          "takeaway": "先算，不急着看下一页。",
+          "question_id": "q1"
+        },
+        {
+          "layout": "summary",
+          "title": "练习答案",
+          "purpose": "answer",
+          "lead": "gcd(1071,462)=21；最后的非零余数是 21。",
+          "blocks": [
+            {
+              "title": "除法过程",
+              "math": "<math display=\"block\"><mn>1071</mn><mo>=</mo><mn>2</mn><mo>×</mo><mn>462</mn><mo>+</mo><mn>147</mn><mo>,</mo><mn>462</mn><mo>=</mo><mn>3</mn><mo>×</mo><mn>147</mn><mo>+</mo><mn>21</mn></math>",
+              "tone": "accent"
+            },
+            {
+              "title": "继续取余",
+              "math": "<math display=\"block\"><mn>147</mn><mo>=</mo><mn>7</mn><mo>×</mo><mn>21</mn><mo>+</mo><mn>0</mn></math>",
+              "tone": "accent"
+            }
+          ],
+          "cue": "核对过程",
+          "takeaway": "答案：21；21 能整除 1071 和 462。",
+          "answer_to": "q1"
+        },
+        {
+          "layout": "summary",
+          "title": "算法要点",
+          "purpose": "recap",
+          "lead": "三种算法都在重复简单步骤；边界条件决定停止。",
+          "blocks": [
+            {
+              "title": "辗转相除",
+              "text": "余数为 0 停止，取当前除数。",
+              "tone": "neutral"
+            },
+            {
+              "title": "秦九韶",
+              "text": "从最高次系数起，乘 x 再加。",
+              "tone": "neutral"
+            },
+            {
+              "title": "进制转换",
+              "text": "除 k 取余要逆序；按权展开要逐位相加。",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "复习",
+          "takeaway": "先写停止条件，再执行循环。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Classic algorithms",
+      "series": "High school mathematics · Algorithms",
+      "theme": "academic",
+      "mode": "student-feed",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "goal": "Find a greatest common divisor with the Euclidean algorithm and identify key steps of Qin–Horner and base conversion.",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Classic algorithms",
+          "purpose": "hook",
+          "eyebrow": "High school · Algorithms",
+          "lead": "Work three classic cases by hand: gcd, polynomial evaluation, base conversion.",
+          "cue": "Route",
+          "takeaway": "Euclidean algorithm, Qin–Horner, base conversion."
+        },
+        {
+          "layout": "derivation",
+          "title": "Euclidean algorithm",
+          "purpose": "example",
+          "lead": "For positive integers a and b, replace the pair by b and the remainder.",
+          "formula": "<math display=\"block\"><mi>gcd</mi><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>=</mo><mi>gcd</mi><mo>(</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo>mod</mo><mi>b</mi><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "Start",
+              "math": "<math display=\"block\"><mn>84</mn><mo>=</mo><mn>2</mn><mo>×</mo><mn>30</mn><mo>+</mo><mn>24</mn><mo>,</mo><mn>30</mn><mo>=</mo><mn>1</mn><mo>×</mo><mn>24</mn><mo>+</mo><mn>6</mn></math>",
+              "tone": "accent"
+            },
+            {
+              "title": "Conclusion",
+              "math": "<math display=\"block\"><mn>24</mn><mo>=</mo><mn>4</mn><mo>×</mo><mn>6</mn><mo>+</mo><mn>0</mn><mo>,</mo><mi>gcd</mi><mo>(</mo><mn>84</mn><mo>,</mo><mn>30</mn><mo>)</mo><mo>=</mo><mn>6</mn></math>",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Key step",
+          "takeaway": "At remainder 0, the divisor is the gcd."
+        },
+        {
+          "layout": "concept",
+          "title": "Qin–Horner method",
+          "purpose": "explain",
+          "lead": "Rewrite the polynomial in nested form; each layer uses one multiplication and one addition.",
+          "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>(</mo><mo>(</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo><mi>x</mi><mo>−</mo><mn>5</mn></math>",
+          "cue": "Structure",
+          "takeaway": "Evaluate from the inside out."
+        },
+        {
+          "layout": "derivation",
+          "title": "Evaluate layer by layer",
+          "purpose": "example",
+          "lead": "Take x=2 and work from the innermost bracket.",
+          "blocks": [
+            {
+              "title": "First two layers",
+              "math": "<math display=\"block\"><mn>2</mn><mo>×</mo><mn>2</mn><mo>−</mo><mn>3</mn><mo>=</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>×</mo><mn>2</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>6</mn></math>",
+              "tone": "neutral"
+            },
+            {
+              "title": "Final layer",
+              "math": "<math display=\"block\"><mn>6</mn><mo>×</mo><mn>2</mn><mo>−</mo><mn>5</mn><mo>=</mo><mn>7</mn></math>",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Method cue",
+          "takeaway": "Multiply, add, then move outward."
+        },
+        {
+          "layout": "methods",
+          "title": "Base conversion",
+          "purpose": "explain",
+          "lead": "Decimal to base k: divide by k. Base k to decimal: expand powers.",
+          "blocks": [
+            {
+              "title": "Decimal to binary",
+              "text": "Divide 43 by 2: remainders 1,1,0,1,0,1; reverse to 101011.",
+              "tone": "neutral"
+            },
+            {
+              "title": "Expand and sum",
+              "math": "<math display=\"block\"><msub><mn>101011</mn><mn>2</mn></msub><mo>=</mo><mn>32</mn><mo>+</mo><mn>8</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>43</mn></math>",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Common slip",
+          "takeaway": "Reverse the remainders; keep every 0."
+        },
+        {
+          "layout": "concept",
+          "title": "Independent practice",
+          "purpose": "practice",
+          "lead": "Use the Euclidean algorithm to find gcd(1071,462).",
+          "blocks": [
+            {
+              "title": "Task",
+              "text": "Write each quotient and remainder, then give the greatest common divisor.",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "Try first",
+          "takeaway": "Work it out before the next page.",
+          "question_id": "q1"
+        },
+        {
+          "layout": "summary",
+          "title": "Practice answer",
+          "purpose": "answer",
+          "lead": "gcd(1071,462)=21; the last nonzero remainder is 21.",
+          "blocks": [
+            {
+              "title": "Division steps",
+              "math": "<math display=\"block\"><mn>1071</mn><mo>=</mo><mn>2</mn><mo>×</mo><mn>462</mn><mo>+</mo><mn>147</mn><mo>,</mo><mn>462</mn><mo>=</mo><mn>3</mn><mo>×</mo><mn>147</mn><mo>+</mo><mn>21</mn></math>",
+              "tone": "accent"
+            },
+            {
+              "title": "Continue",
+              "math": "<math display=\"block\"><mn>147</mn><mo>=</mo><mn>7</mn><mo>×</mo><mn>21</mn><mo>+</mo><mn>0</mn></math>",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Check steps",
+          "takeaway": "Answer: 21; 21 divides both 1071 and 462.",
+          "answer_to": "q1"
+        },
+        {
+          "layout": "summary",
+          "title": "Algorithm recap",
+          "purpose": "recap",
+          "lead": "Each algorithm repeats simple steps; a stopping condition ends it.",
+          "blocks": [
+            {
+              "title": "Euclidean step",
+              "text": "Stop at remainder 0; take the current divisor.",
+              "tone": "neutral"
+            },
+            {
+              "title": "Qin–Horner",
+              "text": "Start with the leading coefficient; multiply by x and add.",
+              "tone": "neutral"
+            },
+            {
+              "title": "Base conversion",
+              "text": "Reverse division remainders; add place-value terms.",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "Review",
+          "takeaway": "State the stopping condition before repeating steps."
+        }
+      ]
+    }
+  }
+}

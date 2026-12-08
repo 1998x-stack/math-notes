@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S2-C05-006",
+  "fingerprint": "a15a39b888f04db7360c3947df3be4330d4c7074a91a6b0b303eb45012e03e98",
+  "call_id": "5bcc60b8cc434fa4b62c8f4c43ab0777",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "58108182aa83b713b496be071965f070d50c2cca66f4fa60422bebf2054a9e3e",
+  "image_sha256": [],
+  "usage": {
+    "input": 51124,
+    "output": 15696,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14988,
+    "totalTokens": 66820
+  },
+  "outcome": "completed",
+  "output_sha256": "e04f932f9ee8868d48f9616f0fae1699b24305ee7cb2febd390baee8b19fefe2",
+  "completed_at": "2026-12-04T17:49:21.530826+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "English page 3 misstates the core opposite-sign rule: 'Take the sign of the larger absolute value' and 'Use the larger absolute value's sign' would always imply a positive sign because an absolute value is nonnegative. Correct to 'Take/use the sign of the number with the larger absolute value; subtract the smaller absolute value from the larger.' The Chinese lead is also ambiguous because '用它' can refer to the number rather than the larger absolute value; revise to '用较大的绝对值减去较小的绝对值.' Also make the block precise with |−7|=7>|4|=4 rather than '7 has the larger absolute value.'"
+      },
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "The opposite-sign rule omits the equal-absolute-value case. For example, 7+(−7)=0, but the rule says to take the sign of the larger absolute value; neither absolute value is larger. Add '若绝对值相等，和为0' / 'If the absolute values are equal, the sum is 0' and a worked example."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck omits the zero-addend rule a+0=a, which is part of the topic. Its sign-first method does not cover inputs such as 0+(−5). Add a summary line/example such as 0+(−5)=−5, or explicitly state that the deck is limited to nonzero addends."
+      }
+    ],
+    "evidence": [
+      "Page 1: cover and lead align with the topic; no calculation to check.",
+      "Page 2: 3+5=8 is correct; the negative same-sign rule (−a)+(−b)=−(a+b) for positive a,b is stated correctly in prose, though the displayed formula covers only the positive case.",
+      "Page 3: (−7)+4=−3 is correct because |−7|=7>|4|=4, the sign is negative, and 7−4=3. However, the English rule text is not mathematically equivalent to the Chinese, and the equal-absolute-value case 7+(−7)=0 is missing.",
+      "Page 4: (−8)+5=−3 is correct because |−8|=8>|5|=5, the sign is negative, and 8−5=3.",
+      "Page 5: 9+(−4)=? has answer 5; the practice page does not leak the answer.",
+      "Page 6: 9+(−4)=5 is correct because |9|=9>|−4|=4, the sign is positive, and 9−4=5; commutative and associative laws are correctly mentioned.",
+      "Translation check: pages 1, 2, 4, 5 and 6 are mathematically equivalent across zh-CN and en; page 3 English has a rule-level mistranslation."
+    ]
+  }
+}

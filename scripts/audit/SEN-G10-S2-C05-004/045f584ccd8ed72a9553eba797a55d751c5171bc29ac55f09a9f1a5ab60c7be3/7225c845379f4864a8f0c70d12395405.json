@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G10-S2-C05-004",
+  "fingerprint": "045f584ccd8ed72a9553eba797a55d751c5171bc29ac55f09a9f1a5ab60c7be3",
+  "call_id": "7225c845379f4864a8f0c70d12395405",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "977bf83fc20d653d6fb503b685979a7501c668504ac6512d9b3da80b1d5f0f1e",
+  "image_sha256": [],
+  "usage": {
+    "input": 53259,
+    "output": 9189,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 8681,
+    "totalTokens": 62448
+  },
+  "outcome": "completed",
+  "output_sha256": "230bff73e8ad85334e5bff6edacb08e54b745efad29606881e4d19cb20439e49",
+  "completed_at": "2026-12-07T11:11:22.882002+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The deck teaches cos(α±β), sin(α±β), and tan(α+β), and page 5 refers to a denominator condition for the tangent difference formula, but the deck never states tan(α−β)=(tan α−tan β)/(1+tan α tan β). This leaves the subtraction half of the stated tangent topic incomplete and makes page 5's difference-case condition unsupported. Add the tangent difference formula before its conditions in both languages."
+      }
+    ],
+    "evidence": [
+      "Page 2: cos(α+β)=cosαcosβ−sinαsinβ and cos(α−β)=cosαcosβ+sinαsinβ are correct; the stated opposite-sign pattern is correct.",
+      "Page 3: sin(α+β)=sinαcosβ+cosαsinβ and sin(α−β)=sinαcosβ−cosαsinβ are correct; the stated same-sign pattern is correct.",
+      "Page 4: tan(α+β)=(tanα+tanβ)/(1−tanαtanβ) is correct, but no corresponding tan(α−β) formula appears.",
+      "Page 5: Conditions tanα, tanβ defined and 1−tanαtanβ≠0, 1+tanαtanβ≠0 are correct for the sum and difference formulas, but the difference formula itself is missing.",
+      "Page 6: sin75°=sin(45°+30°)=(√2/2)(√3/2)+(√2/2)(1/2)=(√6+√2)/4, correct.",
+      "Pages 7-8: cos15°=cos(45°−30°)=(√2/2)(√3/2)+(√2/2)(1/2)=(√6+√2)/4, and cos15°=sin75°, correct.",
+      "Page 9: Recap sign rules for cosine and sine are correct; tangent recap correctly refers to checking domains and denominators, but cannot remedy the missing tangent difference formula.",
+      "Translation check: Chinese and English versions preserve the same formulas, examples, practice question, answer, and pedagogical sequence with no mathematical divergence found."
+    ]
+  }
+}

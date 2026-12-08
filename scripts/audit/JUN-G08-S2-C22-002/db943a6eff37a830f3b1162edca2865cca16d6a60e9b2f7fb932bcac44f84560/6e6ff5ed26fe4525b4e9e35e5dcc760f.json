@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G08-S2-C22-002",
+  "fingerprint": "db943a6eff37a830f3b1162edca2865cca16d6a60e9b2f7fb932bcac44f84560",
+  "call_id": "6e6ff5ed26fe4525b4e9e35e5dcc760f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "03cf2118457cf414cdfaf6a270097e5ec13f4d0aec930222a16b15431f1fd4af",
+  "image_sha256": [],
+  "usage": {
+    "input": 51350,
+    "output": 22508,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21813,
+    "totalTokens": 73858
+  },
+  "outcome": "completed",
+  "output_sha256": "10cfb95c2d6a1b128b8c2f542ea0d28dd911b623bd953683d51d3727096cf460",
+  "completed_at": "2026-12-07T02:59:26.519501+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "Both languages omit the necessary condition that ABCD is a parallelogram in the worked example. The zh lead says only 'ABCD 的对角线交于 O…' and the en lead says only 'ABCD has diagonals meeting at O…'; without the parallelogram condition, OC=OA and OD=OB do not follow. Add '在平行四边形 ABCD 中' / 'In parallelogram ABCD' to the problem statement."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover is not equivalent to the Chinese. The zh title is '平行四边形的性质' but the en cover title is only 'Parallelogram', dropping the properties focus. The zh takeaway '先确认平行四边形，再选对应性质' is reduced to 'Confirm the shape.', omitting the second instructional step. Use 'Properties of Parallelograms' and a two-step takeaway such as 'Confirm it is a parallelogram, then choose the corresponding property.'"
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Neither deck includes a parallelogram diagram. For a middle-school geometry lesson, add an accurate labeled diagram (ABCD, diagonals AC and BD meeting at O, parallel/equal marks and angle arcs) on a concept or example card so learners can map the formulas to opposite sides, opposite/adjacent angles and diagonal bisection."
+      }
+    ],
+    "evidence": [
+      "Page 6: assuming the intended condition that ABCD is a parallelogram, O is the midpoint of AC and BD. OA=3 ⇒ OC=3 and AC=6; OB=2.5 ⇒ OD=2.5 and BD=5. These numeric answers are correct only under that intended condition, which is currently missing from the problem statement.",
+      "Page 7: the practice problem explicitly says '在平行四边形 ABCD 中' / 'In parallelogram ABCD'. Re-solving gives OA=4 ⇒ AC=8 and OB=3 ⇒ BD=6, matching page 8. The practice page does not leak the numeric answer.",
+      "Pages 2–5: the stated properties are mathematically correct for a parallelogram — opposite sides are parallel and equal, opposite angles are equal, adjacent interior angles are supplementary, and diagonals bisect each other. No figure is present, so no diagram geometry could be checked.",
+      "Page 8: the feedback correctly derives OC=OA=4 cm, OD=OB=3 cm, AC=8 cm and BD=6 cm from diagonal bisection. It gives the reason but does not include a typical-error/repair note; the main accuracy defect remains the missing condition on page 6.",
+      "Translation comparison: pages 2–8 are sentence-by-sentence mathematically equivalent. The substantive translation-equivalence defect is on page 1, where the English cover title and takeaway weaken the Chinese lesson focus and instructional strategy."
+    ]
+  }
+}

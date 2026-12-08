@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-024",
+  "fingerprint": "c8ca6a6ed4ca3fd11b420b86057bd3dcb5e1fad3a48a8a602f02768a6f9d737d",
+  "call_id": "98cc19ed363f42778e82abc3cadd4e02",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "bfc8d92a0a0653d555e159541e298bbf9522a6fda635404ae967b846e41e1b7a",
+  "image_sha256": [],
+  "usage": {
+    "input": 50747,
+    "output": 16910,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16434,
+    "totalTokens": 67657
+  },
+  "outcome": "completed",
+  "output_sha256": "b349c32910a77a865632ce11c806bc04d9154f677fcaa827021f0357c99cb450",
+  "completed_at": "2026-12-07T08:41:31.822721+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English counterexample says 'An isosceles trapezoid has equal diagonals but is not a rectangle.' Under the inclusive definition of trapezoid, a rectangle is an isosceles trapezoid, so this generic statement is false. Change to 'A non-rectangular isosceles trapezoid has equal diagonals but is not a rectangle.'"
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover goal 'Write and test it.' is not equivalent to Chinese '会写逆命题，会用反例否定。'; it omits the explicit targets 'write the converse' and 'use a counterexample to disprove'. Use e.g. 'Write a converse and disprove a false one with a counterexample.'"
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cue 'Check' is too generic for Chinese '先看结构' ('look at the logical structure first'); it loses the strategy prompt to identify P and Q before swapping/negating. Use 'Check the structure first' or 'Spot the structure'."
+      }
+    ],
+    "evidence": [
+      "Page 2: P⇒Q and ¬Q⇒¬P are correctly identified as logically equivalent; Q⇒P is correctly the converse and is not equivalent in general.",
+      "Page 3: A non-square rhombus has four equal sides and is not a square, so it validly refutes the converse Q⇒P of 'square ⇒ four equal sides'.",
+      "Page 4-5: A rectangle has equal diagonals; the converse 'equal diagonals ⇒ rectangle' is false. A non-rectangular isosceles trapezoid has equal diagonals and is not a rectangle, so it is a valid counterexample when the definition excludes rectangles.",
+      "Page 5 English wording 'An isosceles trapezoid ... is not a rectangle' is ambiguous under inclusive trapezoid definitions; the Chinese '等腰梯形' is normally exclusive in this curriculum.",
+      "Page 1 English goal and cue are less specific than the Chinese source and lose the explicit 'write the converse' and 'look at the structure' prompts."
+    ]
+  }
+}

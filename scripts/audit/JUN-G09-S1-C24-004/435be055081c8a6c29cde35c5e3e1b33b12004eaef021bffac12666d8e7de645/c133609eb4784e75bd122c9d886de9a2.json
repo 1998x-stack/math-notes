@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G09-S1-C24-004",
+  "fingerprint": "435be055081c8a6c29cde35c5e3e1b33b12004eaef021bffac12666d8e7de645",
+  "call_id": "c133609eb4784e75bd122c9d886de9a2",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3c37d4788ed5cfc466361d5298597c6bae621ea64c3c90bd8c4351790e01ca69",
+  "image_sha256": [],
+  "usage": {
+    "input": 52237,
+    "output": 22246,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21840,
+    "totalTokens": 74483
+  },
+  "outcome": "completed",
+  "output_sha256": "b41bfa0add99c77fb7e834b45b867f5331bcca5884217e1aeda701c3da7ac780",
+  "completed_at": "2026-12-07T04:34:24.767231+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English methods card is not equivalent to the Chinese/standard criteria: AA says 'Two corresponding angles are equal' (can be read as one angle pair) and SSS says 'Three side pairs proportional' (omits corresponding). Change to 'Two pairs of corresponding angles are equal' and 'Three pairs of corresponding sides are proportional'."
+      }
+    ],
+    "evidence": [
+      "Page 2: Chinese AA/SAS/SSS match standard similarity criteria; English AA and SSS wording needs the precision fix above.",
+      "Page 3: Given ∠A=∠D and ∠B=∠E, angle sum gives ∠C=∠F, so AA applies; conclusion △ABC∽△DEF has correspondence A↔D, B↔E, C↔F.",
+      "Pages 4-5: Given AB/DE=AC/DF with ∠A=∠D, the equal angles are included between the two proportional side pairs; SAS is correct, and SSS is inapplicable because only two side pairs are given.",
+      "Pages 6-8: With ∠C=∠F=90°, AB and DE are hypotenuses and AC/DF is a corresponding leg ratio; AB/DE=AC/DF implies AC/AB=DF/DE, hence cos A=cos D and A=D, so AA gives △ABC∽△DEF. The same condition on page 7 correctly selects HL, which requires right triangles.",
+      "Question/answer links q1→page 5 and q2→page 8 are immediate and correct; practice pages do not leak the selected criterion.",
+      "Chinese and English share the same page order, conditions, conclusions, and answer pairings; no figures are used, avoiding diagram-label mismatches."
+    ]
+  }
+}

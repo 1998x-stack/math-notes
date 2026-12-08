@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G10-S1-C02-004",
+  "fingerprint": "0bab9f5c1913affefa6dd81ef8ab8d4bd035c5d3472ef25c7e65caf4bb72b366",
+  "call_id": "4be5b575b2b348e3b13b3f0cb7497cb3",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "528897559a0cc6c2ab1ba97acdd07064d7603b8c9afdb64e9f17d961d923ebd6",
+  "image_sha256": [],
+  "usage": {
+    "input": 52008,
+    "output": 32549,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 31711,
+    "totalTokens": 84557
+  },
+  "outcome": "completed",
+  "output_sha256": "c933413a4ce84723f9871053ef3044c55cfd635c65c748637f833285b9e9d8db",
+  "completed_at": "2026-12-07T10:05:49.053378+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level notation is inconsistent: the goal defines |x−a|<b with b>0, so a is the centre, but the cover and card 2 use a>0 as the right-hand bound in |x|<a. The same symbol has two meanings and can make students think the centre must be positive. Use b>0 for the bound in the cover/card 2 and reserve a for the centre, or rewrite the goal in the |x|<a notation."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "Card 7 uses a,b as arbitrary real numbers in the triangle inequality after card 2 used a as a positive bound. This is a third meaning of a and conflicts with the earlier condition a>0. Rename the triangle-inequality variables (e.g. u,v) or explicitly state they are new arbitrary real variables."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "Card 7 is marked purpose=recap and layout=summary but introduces the triangle inequality, which is not developed earlier in the deck. The summary contract permits only already explained content. If this is intended as recall of prior knowledge, state that assumption; otherwise change to concept/explain and add a brief explanation, or remove it if outside the stated solving goal."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English card 6 takeaway 'Distance from −1 greater than 2 puts solutions on both sides' is an elliptical and less precise rendering of '到 −1 的距离大于 2，解在两侧'. Rewrite as 'The distance from x to −1 is greater than 2, so the solutions lie on both sides.'"
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English card 7 'Right equality: a and b have the same sign...' is an unclear translation of '右边取等'. It can be misread as 'correct equality'. Rewrite as 'Equality in the upper bound |a+b|≤|a|+|b| holds iff a and b have the same sign, or at least one is 0.'"
+      }
+    ],
+    "evidence": [
+      "Card 2: |x|<a with a>0 gives (−a,a); a=0 and a<0 give the empty set. The inequality statement is mathematically correct; the defect is the symbol a's role.",
+      "Card 3: |x|<2 gives −2<x<2; figure_spec interval lo=-2, hi=2, left_closed=false, right_closed=false matches the open endpoints in both languages.",
+      "Card 4: |x−2|<1 -> −1<x−2<1 -> 1<x<3; 1 and 3 are excluded. The zh-CN and en formulas are identical.",
+      "Cards 5–6: |x+1|>2 -> x+1<−2 or x+1>2 -> x<−3 or x>1; −3 and 1 are excluded. question_id abs-practice-1 matches answer_to in both languages.",
+      "Card 7: |a+b|≤|a|+|b| and ||a|−|b||≤|a+b| are valid. For the upper bound, equality holds iff ab≥0, i.e. same sign or at least one zero; the stated condition is correct.",
+      "Translation alignment: card count, layouts, purposes, figure_spec, question_id/answer_to and symbolic MathML are aligned across zh-CN/en. The English defects are in card 6 takeaway and card 7 'Right equality'.",
+      "Source scope: no exam-board, real-exam or engagement claims are made; examples are consistent with the curriculum-directory topic description. No fabricated provenance found."
+    ]
+  }
+}

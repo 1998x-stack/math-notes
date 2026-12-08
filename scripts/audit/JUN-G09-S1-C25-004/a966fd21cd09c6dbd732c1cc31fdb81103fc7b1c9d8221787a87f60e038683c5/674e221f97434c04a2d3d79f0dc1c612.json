@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G09-S1-C25-004",
+  "fingerprint": "a966fd21cd09c6dbd732c1cc31fdb81103fc7b1c9d8221787a87f60e038683c5",
+  "call_id": "674e221f97434c04a2d3d79f0dc1c612",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d009c5a4e12b89e9adc5c7ec2fcb62b843cfc839046829a790b880a6d1614659",
+  "image_sha256": [],
+  "usage": {
+    "input": 52523,
+    "output": 21725,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20987,
+    "totalTokens": 74248
+  },
+  "outcome": "completed",
+  "output_sha256": "eb558c981cc745ee2eee9528b3abd2ec7b22870a2b88ee4a403a3b691c90a12e",
+  "completed_at": "2026-12-07T05:04:39.642284+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Both covers' takeaway says 'two elements, including at least one side' without 'besides the right angle'. Read literally, knowing ∠C=90° plus one side is two elements including a side but is insufficient. Add 'besides the right angle' (除直角外) or state 'two sides or one side and one acute angle' in both languages."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The independent practice uses ∠A=45°, b=7. This is isosceles: a=b and sin45°=cos45°, so a student who swaps opposite/adjacent sides still gets a=7, c=7√2. It does not assess the stated goal of selecting the correct ratio. Replace with a non-isosceles acute angle, e.g. ∠A=30°, c=10, find a and b (a=5, b=5√3), and update the answer page."
+      },
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "The answer page gives the result and a correct reason but no typical error/correction, which the student-feed feedback requirement expects. Add a concrete common error and fix, e.g. inverting cosine to get c=7·(√2/2)=7√2/2 instead of c=7/cos45°=7√2 (or the corresponding error for the revised practice)."
+      }
+    ],
+    "evidence": [
+      "Page 1: lead correctly lists 'two sides' or 'one side and one angle'; the takeaway omits that these are in addition to the known right angle.",
+      "Page 2: with ∠C=90°, c is the hypotenuse opposite C; a and b are legs opposite A and B; a²+b²=c² and A+B=90° are correct.",
+      "Page 3: sin A=a/c, cos A=b/c, tan A=a/b are correct for acute A under this labeling.",
+      "Page 4: ∠A=30°, c=8 gives ∠B=60° and a=8 sin30°=4; both languages agree.",
+      "Page 5: b=4, c=8 gives cos A=4/8=1/2, so A=60°, B=30°; then a=√(64−16)=4√3 on page 6.",
+      "Page 7: original practice is mathematically correct (a=7, c=7√2), but the 45° symmetry masks opposite/adjacent errors.",
+      "Page 8: original answer's tan45°=a/7=1 and cos45°=7/c=√2/2 give a=7, c=7√2 correctly; it lacks a named common error and remedy.",
+      "Translation check: card order, formulas, answers, and prompts are equivalent; English text contains no unintended Chinese prose; minor cue shortening ('先看目标'→'Goal') is not mathematically or pedagogically substantive."
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S1-C10-002",
+  "fingerprint": "0554ff222a833c5a6a41f7149741eac92efad4c61d7ef6cb3ccc81bb3386f73f",
+  "call_id": "5c8ab0a8499e419fb335c628e54a8a96",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "5473e5c68925deafe21530be0a0164a9ffcfebfc2b72d2360a17da06f2c6fc1f",
+  "image_sha256": [],
+  "usage": {
+    "input": 51161,
+    "output": 15110,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14482,
+    "totalTokens": 66271
+  },
+  "outcome": "completed",
+  "output_sha256": "d4f280a51e735ff2aac5f7728af40792531ea963bca1e07fa8941b9aab42d712",
+  "completed_at": "2026-12-04T18:37:44.498743+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English terminology is inconsistent: page 1 eyebrow uses 'Fractions' and page 3 title uses 'fraction' for Chinese '分式', while the deck title/series correctly use 'rational expressions'. Use 'rational expressions' consistently, e.g. 'Middle school · Rational expressions' and 'Example: simplify a rational expression'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead and takeaway omit the division half of Chinese '同乘或同除'. 'Same nonzero factor on top and bottom: value unchanged' can be read as multiplication/cancellation only. Correction: 'Multiply or divide numerator and denominator by the same nonzero expression; the value is unchanged. Key: the expression being multiplied or divided must be nonzero.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English summary lead and takeaway weaken the Chinese statement: 'Same nonzero factor: value unchanged' omits '同乘或同除', and 'The factor must be nonzero' omits '只...值才不变'. Correction: 'Multiply or divide both numerator and denominator by the same nonzero expression; only then is the value unchanged. The expression used must be nonzero.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: A/B=(A·C)/(B·C) holds pointwise only when B≠0 and C≠0; the deck states both substitution values must be nonzero.",
+      "Page 3: 6x^2/(9xy)=2x/(3y) under x≠0,y≠0. Original denominator 9xy≠0 and divisor 3x≠0 both require x≠0; the result also requires y≠0.",
+      "Pages 4-5: 4a^2b/(6ab^2)=2a/(3b) under a≠0,b≠0. Dividing by 2ab requires a≠0 and b≠0; answer_to practice-1 matches question_id practice-1 and the answer is on the following card.",
+      "Page 6 Chinese lead/takeaway correctly state '同乘或同除' and '只对非零整式乘除，值才不变'; the English equivalents drop 'divide' and 'only'.",
+      "No figures or diagram geometry are present; no exam provenance is claimed; source scope is grade 7 first-semester rational expressions.",
+      "All examples and exercises were independently re-solved in both languages; no P0 mathematical/domain/answer-leak defect was found."
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S2-C14-008",
+  "fingerprint": "3e3a00369477664b39596019b182f152fb7def327e60135c2beb79a7b2d80901",
+  "call_id": "a2957378735d48dd92c4d564519e33c3",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "bc9b05d6f72964b74e5324e4f491dbcc85a4c0ef683f639f19c1b050515b0527",
+  "image_sha256": [],
+  "usage": {
+    "input": 51648,
+    "output": 21596,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20806,
+    "totalTokens": 73244
+  },
+  "outcome": "completed",
+  "output_sha256": "b628c7f4be5378377165528e0f435f01c1ad7f4bde4bd2203d5bb57f928ccec8",
+  "completed_at": "2026-12-04T19:11:59.907813+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P0",
+        "message": "The practice has two valid congruence tests. From ∠A=∠D and ∠B=∠E, the angle sum gives ∠C=∠F; then ∠B=∠E, BC=EF, ∠C=∠F is ASA with BC as the included side of ∠B and ∠C. Thus B (ASA) is valid after deriving the third angle, not only C (AAS). Rephrase to ask which test applies directly to the two given angles and the given side, or explicitly accept and explain both routes instead of marking ASA impossible."
+      },
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "The answer explanation 'BC is not between ∠A and ∠B; do not use ASA' is false as a blanket claim. The same angle-sum step makes BC the included side for ∠B and ∠C, so ASA is a valid proof route. Correct the explanation or change the exercise so only one criterion is valid."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "In English, the AAA block says 'same shape, different size.' AAA triangles may be congruent (scale factor 1); the Chinese '大小可变' means size may vary. Change to 'size may differ' or 'not necessarily the same size'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The ASA worked example's central formula shows only ∠A=∠D and ∠B=∠E, omitting the included-side equality AB=DE required for ASA. Include AB=DE in the displayed formula or make the side equality part of the central hypothesis."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The practice repeats the exact AAS condition already stated and explained on page 3 (same ∠A=∠D, ∠B=∠E, BC=EF). It does not provide independent transfer; change at least one condition or ask for a new justification so learners apply the criterion rather than recall the previous card."
+      }
+    ],
+    "evidence": [
+      "Page 2: ∠A=∠D, AB=DE, ∠B=∠E; AB is the side included between ∠A and ∠B, so ASA correctly gives △ABC≅△DEF.",
+      "Page 3: AAS condition ∠A=∠D, ∠B=∠E, BC=EF is valid because BC is opposite ∠A and EF is opposite ∠D; the conclusion △ABC≅△DEF is correct.",
+      "Pages 5-6: In triangles ABC and DEF, ∠A=∠D and ∠B=∠E imply ∠C=∠F. Then ∠B=∠E, BC=EF, ∠C=∠F is ASA with included side BC, so the answer key's claim that ASA cannot be used is mathematically false.",
+      "Page 3 English: AAA gives similarity with positive scale factor k; k may equal 1, so 'different size' is not universally true.",
+      "Page 4: AB=DE=4 cm is present in the prose block, but the main formula omits AB=DE, so the displayed equation alone does not express the ASA hypothesis.",
+      "Page 5: The practice formula is identical to the AAS formula on page 3, so it is recall rather than independent transfer."
+    ]
+  }
+}

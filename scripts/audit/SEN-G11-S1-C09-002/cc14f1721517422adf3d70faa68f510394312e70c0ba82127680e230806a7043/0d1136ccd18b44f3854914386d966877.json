@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G11-S1-C09-002",
+  "fingerprint": "cc14f1721517422adf3d70faa68f510394312e70c0ba82127680e230806a7043",
+  "call_id": "0d1136ccd18b44f3854914386d966877",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "7e2a68ef1da9961d7c93baa4ad175a351083cb99f1909142da8080f57a6111b0",
+  "image_sha256": [],
+  "repair_round": 7,
+  "usage": {
+    "input": 54976,
+    "output": 7939,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 4553,
+    "totalTokens": 62915
+  },
+  "outcome": "completed",
+  "output_sha256": "bcbda2c5b3978ca54d4d9dd64e80719ded0ae87454ddb5cc9581cc2f9291cdec",
+  "completed_at": "2026-12-07T12:39:18.130928+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "矩阵的运算",
+      "series": "高中数学 · 矩阵和行列式初步",
+      "goal": "给定两个矩阵，能判断运算是否可行，并正确完成加法、数乘和乘法。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "mode": "student-feed",
+      "theme": "academic",
+      "source": "https://github.com/1998x-stack/manim_math/blob/313f1c0b2265640651795ec4ea65b91886c6ffb3/files/grade11.json",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "矩阵的运算",
+          "eyebrow": "高中 · 矩阵运算",
+          "lead": "掌握同型相加、数乘与按行乘列，并避开 AB≠BA 的陷阱。",
+          "cue": "先看规则",
+          "takeaway": "同型才能逐项相加；乘法看行列。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "同型相加，逐项数乘",
+          "lead": "A+B 只对同型矩阵有定义；kA 把每个元素乘以 k。",
+          "formula": "<math display=\"block\"><mi>A</mi><mo>+</mo><mi>B</mi><mo>=</mo><mrow><mo>(</mo><msub><mi>a</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>b</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "同型条件",
+              "text": "行数、列数必须分别相同。"
+            },
+            {
+              "title": "数乘",
+              "text": "每个元素都乘 k，形状不变。"
+            }
+          ],
+          "cue": "记条件",
+          "takeaway": "同型矩阵才能相加；数乘不改变形状。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "乘法：行乘列",
+          "lead": "A 的列数必须等于 B 的行数；结果形状是 m×n。",
+          "formula": "<math display=\"block\"><msub><mrow><mo>(</mo><mi>A</mi><mi>B</mi><mo>)</mo></mrow><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>s</mi></munderover><msub><mi>a</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><msub><mi>b</mi><mrow><mi>k</mi><mi>j</mi></mrow></msub></math>",
+          "blocks": [
+            {
+              "title": "乘法条件",
+              "text": "A 为 m×s，B 为 s×n，则 AB 为 m×n。"
+            },
+            {
+              "title": "算法",
+              "text": "第 i 行与第 j 列对应元素相乘再相加。"
+            }
+          ],
+          "cue": "先查形状",
+          "takeaway": "内维相同才能乘；结果取外维。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "例：计算 AB",
+          "lead": "取 A=(1 2; 3 4)，B=(0 1; 2 3)，先算 AB。",
+          "formula": "<math display=\"block\"><mi>A</mi><mi>B</mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>4</mn></mtd><mtd><mn>7</mn></mtd></mtr><mtr><mtd><mn>8</mn></mtd><mtd><mn>15</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "第1行×第1列",
+              "text": "1·0+2·2=4。"
+            },
+            {
+              "title": "第1行×第2列",
+              "text": "1·1+2·3=7。"
+            }
+          ],
+          "cue": "看行列",
+          "takeaway": "第 i 行乘第 j 列，再相加。"
+        },
+        {
+          "layout": "comparison",
+          "purpose": "explain",
+          "title": "交换顺序：AB 与 BA",
+          "lead": "同一个 A、B，交换顺序后结果不同。",
+          "blocks": [
+            {
+              "title": "AB",
+              "math": "<math><mrow><mo>(</mo><mtable><mtr><mtd><mn>4</mn></mtd><mtd><mn>7</mn></mtd></mtr><mtr><mtd><mn>8</mn></mtd><mtd><mn>15</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>",
+              "tone": "accent",
+              "role": "neutral"
+            },
+            {
+              "title": "BA",
+              "math": "<math><mrow><mo>(</mo><mtable><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>11</mn></mtd><mtd><mn>16</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>",
+              "tone": "secondary",
+              "role": "neutral"
+            }
+          ],
+          "cue": "比较顺序",
+          "takeaway": "同一个 A、B 一般有 AB≠BA。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "练习：计算 AB",
+          "lead": "先核对形状，再计算 AB。已知：",
+          "formula": "<math display=\"block\"><mi>A</mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>3</mn></mtd></mtr></mtable><mo>)</mo></mrow><mo>,</mo><mi>B</mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "任务",
+              "text": "写出 2×2 的结果矩阵。"
+            }
+          ],
+          "cue": "独立试做",
+          "takeaway": "A 的列数等于 B 的行数，乘法可行。",
+          "question_id": "matrix-practice-1"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "answer",
+          "title": "答案：AB 的计算",
+          "lead": "A 的列数 2 等于 B 的行数 2，所以 AB 是 2×2。",
+          "formula": "<math display=\"block\"><mi>A</mi><mi>B</mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mn>9</mn></mtd></mtr><mtr><mtd><mn>6</mn></mtd><mtd><mo>−</mo><mn>3</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "关键项",
+              "text": "2·1+(−1)·2=0；0·4+3·(−1)=−3。"
+            },
+            {
+              "title": "顺序",
+              "text": "BA 不同，所以一般 AB≠BA。"
+            }
+          ],
+          "cue": "对答案",
+          "takeaway": "结果矩阵为 2×2；乘法顺序影响结果。",
+          "answer_to": "matrix-practice-1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Matrix operations",
+      "series": "High school · Matrices and determinants",
+      "goal": "Given two matrices, decide if an operation is defined and compute addition, scaling or multiplication correctly.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "mode": "student-feed",
+      "theme": "academic",
+      "source": "https://github.com/1998x-stack/manim_math/blob/313f1c0b2265640651795ec4ea65b91886c6ffb3/files/grade11.json",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "Matrix operations",
+          "eyebrow": "Upper secondary · Matrix operations",
+          "lead": "Learn same-shape addition, scaling and row-by-column products; avoid AB≠BA.",
+          "cue": "See rules",
+          "takeaway": "Add only same shapes; multiply by rows and columns."
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "Add same shapes, scale entries",
+          "lead": "A+B is defined only for matrices of the same shape; kA multiplies every entry by k.",
+          "formula": "<math display=\"block\"><mi>A</mi><mo>+</mo><mi>B</mi><mo>=</mo><mrow><mo>(</mo><msub><mi>a</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>b</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "Same shape",
+              "text": "Rows and columns must both match."
+            },
+            {
+              "title": "Scaling",
+              "text": "Multiply every entry by k; shape unchanged."
+            }
+          ],
+          "cue": "Remember",
+          "takeaway": "Only same-shape matrices add; scaling keeps shape."
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "Row-by-column",
+          "lead": "Inner dimensions must match; AB is m×n.",
+          "formula": "<math display=\"block\"><msub><mrow><mo>(</mo><mi>A</mi><mi>B</mi><mo>)</mo></mrow><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>s</mi></munderover><msub><mi>a</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><msub><mi>b</mi><mrow><mi>k</mi><mi>j</mi></mrow></msub></math>",
+          "blocks": [
+            {
+              "title": "Shape",
+              "text": "A: m×s, B: s×n, AB: m×n."
+            },
+            {
+              "title": "Method",
+              "text": "Row i by column j; add."
+            }
+          ],
+          "cue": "Check shapes",
+          "takeaway": "Inner dimensions must match; the result uses outer dimensions."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "Example: compute AB",
+          "lead": "Take A=(1 2; 3 4), B=(0 1; 2 3) and compute AB first.",
+          "formula": "<math display=\"block\"><mi>A</mi><mi>B</mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>4</mn></mtd><mtd><mn>7</mn></mtd></mtr><mtr><mtd><mn>8</mn></mtd><mtd><mn>15</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "Row 1 × column 1",
+              "text": "1·0+2·2=4."
+            },
+            {
+              "title": "Row 1 × column 2",
+              "text": "1·1+2·3=7."
+            }
+          ],
+          "cue": "Rows and columns",
+          "takeaway": "Multiply row i by column j, then add."
+        },
+        {
+          "layout": "comparison",
+          "purpose": "explain",
+          "title": "Swap order: AB versus BA",
+          "lead": "With the same A and B, swapping the order changes the result.",
+          "blocks": [
+            {
+              "title": "AB",
+              "math": "<math><mrow><mo>(</mo><mtable><mtr><mtd><mn>4</mn></mtd><mtd><mn>7</mn></mtd></mtr><mtr><mtd><mn>8</mn></mtd><mtd><mn>15</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>",
+              "tone": "accent",
+              "role": "neutral"
+            },
+            {
+              "title": "BA",
+              "math": "<math><mrow><mo>(</mo><mtable><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>11</mn></mtd><mtd><mn>16</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>",
+              "tone": "secondary",
+              "role": "neutral"
+            }
+          ],
+          "cue": "Compare order",
+          "takeaway": "For the same A and B, generally AB≠BA."
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "Practice: AB",
+          "lead": "Check shapes, then compute AB. Given:",
+          "formula": "<math display=\"block\"><mi>A</mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>3</mn></mtd></mtr></mtable><mo>)</mo></mrow><mo>,</mo><mi>B</mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "Task",
+              "text": "Write the 2×2 result matrix."
+            }
+          ],
+          "cue": "Try it",
+          "takeaway": "A's column count equals B's row count, so the product is defined.",
+          "question_id": "matrix-practice-1"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "answer",
+          "title": "Answer: AB",
+          "lead": "A: 2 columns, B: 2 rows; AB: 2×2.",
+          "formula": "<math display=\"block\"><mi>A</mi><mi>B</mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mn>9</mn></mtd></mtr><mtr><mtd><mn>6</mn></mtd><mtd><mo>−</mo><mn>3</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "Entries",
+              "text": "2·1+(−1)·2=0; 0·4+3·(−1)=−3."
+            },
+            {
+              "title": "Order",
+              "text": "BA differs; AB≠BA generally."
+            }
+          ],
+          "cue": "Check answer",
+          "takeaway": "The result is 2×2; the order of multiplication matters.",
+          "answer_to": "matrix-practice-1"
+        }
+      ]
+    }
+  }
+}

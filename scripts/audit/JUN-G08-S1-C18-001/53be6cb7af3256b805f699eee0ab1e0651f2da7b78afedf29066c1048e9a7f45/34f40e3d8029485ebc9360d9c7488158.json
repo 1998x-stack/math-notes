@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G08-S1-C18-001",
+  "fingerprint": "53be6cb7af3256b805f699eee0ab1e0651f2da7b78afedf29066c1048e9a7f45",
+  "call_id": "34f40e3d8029485ebc9360d9c7488158",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "ad0bd08b1909fb1f7be60d9cff861bd8ea59b36d471939541cab32091c32d18a",
+  "image_sha256": [],
+  "usage": {
+    "input": 50637,
+    "output": 8630,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 7907,
+    "totalTokens": 59267
+  },
+  "outcome": "completed",
+  "output_sha256": "b28825d2e93d7704597e1b5ee38ff05daef37b70fe50c297f51b65fb4770f0c4",
+  "completed_at": "2026-12-04T19:28:04.498064+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The recurring wording “唯一对应”/“unique match” can be read as one-to-one correspondence. A function only requires exactly one output for each input; different inputs may share the same output. Replace the slogan with “每个输入对应唯一输出”/“each input has exactly one output” and add an explicit clarification, e.g. f(1)=f(2)=0 is still a function."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The example says only “x 可取 1、2、3、4”/“at x values 1, 2, 3, 4” and then concludes that y is a function from four checked inputs. This is sufficient only if the domain is exactly {1,2,3,4}; otherwise the finite table does not establish uniqueness for every allowed x. State the domain explicitly, or justify from the formula that 2x+1 is uniquely determined for every x in the intended domain."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The practice y=3x−1 is checked only at x=0,1,2, but the task asks whether y is a function of x without fixing the domain. State the domain {0,1,2} or rewrite the task to justify the general formula criterion; the finite sample alone does not support the general conclusion."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The feedback repeats the finite-sample justification “x=0,1,2 → ...; each x has one y, so y is a function” without an explicit domain condition. Add the domain or justify uniqueness for every allowed x."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Both the worked example and the independent practice use formulas that are functions by construction; neither gives a non-example or a table/graph with one x paired with two y-values. The stated goal of judging a given correspondence is therefore not actually assessed. Add one contrast item, such as a table with x=1 paired to y=1 and y=2, asking whether it is a function."
+      }
+    ],
+    "evidence": [
+      "Page 2: the definition and y=f(x) notation are mathematically standard; the three representation methods match the topic source. No figures are present, so no figure geometry needed validation.",
+      "Page 3: for y=2x+1, f(1)=3, f(2)=5, f(3)=7, f(4)=9; all listed table values are correct in both languages.",
+      "Page 4 and page 5: for y=3x−1, f(0)=−1, f(1)=2, f(2)=5; all substitute-and-evaluate results are correct in both languages.",
+      "Translation check: pages 5 and 6 are mathematically equivalent across languages; page 3 is not fully equivalent because Chinese “x 可取” suggests an allowed domain, while English “at x values” presents only evaluation points.",
+      "Source scope: no exam provenance is claimed; the deck’s definition and representation methods are consistent with the supplied grade-8 topic description. The source is marked unreviewed, so this is an independent content review, not external certification."
+    ]
+  }
+}

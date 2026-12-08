@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S2-C14-001",
+  "fingerprint": "5b15f23d959174989ad7e38d9d8a7502e50c99ad7d6190c4631ce11030b7c93d",
+  "call_id": "7a205b848ab245b2b9f823fffc94b293",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "8a75633c3d6e098151408c71fc2ae64cc13b1fed6b074546ff0ebc5781ccf758",
+  "image_sha256": [],
+  "usage": {
+    "input": 50954,
+    "output": 9808,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9376,
+    "totalTokens": 60762
+  },
+  "outcome": "completed",
+  "output_sha256": "f9245b490dee5840e2f145b0247abd7fb8e8372477598f1e531e69d4995798b6",
+  "completed_at": "2026-12-04T19:04:13.430399+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Both language decks have an ambiguous/internally inconsistent side-classification statement: “exactly two sides equal” excludes equilateral, but the same line says “equilateral is a special isosceles triangle.” If isosceles means at least two equal sides, “exactly two” is too narrow; if the three side cases are meant to be exclusive, the parenthetical is false. Correct by explicitly defining isosceles as “at least two equal sides, including equilateral” and listing equilateral as the special case, or use “only two equal sides” and remove the special-isosceles claim. Also explicitly name scalene/isosceles/equilateral for the three cases."
+      }
+    ],
+    "evidence": [
+      "Page 2: scene points A(0,4), B(-3,0), C(4,0) are non-collinear; segments AB, BC, CA and angle objects [B,A,C], [A,B,C], [A,C,B] match the three vertices. Figure is mathematically consistent in both languages.",
+      "Page 4: 50°+60°+70°=180°; the largest angle is 70°<90°, so △ABC is acute. The Chinese and English example and conclusion match.",
+      "Pages 5–6: In △DEF, ∠D=90° and DE=DF. This gives a right isosceles triangle; EF=√(DE²+DF²)=DE√2>DE, so it is not equilateral. The answer “right” and “isosceles” is correct in both languages.",
+      "Pages 1–6: Chinese and English mathematical prose, labels, question_id/answer_to pairing and answer content correspond sentence by sentence; no translation-specific mathematical mismatch found.",
+      "Page 3: The shared side-classification ambiguity is mirrored in both languages and should be corrected in both decks."
+    ]
+  }
+}

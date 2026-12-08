@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S2-C13-002",
+  "fingerprint": "7a1db7190171ff537a8daa19351b02cc120841287cc719b8ff9600f44459f6f7",
+  "call_id": "a75f9d2918b34b4e94690d0fd42c4854",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "06f10975e37cfe0fc5041f9a1e6390003144d04cc5c1340e0840d03df8e8cad7",
+  "image_sha256": [],
+  "usage": {
+    "input": 50180,
+    "output": 19557,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18799,
+    "totalTokens": 69737
+  },
+  "outcome": "completed",
+  "output_sha256": "0a68174c12b483caf2de46cf624e05493f4c2465d5d79fc9704fb1845ce83d3c",
+  "completed_at": "2026-12-04T18:57:20.324990+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level: the Chinese cover promises “垂线段最短”, but the deck never states or justifies the general shortest-segment theorem; Card 2 only defines distance and Card 3 compares one point. The English cover also drops the “shortest” promise, so the decks are not equivalent. Add the theorem “among all segments from a point to a line, the perpendicular segment is shortest” with a justification and align both covers, or remove the promise from both."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English Card 2 omits necessary qualifiers present in Chinese: “同一平面内” and “点到直线的距离”. “Through a point, exactly one perpendicular to a line exists” is not true without the plane restriction when the point lies on the line (in 3D there are infinitely many perpendicular lines through that point), and “Distance is the perpendicular segment length” does not say from a point to a line. Restore: “In the same plane, through a point there is exactly one line perpendicular to a given line” and “The distance from a point to a line is the length of the perpendicular segment from that point to the line.”"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example’s comparison Q=(0,0) gives PQ=5>4, then says “so the distance is 4.” One longer joining segment does not establish that PH is the shortest segment; the conclusion should follow from PH⊥l and the definition/theorem that the perpendicular segment is shortest. If comparison is kept, compare a general Q=(t,0): PQ=√((t−3)²+16)≥4, equality at t=3, or relabel the block as an illustration rather than proof."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "For a grade-7 geometry lesson on recognizing the foot and drawing a perpendicular segment, the deck has no diagram of line l, point P, foot H, right-angle mark, or PH, and instead relies on coordinate equations y=0, P(3,4). Add an exact geometric diagram (or a properly labeled coordinate grid with axes/scale) and declare the coordinate-plane prerequisite if retained; the source topic’s intended visual elements are line/right-angle/dot/segment, not unexplained coordinates."
+      }
+    ],
+    "evidence": [
+      "zh-CN p3: l:y=0, P(3,4), H=(3,0), PH=4; Q=(0,0) gives PQ=√(3²+4²)=5. The numerical values 4 and 5 are correct.",
+      "zh-CN p4–p5: P(−2,3) to l:y=0 gives H=(−2,0) and PH=3; the practice card does not print 3 or H, and the q1 answer card immediately follows. Correct.",
+      "English p3–p5 uses the same coordinates, formulas PH=4 and PH=3, same H=(3,0) and H=(−2,0), and preserves q1/answer_to q1; the practice answer is not leaked.",
+      "Bilingual page-by-page comparison found the English Card 2 omissions and the Chinese-only “垂线段最短” promise; these are not equivalent translations.",
+      "No figure is present in either deck; the geometry example and practice are text-and-coordinate only."
+    ]
+  }
+}

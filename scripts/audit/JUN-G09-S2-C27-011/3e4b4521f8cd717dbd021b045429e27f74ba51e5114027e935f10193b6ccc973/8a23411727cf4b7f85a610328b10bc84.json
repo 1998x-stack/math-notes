@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G09-S2-C27-011",
+  "fingerprint": "3e4b4521f8cd717dbd021b045429e27f74ba51e5114027e935f10193b6ccc973",
+  "call_id": "8a23411727cf4b7f85a610328b10bc84",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "9aff53d7df74f40d1c7b47219796edf29075a099340b94cc88636a1c3831a235",
+  "image_sha256": [],
+  "usage": {
+    "input": 53077,
+    "output": 17024,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16507,
+    "totalTokens": 70101
+  },
+  "outcome": "completed",
+  "output_sha256": "af498580318e0a2eb7e171e294846aa15b35656323ce066eec600305cae3a5d1",
+  "completed_at": "2026-12-07T05:57:48.759580+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English deck title is 'Arc length & sectors', but the Chinese title, source title_en, and learning goal are about sector area; 'sectors' omits the area focus. Change the English title to 'Arc length & sector area' (or equivalent) in all English editions."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The cover lead is circular: 'Use central angle, radius and arc length to find arc length and sector area' (and the Chinese equivalent lists 弧长 as an input to compute 弧长). Revise both languages to: use central angle and radius to find arc length, then use arc length to find sector area; do not list the unknown arc length as an input."
+      }
+    ],
+    "evidence": [
+      "Pages 2-3: l=nπr/180 follows from 2πr·n/360; S=nπr²/360 and S=lr/2 are consistent because l=nπr/180.",
+      "Page 2 figure: O=(0,0), A=(1,0), B=(0.5,0.8660254); |OA|=|OB|=1 and ∠AOB=60° within rounding, so the caption and angle constraint are accurate.",
+      "Page 4: r=6,n=60 gives l=60π·6/180=2π.",
+      "Page 5: r=6,n=60 gives S=60π·6²/360=6π; check 1/2·2π·6=6π.",
+      "Pages 6-7: practice r=9,n=120 gives l=120π·9/180=6π and S=120π·9²/360=27π; check 1/2·6π·9=27π; question_id and answer_to match.",
+      "Page 8: recap formulas are the established relations; no domain/counterexample error for ordinary sector angles 0<n<360.",
+      "zh-CN and en pages 2-8 have matching page order, figure specification, formulas, practice/answer linkage, and equivalent instructional prose; the only substantive mismatches found are the deck-level English title and cover lead noted above."
+    ]
+  }
+}

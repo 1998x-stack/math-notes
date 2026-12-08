@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G10-S2-C05-005",
+  "fingerprint": "ac60763f58bca66d387cacaf2f8cca8179650f91b4a70ab2bd1c2e80dcb9e841",
+  "call_id": "8c545799ad9b4e888ae9e9e8ae031f32",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a681af287b69fe00d5e414ac07b886fe3a29c24a33cf73da50fdc990d909414c",
+  "image_sha256": [],
+  "usage": {
+    "input": 52896,
+    "output": 23107,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 22534,
+    "totalTokens": 76003
+  },
+  "outcome": "completed",
+  "output_sha256": "7198c560668684ee6bd095865ace3aa1558dfe1cc937d5e481617e77a507cb77",
+  "completed_at": "2026-12-07T11:26:01.748493+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 9,
+        "severity": "P0",
+        "message": "Both language decks: the check states α/2 is in the first quadrant. For α in QII, α/2 lies in QI for α≈143.13°+360°k with even k but in QIII for odd k (e.g. α≈503.13° gives α/2≈251.565°). The valid conclusion is α/2 is in QI or QIII, hence tan(α/2)>0; alternatively omit the quadrant claim and use the computed positive value. Correct both zh-CN and en page 9."
+      }
+    ],
+    "evidence": [
+      "Page 7: α in QI with cos α=3/5 gives sin α=4/5; cos 2α=2(3/5)^2−1=−7/25; tan(α/2)=sinα/(1+cosα)=(4/5)/(8/5)=1/2.",
+      "Page 8/9: α in QII with sin α=3/5 gives cos α=−4/5; cos 2α=2(−4/5)^2−1=7/25; tan(α/2)=(3/5)/(1/5)=3.",
+      "Page 9 quadrant check: α≈143.13° gives α/2≈71.565° (QI), but α≈503.13° gives α/2≈251.565° (QIII); both satisfy sinα=3/5 and QII. The sign tan(α/2)>0 remains true, but 'first quadrant' is not universally valid.",
+      "Pages 2-6 formula checks: sin2α=2sinαcosα; cos2α forms cos²−sin²=2cos²−1=1−2sin²; tan2α condition 1−tan²α≠0 and defined tanα/tan2α; sin²α=(1−cos2α)/2; half-angle tan forms with denominators 1+cosα≠0 and sinα≠0 are mathematically consistent.",
+      "Translation comparison: zh-CN and en page order, examples, practice prompt, question_id/answer_to, formulas and numerical answers match sentence by sentence; the quadrant error is mirrored on page 9 in both languages."
+    ]
+  }
+}

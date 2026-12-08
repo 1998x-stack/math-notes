@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G08-S2-C23-004",
+  "fingerprint": "9af76c81d125a9f379f6ba987ed4ca87a97cdbbfb901c162e7ec8a79ad209567",
+  "call_id": "b4723f2e40974e00a21bb8e65271bec3",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f9c60db80aa92891eec064fb23cf39edffae88e2d9d5cb9e4b0f282bd3b1a48b",
+  "image_sha256": [],
+  "usage": {
+    "input": 50663,
+    "output": 14430,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13592,
+    "totalTokens": 65093
+  },
+  "outcome": "completed",
+  "output_sha256": "9795f6f8ffe7b59029720ee10f91d89c6c854e3c75781aa3bba94cdb0aca0a63",
+  "completed_at": "2026-12-07T04:06:20.066906+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Cover takeaway '频率不是概率，大量试验会接近概率' / 'Frequency is not probability; many trials approach it' omits the required qualification that under identical, independent trials with fixed p the relative frequency usually approaches p. It can read as a deterministic guarantee. Correction: '相同独立条件下大量试验，频率通常接近概率' / 'Under identical, independent trials, relative frequency usually approaches p.'"
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title uses 'chance' for Chinese '概率'. In a probability lesson the technical term should be 'probability'. Correction: 'Frequency vs probability'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Chinese title '先算相对频率' promises calculation, but the card only defines relative frequency; English title is 'Relative frequency'. This is a pedagogical mismatch. Correction: use '相对频率' or '先认识相对频率'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English title 'Finite is not stable' is incomplete/ungrammatical and does not match Chinese '有限次不等于稳定'. Correction: 'Finite trials do not guarantee stability' or 'Finite trials can fluctuate'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Practice wording '再射击200次，新频率' / 'After another 200 shots, must the new frequency...' is ambiguous between a separate second set of 200 shots and the cumulative 400-shot frequency. Correction: specify '再单独射击200次，第二次的频率...' or '累计射击400次后，累计频率...'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Reason says '只有条件相同、独立且次数很多时才通常接近p' / 'only many identical, independent trials tend toward p'. Independence and identical conditions are sufficient for the standard law-of-large-numbers statement, not necessary in general; 'only' overstates the condition. Correction: '当条件相同、独立且次数很多时，频率通常接近p；若条件改变或不独立，不能直接套用该结论' / 'When trials are identical and independent and n is large, relative frequency usually approaches p; if conditions change or trials are not independent, do not apply the conclusion directly.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: f_n(A)=N_n(A)/n with n≥1 is correct; since 0≤N_n(A)≤n, 0≤f≤1 follows.",
+      "Page 4: 48/100=0.48; with fair coin p=0.5, 0.48 is near 0.5, and one set of 100 tosses cannot prove p=0.5.",
+      "Page 5: 160/200=0.8; a second set of 200 shots or a cumulative 400-shot run need not yield 0.8 again.",
+      "Page 6: 160/200=0.8 is correctly repeated as the first observed frequency; the answer 'new frequency may differ' is correct, but the 'only' wording is overstrong.",
+      "Both languages checked page by page; no figures or numeric endpoints/domains beyond 0≤f≤1; source scope matches grade 8 frequency/probability relationship. No P0 issue found."
+    ]
+  }
+}

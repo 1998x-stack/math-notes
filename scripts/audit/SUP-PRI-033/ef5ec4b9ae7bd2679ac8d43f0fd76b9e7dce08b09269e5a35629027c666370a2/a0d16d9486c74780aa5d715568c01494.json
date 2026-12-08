@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-033",
+  "fingerprint": "ef5ec4b9ae7bd2679ac8d43f0fd76b9e7dce08b09269e5a35629027c666370a2",
+  "call_id": "a0d16d9486c74780aa5d715568c01494",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "90cb3827bb365e0689719dc6df39cdcd3f11aae3154dcb4207bb86a51058e6d7",
+  "image_sha256": [],
+  "usage": {
+    "input": 50662,
+    "output": 13311,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12566,
+    "totalTokens": 63973
+  },
+  "outcome": "completed",
+  "output_sha256": "e6bcd483f8e6c09ad275385d9c3ef877c67e1d3a92f5d644f4bf38560e978dca",
+  "completed_at": "2026-12-04T17:13:08.198424+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "The core ratio claim is inconsistent as written. The deck lists smaller-to-larger ratios 90:100=9:10 and 10:20=1:2, then says '视觉比被放大了'/'visual ratio is exaggerated.' As fractions in the listed order, 1:2=0.5 is smaller than 9:10=0.9. Use a defined order, e.g. taller-to-shorter 10:9 to 2:1, or replace ratio language with 'the taller bar becomes twice the shorter bar' / relative difference, in both languages."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover 'Truncated axis: ratio?' is not an equivalent complete question for the Chinese '纵轴截断，柱高比例会变大吗？' and drops the comparison being asked. Rewrite both covers as a complete, unambiguous question such as 'Does truncating the axis exaggerate the visual difference?' and define any ratio order used."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The summary tells learners to compare units, time interval, source and scale, but the deck never explains or practices those checks. Keep the summary to taught content (values, axis start, value difference) or add concrete examples/pages for the additional checks."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The lesson is about visual misreading of bar heights but contains no chart or diagram in either language, so learners cannot inspect the effect of the truncated baseline. Add a simple paired bar chart with axes starting at 0 and 80 (and later 70), correct bar heights, and clear labels."
+      }
+    ],
+    "evidence": [
+      "Page 2: 90−80=10 and 100−80=20; heights 10 and 20 are correct for a baseline of 80.",
+      "Page 3: 100−90=10; heights from 0 are 90/100 and from 80 are 10/20. Listed ratios are 90:100=9:10=0.9 and 10:20=1:2=0.5; taller-to-shorter ratios are 100/90≈1.111 and 20/10=2.",
+      "Pages 4–5: 80−70=10, 100−70=30, and 100−80=20; the practice answer and value difference are correct. The listed ratio 10:30=1:3; taller-to-shorter is 3:1.",
+      "Translation check: pages 2–6 are substantively equivalent; page 1 English title is not equivalent, and page 6 renders 'time interval' as the less precise 'time.'",
+      "Source check: the deck correctly labels the material as an editorial supplement to the 2022 curriculum standard, not an official excerpt; no fabricated exam provenance found.",
+      "No figure exists in either deck, so the visual misreading cannot be directly inspected."
+    ]
+  }
+}

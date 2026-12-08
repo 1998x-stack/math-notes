@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S2-C14-003",
+  "fingerprint": "67b12c55feb0f5e2eb005782db7d9d1131b8c3ea0ca21070a466fa1e0e88bf79",
+  "call_id": "0546482d93f343a6b724f11858ef5432",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "71358947ecd40484d37d006aa716f575e6f84cd0f62e38f0cc6ad034d25ee778",
+  "image_sha256": [],
+  "usage": {
+    "input": 50854,
+    "output": 11975,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11464,
+    "totalTokens": 62829
+  },
+  "outcome": "completed",
+  "output_sha256": "7e441cc4a5ecbf5dcbedc6be71bbde0f65a6a3a1d0d721c766e5e8178a00b2f4",
+  "completed_at": "2026-12-04T19:04:48.751848+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The English deck-level goal is not equivalent to the Chinese goal: 'explain right-triangle acute angles' omits the key complementary relation (sum 90°), and 'an exterior angle' omits identifying the two non-adjacent interior angles. Rewrite the English goal to state both relations explicitly."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The declared goal includes exterior-angle identification, but the only independent practice (page 5) checks the right-triangle corollary and the final recap (page 6) omits the exterior-angle relation. Add an exterior-angle check or extend the recap with ∠ACD=∠A+∠B and ∠ACD>∠A,∠B so assessed and consolidated objectives match the goal."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead 'exterior relations' is vague; use 'exterior-angle relationships' to match the Chinese '外角关系' and avoid implying unrelated exterior objects."
+      }
+    ],
+    "evidence": [
+      "Page 2 re-solved: ∠A+∠B+∠C=180°; if ∠C=90°, then ∠A+∠B=90°. Since both remaining angles are positive, both are acute and complementary. The displayed formula is correct.",
+      "Page 3 re-solved: extending BC beyond C to D makes ∠ACD supplementary to ∠ACB and equal to ∠A+∠B; because ∠A,∠B>0, ∠ACD exceeds each non-adjacent interior angle. The mathematics is correct.",
+      "Page 4 re-solved: 180°−50°−60°=70°, so the example answer is correct.",
+      "Pages 5–6 re-solved: a right triangle has one 90° angle, so the two acute angles sum to 90°; 90°−35°=55°. The question_id/answer_to pairing is correct and the answer follows the practice page.",
+      "Compared Chinese and English cards page by page: formulas, numerical answers, card order, and practice/answer linkage match; identified goal/cover translation gaps and the missing exterior-angle recap above. No figure fields are present, so no diagram geometry was used or misstated."
+    ]
+  }
+}

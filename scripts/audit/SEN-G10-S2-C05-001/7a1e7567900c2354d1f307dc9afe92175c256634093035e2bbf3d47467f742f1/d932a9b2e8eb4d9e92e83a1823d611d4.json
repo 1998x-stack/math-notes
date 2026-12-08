@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G10-S2-C05-001",
+  "fingerprint": "7a1e7567900c2354d1f307dc9afe92175c256634093035e2bbf3d47467f742f1",
+  "call_id": "d932a9b2e8eb4d9e92e83a1823d611d4",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3ba71e092ea014f5cb1264e5b3c362a5350c3e73a8beb991fe04de7fda487b2c",
+  "image_sha256": [],
+  "usage": {
+    "input": 52024,
+    "output": 21380,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20854,
+    "totalTokens": 73404
+  },
+  "outcome": "completed",
+  "output_sha256": "aee3d98f75f105ab6b428125e2b5c887681e1c9586188ed4cac68e0e63072487",
+  "completed_at": "2026-12-07T11:03:56.174850+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level goal is not equivalent across languages: zh '能判断任意角方向，完成角度与弧度换算' requires determining direction and converting both ways; en says 'Explain angle direction, convert degrees to radians', lowering the cognitive demand and omitting radians→degrees. Correct the English goal to 'determine the direction of a general angle and convert between degrees and radians' (and align any assessment)."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Page 3 introduces positive/negative rotation and the coterminal formula α+2kπ, but omits the zero angle (no rotation) although the topic/source scope includes 正角、负角、零角; it also does not state the standard-position convention (vertex at origin, initial side on positive x-axis) required for 'same terminal side'. Add 'no rotation = zero angle' and the standard-position assumption before the formula."
+      }
+    ],
+    "evidence": [
+      "Page 2: π rad=180° ⇒ 1°=π/180 rad and 1 rad=180/π≈57.2958°, consistent with the printed 57.3°.",
+      "Page 3: α+2kπ, k∈Z is the correct coterminal set in radians; CCW positive/CW negative is correct, but zero angle and standard-position convention are not stated.",
+      "Page 4: 150°=150π/180=5π/6 rad; l=|5π/6|·6=5π.",
+      "Page 5: S=1/2·|5π/6|·6²=15π; cross-check S=1/2·l·r=1/2·5π·6=15π.",
+      "Pages 6–7: 120°=2π/3 rad; l=|2π/3|·3=2π; S=1/2·|2π/3|·3²=3π; cross-check S=1/2·l·r=1/2·2π·3=3π; q1 answer is correctly placed on the next page.",
+      "Both languages contain the same seven cards and the same worked values; no figures are present, so no figure geometry needed checking."
+    ]
+  }
+}

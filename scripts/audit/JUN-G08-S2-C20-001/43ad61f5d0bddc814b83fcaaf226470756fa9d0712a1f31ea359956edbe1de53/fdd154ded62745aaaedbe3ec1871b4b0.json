@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G08-S2-C20-001",
+  "fingerprint": "43ad61f5d0bddc814b83fcaaf226470756fa9d0712a1f31ea359956edbe1de53",
+  "call_id": "fdd154ded62745aaaedbe3ec1871b4b0",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "681afdf70b83744f509e5fa9ea2b6ca2b347ce0bb31d2b8ceff3a53abc0a354b",
+  "image_sha256": [],
+  "usage": {
+    "input": 51193,
+    "output": 21523,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20872,
+    "totalTokens": 72716
+  },
+  "outcome": "completed",
+  "output_sha256": "f14708c66e7f740e526f6d33730fc909a3b038b37d5105da4a3301d19ec4a534",
+  "completed_at": "2026-12-04T19:36:34.261764+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The formal definition states y=kx+b and k≠0 but never explicitly says that k and b are constants. The surrounding prose calls k a coefficient and b an intercept, which implies constants, but a grade-8 concept card should include 'k、b为常数' / 'k and b are constants' to exclude x-dependent coefficients."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The source topic is '一次函数的概念' and its description only defines the form and the b=0 special case. The example and practice on pages 4–5 introduce finding the rule from two points, which is a later application; both also use x=0, so only the y-intercept shortcut is shown, not the general two-point method. In addition, no independent item checks the 'judge whether it is linear' half of the stated goal. Either keep the deck within the concept and add a judgment check, or explicitly scope and teach the general two-point method."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The page-5 takeaway reverses the substitution in both languages: '把解析式代回两个点' / 'substitute the rule into both points' should be '把两点坐标代入解析式' / 'substitute each point into the rule'. Page 6 already states the correct direction, so the two pages conflict."
+      }
+    ],
+    "evidence": [
+      "Page 4 zh/en: using (0,3) gives b=3; using (2,7) gives 2k+3=7, so k=2; the rule y=2x+3 is correct.",
+      "Pages 5–6 zh/en: using (0,−2) gives b=−2; using (3,4) gives 3k−2=4, so k=2; the rule y=2x−2 is correct, and the checks are 2(0)−2=−2 and 2(3)−2=4.",
+      "Page 3 zh/en: y=2x−1 has positive slope 2 and y-intercept (0,−1), matching the caption and takeaway.",
+      "Page 2 zh/en: y=kx+b, k≠0 and the b=0 direct-proportion special case are mathematically consistent; the remaining issue is the missing explicit constants condition.",
+      "Page 5 zh/en: the substitution wording is mathematically reversed; page 6 correctly says to substitute the points into y=kx+b.",
+      "Page 1 zh/en: the cover and learning-path claims contain no additional mathematical assertions and align with the deck sequence."
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S2-C06-001",
+  "fingerprint": "b10e10fa490c8d0b1927aebe2e7efcf6a2030912cad7e56faacc07fc09fb4d8d",
+  "call_id": "84f4439fecc14f51944c745efd11e61e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "8f932442146a24d043189109d8eeb2f205ab524624bb2510e3b8e161d080210e",
+  "image_sha256": [],
+  "usage": {
+    "input": 51360,
+    "output": 14306,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13844,
+    "totalTokens": 65666
+  },
+  "outcome": "completed",
+  "output_sha256": "9c26499c676ccf737d18d5102aa5d4f3b4a25f0bb1d7f94f9b38eb62c104b301",
+  "completed_at": "2026-12-04T17:58:22.822329+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both language decks state that multiplication by any c preserves equality, but the topic's equation-solving property uses a nonzero multiplier/divisor. Multiplying both sides by 0 preserves the truth of the equality while destroying the equation's information (e.g. 3x=12 becomes 0=0), so the card should either require c≠0 for multiplication in this equation-solving lesson or explicitly warn that multiplication by 0 is not reversible and must not be used to solve equations."
+      }
+    ],
+    "evidence": [
+      "Page 1: cover/hook only; no equation or numerical claim to verify. zh-CN and en both state the same-side operation message.",
+      "Page 2: zh-CN lead says '加减和乘法中 c 任意；除法中 c≠0'; en lead says 'Add, subtract or multiply by any c; divide only if c≠0'. Addition/subtraction and division conditions are correct; the multiplication-by-any-c wording is the issue above.",
+      "Page 3: x+5=12; subtracting 5 from both sides gives x=7; check 7+5=12. Correct in both languages.",
+      "Page 4: 3x=12; dividing both sides by 3 (3≠0) gives x=4; check 3×4=12. Correct in both languages.",
+      "Page 5: practice x−4=9; no answer is displayed; question_id eq-practice-1 is present in both languages.",
+      "Page 6: adding 4 to both sides of x−4=9 gives x=13; check 13−4=9; answer_to eq-practice-1 matches page 5. Correct in both languages and immediately follows the practice.",
+      "Translation check: examples, operations, results, checks, cue/takeaway meanings, and practice/answer linkage are mathematically equivalent between zh-CN and en; no figure or domain/endpoint issues are present because the deck has no figures or intervals."
+    ]
+  }
+}

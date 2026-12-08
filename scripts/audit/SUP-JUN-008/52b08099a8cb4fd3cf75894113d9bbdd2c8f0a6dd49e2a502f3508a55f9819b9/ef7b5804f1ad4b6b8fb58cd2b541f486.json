@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-008",
+  "fingerprint": "52b08099a8cb4fd3cf75894113d9bbdd2c8f0a6dd49e2a502f3508a55f9819b9",
+  "call_id": "ef7b5804f1ad4b6b8fb58cd2b541f486",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "049357fa098876730c5bc9e57f98318bfadca3a671cd543eac52c37f0b14e96d",
+  "image_sha256": [],
+  "usage": {
+    "input": 51298,
+    "output": 21305,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20710,
+    "totalTokens": 72603
+  },
+  "outcome": "completed",
+  "output_sha256": "e859fefb229f3d60401ea7a8e75d38f68141620189c947e2d4f1a14bde31ddcb",
+  "completed_at": "2026-12-07T07:35:08.614383+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "Both language decks present the example five-number summary Q1=4.5 and Q3=11 without stating the quartile convention used. Different quartile algorithms give different Q1/Q3, so the example's necessary rule is missing. Add 'using the medians of the lower and upper halves' (and min/max whiskers) to the page 3 caption or page 4, matching the practice rule."
+      },
+      {
+        "page": 5,
+        "severity": "P0",
+        "message": "English page 5 takeaway says 'Whiskers cover the full range' without the Chinese page's qualifier 'under this page's min/max whisker rule'. This is false for 1.5-IQR whiskers and hides a necessary condition. Restore the qualifier in English."
+      }
+    ],
+    "evidence": [
+      "Page 3-4 example data sorted: 2,4,5,7,9,10,12,15. Under lower/upper-half medians: Q2=(7+9)/2=8; Q1=(4+5)/2=4.5; Q3=(10+12)/2=11; IQR=11−4.5=6.5; min/max=2/15. The arithmetic is correct, but the lower/upper-half rule is not stated on page 4; it first appears on page 6.",
+      "Page 6-7 practice data sorted: 1,3,5,6,8,9,11,12. The stated rule gives Q1=(3+5)/2=4, Q2=(6+8)/2=7, Q3=(9+11)/2=10, IQR=10−4=6, box [4,10], whiskers 1 and 12. Page 7 answers match.",
+      "Page 5 Chinese takeaway: '在本页最小/最大值须线规则下，须线覆盖全范围'; English omits the rule qualifier. Under a 1.5-IQR whisker rule, whiskers do not generally cover the full min-max range, so the English statement is not equivalent and is overgeneralized.",
+      "Both decks share the same eight-card sequence, same figure_scene five-number summary [2,4.5,8,11,15], same practice ID q1/answer_to q1, and no answer leakage on the practice card. The remaining Chinese/English wording is substantively equivalent.",
+      "Source scope is an editorial middle-school data-analysis supplement with no specific grade or exam-board claim; no fabricated provenance or official-curriculum claim found."
+    ]
+  }
+}

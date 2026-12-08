@@ -1,0 +1,64 @@
+# Automated bilingual bundle review (human approval NOT_RUN)
+
+Topic: JUN-G08-S2-C20-003
+
+Edition: douyin-zh-cn
+
+Fingerprint: 64439e5e66b4a9fc4954400cc04a334e01517e5ea6860eaaf6d3fba1292fb1b3
+
+Bilingual bundle hash: a4ba1a801f0c62e562f8a5043796a3ef44e80ee2586911157d27c36d70a5664e
+
+## Independent math agent (both languages)
+
+{
+  "verdict": "pass",
+  "checked_languages": [
+    "zh-CN",
+    "en"
+  ],
+  "checked_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "issues": [],
+  "evidence": [
+    "Page 1: k≠0 and b-sign summary is consistent with y=kx+b; no unsupported exam/source claim is made.",
+    "Page 2: figure_spec linear-function m=2,b=1 matches the caption k>0,b>0; k=2>0 implies y increases as x increases, and the takeaway correctly links k>0 to rise and k<0 to fall.",
+    "Page 3: all four b≠0 cases verified by intercepts and test points: k>0,b>0 gives I,II,III; k>0,b<0 gives I,III,IV; k<0,b>0 gives I,II,IV; k<0,b<0 gives II,III,IV. The b=0 cases k>0→I,III and k<0→II,IV are also correct.",
+    "Page 4: y=2x−3 has k=2>0, y-intercept −3, root 3/2; test points x=−1→−5 (III), x=1→−1 (IV), x=2→1 (I), so increasing and quadrants I,III,IV are correct.",
+    "Page 5: practice y=−3x+2 asks for signs, rise/fall and quadrants without revealing the answer; question_id q-linear-signs-1 is present.",
+    "Page 6: y=−3x+2 has k=−3<0, b=2>0, root 2/3; test points x=−1→5 (II), x=1/3→1 (I), x=1→−1 (IV), so decreasing and quadrants I,II,IV are correct; answer_to matches q-linear-signs-1.",
+    "Page 7: recap correctly keeps the k≠0 restriction, states k controls rise/fall, b controls y-intercept sign, and both determine quadrants.",
+    "Translation check: zh-CN and en pages 1–7 preserve the same equations, signs, quadrant lists, practice/answer linkage and teaching sequence; English gradient/y-intercept/quadrant wording is mathematically equivalent.",
+    "Source-scope check: the lesson matches the supplied grade 8, term 2, chapter 20 topic on linear-function properties and does not invent prerequisite, exam-board or official-provenance claims."
+  ]
+}
+
+## Visual review (this edition)
+
+{
+  "verdict": "pending",
+  "issues": [],
+  "evidence": [
+    "NOT_RUN: visual review explicitly skipped for production"
+  ]
+}
+
+## Cross-edition comparison (first edition reviewer)
+
+{
+  "verdict": "pending",
+  "issues": [],
+  "evidence": [
+    "NOT_RUN: visual review explicitly skipped for production"
+  ]
+}
+
+## Limits
+
+Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.

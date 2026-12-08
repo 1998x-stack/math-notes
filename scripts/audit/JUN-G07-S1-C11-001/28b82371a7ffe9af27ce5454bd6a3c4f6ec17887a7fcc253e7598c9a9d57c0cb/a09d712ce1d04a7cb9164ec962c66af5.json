@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S1-C11-001",
+  "fingerprint": "28b82371a7ffe9af27ce5454bd6a3c4f6ec17887a7fcc253e7598c9a9d57c0cb",
+  "call_id": "a09d712ce1d04a7cb9164ec962c66af5",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "32dc8ff3b0434a0c221d60f1121fe79ea61c2c078cd453a45a2f75982ce07ac8",
+  "image_sha256": [],
+  "usage": {
+    "input": 51532,
+    "output": 22988,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 22095,
+    "totalTokens": 74520
+  },
+  "outcome": "completed",
+  "output_sha256": "c50355cffb96fc6b9dab8efe4d4b6ddcea2a642d9658d0542a352be46737a719",
+  "completed_at": "2026-12-04T18:42:09.990874+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "Both decks state AA'∥BB' and AA'=BB' and say the joins are parallel/equal, but a translation can make AA' and BB' collinear when A and B lie on a line parallel to the translation vector. The source description explicitly allows '平行（或在同一直线上）'. Add the collinear case to the formula and takeaway in both languages."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead 'Move every point the same way' is not equivalent to the Chinese '每个点都按同一方向、同一距离移动'; it omits the defining same direction and same distance. Replace it with 'Move every point in the same direction and by the same distance.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English 'Same vector: joins are parallel and equal' translates the Chinese '对应线段平行且相等' as 'joins'. In this deck 'joins' refers to AA'/BB' (point joins), while the Chinese refers to corresponding sides AB/A'B'. Both properties hold here, but the teaching point is different. Use 'corresponding sides' or make both languages refer to the same segments."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Both language takeaways say only 'move every vertex in the same direction', omitting the necessary same distance; same direction with different distances would distort the figure. The practice also asks only for coordinates, not the explanation required by the stated goal. Add 'same vector (same direction and distance)' and a sub-question asking why shape, size and direction are unchanged."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level stage/scope: the topic is Grade 7 Term 1 (chapter 11 图形的运动), but both decks introduce formal vector notation and coordinate addition ('向量', '(3,2)', coordinate sums) without prerequisite support. Vectors/coordinates are later content in the stated curriculum. Either rewrite the examples using direction/distance and corresponding points, or explicitly mark the coordinate/vector treatment as an extension and state the prerequisite."
+      }
+    ],
+    "evidence": [
+      "Page 3: A(1,1)+(3,2)=(4,3); B(2,-1)+(3,2)=(5,1); AB=(1,-2)=A'B', and AA'=BB'=(3,2). The coordinate computation is correct.",
+      "Pages 4-5: P(3,1)+(-2,3)=(1,4); Q(1,0)+(-2,3)=(-1,3); R(2,-2)+(-2,3)=(0,1). PQ=(-2,-1)=P'Q', QR=(1,-2)=Q'R', PR=(-1,-3)=P'R', so side lengths and angles are preserved. question_id q1 matches answer_to q1, and page 4 does not display the answer coordinates.",
+      "Page 2: The source description includes '平行（或在同一直线上）'; the deck uses only '平行' in both the formula and takeaway, so the collinear case is omitted.",
+      "Page 1: zh-CN lead says '同一方向、同一距离'; en lead says 'same way', omitting both quantities.",
+      "Page 3: zh-CN '对应线段' vs en 'joins'; the latter is ambiguous with the point-join property AA'/BB'.",
+      "Page 4: zh-CN/en takeaway says only '同一方向/same direction'; the given vector (-2,3) encodes distance, but the takeaway itself does not state the necessary same-distance condition, and the practice only requests coordinates.",
+      "Deck-level: the topic is grade 7 term 1; both decks use '向量/vector' and coordinate addition without defining the prerequisite; source related_terms mention vectors but do not establish them as taught.",
+      "Both decks contain five cards in the same order with the same formulas and coordinates; no figures, domains, endpoints, or counterexamples are present."
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-007",
+  "fingerprint": "96c24c7054af1617c99da6c62e7abccf2b91a8fcfb220a7fa63ea90ae48c37c7",
+  "call_id": "a8258159e4cc49ab9bf9d035296b7c2b",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "86262917f56e60d9909c3d5f67b8034020ccd2ced7d3a3d311f39c89409cc6a6",
+  "image_sha256": [],
+  "usage": {
+    "input": 50558,
+    "output": 14741,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14223,
+    "totalTokens": 65299
+  },
+  "outcome": "completed",
+  "output_sha256": "55ec004288bb087c3d86d8e19fa891e1c4718feb7774b683034f5a555d4410c0",
+  "completed_at": "2026-12-07T07:19:47.401255+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English goal requires learners to 'state why the total weight must be greater than 0', but both decks only state w_i≥0 and Σw_i>0; neither explains that Σw_i is the denominator and cannot be zero. Add that reason on page 2 or 6 in both languages, or change the English goal to 'state that the total weight must be greater than 0'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English lead 'Use a weighted mean for weights, frequencies or unequal shares' is more prescriptive than Chinese '看到…先判断是否该用加权平均数' and removes the decision step. Revise to: 'When you see weights, frequencies or unequal shares, first decide whether a weighted mean is appropriate.'"
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Chinese hook asks a controlled comparison ('同样数值，权重不同，平均数会变吗？'), while English 'Can weights change the mean?' omits 'with the same values'. Add 'With the same values' to preserve the intended comparison."
+      }
+    ],
+    "evidence": [
+      "Page 2: formula x̄=Σw_i x_i/Σw_i is correct for finite data with w_i≥0 and Σw_i>0; the condition is stated in both languages.",
+      "Page 3 example: 2×80+3×90+5×85 = 160+270+425 = 855; 2+3+5=10; 855/10=85.5. Correct in both languages.",
+      "Page 4 practice does not reveal the answer; page 5 answer: 1×70+2×80+3×90 = 70+160+270 = 500; 1+2+3=6; 500/6 = 250/3 ≈ 83.3. Correct in both languages.",
+      "Page 6: denominator is total weight; the frequency note (total frequency, not number of distinct values) is mathematically correct. No figures are present, so no figure geometry to check.",
+      "Source is an editorial syllabus supplement; the deck does not claim a specific grade or official complete coverage. No counterexample, endpoint or equality cases apply beyond the nonzero total-weight condition."
+    ]
+  }
+}

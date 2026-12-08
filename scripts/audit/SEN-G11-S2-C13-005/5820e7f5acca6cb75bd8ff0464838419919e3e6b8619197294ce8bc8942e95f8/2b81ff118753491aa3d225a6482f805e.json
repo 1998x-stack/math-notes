@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G11-S2-C13-005",
+  "fingerprint": "5820e7f5acca6cb75bd8ff0464838419919e3e6b8619197294ce8bc8942e95f8",
+  "call_id": "2b81ff118753491aa3d225a6482f805e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "32f67580da391e8b7c0edd340015642c3587bd47c7ad8d5077f6b17f33c9aa02",
+  "image_sha256": [],
+  "usage": {
+    "input": 51751,
+    "output": 21285,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20508,
+    "totalTokens": 73036
+  },
+  "outcome": "completed",
+  "output_sha256": "3161e5bdea9e265c4ba5a5885c60577478f2f7e1f1beeae53cc726234c220bb7",
+  "completed_at": "2026-12-07T13:49:36.284107+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "The discriminant sign classification is stated for ax²+bx+c=0 (a≠0) without a,b,c∈ℝ. The cases Δ>0, Δ=0, Δ<0 and 'conjugate complex roots' require real coefficients; with complex coefficients Δ may not be real and the classification fails. Add '实系数' / 'a,b,c∈ℝ' to the lead and blocks."
+      },
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "The summary states 'For ax²+bx+c=0 (a≠0), non-real roots occur in conjugate pairs' / '对 ax²+bx+c=0（a≠0），虚根成共轭对' without real coefficients. This is false for complex coefficients. Add 'with real coefficients' / '实系数' to the theorem statement."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Real quadratic roots' is not equivalent to Chinese '实系数二次方程的根'; it can be read as 'real roots' and conflicts with the deck's complex-root goal. Change to 'Roots of real-coefficient quadratics' or 'Complex roots of real quadratics'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The general complex root formula x=(-b±i√|Δ|)/(2a) for a≠0 is never stated; page 2 gives only Δ, and both worked example and practice are monic (a=1). Add the general formula and a non-monic example or practice."
+      }
+    ],
+    "evidence": [
+      "Counterexample for pages 2 and 6: x²+ix=0 has a=1, b=i, c=0, Δ=i²−4·1·0=−1<0; the roots are 0 and −i, which are not conjugate. This shows the sign classification and conjugate-pair theorem fail without a,b,c∈ℝ.",
+      "Page 3: x²+2x+5=0 gives Δ=2²−4·1·5=4−20=−16; x=(−2±i√16)/2=−1±2i. Substitution gives 0; sum −2 and product 5 match Vieta. Correct in both languages.",
+      "Pages 4–5: x²−4x+13=0 gives Δ=(−4)²−4·1·13=16−52=−36; x=(4±i√36)/2=2±3i. Substitution gives 0; sum 4 and product 13 match Vieta; q1 is answered by answer_to q1.",
+      "Page 2 Δ formula and the real-coefficient cases are correct when a,b,c∈ℝ; page 6 Vieta formulas x1+x2=−b/a and x1x2=c/a are correct. No figure, figure_spec, or figure_scene fields are present.",
+      "Translation check: pages 2–6 Chinese and English mathematical prose and MathML are equivalent; page 1 English title is the exception noted. The deck makes no exam-provenance claim."
+    ]
+  }
+}

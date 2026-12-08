@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G08-S2-C21-003",
+  "fingerprint": "ccf42c59ec549557294d9982cb0c9f1e40e170bfc90fe9b12f7931152cf9a80e",
+  "call_id": "4feea64cc4504b22a292ce64c23a5072",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "0a907d7e5b7688c980af57ddde219ca60632fbf3d6e200a08a941152ec04e666",
+  "image_sha256": [],
+  "usage": {
+    "input": 50912,
+    "output": 8804,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 8410,
+    "totalTokens": 59716
+  },
+  "outcome": "completed",
+  "output_sha256": "41ece9256fd909b2d4c378e85cb7b7b961c069f0263240ad726088f2e2a361a6",
+  "completed_at": "2026-12-04T19:47:58.886497+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English lead 'Check the range' renders 范围 as 'range'; in English mathematics 'range' normally means a function's output set or a statistical measure. Use 'Check the conditions' or 'Check the allowed values'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English block title 'Check the range' repeats the same mistranslation; replace with 'Check the conditions' so it matches the stated A≥0, B≥0 restrictions."
+      }
+    ],
+    "evidence": [
+      "Page 3 zh/en: √(x+1)=x−1 requires x−1≥0, so x≥1; squaring gives x²−3x=0; x=0 fails (√1=1≠−1), x=3 checks (√4=2=3−1). Both languages match.",
+      "Pages 4–5 zh/en: √(2x+3)=x requires x≥0; squaring gives x²−2x−3=0; roots 3 and −1; −1 fails (√1=1≠−1), 3 checks (√9=3). Practice answer is on the following card; page 4 does not leak the answer.",
+      "Page 2 zh/en formula and page 6 recap correctly state A≥0, B≥0, square, solve, and test. No figures are present to verify.",
+      "Translation comparison found matching calculations, page order and pedagogical sequence in both decks; the concrete defects are the two English 'range' wordings.",
+      "No exam-board or fabricated provenance claims appear; the deck stays within the packet's Grade 8 radical-equation scope."
+    ]
+  }
+}

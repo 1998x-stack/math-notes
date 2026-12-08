@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G11-S2-C12-002",
+  "fingerprint": "7b2149739190184ebc54d32b4d1f78e87dca6c57bdace3775f1ef3a74ca4758b",
+  "call_id": "9fc592824a464bc79e1aef368371af93",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "327b7876f34d92911eaa2d89d6ec8690e2db076ebe53cfec5d2480772cf3d31a",
+  "image_sha256": [],
+  "usage": {
+    "input": 52290,
+    "output": 20228,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19314,
+    "totalTokens": 72518
+  },
+  "outcome": "completed",
+  "output_sha256": "fb4d7829bd82626688531d5283c99c3ab01d87338dac0e0f8bcf1eeaaf4cb227",
+  "completed_at": "2026-12-07T13:23:56.191369+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "Page 2 states 'coefficients are equal and nonzero' but gives h=−D/2, k=−E/2, r²=(D²+E²−4F)/4 without defining the general form or normalizing it. These formulas are valid only for x²+y²+Dx+Ey+F=0, with no xy term and quadratic coefficients normalized to 1. For Ax²+Ay²+Dx+Ey+F=0 with A≠1, the centre is (−D/(2A),−E/(2A)) and r²=(D²+E²−4AF)/(4A²). State the normalized general form and the no-xy condition, or give the scaled formulas. The English lead has the same defect.",
+        "correction": "Display the general form x²+y²+Dx+Ey+F=0; state that an equation Ax²+Ay²+Dx+Ey+F=0 must first be divided by A and that no xy term is allowed before using h=−D/2, k=−E/2, r²=(D²+E²−4F)/4."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Pages 4–5 present the worked example only as the original equation and the final completed square. The key algebra is missing: x²−4x+y²+6y=12; add 4 and 9 to both sides; (x−2)²+(y+3)²=25. Because the stated goal is to teach conversion from general form to standard form, show these intermediate steps or split them explicitly across cards so the example is reproducible.",
+        "correction": "Add the grouping and balancing steps, or revise the cards to show x²−4x+4+y²+6y+9=12+4+9 before the final standard form."
+      }
+    ],
+    "evidence": [
+      "Page 2 check: completing x²+y²+Dx+Ey+F=0 gives (x+D/2)²+(y+E/2)²=(D²+E²−4F)/4, so h=−D/2, k=−E/2. This matches the deck only after normalization; e.g. 2x²+2y²−8x+12y−24=0 would give a wrong centre/radius if the unnormalized D,E,F were used directly.",
+      "Pages 4–5 check: x²+y²−4x+6y−12=0 ⇒ (x−2)²−4+(y+3)²−9−12=0 ⇒ (x−2)²+(y+3)²=25; centre (2,−3), radius 5. The final formula is correct, but the intermediate balancing step is not shown.",
+      "Pages 7–8 check: x²+y²+2x−8y+8=0 ⇒ (x+1)²+(y−4)²=9; centre (−1,4), radius 3. For x+y−5=0, d=|−1+4−5|/√2=√2<3, so the line intersects the circle at two points. Correct.",
+      "Page 3 check: for the normalized standard form, r²>0 gives a real circle, r²=0 gives one point, and r²<0 gives no real points. Correct.",
+      "Page 6 check: the point-to-line distance formula and the cases d<r, d=r, d>r are mathematically correct for a nondegenerate circle and a valid line Ax+By+C=0 with A,B not both zero.",
+      "Translation check: the Chinese and English pages are mathematically equivalent in the examples, practice and answer; the substantive divergence is the page 2 normalization condition and the abbreviated worked-example algebra."
+    ]
+  }
+}

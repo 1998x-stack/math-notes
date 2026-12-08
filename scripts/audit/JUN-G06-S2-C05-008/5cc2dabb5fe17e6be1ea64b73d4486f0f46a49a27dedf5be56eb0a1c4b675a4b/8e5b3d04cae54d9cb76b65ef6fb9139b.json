@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S2-C05-008",
+  "fingerprint": "5cc2dabb5fe17e6be1ea64b73d4486f0f46a49a27dedf5be56eb0a1c4b675a4b",
+  "call_id": "8e5b3d04cae54d9cb76b65ef6fb9139b",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "84c836ff1422d9bbade3ca152317a9de121c59458c753496a0d2c917ff1df8c6",
+  "image_sha256": [],
+  "usage": {
+    "input": 50888,
+    "output": 12975,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12547,
+    "totalTokens": 63863
+  },
+  "outcome": "completed",
+  "output_sha256": "d3e773e4ed10eb6c2dab4fbee5eb0dd380a7fad01d036bec786896e084aea6c4",
+  "completed_at": "2026-12-04T17:53:38.850259+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "Both language versions state the multiple-factor parity rule without the necessary condition that all factors are nonzero: 多个因数相乘时，负因数个数为偶数得正，奇数得负 / Several factors: even negatives positive, odd negative. This is false if any factor is 0, e.g. (-1)×(-1)×0=0 despite two negative factors. Add 若所有因数均不为0 / if no factor is 0 to the rule and make the zero rule an explicit exception in the page-2 block and cover summary."
+      }
+    ],
+    "evidence": [
+      "Page 2 formula with a,b>0: (-2)×(-3)=6=+2·3; correct.",
+      "Page 3: (-2)×3×(-5)=(-6)×(-5)=30; two negative factors, so positive; 2×3×5=30; correct.",
+      "Page 4: -4×(-2)×(-3)=8×(-3)=-24; three negative factors, so negative; 4×2×3=24; correct and answer not leaked before page 5.",
+      "Page 5: -4×(-2)×(-3)=-24 matches the independent calculation; answer_to/question_id pair is consistent in both languages.",
+      "Counterexample to the unqualified page-2 parity rule: (-1)×(-1)×0=0, but two negative factors would be predicted positive; the nonzero condition is required.",
+      "Chinese and English decks have matching page count, purposes, formulas, and answers; no figures, exam-provenance claims, or source-scope overclaims beyond the stated sign-rule goal were found."
+    ]
+  }
+}

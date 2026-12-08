@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G11-S1-C09-004",
+  "fingerprint": "759d0fe23bcb23ea0bc6327f297f4727a51d7210cb682c5731fcae368fab3e49",
+  "call_id": "20e6134a22554dc188417f8a1444bc32",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b2065dbc39fdba1589f34814a46bee96553f1962bb8aacbff2fa86a424c5fe05",
+  "image_sha256": [],
+  "usage": {
+    "input": 53018,
+    "output": 18606,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18078,
+    "totalTokens": 71624
+  },
+  "outcome": "completed",
+  "output_sha256": "89f2d3cb7ab9f4e8bfc9ac3be151f14a242f8f66ad7fbcb40e0424f8e3d382e6",
+  "completed_at": "2026-12-07T12:46:49.980945+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Cofactor expansion' is not equivalent to the Chinese title '三阶行列式：符号先定'; it omits the third-order determinant object and the sign-first emphasis. Use a title such as 'Third-order determinants: signs first' while keeping the same lead."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The takeaway 'Mᵢⱼ无符号 / Mᵢⱼ has no sign' is imprecise because a minor is a determinant and can be negative; the deck itself has M₁₂=−20. Replace with 'Mᵢⱼ does not include the position sign' or 'no extra sign'. The same wording is repeated on page 8 and should be corrected there too."
+      }
+    ],
+    "evidence": [
+      "Page 3/4/5: A=[[2,1,3],[0,-1,4],[5,2,1]]; M11=-9, M12=-20, M13=5; C11=-9, C12=20, C13=5; det A=2(-9)+1(20)+3(5)=17. Correct.",
+      "Page 6/7: B=[[1,2,0],[3,-1,2],[0,4,1]]; M11=-9, M12=3, M13=12; C11=-9, C12=-3, C13=12; det B=1(-9)+2(-3)+0(12)=-15. Correct. question_id 'det-b-first-row' matches answer_to.",
+      "Page 2 formula Cij=(-1)^(i+j)Mij and page 8 sign pattern (+ - +; - + -; + - +) are mathematically correct.",
+      "All eight pages were checked in both languages; matrices, cofactor values, sums, page order, and practice/answer adjacency match. No figure/caption is present, so no figure-answer leakage check was needed.",
+      "Most Chinese/English instructional prose is equivalent; the two defects above are the only mathematical/pedagogical mismatches found. No false exam-board provenance or source claims are present; the content stays within high-school matrix/determinant scope."
+    ]
+  }
+}

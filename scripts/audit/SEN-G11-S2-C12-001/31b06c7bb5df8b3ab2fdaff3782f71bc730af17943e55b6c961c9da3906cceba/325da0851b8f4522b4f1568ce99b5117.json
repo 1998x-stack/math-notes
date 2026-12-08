@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G11-S2-C12-001",
+  "fingerprint": "31b06c7bb5df8b3ab2fdaff3782f71bc730af17943e55b6c961c9da3906cceba",
+  "call_id": "325da0851b8f4522b4f1568ce99b5117",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "acdabcfc0ce19d521f78e2a5738a813973e735564a124e91e84559f4400168b8",
+  "image_sha256": [],
+  "usage": {
+    "input": 51429,
+    "output": 18061,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17408,
+    "totalTokens": 69490
+  },
+  "outcome": "completed",
+  "output_sha256": "45e2d9f917b0cf1da52685dd4737b17c2dbd90be439862ff968a4dfba9ff3150",
+  "completed_at": "2026-12-07T13:22:56.528541+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Practice card already prints the full distance equality sqrt(x^2+(y-1)^2)=|y+1|, so the learner only simplifies. This contradicts the '独立试做'/'Try it' cue and does not assess the geometric-to-algebraic setup. Remove the formula from the practice card (keep it on the answer card) or relabel as guided practice."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The '检验'/'Check' step only lists domain, denominators and endpoints. For curve-equation equivalence, the procedure must also state the bidirectional check: every curve point satisfies the equation and every solution lies on the curve, especially after squaring. Add this to the general steps."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover is not equivalent to Chinese: 'find its locus' omits '轨迹方程' and 'Check equivalence first' omits the second step '再求方程'. Use 'find the equation of the locus' and retain both steps."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English example lead asks for 'the locus' rather than 'the locus equation'; the answer gives x=0. Change to 'Find the equation of the locus of P...' to match the Chinese task and learning goal."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English summary uses 'solve' for '求方程' and 'after solving' for '求完方程'. This blurs deriving a locus equation with solving an equation; use 'find the equation' and 'after finding the equation'."
+      }
+    ],
+    "evidence": [
+      "Page 2: S={(x,y):F(x,y)=0}=C correctly states the two-way curve-equation condition; no missing/extra points are claimed.",
+      "Page 4: PA=PB gives (x+2)^2+y^2=(x-2)^2+y^2, so 8x=0 and x=0; substituting x=0 gives equal distances for all y, so the example and answer are correct.",
+      "Pages 5–6: sqrt(x^2+(y-1)^2)=|y+1| squares to x^2+(y-1)^2=(y+1)^2, hence x^2=4y; x^2=4y implies y>=0, so |y+1|=y+1 and there is no extraneous solution.",
+      "Page 3: The general step 'check domain/denominators/endpoints' is mathematically true but incomplete for the lesson's equivalence goal.",
+      "Pages 1,4,7: English wording omits 'equation' and the second step in places, so the two decks are not sentence-by-sentence pedagogically equivalent.",
+      "Page 5: The printed distance equality is a key setup, so the practice is scaffolded rather than independent."
+    ]
+  }
+}

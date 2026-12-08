@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S2-C05-010",
+  "fingerprint": "4704daecd24ad246dd5a34afcdde7ff5a5a2279f69b6d07236741ce74d78ec4b",
+  "call_id": "f3728adec4b34b20929deed2fdf67e70",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a60bfcce02334576dff706c2482f30df9c56540650bfb258a838b0720ee59356",
+  "image_sha256": [],
+  "usage": {
+    "input": 51350,
+    "output": 30926,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 30084,
+    "totalTokens": 82276
+  },
+  "outcome": "completed",
+  "output_sha256": "cc05ffa46f5da649c82ecee71623f71a9bc015b4b733c832f3d96fce4ee5169e",
+  "completed_at": "2026-12-04T17:56:26.416473+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The cue '读法' / 'Read it' does not match the takeaway, which is a definition/meaning ('乘方是...简写' / 'A power is shorthand...'), not a pronunciation. Change the cue to '含义' / 'Meaning' or '记法' / 'Notation'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The source defines a^n as 幂 (power), but the deck only defines base and exponent and never states that a^n is called a power; the English takeaway 'A power is shorthand for n factors of a' conflates the operation with the result. Add 'a^n 叫做幂' and an English statement such as 'a^n is called a power; exponentiation is repeated multiplication'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover title 'Powers: minus in/out' is not an equivalent rendering of the Chinese question '乘方：负号在里面还是外面？' and is ambiguous; the English cue 'Look' also loses the concrete instruction '先看括号'. Use a question such as 'Powers: is the minus inside or outside?' and a cue such as 'Check the brackets first'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The derivation of a^0 uses '指数相减' (the quotient-of-powers rule) without stating that rule as a known prerequisite; the deck has only introduced positive integer exponents. Either state the rule explicitly or present a^0=1 as a convention/consistency result for a≠0."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The English cue 'Try it' loses the independent-practice instruction '独立试做', and 'Fix the sign' is singular although the expression contains two powers. Use 'Try independently' and 'Determine the signs first, then compute'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The English 'separate signs' and 'Fix signs' are ambiguous literal renderings of '符号先分开' / '先定符号'. The intended meaning is to determine the sign of each power separately; use 'Find each sign first' and 'Determine the signs, then combine'."
+      }
+    ],
+    "evidence": [
+      "Page 3: independently recomputed (-2)^4 = (-2)(-2)(-2)(-2) = 16 and -2^4 = -(2×2×2×2) = -16; the inside/outside sign rule is correct in both languages.",
+      "Page 4: a^0=1 is correctly restricted to a≠0 and 0^0 is correctly called undefined; the quotient argument is valid only for a≠0.",
+      "Page 5: practice expression is (-3)^3 + (-3)^2; (-3)^3 = -27 and (-3)^2 = 9, so the answer is -18. The practice page withholds the answer and the next page gives it with question_id/answer_to matching.",
+      "Page 6: independently verified -27 + 9 = -18; both the odd/even sign statements and the final answer are correct in zh-CN and en.",
+      "Pages 1–6: the deck uses 6 cards, within the middle-school student-feed range; required example, independent practice and immediate answer are present; no figures are used, so no figure-geometry check applies.",
+      "Source scope: the topic is grade 6 rational-number powers; examples use integer rational bases, positive integer exponents and the zero-power condition. No false exam-board or source provenance is claimed.",
+      "Translation check: the core mathematics is equivalent across zh-CN and en, but the specific P1 cue/definition wording defects above mean the bilingual teaching plan is not fully equivalent yet."
+    ]
+  }
+}

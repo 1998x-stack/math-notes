@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G11-S1-C07-003",
+  "fingerprint": "f6a130561aead1c63f84fafe9068070be4b992383e5a9739f3ea00861737d67c",
+  "call_id": "a34f91ca49644616a8f017c3054162ca",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "c59a9ed9447c341dab45dee5c92e288394465025142b105d9cf467ee532ac6f2",
+  "image_sha256": [],
+  "usage": {
+    "input": 51637,
+    "output": 26466,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 26129,
+    "totalTokens": 78103
+  },
+  "outcome": "completed",
+  "output_sha256": "256acdeb14aa95d8d90098d1f5081af5ebcb077713904bd0b1b6aa50291b9fb2",
+  "completed_at": "2026-12-07T11:55:56.106462+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The general-term formula a_n=a_1 q^(n−1) omits the index domain n∈N* (n≥1) specified by the source. Add n≥1 next to the formula in both languages."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The sum formulas for q≠1 and q=1 omit the index domain n∈N* (n≥1). Add n≥1 next to S_n in both languages."
+      }
+    ],
+    "evidence": [
+      "Pages 4 (zh/en): a4=2·3^3=54; S4=2(1−3^4)/(1−3)=80.",
+      "Pages 6–7 (zh/en): a5/a2=q^3=48/6=8, so real q=2; a1=6/2=3.",
+      "Page 5 (zh/en): for ab>0, G=±√ab gives b/G=G/a, so both signs are valid; G²=ab is correct under the geometric-sequence definition.",
+      "Cover and definition card state a1≠0 and q≠0; the q=1 sum case S_n=na1 is correct.",
+      "Domain check failed: pages 2 and 3 use n in a_n and S_n without n∈N*, while the source formula explicitly states n≥1."
+    ]
+  }
+}

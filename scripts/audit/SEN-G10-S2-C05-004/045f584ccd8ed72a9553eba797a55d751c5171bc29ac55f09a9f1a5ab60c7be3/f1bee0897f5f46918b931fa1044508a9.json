@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G10-S2-C05-004",
+  "fingerprint": "045f584ccd8ed72a9553eba797a55d751c5171bc29ac55f09a9f1a5ab60c7be3",
+  "call_id": "f1bee0897f5f46918b931fa1044508a9",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a56b323432e4328f54e4a0c004588146bc032cfb3186f0c57ed710f9636020af",
+  "image_sha256": [],
+  "usage": {
+    "input": 53600,
+    "output": 24707,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23979,
+    "totalTokens": 78307
+  },
+  "outcome": "completed",
+  "output_sha256": "a7d5d4e6b28465796f1011c7546fc98469eda10198f57b6b59f1870f7ee741cb",
+  "completed_at": "2026-12-07T11:13:58.760778+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The worked example's takeaway says '不跳步' / 'no skipped steps', but the derivation jumps from `= sin45°cos30° + cos45°sin30°` directly to `= (√6+√2)/4` without showing the special-angle substitution. Add `= (√2/2)(√3/2)+(√2/2)(1/2)` or remove the 'no skipped steps' claim."
+      },
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "The answer page says '核对过程' / 'Check the steps', but it likewise omits the numeric substitution after `= cos45°cos30° + sin45°sin30°`. Add the special-angle substitution line so the answer page actually shows the process being checked."
+      },
+      {
+        "page": 9,
+        "severity": "P1",
+        "message": "The recap claims to summarize signs and conditions, but its cosine/sine blocks only state the sum signs; the difference signs (cos(α−β) uses +, sin(α−β) uses −) are omitted even though the practice is a difference formula. Add the difference sign rules or retitle the page so it does not claim a complete sign summary."
+      }
+    ],
+    "evidence": [
+      "Pages 2–4 (zh-CN and en): all six formulas are correct: cos(α+β)=cosαcosβ−sinαsinβ; cos(α−β)=cosαcosβ+sinαsinβ; sin(α+β)=sinαcosβ+cosαsinβ; sin(α−β)=sinαcosβ−cosαsinβ; tan(α+β)=(tanα+tanβ)/(1−tanαtanβ); tan(α−β)=(tanα−tanβ)/(1+tanαtanβ).",
+      "Page 5 (zh-CN and en): tangent conditions are correct: tan α and tan β must be defined; the sum requires 1−tanαtanβ≠0 and the difference requires 1+tanαtanβ≠0.",
+      "Page 6 (zh-CN and en): sin75° = sin(45°+30°) = (√2/2)(√3/2)+(√2/2)(1/2) = (√6+√2)/4; the result is correct, but the substitution line is omitted.",
+      "Page 7 (zh-CN and en): practice q1 asks for cos15° with hint 15°=45°−30°; no printed answer appears on the practice page.",
+      "Page 8 (zh-CN and en): cos15° = cos(45°−30°) = (√2/2)(√3/2)+(√2/2)(1/2) = (√6+√2)/4 = sin75°; the result is correct, but the substitution line is omitted.",
+      "Page 9 (zh-CN and en): the recap gives only the sum signs for cosine and sine; difference sign rules are missing.",
+      "Bilingual check: card order, formulas, conditions, example, practice, answer and recap are mathematically and pedagogically equivalent across Chinese and English; the identified omissions occur in both languages."
+    ]
+  }
+}

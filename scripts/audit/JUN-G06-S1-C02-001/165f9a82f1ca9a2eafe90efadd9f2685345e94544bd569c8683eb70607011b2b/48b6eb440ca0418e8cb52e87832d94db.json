@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S1-C02-001",
+  "fingerprint": "165f9a82f1ca9a2eafe90efadd9f2685345e94544bd569c8683eb70607011b2b",
+  "call_id": "48b6eb440ca0418e8cb52e87832d94db",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3856b36a6efcc30a5a55f6465f2977273ff6da1d3981ff903fc504b334466694",
+  "image_sha256": [],
+  "usage": {
+    "input": 50501,
+    "output": 18264,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17793,
+    "totalTokens": 68765
+  },
+  "outcome": "completed",
+  "output_sha256": "f4aef15b4cd267c2cd4cac0d400cefdd102c7d66e0d22842efa0fbcc2296568b",
+  "completed_at": "2026-12-04T17:20:38.230601+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Both decks: the feedback card gives only 2÷5=2/5 and never states the litre unit for the answer, although page 5 asks for litres per cup and the card's own takeaway says to include units. Add '每杯2/5升' / 'Each cup contains 2/5 litre' (or 2/5 L per cup)."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "en deck: 'bar shows equal parts' is not equivalent to the zh-CN '分数线表示平均分' and is mathematically imprecise: the fraction bar indicates division/equal division, while the denominator gives the number of equal parts. Revise to 'the fraction bar indicates division into equal parts' or place the equal-parts statement with the denominator block."
+      }
+    ],
+    "evidence": [
+      "zh-CN/en pages 1-2: 3/4 figure and formula use denominator 4 as four equal parts and numerator 3 as three taken parts; this matches the topic definition.",
+      "Page 3: a÷b=a/b with b≠0 is correct; 3 cakes over 4 people gives 3/4 cake per person.",
+      "Page 4: 3 ÷ 4 = 3/4 metre; worked example is correct and includes the unit.",
+      "Pages 5-6: 2 L ÷ 5 cups = 2/5 L per cup; the arithmetic 2÷5=2/5 is correct, but the page-6 final answer omits the litre unit in both languages.",
+      "Page 5 practice has no answer leak; page 6 has matching answer_to q1 and follows immediately.",
+      "Checked all six pages in both language decks; no fake exam provenance or unsupported curriculum claim found."
+    ]
+  }
+}

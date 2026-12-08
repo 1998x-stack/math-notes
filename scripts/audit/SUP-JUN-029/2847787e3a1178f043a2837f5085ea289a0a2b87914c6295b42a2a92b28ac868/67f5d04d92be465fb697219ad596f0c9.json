@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-029",
+  "fingerprint": "2847787e3a1178f043a2837f5085ea289a0a2b87914c6295b42a2a92b28ac868",
+  "call_id": "67f5d04d92be465fb697219ad596f0c9",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "2f30bdae3d642f158f27ae7af0934529465cbd69c7cb181971fd1bc48fbf9ccb",
+  "image_sha256": [],
+  "usage": {
+    "input": 50999,
+    "output": 23420,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 22865,
+    "totalTokens": 74419
+  },
+  "outcome": "completed",
+  "output_sha256": "94de133308390fd28c206ac9915f9d521ac07e475e1b4da3c5acd25ab94bfee3",
+  "completed_at": "2026-12-07T09:11:26.981427+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both language leads and takeaways say '样本量减小随机波动' / 'Size cuts random fluctuation' and '容量减小波动' / 'Size reduces noise'. As written, sample size itself reduces fluctuation; only increasing sample size does. The Chinese also omits 增大. Correct to '样本量增大能减小随机波动' / 'Larger samples reduce random fluctuation' and '样本量越大，波动越小；机制决定偏差' / 'Larger samples reduce noise; selection decides bias'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The selection check '已知、非零的被抽中机会' / 'known, nonzero chance' is necessary for a probability sample but not sufficient for representativeness: unequal inclusion probabilities can still bias an unweighted sample. For this middle-school lesson, specify equal chance for simple random sampling, or add a caveat that unequal probabilities require weighting."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English lead says 'A randomly samples all 500', which implies A surveyed the entire population; the design is a random sample of 40 from 500. Change to 'A randomly samples from all 500' or 'A draws a random sample of 40 from the 500' to match the Chinese and card 5."
+      }
+    ],
+    "evidence": [
+      "Card 3: 18/30=0.60=60%; Plan A uses random selection from all 600, Plan B is library-only; the stated conclusion that A is more suitable is correct.",
+      "Card 5: A 10/40=0.25=25%; B 48/160=0.30=30%; A is the better basis for the all-500 myopia rate because selection is from all 500, while B is basketball-only.",
+      "Card 2 block correctly says '样本量增大，波动通常更小' / 'larger ... vary less', but lead/takeaway omit '增大/larger'; this is the defect.",
+      "Card 4: known nonzero chance is not sufficient for representativeness; unequal probabilities can bias an unweighted sample.",
+      "Card 6: Chinese lead says from all 500; English says samples all 500, but card 5 and card 6 block say 40; translation inconsistency.",
+      "Card 7 correctly states mechanism first, then size; no answer leakage found; practice q1 and answer q1 are adjacent."
+    ]
+  }
+}

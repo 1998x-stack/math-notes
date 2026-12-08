@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S1-C11-001",
+  "fingerprint": "28b82371a7ffe9af27ce5454bd6a3c4f6ec17887a7fcc253e7598c9a9d57c0cb",
+  "call_id": "c92abc2ab1db4ed9b2afe0baee924ef7",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "594e5517483de69642c943c51b97d7cb3870fc5f39f5172376d742f5f2ea7834",
+  "image_sha256": [],
+  "usage": {
+    "input": 50943,
+    "output": 23299,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 22300,
+    "totalTokens": 74242
+  },
+  "outcome": "completed",
+  "output_sha256": "57b0aa3ef39069f56dfd6d12978b0d1047abd4705c3b645614a04b03438f225f",
+  "completed_at": "2026-12-04T18:44:37.814095+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "Practice q1 is both ill-posed and answer-leaking in both languages. The prompt already gives the full move '2 left, 4 down'; asking for A′,B′,C′ relative to A,B,C is exactly that given move, so the first part is answered in the prompt. No coordinates/diagram for A,B,C are supplied, so actual image positions are undefined. English 'Where are A′,B′,C′?' also drops the Chinese 'relative to A,B,C'. Fix by giving concrete coordinates, e.g. A(1,2), B(4,2), C(2,5), translate by (−2,−4), ask for A′,B′,C′ and a congruence/angle justification; do not state image coordinates in the prompt."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The card labelled 'example' is not a worked example: no triangle coordinates, grid, or diagram are given for 'triangle ABC' and '3 right, 2 up'. Chinese says '3格' without a grid; English drops the unit entirely. A student cannot verify the claimed A′,B′,C′ or compare sides/angles. Fix by supplying a grid or coordinates and showing the check, e.g. A(0,0), B(3,0), C(1,2) → A′(3,2), B′(6,2), C′(4,4), with AB=A′B′=3, AC=A′C′=√5, BC=B′C′=√8."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The answer explanation is not equivalent across languages and uses nonstandard terminology. Chinese says '三组对应点连线同向且等长'; segments are undirected, so middle-school wording should be '平行（或共线）且相等' as on page 2. English omits the join evidence entirely and says 'Same move keeps...' (the conclusion) plus equal sides/angles; equal sides/angles alone would also hold for a reflection, so it does not by itself justify direction preservation. Fix both to: AA′, BB′, CC′ are parallel (or collinear) and equal; corresponding sides and angles are equal, so shape, size and direction are unchanged."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English is ambiguous: 'if the points lie along the move, the joins are collinear' could mean the corresponding pair A,A′ (which always lies along the move), making the condition trivial. Chinese means the two original points A and B. Fix: 'if the original points A and B lie on a line parallel to the translation direction, then AA′ and BB′ are collinear.'"
+      }
+    ],
+    "evidence": [
+      "Core translation facts checked: for translation vector v, B′−A′=(B+v)−(A+v)=B−A, so AB ∥ A′B′ and |AB|=|A′B′|; corresponding angles are preserved. The formulas AA′=BB′ and AA′=BB′=CC′ are true for a nonzero translation. If original points A,B lie on a line parallel to v, then AA′ and BB′ are collinear; otherwise they are parallel.",
+      "Page 3 concrete re-check used to test the proposed fix: A(0,0), B(3,0), C(1,2), v=(3,2) gives A′(3,2), B′(6,2), C′(4,4); AB=A′B′=3, AC=A′C′=√5, BC=B′C′=√8; side vectors and angles are unchanged.",
+      "Page 4: the prompt already states the move (−2,−4). The requested relative position of A′,B′,C′ is exactly that move, so q1's first part is answered in the prompt; without A,B,C coordinates the actual positions are undefined.",
+      "Page 2/5 terminology: page 2 correctly says corresponding joins are parallel or collinear and equal; page 5 Chinese changes this to '同向且等长' for undirected segments, and English page 5 omits the join property. This is a mathematical/pedagogical equivalence defect, not a translation-only style point.",
+      "Page 6 summary and the general claims 'translation preserves shape, size and direction' and 'corresponding sides/angles equal' are mathematically correct; no false equation was found. The deck still fails because page 4 leaks the practice answer and page 3 is not an independently checkable worked example."
+    ]
+  }
+}

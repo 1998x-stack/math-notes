@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-015",
+  "fingerprint": "21888e6a6feb54e4f3d96df7a43ea0bcc994b9ea468fc027085c8ba463985ac7",
+  "call_id": "b80a191a671f4e9b9225e43d1e3a5b8b",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "99f9e76821fe48e08337ea3a88437321565d31fbf3e295730685dab6cde94d7f",
+  "image_sha256": [],
+  "usage": {
+    "input": 50697,
+    "output": 19188,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18640,
+    "totalTokens": 69885
+  },
+  "outcome": "completed",
+  "output_sha256": "3758be06c1019dfefa5f1f9fd9a480fdb850fec86539b0af464db5d10cb84d82",
+  "completed_at": "2026-12-07T07:58:30.901258+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English series and cover eyebrow say 'Lower secondary · Functions' while the Chinese deck says '初中补充 · 函数' and the topic is an editorial_syllabus_extension with grade null. Add the supplement qualifier (e.g. 'Lower secondary supplement · Functions') so the English deck does not present the topic as ordinary official lower-secondary coverage."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Chinese takeaway '端点内用第一段' is mathematically imprecise: 8 is inside the interval, not an endpoint. Change to '区间内用第一段' or '在 0≤x≤10 内用第一段' to match the lead and the English 'Inside the first interval, use the first piece'."
+      }
+    ],
+    "evidence": [
+      "Page 2 defines f(x)=2x for 0≤x≤10 and f(x)=20+3(x−10) for x>10 in both languages; at x=10 the first piece gives 20 and the second expression has limiting value 20, consistent with the stated endpoint assignment.",
+      "Page 3: x=14>10, so 14−10=4 and f(14)=20+3×4=32; both languages give the same calculation and answer.",
+      "Pages 4–5: x=8 satisfies 0≤8≤10, so f(8)=2×8=16; page 4 does not reveal the answer, and page 5 has answer_to 'water-8' matching the practice question_id.",
+      "Page 6: the junction check f(10)=20 and the interval statement 0≤x≤10, x>10 are mathematically consistent in both languages.",
+      "Source-scope evidence: the topic is marked editorial_syllabus_extension with grade null and the Chinese series/eyebrow explicitly says '初中补充'; the English series/eyebrow omits 'supplement'.",
+      "Translation evidence: Chinese page 5 takeaway says '端点内用第一段', while English says 'Inside the first interval, use the first piece'; the Chinese wording should be corrected to '区间内'."
+    ]
+  }
+}

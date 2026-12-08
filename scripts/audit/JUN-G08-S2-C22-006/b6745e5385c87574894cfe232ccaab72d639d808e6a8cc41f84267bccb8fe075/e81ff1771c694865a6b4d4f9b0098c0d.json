@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G08-S2-C22-006",
+  "fingerprint": "b6745e5385c87574894cfe232ccaab72d639d808e6a8cc41f84267bccb8fe075",
+  "call_id": "e81ff1771c694865a6b4d4f9b0098c0d",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "5bf046d5842c3da66d874b419d145f8f26bb9a5177ff07ef63034924cd412cb4",
+  "image_sha256": [],
+  "usage": {
+    "input": 51817,
+    "output": 12279,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11529,
+    "totalTokens": 64096
+  },
+  "outcome": "completed",
+  "output_sha256": "95ade34ff93a0c82f5191dfaa20db7742be4025c216ae9f7e12547e04dddf2a2",
+  "completed_at": "2026-12-07T03:20:27.808974+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P0",
+        "message": "The worked-example sequence is internally inconsistent and the written proof is invalid for the stated prompt. Page 4 asks to prove that rectangle ABCD with AB=BC is a square, but page 5 changes the prompt to rhombus ABCD with ∠A=90° while keeping rectangle reasoning and the takeaway 'Rectangle + equal adjacent sides → square.' For the rhombus prompt, 'all sides equal' alone only proves a rhombus; the proof never uses ∠A=90° to establish all right angles. Correct page 5 to complete the page 4 rectangle example (use rectangle right angles, equal opposite sides, and AB=BC), or rewrite it as a complete rhombus proof using ∠A=90° plus adjacent/opposite angle relations. Keep the rhombus question for practice page 6 and answer page 7."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The English lead is not equivalent to the Chinese lead: zh '用菱形的边、角性质' says to use side and angle properties, while en 'Use rhombus angle properties' omits the side property even though the conclusion relies on four equal sides. Change the English lead to 'Use the rhombus's side and angle properties.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: coordinates A(-2,-2), B(2,-2), C(2,2), D(-2,2) give AB=BC=CD=DA=4, diagonals AC=BD=4√2, slopes 1 and -1, and intersection O=(0,0); AC=BD and AC⊥BD are correctly represented, and the diagonals bisect each other at O.",
+      "Page 3: for a square, rectangle properties (four right angles, equal opposite sides) and rhombus properties (four equal sides, perpendicular diagonals) both hold; the listed inherited properties are correct.",
+      "Page 4: rectangle ABCD with AB=BC implies AB=BC=CD=DA because opposite sides of a rectangle are equal; together with the rectangle's right angles this indeed proves a square. The problem itself is valid.",
+      "Page 5: for rhombus ABCD with ∠A=90°, the valid proof is: all sides are equal by the rhombus definition; adjacent angles are supplementary and opposite angles are equal, so ∠B=∠C=∠D=90°; hence ABCD is a square. The supplied reasoning instead says opposite sides give AB=CD and BC=AD, then all sides equal, and omits the right-angle step; for the rhombus prompt this only establishes a rhombus, not a square.",
+      "Pages 6-7: the practice prompt rhombus ABCD with ∠A=90° is answerable, and the answer page correctly uses supplementary adjacent angles and equal opposite angles to get four right angles, plus four equal sides, so the conclusion that ABCD is a square is justified.",
+      "Page 8: both criteria 'rectangle + equal adjacent sides' and 'rhombus + one right angle' are correct for identifying a square.",
+      "Bilingual comparison: all mathematical statements match except page 7's English lead, which drops 'side' from the Chinese '边、角性质'; page 2's 'O is the centre' is true in a square but is a slightly different caption from the Chinese 'O 为交点' and does not affect correctness."
+    ]
+  }
+}

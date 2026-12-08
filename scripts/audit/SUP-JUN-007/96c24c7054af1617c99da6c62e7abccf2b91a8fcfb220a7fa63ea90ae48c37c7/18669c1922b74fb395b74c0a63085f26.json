@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-007",
+  "fingerprint": "96c24c7054af1617c99da6c62e7abccf2b91a8fcfb220a7fa63ea90ae48c37c7",
+  "call_id": "18669c1922b74fb395b74c0a63085f26",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "eef7c38967b04f8b06f619d9ea0d20e02ad8754c10376d577ba2e625d3b622e3",
+  "image_sha256": [],
+  "usage": {
+    "input": 50544,
+    "output": 20510,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20117,
+    "totalTokens": 71054
+  },
+  "outcome": "completed",
+  "output_sha256": "8b24d79b93cf4e814c1e2d4d9aaa9ed8851106a0fe82d371372d12fa09d289ac",
+  "completed_at": "2026-12-07T07:17:21.740423+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Both language decks state in the summary that the denominator is 'not the number of data values'. This is misleading when weights are frequencies: Σw_i is then the total frequency, i.e. the total number of observations. Reword to: the denominator is the total weight; if the weights are frequencies, it is the total frequency, not the number of distinct values."
+      }
+    ],
+    "evidence": [
+      "Page 2 formula checked: x̄ = Σw_i x_i / Σw_i with w_i ≥ 0 and Σw_i > 0; this matches the finite weighted-mean definition.",
+      "Page 3 example re-solved: 2×80 + 3×90 + 5×85 = 160 + 270 + 425 = 855; total weight = 2+3+5 = 10; 855/10 = 85.5, matching the displayed result.",
+      "Pages 4–5 practice re-solved: 1×70 + 2×80 + 3×90 = 70 + 160 + 270 = 500; total weight = 1+2+3 = 6; 500/6 = 250/3 ≈ 83.3; the answer card immediately follows and question_id/answer_to match.",
+      "Both decks use the same formula MathML, values, weights, sequence, practice ID and answer ID; no figure, figure_spec or figure_scene is present, so no diagram geometry or label conflict arises.",
+      "Source scope is labelled as a lower-secondary data-analysis supplement without claiming an exact grade or official coverage; this is consistent with the editorial supplement source."
+    ]
+  }
+}

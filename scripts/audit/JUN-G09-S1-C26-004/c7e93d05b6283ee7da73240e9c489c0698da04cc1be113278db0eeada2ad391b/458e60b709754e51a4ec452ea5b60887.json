@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G09-S1-C26-004",
+  "fingerprint": "c7e93d05b6283ee7da73240e9c489c0698da04cc1be113278db0eeada2ad391b",
+  "call_id": "458e60b709754e51a4ec452ea5b60887",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "9cb4b8e3f9e759232195e3ce01976751b83414cbf0c43f934e43e982fb0d9555",
+  "image_sha256": [],
+  "usage": {
+    "input": 51419,
+    "output": 10842,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10190,
+    "totalTokens": 62261
+  },
+  "outcome": "completed",
+  "output_sha256": "d84467630049f33be5e77ac248dbd6b97a1f8b9f0fc2141aad3a758cfccdc665",
+  "completed_at": "2026-12-07T05:11:04.350015+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English deck renders 对称轴 as 'axis' on pages 2, 3, 5 and 6. 'Axis' alone is ambiguous with a coordinate axis and is not the precise middle-school term. Use 'axis of symmetry' consistently in titles, leads, tasks and feedback."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English title 'The sign of a decides' is grammatically incomplete and does not say what is decided; it weakens the equivalent of 'a 的符号决定最值'. Change it to 'The sign of a decides the extremum' or 'Sign of a: minimum or maximum'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead 'Find the vertex, axis and extremum.' omits the explicit method 'using vertex form' and the precise 'axis of symmetry' from the Chinese lead. Change to 'Use vertex form to find the vertex, axis of symmetry and extremum.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English feedback says 'maximum 4' without a verb and without the location, while the Chinese says 最大值是 4. Write 'the maximum value is 4 at x=−2' and use 'axis of symmetry'."
+      }
+    ],
+    "evidence": [
+      "zh-CN p3: y=2(x−1)²−3 gives h=1, k=−3, vertex (1,−3), axis x=1; a=2>0 gives global minimum −3 at x=1. The figure_spec parameters a=2, h=1, k=−3 match this example.",
+      "zh-CN p5–6: y=−(x+2)²+4 = −(x−(−2))²+4, so vertex (−2,4), axis x=−2; a=−1<0 gives maximum value 4 at x=−2. The feedback card matches the practice card and answer_to/question_id pair.",
+      "en p3 and p6 preserve the same numerical vertex, axis and extremum values; no mathematical contradiction was found between languages.",
+      "en terminology check: 对称轴 is translated as 'axis' on pp.2,3,5,6; p4 title 'The sign of a decides' is incomplete; p6 'maximum 4' is elliptical. These are translation/pedagogical clarity issues, not P0 mathematical errors.",
+      "The practice page p5 does not leak the answer; it gives only the task and the rewrite hint, and the answer appears on the immediately following p6.",
+      "Student-feed pedagogy is complete: hook, explain, worked example, sign comparison, independent practice, immediate feedback. Six pages and at most three blocks per page fit the middle-school mobile budget.",
+      "Source metadata identifies an imported grade-9 curriculum row; the deck makes no unverified exam or board provenance claim."
+    ]
+  }
+}

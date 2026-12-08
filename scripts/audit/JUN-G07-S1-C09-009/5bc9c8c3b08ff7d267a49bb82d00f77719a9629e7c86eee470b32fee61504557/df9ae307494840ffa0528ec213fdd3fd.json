@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S1-C09-009",
+  "fingerprint": "5bc9c8c3b08ff7d267a49bb82d00f77719a9629e7c86eee470b32fee61504557",
+  "call_id": "df9ae307494840ffa0528ec213fdd3fd",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a3c2964a2ec2c49875be7b18f15a03f47e887d5dbcde3fdc660ef17fc37cfa2c",
+  "image_sha256": [],
+  "usage": {
+    "input": 51399,
+    "output": 12512,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12092,
+    "totalTokens": 63911
+  },
+  "outcome": "completed",
+  "output_sha256": "5a46e79a4352cd8655ac0c55747c55867b0c53722a9ed926c803a9a57327788d",
+  "completed_at": "2026-12-04T18:32:47.568674+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English takeaway is not equivalent to the Chinese takeaway: zh-CN says '平方差写成和乘差；完全平方要有中间项。' but en says only 'Difference of squares: sum times difference.' Add the second clause, e.g. 'and a perfect square needs a middle term' (the English feedback block already states the example-specific version)."
+      }
+    ],
+    "evidence": [
+      "Page 2: a²−b²=(a+b)(a−b) verified by expansion; identity holds for all real a,b with no domain restriction.",
+      "Pages 3–4: a²+2ab+b²=(a+b)² and a²−2ab+b²=(a−b)² verified by expansion; signs and middle terms match.",
+      "Page 5: x²−6x+9 = x²−2·x·3+3² = (x−3)²; the middle-term check −2·x·3=−6x is correct.",
+      "Pages 6–7: x²−25 = x²−5² = (x+5)(x−5); (x−5)²=x²−10x+25, so the feedback's rejection of (x−5)² is correct. The practice page withholds the answer and question_id/answer_to match.",
+      "All cards: zh-CN and en use identical MathML formulas, same page order and purposes, no figures, no answer leakage on the practice page, and no invented exam provenance; content is within Grade 7 formula-based factorisation scope.",
+      "Page 7 bilingual check: the Chinese takeaway contains two general clauses, while the English takeaway contains only the first; the English feedback block retains the second only in example-specific form."
+    ]
+  }
+}

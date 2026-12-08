@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S2-C12-006",
+  "fingerprint": "7ba9ead6a77aa215bc30d33e772c7cc4672451d70634199b3deb762545c2c4f1",
+  "call_id": "12655a40ea664cf98625ada14e43eac6",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "9fc46bc7bfde4f8de58aa19f9de95d3c3666314af616e167a892c2c2ac0146f5",
+  "image_sha256": [],
+  "usage": {
+    "input": 51248,
+    "output": 28713,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 28157,
+    "totalTokens": 79961
+  },
+  "outcome": "completed",
+  "output_sha256": "556d14bd2078a81d464a663d3a14dd30a435cd9a90c08ff3625466e8002a84e5",
+  "completed_at": "2026-12-04T18:56:15.971029+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "Both zh-CN and en answer/feedback pages give the correct derivation for 16^{3/4}=8, but they omit the Skill-mandated typical error/remedy for the practice feedback. Add a concise common-error block, e.g. warning against confusing a^{m/n} with (a^m)/n or forgetting the fourth root, with the correction: use (16^{1/4})^3 = 2^3 = 8."
+      }
+    ],
+    "evidence": [
+      "Page 2: with a>0 and n a positive integer, the principal n-th root is well-defined and a^{1/n}=n√a is correct.",
+      "Page 3: for a>0, m integer, n positive, both n√(a^m) and (n√a)^m equal a^{m/n}; negative m remains defined because a^m>0 and n√a>0.",
+      "Page 4: a^{-m/n}=1/a^{m/n}; a>0 keeps a^{m/n} positive and nonzero, so the reciprocal is defined.",
+      "Page 5: 8^{-2/3}=1/8^{2/3}=1/(8^{1/3})^2=1/2^2=1/4; 8^{1/3}=2 and 2^2=4.",
+      "Page 6: practice is 16^{3/4} with no numeric answer shown; question_id q-16-34 matches answer_to on page 7.",
+      "Page 7: 16^{3/4}=(16^{1/4})^3=2^3=8; 16^{1/4}=2 because 2^4=16.",
+      "Both languages use identical MathML for all five formulas and equivalent instructional wording; no figures, domain endpoints, or counterexample claims are present.",
+      "Source scope matches the given topic: a>0, n positive, m integer; no invented exam provenance or official-curriculum claim is made.",
+      "Deck-level: example, independent practice, and immediate next-page answer are present; the remaining defect is the missing typical-error/remedy element on the feedback page."
+    ]
+  }
+}

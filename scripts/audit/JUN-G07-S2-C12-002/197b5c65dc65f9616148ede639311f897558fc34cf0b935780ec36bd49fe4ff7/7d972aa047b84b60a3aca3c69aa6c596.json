@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S2-C12-002",
+  "fingerprint": "197b5c65dc65f9616148ede639311f897558fc34cf0b935780ec36bd49fe4ff7",
+  "call_id": "7d972aa047b84b60a3aca3c69aa6c596",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "2a14f271ac431043785ad88c6c562a79252aedc960768314f5e0437894e0c9f4",
+  "image_sha256": [],
+  "usage": {
+    "input": 50830,
+    "output": 21424,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20671,
+    "totalTokens": 72254
+  },
+  "outcome": "completed",
+  "output_sha256": "723e7bd27d6e778e49f8d9b46fbc1d4d9ed3ee96140229000d8868d7296f5fb8",
+  "completed_at": "2026-12-04T18:52:00.454733+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Chinese cue '记条件' says 'remember the condition', but √(a²)=|a| is stated for all real a and has no extra condition; the English cue is only 'Remember'. This is a misleading mathematical cue and a zh/en mismatch. Change the Chinese cue to '记结论' or '记住结果' and align the English cue to 'Remember the result' or equivalent."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The card is layout 'summary' with purpose 'recap' but introduces √(a²)=|a| for the first time; it is not explained earlier and is outside the stated goal. A recap should only review already taught content. Move the identity to a concept/derivation/example card before the recap (add a brief justification such as |a|≥0 and |a|²=a²), or remove it, and make the final card a true recap."
+      }
+    ],
+    "evidence": [
+      "Deck-level: both zh-CN and en have 6 cards in the same order, no figures, and the mathematical scope matches the packet topic description and formulas; no exam-board provenance is claimed.",
+      "Page 2: Under a≥0, x²=a gives the square roots; for a>0 they are ±√a, for a=0 the only root is 0, and for a<0 there is no real root. Both languages state positive two opposite roots, zero one root, and negative no real root; the principal root is nonnegative.",
+      "Page 3: 3²=9 and (-3)²=9, so the square roots of 9 are ±3; the principal square root is 3, so √9=3. Both languages agree.",
+      "Page 4: The practice asks for the square roots and principal square root of 16, with the answer withheld; it uses question_id q1.",
+      "Page 5: 4²=16 and (-4)²=16, so the square roots of 16 are ±4; the principal square root is 4, so √16=4. The answer card uses answer_to q1 and correctly warns not to write √16=±4. Both languages agree.",
+      "Page 6: For a=-3, (-3)²=9, so √((-3)²)=√9=3=|-3|; the identity √(a²)=|a| is correct for all real a since |a|≥0 and |a|²=a². Both languages state the same formula and example; the cue and sequencing issues are flagged above.",
+      "Translation check: Pages 1-5 and the mathematical content of page 6 (title, lead, formula, blocks, takeaway) are sentence-by-sentence equivalent in meaning; the only material mismatch found is the page 6 cue.",
+      "Difficulty check: The perfect-square examples 9 and 16 are appropriate for an initial grade 7 lesson on distinguishing square roots from the principal square root; the absolute-value identity uses prior absolute-value knowledge, but its placement on a recap card is the pedagogical issue flagged above."
+    ]
+  }
+}

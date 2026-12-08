@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G11-S2-C11-001",
+  "fingerprint": "d9c7e45c232c0ec92b2ab941d99eff7072ab9c07d64a25b0a3255b25a2f21855",
+  "call_id": "ab001fd219da43f29101df26dafcf2ab",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b1b49924a6366d657b75ee33c75b6acf50c097161695510790f9d29940c0ec94",
+  "image_sha256": [],
+  "usage": {
+    "input": 52386,
+    "output": 23689,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 22997,
+    "totalTokens": 76075
+  },
+  "outcome": "completed",
+  "output_sha256": "de169fe7aa24a2bc613096bb092fe8188fa9bf963d0cccdb1ab42226bbe0f2e4",
+  "completed_at": "2026-12-07T12:57:34.410037+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The definition and sign-cue block omit the horizontal-line endpoint convention. The lead defines inclination using the line's 'upward direction,' which is undefined for a horizontal line, while the block only says k=0 is horizontal rather than stating α=0. Add explicitly that a horizontal line has α=0 by convention, and make the k=0 cue state α=0 in both languages."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Angle units are inconsistent across the deck: page 2 states α∈[0,π) (radians), but pages 4–7 use 45° and 135°. Use α=π/4 and α=3π/4 (optionally with 45°/135° in parentheses) or change the stated interval to [0°,180°) consistently in both languages."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English card 2 says the vertical line 'has no slope,' which is imprecise and conflicts with 'slope is undefined' on card 3 and in the goal wording. Replace it with 'slope is undefined' to avoid confusion with zero slope; the Chinese '斜率不存在' is already precise."
+      }
+    ],
+    "evidence": [
+      "Card 5 recomputation: (5−2)/(4−1)=1; the unique α in [0,π) with tan α=1 is π/4 (45°), so the numerical answer is correct but its degree notation conflicts with the radian domain.",
+      "Card 7 recomputation: (−1−3)/(2−(−2))=−4/4=−1; the unique α in [0,π) with tan α=−1 is 3π/4 (135°); the calculation is correct, but the same degree/radian notation conflict appears.",
+      "Card 4 figure check: A(1,2), H(4,2), B(4,5); AH=3 and HB=3, ∠HAB=45°, and ∠AHB=90°; the figure and caption match the next card's slope.",
+      "Card 2 check: α∈[0,π) and k=tan α for α≠π/2 is correct for nonvertical lines; the vertical case α=π/2 with undefined slope is correctly stated. The horizontal-line convention α=0 is not explicitly defined.",
+      "Translation check: page-by-page mathematical content matches in zh-CN and en; the main wording defect found is English 'has no slope' on card 2 versus the correct 'slope is undefined' used on card 3.",
+      "Source-scope check: no exam provenance is claimed; the packet contains no original problem text to preserve, and the examples are generic teaching examples rather than cited board questions."
+    ]
+  }
+}

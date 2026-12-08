@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G10-S1-C03-006",
+  "fingerprint": "e7943bf66db679529e5003a4ce2f18185f2b3174df86120a86e463a5a9e47b18",
+  "call_id": "ebb427c116a74a8d8ab525c0182ec210",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e16ae29b90fdb9c707ea9cbdfe5f6c3fefa6d2f0b2eb16538ccaa4f4698d2910",
+  "image_sha256": [],
+  "usage": {
+    "input": 51272,
+    "output": 25311,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 24555,
+    "totalTokens": 76583
+  },
+  "outcome": "completed",
+  "output_sha256": "200aa9799816daadf67999d3ed23a41196f95a40fb3c4d7907b27f1329e2cbeb",
+  "completed_at": "2026-12-07T10:43:21.889121+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "zh-CN takeaway “最值属于整个定义域” is literally false/ambiguous: the extremum value f(x₀) need not belong to D. Replace with “最值是在整个定义域上比较得到的” or “最值是整体概念”, matching the correct English “Extrema are global over the domain.”"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The card is titled “配方定顶点”/“Complete the square” but the displayed formula y=(x−2)²+1 is already vertex form, so no completing-the-square step is demonstrated. Start from y=x²−4x+5 and show y=(x−2)²+1, or relabel the card as “vertex form” in both languages."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The “基本不等式”/“Basic inequality” entry omits the equality condition (terms equal) needed to attain the bound and uses a non-standard English name. State positivity and equality when terms are equal, and use “AM–GM inequality” or an equivalent standard English term."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The English hint “Vertex first, then endpoints” omits the zh-CN condition “先看顶点是否在区间内”. Change it to “Check whether the vertex lies in the interval first, then compare the endpoints.”"
+      },
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "Feedback gives the correct values and a reason but lacks a typical error/correction and the endpoint comparison values. Add, for example, f(0)=3, f(3)=6, and a common error such as ignoring the endpoint or treating the vertex value as the maximum."
+      }
+    ],
+    "evidence": [
+      "Page 2: the formal definition f(x)≤f(x₀) for all x∈D is correct, but the zh-CN takeaway misstates the scope; e.g. f(x)=x² on [1,2] has maximum 4, and 4∉[1,2].",
+      "Page 3: y=(x−2)²+1 has vertex (2,1); the vertex value is correct, but the displayed expression is already completed-square form, so the named method is not worked.",
+      "Page 4: f(0)=5, f(4)=5, f(2)=1 for y=(x−2)²+1 on [0,4], so min 1 and max 5 are correct; the fixed quadratic figure matches this function.",
+      "Pages 7–8: f(0)=3, f(1)=2, f(3)=6 for y=(x−1)²+2 on [0,3], so min 2 at x=1 and max 6 at x=3 are correct.",
+      "Page 6: the basic inequality a+b≥2√(ab) for a,b>0 has equality at a=b; the card mentions positivity but not this attainment condition.",
+      "Page 7: zh-CN says “先看顶点是否在区间内，再比较端点”; en says only “Vertex first, then endpoints”, losing the interval-inclusion check.",
+      "Page 8: the answer values and x-values are correct, but the feedback does not show the endpoint comparison values or a typical error/correction."
+    ]
+  }
+}

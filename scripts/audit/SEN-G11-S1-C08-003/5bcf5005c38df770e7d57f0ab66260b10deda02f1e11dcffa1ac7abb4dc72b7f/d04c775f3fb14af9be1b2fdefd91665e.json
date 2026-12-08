@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G11-S1-C08-003",
+  "fingerprint": "5bcf5005c38df770e7d57f0ab66260b10deda02f1e11dcffa1ac7abb4dc72b7f",
+  "call_id": "d04c775f3fb14af9be1b2fdefd91665e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "4edbda3b6f96850f66a9842afa01f3ffdb05d9159b523b0df248ad3719448c37",
+  "image_sha256": [],
+  "usage": {
+    "input": 51547,
+    "output": 15937,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15310,
+    "totalTokens": 67484
+  },
+  "outcome": "completed",
+  "output_sha256": "7f82dccc09e2b730e0fd020b327caf2edb8435bb217bc919c99100910d0e48df",
+  "completed_at": "2026-12-07T12:20:14.392161+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The coordinate formula a·b=x1x2+y1y2 and the equivalence a⊥b⇔x1x2+y1y2=0 are stated without the required standard orthonormal basis assumption. In an oblique coordinate basis the formula fails. Add “in a standard orthonormal basis” / “在标准正交基下” to page 4, and make the page 3 coordinate example/caption consistent with that assumption."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover title “Projection first” omits the topic “dot product” that is explicit in the Chinese title “数量积：先看投影”. This weakens cover information scent and is not pedagogically equivalent. Use a title such as “Dot product: projection first”."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The English page title “Coordinates and perpendicular” is ungrammatical and less precise than the Chinese “坐标公式与垂直判定”. Replace it with “Coordinate formula and perpendicularity test” or equivalent."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The English takeaway “A dot product of 0 with nonzero vectors gives perpendicularity” is ambiguous and can be read as the dot product of the zero vector. Replace it with “If a·b=0 and both vectors are nonzero, then a⊥b.”"
+      }
+    ],
+    "evidence": [
+      "Page 2: For nonzero a,b and angle θ∈[0,π], a·b=|a||b|cos θ is correctly stated; the deck correctly restricts the angle definition to nonzero vectors and notes the result may be negative.",
+      "Page 3: a=(3,2), b=(4,0) gives a·b=3×4+2×0=12; |b|=4, so the signed scalar projection of a onto b is (a·b)/|b|=12/4=3. The built-in “projection” figure matches these exact values.",
+      "Pages 5–6: a=(1,2), b=(4,−2) gives a·b=1×4+2×(−2)=4−4=0. Both vectors are nonzero, so a⊥b. The practice/answer pair is mathematically correct and correctly linked by question_id/answer_to.",
+      "Page 4: The perpendicular criterion is valid for nonzero vectors in a standard orthonormal coordinate basis, but the deck does not state that basis assumption; this is the substantive conditional gap.",
+      "Translation comparison: The mathematical formulas, page order, example values, practice values, and answer linkage are consistent across zh-CN and en. The remaining translation issues are the cover title omission, the page 4 title wording, and the page 6 ambiguous takeaway."
+    ]
+  }
+}

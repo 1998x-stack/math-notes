@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G08-S2-C20-007",
+  "fingerprint": "0824fc17c7844a05165ea3ba5557a83c0fc18682aeff2cd9bd32e5d449825ced",
+  "call_id": "84136787500d468f8b885b859b54f151",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6e9f39cafc53ece98e2a338b3ad9b495995b3625b66f1fea20582c3dee5af651",
+  "image_sha256": [],
+  "usage": {
+    "input": 51106,
+    "output": 25178,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 24432,
+    "totalTokens": 76284
+  },
+  "outcome": "completed",
+  "output_sha256": "2f7fabc05d1e0e58a612de2510cf6ef58ab9a9668cbd408b57b9c95410675875",
+  "completed_at": "2026-12-04T19:44:21.007740+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "The taxi task is under-specified. '起步价 8 元，每千米加 2 元' / 'base fare 8 yuan, 2 yuan per km' does not state whether the 8 yuan includes any distance. The answer on page 5 assumes y=8+2x for all x in [0,10]. If the base fare includes the first 3 km (a standard reading of 起步价), the model is piecewise: y=8 for 0<=x<=3 and y=8+2(x-3) for 3<x<=10, and a 20-yuan budget gives x<=9, not 6. State explicitly 'fixed charge 8 yuan plus 2 yuan per km from 0' or give the included distance and solve the piecewise model; do not present y=8+2x as the only model."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English 'linear model' / 'linear' is broader than the Chinese '一次函数' with k != 0. Constant functions (k=0) are often called linear in English. The formula says k != 0, but the title and goal do not. Use 'first-degree linear function of the form y=kx+b, k != 0' or 'linear model with nonzero gradient' consistently in English."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English deck omits parts of the Chinese pedagogical instructions. The cover lead 'Model tank and fare problems' omits 'write a model and determine the domain'; the cover takeaway 'Name variables first' omits 'then write the relation'; page 6 'Constant rate of change' is a property rather than the Chinese instruction 'check whether the rate of change is constant.' Restore these steps or equivalent wording so both languages teach the same procedure."
+      }
+    ],
+    "evidence": [
+      "zh-CN page 3: V=20+5t; capacity 60 gives 20+5t<=60, so t<=8, and t>=0, hence 0<=t<=8. V=45 gives 20+5t=45, so t=5 min. Correct.",
+      "Both languages pages 4-5: Under y=8+2x, y<=20 gives x<=6; 6<=10, so the arithmetic is correct for the stated linear model.",
+      "Pages 4-5 ambiguity check: If 8 yuan includes the first 3 km, y=8 for 0<=x<=3 and y=8+2(x-3)=2x+2 for x>3; y<=20 gives x<=9, and 9<=10. The same wording therefore admits a different answer (9 km vs 6 km), so the practice answer is not determined without an explicit fare rule.",
+      "Pages 2 and 6: Chinese '一次函数' requires k != 0; English 'linear model' commonly includes k=0 (constant function). The formula y=kx+b, k != 0 is correct for the Chinese term, but the English prose should state the nonzero-gradient restriction.",
+      "Pages 1-6: Formulas and page order match across languages; the tank example and linear-model arithmetic are correct. No figure is used, so there is no diagram geometry to verify."
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S1-C02-006",
+  "fingerprint": "488ac7516a3d735b9b7f76e30c02b7dd0300edf8b3d37f4cd24e82452a2f7cc2",
+  "call_id": "c82f4edb66b54a38988af6c4fe0962f9",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f9479d2f31fb99f60eb889080f96bdc8c2019404a781843835f4eb15adcfe3c8",
+  "image_sha256": [],
+  "usage": {
+    "input": 52702,
+    "output": 12538,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11826,
+    "totalTokens": 65240
+  },
+  "outcome": "completed",
+  "output_sha256": "4b7863b61449f7e4c5678ba8300e42911b4381b015b33cdd7536d8156ea48007",
+  "completed_at": "2026-12-04T17:28:24.508779+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck goal claims mixed-number addition and subtraction, but pages 5-6 only teach subtraction with borrowing; no mixed-number addition is shown or practiced. Add a concise mixed-number addition example (e.g. 2 1/3 + 1 1/2 = 2 2/6 + 1 3/6 = 3 5/6) or narrow the goal to mixed-number subtraction."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead 'Same: add. Different: common denominator. Simplify.' says 'add' for same denominators and omits subtraction, unlike Chinese '同分母直接算；异分母先通分；结果约分。' Use 'Same denominator: add or subtract directly. Different denominators: find a common denominator first. Simplify the result.'"
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English goal block 'Choose method; simplify.' omits the Chinese requirements '会判断分母，正确通分'. Restore them: 'Identify the denominators; find the correct common denominator; simplify the result.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English title/lead 'Borrow from the whole' / 'Borrow 1 from the whole number.' omits the condition that the fractional part is insufficient (Chinese '分数部分不够减'). The displayed subtraction starts at 2 5/4 − 1 2/4, so the reason for borrowing is not visible. State 'Since 1/4 < 2/4, borrow 1 from the 3' before the rewrite."
+      }
+    ],
+    "evidence": [
+      "Page 2: same-denominator formula a/c ± b/c = (a±b)/c is correct for c≠0; the deck states c≠0 and asks to simplify.",
+      "Page 3: 1/2 + 1/3 = 3/6 + 2/6 = 5/6; 5/6 is simplest.",
+      "Page 4: 3/4 − 1/6 = 9/12 − 2/12 = 7/12; 7/12 is simplest.",
+      "Page 5-6: 3 1/4 = 13/4 = 2 + 5/4; 1 1/2 = 1 2/4 = 6/4; 13/4 − 6/4 = 7/4 = 1 3/4. The final mixed-number answer is correct.",
+      "Page 7-8: practice 1/2 + 1/6 = 3/6 + 1/6 = 4/6 = 2/3; answer follows the practice page and does not leak before it.",
+      "Page 9: summary correctly states same-denominator rule, common-denominator step, borrowing when needed, and simplification.",
+      "No figures are used; no figure-answer leakage or diagram-geometry issue applies.",
+      "Translation check: formulas and numerical answers match across zh-CN and en; the listed P1 issues are missing conditions/wording, not arithmetic errors."
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S1-C09-008",
+  "fingerprint": "853ff128432ae60344efada7712f645a336746e7b26e1bb75408c211e79fa9b6",
+  "call_id": "7a8ebe957e9e43ffba114b46d636c375",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b10321b6717cba34c7c3f87672e23c7accd1107538269f692da3be9cd3bcc253",
+  "image_sha256": [],
+  "usage": {
+    "input": 51697,
+    "output": 19392,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19008,
+    "totalTokens": 71089
+  },
+  "outcome": "completed",
+  "output_sha256": "c1f67e7ac468027110cecd7a5542318308bd115dad07faaaea7bf32a27c5d6a9",
+  "completed_at": "2026-12-04T18:34:44.111734+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Both zh-CN and en page 6 say the lowest powers of a and b give 5ab. The lowest powers give ab; the coefficient 5 comes from GCF(15,10)=5. Rewrite as: GCF(15,10)=5 and the lowest powers of shared letters are a and b, so the common factor is 5ab."
+      }
+    ],
+    "evidence": [
+      "Page 2: ab+ac=a(b+c) is the distributive identity; the coefficient-GCF and lowest-shared-power rule is valid for monomial common factors.",
+      "Page 3: 3xy(2x−3y)=6x²y−9xy²; quotient checks are (6x²y)/(3xy)=2x and (−9xy²)/(3xy)=−3y.",
+      "Page 4: 6x(2xy+3y²)=12x²y+18xy² is true but incomplete; 6xy(2x+3y)=12x²y+18xy² is the complete factorization.",
+      "Pages 5–6: 5ab(3a−2b)=15a²b−10ab²; the practice page does not leak the answer, and question_id/answer_to match.",
+      "The zh-CN and en versions are sentence-by-sentence mathematically equivalent; no exam-provenance claims are made, and the grade-7 middle-school scope matches the topic.",
+      "The page 6 explanation misattributes the coefficient 5 to the letter part; the final formula is correct, but the explanatory sentence needs correction in both languages."
+    ]
+  }
+}

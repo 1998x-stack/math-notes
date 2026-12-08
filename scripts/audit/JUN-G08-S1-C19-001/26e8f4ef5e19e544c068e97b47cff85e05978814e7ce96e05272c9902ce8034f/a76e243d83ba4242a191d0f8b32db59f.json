@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G08-S1-C19-001",
+  "fingerprint": "26e8f4ef5e19e544c068e97b47cff85e05978814e7ce96e05272c9902ce8034f",
+  "call_id": "a76e243d83ba4242a191d0f8b32db59f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f5621a0e719374f1ca5a80b245d1ce74f59f699c66e448a125f4768d7efa9697",
+  "image_sha256": [],
+  "usage": {
+    "input": 50993,
+    "output": 26956,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 26459,
+    "totalTokens": 77949
+  },
+  "outcome": "completed",
+  "output_sha256": "23194630197976675818d345f3f63fb185cc40f627e0831bca049f7ddf4d0ddb",
+  "completed_at": "2026-12-04T19:31:38.207558+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English MathML formula in card 2 is authored as <mtext>If</mtext><mi>p</mi><mtext>, then</mtext><mi>q</mi> with no spacing before p or q; it will render like “Ifp, thenq”. Add non-breaking spaces or put spaces inside mtext so it renders “If p, then q”, matching the Chinese formula and the block text."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English takeaway “SAS needs two sides and the included angle” omits the corresponding-equality condition present in the Chinese “两边及其夹角对应相等”. Revise to “SAS needs two sides and the included angle in one triangle to equal the corresponding two sides and included angle in the other” or equivalent."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The independent practice repeats the worked example’s exact triangle and congruence proof; page 7 repeats the same SAS proof already given on pages 3–4. Students can copy the previous proof rather than choose a method. Replace it with a genuine transfer task (different given/criterion/conclusion) or condense the example and practice so the practice is not a duplicate."
+      }
+    ],
+    "evidence": [
+      "Pages 3–5 and 7: independently checked the SAS step: AB=AC, AD=AD, and ∠BAD=∠CAD by the angle-bisector definition; the included angles are ∠BAD and ∠CAD, so △ABD≅△ACD; corresponding angles give ∠B=∠C and corresponding sides give BD=CD. Correct.",
+      "Page 2: “2+3=5” is a true proposition; “x>1” with free x is an open sentence/non-proposition until x is assigned. Correct in both languages.",
+      "Page 8: checklist matches the modeled proof reasons (given, definition, SAS theorem, corresponding parts theorem). Correct.",
+      "Page-by-page Chinese/English comparison found the mathematical prose equivalent except for the page 4 SAS takeaway precision noted above; page 2 English MathML spacing is the other localisation defect."
+    ]
+  }
+}

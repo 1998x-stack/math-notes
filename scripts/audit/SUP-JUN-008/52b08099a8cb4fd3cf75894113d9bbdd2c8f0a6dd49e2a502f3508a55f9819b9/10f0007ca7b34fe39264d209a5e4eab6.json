@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-008",
+  "fingerprint": "52b08099a8cb4fd3cf75894113d9bbdd2c8f0a6dd49e2a502f3508a55f9819b9",
+  "call_id": "10f0007ca7b34fe39264d209a5e4eab6",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "1eb131f781d236bc69d3e91eeffea78c57d295378dc8d1a6c6c753f6d0201e5b",
+  "image_sha256": [],
+  "usage": {
+    "input": 51009,
+    "output": 9825,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9192,
+    "totalTokens": 60834
+  },
+  "outcome": "completed",
+  "output_sha256": "a5a644969e1938ffc4831f5f9af96064e7eafb86f62cf461ad2249b8ebb9bb25",
+  "completed_at": "2026-12-07T07:28:14.585304+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The practice asks students to use “本页规则” / “the stated rule”, but the practice page does not state the exact quartile rule. The answer Q1=4, Q3=10, IQR=6 depends on the half-median rule; another common quartile rule gives different values. Add the exact rule to the practice or lead, e.g. “Q1/Q3 are medians of the lower/upper halves; whiskers to min/max,” and make the Chinese match the English “the stated rule”."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The takeaway “须线给出范围” / “Whiskers give the range” is only true for the min/max whisker convention used in this deck, not for all declared whisker rules such as 1.5×IQR. Qualify it as “under this min/max rule, the whiskers reach the full range” or “whiskers show the declared extent”."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The Chinese takeaway says “先写五数，再画箱体；答案在下一页。” but the English says only “Write the five numbers first; the answer is next.”, omitting the instruction to draw/state the box. Add the omitted action to the English takeaway for pedagogical equivalence."
+      }
+    ],
+    "evidence": [
+      "Page 3 example: sorted data 2,4,5,7,9,10,12,15; Q2=(7+9)/2=8; lower-half median Q1=(4+5)/2=4.5; upper-half median Q3=(10+12)/2=11; IQR=11−4.5=6.5. The figure scene five [2,4.5,8,11,15] matches this rule.",
+      "Pages 5–6 practice: sorted data 1,3,5,6,8,9,11,12; Q2=(6+8)/2=7; Q1=(3+5)/2=4; Q3=(9+11)/2=10; IQR=10−4=6; box 4–10; whiskers 1 and 12. The answer-page values are correct under the same half-median, min/max-whisker rule.",
+      "Both languages use the same IQR formula and the same numerical examples; no fake exam provenance or unsupported specific grade claim appears. Stage/scope label is “初中 / Middle school · Data analysis supplement”, consistent with the editorial supplement topic.",
+      "The defect is not the arithmetic but the missing rule statement at the point of practice and an overgeneralized whisker-range sentence; both can be corrected without changing the validated examples."
+    ]
+  }
+}

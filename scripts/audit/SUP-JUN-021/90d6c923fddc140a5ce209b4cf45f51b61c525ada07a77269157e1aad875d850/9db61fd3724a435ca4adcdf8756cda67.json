@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-021",
+  "fingerprint": "90d6c923fddc140a5ce209b4cf45f51b61c525ada07a77269157e1aad875d850",
+  "call_id": "9db61fd3724a435ca4adcdf8756cda67",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "626af186f440d4efd366ecef110ac129b7d7f241bdc4036dc3068701d6b04a07",
+  "image_sha256": [],
+  "usage": {
+    "input": 51306,
+    "output": 22362,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21867,
+    "totalTokens": 73668
+  },
+  "outcome": "completed",
+  "output_sha256": "2beb066d38b211a57826b4659240329e0d308b424e546d63dfe77074379433b8",
+  "completed_at": "2026-12-07T08:29:20.703399+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Both languages justify the general area ratio with 'length and width both scale by k' (长、宽都乘 k; Length and width both scale by k). This is only a rectangle argument; the card states a general similar-figure theorem and the worked example is a triangle. Add the general reason: corresponding lengths scale by k; for a triangle base and height both scale, so area scales by k²."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "Both languages say 'Area is length×length' (面积是长度×长度). For the 4×6 rectangle, area is length×width, not length×length. Replace with 'area is a product of two length factors (here 4×6 and 10×15), both scaled by k, so the area ratio is k²=25/4.' The numerical answer 25/4 is correct."
+      }
+    ],
+    "evidence": [
+      "Pages 2-3: P'/P=k and S'/S=k² are correct for a positive similarity ratio k; page 3's formula is correct but its stated reason is rectangle-specific.",
+      "Pages 4-5: the 3-4-5 triangle has perimeter 12 and area 6; scale 1.5 gives sides 4.5, 6, 7.5, perimeter 18 and area 13.5; 18/12=3/2 and 13.5/6=9/4, matching k and k².",
+      "Pages 6-7: small rectangle 4×6, large shorter side 10 gives k=10/4=5/2; large sides 10×15 give perimeter 50 vs 20 =5/2 and area 150 vs 24=25/4. The answer values are correct.",
+      "Page 8: similar solids volume ratio k³ is correct; plane area ratio remains k². No P0 mathematical error found.",
+      "zh-CN/en parity: same formulas, figures, page order, question/answer IDs, and numerical ratios; the area-wording defect is shared by both languages."
+    ]
+  }
+}

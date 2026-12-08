@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-030",
+  "fingerprint": "448a91b4a5912fe2f35132298740dd46fa1e9cd2fdc20777c4a581ffe32cacc1",
+  "call_id": "bcab2547a6de406c8c41eea9b8808a4d",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "da9cf19d557961847c9c6b10ffd5e743f7017348845228514bbb2cc3b9484fb2",
+  "image_sha256": [],
+  "repair_round": 1,
+  "usage": {
+    "input": 56525,
+    "output": 8492,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 5466,
+    "totalTokens": 65017
+  },
+  "outcome": "completed",
+  "output_sha256": "8584f3aabe17755ec8a65119d41dc23f358cc111342d20b4d94a5aabab287640",
+  "completed_at": "2026-12-07T09:09:35.076164+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "概率树的路径计数",
+      "series": "初中补充 · 统计与概率",
+      "theme": "morandi",
+      "mode": "student-feed",
+      "goal": "给定两步条件概率，能沿路径相乘，并把互斥终点路径的概率相加。",
+      "platform": "xiaohongshu",
+      "stage": "middle-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "title": "概率树的路径",
+          "layout": "cover",
+          "eyebrow": "初中补充",
+          "lead": "路径上相乘，终点间相加。",
+          "purpose": "hook",
+          "cue": "先看路径",
+          "takeaway": "每条路径的概率等于各步条件概率之积。"
+        },
+        {
+          "title": "路径与条件概率",
+          "layout": "concept",
+          "lead": "先发生 A，再在 A 发生的条件下发生 B；要求 P(A)>0。",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>A</mi><mo>)</mo><mo>·</mo><mi>P</mi><mo>(</mo><mi>B</mi><mo>|</mo><mi>A</mi><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "路径",
+              "text": "从根到终点的一条路线，表示一个事件顺序。",
+              "tone": "neutral"
+            },
+            {
+              "title": "条件概率",
+              "text": "后一步的概率，写在“前一步已发生”的条件下。",
+              "tone": "accent"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "看方向",
+          "takeaway": "路径内用乘法；终点间用加法。"
+        },
+        {
+          "title": "例：两次摸球",
+          "layout": "derivation",
+          "lead": "袋中 3 红 2 蓝，不放回摸两次。记 RR 为两次都红，BB 为两次都蓝。",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>R</mi><mi>R</mi><mo>)</mo><mo>=</mo><mfrac><mn>3</mn><mn>5</mn></mfrac><mo>·</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mfrac><mn>3</mn><mn>10</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "蓝蓝",
+              "math": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>B</mi><mi>B</mi><mo>)</mo><mo>=</mo><mfrac><mn>2</mn><mn>5</mn></mfrac><mo>·</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>10</mn></mfrac></math>",
+              "tone": "neutral"
+            },
+            {
+              "title": "同色概率",
+              "math": "<math display=\"block\"><mfrac><mn>3</mn><mn>10</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>10</mn></mfrac><mo>=</mo><mfrac><mn>2</mn><mn>5</mn></mfrac></math>",
+              "tone": "accent"
+            }
+          ],
+          "purpose": "example",
+          "cue": "跟做",
+          "takeaway": "同色 = 红红 + 蓝蓝。"
+        },
+        {
+          "title": "路径内相乘，路径间相加",
+          "layout": "comparison",
+          "lead": "终点不同则路径互斥；不要默认同层分支等可能。",
+          "blocks": [
+            {
+              "title": "错：同层等分",
+              "text": "没有条件概率，不能把每条分支算成一半。",
+              "role": "wrong",
+              "tone": "neutral"
+            },
+            {
+              "title": "对：先乘后加",
+              "text": "沿路径乘条件概率；互斥终点再相加。",
+              "role": "correct",
+              "tone": "accent"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "辨错",
+          "takeaway": "路径内相乘，路径间相加。"
+        },
+        {
+          "title": "练习：求两个概率",
+          "layout": "concept",
+          "lead": "先看 A 是否发生，再看 B。",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>A</mi><mo>)</mo><mo>=</mo><mn>0.6</mn></math>",
+          "blocks": [
+            {
+              "title": "在 A 发生下",
+              "math": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>B</mi><mo>|</mo><mi>A</mi><mo>)</mo><mo>=</mo><mn>0.5</mn></math>",
+              "tone": "neutral"
+            },
+            {
+              "title": "在 A 不发生下",
+              "math": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>B</mi><mo>|</mo><msup><mi>A</mi><mi>c</mi></msup><mo>)</mo><mo>=</mo><mn>0.25</mn></math>",
+              "tone": "neutral"
+            },
+            {
+              "title": "求",
+              "text": "P(A∩B) 与 P(B)。",
+              "tone": "accent"
+            }
+          ],
+          "purpose": "practice",
+          "cue": "独立试做",
+          "takeaway": "先画两条路径，再分别计算。",
+          "question_id": "q1"
+        },
+        {
+          "title": "答案：P(B)=0.4",
+          "layout": "summary",
+          "blocks": [
+            {
+              "title": "路径一",
+              "math": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>)</mo><mo>=</mo><mn>0.6</mn><mo>·</mo><mn>0.5</mn><mo>=</mo><mn>0.3</mn></math>",
+              "tone": "neutral"
+            },
+            {
+              "title": "A 不发生（0.4）",
+              "math": "<math display=\"block\"><mi>P</mi><mo>(</mo><msup><mi>A</mi><mi>c</mi></msup><mo>∩</mo><mi>B</mi><mo>)</mo><mo>=</mo><mn>0.4</mn><mo>·</mo><mn>0.25</mn><mo>=</mo><mn>0.1</mn></math>",
+              "tone": "neutral"
+            },
+            {
+              "title": "相加",
+              "math": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>B</mi><mo>)</mo><mo>=</mo><mn>0.3</mn><mo>+</mo><mn>0.1</mn><mo>=</mo><mn>0.4</mn></math>",
+              "tone": "accent"
+            }
+          ],
+          "purpose": "answer",
+          "cue": "对答案",
+          "takeaway": "A 不发生为 1−0.6=0.4；P(B) 是两条互斥路径之和。",
+          "answer_to": "q1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Path rules in probability trees",
+      "series": "Middle-school supplement · Statistics and probability",
+      "theme": "morandi",
+      "mode": "student-feed",
+      "goal": "Given two-step conditional probabilities, multiply along a path and add mutually exclusive terminal path probabilities.",
+      "platform": "xiaohongshu",
+      "stage": "middle-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "title": "Probability Trees",
+          "layout": "cover",
+          "eyebrow": "Middle school",
+          "lead": "Multiply along a path; add at endpoints.",
+          "purpose": "hook",
+          "cue": "Trace paths",
+          "takeaway": "Path probability is the product of step probabilities."
+        },
+        {
+          "title": "Paths and conditionals",
+          "layout": "concept",
+          "lead": "A occurs first; then B occurs given A, with P(A)>0.",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>A</mi><mo>)</mo><mo>·</mo><mi>P</mi><mo>(</mo><mi>B</mi><mo>|</mo><mi>A</mi><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "Path",
+              "text": "Each route from root to endpoint is one order of events.",
+              "tone": "neutral"
+            },
+            {
+              "title": "Conditional probability",
+              "text": "The later step is under the condition that the earlier step happened.",
+              "tone": "accent"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "Read direction",
+          "takeaway": "Multiply within a path; add across endpoints."
+        },
+        {
+          "title": "Example: two draws",
+          "layout": "derivation",
+          "lead": "Bag: 3 red, 2 blue; two draws without replacement. Let RR be two reds, BB two blues.",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>R</mi><mi>R</mi><mo>)</mo><mo>=</mo><mfrac><mn>3</mn><mn>5</mn></mfrac><mo>·</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mfrac><mn>3</mn><mn>10</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Blue-blue",
+              "math": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>B</mi><mi>B</mi><mo>)</mo><mo>=</mo><mfrac><mn>2</mn><mn>5</mn></mfrac><mo>·</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>10</mn></mfrac></math>",
+              "tone": "neutral"
+            },
+            {
+              "title": "Same colour",
+              "math": "<math display=\"block\"><mfrac><mn>3</mn><mn>10</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>10</mn></mfrac><mo>=</mo><mfrac><mn>2</mn><mn>5</mn></mfrac></math>",
+              "tone": "accent"
+            }
+          ],
+          "purpose": "example",
+          "cue": "Follow",
+          "takeaway": "Same colour = RR + BB."
+        },
+        {
+          "title": "Multiply within, add across",
+          "layout": "comparison",
+          "lead": "Different endpoints are mutually exclusive; do not assume equal branches.",
+          "blocks": [
+            {
+              "title": "Wrong: equal branches",
+              "text": "Without conditional probabilities, do not give each branch half.",
+              "role": "wrong",
+              "tone": "neutral"
+            },
+            {
+              "title": "Right: multiply, then add",
+              "text": "Multiply along a path; add mutually exclusive endpoints.",
+              "role": "correct",
+              "tone": "accent"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "Spot the error",
+          "takeaway": "Multiply within a path; add across paths."
+        },
+        {
+          "title": "Practice: two probabilities",
+          "layout": "concept",
+          "lead": "First whether A occurs; then B.",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>A</mi><mo>)</mo><mo>=</mo><mn>0.6</mn></math>",
+          "blocks": [
+            {
+              "title": "Given A",
+              "math": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>B</mi><mo>|</mo><mi>A</mi><mo>)</mo><mo>=</mo><mn>0.5</mn></math>",
+              "tone": "neutral"
+            },
+            {
+              "title": "Given not A",
+              "math": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>B</mi><mo>|</mo><msup><mi>A</mi><mi>c</mi></msup><mo>)</mo><mo>=</mo><mn>0.25</mn></math>",
+              "tone": "neutral"
+            },
+            {
+              "title": "Find",
+              "text": "P(A∩B) and P(B).",
+              "tone": "accent"
+            }
+          ],
+          "purpose": "practice",
+          "cue": "Try independently",
+          "takeaway": "Draw two paths, then calculate each.",
+          "question_id": "q1"
+        },
+        {
+          "title": "Answer: P(B)=0.4",
+          "layout": "summary",
+          "blocks": [
+            {
+              "title": "Path one",
+              "math": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>)</mo><mo>=</mo><mn>0.6</mn><mo>·</mo><mn>0.5</mn><mo>=</mo><mn>0.3</mn></math>",
+              "tone": "neutral"
+            },
+            {
+              "title": "Not A (0.4)",
+              "math": "<math display=\"block\"><mi>P</mi><mo>(</mo><msup><mi>A</mi><mi>c</mi></msup><mo>∩</mo><mi>B</mi><mo>)</mo><mo>=</mo><mn>0.4</mn><mo>·</mo><mn>0.25</mn><mo>=</mo><mn>0.1</mn></math>",
+              "tone": "neutral"
+            },
+            {
+              "title": "Add",
+              "math": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>B</mi><mo>)</mo><mo>=</mo><mn>0.3</mn><mo>+</mo><mn>0.1</mn><mo>=</mo><mn>0.4</mn></math>",
+              "tone": "accent"
+            }
+          ],
+          "purpose": "answer",
+          "cue": "Check answer",
+          "takeaway": "Not A is 1−0.6=0.4; P(B) adds the two exclusive paths.",
+          "answer_to": "q1"
+        }
+      ]
+    }
+  }
+}

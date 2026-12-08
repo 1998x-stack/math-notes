@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S1-C10-006",
+  "fingerprint": "1719a613910b82cdfa47e96aae8fddd0ab81200b87f59f79641a0fef86400c7a",
+  "call_id": "e0e80605fd044ea591fbba5a311167d1",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "8a9d8968f6e267a0518995e5a1d25c33ff42b913de3dc97793c29e90ccac3e01",
+  "image_sha256": [],
+  "usage": {
+    "input": 51638,
+    "output": 15608,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15033,
+    "totalTokens": 67246
+  },
+  "outcome": "completed",
+  "output_sha256": "54a3cb035b0df08ad775a10c88687ecc70785558f2d9d60bf664e555a3ddd3bc",
+  "completed_at": "2026-12-04T18:41:19.847775+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover card title is 'Rational expressions', while the Chinese cover and deck topic are '分式的加减法' / 'Adding and subtracting rational expressions'. The English cover omits the addition/subtraction operation and is broader than the lesson. Change the cover title to 'Adding and subtracting rational expressions' (or an equivalent grade-appropriate phrase)."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The worked example on pages 4–5 never displays the starting expression 1/(x−1)+1/(x+1) or the common-denominator step. It jumps to (x+1)+(x−1)=2x, so learners cannot see why those numerators appear or why x≠±1. Add the original sum and show [(x+1)+(x−1)]/(x²−1) before simplifying to 2x/(x²−1)."
+      }
+    ],
+    "evidence": [
+      "Pages 2–3: A/C ± B/C = (A±B)/C with C≠0 and A/B ± C/D = (AD±BC)/(BD) with B,D≠0 are correct; using BD as a common denominator is valid and the takeaway correctly says to simplify afterwards.",
+      "Pages 4–5 intended example: 1/(x−1)+1/(x+1) = [(x+1)+(x−1)]/(x²−1) = 2x/(x²−1), x≠±1. Test x=2: 1+1/3=4/3 and 2·2/(4−1)=4/3. The numerator simplification and final expression are correct, but the starting expression and common-denominator multiplication are absent from page 4.",
+      "Pages 6–7: 2/(x+2) − 1/(x−2) = [2(x−2)−(x+2)]/(x²−4) = (x−6)/(x²−4), x≠±2. Test x=3: 2/5−1=−3/5 and (3−6)/(9−4)=−3/5. The practice/answer pairing is correct, the numerator does not cancel, and the minus sign is correctly distributed.",
+      "Page 1 translation comparison: Chinese cover says 分式的加减法; English cover title says only Rational expressions. Across pages 2–7 the formulas, restrictions, and answer takeaways match mathematically between languages; the practice formula itself shows subtraction in both languages."
+    ]
+  }
+}

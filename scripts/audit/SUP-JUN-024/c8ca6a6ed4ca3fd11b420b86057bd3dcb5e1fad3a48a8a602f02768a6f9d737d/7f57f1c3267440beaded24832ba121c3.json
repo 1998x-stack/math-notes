@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-024",
+  "fingerprint": "c8ca6a6ed4ca3fd11b420b86057bd3dcb5e1fad3a48a8a602f02768a6f9d737d",
+  "call_id": "7f57f1c3267440beaded24832ba121c3",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "11d07573997aa94f5f15a48d171d4bc8f8545ffe930e4c2cf192996959117a5a",
+  "image_sha256": [],
+  "usage": {
+    "input": 50808,
+    "output": 12871,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12462,
+    "totalTokens": 63679
+  },
+  "outcome": "completed",
+  "output_sha256": "dbb10312096ab696ebda87944b9d1eed3a91b590c2227a3dfb0dfb9ce0ec8ed4",
+  "completed_at": "2026-12-07T08:38:33.571272+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English page 3 labels the block 'Converse (false)' with role 'wrong' but its text, 'Equal sides do not always mean a square', is a true meta-statement, not the false converse. This also visually marks a true sentence as incorrect. Replace it with the actual false conditional, e.g. 'If a quadrilateral has four equal sides, then it is a square. False.'"
+      }
+    ],
+    "evidence": [
+      "Page 1: the cover claim that a true original statement can have a false converse is consistent with the lesson's logic scope; no figure or numerical condition is present.",
+      "Page 2: P⇒Q is equivalent to ¬Q⇒¬P; Q⇒P is not equivalent. The displayed MathML for original, converse and contrapositive matches these forms.",
+      "Page 3: A square has four equal sides; a non-square rhombus has four equal sides but is not a square, so the converse fails. The Chinese block states the false conditional correctly, but the English block states a true meta-claim under role 'wrong'.",
+      "Pages 4-5: A rectangle has equal diagonals. In an isosceles trapezoid the legs are equal and the diagonals are equal by symmetry, while the shape is not a rectangle; this validly refutes the converse. The q1/answer_to pairing is correct and does not leak the answer on page 4.",
+      "Page 6: The routine correctly separates condition/conclusion, swaps them for the converse, and negates and swaps for the contrapositive; no figures require geometric coordinate checks.",
+      "Both languages have 6 cards in the same order with the same mathematical examples and practice pair; no source-provenance or curriculum-overclaim issue was found."
+    ]
+  }
+}

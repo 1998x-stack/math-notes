@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G08-S2-C22-008",
+  "fingerprint": "69b7d5c6a6c0224b6134294d37e95ebba62d55ab5200dde1ceff9334571e61cc",
+  "call_id": "210b8be72f814664a68df4e587dfafb2",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3b0757816814715c3683ce2d95e1e631827f2402ba0f9860f57a1114b7e8e2b1",
+  "image_sha256": [],
+  "usage": {
+    "input": 51785,
+    "output": 31604,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 31126,
+    "totalTokens": 83389
+  },
+  "outcome": "completed",
+  "output_sha256": "90190ddd3ca3ab38db2a203c2364a8831fedb77d332a59873863b90c524914b8",
+  "completed_at": "2026-12-07T03:34:33.264328+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English lead translates '不规则图形' as 'unfamiliar shape', changing the mathematical description; use 'irregular shape/figure' and keep the familiar/irregular contrast."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The stated goal/source says translating a leg creates a parallelogram and a triangle, but the example and practice only use parallelogram ABED; triangle DEC is never used. Add a task using DE=AB and EC=BC−AD, or narrow the goal/cue to the parallelogram only."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English uses 'midline' in the lead and 'midsegment' in the block for the same trapezoid midsegment; standardize to 'midsegment' (or 'median') to avoid two terms for one object."
+      }
+    ],
+    "evidence": [
+      "Pages 1–7 in zh-CN and en inspected; both decks preserve the same card order, examples, formulas and answer sequence.",
+      "Page 4 figure: A(-0.5,3.9686), D(2.5,3.9686) gives AD=3; B(0,0), C(7,0) gives BC=7; DE vector (0.5,-3.9686) equals AB vector, so DE∥AB, BE=3 and EC=7−3=4.",
+      "Pages 5–6: BE=AD=5, so EC=BC−BE=11−5=6; ABED is a parallelogram because AD∥BE and AB∥DE.",
+      "Pages 3 and 7: the both-diagonals equal-area claim is mathematically correct: [ABD]=[ACD] because they share base AD and have the same height; subtracting [AOD] gives [ABO]=[CDO].",
+      "Page 7: m=(a+b)/2 correctly gives the trapezoid midsegment length for parallel bases of lengths a and b.",
+      "No P0 mathematical error, answer leak, or contradictory numerical answer found in either language."
+    ]
+  }
+}

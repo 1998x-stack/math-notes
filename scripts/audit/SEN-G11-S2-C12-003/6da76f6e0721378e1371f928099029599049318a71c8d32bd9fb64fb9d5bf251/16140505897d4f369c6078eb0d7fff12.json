@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G11-S2-C12-003",
+  "fingerprint": "6da76f6e0721378e1371f928099029599049318a71c8d32bd9fb64fb9d5bf251",
+  "call_id": "16140505897d4f369c6078eb0d7fff12",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "5b4f231c3776b45d0c12e2685cd0e9fec3eb80b68594285fa53db3214f7a0287",
+  "image_sha256": [],
+  "usage": {
+    "input": 51916,
+    "output": 14124,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13664,
+    "totalTokens": 66040
+  },
+  "outcome": "completed",
+  "output_sha256": "07586d0de8ad2439dd92cb66e27b39dfdfe3ccc472685f07a0d0264fe9019011",
+  "completed_at": "2026-12-07T13:29:01.012902+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The card introduces a and b only as '长轴/短轴' ('Axes') and never states that a and b are the semi-major and semi-minor axis lengths, although the standard equation and a²=b²+c² use them that way. Add explicit definitions: a = semi-major axis length, b = semi-minor axis length, c = semi-focal distance, in both languages."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English takeaway 'a is largest; foci on it' is not mathematically equivalent to 'a 最大，焦点总在长轴上'; 'it' has no clear antecedent and can be read as the number a. Revise to 'a is the largest of a, b and c; the foci lie on the major axis.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: 2a>2c is correctly stated; equality 2a=2c gives segment F1F2, and 2a<2c would give no locus.",
+      "Page 3: a=5, b=3 implies c=sqrt(25-9)=4; foci are (±4,0) and a²=b²+c² is correct, but the prose does not define a,b as semi-axis lengths.",
+      "Page 4: x²/25+y²/9=1 gives a=5, b=3, c=4; foci (±4,0); vertices (±5,0),(0,±3), all correct.",
+      "Pages 5-6: foci (0,±4) give c=4; major axis length 10 gives a=5; b²=25-16=9; the answer x²/9+y²/25=1 is correct and matches the y-axis focus form.",
+      "Page 7: both standard forms and a²=b²+c² with a>b>0 are correct; Chinese and English formulas and answers otherwise match."
+    ]
+  }
+}

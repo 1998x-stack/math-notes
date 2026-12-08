@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-023",
+  "fingerprint": "e0711e7d6804b1694e2c652211d0990b67d089becb7714454a6ea8d16493d34e",
+  "call_id": "367bf16775f14027bcd6f7a66cb9cf25",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "67e82635ebae005492167595e69660092787c6f709cdf882666e741497d210cc",
+  "image_sha256": [],
+  "usage": {
+    "input": 50050,
+    "output": 25468,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 24541,
+    "totalTokens": 75518
+  },
+  "outcome": "completed",
+  "output_sha256": "e2e78c132c6a869d3ac125b18f83dfb6b63b96092e51c1a94449d05c55459fd6",
+  "completed_at": "2026-12-07T08:37:03.522775+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "Both decks say the radius must exceed AB/2, 'otherwise the arcs do not meet.' At r=AB/2 the two equal circles are tangent at exactly one point, the midpoint of AB; the arcs do meet at one point, but do not give the two distinct points C,D needed for the line. Correct statement: r>AB/2 gives two intersections; r=AB/2 gives one; r<AB/2 gives none. Fix zh-CN and en."
+      },
+      {
+        "page": 5,
+        "severity": "P0",
+        "message": "The angle-bisector construction/proof omits choosing the second arc intersection C inside ∠AOB and omits stating the equal-radius arcs centered at E and F. If C is the other intersection, the SSS argument still gives equal angles, but OC is the external bisector, not the bisector of the given angle. Specify the full construction and take C inside ∠AOB; then ∠EOC=∠FOC proves the internal bisector. Fix both languages."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Source-scope gap: the topic description includes constructing a triangle from given sides/angles, but the five cards only cover the perpendicular bisector and angle bisector. Add a triangle-construction example/check or explicitly narrow the topic/goal scope."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English goal says 'Construct a perpendicular or angle bisector' but the Chinese says '垂直平分线或角平分线' (perpendicular bisector or angle bisector). Add 'bisector' after 'perpendicular'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English card 3 title 'AB bisector' omits the Chinese '垂直平分线' (perpendicular bisector), and the block says 'equal arcs' for '同半径弧' (arcs of equal radius). Correct to 'perpendicular bisector of AB' and 'arcs of equal radius'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English page 5 loses mathematical precision: 'Construction + triangles' omits 'right' from '直角三角形'; block title 'Angle' is not '角平分' (angle bisector); takeaway 'Bisect first' should say 'Prove the angle is bisected first'. Correct for sentence-level equivalence."
+      }
+    ],
+    "evidence": [
+      "Page 2 equality check: for AB=d and equal radii r, the two circles meet iff r≥d/2; at r=d/2 they are tangent at one point, so the deck's 'otherwise no intersection' is false. Two distinct intersections require r>d/2.",
+      "Page 3 perpendicular-bisector example: with r>AB/2, C and D satisfy AC=BC and AD=BD, so both lie on the perpendicular bisector of AB; line CD is that bisector, and any P on it has PA=PB. The example's main conclusion is correct.",
+      "Pages 4-5 angle-bisector construction: set O=(0,0), OA along 0°, OB at 60°, E=(r,0), F=(r cos60°, r sin60°). Equal arcs from E,F meet on the perpendicular bisector of EF, which is the 30°/210° line; the 210° intersection is the external bisector. Without choosing C inside ∠AOB, the proof does not establish the internal bisector.",
+      "Page 5 distance proof on the internal bisector: for P on the 30° ray, feet M,N give right triangles OPM and OPN with OP common, right angles at M,N, and equal acute angles at O; AAS gives PM=PN. This part is mathematically correct.",
+      "Translation check: zh '垂直平分线或角平分线' vs en 'perpendicular or angle bisector'; zh '同半径弧' vs en 'equal arcs'; zh '直角三角形' vs en 'triangles'; zh '角平分' vs en 'Angle'. These are not mathematically equivalent as written.",
+      "Source check: topic description lists perpendicular bisector, angle bisector, and triangle from given sides/angles; the deck's goal and cards omit the triangle construction."
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G08-S2-C21-001",
+  "fingerprint": "c7ca5f414ac1cea52c09bf70b7b81f85ba5e4b0ab5a89b2e7b4eac57d459b07f",
+  "call_id": "6223d51da056496a90c06d29eb40111e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3574aa00a1b6e9c752df277350bd56169d5c96f3de9438db2282b06d47b41770",
+  "image_sha256": [],
+  "usage": {
+    "input": 50888,
+    "output": 10964,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10526,
+    "totalTokens": 61852
+  },
+  "outcome": "completed",
+  "output_sha256": "f0477ddae5b2188d72b147293539ddf80564b8de59660448ae2b4353de73776f",
+  "completed_at": "2026-12-04T19:45:48.839790+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Both language versions say “移项后” / “Move terms” in the worked example x³−4x=0, but the equation already has 0 on one side, so no moving is needed. Replace with “one side is already 0; take out the common factor x, then factor x²−4 by difference of squares” in zh-CN and en. The factorization and roots themselves are correct."
+      }
+    ],
+    "evidence": [
+      "Page 3: x³−4x = x(x²−4) = x(x−2)(x+2) = 0. Zero-product property gives x=0, x=2, x=−2. Check: (−2)³−4(−2)=−8+8=0; 0³−4·0=0; 2³−4·2=8−8=0. All three roots are correct.",
+      "Pages 4–5: x³−x = x(x²−1) = x(x−1)(x+1) = 0. Roots are x=−1,0,1. Check: (−1)³−(−1)=−1+1=0; 0³−0=0; 1³−1=0. The practice and answer pages match, and the answer immediately follows the question with question_id/answer_to q1.",
+      "Page 2: The zero-product statement AB=0 ⇒ A=0 or B=0 is valid for real polynomial factors; these polynomial equations need no domain exclusions. No figures are used, so there is no figure geometry or label check to perform.",
+      "Translation check: all six cards match in page order, formulas, roots, question/answer linkage, and instructional purpose. The only mathematical/procedural mismatch found is the page 3 lead, which is reproduced in both languages."
+    ]
+  }
+}

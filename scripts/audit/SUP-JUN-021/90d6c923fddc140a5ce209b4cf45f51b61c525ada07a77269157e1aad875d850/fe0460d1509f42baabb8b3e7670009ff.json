@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-021",
+  "fingerprint": "90d6c923fddc140a5ce209b4cf45f51b61c525ada07a77269157e1aad875d850",
+  "call_id": "fe0460d1509f42baabb8b3e7670009ff",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "38f5543525cdd8f9de43d69b61be0c30ab2eb8585b00817099a2c78ab3217bed",
+  "image_sha256": [],
+  "usage": {
+    "input": 51285,
+    "output": 22469,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 22001,
+    "totalTokens": 73754
+  },
+  "outcome": "completed",
+  "output_sha256": "ea0e56d68fec630cc4a20fa642a6fb9c9f19d1453812ce857aaacd3933137d14",
+  "completed_at": "2026-12-07T08:25:47.245694+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The practice asks only for '周长比和面积比' / 'perimeter and area ratios' without specifying the ratio order, while page 7 defines k=10/4=5/2 (large:small). Because the small rectangle is presented first, a student can correctly take small:large k=4/10=2/5 and obtain perimeter ratio 2/5 and area ratio 4/25. Specify the order in the question (e.g. '大长方形与小长方形') or change the answer consistently to k=4/10=2/5."
+      }
+    ],
+    "evidence": [
+      "Page 4–5 (zh-CN and en): k=3/2; right triangle legs 3 and 4 give hypotenuse 5, perimeter 12→18, area 6→13.5; 18/12=3/2 and 13.5/6=9/4, both correct.",
+      "Page 6 (zh-CN and en): small rectangle 4×6 and large corresponding short side 10. Large:small k=10/4=5/2 gives perimeter ratio 5/2 and area ratio 25/4; small:large k=4/10=2/5 gives perimeter ratio 2/5 and area ratio 4/25. Both are mathematically valid unless the order is stated.",
+      "Page 7 (zh-CN and en): answer uses k=10/4=5/2, perimeter ratio 5/2, area ratio 25/4; correct for large:small, but the practice page does not establish that order.",
+      "Page 8 (zh-CN and en): area ratio k² and similar-solid volume ratio k³ are stated correctly and the plane-area contrast is preserved.",
+      "Translation comparison: page order, formulas, figures, numbers, practice/answer pairing and mathematical prose are equivalent across zh-CN and en apart from the unstated ratio-order convention on pages 6–7."
+    ]
+  }
+}

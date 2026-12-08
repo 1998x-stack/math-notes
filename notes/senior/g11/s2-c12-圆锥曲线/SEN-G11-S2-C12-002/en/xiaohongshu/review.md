@@ -1,0 +1,64 @@
+# Automated bilingual bundle review (human approval NOT_RUN)
+
+Topic: SEN-G11-S2-C12-002
+
+Edition: xhs-en
+
+Fingerprint: 7b2149739190184ebc54d32b4d1f78e87dca6c57bdace3775f1ef3a74ca4758b
+
+Bilingual bundle hash: c11acc8e9eeddc0a13c49efd472623a8cbeabba31dce8c78f8a7d715e5f1ac6e
+
+## Independent math agent (both languages)
+
+{
+  "verdict": "pass",
+  "checked_languages": [
+    "zh-CN",
+    "en"
+  ],
+  "checked_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "issues": [],
+  "evidence": [
+    "Page 2: general form x²+y²+Dx+Ey+F=0 with no xy term and normalized x²/y² coefficients; centre (−D/2,−E/2) and r²=(D²+E²−4F)/4 are correct for the normalized coefficients.",
+    "Page 3: after completing the square, r²>0 gives a real circle, r²=0 gives a single point, and r²<0 gives no real point; sign cases are correct.",
+    "Pages 4–5: x²+y²−4x+6y−12=0 ⇒ x²−4x+y²+6y=12 ⇒ (x−2)²+(y+3)²=25; centre (2,−3), radius 5; expansion reverses correctly.",
+    "Page 6: point-to-line distance formula d=|Ax0+By0+C|/√(A²+B²) is correct for a line Ax+By+C=0 with the standard assumption A,B not both zero; d<r, d=r, d>r classifications are correct.",
+    "Pages 7–8: x²+y²+2x−8y+8=0 ⇒ (x+1)²+(y−4)²=9, centre (−1,4), radius 3; distance to x+y−5=0 is |−1+4−5|/√2=√2<3, so two intersections; the feedback matches.",
+    "Pages 1–9: English and Chinese preserve the same equations, example sequence, practice/answer pair, and conclusions; no translation-induced mathematical changes found.",
+    "Source scope: topic SEN-G11-S2-C12-002 is grade 11 term 2 chapter 12; the deck covers the source formulas for completing the square, r² classification, and line–circle position. No figure objects are present, so there is no figure geometry to verify."
+  ]
+}
+
+## Visual review (this edition)
+
+{
+  "verdict": "pending",
+  "issues": [],
+  "evidence": [
+    "NOT_RUN: visual review explicitly skipped for production"
+  ]
+}
+
+## Cross-edition comparison (first edition reviewer)
+
+{
+  "verdict": "pending",
+  "issues": [],
+  "evidence": [
+    "NOT_RUN: visual review explicitly skipped for production"
+  ]
+}
+
+## Limits
+
+Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.

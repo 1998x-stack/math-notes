@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S2-C06-006",
+  "fingerprint": "fee33af17e133091f3e3706be2cf436beffb4425b1773ffa79864ccc55b26906",
+  "call_id": "16f4903c7e55432e87ce63f847738a36",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "72514976c5b1afbdcf65cae8482b51eedc8db7ad81d40c1813bcc9f1818c29bb",
+  "image_sha256": [],
+  "usage": {
+    "input": 50943,
+    "output": 24029,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23321,
+    "totalTokens": 74972
+  },
+  "outcome": "completed",
+  "output_sha256": "a0d8caed9b10aa25dbc141aa50ab3ca679d6e5da25b2302137f138e263cf39c9",
+  "completed_at": "2026-12-04T18:03:51.459116+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English title 'Two linear equations' is not equivalent to the Chinese title '二元一次方程组' or the source title_en 'Systems of two linear equations'; it omits both 'system' and 'two variables'. Use 'Systems of two linear equations' or 'Systems of linear equations in two variables'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The cover lead promises checking a pair first, but the deck defines, solves, and only checks the found answer. Chinese '先判断解' is also ambiguous/nonstandard. Make the lead match the actual sequence (e.g., '先认识解，再用消元法求解') or add a short candidate-pair check before the worked example."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Chinese '解是一组有序数对' (and page 6 '一组 (x,y)') is nonstandard/plural and not equivalent to English 'an ordered pair'; page 6 English 'An ordered pair (x,y) satisfies both equations' is a false universal. Use '一个有序数对' and 'A solution is an ordered pair that satisfies both equations', and show at least one solution as (3,2) or (4,2)."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The lesson never defines '二元一次方程组' as a system of two linear equations in two unknowns and gives no non-example; card 2 defines only a solution. Add a concise definition/non-example or narrow the title/goal to a solution-and-elimination lesson."
+      }
+    ],
+    "evidence": [
+      "Independent algebra check: x+y=5 and x−y=1 give 2x=6, x=3; then 3+y=5, y=2; check 3+2=5 and 3−2=1. Correct.",
+      "Independent algebra check: 2x+y=10 and x−y=2 give 3x=12, x=4; then 4−y=2, y=2; check 2(4)+2=10 and 4−2=2. Correct.",
+      "Both languages use the same systems, elimination steps, and answers; practice q-solve-1 is followed immediately by answer_to q-solve-1.",
+      "The practice hint '先消去 y' / 'Eliminate y first' does not reveal the answer, and the answer page gives the complete check.",
+      "Translation check found the title, cover-lead ordering, and ordered-pair terminology/summary mismatches listed above; the mathematical operations themselves match across languages.",
+      "No figures or source/exam provenance claims are present, so no figure-coordinate or fabricated-provenance issue was found; the grade-6 addition-elimination difficulty is appropriate."
+    ]
+  }
+}

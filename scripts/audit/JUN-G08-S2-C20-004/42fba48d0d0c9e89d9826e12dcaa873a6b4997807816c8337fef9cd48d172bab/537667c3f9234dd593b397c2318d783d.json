@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G08-S2-C20-004",
+  "fingerprint": "42fba48d0d0c9e89d9826e12dcaa873a6b4997807816c8337fef9cd48d172bab",
+  "call_id": "537667c3f9234dd593b397c2318d783d",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e713c7cf0b1ae26e0dbe3a157df2eb85b03ee86b404f9643a0a5bb1cc832da2d",
+  "image_sha256": [],
+  "usage": {
+    "input": 50925,
+    "output": 11769,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11338,
+    "totalTokens": 62694
+  },
+  "outcome": "completed",
+  "output_sha256": "aa6912e06b658a95f5a9ffcc95f501e788d569dbc8485954f6cdee3526e30f9e",
+  "completed_at": "2026-12-04T19:42:01.470890+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English card 4 duplicates the lead-in: the block title is 'Subtract' and the body also begins 'Subtract: Subtract: ...'. Remove the initial 'Subtract:' from the body, or change the block title, so the body reads '7−3=(3k+b)−(k+b), so 4=2k.' The mathematics is correct."
+      }
+    ],
+    "evidence": [
+      "Page 3–4: For (1,3) and (3,7), the equations are 3=k+b and 7=3k+b; subtraction gives 4=2k, hence k=2 and b=1; checks 2(1)+1=3 and 2(3)+1=7 both hold.",
+      "Page 5–6: For P(2,1) and Q(4,7), the equations are 1=2k+b and 7=4k+b; subtraction gives 6=2k, hence k=3 and b=−5; checks 3(2)−5=1 and 3(4)−5=7 both hold.",
+      "Page 2 and page 7 explicitly state k≠0 for a linear function; the solved practice has k=3≠0 and distinct x-coordinates 2 and 4.",
+      "Page 5 has no formula or figure revealing the answer; page 6 immediately follows with answer_to matching question_id 'practice-linear-1'.",
+      "Pages 1–7: zh-CN and en share the same MathML formulas, the same figure_spec {kind:'linear-function',m:2,b:1}, the same page order, and equivalent practice/answer sequencing.",
+      "Deck-level: no real-exam provenance or external verification is claimed; the examples are consistent with the stated middle-school linear-function method."
+    ]
+  }
+}

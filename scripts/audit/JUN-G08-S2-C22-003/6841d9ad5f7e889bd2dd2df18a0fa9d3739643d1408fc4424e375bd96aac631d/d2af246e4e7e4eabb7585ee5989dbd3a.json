@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G08-S2-C22-003",
+  "fingerprint": "6841d9ad5f7e889bd2dd2df18a0fa9d3739643d1408fc4424e375bd96aac631d",
+  "call_id": "d2af246e4e7e4eabb7585ee5989dbd3a",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "7554066287a79c9ed30b895bf7b9bb2bd83905ce10d129286f270be9bca16227",
+  "image_sha256": [],
+  "usage": {
+    "input": 51653,
+    "output": 22337,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21690,
+    "totalTokens": 73990
+  },
+  "outcome": "completed",
+  "output_sha256": "7cbd9cec581847024e2ce9b96573e16b3c9fed1a4d46445161e9f536d339d3b1",
+  "completed_at": "2026-12-07T03:07:05.677997+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "English card 2, 'Sides' block: 'Both opposite pairs are parallel, or both are equal' does not precisely state criterion 2. 'Both are equal' is ambiguous and can be read as the two pairs being equal to each other rather than both pairs of opposite sides being equal in length. Correction: 'Both pairs of opposite sides are parallel, or both pairs of opposite sides are equal.'"
+      },
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "English card 2, 'Angles & diagonals' block: 'Opposite angles are equal; diagonals bisect' omits essential qualifiers. It should state 'both pairs of opposite angles are equal' and 'the diagonals bisect each other'; otherwise a reader could apply only one pair of opposite angles (not sufficient) or infer that diagonals bisect angles (a rhombus property, not a general parallelogram property). Correction: 'Both pairs of opposite angles are equal; the diagonals bisect each other.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English card 2, 'One pair' block: 'One pair is parallel and equal' omits 'of opposite sides'. The criterion is valid only for a pair of opposite sides. Correction: 'One pair of opposite sides is parallel and equal.'"
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead: 'Use sides, angles or diagonals to test a parallelogram' is imprecise; it should say 'to test whether a quadrilateral is a parallelogram' or 'to identify a parallelogram', matching the Chinese '判定平行四边形'."
+      }
+    ],
+    "evidence": [
+      "Page 4 zh/en: Given AB∥CD and AB=CD=4, criterion 3 applies, so ABCD is a parallelogram; hence BC=AD=3 cm. Verified.",
+      "Pages 6–7 zh/en: Given EF∥GH and EF=GH=5, criterion 3 applies, so EFGH is a parallelogram; hence FG=EH=4 cm. Verified.",
+      "Page 3 scene: A(0,0), B(4,0), C(5,2), D(1,2). AB=(4,0), CD=D−C=(-4,0), so AB∥CD and |AB|=|CD|=4; the declared parallel and equal-length constraints hold. The drawn quadrilateral is a parallelogram (AD=BC=√5), consistent with the stated criterion.",
+      "Page 5: 'Parallel alone is not enough' is mathematically correct; for example, an isosceles trapezoid with AB∥CD but AB≠CD is not a parallelogram. The deck's corrected condition AB∥CD and AB=CD is sufficient by criterion 3.",
+      "Page 2 Chinese criteria state the five standard sufficient conditions correctly; the English deck loses necessary qualifiers as detailed in the issues."
+    ]
+  }
+}

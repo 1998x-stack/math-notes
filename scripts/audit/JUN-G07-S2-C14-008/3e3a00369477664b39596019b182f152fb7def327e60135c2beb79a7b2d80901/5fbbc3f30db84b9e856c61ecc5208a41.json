@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S2-C14-008",
+  "fingerprint": "3e3a00369477664b39596019b182f152fb7def327e60135c2beb79a7b2d80901",
+  "call_id": "5fbbc3f30db84b9e856c61ecc5208a41",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "ad4cf70f4bbf1a98405184b004c1dd7c293b97907db879074d44d0a0879eaa92",
+  "image_sha256": [],
+  "usage": {
+    "input": 51729,
+    "output": 22254,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21650,
+    "totalTokens": 73983
+  },
+  "outcome": "completed",
+  "output_sha256": "539207b3ac69962ff9edf49b23baf74d4dc6239556c638d9129d7602f5b77483",
+  "completed_at": "2026-12-04T19:15:29.188855+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English card 3 lead says only 'AAS applies; AAA gives similarity only' and omits the Chinese lead's explicit AAS condition (two angles and the opposite side of one of them are equal) and the conclusion △ABC≌△DEF. Restore the condition and conclusion in English, e.g. 'If two angles and the opposite side of one of them are equal, then △ABC≌△DEF by AAS; equal angles alone give similarity only.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English answer reason block reads 'Two angles and an opposite side' and omits the equality condition and 'of one of them' from the Chinese '两角及其中一角的对边相等'. Change it to 'Two angles and the opposite side of one of them are equal' (or equivalent) so the stated reason is a complete theorem condition, not just a description."
+      }
+    ],
+    "evidence": [
+      "Page 2: ASA condition verified: ∠A=∠D, AB=DE, ∠B=∠E; AB and DE are the sides included between the equal angle pairs, so ASA gives △ABC≌△DEF.",
+      "Page 3: AAS condition verified: ∠A=∠D, ∠B=∠E, BC=EF; BC is opposite ∠A and EF opposite ∠D, so AAS applies. AAA is correctly limited to similarity. The Chinese lead states this condition and conclusion; the English lead omits them.",
+      "Page 4: Example re-solved: given 50°, 60°, AB=DE=4 cm, third angles are 70°; AB/DE are included between the 50° and 60° angles, so ASA gives △ABC≌△DEF.",
+      "Page 5: Practice re-solved: given ∠A=∠D, ∠B=∠E, AC=DF; AC/DF are opposite ∠B/∠E, so AAS is the direct test. Deriving ∠C=∠F would make AC/DF included sides and allow ASA afterward; the answer's explanation is correct.",
+      "Page 6: The AAS answer is correct. The wrong-role block's claim that AC is included between ∠A and ∠B is false (AB is included; AC is opposite ∠B), but it is explicitly titled 错/Error with role=wrong and the correct lead/reason identifies AC as opposite ∠B; therefore it is treated as a labeled misconception rather than an unmarked answer error.",
+      "No figure, figure_spec, or figure_scene fields are present in either deck, so there is no diagram geometry to verify; checks are on formulas, prose, and answer logic."
+    ]
+  }
+}

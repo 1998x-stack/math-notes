@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S2-C05-010",
+  "fingerprint": "4704daecd24ad246dd5a34afcdde7ff5a5a2279f69b6d07236741ce74d78ec4b",
+  "call_id": "57aacf649b464a18bd09ddfd6c65e8eb",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "96ee68618b40aa34c1d111fc316393cb6dd84ddf10a240c11a45a546ce316f17",
+  "image_sha256": [],
+  "usage": {
+    "input": 51186,
+    "output": 9894,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9024,
+    "totalTokens": 61080
+  },
+  "outcome": "completed",
+  "output_sha256": "36fd387553a44b668c0773e7534da442cf99d3b9d8a63a021910245e8e7ddf08",
+  "completed_at": "2026-12-04T17:53:57.709915+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "封面说“用 3 个例子”/“Use 3 examples”，但实际只有第3页的一组对比例子和第5–6页的一道练习反馈，不是三个例子；英文标题“Powers: minus inside?”还省略了“or outside”，引导句“Use 3 examples on base, exponent, minus”不成句且未说明独立练习。请把承诺改为实际内容（如一组对比加一道独立练习），并重写英文标题和引导句。"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "定义 a^n=a×...×a 和“n 是相同因数个数”没有注明 n 为正整数；n=0 时重复因数写法不适用，零次幂是第4页的另行规定。请在第2页加入“n 为正整数”/“n is a positive integer”，或明确该式仅用于正整数指数。"
+      },
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "结论“偶次幂消去负号，奇次幂保留负号”/“Even powers remove the minus; odd powers keep it”缺少“负底数且在括号内”这一条件，与本页的 −2^4 直接矛盾：指数4为偶数，但 −2^4=−16 仍为负。请改为“负号在括号内时，负底数的偶次幂为正、奇次幂为负；负号在括号外时先算幂再取相反数。”"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "标题问“零次幂：为什么等于1？”/“why equal 1?”，但卡片只给条件和结论，没有给出理由；英文标题也不成句。请补一个简短的模式或除法解释，或把标题改为“零次幂的规定”，并将英文改为“Zero power: why is it 1?”。"
+      },
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "结论“偶次幂为正，奇次幂为负”/“even powers are positive, odd powers negative”缺少“负底数”条件，作为一般规则是假的：3^3=27 是奇次幂但为正。请改为“负底数的偶次幂为正、奇次幂为负；正底数的幂恒正。”"
+      }
+    ],
+    "evidence": [
+      "第3页独立复算：(−2)^4=(−2)(−2)(−2)(−2)=16；−2^4=−(2^4)=−16，公式本身正确。",
+      "第3页的结论若照字面用于 −2^4 会出错：指数4是偶数，但结果是 −16，因此必须限定为括号内的负底数。",
+      "第2页的 a^n=a×...×a 只对正整数 n 成立；两语言都未写 n∈N+，与第4页 a^0=1（a≠0）是不同规定。",
+      "第4页 a^0=1（a≠0）和 0^0 未定义均正确，但标题要求解释“为什么”，页面没有给出任何推导或模式说明。",
+      "第5页练习：(−3)^3+(−3)^2；第6页复算 (−3)^3=−27，(−3)^2=9，和为 −18，答案正确且第5页未泄露答案。",
+      "第6页的“奇次幂为负”无“负底数”条件时被 3^3=27>0 反驳；源主题描述也明确写的是“负数的偶次幂为正，奇次幂为负”。",
+      "第1页承诺的“3 个例子”与实际内容不符：第3页只有一组 (−2)^4 与 −2^4 的对比，第5–6页是一道练习反馈；英文引导句也不是中文句子的等价表达。"
+    ]
+  }
+}

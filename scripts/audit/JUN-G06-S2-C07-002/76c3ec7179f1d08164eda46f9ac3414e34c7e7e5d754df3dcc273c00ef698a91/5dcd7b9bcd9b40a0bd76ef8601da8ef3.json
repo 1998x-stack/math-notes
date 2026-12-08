@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S2-C07-002",
+  "fingerprint": "76c3ec7179f1d08164eda46f9ac3414e34c7e7e5d754df3dcc273c00ef698a91",
+  "call_id": "5dcd7b9bcd9b40a0bd76ef8601da8ef3",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a9a51f5a32e925331ae28b5e997b56e74c1b495ea4e8e417e1f92afd74452089",
+  "image_sha256": [],
+  "usage": {
+    "input": 50976,
+    "output": 16120,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15561,
+    "totalTokens": 67096
+  },
+  "outcome": "completed",
+  "output_sha256": "4b4ff03e38a0a28e14baf210c4f7e08fadce2c5cb6246a8ea4f208431419b60c",
+  "completed_at": "2026-12-04T18:11:13.579886+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level scope gap: the source topic includes the rotating-ray definition ('角可以看作射线绕端点旋转形成'), but neither language deck states it. Add a sentence or card: zh '角也可以看作一条射线绕它的端点旋转所形成的图形；旋转量的大小就是角的大小。' and en 'An angle can also be viewed as the figure swept out by a ray rotating about its endpoint; the amount of rotation gives the angle measure.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The text defines OA and OB as rays, but the figure draws only finite segments OA and OB without arrowheads or continuation. A learner can read the sides as segments. Extend the sides beyond A and B with arrows, or state in the caption that the drawn segments are portions of the rays."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English special-angle terminology is not equivalent to 周角/平角: 'Full turn 360°; straight 180°' uses 'straight' as a noun and 'full turn' for an angle. Replace with 'full angle 360°; straight angle 180°' (or 'complete angle / straight angle')."
+      }
+    ],
+    "evidence": [
+      "Page 2: O=(1,1), A=(5,1), B=(4,3.5); OA and OB share O and determine a nondegenerate minor angle, so the vertex/sides identification is numerically correct, but the SVG objects are segments rather than rays.",
+      "Page 3: 1°=60′ and 1′=60″ are correct; 360° and 180° are the correct full and straight angle measures, but the English wording 'straight 180°' is not the standard term 'straight angle'.",
+      "Page 4: 1.5°=1°+0.5°, 0.5°×60=30′, hence 1.5°=1°30′; calculation is correct in both languages.",
+      "Pages 5–6: 15′=(15/60)°=0.25°, so 2°15′=2.25°; practice q-angle-1 is paired with answer_to q-angle-1 and the answer is correct in both languages.",
+      "Translation comparison: the remaining instructional sentences and MathML are mathematically equivalent; no answer leakage was found, but the deck-level rotating-ray definition from the source is absent in both versions."
+    ]
+  }
+}

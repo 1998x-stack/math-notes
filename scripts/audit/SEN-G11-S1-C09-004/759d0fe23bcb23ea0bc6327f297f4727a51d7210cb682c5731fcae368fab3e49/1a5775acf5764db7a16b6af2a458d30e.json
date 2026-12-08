@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G11-S1-C09-004",
+  "fingerprint": "759d0fe23bcb23ea0bc6327f297f4727a51d7210cb682c5731fcae368fab3e49",
+  "call_id": "1a5775acf5764db7a16b6af2a458d30e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6ba147b19dcce9528c7d8145be87ccd2d0d17416cea29f13d3f0a73b11481df4",
+  "image_sha256": [],
+  "usage": {
+    "input": 52992,
+    "output": 16556,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16045,
+    "totalTokens": 69548
+  },
+  "outcome": "completed",
+  "output_sha256": "56d225d56dc830eed0d7b855a951845ed97360abda1dd838450b36ddfe2bb240",
+  "completed_at": "2026-12-07T12:45:04.273214+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Cofactor determinant' is nonstandard and does not match the Chinese title's focus on third-order determinants and signs; use 'Third-order determinants: signs first' or 'Cofactor expansion'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The English lead 'C11, C12, C13 take those signs' can be read as assigning C12 a negative value, contradicting the displayed C12=20; say 'multiply each minor by its position sign' (and consider tightening the Chinese '按位置取符号' similarly)."
+      },
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "The recap's '流程/Process' omits multiplying each row entry by its cofactor; as written it would sum cofactors (for A: -9+20+5=16, not det A=17). Add 'entry × C_ij' before summing or rewrite the sequence."
+      },
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "English cue 'Take away' is ambiguous with subtraction in a determinants lesson; use 'Key point' or 'Remember' to translate '带走'."
+      }
+    ],
+    "evidence": [
+      "Recomputed A: M11=-9, M12=-20, M13=5; C11=-9, C12=20, C13=5; det A=2(-9)+1(20)+3(5)=17, matching page 5.",
+      "Recomputed B: M11=-9, M12=3, M13=12; C11=-9, C12=-3, C13=12; det B=1(-9)+2(-3)+0(12)=-15, matching page 7.",
+      "Page 8 process as written omits entry×cofactor: summing C for A gives -9+20+5=16, not 17; for B gives -9-3+12=0, not -15.",
+      "Definition C_ij=(-1)^(i+j)M_ij and the 3×3 sign pattern + - + / - + - / + - + are mathematically correct; no figure or endpoint issues in either deck."
+    ]
+  }
+}

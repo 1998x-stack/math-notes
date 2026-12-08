@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S2-C14-008",
+  "fingerprint": "3e3a00369477664b39596019b182f152fb7def327e60135c2beb79a7b2d80901",
+  "call_id": "ba87a524d3534b35bb9afbeef555f76c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b3f494e39552ecd1b37d90945f2ae74169a61e937df92e6598e8956048fd0ba3",
+  "image_sha256": [],
+  "usage": {
+    "input": 51731,
+    "output": 29808,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 29190,
+    "totalTokens": 81539
+  },
+  "outcome": "completed",
+  "output_sha256": "96b62ef0b35a20cab5d8241096ca683da8b55aac5a83267beef456ed26f92ddb",
+  "completed_at": "2026-12-04T19:14:00.268840+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "AAA block is a true explanation ('Same shape; size may differ' / '三个角相等只保证形状相同，大小可能不同') but is marked role=wrong and titled only 'AAA'. The title does not directly state the invalid-criterion claim required by the Skill. Change the title to 'AAA cannot determine congruence' / 'AAA不能判定全等' (or make the block neutral/correct) so role=wrong is not applied to a correct statement."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The 'Common error'/'易错' block is misclassified and translated inequivalently. Chinese '把AC当作...是错误定位' describes the error; English 'AC is not between ∠A and ∠B' states the correction. Both are true statements but role=wrong. The actual common error is treating AC as the included side. Either put the wrong claim ('AC is the included side of ∠A and ∠B' / 'AC是∠A与∠B的夹边') in a role=wrong block, or title it 'Correction'/'纠错' and use role=correct with 'AC is not the included side...' / 'AC不是∠A与∠B的夹边'. Align English with Chinese."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "zh-CN prose uses ≅ for triangle congruence (△ABC≅△DEF) on pages 3 and 4. The standard Chinese middle-school symbol is ≌, which is also used in the source. Replace ≅ with ≌ in the Chinese deck; keep ≅ in English. This issue also applies to page 4."
+      }
+    ],
+    "evidence": [
+      "Page 4: ∠A=∠D=50°, ∠B=∠E=60°, AB=DE=4 cm; ∠C=∠F=70°; AB is included between ∠A and ∠B, so ASA is valid.",
+      "Page 5: ∠A=∠D, ∠B=∠E, AC=DF; AC is opposite ∠B and DF is opposite ∠E, so AAS applies directly. After deriving ∠C=∠F, ASA also applies via included side AC=DF.",
+      "Page 3: ∠A=∠D, ∠B=∠E, BC=EF; BC is opposite ∠A and EF is opposite ∠D, so AAS is valid.",
+      "Page 3/6 roles: the AAA block and the 'Common error' block contain true explanatory statements but are marked role=wrong; page 6 English states the correction ('AC is not between...') while Chinese describes the error action.",
+      "Pages 3 and 4 zh-CN use ≅; the standard Chinese middle-school congruence symbol is ≌."
+    ]
+  }
+}

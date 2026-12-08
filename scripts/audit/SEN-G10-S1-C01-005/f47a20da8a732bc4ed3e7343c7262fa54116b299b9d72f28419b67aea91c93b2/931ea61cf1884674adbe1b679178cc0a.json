@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G10-S1-C01-005",
+  "fingerprint": "f47a20da8a732bc4ed3e7343c7262fa54116b299b9d72f28419b67aea91c93b2",
+  "call_id": "931ea61cf1884674adbe1b679178cc0a",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "21783290fad27484100ec8347cc1e3d2ecd84c036179fe8d6ea1634ba92f1730",
+  "image_sha256": [],
+  "usage": {
+    "input": 50924,
+    "output": 17065,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16414,
+    "totalTokens": 67989
+  },
+  "outcome": "completed",
+  "output_sha256": "e0b9e66931e8bf6a6664cbc496778b2881da8397a7cb8e14d191bdb75dbdfa26",
+  "completed_at": "2026-12-07T09:44:36.668039+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level coverage gap: the stated goal and topic description require judging 充要条件 / equivalent conditions (p⇔q or A=B), but no card defines or practices p⇔q; card 3 only gives A⊆B⇔(p⇒q) and B⊆A, and the example/practice use only one-way implications. Add a card or extend card 3/5 with p⇔q (p necessary and sufficient for q) and A=B, then give a short check."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The lead '对真命题 p⇒q 来说，条件与结论不能互换' / 'the two roles are not interchangeable' is imprecise and can be read as denying equivalence. Qualify it: the converse does not follow automatically; if q⇒p also holds, then p⇔q and the conditions are necessary and sufficient."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English lead 'What is p to q?' is incomplete/nonstandard and does not match the Chinese '判断 p 是 q 的什么条件'. Replace with 'What condition is p for q?' or 'Is p sufficient, necessary, both, or neither for q?'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English lead 'x=2 satisfies x>1 and not x>3' is grammatically awkward and less precise. Replace with 'x=2 satisfies x>1 but not x>3' or 'x=2 satisfies x>1 and does not satisfy x>3.'"
+      }
+    ],
+    "evidence": [
+      "Page 4: p:x>1, q:x>0. p⇒q is true; q⇒p is false because x=0.5 gives 0.5>0 but not 0.5>1. Conclusion p sufficient not necessary is correct.",
+      "Pages 5–6: p:x>3, q:x>1. p⇒q is true; q⇒p is false because x=2 gives 2>1 but not 2>3. Answer p sufficient not necessary is correct.",
+      "Page 3: let A={x:p(x)}, B={x:q(x)}. A⊆B iff every p-object is q, i.e. p⇒q, so p sufficient for q. B⊆A iff q⇒p, so p necessary for q. Both directions are correct.",
+      "Deck-level: no page states p⇔q or A=B; the goal mentions 充要/equivalence, so coverage is incomplete.",
+      "Translation check: page 4 English question and page 6 'and not' are non-equivalent phrasing; formulas p⇒q, q⇒p, A⊆B, B⊆A match across languages.",
+      "No figures are used; no diagram geometry to verify."
+    ]
+  }
+}

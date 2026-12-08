@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G11-S2-C12-004",
+  "fingerprint": "5266774f0039242f2471ca2bb7472595f3d7d624c42cd21860ff15e36431ba2e",
+  "call_id": "eb1993e36fc34b589c8d9addc51fc062",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "ad8122ab475dde8dba8caacfcefde0911e433ac03270871ac21053a3af570665",
+  "image_sha256": [],
+  "usage": {
+    "input": 50996,
+    "output": 20415,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19656,
+    "totalTokens": 71411
+  },
+  "outcome": "completed",
+  "output_sha256": "4f74fb6eb137cc0c9efc0b9d712ba39a204cbe5306a1c615e16ac6609fc80229",
+  "completed_at": "2026-12-07T13:32:21.035344+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck title “椭圆的几何性质” / “Ellipse properties” suggests full topic coverage, but the source topic also includes focal radii and focus-to-directrix distance, which the deck omits. Either narrow the title/goal to the covered properties or add the missing ones; if adding focus-to-directrix distance, use b²/c, not a²/c (the source description is inconsistent with its own formula list)."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English title “Range and symmetry” is not fully equivalent to Chinese “范围与对称性”: in English “range” commonly means y-values, while the card gives both x- and y-bounds. Retitle to “Bounds/extent and symmetry” or “x- and y-extents and symmetry.”"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "This card promises vertices and eccentricity but gives no vertex coordinates for a=5,b=4, and e=c/a uses c without stating c²=a²−b² (c>0) or 0<e<1. “sets flatness” also omits direction. Add (±5,0),(0,±4), c²=a²−b², 0<e<1, and state larger e → flatter, e→0 → rounder."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Latus rectum and directrix are introduced only as formulas. Define latus rectum as the focal chord perpendicular to the major axis (length 2b²/a) and directrix as x=±a²/c for foci on the x-axis; add a caption/diagram or explicit definitions."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Feedback states “由 a=5,b=3 得 c=4” without showing c=√(25−9)=4 and gives no common-error correction. Show c²=a²−b², warn against using a²+b², then derive e=4/5, latus rectum=18/5, directrices x=±25/4."
+      }
+    ],
+    "evidence": [
+      "Re-solved example x²/25+y²/16=1: a=5,b=4,c=√(25−16)=3,e=3/5, latus rectum=2b²/a=32/5, directrices x=±a²/c=±25/3; all deck values are correct.",
+      "Re-solved practice x²/25+y²/9=1: a=5,b=3,c=√(25−9)=4,e=4/5, latus rectum=2b²/a=18/5, directrices x=±a²/c=±25/4; all answer-card values are correct.",
+      "Compared zh-CN/en card order, formulas and numeric data: pages 1–6 match; the only translation-specific issue found is “Range” on page 2.",
+      "Figure spec ellipse a=5,b=4 matches the worked example parameters and is a valid horizontal ellipse; no numeric mismatch found in the JSON. Actual rendered PNG was not available in this review.",
+      "Source topic description says focus-to-directrix distance a²/c, but the correct corresponding distance is a²/c−c=b²/c; the deck does not display this value, so no wrong value is taught."
+    ]
+  }
+}

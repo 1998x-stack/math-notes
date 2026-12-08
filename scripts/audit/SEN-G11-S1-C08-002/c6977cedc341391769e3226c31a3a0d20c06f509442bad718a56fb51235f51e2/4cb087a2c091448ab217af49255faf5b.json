@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G11-S1-C08-002",
+  "fingerprint": "c6977cedc341391769e3226c31a3a0d20c06f509442bad718a56fb51235f51e2",
+  "call_id": "4cb087a2c091448ab217af49255faf5b",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "06dadfba047bf77b35f5ae0a7b032beb0391f4b408cd6cbdab510a5f2f1f25bd",
+  "image_sha256": [],
+  "usage": {
+    "input": 53380,
+    "output": 22498,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21743,
+    "totalTokens": 75878
+  },
+  "outcome": "completed",
+  "output_sha256": "5c172eb05575149718390ab5168785484cb83d0d03bc73ac8f2d5f0ff43e89b4",
+  "completed_at": "2026-12-07T12:22:36.446053+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Vector coordinates' translates 向量的坐标运算 as coordinate representation rather than coordinate operations; it can be confused with prerequisite topic SEN-G11-S1-C08-001 (向量的坐标表示). Change it to 'Vector operations in coordinates' or 'Coordinate operations on vectors'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The zh and en takeaways are not logically equivalent: zh '差为0且 b≠0 才表示平行' reads as a necessary condition, while en 'A difference of 0 with b≠0 means parallel' reads as sufficient. The displayed formula is an iff, so rephrase both to state it explicitly, e.g. 'When b≠0, a∥b exactly when x₁y₂−x₂y₁=0'."
+      },
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "English answer says 'The determinant is 0' but the deck never introduces or defines 'determinant'; Chinese says '差为0' and page 4 calls it a coordinate test. Replace with 'The test value x₁y₂−x₂y₁ is 0 and c≠0, so a∥c' or define determinant explicitly."
+      }
+    ],
+    "evidence": [
+      "Re-solved page 2 formulas: for a=(x₁,y₁), b=(x₂,y₂), a+b=(x₁+x₂,y₁+y₂), a−b=(x₁−x₂,y₁−y₂), λa=(λx₁,λy₁); both languages match.",
+      "Re-solved page 3 example: a=(3,1), b=(1,2) gives a+b=(4,3), a−b=(2,−1), 3a=(9,3); both languages match.",
+      "Page 4 condition checked: for b≠0, x₁y₂−x₂y₁=0 is equivalent to a=λb, including a=0 under the standard zero-vector parallel convention; no division by coordinates is used.",
+      "Pages 5–6 formulas checked: |AB|=sqrt((x₂−x₁)²+(y₂−y₁)²) and M=((x₁+x₂)/2,(y₁+y₂)/2) are correct in both languages.",
+      "Re-solved page 7/8 practice: a=(2,−1), b=(−1,3) gives a+b=(1,2) and 2a=(4,−2); A(1,1), B(4,5) gives |AB|=sqrt(3²+4²)=5 and M=(5/2,3); for c=(−4,2), 2·2−(−4)(−1)=0 and c=−2a, so a∥c. Answers match both decks.",
+      "Translation comparison found the page 1 English title scope shift, the page 4 takeaway logical-force mismatch, and the page 8 English 'determinant' term not present in Chinese or introduced earlier."
+    ]
+  }
+}

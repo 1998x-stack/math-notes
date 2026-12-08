@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G10-S1-C03-004",
+  "fingerprint": "31a4f8920abafb9a42e038100962b217cd59bcd42c712848d45a1c1b9c101c8e",
+  "call_id": "51ec2da9410949b396b39c9c2b81b876",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "4d5c2364ec8e1e42fb855da7eb69589c351fa9e2e14d3fc9c50884f275879508",
+  "image_sha256": [],
+  "usage": {
+    "input": 51555,
+    "output": 20002,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19473,
+    "totalTokens": 71557
+  },
+  "outcome": "completed",
+  "output_sha256": "33817be8db4ce6a233f650c8a434821f89f702436adde0b0c4fee9e9e6dbc4bb",
+  "completed_at": "2026-12-07T10:33:49.756479+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English translation says 'closed endpoints need continuity', which is imprecise and can be read as endpoints themselves needing continuity. Correct to 'the function must be continuous at any closed endpoint'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The worked example states the factored product is positive and then concludes f(x2)>f(x1), but does not explicitly show f(x2)-f(x1)=x2^2-x1^2=(x2-x1)(x2+x1). Add this equality so the proof is complete and the key step is verifiable."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English takeaway says 'Find the axis', dropping the key word 'of symmetry' from the Chinese '先找对称轴'. Correct to 'Find the axis of symmetry, then judge each interval'."
+      }
+    ],
+    "evidence": [
+      "Page 2: definition of strict increase/decrease is correct under x1<x2 in interval I; the decreasing block relies on the card lead for the ordering condition.",
+      "Page 3: derivative sufficiency statement and counterexample f(x)=x^3 are correct; f'(0)=0 while f is strictly increasing, showing f'>0 is not necessary.",
+      "Page 4: re-solved example on [0,+∞): for 0≤x1<x2, x2-x1>0 and x2+x1>0, so x2^2-x1^2>0; conclusion is correct, but the equality linking the product to f(x2)-f(x1) is omitted.",
+      "Page 5: re-solved f(x)=x^2-4x+3; f'(x)=2x-4, negative on (-∞,2), positive on (2,∞), and f is continuous at x=2, so strict decrease on (-∞,2] and strict increase on [2,∞) are valid.",
+      "Page 6: answer correctly states f'(x)=2x-4 and continuity at x=2; closed endpoints are justified.",
+      "Page 7: summary is mathematically correct: monotonicity requires an interval, and f'>0 is a sufficient but not necessary condition.",
+      "No figures are used, so no figure-coordinate or label-alignment error was found."
+    ]
+  }
+}

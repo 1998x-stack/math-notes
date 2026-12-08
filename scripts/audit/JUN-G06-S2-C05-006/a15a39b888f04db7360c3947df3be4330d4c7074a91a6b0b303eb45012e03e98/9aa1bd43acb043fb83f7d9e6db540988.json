@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S2-C05-006",
+  "fingerprint": "a15a39b888f04db7360c3947df3be4330d4c7074a91a6b0b303eb45012e03e98",
+  "call_id": "9aa1bd43acb043fb83f7d9e6db540988",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b45b66ed8400e1d043580f554d639d6090a5e510b55a058660625bc02e2f725c",
+  "image_sha256": [],
+  "usage": {
+    "input": 51554,
+    "output": 24640,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23894,
+    "totalTokens": 76194
+  },
+  "outcome": "completed",
+  "output_sha256": "651aa904c91a60850fbb2a8153ba3e8a1bfe9c865130796b763a259ec293a2dd",
+  "completed_at": "2026-12-04T17:52:01.736985+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck goal says 'Given two rational numbers, choose the sign first...' but zero has no sign; the sign-comparison method does not apply to a+0. Qualify the goal as two nonzero rational numbers, or separate the zero-addend case explicitly."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Cover lead says 'compare absolute values' unconditionally, which contradicts the same-sign rule (same signs: add absolute values). Rewrite as: look at the signs; for same signs add absolute values, for opposite signs compare absolute values and use the sign of the larger."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Same-sign card shows only (+a)+(+b)=+(a+b) and a positive example; the negative-negative rule is prose-only and is never computed. The sole practice is opposite-sign, so (-a)+(-b)=-(a+b) is not applied. Add a negative-negative example such as (-3)+(-5)=-8 or a matching practice item."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English title 'Opposite signs: unequal' omits 'absolute values' from the Chinese '异号相加：绝对值不等'; it is ambiguous and not translation-equivalent. Use 'Opposite signs: unequal absolute values'."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The answer/summary page introduces new content: a+0=a and commutativity/associativity, neither taught earlier. The laws also do not explain the sign error. Move the zero rule to an earlier card and replace the law statement with the actual sign comparison (|9|>|-4|, so positive; 9-4=5)."
+      }
+    ],
+    "evidence": [
+      "Recomputed all examples: 3+5=8; (-7)+4=-3 since |-7|=7>|4|=4 and 7-4=3; 7+(-7)=0; (-8)+5=-3; 9+(-4)=5; 0+(-5)=-5. No P0 arithmetic error found.",
+      "Both languages use the same formulas and numeric answers; the only translation loss found is the page 3 English title omitting 'absolute values'.",
+      "Page 1: the lead says to compare absolute values for all cases, but page 1's own takeaway and page 2's same-sign rule say to add absolute values when signs match.",
+      "Page 2: the card has a positive-positive formula but no negative-negative computation; the source formula (-a)+(-b)=-(a+b) is not represented numerically.",
+      "Page 7: a+0=a and the commutative/associative laws appear after the practice and were not explained on pages 1-6, so the summary is not purely a recap.",
+      "No figures are used, so no SVG/figure geometry checks apply."
+    ]
+  }
+}

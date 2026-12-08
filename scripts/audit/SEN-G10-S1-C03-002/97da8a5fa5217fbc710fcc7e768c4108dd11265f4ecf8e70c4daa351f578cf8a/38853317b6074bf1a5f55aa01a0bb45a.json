@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G10-S1-C03-002",
+  "fingerprint": "97da8a5fa5217fbc710fcc7e768c4108dd11265f4ecf8e70c4daa351f578cf8a",
+  "call_id": "38853317b6074bf1a5f55aa01a0bb45a",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "67f826c9c99de04e71c8008684677af2e8efd850c6d45cfb9aeca597c5efbede",
+  "image_sha256": [],
+  "usage": {
+    "input": 52092,
+    "output": 9965,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9289,
+    "totalTokens": 62057
+  },
+  "outcome": "completed",
+  "output_sha256": "7fe799fcc58809efa3f63b219b6c9767a24d8d8f7cd73d6b31455e5b3b9978d9",
+  "completed_at": "2026-12-07T10:22:39.922277+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English card renders 配方 as 'square'/'square quadratics' and says only 'check endpoints', dropping the Chinese requirement to use the given domain. This is ambiguous and can imply squaring the quadratic or checking endpoints without a restricted domain. Use 'completing the square' and 'use the given domain and check any endpoints'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English takeaway omits 取交集: it says only that the root gives x≥1 and the denominator excludes x=3. State the intersection D=[1,3)∪(3,+∞) as in the Chinese takeaway/formula."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English cue 'Square first' and title 'minimum by square' mistranslate 配方; 'square first' can mean square the expression. Use 'Complete the square first' and 'minimum by completing the square'."
+      }
+    ],
+    "evidence": [
+      "Page 6 zh/en: f(x)=√(x−1)+1/(x−3); x−1≥0 gives x≥1, x−3≠0 gives x≠3; intersection is [1,3)∪(3,+∞). x=1 is valid (f(1)=−1/2); x=3 is excluded. The displayed domain is correct.",
+      "Page 7 zh/en: y=x²−4x+6=(x−2)²+2; squared term ≥0, so y≥2 with equality at x=2; range [2,+∞). Correct and language-independent.",
+      "Page 8 zh/en: practice f(x)=√(x−1)+2; domain requires x−1≥0, so D=[1,+∞). Since √(x−1)≥0, f(x)≥2; equality at x=1. No answer is leaked before page 9.",
+      "Page 9 zh/en: answer D=[1,+∞), range [2,+∞), minimum at x=1; matches independent calculation and the page 8 question.",
+      "Pages 2–3 zh/en: denominator g(x)≠0; even-root radicand g(x)≥0; log argument g(x)>0 with base a>0, a≠1; zero-power base g(x)≠0. The stated restrictions are mathematically correct.",
+      "Pages 4–5 zh/en: methods are observation, completing the square, substitution and monotonicity; no numerical figure is used, so no figure-geometry check applies. The English page 4/7 wording for 配方 is the material translation defect.",
+      "No example or exercise is claimed as an authentic exam problem; the deck presents original teaching examples, so no false provenance was found.",
+      "Source scope: the deck is a focused excerpt on common domain restrictions and selected range methods, not a claim of exhaustive coverage of every listed method; no contradiction with the provided source row was found beyond the English wording defects."
+    ]
+  }
+}

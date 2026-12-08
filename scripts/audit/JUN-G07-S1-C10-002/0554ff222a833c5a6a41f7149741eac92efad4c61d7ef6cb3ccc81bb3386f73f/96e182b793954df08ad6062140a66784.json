@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S1-C10-002",
+  "fingerprint": "0554ff222a833c5a6a41f7149741eac92efad4c61d7ef6cb3ccc81bb3386f73f",
+  "call_id": "96e182b793954df08ad6062140a66784",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a6d2d447987aa8fc4fc7fe65658aaaddd056b436779bc8ba40d10973c70994f1",
+  "image_sha256": [],
+  "usage": {
+    "input": 51163,
+    "output": 15539,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14858,
+    "totalTokens": 66702
+  },
+  "outcome": "completed",
+  "output_sha256": "366c69e20cd4f04fc2824d2896b921b06559de8fb2ffae013ac26d81f693bb39",
+  "completed_at": "2026-12-04T18:40:10.751987+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover is not equivalent to the Chinese: the title 'Fundamental property' omits the object 'of rational expressions', and the lead omits 'value unchanged' (值不变). Use a title such as 'Fundamental property of rational expressions' and state that multiplying/dividing by the same nonzero expression leaves the value unchanged."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English deck uses 'top and bottom' on pages 1–3 for middle-school learners, while the Chinese uses 分子/分母. Replace with 'numerator and denominator' to match the stage and the localization guide."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "In both languages the practice prompt already gives a≠0 and b≠0, then asks the learner to 'state the condition'. This does not assess identifying the domain and makes the answer-page warning redundant. Remove the given conditions from the prompt and keep them in the answer."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English summary lead 'Use one nonzero expression for both parts' is vague and omits 'multiply or divide' and 'value unchanged'; the block 'Multiply both by one nonzero expression' is ambiguous. Use precise wording such as 'Multiply or divide the numerator and denominator by the same nonzero expression.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: A/B = AC/(BC) requires B≠0 and C≠0; the deck states B and C are nonzero after substitution, so the stated condition is correct.",
+      "Page 3: (6x^2)/(9xy) = (2x)/(3y) for x≠0,y≠0. Dividing numerator and denominator by 3x gives 2x and 3y; 3x≠0 follows from x≠0. Correct.",
+      "Pages 4–5: (4a^2b)/(6ab^2) = (2a)/(3b) for a≠0,b≠0. Dividing by 2ab gives 2a and 3b; the original denominator requires a≠0,b≠0, and the answer preserves these conditions. Correct.",
+      "Page 6: The Chinese summary correctly says nonzero means nonzero at substituted values, matching the topic boundary. The English lead and common-denominator block are less precise.",
+      "Page 1 English: Chinese lead says '值不变' but English lead stops at 'Multiply or divide...'; the conclusion is not translated on the cover.",
+      "Pages 1–3 English: 'top and bottom' appears in the cover lead, page 2 reason block, and page 3 key step; this is primary-level wording for a middle-school deck."
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G10-S2-C05-003",
+  "fingerprint": "bcff076a6cc7977084aee539a375a608c32044f603d51512b05de4fca823ee5d",
+  "call_id": "f3dd3e5ed3674e9ea32cf3468770dd07",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "bcde78fc43957ebb8a986d44e0c28c80bc6b14a3c6f2bbc9f1360f8d46a9eb9b",
+  "image_sha256": [],
+  "usage": {
+    "input": 53890,
+    "output": 20493,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19783,
+    "totalTokens": 74383
+  },
+  "outcome": "completed",
+  "output_sha256": "d74f2eb6736915842d19211b6eaf1d5d1bffd984aa3660c57253a362c67f90f1",
+  "completed_at": "2026-12-07T11:08:28.917735+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The worked example and practice (pages 7–8) only use sin²α+cos²α=1 and quadrant signs; no card applies any reduction formula (π±α, π/2±α, or −α) to reduce an arbitrary angle, despite the cover lead and goal promising reduction-formula use. Add a worked reduction example (e.g. sin(7π/6)=−1/2 via π+π/6) and a paired practice/answer, or narrow the objective and cover."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The lead states 'cos α≠0' before the Pythagorean identity sin²α+cos²α=1, which is valid for every real α. The condition is only needed for tan α=sinα/cosα and 1+tan²α=sec²α. Move the condition to those blocks or explicitly state the square identity has no such restriction."
+      }
+    ],
+    "evidence": [
+      "p2: sin²α+cos²α=1 holds for all real α; tanα=sinα/cosα and 1+tan²α=sec²α require cosα≠0, since 1+tan²=(cos²+sin²)/cos²=sec².",
+      "p3: verified sin(π−α)=sinα, cos(π−α)=−cosα, sin(π+α)=−sinα, cos(π+α)=−cosα for all real α.",
+      "p4: verified sin(−α)=−sinα and cos(−α)=cosα.",
+      "p5–6: verified sin(π/2−α)=cosα, cos(π/2−α)=sinα, sin(π/2+α)=cosα, cos(π/2+α)=−sinα.",
+      "p7: α∈QII, sinα=3/5 → cos²=1−9/25=16/25, cosα=−4/5, tanα=(3/5)/(−4/5)=−3/4; check 9/25+16/25=1.",
+      "p8–9: α∈QIII, cosα=−4/5 → sin²=1−16/25=9/25, sinα=−3/5, tanα=(−3/5)/(−4/5)=3/4; check 9/25+16/25=1.",
+      "English deck mirrors Chinese on all nine pages: same formulas, conditions, answers, and practice/answer pairing; no translation-induced mathematical difference found.",
+      "Cover/goal and p7–p8: despite promising reduction-formula use, the only worked example and practice are same-angle evaluations; no card reduces an arbitrary angle with π±α, π/2±α, or −α."
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-001",
+  "fingerprint": "4818457efdb34e0a845c427a0d712c7be08035443ee9b7591e5c8b2f412b7da4",
+  "call_id": "d85ab835360b42dc84819f6751f4e098",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "174c698d42efd56716f25795d5fc11de1f2b9a557eda0c286938be6b1d1bec9e",
+  "image_sha256": [],
+  "usage": {
+    "input": 52722,
+    "output": 26540,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 25853,
+    "totalTokens": 79262
+  },
+  "outcome": "completed",
+  "output_sha256": "4c3fbd092722f1faa15531c1de2c0bff5f22af602cf7332861519a82b3b9664b",
+  "completed_at": "2026-12-07T06:57:17.050854+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level prerequisite mismatch: pages 3 and 7 use the SSS congruence criterion, and pages 3–5 use the Pythagorean theorem to compute the third leg, but the supplied prerequisite list only includes JUN-G07-S2-C14-005 (concepts/properties of congruent triangles). These are undeclared forward prerequisites in many junior sequences. Add SSS and the Pythagorean theorem to the prerequisite set or revise the proof/examples to avoid these dependencies."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English page 4 says 'AC and DF are legs'; the Chinese source says 'AC、DF 是对应直角边' (corresponding legs). Omitting 'corresponding' drops a necessary HL condition. Change to 'AC and DF are corresponding legs'."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "Both language summary blocks state '斜边 + 一条直角边' / 'Hypotenuse + one leg' without 'corresponding' ('对应'). The quick-reference HL criterion is incomplete; add 'corresponding' in both languages so it cannot be read as any leg."
+      }
+    ],
+    "evidence": [
+      "Page 2 figure re-computation: A(0,0), C(3,0), B(3,4) gives AC=3, BC=4, AB=5, ∠C=90°; D(6,0), F(9,0), E(9,4) gives DF=3, FE=4, DE=5, ∠F=90°. The marked pairs AB↔DE and AC↔DF are correct for HL.",
+      "Page 3: In a nondegenerate right triangle, c>a and the other leg is b=√(c²−a²)>0. Equal c and a therefore force equal b, so the SSS reduction is valid.",
+      "Page 4 example: 13²−5²=169−25=144, so BC=EF=√144=12. With ∠C=∠F=90°, AB↔DE, AC↔DF, the correspondence A↔D, B↔E, C↔F gives △ABC≌△DEF correctly.",
+      "Page 5 practice and page 6 answer: 10²−6²=100−36=64, so QR=YZ=8. With ∠Q=∠Y=90°, PR↔XZ, PQ↔XY, the correspondence P↔X, Q↔Y, R↔Z gives △PQR≌△XYZ correctly. Page 5 does not leak the answer.",
+      "Language comparison: pages 2, 3, 5, and 6 are mathematically equivalent across zh-CN/en; page 4 English block omits 'corresponding' present in the Chinese block; page 7 English and Chinese blocks both omit 'corresponding'.",
+      "Page 7 summary: the proof strategy 'Pythagoras for third side, then SSS' is mathematically valid but is the source of the undeclared prerequisite issue above."
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-008",
+  "fingerprint": "52b08099a8cb4fd3cf75894113d9bbdd2c8f0a6dd49e2a502f3508a55f9819b9",
+  "call_id": "a5030bbb6cd041d4b521c4508db95bf6",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a4c33a467bae8d66b7a4f7ae793d9aa33702e7b0aa7d83877ea5bd125a90e59e",
+  "image_sha256": [],
+  "usage": {
+    "input": 51066,
+    "output": 24974,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 24367,
+    "totalTokens": 76040
+  },
+  "outcome": "completed",
+  "output_sha256": "cc291347a528a5b993bc87d4d3a6ee186f153281ea1af278ce098370b9b8f011",
+  "completed_at": "2026-12-07T07:31:48.161358+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Both language decks use a box plot with min/max whiskers in the worked example but do not state the whisker rule on this card; the rule is first stated on page 4, contradicting page 2's 'state the quartile and whisker rule first' instruction. Add 'whiskers to min/max' to this card's caption/block/takeaway or move the rule before the example."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English title 'Sort, then locate' omits the 'Example:' framing present in the Chinese title '例：排序后定位'; add 'Example:' (e.g. 'Example: sort, then locate') to preserve the visible pedagogical role."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English title 'Take away this chart' is ungrammatical/ambiguous and reads like 'remove this chart'; use 'Key takeaways from this chart' or 'What to take from this chart'."
+      }
+    ],
+    "evidence": [
+      "zh-CN/en page 3: data 2,4,5,7,9,10,12,15 gives Q2=(7+9)/2=8, Q1=(4+5)/2=4.5, Q3=(10+12)/2=11, IQR=11−4.5=6.5; figure_scene five-number summary [2,4.5,8,11,15] matches.",
+      "zh-CN/en pages 5–6: data 1,3,5,6,8,9,11,12 gives Q1=(3+5)/2=4, Q2=(6+8)/2=7, Q3=(9+11)/2=10, IQR=10−4=6; box [4,10], whiskers 1 and 12; printed answer blocks match.",
+      "Page 5 practice has question_id q1 and page 6 has answer_to q1; no worked answer appears on page 5; page 6 answers immediately follow.",
+      "Page 3 figure_scene specifies min/max whiskers via five=[2,4.5,8,11,15], but no page-3 prose states that whisker rule; page 4 is the first explicit statement.",
+      "Page 7 English title differs in meaning/grammar from Chinese '带走这张图'; page 3 English title drops the Chinese '例：'. Source wording says '补充' and does not claim an exact grade or complete official coverage.",
+      "Visual/browser rendering was not run; figure and layout checks above are limited to the supplied JSON specifications and content."
+    ]
+  }
+}

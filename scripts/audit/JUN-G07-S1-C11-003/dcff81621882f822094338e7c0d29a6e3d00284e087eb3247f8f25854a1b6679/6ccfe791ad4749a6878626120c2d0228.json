@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S1-C11-003",
+  "fingerprint": "dcff81621882f822094338e7c0d29a6e3d00284e087eb3247f8f25854a1b6679",
+  "call_id": "6ccfe791ad4749a6878626120c2d0228",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b204ef396b60d597241d1cf22cfcee5c8ec6aa567508236244bcb85de05b0015",
+  "image_sha256": [],
+  "usage": {
+    "input": 52731,
+    "output": 22602,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21811,
+    "totalTokens": 75333
+  },
+  "outcome": "completed",
+  "output_sha256": "1e4b235857ee18687e0b4fd28d894066b86e5ea4097e0604a68eb4d9518197aa",
+  "completed_at": "2026-12-04T18:46:51.127566+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Practice asks for P, Q, R without explicitly stating they are the images of D, E, F respectively; the answer assumes D→P, E→Q, F→R. Add 'respectively' / '对应点分别为' or name the image triangle PQR."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English task text says 'Write P, Q and R' while the Chinese says '分别写出P、Q、R的坐标'. The required output 'coordinates' is omitted. Change to 'Write the coordinates of P, Q and R.'"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English hint says 'Check O is each midpoint'; this is grammatically and mathematically imprecise. Change to 'Check that O is the midpoint of each segment joining corresponding points.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English answer block omits the Chinese verification 'O是各对对应点的中点' (O is the midpoint of each corresponding pair). Add this clause so the English feedback matches the Chinese and reinforces the midpoint check."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Chinese common-error text '只改一个坐标，会变成轴对称' is imprecise: changing one coordinate value is not necessarily axial symmetry; the intended operation is changing only one coordinate's sign. Change to '只把一个坐标变号，得到的是关于坐标轴的轴对称' and specify 'reflection in a coordinate axis' in English."
+      }
+    ],
+    "evidence": [
+      "Page 2: rotation by 180° about O(0,0), (x,y)→(−x,−y), maps A(3,0)→P(−3,0), B(0,2)→Q(0,−2), C(2,2)→R(−2,−2); midpoints of AP, BQ and CR are all O.",
+      "Page 3: A rotates 180° about O to P, so A, O, P are collinear and OA=OP; O is the midpoint of AP. The stated property is mathematically correct.",
+      "Page 4: A(3,1) about O(0,0) gives P(−3,−1); midpoint of AP is ((3−3)/2,(1−1)/2)=(0,0), so OP=OA and O is the midpoint.",
+      "Page 5: D(2,3)→P(−2,−3), E(4,1)→Q(−4,−1), F(2,5)→R(−2,−5); each pair has midpoint O(0,0), so the answer coordinates are correct.",
+      "Page 6: the formula (x,y)→(−x,−y) correctly gives the practice images; changing only one sign gives reflection in a coordinate axis, so the Chinese wording should specify '变号' rather than merely '改一个坐标'.",
+      "Translation check: the English deck preserves the core mathematics but has the page-5 task/hint omissions and the page-6 answer-feedback omission noted above; these are pedagogical-equivalence defects rather than mathematical errors."
+    ]
+  }
+}

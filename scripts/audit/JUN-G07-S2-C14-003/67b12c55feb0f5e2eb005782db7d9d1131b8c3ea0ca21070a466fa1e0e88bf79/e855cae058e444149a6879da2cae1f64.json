@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S2-C14-003",
+  "fingerprint": "67b12c55feb0f5e2eb005782db7d9d1131b8c3ea0ca21070a466fa1e0e88bf79",
+  "call_id": "e855cae058e444149a6879da2cae1f64",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a963d95df9f967ce5cae8eb51358939f93b7009227e2657765b2fcd19a75cf6e",
+  "image_sha256": [],
+  "usage": {
+    "input": 51200,
+    "output": 24225,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23706,
+    "totalTokens": 75425
+  },
+  "outcome": "completed",
+  "output_sha256": "0e039573664740e1ed2fb10ecc6897d87550494f90cb20c9af27348535950891",
+  "completed_at": "2026-12-04T19:06:38.611345+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead says 'Use 180° to find angles and exterior angles,' which promises finding exterior angles. The Chinese says '用 180° 求角，并读懂外角关系' and the deck only explains the exterior-angle relation; there is no exterior-angle calculation example or practice. Change the English to 'Use 180° to find angles and understand the exterior-angle relation' or add matching exterior-angle work."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "In both decks the recap formula writes `∠ACD = ∠A + ∠B, ∠ACD > ∠A, ∠B`; the final `∠B` has no comparison operator, so the second inequality is not encoded and the line is ambiguous. Replace it with two complete inequalities, e.g. `∠ACD > ∠A` and `∠ACD > ∠B` (or repeat the left side), in both language versions."
+      }
+    ],
+    "evidence": [
+      "Page 2: ∠A+∠B+∠C=180° is correct; if ∠C=90°, then ∠A+∠B=90°, and the remaining angles are positive/acute, so the complementary claim is valid.",
+      "Page 4: 180°−50°−60°=70°, correct.",
+      "Pages 5–6: A right triangle with acute angle 35° has other acute angle 90°−35°=55°; 90°+35°+55°=180°, correct. The answer is on the immediately following card and question_id/answer_to match.",
+      "Page 3: With A=50°, B=60°, C=70°, exterior angle at C is 180°−70°=110°=50°+60°; 110°>50° and 110°>60°, so the prose exterior-angle claims are mathematically true.",
+      "Pages 2–6: Chinese and English statements otherwise match in mathematical meaning; no P0 mathematical error found in the checked content."
+    ]
+  }
+}

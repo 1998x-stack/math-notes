@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-003",
+  "fingerprint": "2d7bbb0bff30c0b9cbadddf2abb0956349ddc0c5471c1084389d59d95779d756",
+  "call_id": "628b13427a1f4b09ab4619e2c5df5202",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6be5e60844a55bc39fbe8011168f33689457e325f31564b533c5a85e78adbb1a",
+  "image_sha256": [],
+  "usage": {
+    "input": 50960,
+    "output": 14704,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14127,
+    "totalTokens": 65664
+  },
+  "outcome": "completed",
+  "output_sha256": "397edf7c31780e95f54ed841bf5d15cb0dfd6421da4feac5b3370583a7149ffa",
+  "completed_at": "2026-12-07T07:05:06.196774+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover takeaway says 'equal sides ⇔ three 60° angles' but omits 'three/all three'. In an isosceles triangle with only two equal sides the left side can hold while the right side fails. Change to 'three equal sides ⇔ three 60° angles' to match the Chinese 三边相等 and the topic formula."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English title 'Equal sides ⇒ 60° angles' is ambiguous and false if read as two equal sides. It should say 'Three equal sides ⇒ three 60° angles.' The card formula is correct, but the title condition is not equivalent to the Chinese 三边相等 ⇒ 三个60°角."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English recap takeaway 'equal sides ⇔ three 60° angles' omits 'three/all three'. Change to 'three equal sides ⇔ three 60° angles' to avoid the isosceles counterexample and match the Chinese."
+      }
+    ],
+    "evidence": [
+      "zh-CN p2: a=BC, b=CA, c=AB; a=b=c forces A=B=C; 180°÷3=60°, so the implication is valid.",
+      "zh-CN p3: A=B gives BC=CA; B=C gives CA=AB; hence a=b=c, so the converse is valid.",
+      "zh-CN p4: 3s=24 gives s=8 cm; equilateral angles are 60°, matching the worked example.",
+      "zh-CN p5-6: AB=BC gives ∠A=∠C; with ∠B=60°, ∠A=∠C=(180°−60°)÷2=60°, so all three angles are 60° and the triangle is equilateral.",
+      "zh-CN p7: in a non-degenerate Euclidean triangle, a=b=c ⇔ A=B=C=60° is correct.",
+      "en pages 2-6: the worked mathematics matches the Chinese checks; there are no figures, so no figure inconsistency is present.",
+      "en p1/2/7 wording issue: 'equal sides' lacks 'three/all three'; for an isosceles triangle with AB=BC and ∠B≠60°, two equal sides exist but no 60° angles, so the bare wording is not equivalent to 三边相等.",
+      "Source scope: the deck labels the topic as a middle-school geometry supplement and does not claim a specific grade or official curriculum coverage, consistent with grade=null."
+    ]
+  }
+}

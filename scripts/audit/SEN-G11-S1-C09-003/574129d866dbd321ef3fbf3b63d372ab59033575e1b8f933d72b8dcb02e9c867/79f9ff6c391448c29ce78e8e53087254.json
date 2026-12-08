@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G11-S1-C09-003",
+  "fingerprint": "574129d866dbd321ef3fbf3b63d372ab59033575e1b8f933d72b8dcb02e9c867",
+  "call_id": "79f9ff6c391448c29ce78e8e53087254",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "85a0791378df27a8b4b2ee516688bcc6806b96442046ee154181c51a048ca3e8",
+  "image_sha256": [],
+  "usage": {
+    "input": 50936,
+    "output": 12570,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11975,
+    "totalTokens": 63506
+  },
+  "outcome": "completed",
+  "output_sha256": "749fdd5bbbfac2de3a1ec88f7c2851cc30aeced0798f000f83142de5739a917d",
+  "completed_at": "2026-12-07T12:39:35.413841+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The determinant formula D=ad−bc is introduced without displaying the 2×2 array [[a,b],[c,d]] or defining a,b,c,d, so the mapping from matrix entries to the formula is missing. Add the labeled array or determinant notation."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "D1 and D2 are computed and used on pages 3 and 5, but the deck never defines them as determinants obtained by replacing the first/second column with the constants, and it does not state x=D1/D, y=D2/D with the worked example. Add the general Cramer's-rule definition before the example/practice."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English terminology is nonstandard/inconsistent: 'Order-two determinants' should be 'Second-order determinants' (matching title_en), and page 2's 'main minus anti' is ambiguous; use 'main diagonal product minus anti-diagonal product' or equivalent."
+      }
+    ],
+    "evidence": [
+      "Page 3 example: D=2·3−1·1=5; D1=5·3−1·10=5; D2=2·10−5·1=15; x=D1/D=1, y=D2/D=3; check 2(1)+1(3)=5 and 1(1)+3(3)=10.",
+      "Pages 4-5 practice: D=2·2−3·1=1; D1=8·2−3·5=1; D2=2·5−8·1=2; x=1, y=2; check 2(1)+3(2)=8 and 1(1)+2(2)=5.",
+      "Page 6: D≠0 gives the unique solution x=D1/D, y=D2/D; D=0 cannot be divided out, and for a 2×2 linear system the outcome is either no solution or infinitely many, so the stated dichotomy is mathematically correct.",
+      "Page 2 properties: swapping two rows changes the sign and multiplying one row by k multiplies the 2×2 determinant by k; both are correct.",
+      "The Chinese and English formulas and computed answers match on all pages; the remaining differences are the noted definition and terminology issues."
+    ]
+  }
+}

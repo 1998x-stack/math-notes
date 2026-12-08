@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S1-C14-001",
+  "fingerprint": "2d780119178d14b3ba880d09457171f1ef9b45bd8395af48bd8b67aaf012fc21",
+  "call_id": "c47d829d3af347c2bde93ba3fdf3ae2d",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "651c96eac0d80a2997a6038c164dbe536d4f6a66932139e353432a84e5489686",
+  "image_sha256": [],
+  "usage": {
+    "input": 51275,
+    "output": 8694,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 8157,
+    "totalTokens": 59969
+  },
+  "outcome": "completed",
+  "output_sha256": "8717984a245998839f39f050cd21cbf1f4acce5895b6d092f0c864c1b36d7d96",
+  "completed_at": "2026-12-07T13:52:45.461925+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The displayed formula in both languages, 'A,B,C not collinear ⇒ ∃!α', does not state that the unique plane α contains A, B and C. Add the containment explicitly, e.g. 'A,B,C not collinear ⇒ ∃!α (A,B,C∈α)', so the formula itself matches the prose."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The independent-practice card repeats the exact theorem and conclusion already given on page 4: distinct planes α and β with P∈α∩β meet in a line through P. The answer is therefore directly available and the task is recall/copy rather than independent practice. Replace it with a fresh configuration requiring the three facts, or move page 4 after the practice, and keep the solution on the following answer page."
+      }
+    ],
+    "evidence": [
+      "Page 2 zh-CN/en: the prose 'three non-collinear points determine a unique plane' is correct, but the MathML omits A,B,C∈α; see issue.",
+      "Page 3 zh-CN/en: A≠B and A,B∈l∩α imply A,B∈α; the unique line through A and B is l, hence l⊂α. Correct.",
+      "Page 4 zh-CN/en: α≠β and P∈α∩β imply α∩β is a line l through P; the prose and answer block correctly state P∈l.",
+      "Page 5 zh-CN/en: A,B,C non-collinear fix plane α; A,B∈α gives AB⊂α; D∈AB gives D∈α; hence A,B,C,D are coplanar. Correct.",
+      "Page 6 zh-CN/en: the prompt is the same theorem as page 4, and page 4 already gives the conclusion, so it is not an independent practice task; see issue.",
+      "Page 7 zh-CN/en: the answer α∩β=l and P∈l follows from the page-4 hypothesis; the question_id/answer_to pairing is correct.",
+      "Translation check: card order, layouts, purposes, formulas, conditions, question_id and answer_to match across zh-CN and en; no mathematical translation discrepancy found.",
+      "No figures are used, so there are no SVG geometry or diagram-label claims to verify; no unsupported exam provenance is asserted."
+    ]
+  }
+}

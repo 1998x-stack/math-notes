@@ -1,0 +1,165 @@
+{
+  "title": "Classic algorithms",
+  "series": "High school mathematics · Algorithms",
+  "theme": "academic",
+  "mode": "student-feed",
+  "platform": "xiaohongshu",
+  "stage": "high-school",
+  "language": "en",
+  "content_type": "notes",
+  "goal": "Find a greatest common divisor with the Euclidean algorithm and identify key steps of Qin–Horner and base conversion.",
+  "cards": [
+    {
+      "layout": "cover",
+      "title": "Classic algorithms",
+      "purpose": "hook",
+      "eyebrow": "High school · Algorithms",
+      "lead": "Work three classic cases by hand: greatest common divisor, polynomial evaluation, base conversion.",
+      "cue": "Route",
+      "takeaway": "Euclidean algorithm, Qin–Horner, base conversion."
+    },
+    {
+      "layout": "derivation",
+      "title": "Euclidean algorithm",
+      "purpose": "example",
+      "lead": "Find the greatest common divisor (gcd) of positive integers a and b by replacing the pair with b and the remainder.",
+      "formula": "<math display=\"block\"><mi>gcd</mi><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>=</mo><mi>gcd</mi><mo>(</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo>mod</mo><mi>b</mi><mo>)</mo></math>",
+      "blocks": [
+        {
+          "title": "Start",
+          "math": "<math display=\"block\"><mn>84</mn><mo>=</mo><mn>2</mn><mo>×</mo><mn>30</mn><mo>+</mo><mn>24</mn><mo>,</mo><mn>30</mn><mo>=</mo><mn>1</mn><mo>×</mo><mn>24</mn><mo>+</mo><mn>6</mn></math>",
+          "tone": "accent"
+        },
+        {
+          "title": "Conclusion",
+          "math": "<math display=\"block\"><mn>24</mn><mo>=</mo><mn>4</mn><mo>×</mo><mn>6</mn><mo>+</mo><mn>0</mn><mo>,</mo><mi>gcd</mi><mo>(</mo><mn>84</mn><mo>,</mo><mn>30</mn><mo>)</mo><mo>=</mo><mn>6</mn></math>",
+          "tone": "accent"
+        }
+      ],
+      "cue": "Key step",
+      "takeaway": "At remainder 0, the divisor is the gcd."
+    },
+    {
+      "layout": "concept",
+      "title": "Qin–Horner method",
+      "purpose": "explain",
+      "lead": "Rewrite the polynomial in nested form; each layer uses one multiplication and one addition.",
+      "blocks": [
+        {
+          "title": "Nested form",
+          "math": "<math display=\"block\"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>(</mo><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo><mi>x</mi><mo>−</mo><mn>3</mn></math>",
+          "tone": "accent"
+        }
+      ],
+      "cue": "Structure",
+      "takeaway": "Evaluate from the inside out."
+    },
+    {
+      "layout": "derivation",
+      "title": "Evaluate layer by layer",
+      "purpose": "example",
+      "lead": "Take x=2 and start from the leading coefficient 1, working layer by layer.",
+      "blocks": [
+        {
+          "title": "Initialize",
+          "math": "<math display=\"block\"><msub><mi>v</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></math>",
+          "tone": "neutral"
+        },
+        {
+          "title": "First two layers",
+          "math": "<math display=\"block\"><msub><mi>v</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn><mo>×</mo><mn>2</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>1</mn><mo>,</mo><msub><mi>v</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn><mo>×</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>4</mn></math>",
+          "tone": "neutral"
+        },
+        {
+          "title": "Final layer",
+          "math": "<math display=\"block\"><msub><mi>v</mi><mn>3</mn></msub><mo>=</mo><mn>4</mn><mo>×</mo><mn>2</mn><mo>−</mo><mn>3</mn><mo>=</mo><mn>5</mn></math>",
+          "tone": "accent"
+        }
+      ],
+      "cue": "Method cue",
+      "takeaway": "Multiply, add, then move outward."
+    },
+    {
+      "layout": "methods",
+      "title": "Base conversion",
+      "purpose": "explain",
+      "lead": "Decimal to base k: divide by k. Base k to decimal: expand powers.",
+      "blocks": [
+        {
+          "title": "Decimal to binary",
+          "text": "Divide 43 by 2: remainders 1,1,0,1,0,1; reverse to 101011.",
+          "tone": "neutral"
+        },
+        {
+          "title": "Expand and sum",
+          "math": "<math display=\"block\"><msub><mn>101011</mn><mn>2</mn></msub><mo>=</mo><mn>32</mn><mo>+</mo><mn>8</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>43</mn></math>",
+          "tone": "accent"
+        }
+      ],
+      "cue": "Common slip",
+      "takeaway": "Reverse the remainders; keep every 0."
+    },
+    {
+      "layout": "concept",
+      "title": "Independent practice",
+      "purpose": "practice",
+      "lead": "Use the Euclidean algorithm to find gcd(1071,462).",
+      "blocks": [
+        {
+          "title": "Task",
+          "text": "Write each quotient and remainder, then give the greatest common divisor.",
+          "tone": "neutral"
+        }
+      ],
+      "cue": "Try first",
+      "takeaway": "Work it out before the next page.",
+      "question_id": "q1"
+    },
+    {
+      "layout": "summary",
+      "title": "Practice answer",
+      "purpose": "answer",
+      "lead": "gcd(1071,462)=21; the last nonzero remainder is 21.",
+      "blocks": [
+        {
+          "title": "Division steps",
+          "math": "<math display=\"block\"><mn>1071</mn><mo>=</mo><mn>2</mn><mo>×</mo><mn>462</mn><mo>+</mo><mn>147</mn><mo>,</mo><mn>462</mn><mo>=</mo><mn>3</mn><mo>×</mo><mn>147</mn><mo>+</mo><mn>21</mn></math>",
+          "tone": "accent"
+        },
+        {
+          "title": "Continue",
+          "math": "<math display=\"block\"><mn>147</mn><mo>=</mo><mn>7</mn><mo>×</mo><mn>21</mn><mo>+</mo><mn>0</mn></math>",
+          "tone": "accent"
+        }
+      ],
+      "cue": "Check steps",
+      "takeaway": "Answer: 21; 21 divides both 1071 and 462.",
+      "answer_to": "q1"
+    },
+    {
+      "layout": "summary",
+      "title": "Algorithm recap",
+      "purpose": "recap",
+      "lead": "Each algorithm repeats simple steps; a stopping condition ends it.",
+      "blocks": [
+        {
+          "title": "Euclidean",
+          "text": "Stop at remainder 0.",
+          "tone": "neutral"
+        },
+        {
+          "title": "Qin–Horner",
+          "text": "Work inside out with multiply-add.",
+          "tone": "neutral"
+        },
+        {
+          "title": "Base conversion",
+          "text": "Reverse remainders; sum place values.",
+          "tone": "neutral"
+        }
+      ],
+      "cue": "Review",
+      "takeaway": "State the stopping condition before repeating steps."
+    }
+  ]
+}

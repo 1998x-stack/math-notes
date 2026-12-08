@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-019",
+  "fingerprint": "516fdd84c63f4726625966ad1da042cace4b7108cd65397d7cdf021a9e82f44d",
+  "call_id": "f8d90acffbeb4c3c82fc95985788d12c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "49a9ef9ab0c7112713d5a4a9ce20ab2382463d54c7823b7ddd8b30ae49b88947",
+  "image_sha256": [],
+  "usage": {
+    "input": 50725,
+    "output": 28523,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 27250,
+    "totalTokens": 79248
+  },
+  "outcome": "completed",
+  "output_sha256": "0a074d5630d4b1b9363e530dc3b5386a7026197abad879bdcac026a991f481f4",
+  "completed_at": "2026-12-07T08:11:27.380053+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck contains no geometric diagram. For a triangle-centres lesson, text-only definitions and coordinate blocks do not let students see the three concurrencies or distinguish the line sets. Add at least one labelled triangle (or three small diagrams) showing the perpendicular bisectors, internal angle bisectors, and medians with the corresponding centres; keep the diagram answer-neutral for the page-5 practice."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English circumcentre definition says only 'Intersection of the three perpendicular bisectors', omitting the object. The Chinese says '三边中垂线' (perpendicular bisectors of the three sides). Replace with 'perpendicular bisectors of the three sides' to preserve the definition exactly."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The ratio card uses A, G and M before defining them: G is not explicitly stated to be the centroid, and M is described as '对边中点'/'opposite midpoint' without saying M is the midpoint of BC opposite A. The English takeaway also introduces O and I as bare letters. Define 'G is the centroid, M is the midpoint of BC, and AM is a median' on the card, and use centre names instead of undefined O/I, before stating AG:GM=2:1."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The worked example asserts unexplained coordinate shortcuts: r is not defined as the inradius; r=(3+4-5)/2 and I=(1,1) rely on the right-triangle inradius formula and the fact that the incenter is (r,r) when the right angle is at the origin; G=((x_A+x_B+x_C)/3, ...) is also used without derivation. For a middle-school supplement whose goal is the line definitions and the 2:1 median ratio, this is an unexplained difficulty jump. Define r, explain the right-angle coordinate setup, and derive or avoid the centroid average, or use a simpler definition-based example."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The only worked example computes O, I and G but never demonstrates the centroid ratio AG:GM=2:1 that is tested on page 5. Add a step with M=(2,3/2) (which equals O here) and verify AG:GM=2:1, or add a separate simple ratio example, so the independent practice is a near transfer of the worked example."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The summary says '其他通常不同'/'otherwise usually differ', which is weaker than the theorem. In every non-equilateral triangle the three centres are pairwise distinct; they coincide if and only if the triangle is equilateral. Replace '通常/usually' with '一定/always' and state the iff condition explicitly."
+      }
+    ],
+    "evidence": [
+      "Page 2: The three concurrency statements are mathematically correct for a nondegenerate triangle: perpendicular bisectors of the sides meet at the circumcentre, internal angle bisectors meet at the incentre, and medians meet at the centroid. The English circumcentre wording is the only definitional omission.",
+      "Page 3: AG:GM=2:1 is correct when G is the centroid and M is the midpoint of BC. The card's mathematical content is right; the defect is undefined/ambiguous notation and the English 'opposite midpoint' translation.",
+      "Page 4: Independent recomputation for A(0,0), B(4,0), C(0,3): AB=4, AC=3, BC=5. O=(2,3/2) is the midpoint of hypotenuse BC and is equidistant from A, B, C. r=1 gives I=(1,1), which is distance 1 from AB, AC and BC. G=(4/3,1) is the vertex average. M=(2,3/2)=O, and AG:GM=(5/3):(5/6)=2:1. The numbers are correct, but the formulas are not explained on the card.",
+      "Pages 5-6: AM=6, AG:GM=2:1 and AG+GM=6 give AG=4, GM=2. Checks: 4+2=6 and 4:2=2:1. The practice page does not print the answer, and the answer page immediately follows with matching question_id/answer_to q1.",
+      "Page 7: For a non-equilateral triangle, O=I implies R=2r and hence equilateral by Euler's inequality; G=I forces barycentric coordinates (a:b:c)=(1:1:1); O=G also forces equilateral. Therefore 'usually differ' should be 'always differ' outside the equilateral case.",
+      "Translation check: Page order, variables, answers, and practice/answer pairing match across zh-CN and en. The main equivalence gaps are the English circumcentre definition on page 2 and the page-3 'opposite midpoint'/bare O,I,G wording.",
+      "Source scope: The catalog topic is an editorial supplement with grade null and a MOE curriculum URL; the deck's series labels it as a supplement and does not claim official curriculum coverage or a verified grade. The catalog metadata is unreviewed; the checks above are independent recomputations, not a claim of external verification."
+    ]
+  }
+}

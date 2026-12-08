@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S2-C08-006",
+  "fingerprint": "54873d85a4111b1edafc328434ebdc26239ba838fbdbf4b627f26f619ac313bb",
+  "call_id": "7d06ec670ea3414ba76e138a51fce986",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6d0fa1ca5092238e261e504a399a58382e828dc4d6add0d1e173018510d8528b",
+  "image_sha256": [],
+  "usage": {
+    "input": 52308,
+    "output": 16280,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15627,
+    "totalTokens": 68588
+  },
+  "outcome": "completed",
+  "output_sha256": "950b7ab70bc588c43fcda0da7fb918fb18988a0272d21cd43c012be053759655",
+  "completed_at": "2026-12-04T18:23:41.534483+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "Page 3 verbally defines surface area as a count/sum of faces: zh lead '表面积数6个面'; en title 'sum of 6 faces' and lead 'counts 6 faces'. This conflates faces with face areas. Correct to '表面积是6个面的面积和' / 'Surface area is the sum of the areas of the six faces'; the formula S=2(ab+bc+ca) is already correct."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead 'Use a, b and c for edge total, surface area and volume' is ambiguous: a,b,c are the dimensions, not the three quantities. Chinese says use them to calculate. Correct to 'Use a, b and c to calculate the total edge length, surface area and volume.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English answer title 'Answer: substitute each' is incomplete/ungrammatical. Chinese '答案：逐项代入' means substitute into each formula. Correct to 'Answer: substitute into each formula' or 'Answer: substitute the values'."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English takeaway 'Units differ: length, square and cubic units' does not preserve the Chinese mapping and is not a complete sentence. Correct to 'Units differ: length units for edge total, square units for area, cubic units for volume.' Also change 'surface area uses faces' to 'surface area uses face areas' in both languages if retained."
+      }
+    ],
+    "evidence": [
+      "Page 2: L=4(a+b+c) is correct for a cuboid; the cuboid figure caption correctly warns that projected lengths are not actual edge lengths.",
+      "Page 3: S=2(ab+bc+ca) and V=abc are correct; the defect is the verbal 'sum of 6 faces'/'counts 6 faces', not the formula.",
+      "Page 4: independently recomputed L=4(2+1.5+1)=18, S=2(2·1.5+1.5·1+1·2)=13, V=2·1.5·1=3; all correct.",
+      "Pages 5-6: practice a=3,b=2,c=1; answer L=4(3+2+1)=24, S=2(3·2+2·1+1·3)=22, V=3·2·1=6; no answer leakage on page 5 and question_id/answer_to match.",
+      "Page 7: L=4(a+b+c), S=2(ab+bc+ca), V=abc are correct; the English unit sentence does not match the Chinese mapping.",
+      "Both languages have the same card order and numerical answers; the identified defects are prose/translation issues, not arithmetic errors."
+    ]
+  }
+}

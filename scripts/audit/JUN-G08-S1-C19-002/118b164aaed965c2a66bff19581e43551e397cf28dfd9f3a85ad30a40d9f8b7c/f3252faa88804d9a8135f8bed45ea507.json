@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G08-S1-C19-002",
+  "fingerprint": "118b164aaed965c2a66bff19581e43551e397cf28dfd9f3a85ad30a40d9f8b7c",
+  "call_id": "f3252faa88804d9a8135f8bed45ea507",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "70cbabd62ce3aa687ee58320a6a97f4f7c56722e1d5d1274cfe1dcb6cb9e2efc",
+  "image_sha256": [],
+  "usage": {
+    "input": 51112,
+    "output": 19774,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19106,
+    "totalTokens": 70886
+  },
+  "outcome": "completed",
+  "output_sha256": "cac8b8e0b65e6ddaf248759b2ec73a10194d2445a6741b43de9512f988962c85",
+  "completed_at": "2026-12-04T19:29:32.916375+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English deck title 'Converse Propositions and Theorems' does not preserve the Chinese scope '逆命题与逆定理'; it can be read as ordinary theorems. Change to 'Converse Propositions and Converse Theorems' (or equivalent)."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English lead 'A true converse is a converse theorem' omits the Chinese condition '定理的逆命题为真时' (when the converse of a theorem is true). Change to: 'When the converse of a theorem is true, it is called a converse theorem.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English converse block 'Equal base angles: isosceles' drops the Chinese content '若两角相等，则对边相等，所以等腰' and uses 'base angles' ambiguously. Change to: 'If two angles of a triangle are equal, the sides opposite them are equal, so the triangle is isosceles.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English answer lead 'Converse: if four sides are equal, it is a square' omits the domain 'quadrilateral' in the Chinese '若四边形四边相等'. Change to: 'Converse: if a quadrilateral has four equal sides, then it is a square.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: checked p⇒q and q⇒p; the converse definition and reciprocal relation are correct in both languages.",
+      "Page 3: re-solved the truth values: vertical angles are equal (true); equal angles need not be vertical (false). Two 30° angles at different vertices are a valid counterexample because vertical angles share a vertex.",
+      "Page 4: checked the isosceles-triangle example: isosceles ⇒ base angles equal is true; two equal angles ⇒ opposite sides equal ⇒ isosceles is true, so the converse is a converse theorem. The underlying mathematics is correct, but the English lead and converse block are imprecise/incomplete as flagged.",
+      "Pages 5-6: checked the exercise: square ⇒ four equal sides is true; four equal sides ⇒ square is false; a non-square rhombus (e.g., 60°/120° rhombus) is a valid counterexample. The answer and feedback are correct, but the English answer lead omits the quadrilateral domain as flagged.",
+      "Page 7: checked the three-step summary: swap condition/conclusion, judge truth, and call the converse a converse theorem only when both original and converse are true. Correct in both languages.",
+      "Translation check: page order, question_id q1/answer_to q1, examples, answers, and counterexamples align across languages; the flagged title and page 4/page 6 phrasing are the substantive bilingual inequivalences found.",
+      "Source scope and difficulty: the deck matches the grade-8 'converse propositions and theorems' row and uses grade-appropriate examples; no figure geometry applies because no figures are used."
+    ]
+  }
+}

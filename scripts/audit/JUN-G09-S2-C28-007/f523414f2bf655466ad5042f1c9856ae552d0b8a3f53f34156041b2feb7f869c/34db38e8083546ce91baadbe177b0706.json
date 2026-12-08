@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G09-S2-C28-007",
+  "fingerprint": "f523414f2bf655466ad5042f1c9856ae552d0b8a3f53f34156041b2feb7f869c",
+  "call_id": "34db38e8083546ce91baadbe177b0706",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "695aa68848ff20f49972f39bb2232c9dac207065e906c93ce223047214fa66d8",
+  "image_sha256": [],
+  "usage": {
+    "input": 50873,
+    "output": 15309,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14818,
+    "totalTokens": 66182
+  },
+  "outcome": "completed",
+  "output_sha256": "b48d0151845e2bfe4a2b398970ac8f954cf29f84507f1b89cf17981026a5ca69",
+  "completed_at": "2026-12-07T06:32:52.824467+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The English title 'Must larger samples cut error?' is ambiguous and does not clearly convey the Chinese '样本量增大，误差一定小吗' (does a larger sample necessarily reduce error?). Replace it with 'Does a larger sample always reduce error?'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The English correct-view block 'Usually less random error; sampling bias remains...' is an elliptical fragment. Both languages also state '偏差仍在'/'sampling bias remains' unconditionally. Rewrite as a complete sentence with the needed qualification: a larger sample usually reduces random error, but if the sampling method is biased, increasing n does not remove that bias, and a single estimate may still be farther from the true value."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English block says 'then estimate the population mean' but omits the Chinese method '用样本均值'. Write 'then use the sample mean to estimate the population mean' so the stated method matches the formula."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The English practice lead omits 'using the sample mean' present in Chinese '用样本均值估计...'. Write 'Use the sample mean to estimate the orchard mean yield per tree.'."
+      }
+    ],
+    "evidence": [
+      "Page 3: 4+6+5+7+8=30; 30/5=6 min, correctly computed and interpreted in both languages.",
+      "Pages 5-6: 12+15+14+13+16+14=84; 84/6=14 kg, correctly computed; the answer follows the practice page and is linked by sample-mean-1.",
+      "Page 4 zh-CN correctly warns that a larger sample does not guarantee a single estimate is closer to the true value, but the bias wording needs the conditional qualification noted above.",
+      "Formulas, sample sizes, units, page order, and practice/answer pairing match across languages; no figure checks apply because no figure is used.",
+      "No fabricated exam provenance or external claim is present; the deck remains within the mean-estimation portion of the topic."
+    ]
+  }
+}

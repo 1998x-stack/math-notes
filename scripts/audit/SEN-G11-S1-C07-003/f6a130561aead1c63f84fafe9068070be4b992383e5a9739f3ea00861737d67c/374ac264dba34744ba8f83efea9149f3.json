@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G11-S1-C07-003",
+  "fingerprint": "f6a130561aead1c63f84fafe9068070be4b992383e5a9739f3ea00861737d67c",
+  "call_id": "374ac264dba34744ba8f83efea9149f3",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3df1c8ee9525c1a223526acafa97357cae1601575ea64581739e9c1473e77327",
+  "image_sha256": [],
+  "usage": {
+    "input": 51670,
+    "output": 21490,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20898,
+    "totalTokens": 73160
+  },
+  "outcome": "completed",
+  "output_sha256": "0b391158e45e875c2f5a017676c0eebf1e125e4c5ec2306fe6e5b7875c584b79",
+  "completed_at": "2026-12-07T11:57:36.954072+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Page 4 Chinese card title and both language block labels call the content 通项/General term, but the worked example asks for a₄ and S₄ and computes the specific term a₄=54, not the general term formula. Rename the block to 第4项/Term a₄ (or 代入通项/Substitute into the general term) and adjust the Chinese card title to 例题：求第4项与前4项和 so it matches the lead and the English title."
+      }
+    ],
+    "evidence": [
+      "ZH/EN page 1 cover states first term and common ratio are nonzero; this is the required a1≠0, q≠0 condition.",
+      "ZH/EN page 2: the definition and formula a_n=a1q^(n−1) with n≥1 are correct; the ratio q is nonzero and the cover supplies a1≠0.",
+      "ZH/EN page 3: the finite-sum cases are correct: q≠1 gives S_n=a1(1−q^n)/(1−q), and q=1 gives S_n=na1, with n≥1.",
+      "ZH/EN page 4: a1=2, q=3 gives a4=2·3^3=54 and S4=2(1−3^4)/(1−3)=80; the arithmetic is correct. The defect is only the 通项/General term labeling of a specific-term calculation.",
+      "ZH/EN page 5: if a, G, b are consecutive terms of a real geometric sequence, then G^2=ab with G≠0; ab>0 is necessary for real G, and G=±√ab. The text states this correctly.",
+      "ZH/EN page 6: a2=6 and a5=48 give a5/a2=q^3=8, so q=2 in real numbers and a1=a2/q=3; the practice page does not reveal these answers.",
+      "ZH/EN page 7: the feedback page correctly derives q=2 and a1=3, consistent with the sequence 3, 6, 12, 24, 48.",
+      "Page-by-page translation comparison shows the instructional mathematics is equivalent in both languages except for the page 4 通项/General term label, which is a pedagogical labeling defect rather than an arithmetic error."
+    ]
+  }
+}

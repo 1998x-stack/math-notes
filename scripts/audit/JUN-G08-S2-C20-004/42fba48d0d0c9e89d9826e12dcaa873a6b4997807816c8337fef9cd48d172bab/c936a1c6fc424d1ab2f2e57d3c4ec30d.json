@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G08-S2-C20-004",
+  "fingerprint": "42fba48d0d0c9e89d9826e12dcaa873a6b4997807816c8337fef9cd48d172bab",
+  "call_id": "c936a1c6fc424d1ab2f2e57d3c4ec30d",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "5e04196120c168da965003796d20aea698951fd9a946aa46b7b78a0a1c711f48",
+  "image_sha256": [],
+  "usage": {
+    "input": 50904,
+    "output": 25490,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 24895,
+    "totalTokens": 76394
+  },
+  "outcome": "completed",
+  "output_sha256": "dccb0fe5bc3c6c936f0eb6a4f749f18f3931a740c098cc42b65a3f5186d7d315",
+  "completed_at": "2026-12-04T19:40:38.938766+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Card 2 titles the procedure '三步确定 k 与 b' / 'Three steps for k and b', but the same card's takeaway says '设、代、解、检验' / 'Set, substitute, solve, check' (four steps), and page 7 also lists four steps. This is an internal inconsistency in the taught method. Retitle to four steps or move 'check' out of the takeaway and present it as a separate verification, consistently in both languages."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The independent practice P(2,1), Q(4,5) gives k=2, the same slope as the worked example (1,3),(3,7). A learner can copy k=2 and only solve for b, so the practice does not independently test finding both k and b. Change the practice points to yield a different slope, e.g. Q(4,7) with P(2,1) gives k=3, b=-5, y=3x-5; update the page 6 answer and check in both languages."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The English title 'Example: two points' omits the task 'determine the function' present in the Chinese '例题：两点定解析式'. It is a fragment and less informative for scanning. Change to 'Example: two points determine the function' or 'Example: find the function from two points'."
+      }
+    ],
+    "evidence": [
+      "zh-CN p3: (1,3) and (3,7) give 3=k+b and 7=3k+b; subtracting gives 4=2k, k=2, b=1, y=2x+1; both points check. The figure_spec linear-function m=2,b=1 matches this line.",
+      "zh-CN p5-p6: P(2,1) and Q(4,5) give 1=2k+b and 5=4k+b; subtracting gives 4=2k, k=2, b=-3, y=2x-3; P and Q both check.",
+      "en p3-p6: the same systems and answers are used; MathML structure and numerical values match zh-CN, with no mathematical discrepancy found in the worked example or practice answer.",
+      "Deck-level: 7 cards with example, independent practice, and immediately following answer are present; no P0 mathematical, figure-spec, or answer error found. The noted defects are pedagogical/translation consistency issues."
+    ]
+  }
+}

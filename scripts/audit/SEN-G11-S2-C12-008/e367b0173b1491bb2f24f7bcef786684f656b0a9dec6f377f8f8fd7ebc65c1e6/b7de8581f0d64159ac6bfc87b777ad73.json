@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G11-S2-C12-008",
+  "fingerprint": "e367b0173b1491bb2f24f7bcef786684f656b0a9dec6f377f8f8fd7ebc65c1e6",
+  "call_id": "b7de8581f0d64159ac6bfc87b777ad73",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "c049ec5b3934f8b4dcc7f80d0dea499c0cf9da96275123afbd58380a56214bd9",
+  "image_sha256": [],
+  "usage": {
+    "input": 51733,
+    "output": 24473,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23438,
+    "totalTokens": 76206
+  },
+  "outcome": "completed",
+  "output_sha256": "9048d8ded0462cf72f012fae707a1a3235c8cf1f013f19fba5d789a5bb658298",
+  "completed_at": "2026-12-07T13:40:42.963701+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both decks: 'e=1；焦点与准线距离相等' / 'e=1; focus and directrix distances equal' omits the point P. It can be read as the distance between the focus and directrix, which is p, not the defining equality for P. Rewrite as 'P 到焦点的距离等于 P 到准线的距离' / 'the distance from P to the focus equals the distance from P to the directrix'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English title 'Focal radius: linear form' is not mathematically equivalent to '焦半径：一次式'; x+p/2 is an affine/linear expression, not a homogeneous linear form. Use 'linear expression' (or 'affine expression') and align the takeaway wording."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The derivation card jumps to |AB|=x1+x2+p without defining A(x1,y1), B(x2,y2) or showing |AB|=|AF|+|BF|=(x1+p/2)+(x2+p/2). It also does not explicitly justify that F lies on segment AB. Add the intermediate addition and the betweenness justification; otherwise the derivation is asserted, not explained."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The 'Common slip' block says 'General chords do not apply' / '一般弦不能套用', which is incomplete. State explicitly that the formula |AB|=x1+x2+p applies only to focal chords (or chords through F with two finite intersections), not to general chords."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The worked example's 'Check' block only asserts that A, B lie on y²=12x and that AB passes through F(3,0); it does not show the verification arithmetic. Since the goal includes judging the focal-chord condition, show the substitutions and slope/collinearity check rather than merely asserting them."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The practice already gives 'AB 过焦点 F(2,0)' / 'AB passes through F(2,0)', while the hint asks students to 'check whether it passes through the focus'. This conflicts with the given condition and does not actually assess the stated goal of judging when the focal-chord formula applies. Either omit the focus condition and ask students to verify it, or reframe the hint as checking that the given data satisfy it."
+      }
+    ],
+    "evidence": [
+      "Page 2: p>0; focus F(p/2,0); directrix x=-p/2; for P on y²=2px, |PF|=x+p/2 is correct. The missing-P wording is the only definition issue.",
+      "Page 3: latus rectum endpoints satisfy y²=2p(p/2)=p², so y=±p and length 2p; x=p/2. Correct in both languages.",
+      "Page 4: |AF|=x1+p/2 and |BF|=x2+p/2, so |AB|=x1+x2+p when F lies on segment AB. The final formula is correct, but the step and betweenness are not shown.",
+      "Page 5: A(9,6√3): (6√3)²=108=12·9; B(1,-2√3): (-2√3)²=12=12·1; slopes AF and FB are both √3; |AB|=9+1+6=16, matching direct distance √(8²+(8√3)²)=16.",
+      "Page 6: A(4,4√2): (4√2)²=32=8·4; B(1,-2√2): (-2√2)²=8=8·1; slopes AF and FB are both 2√2; |AB|=4+1+4=9, matching direct distance √(3²+(6√2)²)=9.",
+      "Page 7: The displayed answer 4+1+4=9 and the condition restatement are mathematically correct; no P0 error found in either language."
+    ]
+  }
+}

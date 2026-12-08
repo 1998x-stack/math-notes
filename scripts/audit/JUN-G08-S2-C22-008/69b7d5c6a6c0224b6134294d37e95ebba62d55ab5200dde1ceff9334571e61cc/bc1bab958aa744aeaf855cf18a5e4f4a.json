@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G08-S2-C22-008",
+  "fingerprint": "69b7d5c6a6c0224b6134294d37e95ebba62d55ab5200dde1ceff9334571e61cc",
+  "call_id": "bc1bab958aa744aeaf855cf18a5e4f4a",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "ee1db2c493e6e46040c8ae31df0c766fd204b530c9f2168123d916e0e7a8befb",
+  "image_sha256": [],
+  "usage": {
+    "input": 51763,
+    "output": 27795,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 27087,
+    "totalTokens": 79558
+  },
+  "outcome": "completed",
+  "output_sha256": "b55b95c2c9a5480ddd0f26c0cd77bf27ec1f7f56d3a3d2be6e2ee905ffeb3689",
+  "completed_at": "2026-12-07T03:30:18.925540+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "The English card says 'diagonal → equal areas' (and the Chinese '连对角线→等积三角形' is ambiguous). One diagonal of a trapezoid does not create equal-area triangles: with AD=3, BC=7, the two triangles formed by one diagonal have areas in ratio 3:7. Correct to 'draw both diagonals; the two triangles adjacent to the legs have equal area' (or equivalent) in both languages, and update the repeated cue on page 7."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The independent practice prescribes 'DE∥AB' and only asks for EC, so it does not assess the stated goal of choosing at least two auxiliary-line methods. Add a method-choice practice with separate feedback, or narrow the goal to applying the translation-of-a-leg construction."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English terminology is mixed: the series/title use UK 'maths' and 'trapezia', while the cards use US 'trapezoid'. In UK English 'trapezoid' means no parallel sides; in US English 'trapezium' does. Choose one convention and use it consistently."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English uses 'shifted leg' for 平移一腰 on pages 3 and 7, while page 4 uses 'translate a leg'; 'shifted leg' is nonstandard. Use 'translated leg' (or 'leg shifted parallel to itself') consistently, and use 'midsegment' rather than 'midline' for 中位线."
+      }
+    ],
+    "evidence": [
+      "Page 4: AD=3, BC=7; E=(3,0) gives BE=3 and DE∥AB (AB=(0.5,-3.9686), DE=(0.5,-3.9686)); EC=7−3=4, matching the formula and text.",
+      "Pages 5-6: AD=5, BC=11; BE=AD=5; EC=11−5=6; the answer card correctly follows the practice q1.",
+      "Page 7: m=(a+b)/2 is the correct midsegment length for a trapezoid with base lengths a and b.",
+      "Page 3/7 countercheck: with AD=3 and BC=7, one diagonal AC gives triangle areas 7h/2 and 3h/2 (ratio 7:3), not equal; the equal-area pair requires both diagonals.",
+      "Page 0 terminology check: 'trapezia'/'maths' and 'trapezoid' belong to different English conventions; UK 'trapezoid' and US 'trapezium' both mean a quadrilateral with no parallel sides."
+    ]
+  }
+}

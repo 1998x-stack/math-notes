@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G09-S2-C28-002",
+  "fingerprint": "983117c1656c8dd8c50115ba850527f4b71d933bfc62e4bff3b2c7e0f2ccbc03",
+  "call_id": "28fa3eb323454f829b0a9778245a27f4",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "57630eb7025319762dfefb15cff02e0ac62532331b6418e23bce09921a861e73",
+  "image_sha256": [],
+  "usage": {
+    "input": 50944,
+    "output": 25728,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 25006,
+    "totalTokens": 76672
+  },
+  "outcome": "completed",
+  "output_sha256": "94ad6740bdfcc816f27c6a43810247aafec8da29444516bc85b8cc58adff5c5d",
+  "completed_at": "2026-12-07T06:08:31.829519+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P0",
+        "message": "zh-CN practice task says '求步行部分的扇形圆心角', which names the pie chart/sector before students choose a chart; this leaks the chart-choice answer. Remove '扇形' from the task (e.g. '求步行部分对应的圆心角') and keep the chart choice for the answer page; make the English wording equally precise without naming the chart, e.g. 'find the central angle for walking'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English worked-example lead '40 students: 16 ball games, 12 reading, 8 art, 4 tech' is ambiguous: '16 ball games' can be read as games, not 16 students choosing ball games. Rewrite as '16 chose ball games, 12 reading, 8 art, 4 tech' or 'ball games: 16 students; ...'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English practice data 'Walk 10, cycle 15, bus 20, other 5' omits the count unit and is ambiguous (e.g. 10 minutes walking vs 10 students). Rewrite as '10 walk, 15 cycle, 20 take the bus, 5 other' or 'walking: 10 students; cycling: 15; bus: 20; other: 5'."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level: pages 2-3 define four chart types but include no chart figures. For a lesson on statistical charts, add simple accurate diagrams (bar, line, pie, histogram) or at least a pie-chart figure for the worked example and an adjacent-bar histogram, so students can visually distinguish the forms."
+      }
+    ],
+    "evidence": [
+      "zh-CN p4: 16+12+8+4=40; 16/40×360=144; the remaining angles are 108, 72 and 36; 144+108+72+36=360.",
+      "p5-p6: 10+15+20+5=50; 10/50=1/5; 1/5×360=72; shares 20%+30%+40%+10%=100%; angles 72+108+144+36=360; the answer 'pie chart, 72°' is mathematically correct.",
+      "p2-p3 definitions are consistent with the source topic: bar chart for category comparison, line chart for change, pie chart for part-to-whole share, histogram for grouped frequency distribution.",
+      "The zh-CN and en formulas and final answers match; the reported issues are the p5 Chinese answer leak, English count-unit ambiguity, and missing chart visuals.",
+      "No figure fields are present, so no figure geometry could be verified; this also means the deck is text-only for the chart types."
+    ]
+  }
+}

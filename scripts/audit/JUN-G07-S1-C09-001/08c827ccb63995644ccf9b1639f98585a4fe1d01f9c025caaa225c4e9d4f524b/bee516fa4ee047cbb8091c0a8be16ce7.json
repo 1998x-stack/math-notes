@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S1-C09-001",
+  "fingerprint": "08c827ccb63995644ccf9b1639f98585a4fe1d01f9c025caaa225c4e9d4f524b",
+  "call_id": "bee516fa4ee047cbb8091c0a8be16ce7",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "0c12d096198b496c0eccdea173a8abfc86d5d345f7df512b5c37bfdc3608771f",
+  "image_sha256": [],
+  "usage": {
+    "input": 51004,
+    "output": 18570,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17703,
+    "totalTokens": 69574
+  },
+  "outcome": "completed",
+  "output_sha256": "cfb72e83ba0350eceb0dfde0fe0f63f7af897f360cdf449ec6e86cd62157b770",
+  "completed_at": "2026-12-04T18:23:51.798350+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "Both decks define a monomial only as a product of a numerical factor and letter factors. Card 4 then uses −1 as a polynomial term, which is a constant monomial, so the definition is incomplete and internally inconsistent. Add the standard cases: a single number or a single letter is also a monomial, and a nonzero constant has degree 0 (e.g. '单独一个数或一个字母也是单项式；常数项的次数为0' / 'A monomial may be a number, a variable, or a product of numbers and variables; a nonzero constant has degree 0')."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The independent practice only asks students to classify one monomial (5m²n) and read its coefficient and degree. It does not require distinguishing a monomial from a polynomial or reading a polynomial's degree, so it does not assess the stated goal '区分单项式与多项式'. Add or replace an item with a polynomial such as 2x²+3x−1 and keep its answer on the immediately following card."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Both decks promise '整式' in the title/series but never state the defining relation '整式 = 单项式 ∪ 多项式'. Add an explicit definition card/sentence or remove '整式' from the promised scope."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English terminology is not equivalent to the Chinese distinction: the series/title use 'Polynomials' for 整式, while card 4 defines 'Polynomial' as a sum of several monomials and the goal asks students to classify monomials and polynomials. In standard English a monomial is a polynomial, so this classification is ambiguous/misleading. Use 'integral expressions' for 整式 and explicitly define 'polynomial (two or more terms)' or state the local convention consistently."
+      }
+    ],
+    "evidence": [
+      "Page 2: 3x+2 is a valid algebraic expression; the block correctly allows a lone number/letter and the takeaway correctly notes that an expression does not require an equals sign.",
+      "Page 3: 3x²y has coefficient 3 and degree 2+1=3; this is correct for the product case, but the stated definition omits constants and single letters.",
+      "Page 4: 2x²+3x−1 has terms 2x², 3x, −1; the highest-degree term is 2x², so the polynomial degree is 2. The constant term −1 is a monomial under the standard definition, exposing the page-3 omission.",
+      "Page 5: 4a²b is a monomial with coefficient 4 and degree 2+1=3; correct.",
+      "Pages 6–7: practice 5m²n withholds the answer; the next card immediately gives monomial, coefficient 5, degree 2+1=3. The arithmetic and answer adjacency are correct, but the item does not test polynomial classification.",
+      "Both languages use the same formulas and arithmetic. No figure, figure_spec, or figure_scene inputs are present, so there is no SVG geometry to verify. The issues are definition/scope/translation and practice-coverage defects, not arithmetic errors.",
+      "Translation comparison: the mathematical prose is largely parallel, but '整式' is not defined in either deck and English 'Polynomials/Polynomial' does not preserve the Chinese 整式/多项式 distinction."
+    ]
+  }
+}

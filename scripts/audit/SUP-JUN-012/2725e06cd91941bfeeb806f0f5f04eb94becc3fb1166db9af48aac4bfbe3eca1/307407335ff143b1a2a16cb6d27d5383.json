@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-012",
+  "fingerprint": "2725e06cd91941bfeeb806f0f5f04eb94becc3fb1166db9af48aac4bfbe3eca1",
+  "call_id": "307407335ff143b1a2a16cb6d27d5383",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3f0e6cc670e1ae46e08d10ac14e3d712273d8a6d4c748909be4c0453c132cb71",
+  "image_sha256": [],
+  "usage": {
+    "input": 52252,
+    "output": 21839,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21205,
+    "totalTokens": 74091
+  },
+  "outcome": "completed",
+  "output_sha256": "5dfb6d09ccbbef2a44df2156ca4a90faa47ae12fd23fd94270408e1da05e92e4",
+  "completed_at": "2026-12-07T07:47:12.584429+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Both languages: the letter-expression worked example shows only |3−x|=3−x under x≤3 and omits the radical √((3−x)²), so it does not actually display the claimed radical simplification. Add √((3−x)²)=|3−x|=3−x and keep the explanation that x≤3 makes 3−x≥0."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "Both languages: the answer text says “先注意 x≥0；候选根为 2 和 −1” / “Note x≥0 first; the candidate roots are 2 and −1.” If x≥0 is applied first, −1 is not a candidate; if the candidates come from the squared equation, that should be stated explicitly. Reorder to: squaring gives x²−x−2=0, candidates 2 and −1; since the original right side requires x≥0, discard −1 and keep 2."
+      }
+    ],
+    "evidence": [
+      "Page 2: independently checked √(a²)=|a|: for a≥0 the result is a; for a<0 it is −a; a=0 is included. The common-error formula √(a²)=a is correctly restricted to a≥0.",
+      "Page 3: √((−5)²)=√25=5 is correct. Under x≤3, 3−x≥0, so |3−x|=3−x is correct; the issue is the missing √((3−x)²) step, not the inequality.",
+      "Page 4: √(ab)=√a·√b is correctly conditioned on a,b≥0. The counterexample is valid: with a=−4,b=−9, ab=36 and √36=6, while √(−4) and √(−9) are not real.",
+      "Page 5: √x=−2 has no real solution; squaring gives x=4, and substituting x=4 gives left side 2, right side −2, so x=4 is extraneous.",
+      "Pages 6–7: re-solved √(x+2)=x. The original equation requires x≥0; squaring gives x²−x−2=0, so x=2 or x=−1. x=2 gives √4=2; x=−1 gives √1=1≠−1. Only x=2 is valid.",
+      "Page 8: the recap correctly requires the radicand and the right side to be nonnegative and requires substituting every squared-equation candidate back into the original equation.",
+      "Translation parity: the mathematical formulas and core examples are parallel across zh-CN and en; the two P1 issues appear in both language versions."
+    ]
+  }
+}

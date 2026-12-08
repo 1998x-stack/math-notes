@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S2-C05-011",
+  "fingerprint": "74ccd8394f55f499d7ee3548ee86844b76535c403e8dcf65f9a28153646bfa5e",
+  "call_id": "df3ef17259a74b30b04577b7f860e9e4",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "c798e74e0d87a7fe9bf882d8b9b810fa192e2fcb4a6851a5a1b9e492f37ce239",
+  "image_sha256": [],
+  "usage": {
+    "input": 51596,
+    "output": 22804,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 22186,
+    "totalTokens": 74400
+  },
+  "outcome": "completed",
+  "output_sha256": "89062f3acb15b97a3828aa4ecc774891280416284384e50bda3199874bff24a1",
+  "completed_at": "2026-12-04T17:58:28.366398+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Both zh-CN and en, page 3: the example lead says '先乘方，再算小括号' / 'Power first, then round brackets.' This is not a correct general order rule. Parentheses are grouping symbols and must be evaluated before operations outside them; in (−2)^2 the round brackets are part of the power, and after the power the next step is the square bracket [4−4], not a separate round-bracket operation. For example, (2+3)^2 requires 2+3 before squaring. Correct to: '先算括号内的乘方，再由内到外算中括号、大括号' / 'Evaluate the power with base −2 first, then work outward through the square and curly brackets; do not state power before parentheses generally.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Both zh-CN and en, page 4: the takeaway '遇到绝对值，先算内部再取正' / 'evaluate absolute value inside, then take the positive' is imprecise. Absolute value is non-negative, not always positive: |0|=0. The given |−3|=3 is correct, but the general rule should say '取非负值/绝对值' or 'distance from zero' in both languages."
+      }
+    ],
+    "evidence": [
+      "Page 2: (−2)^2×3−8÷4 = 4×3−2 = 10; order statement and formula agree in both languages.",
+      "Page 3: 2−{3+[4−(−2)^2]×2} = 2−{3+[4−4]×2} = 2−{3+0} = −1; the numerical example and answer are correct in both languages.",
+      "Page 4: (−2)^2=4, (−2)^3=−8, and |−3|=3 are correct; only the general absolute-value wording is imprecise.",
+      "Page 5: −5+[6−(−2)^2]÷2 = −5+(6−4)÷2 = −5+1 = −4; practice page does not reveal the answer.",
+      "Page 6: −5+[6−4]÷2 = −5+1 = −4; feedback matches the practice and follows immediately in both languages.",
+      "Translation/structure check: both decks have the same 6-page sequence, formulas, question_id/answer_to pairing, and worked steps; no figures, endpoints, or counterexamples are present.",
+      "Source scope: the examples use integers (a subset of rational numbers), powers, and nested brackets, consistent with the grade-6 second-term topic and source description."
+    ]
+  }
+}

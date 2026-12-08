@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-006",
+  "fingerprint": "c06047f456a25d33e3991de6ecc35b09a5dbb9b3b61a223fb16e46af7a6d7cc4",
+  "call_id": "3df94b3011a7415aa906c37ea446d2ba",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "29c8e1a49fa853e532f7988f321cc1b9decd3fff2abd2e07e1a1ded0e9869c56",
+  "image_sha256": [],
+  "usage": {
+    "input": 50959,
+    "output": 23323,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 22738,
+    "totalTokens": 74282
+  },
+  "outcome": "completed",
+  "output_sha256": "f5618935c330d3b3ae37a313215764be4e859a16e647411e41162ef3d2fc46aa",
+  "completed_at": "2026-12-07T07:18:06.712234+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Cover block '同一点引出的线段乘积相等' / 'Segment products from one point are equal' omits the necessary circle/line conditions and can be misread as any two segments from the point. Replace with a precise statement such as 'For two chords or secants through one point, the products of the two intercepted segments on each line are equal.'"
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Power of a Point' does not match the Chinese cover title '点幂：相交弦与割线' and omits the explicit chord/secant scope from the largest text. Use 'Power of a Point: Chords and Secants' or shorten the Chinese title consistently."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English title 'Example: tangent 6, near 4' is ambiguous and not equivalent to '例题：切线长 6，近端 4'. Use 'Example: tangent length 6, near segment 4' or similar."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Independent practice only uses an exterior point with two secants; the inside intersecting-chords case is never applied, so the stated goal of choosing among inside chord, outside secant, and tangent relations is not fully assessed. Add a short inside-chord or mixed practice, or narrow the goal."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English cue 'Try it' is weaker than '独立试做' and does not signal independent practice. Use 'Try independently' or 'Independent practice'."
+      }
+    ],
+    "evidence": [
+      "p2: For chords AB and CD meeting at interior P, PA·PB=PC·PD is correctly stated with A,B,C,D on the circle and P inside.",
+      "p3: For exterior P, secants PAB/PCD and tangent PT, PA·PB=PC·PD and PT²=PA·PB are correct under the standard P-A-B and P-C-D order.",
+      "p4: 6²=36=4×9, so PB=9 and AB=9−4=5; the worked example is mathematically correct.",
+      "p6: 3×8=24=2×12, so PD=12 and CD=12−2=10; the practice answer is correct.",
+      "Translation comparison found the cover-title scope mismatch, the p4 title ambiguity, and the p5 cue weakening; the remaining prose is largely equivalent.",
+      "No P0 mathematical error was found; the listed issues are precision and pedagogical-alignment defects."
+    ]
+  }
+}

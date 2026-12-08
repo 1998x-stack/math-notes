@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S2-C06-007",
+  "fingerprint": "ff945a41899e7b7e216a0f287561a755c6880cbe11891c4529606acd41f3b022",
+  "call_id": "c1ab20853f9743adb03b6b4281c1df40",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "fb6aac5da84e1437bdd0e61c5f3dfb00f13237ff65cddf575e80259509977539",
+  "image_sha256": [],
+  "usage": {
+    "input": 50648,
+    "output": 15706,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15156,
+    "totalTokens": 66354
+  },
+  "outcome": "completed",
+  "output_sha256": "59d0a35f83d2aa58ba04239434f664c2cef16fd30c84b2716ea676bd63196515",
+  "completed_at": "2026-12-04T18:03:39.912807+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level: the stated objective includes expressing one unknown from an equation, but the worked example (p.3) and practice (p.4) both start with y already isolated (y=2x+1 and y=2x−1). No task requires the learner to perform the representation step. Add an example/practice requiring isolation, e.g. x+y=5 and 2x−y=1, express y=5−x and substitute; or narrow the objective."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover block says only 'Represent and substitute', while the Chinese cover block says '会表示、代入、回代检验' (represent, substitute, and check by back-substitution). Add the checking step, e.g. 'Represent, substitute, and check by back-substitution', to preserve the pedagogical goal."
+      }
+    ],
+    "evidence": [
+      "p3 zh/en: x+y=7 and y=2x+1 give x+(2x+1)=7, so 3x+1=7, x=2, y=2(2)+1=5. Check: 2+5=7 and 5=2·2+1. Correct.",
+      "p4 and p5 zh/en: y=2x−1 and 3x+y=9 give 3x+(2x−1)=9, so 5x−1=9, x=2, y=2(2)−1=3. Check: 3·2+3=9 and 3=2·2−1. Correct.",
+      "p2: y=2x+1 is a valid expression for substitution; substituting removes y and leaves an equation in x. No domain restrictions beyond real variables are needed.",
+      "p1 translation check: the Chinese cover block lists three actions including 回代检验; the English cover block lists only represent/substitute. The deck-level goal property is otherwise equivalent in both languages.",
+      "p3/p4 alignment check: because both systems already give y in terms of x, the learner practices substitution and solving but not the first objective step of deriving that expression from an equation."
+    ]
+  }
+}
