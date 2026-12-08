@@ -159,3 +159,11 @@ adopt-existing 要求 BLOCKED、现有完整六版与 Git HEAD 完全一致、�
 revise 要求完成状态及原 seal 匹配，先做独立数学、通信、六版真实渲染，保存不可覆盖的原资产副本和新版本。apply-revision 是显式授权动作，以持久 intent 和逐槽位旧目录移动/新目录安装实现可重放；同一文件系统，不声称六目录原子切换。中断后再次调用同一 apply-revision；生产被阻止，直至 scoped Git commit 与 reseal 成功。reseal 核对六版 Git HEAD、原资产与新资产 inventory、真实审核证据哈希，使用独立 asset_revision fingerprint 保存旧 seal。无跨 SQLite/Git/文件系统原子事务承诺。任何人工冲突或代码版本改变均停止，保留现场及归档；不得擅自删除 marker。此阶段仍需用户明确执行本地应用及提交，不会从 GitHub 远端直接修改本地队列。
 
 质量检查：verify_assets 验证实际重构 HTML 与解码 PNG，严格像素比较跨环境可能拒绝；review_coverage 仅输出源主题范围及术语命中，不能代替语义审核；layout_preflight 使用 Skill 原有 planner 及实际 export 的页级错误，不修改阈值。新增测试使用临时 Git/SQLite/合成 fixture 检查故障恢复，另用真正 Chromium 在临时目录验证六版资产重现。测试 fixture 不属于真实笔记或人工审批。
+
+
+### P0 triage and migration preflight (2026-12-08)
+
+- `python -m scripts.cli triage --all` or `triage --topic ID`: read-only classification of local BLOCKED/FAILED rows; reports categories and limited checkpoint evidence, never raw errors or recovery authorization. No automatic retries.
+- `python -m scripts.cli migration-preflight --source-sha OLD_LOCAL_BRANCH_SHA --target-sha MAIN_SHA`: after the original controller has safely stopped and pending transactions have been resolved, check out main and run with exact local commit IDs. This does not change branch binding, create seals, or start production. A conflict requires manual reconciliation; an eligible report is not permission to edit git-branch.json. The explicit migration transaction is follow-up work.
+- Changed incompatible input refresh retains old work at its original fingerprint path; archive records describe the transition. An existing target work directory refuses refresh. Do not garbage-collect old evidence.
+- New production diagnostics reject explicit bilingual conflicts in supported numerical comparisons, percent changes, numeric bounds and recognized length units. Unsupported grammar, quantifiers and compound units still require independent review.

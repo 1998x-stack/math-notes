@@ -140,6 +140,7 @@ def parser():
             a.add_argument("--resume",action="store_true",help="recover interrupted jobs (also default)")
             a.add_argument("--sync",action="store_true",help="reconcile current catalog/runner fingerprints for unpromoted empty-slot jobs; reuse completed seals")
     sub.add_parser("status")
+    a=sub.add_parser("migration-preflight"); a.add_argument("--source-sha",required=True); a.add_argument("--target-sha",required=True)
     a=sub.add_parser("triage"); group=a.add_mutually_exclusive_group(required=True)
     group.add_argument("--all",action="store_true"); group.add_argument("--topic")
     a=sub.add_parser("inspect"); a.add_argument("--topic",required=True)
@@ -317,6 +318,10 @@ def main(argv=None):
         print(json.dumps(view,ensure_ascii=False,indent=2))
         print("progress.json + live SQLite queue only; Git was not consulted",file=sys.stderr)
         return 0
+    if a.cmd=="migration-preflight":
+        from .branch_migration import preflight
+        result=preflight(a.source_sha,a.target_sha)
+        print(json.dumps(result,ensure_ascii=False,indent=2)); return int(not result["eligible_for_next_phase"])
     if a.cmd=="triage":
         from .triage import inspect
         print(json.dumps(inspect(a.topic),ensure_ascii=False,indent=2)); return 0
