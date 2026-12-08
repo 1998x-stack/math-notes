@@ -58,11 +58,11 @@ class RecoveryCandidateTests(unittest.TestCase):
                              ["1个十，0个一。", "2个十，0个一。"] if lang == "zh-CN"
                              else ["1 ten and 0 ones.", "2 tens and 0 ones."])
         for lang, deck in load(IDS[1]).items():
-            q, answer = deck["cards"][6:8]
+            q, answer = deck["cards"][8:10]
             self.assertEqual(q["question_id"], answer["answer_to"])
-            self.assertEqual(len(q["blocks"]), 3)
-            self.assertEqual(len(answer["blocks"]), 3)
-            self.assertEqual(answer["blocks"][2]["text"],
+            self.assertEqual(len(q["blocks"]), 1)
+            self.assertEqual(len(answer["blocks"]), 1)
+            self.assertEqual(answer["blocks"][0]["text"],
                              "20角 = 2元；30分 = 3角。" if lang == "zh-CN"
                              else "20 jiao = 2 yuan; 30 fen = 3 jiao.")
 
