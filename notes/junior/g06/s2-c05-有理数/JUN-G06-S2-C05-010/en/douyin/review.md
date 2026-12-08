@@ -1,13 +1,14 @@
-# Editorial recovery: JUN-G06-S2-C05-010
+# Editorial revision: JUN-G06-S2-C05-010
 
-Source: https://github.com/1998x-stack/manim_math/blob/313f1c0b2265640651795ec4ea65b91886c6ffb3/files/grade6.json (row 38). Original teaching examples authored for this recovery.
-
-Historical full generate receipt scripts/audit/JUN-G06-S2-C05-010/4704daecd24ad246dd5a34afcdde7ff5a5a2279f69b6d07236741ce74d78ec4b/2564c525809e43f7942dcad749823d92.json (output_sha256 d963e885f0d63b95b95d7d8afdb62768dc884a83469ac4fffae24563c6cd9f35). Revised prior historical candidate: preserve sign, positive integer exponent, nonzero zero-power domain and worked practice; split/shorten overloaded content. Historical pass not bound to new draft.
+Positive integer exponents cover positive, negative and zero bases; 0 raised to a positive integer is 0, and exponent 1 returns the base. For a≠0 and positive integer m, aᵐ/aᵐ=1 motivates a⁰=1; 0⁰ is not defined in this lesson.
 
 Edition: en/douyin
-- Content SHA-256: e21403f484dba080c9d00bf4277bdb2299057772946f8ccbc6ae7b5430f402a1
-- HTML SHA-256: eb293bed2e965d77115afcfb190bbceee7b113f3a6fe3620e7774767b2257a0f
-- PNG manifest SHA-256: 2cb0929939d0be82a5c1ed1b0448b6eb9860dd25023728f07722abccb745dfa6
-- Schema, communication, deterministic export and manifest: PASS.
-- Independent Pi math review: NOT_RUN. Human visual review: NOT_RUN.
-- Both publication reviews remain pending. Local queue and seals were not changed.
+
+- Content SHA-256: ef8e7a883995c90e5e8c3a09618a168081607229c1c7dfd365ee5a16ffeda21b
+- HTML SHA-256: 38a75dc2bedec8d2dc46e0fcacf5c585cc23367a344312958e05dab8d2ecfef8
+- PNG manifest SHA-256: 241684a7bbc25dabb552678ba36f86690bd6f88f2d3613910045966e048b202d
+- Prior review SHA-256: 3888019102ae2913d2de6a66a78eed2303f17b9257bbed8d6157120dd7b608ce (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.
