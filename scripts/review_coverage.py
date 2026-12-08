@@ -23,7 +23,9 @@ def compare(topic,before,after):
     """Show lost literal curriculum terms, never assert semantic coverage."""
     if not isinstance(before,dict) or not isinstance(after,dict) or "zh-CN" not in before or "zh-CN" not in after:
         return {"status":"NOT_RUN","lost_terms":[]}
-    prior=report(topic,before);now=report(topic,after)
+    try:prior=report(topic,before);now=report(topic,after)
+    except (AttributeError,KeyError,TypeError,ValueError):
+        return {"status":"NOT_RUN","lost_terms":[],"reason":"prior or current candidate has invalid coverage structure"}
     old=set(prior["unmatched_terms"]);new=set(now["unmatched_terms"])
     return {"status":"EDITORIAL_REVIEW_REQUIRED","lost_terms":sorted(new-old),
             "newly_matched_terms":sorted(old-new),"limitations":"Literal term difference only; independent math review remains mandatory."}

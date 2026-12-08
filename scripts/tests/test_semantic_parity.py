@@ -33,3 +33,14 @@ class SemanticParityTests(unittest.TestCase):
             self.assertEqual(measurement_advisories(self.deck(a,b)),[],(a,b))
     def test_compound_v1_not_partially_matched(self):
         self.assertEqual(conflicts(self.deck("速度 5 m / s","Speed 5 km / h")),[])
+
+    def test_solution_count_and_symbolic_claim_advisories(self):
+        from scripts.semantic_parity import claim_advisories
+        for a,b in [("有且仅有一个解","No solution"),("无解","Exactly one solution"),("有无限多个解","Has exactly one solution")]:
+            self.assertEqual(claim_advisories(self.deck(a,b))[0]["code"],"SEMANTIC_SOLUTION_COUNT")
+        for a,b in [("有唯一解","Has a unique solution"),("是否有唯一解？","No solution"),("无解","Does not have exactly one solution"),("若无解","No solution")]:
+            self.assertEqual(claim_advisories(self.deck(a,b)),[])
+        b=self.deck("a","b")
+        b["zh-CN"]["cards"][0]["symbolic_claim"]={"domain":{"kind":"interval","left_open":True}}
+        b["en"]["cards"][0]["symbolic_claim"]={"domain":{"kind":"interval","left_open":False}}
+        self.assertEqual(claim_advisories(b)[0]["differing_fields"],["domain"])
