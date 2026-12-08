@@ -14,20 +14,27 @@ def record_failure(work,candidate,feedback,round_index,epoch="initial"):
     if not issues:issues=[{"gate":feedback.get("gate"),"message":feedback.get("error","")}]
     # A typed issue code describes identity; prose and measurements describe
     # the current occurrence. Untyped legacy issues retain their old identity.
-    def identity(item):
+    from .card_lineage import card_identity,report as lineage_report
+    def identity(item,deck):
         keys=("gate","edition","page","path","validator","code","card_id","element") if item.get("code") else ("gate","edition","severity","page","path","message","validator")
-        return digest({k:item[k] for k in keys if k in item})
-    ids=sorted({identity(item) for item in issues})
-    def measurements(entries):
+        parts={k:item[k] for k in keys if k in item}
+        if item.get("code") and item.get("gate")=="layout" and item.get("element"):
+            stable=card_identity(deck,item.get("edition"),item.get("page"))
+            if stable:
+                parts.pop("page",None)
+                parts["card_id"]=stable
+        return digest(parts)
+    ids=sorted({identity(item,candidate) for item in issues})
+    def measurements(entries,deck):
         import math
         values={}
         for item in entries:
             v=item.get("excess_px")
             if item.get("metric")=="overflow_px" and type(v) in (float,int) and math.isfinite(v) and v>=0:
-                k=identity(item)
+                k=identity(item,deck)
                 values[k]=max(values.get(k,0),v)
         return values
-    metrics=measurements(issues)
+    metrics=measurements(issues,candidate)
     path=folder/(str(round_index)+"-"+key+".json")
     entry={"candidate_hash":key,"round":round_index,"issue_ids":ids,"feedback":feedback,"candidate":candidate}
     if path.exists():
@@ -41,7 +48,7 @@ def record_failure(work,candidate,feedback,round_index,epoch="initial"):
         return (sum(i.get("severity")=="P0" for i in entries),len(x["issue_ids"]),x["round"])
     def prior_metrics(x):
         f=x["feedback"]
-        return measurements((f.get("diagnostics") or {}).get("issues") or (f.get("review") or {}).get("issues") or [])
+        return measurements((f.get("diagnostics") or {}).get("issues") or (f.get("review") or {}).get("issues") or [],x["candidate"])
     # Quantitative evidence breaks ties only when candidate issue identities
     # match; otherwise different missing measurements are not comparable.
     best=min(history,key=score)
@@ -62,7 +69,7 @@ def record_failure(work,candidate,feedback,round_index,epoch="initial"):
     worsened=sorted(k for k in metrics.keys()&old_metrics.keys() if metrics[k]-old_metrics[k]>=1)
     if stagnant and improved and not worsened:
         stagnant=False
-    summary={"measured_improved":improved,"measured_worsened":worsened,"repair_epoch":epoch,"current_candidate":key,"best_candidate":best["candidate_hash"],"best_round":best["round"],
+    summary={"lineage":lineage_report(previous[-1]["candidate"],candidate) if previous else None,"measured_improved":improved,"measured_worsened":worsened,"repair_epoch":epoch,"current_candidate":key,"best_candidate":best["candidate_hash"],"best_round":best["round"],
              "resolved":sorted(old-current),"introduced":sorted(current-old),"persistent":sorted(current&old),
              "repeated_candidate":repeated,"stagnant_issues":stagnant,"assessment":"heuristic, not approval"}
     atomic_json(work/"convergence.json",summary)

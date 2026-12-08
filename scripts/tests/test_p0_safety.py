@@ -86,3 +86,36 @@ class SafetyTests(unittest.TestCase):
             issues=got["diagnostics"]["issues"]
             self.assertEqual(len(issues),4)
             self.assertEqual(len({x["element"] for x in issues}),2)
+
+    def test_card_identity_survives_reorder_and_tracks_split_units(self):
+        from copy import deepcopy
+        from scripts.card_lineage import report
+        with tempfile.TemporaryDirectory() as d:
+            work=Path(d)
+            old=sample()
+            for lang in old:
+                card=old[lang]["cards"][0]
+                card["blocks"].append({"title":"Second","text":"Unique"})
+            moved=deepcopy(old)
+            for lang in moved:moved[lang]["cards"].insert(0,{"title":"Other","purpose":"explain"})
+            def feedback(page):
+                return {"gate":"render","diagnostics":{"issues":[{"gate":"layout","edition":"en","page":page,"element":"p:1","code":"LAYOUT_HORIZONTAL_OVERFLOW","message":"overflow","metric":"overflow_px","excess_px":5}]}}
+            a=record_failure(work,old,feedback(1),0)
+            b=record_failure(work,moved,feedback(2),1)
+            self.assertEqual(a["introduced"],b["persistent"])
+            split=deepcopy(old)
+            for lang in split:
+                first=split[lang]["cards"][0]
+                second={"title":"Continuation","purpose":"explain","blocks":[first["blocks"].pop()]}
+                split[lang]["cards"].append(second)
+            self.assertEqual(report(old,split)["languages"]["en"]["possible_splits"],[{"before_page":1,"after_pages":[1,2]}])
+
+    def test_coverage_delta_is_advisory(self):
+        from scripts.review_coverage import compare
+        b=sample()
+        from copy import deepcopy
+        after=deepcopy(b)
+        after["zh-CN"]["cards"][0]["blocks"][0]["text"]="其他"
+        result=compare({"related_terms":["数1"]},b,after)
+        self.assertEqual(result["lost_terms"],["数1"])
+        self.assertEqual(result["status"],"EDITORIAL_REVIEW_REQUIRED")

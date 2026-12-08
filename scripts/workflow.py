@@ -319,8 +319,10 @@ def execute(conn,packet,c,pi):
 
         if feedback is None:
             update(conn,key,"REVIEWING")
-            from .review_coverage import report as coverage_report
-            atomic_json(work/"coverage-review.json",coverage_report(packet["topic"],candidate))
+            from .review_coverage import report as coverage_report,compare as coverage_compare
+            coverage=coverage_report(packet["topic"],candidate)
+            coverage["repair_delta"]=coverage_compare(packet["topic"],state.get("previous"),candidate)
+            atomic_json(work/"coverage-review.json",coverage)
             math=bounded_content(lambda:math_review(pi,packet,candidate,work))
             atomic_json(work/"math-review.json",math)
             check_stop(stop)
