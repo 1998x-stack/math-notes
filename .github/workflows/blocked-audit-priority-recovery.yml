@@ -1,0 +1,61 @@
+name: Priority audit BLOCKED recovery
+on:
+  push:
+    branches: [review/blocked-audit-priority-recovery-2026-12-08]
+    paths:
+      - 'tools/recover_blocked_audit_priority.py'
+      - 'tools/blocked-audit-priority-decks.json'
+      - 'tools/audit_blocked_reconciliation.py'
+      - '.github/workflows/blocked-audit-priority-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: blocked-audit-priority-recovery
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.ref == 'refs/heads/review/blocked-audit-priority-recovery-2026-12-08'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 32
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install -r scripts/requirements.txt -r .pi/skills/math-note-design/requirements.txt
+          python -m playwright install --with-deps chromium
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk
+      - name: Recover only empty topic groups and verify each before committing
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          BASE=00923cd9abb0657b7a146bc0f1061c212ac8d9d3
+          for id in JUN-G06-S2-C06-008 JUN-G06-S2-C05-010 JUN-G08-S1-C19-004 PRI-G03-S1-C06-001; do
+            dir=$(python -c 'import sys; from tools.catalog import load,note_dir; print(note_dir(next(t for t in load() if t["id"]==sys.argv[1])).relative_to(__import__("pathlib").Path.cwd()))' "$id")
+            test -n "$dir"
+            msg="notes($id): recover priority audit blocker in six editions"
+            if ! git log --format=%s "$BASE"..HEAD -- "$dir" | grep -Fxq "$msg"; then
+              git diff --quiet "$BASE" HEAD -- "$dir"
+              python tools/recover_blocked_audit_priority.py --topic "$id" --apply
+              python -c 'import sys; from tools.catalog import load; from tools.audit_backlog_html import topic_audit; r=topic_audit(next(t for t in load() if t["id"]==sys.argv[1]),True); assert r["complete_editions"]==6 and not r["findings"],r' "$id"
+              git add -A -- "$dir"
+              git commit -m "$msg"
+              git push origin HEAD:refs/heads/review/blocked-audit-priority-recovery-2026-12-08
+            fi
+            python -c 'import sys; from tools.catalog import load; from tools.audit_backlog_html import topic_audit; r=topic_audit(next(t for t in load() if t["id"]==sys.argv[1]),True); assert r["complete_editions"]==6 and not r["findings"],r' "$id"
+          done
+          python tools/validate_schema.py
+      - name: Reconcile all identifiable historical BLOCKED and audit risk topics
+        run: |
+          python tools/audit_blocked_reconciliation.py --output _blocked_audit/reconciliation.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blocked-reconciliation
+          path: _blocked_audit/reconciliation.json
