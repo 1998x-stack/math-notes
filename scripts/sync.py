@@ -136,7 +136,12 @@ def reconcile(conn,packets,refresh=False):
                                                status=row["status"],error=row["error"],attempts=row["attempts"])
                         report["refreshed"].append(key)
                         continue
-                _archive(key,row,move_work=True,reason="refresh old fingerprint/checkpoint")
+                # Preserve old fingerprint work in place until a separate explicit GC.
+                # Moving it before SQLite commits creates a crash window; retaining
+                # it also keeps old seals, logs and candidate evidence addressable.
+                if target.exists() or target.is_symlink():
+                    raise Blocked("new fingerprint work already exists; inspect first")
+                _archive(key,row,move_work=False,reason="refresh old fingerprint; retain original work in place")
                 with conn:
                     conn.execute("UPDATE jobs SET packet=?,fingerprint=?,status='PENDING',attempts=0,error=NULL,updated=? WHERE key=?",
                                  (canonical(packet),packet["fingerprint"],time.time(),key))

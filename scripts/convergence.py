@@ -12,7 +12,12 @@ def record_failure(work,candidate,feedback,round_index,epoch="initial"):
     issues=diagnostic.get("issues",[])
     if not issues:issues=(feedback.get("review") or {}).get("issues",[])
     if not issues:issues=[{"gate":feedback.get("gate"),"message":feedback.get("error","")}]
-    ids=sorted({digest({k:v for k,v in item.items() if k in ("gate","edition","severity","page","path","message","validator")}) for item in issues})
+    # A typed issue code describes identity; prose and measurements describe
+    # the current occurrence. Untyped legacy issues retain their old identity.
+    def identity(item):
+        keys=("gate","edition","page","path","validator","code","card_id","element") if item.get("code") else ("gate","edition","severity","page","path","message","validator")
+        return digest({k:item[k] for k in keys if k in item})
+    ids=sorted({identity(item) for item in issues})
     path=folder/(str(round_index)+"-"+key+".json")
     entry={"candidate_hash":key,"round":round_index,"issue_ids":ids,"feedback":feedback,"candidate":candidate}
     if path.exists():
@@ -20,7 +25,10 @@ def record_failure(work,candidate,feedback,round_index,epoch="initial"):
     else:atomic_json(path,entry)
     history=sorted((read(p) for p in folder.glob("*.json")),key=lambda x:x["round"])
     previous=[x for x in history if x["round"]<round_index]
-    score=lambda x:(sum(i.get("severity")=="P0" for i in x["feedback"].get("review",{}).get("issues",[])),len(x["issue_ids"]),x["round"])
+    def score(x):
+        fb=x["feedback"]
+        entries=(fb.get("diagnostics") or {}).get("issues") or (fb.get("review") or {}).get("issues") or []
+        return (sum(i.get("severity")=="P0" for i in entries),len(x["issue_ids"]),x["round"])
     best=min(history,key=score)
     old=set(previous[-1]["issue_ids"]) if previous else set()
     current=set(ids)

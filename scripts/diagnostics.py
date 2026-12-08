@@ -19,7 +19,7 @@ def diagnose(bundle,packet,work,c):
     for lang in ("zh-CN","en"):
         deck=bundle.get(lang) if isinstance(bundle,dict) else None
         errors=list(schema.iter_errors(deck))
-        for e in errors:issue("schema",lang,e.message,path=list(e.absolute_path),validator=e.validator)
+        for e in errors:issue("schema",lang,e.message,path=list(e.absolute_path),validator=e.validator,code="SCHEMA_"+str(e.validator))
         valid[lang]=not errors
         check("schema",lang,"PASS" if valid[lang] else "FAIL")
     if all(valid.values()):
@@ -36,6 +36,9 @@ def diagnose(bundle,packet,work,c):
         try:
             result=json.loads(run_tool([sys.executable,str(SKILL/"scripts/communication.py"),str(source)],c["render_timeout"]))
             check("communication",lang,result["status"])
+            if result["status"]!="PASS":
+                for message in result.get("errors") or ["communication returned non-PASS without evidence"]:
+                    issue("communication",lang,message,code="COMMUNICATION_NON_PASS")
         except RenderFailure as e:
             detail=feedback_from_exception(e,lang)
             errors=(e.details or {}).get("errors") or [str(e)]
