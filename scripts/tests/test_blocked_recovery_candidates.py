@@ -49,6 +49,23 @@ class RecoveryCandidateTests(unittest.TestCase):
                     self.assertEqual(sum(o["kind"] == "circle" and o["center"].startswith("D") for o in objects), expected)
                 self.assertEqual(cards[7]["question_id"], cards[8]["answer_to"])
 
+    def test_zero_ones_boundary_and_reverse_conversions(self):
+        for lang, deck in load(IDS[0]).items():
+            recap = deck["cards"][-1]
+            self.assertEqual(recap["purpose"], "recap")
+            self.assertEqual([b["title"] for b in recap["blocks"]], ["10", "20"])
+            self.assertEqual([b["text"] for b in recap["blocks"]],
+                             ["1个十，0个一。", "2个十，0个一。"] if lang == "zh-CN"
+                             else ["1 ten and 0 ones.", "2 tens and 0 ones."])
+        for lang, deck in load(IDS[1]).items():
+            q, answer = deck["cards"][6:8]
+            self.assertEqual(q["question_id"], answer["answer_to"])
+            self.assertEqual(len(q["blocks"]), 3)
+            self.assertEqual(len(answer["blocks"]), 3)
+            self.assertEqual(answer["blocks"][2]["text"],
+                             "20角 = 2元；30分 = 3角。" if lang == "zh-CN"
+                             else "20 jiao = 2 yuan; 30 fen = 3 jiao.")
+
     def test_rmb_scope_and_feedback(self):
         bundle = load(IDS[1])
         for lang, deck in bundle.items():

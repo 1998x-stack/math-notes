@@ -6,8 +6,8 @@ PASS records, or proof that the live SQLite queue contains only these two topics
 
 | Topic | Draft changes |
 | --- | --- |
-| PRI-G01-S1-C04-001 | Complete forward/backward and even sequences; ten countable sticks; place-value counter examples for 11, 15 and 18; physical-stick practice and immediate feedback. |
-| PRI-G01-S2-C04-001 | Distinguish material from unit; preserve source denomination examples without claiming current circulation; worked yuan/jiao and jiao/fen conversions; matching independent practice and feedback. |
+| PRI-G01-S1-C04-001 | Complete forward/backward and even sequences; ten countable sticks; place-value counter examples for 11, 15 and 18; physical-stick practice and immediate feedback; 10 and 20 with zero ones. |
+| PRI-G01-S2-C04-001 | Distinguish material from unit; preserve source denomination examples without claiming current circulation; worked yuan/jiao and jiao/fen conversions; matching independent practice and feedback, including reverse conversions. |
 
 The counter scenes use existing closed figure_scene geometry; captions identify
 the tens and ones positions. The stick activity requires real sticks for the
