@@ -69,6 +69,7 @@ def card_html(c,n,total,d):
         elif 'figure_spec' in c:
             spec=c['figure_spec']
             svg=render_parameterized(spec,f"fig{n}",p["language"])
+            require(not (purpose=='practice' and spec['kind'] in {'boxplot-eight','truncated-bar-pair'}),'computed statistics figure reveals answers; use on explanation or answer pages')
             if purpose=='practice' and spec['kind'] in {'number-line','rmb','ruler','fraction-circle','area-grid','planting','inscribed-angle','grouped-bar-chart'}:
                 require(spec.get('question') is True,'practice figure_spec requires question=true')
         else:

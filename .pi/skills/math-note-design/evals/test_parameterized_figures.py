@@ -48,6 +48,9 @@ class ParameterizedFigures(unittest.TestCase):
         import itertools
         from parameterized_figures import ticks
         for spec in CASES:
+            if spec['kind'] in {'boxplot-eight','truncated-bar-pair'}:
+                # These have coupled bounds; exercise valid and invalid combinations separately.
+                continue
             rule=SPECS[spec['kind']]
             choices=[]
             for key,c in rule['properties'].items():
@@ -98,6 +101,26 @@ class ParameterizedFigures(unittest.TestCase):
             self.assertEqual([t.text for t in shown.findall('.//s:g[@data-series]/s:text',NS)],['A','8','B','6','A','4','B','10'])
         for patch in ({'a1':13},{'tick_step':5},{'tick_step':12},{'a1':True},{'categories':'<svg>'},{'question':1}):
             with self.assertRaises(ValueError):validate(dict(spec,**patch))
+
+    def test_computed_statistics(self):
+        from parameterized_figures import boxplot_summary
+        box=next(x for x in CASES if x['kind']=='boxplot-eight')
+        self.assertEqual(boxplot_summary(box),{'five':[2,4.5,8,11,15],'iqr':6.5,'whiskers':[2,15],'outliers':[]})
+        out=dict(box,v8=100,whiskers='tukey-1.5-iqr')
+        self.assertEqual(boxplot_summary(out)['whiskers'],[2,12])
+        self.assertEqual(boxplot_summary(out)['outliers'],[100])
+        self.assertEqual(boxplot_summary(dict(box,**{f'v{i}':4 for i in range(1,9)}))['iqr'],0)
+        self.assertEqual(boxplot_summary(dict(box,v1=15,v8=2)),boxplot_summary(box))
+        cut=next(x for x in CASES if x['kind']=='truncated-bar-pair')
+        svg=ET.fromstring(render(cut,'cut','en'))
+        bars=svg.findall('.//s:g[@data-panel]/s:rect',NS)
+        self.assertEqual(len(bars),4)
+        h=[float(b.get('height')) for b in bars]
+        self.assertAlmostEqual(h[1]/h[0],100/90,places=4)
+        self.assertAlmostEqual(h[3]/h[2],2,places=4)
+        self.assertTrue(all(abs(float(b.get('height'))+float(b.get('y'))-340)<.002 for b in bars))
+        for patch in ({'baseline':90},{'y_max':95},{'right_step':9},{'left_step':100},{'a':True},{'a':100}):
+            with self.assertRaises(ValueError):validate(dict(cut,**patch))
 
     def test_geometry_and_probability(self):
         root=ET.fromstring(render({'kind':'clock','hour':10,'minute':37},'test'))
