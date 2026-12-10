@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G02-S1-C04-003
 
-Additional editorial issue in historical recovery: a comparison to the right angle alone does not define obtuse angles beyond 180°. State the strict intervals in a separate recap; retain concrete set-square comparisons and practice.
+The intervals are 0°<θ<90° and 90°<θ<180°. All three endpoints are excluded; do not classify 0° as a positive angle.
 
 Edition: en/xiaohongshu
 
-- Content SHA-256: e98219388d8a778bcf50a1d0eb01770452d68cbc348eb6643e6b1d612be11e8b
-- HTML SHA-256: d78a71483d8e89277303ba5b5ad3b5711199b53be7ed6b3ea19f1da3ccb37942
-- PNG manifest SHA-256: 1a6a7f0f11be79380080248f2752de61248bd238b8eff48c386b8294e349364a
-- Prior review SHA-256: 808e736a494a0b4791fba5f3b6aa5ce7d3118861a06c505eaf421e4ce1bac791 (historical only; available in Git)
+- Content SHA-256: c6e18eea4f167e398729af5e51044b0366fc6dee7cf695bf20bf8f8103defd12
+- HTML SHA-256: 08b0869eaec6d7949c69062e3c28a1d1ec2bd7e9b3c244fcd74cf0062a269dca
+- PNG manifest SHA-256: b20e8d58477d1ec37e97d225a240f555d60aaee987b8554333faaadf2018d0ec
+- Prior review SHA-256: fce50f8bc2bb29b676fb7602257f70ca6c71e29ccfa7dfd67ee9192d21b84f7a (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
