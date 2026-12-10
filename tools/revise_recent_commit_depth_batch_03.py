@@ -33,8 +33,8 @@ def shape_scene():
     # (1,1),(1,-1) have dot product 0; right (2,1),(2,-1) have dot product 3.
     objects = []
     for name, vertices in (
-        ("square", [(1,2),(2,3),(3,2),(2,1)]),
-        ("rhombus", [(5,2),(7,3),(9,2),(7,1)]),
+        ("Sq", [(1,2),(2,3),(3,2),(2,1)]),
+        ("Rh", [(5,2),(7,3),(9,2),(7,1)]),
     ):
         ids = []
         for n,(x,y) in enumerate(vertices):
