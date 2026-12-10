@@ -81,6 +81,24 @@ class ParameterizedFigures(unittest.TestCase):
             self.assertIn(answer,shown); self.assertNotIn(answer,hidden); self.assertIn('?',hidden)
             with self.assertRaises(ValueError):validate(dict(spec,question=1))
 
+    def test_grouped_bar_chart(self):
+        spec=next(x for x in CASES if x['kind']=='grouped-bar-chart')
+        for lang in ('zh-CN','en'):
+            svg=render(dict(spec,question=True),'bar',lang)
+            root=ET.fromstring(svg)
+            bars=root.findall('.//s:g[@data-series]/s:rect',NS)
+            self.assertEqual(len(bars),4)
+            for b,v in zip(bars,(8,6,4,10)):
+                self.assertAlmostEqual(float(b.get('height')),270*v/12,places=3)
+                self.assertAlmostEqual(float(b.get('y'))+float(b.get('height')),365,places=3)
+            self.assertTrue(all(float(a.get('x'))+float(a.get('width'))<float(b.get('x')) for a,b in zip(bars,bars[1:])))
+            self.assertEqual([t.text for t in root.findall('.//s:g[@data-series]/s:text',NS)],['A','B','A','B'])
+            self.assertIn('Reading' if lang=='en' else '阅读',svg)
+            shown=ET.fromstring(render(spec,'bar',lang))
+            self.assertEqual([t.text for t in shown.findall('.//s:g[@data-series]/s:text',NS)],['A','8','B','6','A','4','B','10'])
+        for patch in ({'a1':13},{'tick_step':5},{'tick_step':12},{'a1':True},{'categories':'<svg>'},{'question':1}):
+            with self.assertRaises(ValueError):validate(dict(spec,**patch))
+
     def test_geometry_and_probability(self):
         root=ET.fromstring(render({'kind':'clock','hour':10,'minute':37},'test'))
         hands={e.get('data-hand'):float(e.get('data-angle')) for e in root.findall('.//s:line',NS) if e.get('data-hand')}
