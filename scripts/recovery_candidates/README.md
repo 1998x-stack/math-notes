@@ -20,6 +20,20 @@ python -m unittest discover -s scripts/tests -p test_blocked_recovery_candidates
 These tests do not replace independent math review, actual HTML/PNG export, or
 visual/layout inspection.
 
+## Batch 04 editorial depth review (2026-12-10)
+
+- Counting: the original step-two list starts at 2 only. An independent task
+  starts at 15 and produces 17, 19; the step remains 2. The 18 answer caption
+  identifies the actual place-value beads, rather than describing loose sticks
+  as if they were shown. The earlier concrete stick activity remains intact.
+- RMB: adjacent-unit examples used exact multiples of ten. The mixed-unit task
+  converts 2 yuan 3 jiao into 23 jiao, then checks the reverse regrouping.
+  No claim about present circulation is added.
+- Both additions use separate question and answer cards, retain the previous
+  recap and practice IDs, and are covered by the candidate regression suite.
+  These are source changes only; they do not constitute local recovery,
+  independent mathematical approval, or a rendered asset receipt.
+
 ## Apply one topic at a time on the actual production checkout
 
 1. Stop the controller safely and resolve any pending recovery or migration
