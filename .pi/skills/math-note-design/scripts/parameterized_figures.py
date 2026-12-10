@@ -30,6 +30,11 @@ def validate(spec):
               not constraint['minimum'] <= v <= constraint['maximum']):
             raise ValueError(f'{kind}.{key}: invalid numeric value')
     conditions = {
+        'grouped-bar-chart': lambda: (
+            spec['y_max'] % spec['tick_step'] == 0
+            and 2 <= spec['y_max'] // spec['tick_step'] <= 8
+            and max(spec[k] for k in ('a1','a2','b1','b2')) <= spec['y_max']
+        ),
         'ruler': lambda: spec['start'] + spec['length'] <= 20,
         'fraction-circle': lambda: spec['numerator'] <= spec['denominator'],
         'reciprocal-function': lambda: abs(spec['k']) >= .001,
@@ -171,6 +176,42 @@ def render(spec, uid, language='zh-CN'):
         if delta:
             body+=line(X(start),175,X(end),175,'a',f'marker-end="url(#{uid}-a)"')
         body+=txt(380,110,f'{start} + ({delta}) = '+('?' if question else str(end)))
+    elif k=='grouped-bar-chart':
+        # Categorical positions, not numeric bins; common zero baseline.
+        categories={
+            'reading-art': (tr('阅读','Reading'),tr('美术','Art')),
+            'sports-music': (tr('体育','Sports'),tr('音乐','Music')),
+            'class-a-b': (tr('甲班','Class A'),tr('乙班','Class B')),
+        }[p['categories']]
+        series={
+            'boys-girls': (tr('男生','Boys'),tr('女生','Girls')),
+            'week-a-b': (tr('甲周','Week A'),tr('乙周','Week B')),
+        }[p['series']]
+        unit=tr('人数（人）','People') if p['unit']=='people' else tr('数量（件）','Items')
+        top,bottom=95,365
+        Y=lambda v:bottom-(bottom-top)*v/p['y_max']
+        body=txt(95,35,unit,'start',24)
+        # A/B labels are redundant with color so the key is not color-only.
+        for j,(name,fill) in enumerate(zip(series,('var(--accent)','var(--secondary)'))):
+            lx=345+180*j
+            body+=rect(lx,12,30,27,fill)+txt(lx+15,33,('A','B')[j],size=18)
+            body+=txt(lx+38,34,name,'start',23)
+        for v in range(0,p['y_max']+1,p['tick_step']):
+            y=Y(v)
+            body+=line(95,y,710,y,'grid')+txt(82,y+7,v,'end',22)
+        body+=line(95,top,95,bottom)+line(95,bottom,710,bottom)
+        for i,(name,values) in enumerate(zip(categories,((p['a1'],p['a2']),(p['b1'],p['b2'])))):
+            cx=250+310*i
+            for j,v in enumerate(values):
+                x=cx-78+84*j; y=Y(v)
+                fill=('var(--accent)','var(--secondary)')[j]
+                body+=f'<g data-series="{("A","B")[j]}">'+rect(x,y,72,bottom-y,fill)
+                body+=txt(x+36,bottom+24,('A','B')[j],size=20)
+                if not question:body+=txt(x+36,y-8,v,size=22)
+                body+='</g>'
+            body+=txt(cx,425,name,size=25)
+        # No values in the accessibility name or title on practice cards.
+        return _svg(f'<g data-figure-kind="{k}">{body}</g>',tr('复式条形统计图，按分类和图例读纵轴。','Grouped bar chart; read categories, key and vertical scale.'),uid,'0 0 760 455')
     elif k=='rmb':
         v,n=p['yuan'],p['count']
         for i in range(n):
