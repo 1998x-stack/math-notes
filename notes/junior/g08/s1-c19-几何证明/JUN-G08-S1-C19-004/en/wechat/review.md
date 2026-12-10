@@ -1,13 +1,14 @@
-# Editorial recovery: JUN-G08-S1-C19-004
+# Editorial revision: JUN-G08-S1-C19-004
 
-Source: https://github.com/1998x-stack/manim_math/blob/313f1c0b2265640651795ec4ea65b91886c6ffb3/files/grade8.json (row 21). Original teaching examples authored for this recovery.
-
-Historical full generate receipt scripts/audit/JUN-G08-S1-C19-004/01a9e85a041785cf00d2238c2453d40fbc022e084b24c422b9f0113ea6c0e39c/3056c1a637da4df6bd4119a04f02b789.json (output_sha256 1ea56aca71693a44f779d58eb62af7da1f4369fca8108100300ba2b29fdbe209). Revised prior historical candidate: property/converse, distinct endpoints, midpoint and exact numeric calculations, clear P=M case. Historical pass not bound to new draft.
+A and B are distinct. P=M is immediate. For P≠M, forward implication follows from SAS with AM=BM, PM common and right angles. Converse uses SSS, then equal adjacent supplementary angles are right angles. This is a proof, not a diagram-based inference.
 
 Edition: en/wechat
-- Content SHA-256: 40cc68c59b760600d20a151f5e706d7fa77d2734c1843f6c56a56569c5f1f508
-- HTML SHA-256: a43c2320bd28889661521c34f17192aa742abd5b3213e789f7aa69c207d7272a
-- PNG manifest SHA-256: 942e9fcd026bfe92d9e399b1e42165e77c915d75d812d47089db900e5ae4ca54
-- Schema, communication, deterministic export and manifest: PASS.
-- Independent Pi math review: NOT_RUN. Human visual review: NOT_RUN.
-- Both publication reviews remain pending. Local queue and seals were not changed.
+
+- Content SHA-256: 088c9002a0ee752e53ea3de79dc57ef3c38bf2db917b4fbaf1948165c4d019d2
+- HTML SHA-256: ff2996ba6a5d38d059bfc284aaad6d2ef27b99089eb609f9569cd8ee94adc047
+- PNG manifest SHA-256: a40f1ecbed6c3be0ae2370496793bc7111ba8281874181115c11e1db761b80db
+- Prior review SHA-256: cff8ce33225ab0da18540a79768bbcd13bf8695f8535a3f30e063409ff326902 (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.

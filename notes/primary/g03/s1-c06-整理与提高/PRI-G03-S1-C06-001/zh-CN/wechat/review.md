@@ -1,13 +1,14 @@
-# Editorial recovery: PRI-G03-S1-C06-001
+# Editorial revision: PRI-G03-S1-C06-001
 
-Source: https://github.com/1998x-stack/manim_math/blob/313f1c0b2265640651795ec4ea65b91886c6ffb3/files/grade3.json (row 12). Original teaching examples authored for this recovery.
-
-Historical full generate receipt scripts/audit/PRI-G03-S1-C06-001/75db3aead39ff02904f53cd7a8220b062d01e2421c5abb086fd8d45ff63af5da/250d2f82da4549c1bc718c03f8ad5a5b.json (output_sha256 337c8eb91659dabebb2a1b127b0d4183cd58a7df5bd99d76e990a2bad1472c44). Revised prior historical candidate: equal shares, numerator/denominator, both comparisons and positive numerator condition. Historical pass not bound to new draft.
+A fraction bar also represents division; for elementary part-whole fractions a positive denominator counts equal parts of a specified whole. Preserve comparison examples and same-positive-numerator condition.
 
 Edition: zh-CN/wechat
-- Content SHA-256: 7290db7975a66b2b6d45908c5b9d82b18b6f8dc8cf2a1664a0985042e819883f
-- HTML SHA-256: e6dfc9231b74bf64430d331ccbe7e1920f2520775b8d7f73ba6baa56c3972f96
-- PNG manifest SHA-256: 595d1a4c6b86be2d6e75f4b5be26aec40863307f740f2adcaffa15a062cca639
-- Schema, communication, deterministic export and manifest: PASS.
-- Independent Pi math review: NOT_RUN. Human visual review: NOT_RUN.
-- Both publication reviews remain pending. Local queue and seals were not changed.
+
+- Content SHA-256: abaf8a11f3432ba34229f45977cda99f3eb2a282200ca3d17e319dffb9a13585
+- HTML SHA-256: 476a645afdced3c1921353c6a47ac8ce5f600ed47ed91490a8b4b3e574788662
+- PNG manifest SHA-256: a6d5eedd5064d819feeedfc9667aa9cd48a4cccf9d2b7849d8a88bce4416f694
+- Prior review SHA-256: 1ec8a0ab06cb0a81709c3216d312538b69947b91f3d5674c4e414b5d66956930 (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.

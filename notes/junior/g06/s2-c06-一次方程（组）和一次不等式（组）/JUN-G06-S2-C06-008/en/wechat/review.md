@@ -1,13 +1,14 @@
-# Editorial recovery: JUN-G06-S2-C06-008
+# Editorial revision: JUN-G06-S2-C06-008
 
-Source: https://github.com/1998x-stack/manim_math/blob/313f1c0b2265640651795ec4ea65b91886c6ffb3/files/grade6.json (row 47). Original teaching examples authored for this recovery.
-
-Historical full generate receipt scripts/audit/JUN-G06-S2-C06-008/1df7e81a59e58391457e770ddea1712b1b850ed44b6d83686f688532289ac9b0/5acb00c77be942fc9277ed1abd67370d.json (output_sha256 cf62788dcf2e3250291513c7d76ed0a33327371503edb6a7c8b009132e072859). P0 fixed: both formerly missing systems now shown; subtraction, addition, scale, substitution and checking explicit. Original independent review rejected the prior draft. Fresh independent review NOT_RUN.
+Retain existing single-equation scaling. Add a case requiring both equations scaled by nonzero factors: 2x+3y=13 and 3x−2y=0. Scaling by 2 and 3 respectively and adding gives 13x=26; x=2, y=3 verifies both original equations. Make substitution explicit in existing feedback.
 
 Edition: en/wechat
-- Content SHA-256: 7b86bc5904411ff756cbc4dfbb98e2ab52ee67c2690e17786c1cb4d29e5e9377
-- HTML SHA-256: 1d35bb11d8c2693d7a38587ac91d425f3b2a6fb849f9b2a070a289b804d91348
-- PNG manifest SHA-256: fe254ef6def1a639350e2fa6cf06ba6b5f986cfb4237c69b592e9c26857f75b3
-- Schema, communication, deterministic export and manifest: PASS.
-- Independent Pi math review: NOT_RUN. Human visual review: NOT_RUN.
-- Both publication reviews remain pending. Local queue and seals were not changed.
+
+- Content SHA-256: f9ad3b9884e5ecc393fd6986ffc35bf40c788547e0d5159d9cda06a2eb24aab5
+- HTML SHA-256: 4d7ecf6095183f8f7ec4865874b71ab0865a0f4a313daf0a7a77938f8ccd2934
+- PNG manifest SHA-256: 1e4ecc3c978f80ba8dc658ae6017f3cb3f02926e518da8886874338e943401ad
+- Prior review SHA-256: c21fe263ff7d8a6f2d32d1c84f2c5a417183be4fd4a092a5c84d7d2a1571bc0a (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.
