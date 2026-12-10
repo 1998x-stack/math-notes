@@ -73,7 +73,7 @@ def revise(topic, deck, lang):
     if topic == "PRI-G02-S1-C04-003":
         # A larger-than-right angle alone is not sufficient for obtuse.
         cards[4]["blocks"][0]["text"] = ("比90°大，比180°小，所以是钝角。" if index==0
-            else "Larger than 90° but smaller than 180°: obtuse.")
+            else "Above 90°, below 180°: obtuse.")
     return d
 
 def preflight(topic):
