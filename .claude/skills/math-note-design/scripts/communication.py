@@ -37,7 +37,9 @@ def review(d):
         if RISK.search(text):err(i,'potential misleading or manipulative claim')
         if purpose=='practice':
             spec=c.get('figure_spec')
-            if isinstance(spec,dict) and spec.get('kind') in {'number-line','rmb','ruler','fraction-circle','area-grid','planting','inscribed-angle'} and not spec.get('question'):
+            if isinstance(spec,dict) and spec.get('kind') in {'boxplot-eight','truncated-bar-pair'}:
+                err(i,'computed statistics figure reveals answers; use on explanation or answer pages')
+            if isinstance(spec,dict) and spec.get('kind') in {'number-line','rmb','ruler','fraction-circle','area-grid','planting','inscribed-angle','grouped-bar-chart'} and not spec.get('question'):
                 err(i,'parameterized practice diagram must use question=true to withhold computed answer')
             elif isinstance(spec,dict) and spec.get('kind')!='clock' and not spec.get('question'):
                 warnings.append(f'{i}: verify parameterized practice figure does not reveal the requested answer')
