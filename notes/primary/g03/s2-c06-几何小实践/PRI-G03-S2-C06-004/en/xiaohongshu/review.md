@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G03-S2-C06-004
 
-Area is invariant under changing measurement unit. For the cm²/dm²/m² sequence, adjacent conversion multiplies or divides by 100; across two steps multiply or divide by 10000. Preserve both forward and reverse worked practice.
+2 dm² 35 cm² = 200 cm² + 35 cm² = 235 cm², since 1 dm²=100 cm².
 
 Edition: en/xiaohongshu
 
-- Content SHA-256: f643ba558c5ad003725dd4b601ef60b268fe1465fc46d8e3fe9b83750ebaf8f2
-- HTML SHA-256: 3502fd6a979f92246d1292122fda19d1dd58e5d8d0e5fac513a5a9d9cfd37ea9
-- PNG manifest SHA-256: 1bf716d433a29a62df4aee63a6033ca09e273be5ab64379f0703edbbbf07932b
-- Prior review SHA-256: 696f4cf94a187bda076eb4d9709db9a51eaaec3820869225c58d9ff9062a4997 (historical only; available in Git)
+- Content SHA-256: 4a84d80cd5c09c6ab909b4322721b495f95075746604c5be2fac315eaafb128d
+- HTML SHA-256: 7b0eccb89c9dc6d1f4b7b01e3bc2f032c0b87228b0f728a98d4d5a449eca7b34
+- PNG manifest SHA-256: 2dc4fb063d64cedf7ec3083dfbcf6e95557d4e0f4a78ffa3aae86e3e2956bbd4
+- Prior review SHA-256: 1e70bc9e7989255ee9032af3c831f742b260c511c79da06e0d654c1f62bd239a (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
