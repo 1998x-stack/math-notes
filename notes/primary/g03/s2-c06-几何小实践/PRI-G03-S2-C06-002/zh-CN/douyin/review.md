@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G03-S2-C06-002
 
-Count a congruent 3 by 3 unit-square covering before introducing the multiplication shortcut. Each square represents 1 cm², no gaps or overlaps, diagram not actual size. Preserve unit selection and practice; count four rows of four squares to get 16 cm².
+Assume 8 distinct aligned unit squares placed without overlap inside the 3 cm square; 9 unit squares cover it. An incomplete cover is not its total area.
 
 Edition: zh-CN/douyin
 
-- Content SHA-256: d090b5844d5fc1da609ea95d3137478a8dbbf993a75531cf4e0f0d06dcd5ec43
-- HTML SHA-256: cbf6a7bc23865f807cc78d6639b0d48a92b60d121fd6c2f5341f9700ee1623f8
-- PNG manifest SHA-256: e112fa8e3ff9985ca9791037839818bf21aa95e53c53dc3b0e940bf39d2aa36f
-- Prior review SHA-256: 11c1d5ecc8438bc02f74206c1b2a5524db72d4d49097e1a1d5ecc93d95fb54db (historical only; available in Git)
+- Content SHA-256: 94fbd2c7b3b8bcd2e1b766ea56ccb02c07fa524a64178427bd2bfdfaca1db483
+- HTML SHA-256: 3049f436bf24d9706543f5fc4a8b23a7769024d86c72c18f72a3392bc4d66359
+- PNG manifest SHA-256: 40d294fcb8745bf7b102601473de22ebd13e681572ca7fc3c84e447c6b837e3a
+- Prior review SHA-256: 340ce1b129ae90bdca535563ca2b96d5c3b1bc8ab1c2b0384d2e502b2ec50ff5 (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.

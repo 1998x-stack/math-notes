@@ -1,13 +1,14 @@
-# Editorial recovery: PRI-G01-S2-C06-003
+# Editorial revision: PRI-G01-S2-C06-003
 
-Source: https://github.com/1998x-stack/manim_math/blob/313f1c0b2265640651795ec4ea65b91886c6ffb3/files/grade1.json (row 33). Original teaching examples authored for this recovery.
-
-Addresses historical math review P1 (define triangle before using terminology; no invisible vertex references); congruent right-isosceles pieces joined along hypotenuses yield a square, along matching legs yield the illustrated parallelogram. Visual pages have no competing blocks; tangram task uses identical small triangles. Original editorial examples, no independent Pi review.
+Two congruent right isosceles triangles with aligned legs and coincident right-angle vertices on opposite sides form a larger right isosceles triangle. The reversed endpoint matching can form a parallelogram.
 
 Edition: zh-CN/douyin
-- Content SHA-256: 28a9ed577843d6edad0a7347c5215626ec51d3c1f1e19f54c7698cd30692613c
-- HTML SHA-256: 947d711fcdfbfaebccb2015a5822630f3bd1df9dcc53012f2a0b6ce4e0338f7c
-- PNG manifest SHA-256: 2a1dc08593e767e5e3c3f3986428dcda305bd356f3a0944b99b8f3d7e3a6383e
-- Schema, communication, deterministic export and manifest: PASS.
-- Independent Pi math review: NOT_RUN. Human visual review: NOT_RUN.
-- Both publication reviews remain pending. Local queue and seals were not changed.
+
+- Content SHA-256: 0f5b7554db771a00c015abc5090b3482085f40b032dabe9eab23fbb890ae2913
+- HTML SHA-256: 52577b24dfa06868601a8451e5ef0138b8118a25b5407c93e48139da058fa548
+- PNG manifest SHA-256: a9601f48ac38bc24f98fd82f396399084600bf05f14ac60f87cd343c6f5c9149
+- Prior review SHA-256: 274b49aff7edc3d21e1ee9cc19da31cb53928cbd5c563e62652f8ee1ff45179c (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.

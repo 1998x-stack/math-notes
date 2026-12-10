@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G02-S1-C05-001
 
-Historical math-review P1: distinguish a person's left/right from a north-up map's left/right. Explicitly condition the map rule on north being up; do not generalize to rotated maps.
+Facing south, body-left is east. A north-reference map rotated to east-up has south on the right. Map orientation differs from body orientation.
 
 Edition: zh-CN/wechat
 
-- Content SHA-256: 1c349781781b8b8a47d13f0eac740a87a923aaf739972ed1f8f26570bbe1a3a6
-- HTML SHA-256: 54a2fca8d489d92e6b93af11f656f296eeae8fd889778231596625897e892aa9
-- PNG manifest SHA-256: 00288549fb1b9504ec69e8e0911b52e86000f33fa9d30cc38efc71c0a4142347
-- Prior review SHA-256: e69ab914fddcbf4aa0b8ad92abd3b2dd4c35f5f4efb27577de457de08fe76c39 (historical only; available in Git)
+- Content SHA-256: e95df0965afd3154317e8c3a04161ffb2fa99b4a401931c96b5668a3623c2e30
+- HTML SHA-256: d3fefafb2f33bac43e96b217fc7670960179e35a964ef17ba6215604f1227c4f
+- PNG manifest SHA-256: 04c7427879d8134b11a1e2bbc20dfeb6933d17c5615d9ac3af6fdd0e41f48c6f
+- Prior review SHA-256: 0461d33473ae7199a92cd0add6f164ef4591c263d3d45619241f325f3b8a224b (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.

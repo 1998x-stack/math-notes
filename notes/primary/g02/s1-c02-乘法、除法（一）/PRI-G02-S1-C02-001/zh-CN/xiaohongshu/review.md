@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G02-S1-C02-001
 
-Historical math-review P1: explicitly introduce ×, its reading, the general factor × factor = product relation, the addend-first convention used here, and why exchanging factors preserves the product. Preserve the same examples and practice.
+2+3+4=9, not 2×3=6. Interpret each factor in this convention; no claim that 9 has no multiplication representation.
 
 Edition: zh-CN/xiaohongshu
 
-- Content SHA-256: 9e3cd5c5c4fb8bb7a29e26b1da027a490664f8b2156199b2bdb2432372735dd0
-- HTML SHA-256: aece83df3297abfd980e83e4edc1dc5f1be28ae34da9fc140ae3a4787416009f
-- PNG manifest SHA-256: 129bd9bbc05c7c8a248f9515e9c02c8db8e5db2ff5f0e2c0b0184eb624e199b3
-- Prior review SHA-256: 2bc2b7445dc1e1c18d415701bde9ac1e7ab794de423ec800b417d856258cf8f0 (historical only; available in Git)
+- Content SHA-256: cf3520b616a253efd7d6975dedac5be2e06a0f141f44390693e3acf2e29077c8
+- HTML SHA-256: fe04f525150d752de3ee727ef5561430661ecb7517532ab5ba14caaa77572e2e
+- PNG manifest SHA-256: 7242598c24214b2632a73e2fdd7f8c54a1aa06557f70c601f4e382e78191b9ad
+- Prior review SHA-256: 90102c45a5983512aefb0fb74b539c7e743dc96e578ef33e7bae041950199c6a (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.

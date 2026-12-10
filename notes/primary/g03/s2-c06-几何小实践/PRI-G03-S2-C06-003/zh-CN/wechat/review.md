@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G03-S2-C06-003
 
-Preserve grid-derived row and column reasoning. The length and width must be positive and measured in the same unit. The answer uses a dimensioned equality, and the final card distinguishes the rectangle and square symbolic formulas.
+For a rectangle 5 cm by 2 cm, perimeter 14 cm and area 10 cm². Distinguish boundary length and covered surface.
 
 Edition: zh-CN/wechat
 
-- Content SHA-256: 74f60ebcbcf02a7b542179d8efeaf7ee43365ae2d3002bceae3aa8ea75446a74
-- HTML SHA-256: 3d6a0ee5623b75eeb950fc4318d5016284ed16d98ab9898d352c68a66873bf83
-- PNG manifest SHA-256: d6dedefb7d4a213ac9781962eda250a7ebecd1c0f4e7ea611433ae31e5315dc0
-- Prior review SHA-256: 4c7c1f65e89ab5602ca7e8dbd681323fc5f65f0084e06e2b8e727b76dacb2ae7 (historical only; available in Git)
+- Content SHA-256: d345f47a925648b402fa35ef3ccbdb96ecb4c095ce1408400719d0c2897b028f
+- HTML SHA-256: be4c02b9e1144097e4d3ab746a3b460932f2143cad2b25381f19778ce57db145
+- PNG manifest SHA-256: 9bf0d4e85c8cb844469d05430f839d98364190f1f2912371e066c10d2402d7b5
+- Prior review SHA-256: 1c44e2eb933fe6987fd9ba72b786cb9044ce51ecb9a41a408470f9c0a4b26eac (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.

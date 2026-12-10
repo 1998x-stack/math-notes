@@ -1,13 +1,14 @@
-# Editorial recovery: PRI-G01-S2-C06-003
+# Editorial revision: PRI-G01-S2-C06-003
 
-Source: https://github.com/1998x-stack/manim_math/blob/313f1c0b2265640651795ec4ea65b91886c6ffb3/files/grade1.json (row 33). Original teaching examples authored for this recovery.
-
-Addresses historical math review P1 (define triangle before using terminology; no invisible vertex references); congruent right-isosceles pieces joined along hypotenuses yield a square, along matching legs yield the illustrated parallelogram. Visual pages have no competing blocks; tangram task uses identical small triangles. Original editorial examples, no independent Pi review.
+Two congruent right isosceles triangles with aligned legs and coincident right-angle vertices on opposite sides form a larger right isosceles triangle. The reversed endpoint matching can form a parallelogram.
 
 Edition: en/wechat
-- Content SHA-256: f8978ad4c113c212c7cf1b8ae7232d62edd1ec0abff404cca6d0cfe71534fcb1
-- HTML SHA-256: 233f5c2259fa0fb8c38570a84a9cb342729c677d27daf5cfac8944e96e60207c
-- PNG manifest SHA-256: be6c9ba0e35d74ad07ad84e1a98c0b4dbc5144303e92a48926145e1620cdc2e7
-- Schema, communication, deterministic export and manifest: PASS.
-- Independent Pi math review: NOT_RUN. Human visual review: NOT_RUN.
-- Both publication reviews remain pending. Local queue and seals were not changed.
+
+- Content SHA-256: 8ce3da618c6b0404163bdd88a7d57ea47e9f8a14147e2ccfb6975ad51b6adc5d
+- HTML SHA-256: 6f291b4b0a9812a871c32e831f5460fd98346d775b51e1a672949a9a8d04fee6
+- PNG manifest SHA-256: ee6d4318a8cca2121478bc879126062d797f9b514fb7b398c7f607fc66d75ed3
+- Prior review SHA-256: 000cec5a25c851d8c42767e7faa2fc85f9ac321f79bfbd0eeb3065865fe11b51 (historical only; available in Git)
+- Schema, bilingual structure, communication and deterministic browser export: PASS.
+- Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
+- Human visual and cross-edition visual review: NOT_RUN.
+- Publication remains reviewing; math and visual pending.
