@@ -22,3 +22,6 @@ Scope: main c15289ca597bc3335d29f73b136ea98e9eaf3e53. Reviewed Chinese canonical
 
 ## Historical audit boundaries
 PR #55 recorded 132 historical candidate IDs: 73 lacking retained bilingual drafts, 41 deterministic failures, 17 deterministic pass but review required, and 1 generation failure without a current draft. Four of the 17 were recovered to reviewing assets by #54; remaining 13 require review. This is not a live BLOCKED queue. The two December 4 snapshot topics are separate recovery drafts in #56. Never change state flags or evidence based only on a historical candidate.
+
+## Post-render CI reconciliation — 2026-12-10
+The branch-only rendering workflow run 48035867181 completed successfully. The final generated head bc9026df376a022e7f5b4137bc17345763c945a3 has two pull-request workflow runs (48036415671 and 48036416189) with conclusion `action_required` and no jobs. Retrying their failed jobs returned HTTP 403; these runs are not successful CI evidence. A maintainer-originated follow-up commit requests fresh PR checks without changing the previously rendered assets. No approval or publication state is promoted.
