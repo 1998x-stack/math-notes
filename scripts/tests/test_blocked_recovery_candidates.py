@@ -66,6 +66,27 @@ class RecoveryCandidateTests(unittest.TestCase):
                              "20角 = 2元；30分 = 3角。" if lang == "zh-CN"
                              else "20 jiao = 2 yuan; 30 fen = 3 jiao.")
 
+    def test_transfer_practice_and_feedback(self):
+        for i, topic in enumerate(IDS):
+            for lang, deck in load(topic).items():
+                with self.subTest(topic=topic, language=lang):
+                    q, answer = deck["cards"][-3:-1]
+                    self.assertEqual(q["purpose"], "practice")
+                    self.assertEqual(answer["purpose"], "answer")
+                    self.assertEqual(q["question_id"], answer["answer_to"])
+                    if i == 0:
+                        self.assertEqual(answer["lead"], "15, 17, 19")
+                        self.assertEqual([b-a for a,b in zip([15,17], [17,19])], [2,2])
+                        self.assertEqual(deck["cards"][8]["caption"],
+                                         "十位1颗，个位8颗。" if lang == "zh-CN" else
+                                         "1 bead in the tens place, 8 in the ones place.")
+                    else:
+                        self.assertEqual(answer["lead"],
+                                         "2元 = 20角；20角 + 3角 = 23角。" if lang == "zh-CN" else
+                                         "2 yuan = 20 jiao; 20 jiao + 3 jiao = 23 jiao.")
+                        self.assertEqual(2*10+3, 23)
+                        self.assertEqual(divmod(23,10), (2,3))
+
     def test_rmb_scope_and_feedback(self):
         bundle = load(IDS[1])
         for lang, deck in bundle.items():
