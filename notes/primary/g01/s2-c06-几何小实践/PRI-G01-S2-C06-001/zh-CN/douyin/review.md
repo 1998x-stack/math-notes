@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G01-S2-C06-001
 
-Additional editorial issue in historical recovery: four equal sides alone do not identify a square, and four sides alone do not identify a rectangle. Use the familiar square corner of a sheet of paper, retain the recognition task and add a short shape comparison.
+A rotated square remains a square. The comparison rhombus has equal sides but no right angles; exact coordinate polygons are used.
 
 Edition: zh-CN/douyin
 
-- Content SHA-256: 3db22fa0d83b62a837a9fb218347ba15f7ee85f00f241012a1f7abe2b951fccb
-- HTML SHA-256: 6ad802027639e04f29210ac635ac581bb95b9d4b7190b14d24fa3922a62f4ea8
-- PNG manifest SHA-256: 6dc1f8b1c95e1afa47d3503afd99cde1730d2bf62ae2fff98ada1e7c7faf7396
-- Prior review SHA-256: c9e6e100a0c3d7005e46b32a6f03a63484e7d2b49a1dd7aac681482d8077c7f9 (historical only; available in Git)
+- Content SHA-256: afac86e7f20c98bc4dcd91efe16f08abe8b3033535410c14242649657b8c104a
+- HTML SHA-256: 148dc5dc4481d51fa2438d5c84e76dc7147f54af61096febce42501dfe03979c
+- PNG manifest SHA-256: 915e44bfd28516f8144270ed582ffec8e7ad299c779e5f25bb46bf1c72386b0d
+- Prior review SHA-256: 92be00fbb803895c6e47d21cd748c50134104a399dff55f04620cbd236c2eff0 (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
