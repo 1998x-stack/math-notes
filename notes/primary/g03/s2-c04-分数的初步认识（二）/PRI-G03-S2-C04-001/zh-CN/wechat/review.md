@@ -1,13 +1,13 @@
 # Editorial revision: PRI-G03-S2-C04-001
 
-Distinguish whole, fraction and actual count. Counterexample: one half of four apples and one quarter of eight apples both equal two apples. Whole-number equal grouping requires a positive denominator and exact divisibility; this does not restrict fractions of continuous quantities. Recap: identify whole, split equally, select parts.
+For 12 indivisible sweets grouped into 4 equal integer groups, 3/4 gives 3 groups of 3=9. Preserve divisibility condition.
 
 Edition: zh-CN/wechat
 
-- Content SHA-256: 12ceeca43a8effe6004112c771d9b7ace8172463471af9278f7475a5d7926ef9
-- HTML SHA-256: 963fd861042e2c7209e0d35e8e7ce8e88115feb825f426afb1855ab640202abb
-- PNG manifest SHA-256: d17d92b4f06ff63f683ff906d11950143799877c862b42a5ce92625a55082a01
-- Prior review SHA-256: 97c0d1dd1056e8c1bab0d137fadd86697bc13e14495680412bde511c489f13a7 (historical only; available in Git)
+- Content SHA-256: 1569a16d9978d507ab75b3e4a8c72e31e15927edd8cf34b5359ce76293e02358
+- HTML SHA-256: 3df12e0d09556d26b3aa6bb2a94d6fe0d99083de74f7d0b4871e7c52668676ef
+- PNG manifest SHA-256: 39cd2e370515029ebc2fc8f35d357f2d8667fc1afaa5ab4e22dcbb0dc0dd1c38
+- Prior review SHA-256: d2dd6cdad0f29ad94337ff993d0eaa6f3efa88897a59bd97f3c957a3004ce149 (historical only; available in Git)
 - Schema, bilingual structure, communication and deterministic browser export: PASS.
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
