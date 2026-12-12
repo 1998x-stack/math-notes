@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-059",
+  "fingerprint": "b4a1ca231b30f309e85dc2d885f2e03f367bbe9d2d0015d8b3644d397ce13939",
+  "call_id": "ff50d28096f9401ba481ec11398729c5",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "1156220c2cfe766f6d20f2aee23bcd05814099145c608a330e812235fe2a5205",
+  "image_sha256": [],
+  "usage": {
+    "input": 51136,
+    "output": 13863,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13141,
+    "totalTokens": 64999
+  },
+  "outcome": "completed",
+  "output_sha256": "16bbd72c1973695faa7d387070612d1e32bc06df90c39aa56d201fa7f070fcf6",
+  "completed_at": "2026-12-12T21:39:11.269401+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English takeaway is not mathematically equivalent to the Chinese: 'A parameter change is not an output change; the fixed term dampens it.' In the worked model, changing p from 12 to 15 changes C from 600 to 675, so the parameter change does cause an output change. The intended claim is that relative/percentage changes differ and the positive fixed term dampens the output's relative change. Replace with: 'A parameter's relative change is not the output's relative change; the fixed term dampens the output's relative change.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English pedagogical wording weakens the Chinese requirement: lead 'Variables, assumptions, constraints and parameter sources matter' vs '缺一不可' (all indispensable), and takeaway 'Audit assumptions before trusting results' vs '先审假设，再算结论' (audit assumptions, then compute conclusions). Restore the stronger requirement and the compute-then-conclude sequence."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover takeaway changes the question from dependency to support: Chinese '结论依赖哪些假设？' asks which assumptions the conclusion depends on; English 'Which assumptions support the result?' asks which assumptions justify it. Use 'Which assumptions does the result depend on?'"
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level relative-change definition omits the source formula's domain condition old value ≠ 0. The specific examples have denominators 600 and 400, so no calculation is invalid, but the lesson should state the condition when introducing relative change: (new−old)/old with old≠0."
+      }
+    ],
+    "evidence": [
+      "Page 3 zh/en: C0=300+12×25=300+300=600; assumptions n nonnegative integer, costs constant, no bulk discount; arithmetic correct.",
+      "Page 4 zh/en: C1=300+15×25=300+375=675; (675−600)/600=75/600=0.125=12.5%; material-cost relative increase=(15−12)/12=0.25=25%; correct.",
+      "Page 5 zh/en: comparison of 25% parameter increase with 12.5% output increase is correct for the positive fixed term; the English takeaway wording is imprecise as noted in issue 1.",
+      "Page 6 zh/en: practice Q1 old C=200+10×20=400; new C=200+12×20=440; parameter relative change=(12−10)/10=20%.",
+      "Page 7 zh/en: answer computes (440−400)/400=40/400=0.1=10%; correct; answer_to matches question_id SUP-SEN-059-Q1 and immediately follows the practice page.",
+      "Page 2 zh/en: concept covers variables/parameters, assumptions, constraints and parameter sources; no mathematical error, but English wording differs as noted in issue 2.",
+      "Source scope: curriculum standard is cited as a general reference, not verbatim; examples are marked illustrative; no false exam provenance is claimed.",
+      "No figures or diagrams are used, so no coordinate, axis, endpoint or diagram-geometry checks were required."
+    ]
+  }
+}
