@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-048",
+  "fingerprint": "5e6093b7d053bb595b73c93a3a7d35503c0297a15f52bd5e4752e28eeb784a85",
+  "call_id": "7701e633a08945faa9603014efee4bed",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "94ba172ab17c7fde0c9493cf9199fd346aee943cd9a743838ad4953282247963",
+  "image_sha256": [],
+  "usage": {
+    "input": 50193,
+    "output": 14360,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13861,
+    "totalTokens": 64553
+  },
+  "outcome": "completed",
+  "output_sha256": "c5d45ed3ca409672e3ad31b5e3f280d528fe830e23e033869815fe11f1158208",
+  "completed_at": "2026-12-12T22:43:53.045487+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English title “Discounts are tenths” is ambiguous and can mislead: in standard English, “discount” usually means the amount off, so “8 tenths” could be read as 80% off (paying 20%), whereas the card means paying 80%. The lead corrects this, but the title should be precise, e.g. “The fraction paid is in tenths” or “8 tenths paid = 80%”."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The English takeaway “Multiply each discount in turn” is not mathematically/pedagogically equivalent to the Chinese. It can suggest multiplying the discount percentages (e.g. 20%×10%), which is wrong. The correct procedure is to multiply by the fractions of the price paid in turn. Change to “Multiply by each fraction paid in turn” or “Multiply by 0.8, then by 0.9”."
+      }
+    ],
+    "evidence": [
+      "Page 2: 8/10 = 0.8 = 80%; with original 100 yuan, 100×0.8=80 yuan. The formula and block are mathematically correct; only the English title is ambiguous.",
+      "Page 3: 100×0.8=80; 80×0.9=72. Total decrease = 100−72=28, so 28%; final price = 72/100=72%. Correct in both languages.",
+      "Pages 4–5: 200×0.8=160; 160×0.9=144. Check: 144/200=0.72=72%. The answer page correctly follows practice q1 and does not leak on the practice page.",
+      "Page 6: The warning against adding successive discount percentages is correct: 20% then 10% gives total decrease 1−0.8×0.9=0.28, i.e. 28%, not 30%.",
+      "Translation check: pages 3, 5, and 6 preserve the same calculations and conditions. Pages 2 and 5 contain the noted English terminology/takeaway defects."
+    ]
+  }
+}
