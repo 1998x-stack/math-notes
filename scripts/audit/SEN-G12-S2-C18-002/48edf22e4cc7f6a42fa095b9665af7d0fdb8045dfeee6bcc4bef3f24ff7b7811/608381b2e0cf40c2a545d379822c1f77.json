@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S2-C18-002",
+  "fingerprint": "48edf22e4cc7f6a42fa095b9665af7d0fdb8045dfeee6bcc4bef3f24ff7b7811",
+  "call_id": "608381b2e0cf40c2a545d379822c1f77",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "c66e25d6e5f9eb8e144bf5e388b3a324113055d7000f44d7fcc65cba068fb060",
+  "image_sha256": [],
+  "repair_round": 1,
+  "usage": {
+    "input": 54398,
+    "output": 12260,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10239,
+    "totalTokens": 66658
+  },
+  "outcome": "completed",
+  "output_sha256": "5d8003348f569da17c3e52d8a0a6f1fcfa8d7271fc141ff2b15d51e0ad8605e7",
+  "completed_at": "2026-12-12T15:48:14.971961+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "抽样技术",
+      "series": "高中数学 · 统计",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "能识别三种抽样方式，并处理分层取整。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "title": "抽样技术：等概率",
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "高中统计 · 抽样方法",
+          "lead": "用同一道抽样任务，分清简单随机、系统与分层。",
+          "cue": "先看条件",
+          "takeaway": "三种抽样都要说明随机性与入样概率。"
+        },
+        {
+          "title": "简单随机抽样",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "从 N 个个体中不放回地取 n 个；每个容量 n 的子集等可能。",
+          "cue": "记条件",
+          "takeaway": "不放回简单随机抽样：入样概率为 n/N。",
+          "blocks": [
+            {
+              "title": "等可能",
+              "text": "随机编号不够；每个容量 n 的子集等可能，因而每个个体入样概率都是 n/N。"
+            }
+          ]
+        },
+        {
+          "title": "系统抽样",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "若 N/n=k 为整数，随机取 r∈{1,…,k}，再每隔 k 个取一个。",
+          "formula": "<math display='block'><mi>r</mi><mo>,</mo><mi>r</mi><mo>+</mo><mi>k</mi><mo>,</mo><mo>…</mo><mo>,</mo><mi>r</mi><mo>+</mo><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo><mi>k</mi></math>",
+          "cue": "找间隔",
+          "takeaway": "系统抽样要保留随机起点与固定间隔。",
+          "blocks": [
+            {
+              "title": "随机起点",
+              "text": "r 在 1 到 k 中等可能，不能固定从 1 开始。"
+            },
+            {
+              "title": "等概率",
+              "text": "起点随机时，入样概率仍为 n/N。"
+            }
+          ]
+        },
+        {
+          "title": "分层抽样",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "按层分配；取整后各层样本量之和要等于 n。",
+          "formula": "<math display='block'><msub><mi>n</mi><mi>h</mi></msub><mo>≈</mo><mfrac><mrow><mi>n</mi><msub><mi>N</mi><mi>h</mi></msub></mrow><mi>N</mi></mfrac></math>",
+          "cue": "先取整",
+          "takeaway": "先分层，再按比例取整，最后核对总数。",
+          "blocks": [
+            {
+              "title": "按比例",
+              "text": "按 N_h 分配，N_h 是第 h 层人数。"
+            },
+            {
+              "title": "取整校验",
+              "text": "调整到各层之和为 n；1.5 不能留作人数。"
+            }
+          ]
+        },
+        {
+          "title": "例题：12 人抽 3 人",
+          "layout": "methods",
+          "purpose": "example",
+          "lead": "12 人编号 1–12；抽 3 人。",
+          "cue": "看约束",
+          "takeaway": "先判方法，再核对等概率与整数约束。",
+          "blocks": [
+            {
+              "title": "简单随机",
+              "text": "每个 3 元子集等可能；P=3/12=1/4。"
+            },
+            {
+              "title": "系统抽样",
+              "text": "k=12/3=4；r=2 得 2,6,10。"
+            },
+            {
+              "title": "分层抽样",
+              "text": "两层各 6 人，n=3；1.5+1.5 调成 2+1 或 1+2。"
+            }
+          ]
+        },
+        {
+          "title": "练习：系统抽样",
+          "layout": "concept",
+          "purpose": "practice",
+          "lead": "总体 20 人，抽 5 人；k=20/5=4。取随机起点 r=3，写出样本编号。",
+          "question_id": "sys-20-5-r3",
+          "cue": "独立试做",
+          "takeaway": "先写间隔，再逐个加 k。",
+          "blocks": [
+            {
+              "title": "要求",
+              "text": "按 r, r+k, … 写出 5 个编号。"
+            }
+          ]
+        },
+        {
+          "title": "答案：3,7,11,15,19",
+          "layout": "summary",
+          "purpose": "answer",
+          "answer_to": "sys-20-5-r3",
+          "lead": "r=3, k=4，连续加 4，共 5 个。",
+          "cue": "核对总和",
+          "takeaway": "系统抽样要保留随机起点；本例起点 3 已给定。",
+          "blocks": [
+            {
+              "title": "样本",
+              "text": "3,7,11,15,19"
+            },
+            {
+              "title": "入样概率",
+              "text": "每个个体被抽到概率为 5/20=1/4。"
+            }
+          ]
+        }
+      ]
+    },
+    "en": {
+      "title": "Sampling techniques",
+      "series": "High School Maths · Statistics",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Identify the three sampling methods and handle integer allocation in stratified sampling.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "title": "Sampling: Equal Chance",
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "High School Statistics · Sampling Methods",
+          "lead": "Use one task to tell simple random, systematic and stratified apart.",
+          "cue": "Check conditions",
+          "takeaway": "Every method must state randomness and inclusion probability."
+        },
+        {
+          "title": "Simple Random Sampling",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "Draw n individuals without replacement from N; every subset of size n is equally likely.",
+          "cue": "Remember conditions",
+          "takeaway": "Without replacement, inclusion probability is n/N.",
+          "blocks": [
+            {
+              "title": "Equal chance",
+              "text": "Random labels alone are not enough; every subset of size n must be equally likely, so each individual has probability n/N."
+            }
+          ]
+        },
+        {
+          "title": "Systematic Sampling",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "If N/n=k is an integer, choose random r∈{1,…,k}, then every k-th unit.",
+          "formula": "<math display='block'><mi>r</mi><mo>,</mo><mi>r</mi><mo>+</mo><mi>k</mi><mo>,</mo><mo>…</mo><mo>,</mo><mi>r</mi><mo>+</mo><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo><mi>k</mi></math>",
+          "cue": "Find interval",
+          "takeaway": "Systematic sampling needs a random start and fixed interval.",
+          "blocks": [
+            {
+              "title": "Random start",
+              "text": "Choose r equally likely from 1 to k; never fixed at 1."
+            },
+            {
+              "title": "Equal chance",
+              "text": "With a random start, inclusion probability is still n/N."
+            }
+          ]
+        },
+        {
+          "title": "Stratified Sampling",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "Allocate by stratum; rounding must keep the total equal to n.",
+          "formula": "<math display='block'><msub><mi>n</mi><mi>h</mi></msub><mo>≈</mo><mfrac><mrow><mi>n</mi><msub><mi>N</mi><mi>h</mi></msub></mrow><mi>N</mi></mfrac></math>",
+          "cue": "Round first",
+          "takeaway": "Split, round proportionally, then check the total.",
+          "blocks": [
+            {
+              "title": "Proportional",
+              "text": "Allocate by N_h, the stratum size."
+            },
+            {
+              "title": "Rounding",
+              "text": "Adjust so sizes sum to n; 1.5 cannot stay a count."
+            }
+          ]
+        },
+        {
+          "title": "Example: 12 choose 3",
+          "layout": "methods",
+          "purpose": "example",
+          "lead": "Number 12 people 1–12; pick 3.",
+          "cue": "Check constraints",
+          "takeaway": "Pick the method, then check equal probability and integer constraints.",
+          "blocks": [
+            {
+              "title": "Simple random",
+              "text": "Every subset of size 3 is equally likely; P=3/12=1/4."
+            },
+            {
+              "title": "Systematic",
+              "text": "k=12/3=4; r=2 gives 2,6,10."
+            },
+            {
+              "title": "Stratified",
+              "text": "Both strata have size 6, n=3; 1.5+1.5 becomes 2+1 or 1+2."
+            }
+          ]
+        },
+        {
+          "title": "Practice: Systematic",
+          "layout": "concept",
+          "purpose": "practice",
+          "lead": "20 people, select 5; k=20/5=4. Take r=3 and list the sample labels.",
+          "question_id": "sys-20-5-r3",
+          "cue": "Independent try",
+          "takeaway": "Write the interval first, then add k repeatedly.",
+          "blocks": [
+            {
+              "title": "Task",
+              "text": "Using r, r+k, …, list 5 labels."
+            }
+          ]
+        },
+        {
+          "title": "Answer: 3,7,11,15,19",
+          "layout": "summary",
+          "purpose": "answer",
+          "answer_to": "sys-20-5-r3",
+          "lead": "r=3, k=4; add 4 repeatedly for 5 values.",
+          "cue": "Check the total",
+          "takeaway": "Keep the random start; here the start 3 is given.",
+          "blocks": [
+            {
+              "title": "Sample",
+              "text": "3,7,11,15,19"
+            },
+            {
+              "title": "Inclusion",
+              "text": "Each individual has inclusion probability 5/20=1/4."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
