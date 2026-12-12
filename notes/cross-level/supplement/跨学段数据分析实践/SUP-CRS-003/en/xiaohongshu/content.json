@@ -1,0 +1,138 @@
+{
+  "title": "Data cleaning and missing values",
+  "series": "Cross-level · Data practice",
+  "theme": "academic",
+  "mode": "student-feed",
+  "goal": "Apply rules to duplicates, missing and implausible values, then compare conclusions.",
+  "platform": "xiaohongshu",
+  "stage": "high-school",
+  "language": "en",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "title": "Clean data with rules",
+      "eyebrow": "Cross-level · Data analysis",
+      "lead": "Handle duplicate, missing and implausible records.",
+      "purpose": "hook",
+      "cue": "Set rules first",
+      "takeaway": "Keep every step traceable."
+    },
+    {
+      "layout": "concept",
+      "title": "Record problems",
+      "lead": "Check duplicates, gaps and implausible values.",
+      "purpose": "explain",
+      "cue": "Check each",
+      "takeaway": "Rules first; results can be recomputed.",
+      "blocks": [
+        {
+          "title": "Duplicate",
+          "text": "Count once."
+        },
+        {
+          "title": "Missing",
+          "text": "State the rule."
+        },
+        {
+          "title": "Implausible",
+          "text": "Out of range or contradictory; verify the source."
+        }
+      ]
+    },
+    {
+      "layout": "concept",
+      "title": "Valid sample size",
+      "lead": "Find invalid records, then compute n.",
+      "formula": "<math display=\"block\"><mi>n</mi><mo>=</mo><mi>N</mi><mo>−</mo><mi>r</mi></math>",
+      "purpose": "explain",
+      "cue": "Subtract first",
+      "takeaway": "Subtract each invalid record once.",
+      "blocks": [
+        {
+          "title": "N raw",
+          "text": "Raw rows."
+        },
+        {
+          "title": "r invalid",
+          "text": "Confirmed; subtract once."
+        }
+      ]
+    },
+    {
+      "layout": "derivation",
+      "title": "Example: cleaning",
+      "lead": "Data: 40, 45, 45, blank, 50, 300, 55, 60; N=8; range 0–180; duplicate, missing and out-of-range: 1 each.",
+      "formula": "<math display=\"block\"><mfrac><mn>595</mn><mn>7</mn></mfrac><mo>=</mo><mn>85</mn><mo>;</mo><mfrac><mn>250</mn><mn>5</mn></mfrac><mo>=</mo><mn>50</mn></math>",
+      "purpose": "example",
+      "cue": "Check step by step",
+      "takeaway": "Non-missing sum 595; raw mean 85; cleaned mean 50.",
+      "blocks": [
+        {
+          "title": "Valid sample",
+          "text": "r=3; n=8−3=5."
+        }
+      ]
+    },
+    {
+      "layout": "concept",
+      "title": "Practice: clean data",
+      "lead": "6 rows: 30, 35, 35 (dup), blank, 40, 200; range 0–120.",
+      "purpose": "practice",
+      "cue": "Try it",
+      "takeaway": "Rules first, then compute.",
+      "question_id": "clean-1",
+      "blocks": [
+        {
+          "title": "Rules",
+          "text": "Keep one duplicate; drop blanks and out-of-range values."
+        },
+        {
+          "title": "Task",
+          "text": "Find n and cleaned mean."
+        }
+      ]
+    },
+    {
+      "layout": "derivation",
+      "title": "Answer: n=3, mean 35",
+      "lead": "Invalid: 1 duplicate, 1 missing, 1 out of range.",
+      "purpose": "answer",
+      "cue": "Check reasons",
+      "takeaway": "After removing 3 rows, 30, 35, 40 mean 35.",
+      "answer_to": "clean-1",
+      "blocks": [
+        {
+          "title": "Invalid",
+          "math": "<math><mi>r</mi><mo>=</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>3</mn></math>"
+        },
+        {
+          "title": "Valid",
+          "math": "<math><mi>n</mi><mo>=</mo><mn>6</mn><mo>−</mo><mn>3</mn><mo>=</mo><mn>3</mn></math>"
+        },
+        {
+          "title": "Mean",
+          "math": "<math><mfrac><mrow><mn>30</mn><mo>+</mo><mn>35</mn><mo>+</mo><mn>40</mn></mrow><mn>3</mn></mfrac><mo>=</mo><mn>35</mn></math>"
+        }
+      ]
+    },
+    {
+      "layout": "summary",
+      "title": "Cleaning checklist",
+      "lead": "Keep raw data, rules and results.",
+      "purpose": "recap",
+      "cue": "Traceable",
+      "takeaway": "Keep deletion log; explain what changed.",
+      "blocks": [
+        {
+          "title": "First",
+          "text": "Set rules for duplicates, missing values and implausible values."
+        },
+        {
+          "title": "Then",
+          "text": "Compute n; compare results."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "title": "数据清理与缺失值处理",
+  "series": "跨学段 · 数据分析实践",
+  "theme": "academic",
+  "mode": "student-feed",
+  "goal": "按规则处理重复、缺失和不合理值，并比较清理前后的结论。",
+  "platform": "wechat",
+  "stage": "high-school",
+  "language": "zh-CN",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "title": "数据清理先定规则",
+      "eyebrow": "跨学段 · 数据分析",
+      "lead": "处理重复、缺失和不合理记录。",
+      "purpose": "hook",
+      "cue": "先定规则",
+      "takeaway": "每步留痕，结果可复核。"
+    },
+    {
+      "layout": "concept",
+      "title": "问题记录",
+      "lead": "先查重复、缺失和不合理记录。",
+      "purpose": "explain",
+      "cue": "逐项核对",
+      "takeaway": "规则先写清，结果才可复算。",
+      "blocks": [
+        {
+          "title": "重复",
+          "text": "同一对象只计一次。"
+        },
+        {
+          "title": "缺失",
+          "text": "关键字段为空，规则要写明。"
+        },
+        {
+          "title": "不合理",
+          "text": "超范围或矛盾，先核对来源。"
+        }
+      ]
+    },
+    {
+      "layout": "concept",
+      "title": "有效样本数",
+      "lead": "先确定无效记录，再算有效样本数。",
+      "formula": "<math display=\"block\"><mi>n</mi><mo>=</mo><mi>N</mi><mo>−</mo><mi>r</mi></math>",
+      "purpose": "explain",
+      "cue": "先减后算",
+      "takeaway": "无效记录不得重复扣减。",
+      "blocks": [
+        {
+          "title": "N 原记录",
+          "text": "原始表条数。"
+        },
+        {
+          "title": "r 无效记录",
+          "text": "按规则确认，不重复扣减。"
+        }
+      ]
+    },
+    {
+      "layout": "derivation",
+      "title": "例题：清理前后",
+      "lead": "数据：40、45、45、空、50、300、55、60；N=8；范围 0–180；重复、缺失、越界各 1 条。",
+      "formula": "<math display=\"block\"><mfrac><mn>595</mn><mn>7</mn></mfrac><mo>=</mo><mn>85</mn><mo>;</mo><mfrac><mn>250</mn><mn>5</mn></mfrac><mo>=</mo><mn>50</mn></math>",
+      "purpose": "example",
+      "cue": "逐步核对",
+      "takeaway": "非缺失和 595，原始均值 85；清理后均值 50。",
+      "blocks": [
+        {
+          "title": "有效样本",
+          "text": "r=3，n=8−3=5。"
+        }
+      ]
+    },
+    {
+      "layout": "concept",
+      "title": "练习：自己清一次",
+      "lead": "6 条：30、35、35（重复）、空、40、200；范围 0–120。",
+      "purpose": "practice",
+      "cue": "独立完成",
+      "takeaway": "先写规则，再计算。",
+      "question_id": "clean-1",
+      "blocks": [
+        {
+          "title": "规则",
+          "text": "重复留一；剔除空值和超范围值。"
+        },
+        {
+          "title": "要求",
+          "text": "求 n 与清理后均值。"
+        }
+      ]
+    },
+    {
+      "layout": "derivation",
+      "title": "答案：n=3，均值 35",
+      "lead": "无效：重复 1 条、缺失 1 条、超范围 1 条。",
+      "purpose": "answer",
+      "cue": "核对理由",
+      "takeaway": "删除 3 条后，30、35、40 的均值为 35。",
+      "answer_to": "clean-1",
+      "blocks": [
+        {
+          "title": "无效",
+          "math": "<math><mi>r</mi><mo>=</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>3</mn></math>"
+        },
+        {
+          "title": "有效",
+          "math": "<math><mi>n</mi><mo>=</mo><mn>6</mn><mo>−</mo><mn>3</mn><mo>=</mo><mn>3</mn></math>"
+        },
+        {
+          "title": "均值",
+          "math": "<math><mfrac><mrow><mn>30</mn><mo>+</mo><mn>35</mn><mo>+</mo><mn>40</mn></mrow><mn>3</mn></mfrac><mo>=</mo><mn>35</mn></math>"
+        }
+      ]
+    },
+    {
+      "layout": "summary",
+      "title": "清理记录清单",
+      "lead": "保留原始数据、规则和结果。",
+      "purpose": "recap",
+      "cue": "可追溯",
+      "takeaway": "保留删除清单，说明清理改变了什么。",
+      "blocks": [
+        {
+          "title": "先",
+          "text": "定重复、缺失、不合理规则。"
+        },
+        {
+          "title": "再",
+          "text": "算 n，比较前后结论。"
+        }
+      ]
+    }
+  ]
+}
