@@ -1,0 +1,406 @@
+{
+  "title": "Pascal's fractal",
+  "series": "High-school extension · Fun maths",
+  "theme": "academic",
+  "mode": "student-feed",
+  "goal": "Use parity recursion to explain why Pascal's triangle produces a fractal pattern.",
+  "platform": "wechat",
+  "stage": "high-school",
+  "language": "en",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "title": "Pascal's fractal",
+      "purpose": "hook",
+      "eyebrow": "High-school extension · Binomial coefficients",
+      "lead": "Keep only parity, and the triangle grows a fractal.",
+      "cue": "Check parity",
+      "takeaway": "Parity recursion drives the pattern."
+    },
+    {
+      "layout": "concept",
+      "title": "Parity recursion",
+      "purpose": "explain",
+      "lead": "Replace each coefficient by 0 or 1: keep parity.",
+      "formula": "<math display=\"block\"><mrow><msub><mi>a</mi><mrow><mi>n</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>≡</mo><mrow><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>k</mi><mo>)</mo></mrow><mo>(</mo><mo>mod</mo><mn>2</mn><mo>)</mo></mrow></math>",
+      "blocks": [
+        {
+          "title": "Local rule",
+          "text": "For n≥1, each position is the parity of the sum of the two entries above; outside terms count as 0."
+        },
+        {
+          "title": "Base and range",
+          "text": "Start a_{0,0}=1 (C(0,0)=1); range 0≤k≤n."
+        }
+      ],
+      "cue": "Use remainders",
+      "takeaway": "Same 0 or same 1 gives 0; different gives 1."
+    },
+    {
+      "layout": "visual",
+      "title": "First 8 rows",
+      "purpose": "explain",
+      "lead": "Accent dots are odd; pale dots are even.",
+      "figure_scene": {
+        "bounds": [
+          -4,
+          4,
+          -0.5,
+          7.5
+        ],
+        "axes": false,
+        "objects": [
+          {
+            "kind": "scatter",
+            "id": "E",
+            "points": [
+              [
+                0,
+                7
+              ],
+              [
+                -0.5,
+                6
+              ],
+              [
+                0.5,
+                6
+              ],
+              [
+                -1,
+                5
+              ],
+              [
+                0,
+                5
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                -1.5,
+                4
+              ],
+              [
+                -0.5,
+                4
+              ],
+              [
+                0.5,
+                4
+              ],
+              [
+                1.5,
+                4
+              ],
+              [
+                -2,
+                3
+              ],
+              [
+                -1,
+                3
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                -2.5,
+                2
+              ],
+              [
+                -1.5,
+                2
+              ],
+              [
+                -0.5,
+                2
+              ],
+              [
+                0.5,
+                2
+              ],
+              [
+                1.5,
+                2
+              ],
+              [
+                2.5,
+                2
+              ],
+              [
+                -3,
+                1
+              ],
+              [
+                -2,
+                1
+              ],
+              [
+                -1,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                -3.5,
+                0
+              ],
+              [
+                -2.5,
+                0
+              ],
+              [
+                -1.5,
+                0
+              ],
+              [
+                -0.5,
+                0
+              ],
+              [
+                0.5,
+                0
+              ],
+              [
+                1.5,
+                0
+              ],
+              [
+                2.5,
+                0
+              ],
+              [
+                3.5,
+                0
+              ]
+            ],
+            "style": "guide"
+          },
+          {
+            "kind": "scatter",
+            "id": "O",
+            "points": [
+              [
+                0,
+                7
+              ],
+              [
+                -0.5,
+                6
+              ],
+              [
+                0.5,
+                6
+              ],
+              [
+                -1,
+                5
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                -1.5,
+                4
+              ],
+              [
+                -0.5,
+                4
+              ],
+              [
+                0.5,
+                4
+              ],
+              [
+                1.5,
+                4
+              ],
+              [
+                -2,
+                3
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                -2.5,
+                2
+              ],
+              [
+                -1.5,
+                2
+              ],
+              [
+                1.5,
+                2
+              ],
+              [
+                2.5,
+                2
+              ],
+              [
+                -3,
+                1
+              ],
+              [
+                -1,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                -3.5,
+                0
+              ],
+              [
+                -2.5,
+                0
+              ],
+              [
+                -1.5,
+                0
+              ],
+              [
+                -0.5,
+                0
+              ],
+              [
+                0.5,
+                0
+              ],
+              [
+                1.5,
+                0
+              ],
+              [
+                2.5,
+                0
+              ],
+              [
+                3.5,
+                0
+              ]
+            ],
+            "style": "accent"
+          }
+        ]
+      },
+      "caption": "Rows 0–7; left to right.",
+      "blocks": [
+        {
+          "title": "Read the dots",
+          "text": "Odd dots form triangular gaps."
+        }
+      ],
+      "cue": "See the shape",
+      "takeaway": "Gaps reveal the pattern."
+    },
+    {
+      "layout": "derivation",
+      "title": "A parity check",
+      "purpose": "example",
+      "blocks": [
+        {
+          "title": "Split by recursion",
+          "math": "<math display=\"block\"><mrow><mi>C</mi><mo>(</mo><mn>6</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>=</mo><mi>C</mi><mo>(</mo><mn>5</mn><mo>,</mo><mn>1</mn><mo>)</mo><mo>+</mo><mi>C</mi><mo>(</mo><mn>5</mn><mo>,</mo><mn>2</mn><mo>)</mo></mrow></math>"
+        },
+        {
+          "title": "Substitute",
+          "math": "<math display=\"block\"><mrow><mi>C</mi><mo>(</mo><mn>6</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>5</mn><mo>+</mo><mn>10</mn><mo>=</mo><mn>15</mn></mrow></math>"
+        },
+        {
+          "title": "Remainder",
+          "text": "15 mod 2 leaves 1, so C(6,2) is odd."
+        }
+      ],
+      "cue": "Split first",
+      "takeaway": "Even + odd = odd."
+    },
+    {
+      "layout": "concept",
+      "title": "Binary test",
+      "purpose": "explain",
+      "lead": "Look at the binary forms of n and k.",
+      "blocks": [
+        {
+          "title": "Test",
+          "text": "For integers 0≤k≤n, C(n,k) is odd exactly when every binary bit equal to 1 in k also appears in the binary form of n."
+        },
+        {
+          "title": "Example",
+          "text": "n=6=110₂: C(6,2) is odd, C(6,3) is even."
+        }
+      ],
+      "cue": "Use binary",
+      "takeaway": "Subset rule creates self-similarity."
+    },
+    {
+      "layout": "concept",
+      "title": "Your turn",
+      "purpose": "practice",
+      "lead": "Write binary forms, then compare bits equal to 1.",
+      "blocks": [
+        {
+          "title": "Problem",
+          "text": "Decide the parity of C(7,2) and C(7,3), and explain why."
+        }
+      ],
+      "cue": "Work independently",
+      "takeaway": "First write 7=111₂, then compare bits equal to 1.",
+      "question_id": "pascal-parity-1"
+    },
+    {
+      "layout": "summary",
+      "title": "Answer and recap",
+      "purpose": "answer",
+      "lead": "7=111₂; both k values have bits equal to 1 inside 7.",
+      "blocks": [
+        {
+          "title": "Answer",
+          "text": "C(7,2)=21 and C(7,3)=35; both are odd."
+        },
+        {
+          "title": "Recap",
+          "text": "Keep only parity: the recursion is self-similar, like the Sierpinski triangle."
+        }
+      ],
+      "cue": "Check the condition",
+      "takeaway": "The test and the values agree.",
+      "answer_to": "pascal-parity-1"
+    }
+  ]
+}
