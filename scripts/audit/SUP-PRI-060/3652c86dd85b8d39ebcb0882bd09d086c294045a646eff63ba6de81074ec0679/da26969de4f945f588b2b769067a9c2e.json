@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-060",
+  "fingerprint": "3652c86dd85b8d39ebcb0882bd09d086c294045a646eff63ba6de81074ec0679",
+  "call_id": "da26969de4f945f588b2b769067a9c2e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "1d703026fabb16678252aed5ba835bb4d5b995502ebc05beb0fc95d6b94376c5",
+  "image_sha256": [],
+  "usage": {
+    "input": 50156,
+    "output": 9222,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 8536,
+    "totalTokens": 59378
+  },
+  "outcome": "completed",
+  "output_sha256": "00fe87e81888dcd86c1d4504e9555c9be99a773689588b386c3648deef9a3e96",
+  "completed_at": "2026-12-12T23:05:48.136172+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The definitions of L and U are not precise in either language: zh says 'L是整格面积，U是覆盖格面积' and en says 'L full; U covering'. Since L ≤ S ≤ U compares areas, L and U must be the total areas of all full/covering cells, not one-cell areas or cell counts. Define L=(full-cell count)×(cell area), U=(covering-cell count)×(cell area)."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The worked example states 'full 8; covering 14' with no grid or shape. The arithmetic 8≤S≤14 is correct for unit cells, but the specific counts cannot be verified and learners cannot see which cells are full or covering. Add an exact grid figure with the shape and cell classification, or label the counts as an assumed scenario and revise the goal."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The practice gives both counts (6 full, 11 covering) and asks only for the interval, so it tests substitution into the bound rather than the declared primary skill of counting full and covering cells. Provide a grid/shape with unmarked cells and ask learners to count before writing the interval."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English takeaway 'boundary cells are not all half' is not equivalent to zh '边界格不能都算半格'. The zh is a rule: do not count every boundary cell as half a cell. The en reads as a claim about the cells' actual areas. Correct to 'Do not count every boundary cell as half a cell.'"
+      }
+    ],
+    "evidence": [
+      "Page 4: with cell area 1 cm², L=8×1=8 cm² and U=14×1=14 cm², so the stated 8≤S≤14 is arithmetically correct; however no grid or shape is supplied to verify the counts 8 and 14.",
+      "Page 5/6: with cell area 1 cm², L=6×1=6 cm² and U=11×1=11 cm², so the answer 6≤S≤11 matches the given counts; no arithmetic error.",
+      "Page 2/3: if full cells lie inside the shape and covering cells contain the shape, then total full-cell area ≤ S ≤ total covering-cell area, so the inequality direction is valid. The quantities must be areas, not raw counts.",
+      "Page 3 en: 'L full; U covering' omits that L and U are areas; the block text 'Full-cell area' and 'Covering-cell area' only partially repairs the lead definition.",
+      "Page 6 en: 'boundary cells are not all half' does not preserve the instructional force of '不能都算半格' (do not count all boundary cells as half a cell).",
+      "Source scope: the deck labels itself as a primary supplement and does not claim a specific grade or official curriculum verification; this is consistent with the topic's grade-null editorial source."
+    ]
+  }
+}
