@@ -1,0 +1,160 @@
+{
+  "title": "Applications of permutations and combinations",
+  "series": "High-school mathematics · Counting",
+  "theme": "academic",
+  "mode": "student-feed",
+  "platform": "wechat",
+  "stage": "high-school",
+  "language": "en",
+  "content_type": "notes",
+  "goal": "Decide between permutations and combinations, and use bundling or gaps to complete a counting problem.",
+  "cards": [
+    {
+      "title": "Counting: order first",
+      "layout": "cover",
+      "purpose": "hook",
+      "eyebrow": "High school · Counting",
+      "lead": "Check order; then bundle or insert.",
+      "blocks": [
+        {
+          "title": "Check",
+          "text": "Does swapping create a new result?"
+        }
+      ],
+      "cue": "Check order",
+      "takeaway": "Check order first."
+    },
+    {
+      "title": "Order matters: permutations",
+      "layout": "concept",
+      "purpose": "explain",
+      "lead": "After choosing, order the items; a different position gives a different result.",
+      "formula": "<math><msubsup><mi>A</mi><mi>n</mi><mi>k</mi></msubsup><mo>=</mo><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mo>(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>)</mo><mo>!</mo></mrow></mfrac></math>",
+      "blocks": [
+        {
+          "title": "Typical cases",
+          "text": "Queues, seats or rank orders."
+        },
+        {
+          "title": "Count",
+          "text": "Choose k of n distinct items and arrange them in order."
+        }
+      ],
+      "cue": "Check order",
+      "takeaway": "Order matters, so use permutations."
+    },
+    {
+      "title": "No order: combinations",
+      "layout": "concept",
+      "purpose": "explain",
+      "lead": "Choose without ordering; reordering the same set gives no new selection.",
+      "formula": "<math><msubsup><mi>C</mi><mi>n</mi><mi>k</mi></msubsup><mo>=</mo><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mi>k</mi><mo>!</mo><mo>(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>)</mo><mo>!</mo></mrow></mfrac></math>",
+      "blocks": [
+        {
+          "title": "Typical cases",
+          "text": "Pick a team."
+        },
+        {
+          "title": "Key difference",
+          "text": "Reordering gives the same choice."
+        }
+      ],
+      "cue": "Check again",
+      "takeaway": "No order means combinations, with no internal ordering."
+    },
+    {
+      "title": "Adjacent or not",
+      "layout": "methods",
+      "purpose": "explain",
+      "lead": "Check restrictions: bundle adjacent or use distinct gaps.",
+      "blocks": [
+        {
+          "title": "Adjacent: bundle",
+          "text": "Treat adjacent items as one block; arrange it with the rest, then order inside."
+        },
+        {
+          "title": "Non-adjacent: gaps",
+          "text": "Arrange other items; insert restricted items into distinct gaps, one per gap, ends included."
+        }
+      ],
+      "cue": "Check restrictions",
+      "takeaway": "Bundle adjacent; use distinct gaps otherwise."
+    },
+    {
+      "title": "Worked: girls adjacent",
+      "layout": "derivation",
+      "purpose": "example",
+      "lead": "3 boys and 2 girls stand in a row; the 2 girls must be adjacent. How many arrangements?",
+      "formula": "<math><mn>4</mn><mo>!</mo><mo>×</mo><mn>2</mn><mo>!</mo><mo>=</mo><mn>48</mn></math>",
+      "blocks": [
+        {
+          "title": "Bundle",
+          "text": "Bundle 2 girls; with 3 boys, 4 units."
+        },
+        {
+          "title": "Inside",
+          "text": "Inside, swap the 2 girls; multiply by 2!."
+        }
+      ],
+      "cue": "Bundle first",
+      "takeaway": "Block first, then order inside; do not double count."
+    },
+    {
+      "title": "Try: pairwise non-adjacent",
+      "layout": "concept",
+      "purpose": "practice",
+      "lead": "3 boys and 3 girls stand in a row; the 3 girls are pairwise non-adjacent.",
+      "blocks": [
+        {
+          "title": "Arrange first",
+          "text": "First arrange the 3 boys, who have no position restriction."
+        },
+        {
+          "title": "Insert next",
+          "text": "The boys form gaps, including the ends; insert the 3 girls into distinct gaps."
+        }
+      ],
+      "cue": "Try it",
+      "takeaway": "Arrange ordinary items first, then insert restricted items.",
+      "question_id": "q-girls-not-adjacent"
+    },
+    {
+      "title": "Answer: 144 ways",
+      "layout": "derivation",
+      "purpose": "answer",
+      "lead": "Arrange the 3 boys first, then insert the 3 girls into distinct gaps.",
+      "formula": "<math><mn>3</mn><mo>!</mo><mo>×</mo><msubsup><mi>C</mi><mn>4</mn><mn>3</mn></msubsup><mo>×</mo><mn>3</mn><mo>!</mo><mo>=</mo><mn>144</mn></math>",
+      "blocks": [
+        {
+          "title": "Gaps",
+          "text": "After the 3 boys are arranged, there are 4 gaps, including the ends."
+        },
+        {
+          "title": "Common error",
+          "text": "Forgetting the girls' internal order misses a factor of 3!."
+        }
+      ],
+      "cue": "Check the logic",
+      "takeaway": "Use gaps for non-adjacent items; gap count = arranged items + 1.",
+      "answer_to": "q-girls-not-adjacent"
+    },
+    {
+      "title": "Three checks",
+      "layout": "summary",
+      "purpose": "recap",
+      "lead": "Pause before counting.",
+      "blocks": [
+        {
+          "title": "Order and restrictions",
+          "text": "Check order first, then restrictions; bundle adjacent items and insert non-adjacent ones into distinct gaps."
+        },
+        {
+          "title": "Check for repeats",
+          "text": "After counting, check for a missing internal order or a double-counted result."
+        }
+      ],
+      "cue": "Final check",
+      "takeaway": "Check order, then restrictions, then omissions and repetitions."
+    }
+  ]
+}
