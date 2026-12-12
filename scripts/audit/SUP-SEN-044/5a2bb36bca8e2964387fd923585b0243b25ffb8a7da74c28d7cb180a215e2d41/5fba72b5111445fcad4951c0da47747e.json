@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-044",
+  "fingerprint": "5a2bb36bca8e2964387fd923585b0243b25ffb8a7da74c28d7cb180a215e2d41",
+  "call_id": "5fba72b5111445fcad4951c0da47747e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "839ad583625e72027789bd24df573507d54a7bfbae10186ec23392898bc39f7b",
+  "image_sha256": [],
+  "usage": {
+    "input": 51008,
+    "output": 22849,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 22296,
+    "totalTokens": 73857
+  },
+  "outcome": "completed",
+  "output_sha256": "8cc7241e6f077b417646a78ad8555e4ca5ad2b357c0526b0a38808f41434be74",
+  "completed_at": "2026-12-12T21:11:08.994765+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level goal uses '零因子风险' / 'zero-divisor risks'. 'Zero divisor' is a distinct ring-theory term, not the same as a divisor equal to zero. Use '除数为零的风险' / 'division-by-zero risks', consistent with the title '除零风险' / 'Zero-denominator risks'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "In both languages the zero-divisor definition is imprecise: '若 sin x=0 或 cos x=0，除法没有定义' / 'sin x=0 or cos x=0 makes division undefined' is false unless the zero factor is the divisor. For example, at x=0, sin x=0 but tan 0=0 is defined. Revise to 'if the divisor sin x or cos x is zero, that division is undefined' and test the two zero cases separately in the original equation."
+      }
+    ],
+    "evidence": [
+      "Page 3: sin x(cos x−1)=0 on [0,2π); sin x=0 gives x=0,π and cos x=1 gives x=0, so the union is {0,π}; correct in both languages.",
+      "Pages 4–5: cos x(sin x−1)=0 on [0,2π); cos x=0 gives x=π/2,3π/2 and sin x=1 gives x=π/2, so the union is {π/2,3π/2}; direct division by cos x would lose 3π/2 from the naive set. Correct in both languages.",
+      "Page 2: tan x=sin x/cos x requires cos x≠0; the domain statement is correct, but the preceding zero-divisor sentence does not specify that the zero factor must be the divisor.",
+      "Page 6: summary correctly states that tan x requires cos x≠0 and candidates should be checked against the original equation.",
+      "Translation check: both decks use identical equations, intervals, and solution sets; no mathematical divergence was found sentence by sentence.",
+      "Source check: the deck makes no exam-board or official-curriculum claim; the packet identifies the topic as an editorial syllabus supplement, so no false provenance was found.",
+      "Figures: no figures are used, so no diagram geometry or label-leak checks apply; the equations and interval endpoints are the only mathematical representations."
+    ]
+  }
+}
