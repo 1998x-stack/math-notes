@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-M1-C02-04",
+  "fingerprint": "0cf61153f67fc5c33bc1a523d054d8810c182613e36d7b9a84d6c69883a53319",
+  "call_id": "d8f1fc24ac0c4001bd555c17c476a05b",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "ef9b7d01f074317d7d26eb8c16ed584995b20246003b2b8ba27b3abca71d15e8",
+  "image_sha256": [],
+  "usage": {
+    "input": 52074,
+    "output": 17545,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17066,
+    "totalTokens": 69619
+  },
+  "outcome": "completed",
+  "output_sha256": "7d76e5593629a5988edc296f8bb828ec60171e22bddb8e21a4c1b1a40ca31274",
+  "completed_at": "2026-12-12T16:57:00.717412+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover reduces the Chinese '位移 s、速度 v 和加速度 a' to 's, v and a', and the English deck never explicitly names displacement, velocity and acceleration. This is not pedagogically equivalent. Translate the quantities explicitly on the cover and on page 2."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both decks state only that s(t) is differentiable, but the displayed a=d²s/dt² requires s to be twice differentiable (or v differentiable). Change the lead in both languages to 'Let s(t) be twice differentiable' or add 'where the second derivative exists'."
+      }
+    ],
+    "evidence": [
+      "p1 zh names 位移 s、速度 v、加速度 a; en says only 'Link s, v and a with calculus' and never spells out the three quantities.",
+      "p2 both decks write v=ds/dt and a=dv/dt=d²s/dt²; this needs s twice differentiable, while the lead says only differentiable.",
+      "p3 s(t)=∫v(t)dt+C and the constant/initial-value discussion are mathematically valid; each integration introduces one constant.",
+      "p4 check: d/dt(3t²−12t+9)=6t−12, so v(0)=9 fixes C=9 correctly.",
+      "p5 check: d/dt(t³−6t²+9t)=3t²−12t+9, so s(0)=0 fixes D=0 correctly.",
+      "p6 independent solution: v=3t²+1, s=t³+t; s(2)=10, s(1)=2, so Δs=8 m.",
+      "p7 answer matches p6; v(0)=1 gives C=1, s(0)=0 gives D=0; interval displacement is s(2)−s(1)=8 m, not v(2)−v(1).",
+      "p8 summary correctly states s→v→a by differentiation and a→v→s by integration with constants fixed by initial values."
+    ]
+  }
+}
