@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P2-C03-01",
+  "fingerprint": "df8ccdb0594f8aa0ce3b95b22eadcdf9e000f45c4d7ee9767607c58461aad3c1",
+  "call_id": "ea79928dc0654fda92d1eb8e29aec472",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "432d3e74cd72c10574f3997eb09bbdcdd996b014785b4ef396b306a0a41757eb",
+  "image_sha256": [],
+  "usage": {
+    "input": 51233,
+    "output": 16190,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15674,
+    "totalTokens": 67423
+  },
+  "outcome": "completed",
+  "output_sha256": "c8115fe3437f4dc44b8cfc043969bf005e6aafc15a7c4f0ad23c797eb1bf148e",
+  "completed_at": "2026-12-12T17:43:28.890525+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The canonical topic title includes “及图像” and the cited 9709 §2.3 scope includes graphs of sec/cosec/cot, but the deck has no graph card and the cover/title drops the graph scope. Add at least one verified graph card showing asymptotes/undefined points and shape/range for sec, cosec and cot, or explicitly narrow the scope with source justification in both languages."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The goal says learners should state undefined points, but the summary only gives zero conditions (“cos x=0”, “sin x=0”) rather than the actual point sets. Add the general domains: for sec, x≠π/2+kπ; for cosec and cot, x≠kπ, k∈ℤ, in both languages, while retaining the zero-denominator explanation."
+      }
+    ],
+    "evidence": [
+      "Page 3: cos 30°=√3/2, so sec 30°=1/(√3/2)=2/√3, correct in both languages.",
+      "Page 4: sin 30°=1/2, so cosec 30°=2; cot 30°=(√3/2)/(1/2)=√3, correct in both languages.",
+      "Page 6: sin π/4=cos π/4=√2/2, so sec(π/4)=cosec(π/4)=√2 and cot(π/4)=1; this correctly answers practice question pi4-values in both languages.",
+      "Page 7: sec/cosec periods 2π and ranges |y|≥1 are correct; cot period π and range ℝ are correct; the zero-denominator exclusions are mathematically correct but not expressed as explicit general domains.",
+      "Cards 1–7 in zh-CN and en match in mathematical values, conditions, purpose, question_id/answer_to, and figure_spec unit-circle degrees=30; no translation-induced mathematical or pedagogical change was found.",
+      "Source-scope check: topic title “正割余割余切及图像” and the cited syllabus scope include graphs, but the deck contains no sec/cosec/cot graph card."
+    ]
+  }
+}
