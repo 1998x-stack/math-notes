@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P1-C07-05",
+  "fingerprint": "868a0b9eaefe74881cc715f6c345bb8ab965bf216286a69a0569c39ab8e17ca8",
+  "call_id": "0974cbf9453644b591897f3ca6c2ddd7",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "c3c8ac4a8d4e2d807c1c699988bb9d66b2ccfd9246b263640177fe9823d97896",
+  "image_sha256": [],
+  "repair_round": 7,
+  "usage": {
+    "input": 56418,
+    "output": 5803,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 2787,
+    "totalTokens": 62221
+  },
+  "outcome": "completed",
+  "output_sha256": "d6174ff34d8a6cbca76b68a8a1e20f93c9f20213de250eedbd00aa53250114b0",
+  "completed_at": "2026-12-12T16:35:05.819182+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "变化率应用",
+      "series": "A-Level P1 · 导数应用",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "对几何关系关于 t 求导，由已知变化率求另一变化率并解释符号。",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "source": "Cambridge International 9709 syllabus 2026–2027 §1.7 (editorial supplement)",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "变化率应用",
+          "eyebrow": "A-Level P1 · 微积分",
+          "lead": "dr/dt 如何影响 dA/dt？",
+          "purpose": "hook",
+          "cue": "先看关系",
+          "takeaway": "先写关系式，再对 t 求导。"
+        },
+        {
+          "layout": "concept",
+          "title": "先写变量关系",
+          "lead": "设圆半径为 r，面积为 A；r 与 A 都随时间 t 变化。",
+          "formula": "<math display=\"block\"><mi>A</mi><mo>=</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></math>",
+          "blocks": [
+            {
+              "title": "变量",
+              "text": "r 与 A 都是 t 的函数。",
+              "tone": "neutral"
+            },
+            {
+              "title": "关键",
+              "text": "先固定 A 与 r 的关系，再对 t 求导。",
+              "tone": "accent"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "关系式",
+          "takeaway": "几何关系先写清，才可对时间求导。"
+        },
+        {
+          "layout": "derivation",
+          "title": "链式求导",
+          "lead": "r 是 t 的函数，所以对 r² 求导要乘 dr/dt。",
+          "formula": "<math display=\"block\"><mfrac><mrow><mi>d</mi><mi>A</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>(</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mo>)</mo><mo>=</mo><mn>2</mn><mi>π</mi><mi>r</mi><mfrac><mrow><mi>d</mi><mi>r</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></math>",
+          "blocks": [
+            {
+              "title": "条件",
+              "text": "r>0，且 r 对 t 可导。",
+              "tone": "neutral"
+            },
+            {
+              "title": "含义",
+              "text": "2πr 是周长。",
+              "tone": "accent"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "链式法则",
+          "takeaway": "dA/dt=2πr·dr/dt，dr/dt 不能漏。"
+        },
+        {
+          "layout": "concept",
+          "title": "例：半径扩张",
+          "lead": "半径以 0.5 cm/s 增加；当 r=4 cm 时，求 dA/dt。",
+          "formula": "<math display=\"block\"><mfrac><mrow><mi>d</mi><mi>A</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>π</mi><mi>r</mi><mfrac><mrow><mi>d</mi><mi>r</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>π</mi><mo>·</mo><mn>4</mn><mo>·</mo><mn>0.5</mn><mo>=</mo><mn>4</mn><mi>π</mi></math>",
+          "blocks": [
+            {
+              "title": "代入",
+              "text": "dr/dt=0.5 cm/s，r=4 cm。",
+              "tone": "neutral"
+            },
+            {
+              "title": "解释",
+              "text": "dA/dt=4π cm²/s，面积为正增长。",
+              "tone": "accent"
+            }
+          ],
+          "purpose": "example",
+          "cue": "单位检查",
+          "takeaway": "当 r=4 cm，面积增长率为 4π cm²/s。"
+        },
+        {
+          "layout": "comparison",
+          "title": "求导变量错位",
+          "lead": "不要混淆 dA/dr 与 dA/dt。",
+          "formula": "<math display=\"block\"><mfrac><mrow><mi>d</mi><mi>A</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>π</mi><mi>r</mi><mfrac><mrow><mi>d</mi><mi>r</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></math>",
+          "blocks": [
+            {
+              "title": "错误：dA/dr",
+              "text": "这不是 dA/dt，漏掉 dr/dt。",
+              "tone": "neutral",
+              "role": "wrong"
+            },
+            {
+              "title": "正确：保留 dr/dt",
+              "text": "对 t 求导，并保留链式因子。",
+              "tone": "accent",
+              "role": "correct"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "对照",
+          "takeaway": "求时间变化率时，必须保留链式因子 dr/dt。"
+        },
+        {
+          "layout": "concept",
+          "title": "练习：半径缩小",
+          "lead": "半径以 0.2 cm/s 减小；当 r=5 cm 时，求 dA/dt，并判断面积增减。",
+          "blocks": [
+            {
+              "title": "要求",
+              "text": "写出单位，并解释 dA/dt 的符号。",
+              "tone": "neutral"
+            }
+          ],
+          "purpose": "practice",
+          "cue": "独立作答",
+          "question_id": "q-radius-shrink",
+          "takeaway": "先写 dA/dt=2πr·dr/dt，再代入带符号的 dr/dt。"
+        },
+        {
+          "layout": "summary",
+          "title": "答案：面积减小",
+          "lead": "dr/dt=−0.2 cm/s，r=5 cm。",
+          "formula": "<math display=\"block\"><mfrac><mrow><mi>d</mi><mi>A</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>π</mi><mo>·</mo><mn>5</mn><mo>·</mo><mo>(</mo><mo>−</mo><mn>0.2</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>2</mn><mi>π</mi></math>",
+          "blocks": [
+            {
+              "title": "符号",
+              "text": "dA/dt<0，所以面积在减小。",
+              "tone": "accent"
+            },
+            {
+              "title": "速率",
+              "text": "面积减小率为 2π cm²/s。",
+              "tone": "neutral"
+            }
+          ],
+          "purpose": "answer",
+          "cue": "反馈",
+          "answer_to": "q-radius-shrink",
+          "takeaway": "负变化率表示面积减小；大小为 2π cm²/s。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Rates of change",
+      "series": "A-Level P1 · Applications of differentiation",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "Differentiate a geometric relation with respect to time to find and interpret another rate.",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "en",
+      "content_type": "notes",
+      "source": "Cambridge International 9709 syllabus 2026–2027 §1.7 (editorial supplement)",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Rates of change",
+          "eyebrow": "A-Level P1 · Calculus",
+          "lead": "How does dr/dt affect dA/dt?",
+          "purpose": "hook",
+          "cue": "First relation",
+          "takeaway": "Write the relation, then differentiate with respect to t."
+        },
+        {
+          "layout": "concept",
+          "title": "Start with the relation",
+          "lead": "Let r be the radius and A the area; both change with time t.",
+          "formula": "<math display=\"block\"><mi>A</mi><mo>=</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></math>",
+          "blocks": [
+            {
+              "title": "Variables",
+              "text": "Both r and A are functions of t.",
+              "tone": "neutral"
+            },
+            {
+              "title": "Key idea",
+              "text": "Write A in terms of r first, then differentiate with respect to t.",
+              "tone": "accent"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "Relation",
+          "takeaway": "Write the geometry clearly before differentiating with respect to t."
+        },
+        {
+          "layout": "derivation",
+          "title": "Chain rule",
+          "lead": "Differentiate r² with respect to t.",
+          "formula": "<math display=\"block\"><mfrac><mrow><mi>d</mi><mi>A</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>(</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mo>)</mo><mo>=</mo><mn>2</mn><mi>π</mi><mi>r</mi><mfrac><mrow><mi>d</mi><mi>r</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Condition",
+              "text": "r>0; r is differentiable in t.",
+              "tone": "neutral"
+            },
+            {
+              "title": "Meaning",
+              "text": "2πr is the circumference.",
+              "tone": "accent"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "Chain rule",
+          "takeaway": "dA/dt=2πr·dr/dt; the factor dr/dt cannot be omitted."
+        },
+        {
+          "layout": "concept",
+          "title": "Example: expanding circle",
+          "lead": "Radius grows at 0.5 cm/s; find dA/dt at r=4 cm.",
+          "formula": "<math display=\"block\"><mfrac><mrow><mi>d</mi><mi>A</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>π</mi><mi>r</mi><mfrac><mrow><mi>d</mi><mi>r</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>π</mi><mo>·</mo><mn>4</mn><mo>·</mo><mn>0.5</mn><mo>=</mo><mn>4</mn><mi>π</mi></math>",
+          "blocks": [
+            {
+              "title": "Substitute",
+              "text": "dr/dt=0.5 cm/s, r=4 cm.",
+              "tone": "neutral"
+            },
+            {
+              "title": "Interpret",
+              "text": "dA/dt=4π cm²/s; area increases.",
+              "tone": "accent"
+            }
+          ],
+          "purpose": "example",
+          "cue": "Check units",
+          "takeaway": "When r=4 cm, the area rate is 4π cm²/s."
+        },
+        {
+          "layout": "comparison",
+          "title": "Wrong variable",
+          "lead": "Do not confuse dA/dr with dA/dt.",
+          "formula": "<math display=\"block\"><mfrac><mrow><mi>d</mi><mi>A</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>π</mi><mi>r</mi><mfrac><mrow><mi>d</mi><mi>r</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Wrong: dA/dr",
+              "text": "The factor dr/dt is missing.",
+              "tone": "neutral",
+              "role": "wrong"
+            },
+            {
+              "title": "Correct: keep dr/dt",
+              "text": "Differentiate with respect to t.",
+              "tone": "accent",
+              "role": "correct"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "Compare",
+          "takeaway": "For a time rate, keep the chain factor dr/dt."
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: shrinking circle",
+          "lead": "The radius decreases at 0.2 cm/s; find dA/dt when r=5 cm, and state whether the area grows or shrinks.",
+          "blocks": [
+            {
+              "title": "Requirements",
+              "text": "Give units and explain the sign of dA/dt.",
+              "tone": "neutral"
+            }
+          ],
+          "purpose": "practice",
+          "cue": "Try it",
+          "question_id": "q-radius-shrink",
+          "takeaway": "Write dA/dt=2πr·dr/dt, then substitute the signed dr/dt."
+        },
+        {
+          "layout": "summary",
+          "title": "Answer: area decreases",
+          "lead": "dr/dt=−0.2 cm/s, r=5 cm.",
+          "formula": "<math display=\"block\"><mfrac><mrow><mi>d</mi><mi>A</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>π</mi><mo>·</mo><mn>5</mn><mo>·</mo><mo>(</mo><mo>−</mo><mn>0.2</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>2</mn><mi>π</mi></math>",
+          "blocks": [
+            {
+              "title": "Sign",
+              "text": "dA/dt<0, so the area is decreasing.",
+              "tone": "accent"
+            },
+            {
+              "title": "Rate",
+              "text": "The area decreases at 2π cm²/s.",
+              "tone": "neutral"
+            }
+          ],
+          "purpose": "answer",
+          "cue": "Feedback",
+          "answer_to": "q-radius-shrink",
+          "takeaway": "A negative rate means the area decreases; the size is 2π cm²/s."
+        }
+      ]
+    }
+  }
+}
