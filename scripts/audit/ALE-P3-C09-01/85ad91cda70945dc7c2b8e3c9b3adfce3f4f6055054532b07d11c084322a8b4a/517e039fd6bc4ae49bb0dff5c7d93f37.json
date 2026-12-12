@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P3-C09-01",
+  "fingerprint": "85ad91cda70945dc7c2b8e3c9b3adfce3f4f6055054532b07d11c084322a8b4a",
+  "call_id": "517e039fd6bc4ae49bb0dff5c7d93f37",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "aa1cb8febbea78866567ee0b89f35e82d0b333bf4945df7409fcd5a19e203b28",
+  "image_sha256": [],
+  "usage": {
+    "input": 51205,
+    "output": 17448,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16919,
+    "totalTokens": 68653
+  },
+  "outcome": "completed",
+  "output_sha256": "d37d37a428a94677c101905e8e0f9684dfea2718d9c61807ea7b5f261928c107",
+  "completed_at": "2026-12-12T18:51:33.355840+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level goal and cover promise addition, subtraction, multiplication, division and conjugate simplification, but the only worked example and independent practice are multiplication; card 7 only states the division formula. Add a worked division example and a paired practice/answer, or narrow the stated goal to multiplication and formula recognition."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The card title is Add/subtract (加减), but the explanatory block only says 'Add real parts to real parts...'; subtraction is not stated. Replace it with (a+bi)±(c+di)=(a±c)+(b±d)i or explicitly instruct learners to subtract corresponding parts."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The lead says 分母有理化 / rationalise a quotient, while the operation makes the complex denominator real, not necessarily rational; the cue correctly says 分母实数化 / Real denominator. Use '分母实数化' and 'make the denominator real by multiplying numerator and denominator by the conjugate' consistently."
+      }
+    ],
+    "evidence": [
+      "Page 4: (2+3i)(1−4i)=2−8i+3i−12i²=14−5i; real part 14 and imaginary part −5 match both decks.",
+      "Pages 5–6: (1+2i)(3−i)=3−i+6i−2i²=5+5i; the practice page does not reveal the answer, has question_id p1, and the next page has answer_to p1.",
+      "Page 3: expansion gives ac+adi+bci+bdi²=(ac−bd)+(ad+bc)i; both languages render the same formula.",
+      "Page 7: division identity checked with a=3,b=2,c=1,d=−1: (3+2i)/(1−i)=(3+2i)(1+i)/(1²+(−1)²)=(1+5i)/2=1/2+5/2 i; the stated condition c+di≠0 is necessary and present.",
+      "Bilingual comparison: page order, themes, mode, stage, formulas and answers match; English authored prose contains no Han characters, and Chinese/English instructional text is materially equivalent apart from the page-7 terminology issue."
+    ]
+  }
+}
