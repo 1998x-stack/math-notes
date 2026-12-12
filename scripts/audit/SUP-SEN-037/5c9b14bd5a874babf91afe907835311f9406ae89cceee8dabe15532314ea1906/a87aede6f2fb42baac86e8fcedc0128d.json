@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-037",
+  "fingerprint": "5c9b14bd5a874babf91afe907835311f9406ae89cceee8dabe15532314ea1906",
+  "call_id": "a87aede6f2fb42baac86e8fcedc0128d",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f513c04ac45a89f94b87b85580d5cfef95e37537faebbe49998cdb9c22d52e2e",
+  "image_sha256": [],
+  "usage": {
+    "input": 50046,
+    "output": 18212,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17757,
+    "totalTokens": 68258
+  },
+  "outcome": "completed",
+  "output_sha256": "b6890c5b4ef031eb46050d8ddee078efcf7e6f7852affdccbfd0bdbb3a777daa",
+  "completed_at": "2026-12-12T21:01:45.759254+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The cue/takeaway “看主语 / 主语换位，箭头也换位” and “Subject change, arrow change” are misleading: P remains the subject in both “P is sufficient for Q” and “P is necessary for Q”; the defining difference is the implication direction. Replace them with precise wording such as “充分：P⇒Q；必要：Q⇒P” / “Sufficient: P⇒Q; necessary: Q⇒P” and a cue like “看充分/必要” / “Check sufficient vs necessary.”"
+      }
+    ],
+    "evidence": [
+      "Page 2 definitions independently checked: P sufficient for Q ⇔ P⇒Q; P necessary for Q ⇔ Q⇒P; both ⇔ P⇒Q and Q⇒P. The three blocks state these correctly in both languages; only the cue/takeaway mnemonic is defective.",
+      "Page 3 checked: with P: x>2 and Q: x>1, P⇒Q is true because x>2 implies x>1; Q⇒P is false with x=3/2, which satisfies Q but not P. Thus P is sufficient, not necessary, for Q. Both languages match.",
+      "Pages 4–5 checked: A: n even, B: n integer. A⇒B holds via n=2k, k∈Z; B⇒A fails via n=3, an integer that is not even. Thus A is sufficient, not necessary, for B. Both languages match.",
+      "Page 1 checked: cover contains no false mathematical claim; its displayed directions P⇒Q and Q⇒P are consistent with later definitions. English wording is terser but does not change the mathematics.",
+      "Source/difficulty/figures checked: series labels identify this as a high-school logic supplement, no official exam-board claim is made, no figures require geometric verification, and the 5-card student-feed sequence includes worked example, independent practice, and paired answer."
+    ]
+  }
+}
