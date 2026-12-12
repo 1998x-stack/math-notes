@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P1-C06-04",
+  "fingerprint": "1f05f052a0867bbdb1d13d7ba643d920af0853afb1573fe4b3beaa78e7d0a456",
+  "call_id": "627501fddda542afba5542af1b126839",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "c6d2b3d8185d0949a2e6b13581e274b81cf64bee3f4158d0bc6e3921e2a3ff58",
+  "image_sha256": [],
+  "usage": {
+    "input": 51798,
+    "output": 8081,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 7542,
+    "totalTokens": 59879
+  },
+  "outcome": "completed",
+  "output_sha256": "ecbcede8970ff957e82b338faa82920337c34499b461f43f90e86f41149999e2",
+  "completed_at": "2026-12-12T16:24:49.302550+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Both language decks state as a general locating rule: “Match the target power to the exponent of b” / “令目标幂次对应 b 的指数.” This is only valid when a is constant and b carries the variable, as in the deck’s examples. In the general term C(n,k)a^(n−k)b^k, if a also contains x, the target x-power comes from both factors; one must equate the full x-exponent to the target, not simply k. Add the condition “when a is constant” or rewrite the step as “substitute the general term and solve for k so the x-power matches the target.”"
+      }
+    ],
+    "evidence": [
+      "Page 2: general term T(k+1)=C(n,k)a^(n−k)b^k with k=0,1,…,n is correct; the exponents add to n and k=0 gives the first term a^n.",
+      "Page 3: for (2+x)^5 the x^3 term occurs at k=3: C(5,3)·2^2·x^3 = 10·4·x^3 = 40x^3; coefficient 40 is correct.",
+      "Pages 4–5: for (3−2x)^4 the x^2 term occurs at k=2: C(4,2)·3^2·(−2)^2·x^2 = 6·9·4·x^2 = 216x^2; coefficient 216 is correct, and the answer immediately follows the practice page with matching question_id/answer_to.",
+      "Page 6 counterexample to the checklist: for (2x+3)^5, the general term is C(5,k)(2x)^(5−k)3^k. The x^3 term requires 5−k=3, so k=2, not k=3. Matching target power 3 directly to the exponent of b would give the wrong term, confirming the missing condition.",
+      "Translation check: pages 1–5 have matching formulas, k-values, coefficients and practice/answer pairing in zh-CN and en; page 6 carries the same locating-rule defect in both languages.",
+      "Source scope check: the deck uses the binomial theorem for non-negative integer n and does not claim an unverified Cambridge/9709 exam provenance."
+    ]
+  }
+}
