@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S2-C04-02",
+  "fingerprint": "336e014f892164752018e3236b5a98cfe6bf2d70e3e28526dc68fe16fc8f9505",
+  "call_id": "a3b4e5332fd24fe795403c5148547c74",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "1b0ea33c974c6a2376b0f762a206edee2f7153b904e8594a4f6d35c006998ae8",
+  "image_sha256": [],
+  "usage": {
+    "input": 51230,
+    "output": 14518,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13838,
+    "totalTokens": 65748
+  },
+  "outcome": "completed",
+  "output_sha256": "23580d17f2d4fa77091bfa246b0476143703169fbc982512ee31591191804bd2",
+  "completed_at": "2026-12-12T19:46:13.656227+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "The lead gives a false scaling statement: zh '均值与方差按 n 缩放' and en 'the variance scales with n'. E(X̄)=μ is unchanged and Var(X̄)=σ²/n, so variance scales as 1/n, not with n; replace the lead with the correct relations. The formula and takeaway below are correct."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The takeaway '样本量越大，均值越集中' / 'A larger sample gives a tighter mean' is imprecise and nonstandard. State that the sampling distribution of X̄ becomes more concentrated around μ, with standard error σ/√n decreasing."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English title 'When is normal valid?' is ambiguous; it should say 'When is the normal approximation valid?' to match the Chinese '何时近似正态？' and the card's content."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Var is encoded as separate italic letters <mi>V</mi><mi>a</mi><mi>r</mi>, which renders as V a r rather than the operator Var. Use an upright Var token consistently on pages 2, 4, 5 and 6."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The independent practice gives only μ, σ and n and does not restate the iid/random-sample assumption; it also asks only for E, Var and SE, not the normality condition named in the deck goal. Add the sampling assumption and a short condition check, with feedback on page 6."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The practice values make Var(X̄)=1 and SE=1, so the answer does not distinguish variance from standard error. Choose parameters where they differ, for example n=9 and σ=6 give Var=4 and SE=2, or explicitly compare them in feedback."
+      }
+    ],
+    "evidence": [
+      "Card 4: E(X̄)=50; Var(X̄)=8²/16=4; SE=√4=8/√16=2. Correct.",
+      "Cards 5–6: E(X̄)=20; Var(X̄)=6²/36=1; SE=6/√36=1. Arithmetic correct, but Var and SE coincide.",
+      "Card 3: for iid finite-variance data, X̄≈N(μ,σ²/n) for large n; for a normal population, X̄ is exactly normal for any n. Correct under the stated assumptions.",
+      "Chinese and English formulas, data and numerical answers match page by page; the card 2 lead and card 3 title are the main translation/precision mismatches.",
+      "Var is rendered as three italic letters V a r on pages 2, 4, 5 and 6, not the standard upright operator Var.",
+      "No past-paper or official exam-board claim appears; the content remains within standard A-Level S2 sampling-distribution scope."
+    ]
+  }
+}
