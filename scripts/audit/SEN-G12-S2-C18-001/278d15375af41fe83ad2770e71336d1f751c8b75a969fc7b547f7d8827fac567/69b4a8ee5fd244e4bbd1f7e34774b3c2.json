@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S2-C18-001",
+  "fingerprint": "278d15375af41fe83ad2770e71336d1f751c8b75a969fc7b547f7d8827fac567",
+  "call_id": "69b4a8ee5fd244e4bbd1f7e34774b3c2",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "ee60e60413ddceac65e9531da47207e5a69d69f7044911b5914303539097e712",
+  "image_sha256": [],
+  "usage": {
+    "input": 50787,
+    "output": 19495,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18932,
+    "totalTokens": 70282
+  },
+  "outcome": "completed",
+  "output_sha256": "a8ddf5c9d01ff8e52efd495eb24e24fe62ece6bd95f7b4b0acc537b5a3f9abf0",
+  "completed_at": "2026-12-12T15:47:22.292687+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English card 3's Method block omits '不按主观偏好挑选', and its Inference block omits '仍需检查样本' while weakening '等概率抽取是代表性的前提' to 'Equal chance supports representativeness'. Add 'Do not select by subjective preference' and 'Equal-probability selection is a prerequisite for representativeness; the sample still needs checking.'"
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English card 7's Limits block omits that a sample only estimates and does not guarantee the population value, and that weak representativeness (not only weak randomness) makes inference unreliable; 'A sample estimates' is also incomplete. Replace with 'A sample gives an estimate, not a guarantee of the population value; insufficient randomness or representativeness makes inference unreliable.'"
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English card 7's Randomness block renders '选择不依赖个人特征' as 'no personal preference', changing the condition from not depending on the individuals' characteristics to the sampler's preference. Replace with 'selection does not depend on the individuals' characteristics' (and keep a separate statement about no subjective preference if desired)."
+      }
+    ],
+    "evidence": [
+      "Pages 2 and 4: the definitions and worked example are consistent: population = all 40 students' eyesight data, individual = one student's eyesight data, sample = the 5 selected students' data, sample size = 5.",
+      "Page 3: P=n/N with 0<n≤N is correct for the inclusion probability of a specified individual in simple random sampling without replacement; the takeaway correctly defines P as that inclusion probability.",
+      "Page 5: the practice asks for population, individual, sample and sample size from 600 students and 30 selected students; no answer is shown before the feedback card.",
+      "Page 6: the feedback matches the practice: population = 600 students' sleep-time data, individual = one student's sleep-time data, sample = 30 selected data values, sample size = 30; 'capacity is a count, no unit' is correct.",
+      "Page 7 (zh-CN): the checklist correctly says a sample gives an estimate, not a guarantee of the population value, and that insufficient randomness or representativeness makes inference unreliable; the English deck omits parts of that limit.",
+      "No mathematical figure is used, so no figure-coordinate, scale or figure-answer-leakage check applies."
+    ]
+  }
+}
