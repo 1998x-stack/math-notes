@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-059",
+  "fingerprint": "b4a1ca231b30f309e85dc2d885f2e03f367bbe9d2d0015d8b3644d397ce13939",
+  "call_id": "6f399e56532848b286d95bb370ac3aa8",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "62dec29cd8f94dbf78c3cf77b44826c61c772ead57fe201967b9546d8edf5e5d",
+  "image_sha256": [],
+  "usage": {
+    "input": 51153,
+    "output": 18339,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17799,
+    "totalTokens": 69492
+  },
+  "outcome": "completed",
+  "output_sha256": "85dcfa5144d29bd9faf12e303704a25032708177383db8462a271780b4d488f7",
+  "completed_at": "2026-12-12T21:44:26.996298+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The English lead and takeaway drop key mathematical qualifiers present in Chinese: the Chinese says parameter changes can be amplified or dampened by the fixed term, model structure, or constraints, and that the parameter's relative change is not equal to the output's relative change. The English says only 'Fixed terms or constraints can amplify or dampen output changes' and 'Parameter and output changes differ', omitting 'relative' and 'structure'. Correct the English to preserve the relative-change comparison and the model-structure qualifier."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The Chinese practice lead specifies '每人材料费 p' (material cost per person p), but the English says 'material cost p changes...'. Since the model is C=200+pn, p must be per person; the English prose should say 'material cost per person p' to avoid interpreting p as total material cost."
+      }
+    ],
+    "evidence": [
+      "Page 3: baseline C0=300+12×25=600, correct in both languages.",
+      "Page 4: new value C1=300+15×25=675; relative change (675−600)/600=0.125=12.5%, correct in both languages.",
+      "Page 5: parameter increase (15−12)/12=25%; total-cost relative increase 12.5%; the fixed cost correctly dampens the relative output change in the numeric example.",
+      "Page 6: C0=200+10×20=400; C1=200+12×20=440; relative change (440−400)/400=0.10=10%, correct in both languages.",
+      "Page 7: answer 10% is correct; parameter p rises (12−10)/10=20%, so the contrast 20% vs 10% is correct.",
+      "No figures, domain, endpoint, equality, counterexample, or arithmetic errors were found. Source is honestly labeled as a general curriculum reference, not verbatim, and example values are marked illustrative.",
+      "Translation precision issues remain on pages 5 and 6 as stated above."
+    ]
+  }
+}
