@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S2-C05-04",
+  "fingerprint": "e721357458e54cd2f66ac607d825d051fe82570600ae70eb3c626d0582a51643",
+  "call_id": "ebe9994942964900ac30929705c63873",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "1837a7680ac85b2fb7f61f1bc492596e21bf9a5de17a9cdb1602039601af7faf",
+  "image_sha256": [],
+  "usage": {
+    "input": 51805,
+    "output": 21140,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20660,
+    "totalTokens": 72945
+  },
+  "outcome": "completed",
+  "output_sha256": "0fc416e2a5d9cf967f8a5883892752358645c5f8489d478166d9e251de22c67c",
+  "completed_at": "2026-12-12T19:58:04.137947+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The English practice lead calls the self-authored practice problem an 'Original example' ('Original example: T takes ...'), while the Chinese says '自编题' and the card is the independent practice card. This blurs the worked-example/practice distinction. Change the lead to 'Original problem:' or 'Original practice problem:' while keeping the same data."
+      }
+    ],
+    "evidence": [
+      "Page 2: Type I error α=P(R|H0) and Type II error β=P(N|H1) are correctly defined with R=reject and N=not reject; both language texts match.",
+      "Page 3: Under H0, P(T≥2|H0)=P(T=2|H0)=0.1; under H1, P(T<2|H1)=P(T=0|H1)+P(T=1|H1)=0.1+0.3=0.4. The H0 and H1 probability lists each sum to 1.",
+      "Pages 4-5: Practice answer α=P(T≥3|H0)=P(T=3|H0)=0.4; β=P(T<3|H1)=P(T=0|H1)+P(T=1|H1)+P(T=2|H1)=0.4+0.3+0.2=0.9. The answer card is immediately after the practice card and uses the matching answer_to id.",
+      "Pages 1-6: Chinese and English preserve the same card order, formulas, probabilities, rejection regions, computed answers, and pedagogy; page 4 lead label is the only substantive translation/pedagogy mismatch found.",
+      "Page 6: The recap correctly warns that β depends on the stated H1 and that changing the rejection region changes α and β.",
+      "Source scope: the deck labels numerical examples as self-authored ('自编题'/'Original example') and does not claim official exam provenance; the generic discrete T examples are appropriate for teaching Type I/II errors within A-Level S2 hypothesis testing."
+    ]
+  }
+}
