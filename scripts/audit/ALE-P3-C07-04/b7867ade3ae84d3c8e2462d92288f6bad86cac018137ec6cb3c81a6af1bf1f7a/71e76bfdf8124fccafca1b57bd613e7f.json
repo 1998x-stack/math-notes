@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P3-C07-04",
+  "fingerprint": "b7867ade3ae84d3c8e2462d92288f6bad86cac018137ec6cb3c81a6af1bf1f7a",
+  "call_id": "71e76bfdf8124fccafca1b57bd613e7f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "52dfc5ec5fa72a804f7b6e0d8cb39995252a2d866b170eaf94dc10e3b7ea07a0",
+  "image_sha256": [],
+  "usage": {
+    "input": 51706,
+    "output": 12551,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11892,
+    "totalTokens": 64257
+  },
+  "outcome": "completed",
+  "output_sha256": "fcf9bbd0e847f70670b43c7578f71189ec53a8a49d67cf604de8a0dca66318b8",
+  "completed_at": "2026-12-12T18:47:44.065238+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 7,
+        "severity": "P0",
+        "message": "Both language summaries compress the decision rule incorrectly: 'all hold -> common point; if d∥e, coincident or parallel; otherwise skew' misclassifies the non-parallel, all-equations-hold case as skew, and it also leaves the d∥e branch ambiguous when a common point exists. Replace with a complete two-stage rule: if d∥e, shared point -> coincident, no shared point -> parallel; if d∦e, all three equations hold -> intersect, contradiction -> skew."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English lead omits assumptions explicitly present in Chinese: a,b are position vectors and d,e are non-zero direction vectors. Restore 'position vectors' and 'non-zero' so the English deck does not rely only on an implicit convention."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The 'Classification' block in both languages lists parallel/coincident and non-parallel/no-solution/skew but omits the non-parallel/all-equations-hold/intersect branch, one of the four stated outcomes. Add the missing intersect branch or label the block as partial and point to the complete rule on page 4."
+      }
+    ],
+    "evidence": [
+      "p3: L1 at t=1 is (3,1,1); L2 at u=0 is (3,1,1). Checks: 1+2=3, 2-1=1+0, 0+1=1+0. Directions (2,-1,1) and (0,1,1) are not parallel; the worked intersection is correct.",
+      "p5/p6: x equation gives t=1; y equation gives u=-1; z equation gives 1-1=0 but u=-1, so 0=-1 is a contradiction. Directions (1,2,-1) and (0,1,1) have nonzero cross product (3,-1,1), so the lines are skew. The answer 'skew' is correct and no intersection point exists.",
+      "p4: the stated classification rule itself is correct: d∥e with a shared point means coincident, d∥e with no shared point means parallel; d∦e with all equations holding means intersect, and a contradiction means skew.",
+      "p7: applying its written rule to the p3 example would incorrectly call the intersecting non-parallel lines skew, confirming the summary defect.",
+      "No figures, endpoints, domains, or counterexample diagrams are used. The source is an editorial syllabus extension, and the deck does not claim exam provenance."
+    ]
+  }
+}
