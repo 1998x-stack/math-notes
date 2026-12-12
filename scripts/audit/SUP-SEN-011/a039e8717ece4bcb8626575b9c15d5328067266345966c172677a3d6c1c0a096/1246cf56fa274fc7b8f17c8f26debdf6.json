@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-011",
+  "fingerprint": "a039e8717ece4bcb8626575b9c15d5328067266345966c172677a3d6c1c0a096",
+  "call_id": "1246cf56fa274fc7b8f17c8f26debdf6",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "09bb7d3828920663976cdd4612f4b20e277e3f25bb783a85a7e2421b9d32cbcd",
+  "image_sha256": [],
+  "usage": {
+    "input": 51153,
+    "output": 17539,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16983,
+    "totalTokens": 68692
+  },
+  "outcome": "completed",
+  "output_sha256": "3a2e043a3b9c897f803fa08cbc0d982e6fbb2816cf579df1348ec48a2cde3dca",
+  "completed_at": "2026-12-12T20:24:29.910895+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English feedback is not pedagogically equivalent to the Chinese answer page: for a≤0 it gives f′(x)≥0 on R but omits the explicit conclusion 'increasing on R'; for a>0 it says only 'positive outside, negative between' instead of stating the stationary points and monotonic intervals. Since page 4 asks students to state the monotonic intervals, add: a≤0: increasing on R (a=0: x=0 is not an extremum); a>0: increasing on (−∞,−√a) and (√a,∞), decreasing on (−√a,√a)."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The recap item '参数等号处' / 'equality parameter values' is not a defined mathematical term and is ambiguous. Replace it with the same term used in the goal/method, e.g. '临界参数值（如 a=0）' and 'critical parameter values (such as a=0)', and state the action: check the roots of f′=0 and re-evaluate the sign of f′ for each critical parameter case."
+      }
+    ],
+    "evidence": [
+      "Page 3: f(x)=ln x−a x, domain x>0; f′(x)=1/x−a=(1−a x)/x. For a≤0, f′>0 on x>0. For a>0, f′=0 at x=1/a, sign changes + to − there, and f(1/a)=ln(1/a)−1=−ln a−1; the stated maximum is correct.",
+      "Pages 4–5: f(x)=x^3−3a x, f′(x)=3(x^2−a). For a<0, f′>0 on R; for a=0, f′=3x^2≥0 with an isolated zero and no extremum at x=0; for a>0, f′>0 on (−∞,−√a)∪(√a,∞) and f′<0 on (−√a,√a). The Chinese answer intervals are correct.",
+      "Pages 1–2 and 6: domain-first instruction and stationary-point condition are mathematically sound; the practice/answer IDs match; no figures are present, so no diagram geometry needs checking; the deck does not claim an exact exam board, edition, or official curriculum coverage."
+    ]
+  }
+}
