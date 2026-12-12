@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-041",
+  "fingerprint": "102d4fee499bcc5f78b812f7dd12797968e6286574a4f81a2c690817fdb8b122",
+  "call_id": "32d7b37381cc4b11a1b490f0ebc7dc77",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "88390154c580ea89b1bd648c75967b6cf033a8853eeca9f4b01dd49087d41cc2",
+  "image_sha256": [],
+  "usage": {
+    "input": 50674,
+    "output": 12658,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12323,
+    "totalTokens": 63332
+  },
+  "outcome": "completed",
+  "output_sha256": "95341a77c3d6b632bbbaa16789efbb6658ff8f0cf9f0d838cf43d0af2d504db2",
+  "completed_at": "2026-12-12T23:52:33.243239+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P0",
+        "message": "The independent-practice prompt leaks the domain restriction x≠2 in both languages: “先写 x≠2，再化简。” / “First write x≠2, then simplify.” The answer card treats “−3, with x≠2” as the answer, so the restriction is part of what students are supposed to determine. Remove x≠2 from the prompt and ask students to find all non-zero conditions themselves."
+      }
+    ],
+    "evidence": [
+      "Page 3 example: for x≠1, (x²−1)/(x−1) − x = (x−1)(x+1)/(x−1) − x = (x+1) − x = 1; x=1 is excluded because the original denominator is zero.",
+      "Pages 5–6 practice: for x≠2, (x²−5x+6)/(x−2) − x = (x−2)(x−3)/(x−2) − x = (x−3) − x = −3; x=2 is excluded because the original denominator is zero.",
+      "Page 2 domain rule and page 4 comparison are mathematically consistent with the worked example; no additional denominator/divisor restrictions appear.",
+      "Chinese and English mathematical prose and formulas are otherwise equivalent; the P0 defect is the practice prompt revealing the domain restriction on page 5 in both languages."
+    ]
+  }
+}
