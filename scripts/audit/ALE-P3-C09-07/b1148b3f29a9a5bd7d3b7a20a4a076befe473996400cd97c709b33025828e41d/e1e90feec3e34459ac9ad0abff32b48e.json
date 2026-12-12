@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P3-C09-07",
+  "fingerprint": "b1148b3f29a9a5bd7d3b7a20a4a076befe473996400cd97c709b33025828e41d",
+  "call_id": "e1e90feec3e34459ac9ad0abff32b48e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "c7ce6f768a41fa1f4a55e4e5d93a9816c9d00fe31690b2a0edcd1e50de787bd6",
+  "image_sha256": [],
+  "usage": {
+    "input": 53000,
+    "output": 23026,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 22446,
+    "totalTokens": 76026
+  },
+  "outcome": "completed",
+  "output_sha256": "1c2d562227c7e9ffc8aa202b257316433bdc4a0d68eb8012c940db9db0467462",
+  "completed_at": "2026-12-12T19:02:05.253018+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Both language decks teach addition but omit subtraction, although the topic description explicitly includes 加减. Add z−w=z+(−w) as translation by vector −w and include it in the page 9 summary."
+      },
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "Both decks label 2√2 e^{3πi/4} as the requested polar form, but exponential notation is not introduced and the question asks for polar form. Replace it with 2√2(cos 3π/4+i sin 3π/4), or explicitly define exponential form as an extension before using it."
+      }
+    ],
+    "evidence": [
+      "Page 2: z=x+iy with x,y real; z*=x−iy correctly describes reflection in the real axis.",
+      "Page 3: z+w=(x+u)+i(y+v) is correct translation; no statement covers z−w or vector −w, so the 加减 scope is incomplete.",
+      "Page 4: |zw|=|z||w| and arg(zw)≡arg z+arg w (mod 2π) for z,w≠0 are correct.",
+      "Page 5: |z/w|=|z|/|w| and arg(z/w)≡arg z−arg w (mod 2π) for z,w≠0 are correct.",
+      "Page 6: i(1+i)=−1+i; modulus is √2 and argument changes π/4→3π/4; correct.",
+      "Page 7: 2i(1+i)=? practice does not leak the answer; hint only mentions modulus and argument of 2i.",
+      "Page 8: 2i(1+i)=−2+2i, |−2+2i|=2√2, arg=3π/4; arithmetic is correct, but the polar-form block uses exponential notation instead of r(cosθ+i sinθ).",
+      "Page 9: summary correctly states conjugate reflection, addition translation, nonzero conditions, and undefined argument of 0; it also omits subtraction.",
+      "English/Chinese comparison: page order, examples, practice/answer pairing, nonzero conditions, and all other mathematical statements match; the two defects above occur in both languages."
+    ]
+  }
+}
