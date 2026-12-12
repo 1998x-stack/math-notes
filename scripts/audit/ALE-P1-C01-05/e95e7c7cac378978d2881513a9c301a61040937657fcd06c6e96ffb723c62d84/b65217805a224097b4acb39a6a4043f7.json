@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P1-C01-05",
+  "fingerprint": "e95e7c7cac378978d2881513a9c301a61040937657fcd06c6e96ffb723c62d84",
+  "call_id": "b65217805a224097b4acb39a6a4043f7",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a20b5f95289d7c33be99b212ff57ebb4004e926ef68ed8c33f71ea58b64a283c",
+  "image_sha256": [],
+  "usage": {
+    "input": 52887,
+    "output": 16143,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15680,
+    "totalTokens": 69030
+  },
+  "outcome": "completed",
+  "output_sha256": "9da19e23dbf1c4433c7a8176cda7d1aac2b9cc7789ad901204580bce9d5cbc2b",
+  "completed_at": "2026-12-12T17:24:42.587302+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "zh-CN cover lead says '四、根式、指数方程' (reads as 'four, radical, exponential equations') instead of '四次、根式、指数方程'; en says 'quartic'. Add '次' or rewrite as '四次方程、根式方程、指数方程'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The practice page says only '先换元'/'Substitute' and never states t=x² with t≥0; the answer page then jumps to t²−t−6=0 and rejects t=−2 without restating the range condition. State 'Let t=x², t≥0' on the practice or answer page and write 'Since t≥0, reject t=−2'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The cover and goal promise quartic, radical and exponential equations, but the only worked example and practice are quartic; radical and exponential substitutions appear only as range statements in the summary. Add a worked radical or exponential example/practice, or narrow the promised scope."
+      }
+    ],
+    "evidence": [
+      "Page 3: t=x²≥0; t²−5t+4=(t−1)(t−4); t=1,4; x=±1,±2; direct substitution gives zero residuals.",
+      "Pages 4–5: t=x²≥0; t²−t−6=(t−3)(t+2); t=3,−2; reject t=−2; x=±√3; direct substitution gives zero residuals.",
+      "Page 6: the stated ranges t=x²≥0, t=√x≥0 and t=3^x>0 are mathematically correct.",
+      "The symbolic MathML structures match across zh-CN and en page-for-page; the main language defect is the missing '次' on page 1, and the main pedagogical gap is the unstated substitution/range on pages 4–5."
+    ]
+  }
+}
