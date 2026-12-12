@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-058",
+  "fingerprint": "9e6642096f51024597ab6f340a4d8f1e6d21513887bc6382b32d771ef64bfbca",
+  "call_id": "4fc1307c026a45aaa1326c66f03af26e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "2bfd4d8971b505540a706dcee1bcdb8c6ea3cf53d5361a9b73370ac57cba2e33",
+  "image_sha256": [],
+  "usage": {
+    "input": 50593,
+    "output": 9146,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 8803,
+    "totalTokens": 59739
+  },
+  "outcome": "completed",
+  "output_sha256": "bb11d26afe85fee4a0cc4b466f5917a5525cf784bbccfb76749f5f9b9ebef383",
+  "completed_at": "2026-12-12T21:36:42.658588+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "In the English deck, card 4's “Boundary” block is not equivalent to the Chinese source: it repeats the within-range statement (“Small residuals in the observed data only show a good fit within that range”) and omits the Chinese warning that extrapolation beyond the training range may have larger error and is hard to test. Replace it with an equivalent extrapolation-risk sentence."
+      }
+    ],
+    "evidence": [
+      "Page 2: e_i = y_i − ŷ_i is the standard residual definition; the positive/zero sign statements are correct.",
+      "Page 3: x=3 gives ŷ=2·3+1=7, so e=8−7=1; correct.",
+      "Page 5: practice sets x=4, ŷ=3·4−2=10, observed y=13; the numeric answer is withheld.",
+      "Page 6: e=13−10=3; a positive residual means the observation is above the prediction; correct and immediately follows q1.",
+      "Page 7: the summary correctly limits residual checks to the observed data range and warns about extrapolation uncertainty.",
+      "Page 4 zh-CN says “超出训练范围的外推，误差可能变大且难以检验”; the English page 4 does not carry this sentence, so bilingual pedagogical equivalence fails.",
+      "No figures are used, so no SVG geometry or diagram answer-leakage check applies."
+    ]
+  }
+}
