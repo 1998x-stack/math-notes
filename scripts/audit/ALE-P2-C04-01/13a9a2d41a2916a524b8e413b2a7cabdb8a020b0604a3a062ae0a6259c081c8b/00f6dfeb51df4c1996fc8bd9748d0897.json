@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P2-C04-01",
+  "fingerprint": "13a9a2d41a2916a524b8e413b2a7cabdb8a020b0604a3a062ae0a6259c081c8b",
+  "call_id": "00f6dfeb51df4c1996fc8bd9748d0897",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d4e24fbc0b2fc6d9e55cb740ed6348883d51dad4b59e3669f91993c4fcc1b3c4",
+  "image_sha256": [],
+  "usage": {
+    "input": 53660,
+    "output": 14377,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13824,
+    "totalTokens": 68037
+  },
+  "outcome": "completed",
+  "output_sha256": "78f00b9fb3be3071c6b648a7aa5fd872fd69cf1bcef3698053b145c89c24a193",
+  "completed_at": "2026-12-12T17:48:55.155441+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Both languages write the tangent domain as x≠π/2+kπ without specifying k∈ℤ. Add 'k∈ℤ' in Chinese and 'k∈Z' in English so the domain is mathematically exact."
+      },
+      {
+        "page": 9,
+        "severity": "P1",
+        "message": "The recap lists e^x, ln x and sin x but omits the cos x and tan x rules taught on pages 3–4, so it is not a complete reference for the deck's stated trigonometric scope. Add cos x and tan x blocks (with the tan domain) or label the recap as selective."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The English title 'Example: ln(3x+1)' and lead omit the explicit action 'differentiate' that is present in the Chinese '例：求导 ln(3x+1)'. Change the title to 'Example: differentiating ln(3x+1)' or add 'Differentiate' to the lead for pedagogical equivalence."
+      }
+    ],
+    "evidence": [
+      "Page 2: d/dx(e^x)=e^x for all real x; d/dx(ln x)=1/x for x>0; correct.",
+      "Page 3: d/dx(sin x)=cos x and d/dx(cos x)=−sin x; correct.",
+      "Page 4: d/dx(tan x)=1/cos²x on cos x≠0; formula correct, but the domain should be x≠π/2+kπ, k∈ℤ.",
+      "Page 5: chain rule example (e^{sin x})'=e^{sin x}cos x; domain all real; correct.",
+      "Page 6: ln(3x+1) requires 3x+1>0, so x>−1/3; derivative 3/(3x+1); correct.",
+      "Page 7: practice y=e^{cos x} has domain ℝ; derivative is −sin x·e^{cos x}; correct.",
+      "Page 8: answer matches page 7; common error correctly identifies omission of the inner derivative −sin x.",
+      "Page 9: listed formulas are individually correct, but the recap omits cos x and tan x rules taught earlier.",
+      "Translation check pages 1–9: mathematical content aligns; page 6 English title/lead loses the explicit differentiation task present in Chinese."
+    ]
+  }
+}
