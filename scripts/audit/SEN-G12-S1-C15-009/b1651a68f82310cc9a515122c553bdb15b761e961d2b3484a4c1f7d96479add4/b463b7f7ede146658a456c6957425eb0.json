@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S1-C15-009",
+  "fingerprint": "b1651a68f82310cc9a515122c553bdb15b761e961d2b3484a4c1f7d96479add4",
+  "call_id": "b463b7f7ede146658a456c6957425eb0",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "1d50ce2444a42a27188a7dad60e804812fa2adc7a8e3457c9a0b9cc89ba2786b",
+  "image_sha256": [],
+  "repair_round": 0,
+  "usage": {
+    "input": 49700,
+    "output": 21413,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17962,
+    "totalTokens": 71113
+  },
+  "outcome": "completed",
+  "output_sha256": "e37819c11543b0a7f1d2bb34fc692f8e91310e115999aba00c9ac2e130d3fd19",
+  "completed_at": "2026-12-12T14:57:59.415147+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "球面距离",
+      "series": "高中数学 · 球面几何",
+      "theme": "academic",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "mode": "student-feed",
+      "goal": "给定半径与经纬度，能判断较短大圆弧并计算球面距离。",
+      "cards": [
+        {
+          "title": "球面距离",
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "高中 · 简单几何体",
+          "lead": "用经纬度求两点间较短的大圆距离。",
+          "cue": "先定关键量",
+          "takeaway": "用 R、球心角 θ 与较短经度差。"
+        },
+        {
+          "title": "先取较短大圆弧",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "球面上两点间的最短路径在过球心的大圆上；球心角取 [0,π]。",
+          "formula": "<math display=\"block\"><mi>θ</mi><mo>∈</mo><mo>[</mo><mn>0</mn><mo>,</mo><mi>π</mi><mo>]</mo><mo>,</mo><mi>d</mi><mo>=</mo><mi>R</mi><mi>θ</mi></math>",
+          "blocks": [
+            {
+              "title": "为什么",
+              "text": "大圆弧的球心角不超过 π，短弧对应较短路径。"
+            }
+          ],
+          "cue": "先定 θ",
+          "takeaway": "θ 取 [0,π]，弧长 d=Rθ。"
+        },
+        {
+          "title": "经纬度转球心角",
+          "layout": "derivation",
+          "purpose": "explain",
+          "lead": "设纬度 φ、经度 λ 均用弧度，且两点非极点。",
+          "formula": "<math display=\"block\"><mi>cos</mi><mi>θ</mi><mo>=</mo><mi>sin</mi><msub><mi>φ</mi><mn>1</mn></msub><mi>sin</mi><msub><mi>φ</mi><mn>2</mn></msub><mo>+</mo><mi>cos</mi><msub><mi>φ</mi><mn>1</mn></msub><mi>cos</mi><msub><mi>φ</mi><mn>2</mn></msub><mi>cos</mi><mo>(</mo><msub><mi>λ</mi><mn>1</mn></msub><mo>−</mo><msub><mi>λ</mi><mn>2</mn></msub><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "条件",
+              "text": "φ∈[−π/2,π/2]，λ 同取一个经度基准。"
+            },
+            {
+              "title": "求 θ",
+              "text": "θ=arccos(cosθ)，θ∈[0,π]。"
+            }
+          ],
+          "cue": "代入后取反余弦",
+          "takeaway": "先算 cosθ，再由 θ∈[0,π] 得 θ。"
+        },
+        {
+          "title": "例题：同纬度两点",
+          "layout": "derivation",
+          "purpose": "example",
+          "lead": "取 R=2，纬度 φ₁=φ₂=π/3，经度 λ₁=0，λ₂=π。",
+          "formula": "<math display=\"block\"><mi>cos</mi><mi>θ</mi><mo>=</mo><mi>sin</mi><mo>(</mo><mfrac><mi>π</mi><mn>3</mn></mfrac><mo>)</mo><mi>sin</mi><mo>(</mo><mfrac><mi>π</mi><mn>3</mn></mfrac><mo>)</mo><mo>+</mo><mi>cos</mi><mo>(</mo><mfrac><mi>π</mi><mn>3</mn></mfrac><mo>)</mo><mi>cos</mi><mo>(</mo><mfrac><mi>π</mi><mn>3</mn></mfrac><mo>)</mo><mi>cos</mi><mi>π</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "得角",
+              "math": "<math display=\"block\"><mi>θ</mi><mo>=</mo><mfrac><mi>π</mi><mn>3</mn></mfrac></math>"
+            },
+            {
+              "title": "得距离",
+              "math": "<math display=\"block\"><mi>d</mi><mo>=</mo><mi>R</mi><mi>θ</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mn>3</mn></mfrac></math>"
+            }
+          ],
+          "cue": "先代经纬度",
+          "takeaway": "θ=π/3，d=2π/3。"
+        },
+        {
+          "title": "练习：赤道两点",
+          "layout": "concept",
+          "purpose": "practice",
+          "lead": "R=3，纬度均为 0，经度差 δ=5π/4。求较短球面距离。",
+          "blocks": [
+            {
+              "title": "提示",
+              "text": "赤道上，大圆就是赤道；先比较 δ 与 2π−δ。"
+            }
+          ],
+          "cue": "先取短弧",
+          "takeaway": "赤道上，经度差取较短值。",
+          "question_id": "q1"
+        },
+        {
+          "title": "练习反馈",
+          "layout": "concept",
+          "purpose": "answer",
+          "lead": "δ=5π/4 > π，所以最短球心角是 2π−δ=3π/4。",
+          "formula": "<math display=\"block\"><mi>d</mi><mo>=</mo><mi>R</mi><mi>min</mi><mo>(</mo><mi>δ</mi><mo>,</mo><mn>2</mn><mi>π</mi><mo>−</mo><mi>δ</mi><mo>)</mo><mo>=</mo><mn>3</mn><mo>(</mo><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mn>4</mn></mfrac><mo>)</mo><mo>=</mo><mfrac><mrow><mn>9</mn><mi>π</mi></mrow><mn>4</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "易错",
+              "text": "直接把 5π/4 当作球心角会绕远路。"
+            }
+          ],
+          "cue": "核对短弧",
+          "takeaway": "答案：d=9π/4。",
+          "answer_to": "q1"
+        },
+        {
+          "title": "结论速记",
+          "layout": "summary",
+          "purpose": "recap",
+          "lead": "一般位置先算球心角；赤道取经度差短弧，δ 对 2π 取模。",
+          "blocks": [
+            {
+              "title": "一般式",
+              "math": "<math display=\"block\"><mi>cos</mi><mi>θ</mi><mo>=</mo><mi>sin</mi><msub><mi>φ</mi><mn>1</mn></msub><mi>sin</mi><msub><mi>φ</mi><mn>2</mn></msub><mo>+</mo><mi>cos</mi><msub><mi>φ</mi><mn>1</mn></msub><mi>cos</mi><msub><mi>φ</mi><mn>2</mn></msub><mi>cos</mi><mo>(</mo><msub><mi>λ</mi><mn>1</mn></msub><mo>−</mo><msub><mi>λ</mi><mn>2</mn></msub><mo>)</mo></math>"
+            },
+            {
+              "title": "赤道",
+              "math": "<math display=\"block\"><mi>d</mi><mo>=</mo><mi>R</mi><mi>min</mi><mo>(</mo><mi>δ</mi><mo>,</mo><mn>2</mn><mi>π</mi><mo>−</mo><mi>δ</mi><mo>)</mo></math>"
+            }
+          ],
+          "cue": "先短弧后弧长",
+          "takeaway": "先取较短大圆弧，再用 d=Rθ。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Spherical distance",
+      "series": "High School Mathematics · Spherical Geometry",
+      "theme": "academic",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "mode": "student-feed",
+      "goal": "Given a radius and coordinates, determine the shorter great-circle arc and calculate spherical distance.",
+      "cards": [
+        {
+          "title": "Spherical distance",
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "Upper secondary · Solid geometry",
+          "lead": "Find the shorter great-circle distance from coordinates.",
+          "cue": "Set key values",
+          "takeaway": "Use R, central angle θ, and the shorter longitude gap."
+        },
+        {
+          "title": "Take the shorter arc",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "The shortest path on a sphere lies on a great circle through the centre; take the central angle in [0,π].",
+          "formula": "<math display=\"block\"><mi>θ</mi><mo>∈</mo><mo>[</mo><mn>0</mn><mo>,</mo><mi>π</mi><mo>]</mo><mo>,</mo><mi>d</mi><mo>=</mo><mi>R</mi><mi>θ</mi></math>",
+          "blocks": [
+            {
+              "title": "Why",
+              "text": "A great-circle arc has central angle at most π; the shorter arc gives the shorter path."
+            }
+          ],
+          "cue": "Set θ first",
+          "takeaway": "Take θ in [0,π]; arc length d=Rθ."
+        },
+        {
+          "title": "From coordinates to θ",
+          "layout": "derivation",
+          "purpose": "explain",
+          "lead": "Let latitude φ and longitude λ be in radians, with neither point at a pole.",
+          "formula": "<math display=\"block\"><mi>cos</mi><mi>θ</mi><mo>=</mo><mi>sin</mi><msub><mi>φ</mi><mn>1</mn></msub><mi>sin</mi><msub><mi>φ</mi><mn>2</mn></msub><mo>+</mo><mi>cos</mi><msub><mi>φ</mi><mn>1</mn></msub><mi>cos</mi><msub><mi>φ</mi><mn>2</mn></msub><mi>cos</mi><mo>(</mo><msub><mi>λ</mi><mn>1</mn></msub><mo>−</mo><msub><mi>λ</mi><mn>2</mn></msub><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "Condition",
+              "text": "φ∈[−π/2,π/2]; use a common longitude reference."
+            },
+            {
+              "title": "Find θ",
+              "text": "θ=arccos(cosθ), θ∈[0,π]."
+            }
+          ],
+          "cue": "Use arccos",
+          "takeaway": "First find cosθ, then use θ∈[0,π] to get θ."
+        },
+        {
+          "title": "Example: same latitude",
+          "layout": "derivation",
+          "purpose": "example",
+          "lead": "Take R=2, latitudes φ₁=φ₂=π/3, longitudes λ₁=0, λ₂=π.",
+          "formula": "<math display=\"block\"><mi>cos</mi><mi>θ</mi><mo>=</mo><mi>sin</mi><mo>(</mo><mfrac><mi>π</mi><mn>3</mn></mfrac><mo>)</mo><mi>sin</mi><mo>(</mo><mfrac><mi>π</mi><mn>3</mn></mfrac><mo>)</mo><mo>+</mo><mi>cos</mi><mo>(</mo><mfrac><mi>π</mi><mn>3</mn></mfrac><mo>)</mo><mi>cos</mi><mo>(</mo><mfrac><mi>π</mi><mn>3</mn></mfrac><mo>)</mo><mi>cos</mi><mi>π</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Angle",
+              "math": "<math display=\"block\"><mi>θ</mi><mo>=</mo><mfrac><mi>π</mi><mn>3</mn></mfrac></math>"
+            },
+            {
+              "title": "Distance",
+              "math": "<math display=\"block\"><mi>d</mi><mo>=</mo><mi>R</mi><mi>θ</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mn>3</mn></mfrac></math>"
+            }
+          ],
+          "cue": "Substitute first",
+          "takeaway": "θ=π/3, d=2π/3."
+        },
+        {
+          "title": "Practice: equatorial points",
+          "layout": "concept",
+          "purpose": "practice",
+          "lead": "R=3, both latitudes 0, longitude difference δ=5π/4. Find the shorter spherical distance.",
+          "blocks": [
+            {
+              "title": "Hint",
+              "text": "On the equator the great circle is the equator; compare δ with 2π−δ."
+            }
+          ],
+          "cue": "Take the short arc",
+          "takeaway": "On the equator, use the shorter longitude gap.",
+          "question_id": "q1"
+        },
+        {
+          "title": "Practice feedback",
+          "layout": "concept",
+          "purpose": "answer",
+          "lead": "δ=5π/4 > π, so the shortest central angle is 2π−δ=3π/4.",
+          "formula": "<math display=\"block\"><mi>d</mi><mo>=</mo><mi>R</mi><mi>min</mi><mo>(</mo><mi>δ</mi><mo>,</mo><mn>2</mn><mi>π</mi><mo>−</mo><mi>δ</mi><mo>)</mo><mo>=</mo><mn>3</mn><mo>(</mo><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mn>4</mn></mfrac><mo>)</mo><mo>=</mo><mfrac><mrow><mn>9</mn><mi>π</mi></mrow><mn>4</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Common slip",
+              "text": "Using 5π/4 directly as the central angle takes the longer arc."
+            }
+          ],
+          "cue": "Check the short arc",
+          "takeaway": "Answer: d=9π/4.",
+          "answer_to": "q1"
+        },
+        {
+          "title": "Quick recap",
+          "layout": "summary",
+          "purpose": "recap",
+          "lead": "In general, find the central angle; on the equator use the shorter longitude gap, with δ modulo 2π.",
+          "blocks": [
+            {
+              "title": "General",
+              "math": "<math display=\"block\"><mi>cos</mi><mi>θ</mi><mo>=</mo><mi>sin</mi><msub><mi>φ</mi><mn>1</mn></msub><mi>sin</mi><msub><mi>φ</mi><mn>2</mn></msub><mo>+</mo><mi>cos</mi><msub><mi>φ</mi><mn>1</mn></msub><mi>cos</mi><msub><mi>φ</mi><mn>2</mn></msub><mi>cos</mi><mo>(</mo><msub><mi>λ</mi><mn>1</mn></msub><mo>−</mo><msub><mi>λ</mi><mn>2</mn></msub><mo>)</mo></math>"
+            },
+            {
+              "title": "Equator",
+              "math": "<math display=\"block\"><mi>d</mi><mo>=</mo><mi>R</mi><mi>min</mi><mo>(</mo><mi>δ</mi><mo>,</mo><mn>2</mn><mi>π</mi><mo>−</mo><mi>δ</mi><mo>)</mo></math>"
+            }
+          ],
+          "cue": "Short arc first",
+          "takeaway": "Take the shorter great-circle arc, then use d=Rθ."
+        }
+      ]
+    }
+  }
+}
