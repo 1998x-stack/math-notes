@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-M1-C03-02",
+  "fingerprint": "d341a8384db8014bc54c49dc15f6ffb9e1b6a948550cf8fa78449d93b79ddb96",
+  "call_id": "b9d819fcc4bc4c94805761abb7036932",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a4a7b341d1d6f72f7c340ef509706fcdca6353989f6db92129adc79666b32f4d",
+  "image_sha256": [],
+  "usage": {
+    "input": 51975,
+    "output": 16998,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16405,
+    "totalTokens": 68973
+  },
+  "outcome": "completed",
+  "output_sha256": "9d46bd71225990ae2727608987ddaecad9826c04dfb615f58035181ad57efaa7",
+  "completed_at": "2026-12-12T17:02:32.202584+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover loses the Chinese deck's mathematical scope. zh title/lead/takeaway say '一维' (one-dimensional), '两体正碰' (two-body head-on collision), and '两体系统' (two-body system), while en says 'Momentum in collisions', 'Fix a positive direction...', and 'total momentum stays constant'. The scalar signed formula is valid only for 1D components of the chosen two-body system; the English cover can be read as general multi-dimensional collision conservation. Revise the English cover to state one-dimensional two-body collisions and the two-body system, e.g. title 'One-dimensional two-body collisions and momentum conservation' and takeaway 'When net external impulse is negligible, the total momentum of the two-body system is conserved.'"
+      }
+    ],
+    "evidence": [
+      "Page 4 worked example re-solved independently: right positive; initial momentum 2(4)+3(-2)=2 kg m/s; after A is -1 m/s, so 2=2(-1)+3v_B, giving v_B=4/3 m/s to the right; final momentum -2+4=2 kg m/s. Final KE is 1+8/3=11/3 J, less than initial 22 J; restitution 7/18 is in [0,1], so the collision is physically admissible.",
+      "Pages 5-6 practice re-solved independently: right positive; initial momentum 0.6(3)+0.4(-1)=1.4 kg m/s; sticking mass 1.0 kg gives v=1.4 m/s to the right; page 6 equation 1.8-0.4=1.0v and stated answer match. Final KE 0.98 J is less than initial 2.9 J, admissible for a perfectly inelastic collision.",
+      "Pages 2-3 checked: conservation condition and impulse-pair derivation Δp1+Δp2=0, J1=-J2 are consistent for an isolated two-body system; no coefficient of restitution is introduced; Q1 has no numeric answer on page 5 and is followed immediately by answer_to Q1 on page 6.",
+      "Sentence-by-sentence comparison found the English cover scope omission above; no figures are present, so no figure geometry/label checks apply. Content remains within the planned A-Level M1 momentum scope and does not claim official Cambridge verification."
+    ]
+  }
+}
