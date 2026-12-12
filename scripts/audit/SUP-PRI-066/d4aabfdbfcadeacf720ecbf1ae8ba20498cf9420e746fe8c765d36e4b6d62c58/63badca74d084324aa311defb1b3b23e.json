@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-066",
+  "fingerprint": "d4aabfdbfcadeacf720ecbf1ae8ba20498cf9420e746fe8c765d36e4b6d62c58",
+  "call_id": "63badca74d084324aa311defb1b3b23e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "fc36c49794a46d02ea43a3555bc570b6baec9ccfb13d9144278d76151372bf2a",
+  "image_sha256": [],
+  "usage": {
+    "input": 50818,
+    "output": 13921,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13329,
+    "totalTokens": 64739
+  },
+  "outcome": "completed",
+  "output_sha256": "465462a2d867baf60ad67ecb70898ac9a1a813c28c1bcd961ad221235e4479e8",
+  "completed_at": "2026-12-12T23:10:50.930714+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Topic.description says '无盖长方体缺一个底面' (an open cuboid lacks a base). That is wrong: an open container lacks the top/lid, not the bottom base. The deck itself correctly counts one base and omits the top. Correct the topic description to '缺一个顶面/盖' so source and deck agree."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Open tops surface area' is ungrammatical/ambiguous and not equivalent to the Chinese '无盖容器表面积'. Use 'Surface area of open containers' or 'Open-top containers: surface area'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The formula S=lw+2lh+2wh uses l,w,h without defining them and uses implicit multiplication, while later examples use ×. For primary learners, define l=length, w=width, h=height and either write S=l×w+2×l×h+2×w×h or add a labeled open-cuboid diagram."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The formula S=πr²+2πrh uses r,h without defining them. Define r as radius and h as height, and preferably add a cylinder/net diagram showing the one base and lateral rectangle."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The practice card says '列式前先圈出缺少的面' / 'Circle the missing face', but no diagram of the tank is present. Add a simple open-cuboid diagram with the missing top indicated, or change the instruction in both languages to '先说出缺少哪个面' / 'Name the missing face'."
+      }
+    ],
+    "evidence": [
+      "Page 2: correct face count for open cuboid is 1 base + 4 sides; formula S=lw+2lh+2wh is mathematically correct.",
+      "Page 3: 4×3=12; 2×4×2+2×3×2=16+12=28; 12+28=40 dm²; five faces only.",
+      "Page 4: open cylinder has one base plus lateral area 2πrh; S=πr²+2πrh is correct.",
+      "Page 6: 5×4=20; 2×5×3+2×4×3=30+24=54; 20+54=74 dm²; top excluded.",
+      "Both languages use the same dimensions, units, page order, and matching question_id/answer_to; the worked example and practice answer agree."
+    ]
+  }
+}
