@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-006",
+  "fingerprint": "3da04bb2fa95e9af89487f5546206ff03e1977014eaafe885f3ff712c5f52b39",
+  "call_id": "6ad3f79019ed4442a52c309747f6e68d",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "8a4fdea9141311b47e8f0a50815cae9de5b92a8e5d8f298a0fda38c164a1bd7f",
+  "image_sha256": [],
+  "usage": {
+    "input": 51019,
+    "output": 12356,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11948,
+    "totalTokens": 63375
+  },
+  "outcome": "completed",
+  "output_sha256": "815356ed50a21c70497c2facc2556d7975971ce7afd0edea93877aeb3e1bdcbf",
+  "completed_at": "2026-12-12T20:18:19.873323+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The Chinese takeaway says '外层导数 × 内层导数，顺序不要漏。' ('do not omit the order'), while the English says 'do not omit the inner one.' This is not translation-equivalent and can mislead students because multiplication order is commutative; the omitted factor is the inner derivative. Replace the Chinese with '外层导数 × 内层导数，内层导数不要漏。'"
+      }
+    ],
+    "evidence": [
+      "Page 2: condition correctly requires g differentiable at x and f differentiable at g(x); formula y'=f'(g(x))g'(x) is correct.",
+      "Page 3: for y=(2x+1)^3, u=2x+1 gives dy/dx=3u^2·2=6(2x+1)^2; the displayed answer is correct.",
+      "Pages 4-5: practice y=(3x−2)^4 has u=3x−2, so dy/dx=4u^3·3=12(3x−2)^3; the answer page matches and follows immediately.",
+      "Page 6: summary correctly identifies inner/outer layers, multiplication by the inner derivative, and substitution back to x.",
+      "Deck-level: no false exam-board provenance; the content is generic chain-rule material appropriate to a high-school supplement.",
+      "Bilingual check: pages 1, 3, 4, 5 and 6 are mathematically and pedagogically equivalent; the page 2 takeaway is the sole identified mismatch."
+    ]
+  }
+}
