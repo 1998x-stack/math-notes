@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S2-C18-002",
+  "fingerprint": "48edf22e4cc7f6a42fa095b9665af7d0fdb8045dfeee6bcc4bef3f24ff7b7811",
+  "call_id": "449e80dfb1ec40898d16b936dec2c86c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "87f848ba32e8a0cf3fd9966024cf5828e9aa23535d39e916a7184e1bea4b05e5",
+  "image_sha256": [],
+  "usage": {
+    "input": 51072,
+    "output": 20274,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19450,
+    "totalTokens": 71346
+  },
+  "outcome": "completed",
+  "output_sha256": "157b5ae9edc6adc2a170a68aa6966513513081fa19e54b7a10c55757a99150f5",
+  "completed_at": "2026-12-12T15:49:34.662129+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P0",
+        "message": "The example block '每个 3 元子集等可能；P=3/12=1/4' / 'Every subset of size 3 is equally likely; P=3/12=1/4' conflates the probability of a 3-element subset with the inclusion probability of an individual. For N=12,n=3, a particular 3-subset has probability 1/C(12,3)=1/220, while 3/12=1/4 is a specified individual's inclusion probability. Explicitly label P as individual inclusion probability (or state the subset probability) in both languages."
+      },
+      {
+        "page": 7,
+        "severity": "P0",
+        "message": "After fixing r=3, the sample 3,7,11,15,19 is deterministic; the claim '每个个体被抽到概率为 5/20=1/4' / 'Each individual has inclusion probability 5/20=1/4' is only true as an unconditional design probability when the random start is uniformly chosen from 1..4 before it is observed. Conditional on r=3, included labels have probability 1 and the others 0. Clarify the conditioning or move the probability statement to the method design."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The stratified example '1.5+1.5 调成 2+1 或 1+2' gives a valid integer allocation summing to 3, but it does not specify how the extra unit is assigned. With two strata of size 6, a deterministic 2+1 allocation gives stratum inclusion probabilities 2/6 and 1/6, not equal 1/4. If equal marginal inclusion is intended, randomize which stratum receives the extra unit; otherwise state that the allocation is approximate and inclusion probabilities differ by stratum."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The cover title '抽样技术：等概率' / 'Sampling: Equal Chance' overgeneralizes: stratified sampling with integer rounding is not automatically equal-probability. Qualify the title (e.g. '抽样技术：随机与分配' / 'Sampling: randomness and allocation') or add a deck-level condition that equal inclusion probability holds only under proportional allocation with suitable rounding/randomization."
+      }
+    ],
+    "evidence": [
+      "Page 2: SRS without replacement with N=12,n=3 gives individual inclusion probability 3/12=1/4; the probability of any particular 3-subset is 1/C(12,3)=1/220.",
+      "Page 3: Systematic sampling with N=12,n=3,k=12/3=4 and r=2 gives 2,6,10; over a uniformly random start r in {1,2,3,4} each individual has inclusion probability 1/4.",
+      "Page 5: Stratified 6+6,n=3 has proportional shares 1.5+1.5; integer allocations 2+1 or 1+2 sum to 3, but deterministic assignment produces 2/6 and 1/6 stratum inclusion probabilities.",
+      "Page 6-7: N=20,n=5,k=4,r=3 gives 3,7,11,15,19; this sample is correct. The design inclusion probability over random r is 5/20=1/4, but conditional on r=3 it is deterministic.",
+      "Both languages have the same card order, formulas, numerical answers, and practice-answer pairing; no untranslated mathematical text or figure mismatch was found. The source scope is grade-12 statistics 'sampling techniques' and the deck does not claim exam provenance."
+    ]
+  }
+}
