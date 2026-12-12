@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-040",
+  "fingerprint": "3423eb76341c388f67d8f42f86080ab36ee9b71e5a482a087599c0855150c4ff",
+  "call_id": "9f48097ece71453bbd44968ba63a9854",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "01081fa9dc950303be2f70b630659e9288f38e60eaff123e5f30fd817d8aea71",
+  "image_sha256": [],
+  "repair_round": 0,
+  "usage": {
+    "input": 49547,
+    "output": 18232,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15830,
+    "totalTokens": 67779
+  },
+  "outcome": "completed",
+  "output_sha256": "3595781c30219d00606c32130303e17e48e7b63e527d81f43ed03145d8205e57",
+  "completed_at": "2026-12-12T21:03:25.006204+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "复合函数定义域的两层约束",
+      "series": "高中数学 · 函数补充",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "给定复合函数，能同时检查内层定义域与内层输出的外层条件，并写出定义域。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "title": "复合函数定义域",
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "高中数学 · 速览",
+          "lead": "先查内层定义域，再查外层输出。",
+          "blocks": [
+            {
+              "title": "规则",
+              "text": "两层条件同时成立。"
+            }
+          ],
+          "cue": "顺序",
+          "takeaway": "先内后外，取交集。"
+        },
+        {
+          "title": "定义：两层条件",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "设 f 与 g 为函数；复合函数 f(g(x)) 的定义域由两步交集确定。",
+          "formula": "<math display=\"block\"><mi>Dom</mi><mo>(</mo><mi>f</mi><mo>∘</mo><mi>g</mi><mo>)</mo><mo>=</mo><mo>{</mo><mi>x</mi><mo>∈</mo><mi>Dom</mi><mo>(</mo><mi>g</mi><mo>)</mo><mo>:</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>∈</mo><mi>Dom</mi><mo>(</mo><mi>f</mi><mo>)</mo><mo>}</mo></math>",
+          "blocks": [
+            {
+              "title": "内层",
+              "text": "先要求 x 在 g 的定义域内。"
+            },
+            {
+              "title": "外层",
+              "text": "再要求 g(x) 在 f 的定义域内。"
+            },
+            {
+              "title": "交集",
+              "text": "两个条件同时成立，不能只看外层解析式。"
+            }
+          ],
+          "cue": "判断顺序",
+          "takeaway": "先内后外，最后取交集。"
+        },
+        {
+          "title": "例题：两层定义域都要查",
+          "layout": "derivation",
+          "purpose": "example",
+          "lead": "取 f(u)=1/(u−1)，g(x)=√x。",
+          "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><msqrt><mi>x</mi></msqrt><mo>−</mo><mn>1</mn></mrow></mfrac></math>",
+          "blocks": [
+            {
+              "title": "内层定义域",
+              "text": "g 需要 x≥0。"
+            },
+            {
+              "title": "外层禁区",
+              "text": "f 需要 g(x)≠1，即 √x≠1，所以 x≠1。"
+            },
+            {
+              "title": "合并",
+              "text": "x≥0 且 x≠1，定义域为 [0,1)∪(1,+∞)。"
+            }
+          ],
+          "cue": "检查条件",
+          "takeaway": "内层给起点，外层去掉禁区值。"
+        },
+        {
+          "title": "练习：换一个外层",
+          "layout": "concept",
+          "purpose": "practice",
+          "lead": "设 f(u)=1/u，g(x)=√(x−1)。求 f(g(x)) 的定义域。",
+          "blocks": [
+            {
+              "title": "任务",
+              "text": "分别写出内层与外层限制，再取交集。"
+            },
+            {
+              "title": "注意",
+              "text": "外层取倒数时，分母不能为 0。"
+            }
+          ],
+          "cue": "独立完成",
+          "takeaway": "先列条件，再合并。",
+          "question_id": "SUP-SEN-040-practice-1"
+        },
+        {
+          "title": "答案：外层输入不为零",
+          "layout": "summary",
+          "purpose": "answer",
+          "lead": "对 f(u)=1/u，g(x)=√(x−1)，逐步求交集。",
+          "blocks": [
+            {
+              "title": "内层",
+              "text": "x−1≥0，所以 x≥1。"
+            },
+            {
+              "title": "外层",
+              "text": "1/√(x−1) 需 x−1≠0，故 x≠1。"
+            },
+            {
+              "title": "合并",
+              "text": "x≥1 且 x≠1，得 x>1；定义域 (1,+∞)。"
+            }
+          ],
+          "cue": "核对",
+          "takeaway": "内层给出下界，外层排除零点。",
+          "answer_to": "SUP-SEN-040-practice-1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Domain of composite functions",
+      "series": "High-school mathematics · functions",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Given a composite function, check both the inner domain and the outer condition on its output, then state the domain.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "title": "Composite domains",
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "High school · quick view",
+          "lead": "Check inner domain, then outer output.",
+          "blocks": [
+            {
+              "title": "Rule",
+              "text": "Both layers must hold."
+            }
+          ],
+          "cue": "Order",
+          "takeaway": "Inside first, intersect."
+        },
+        {
+          "title": "Definition: both conditions",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "For functions f and g, the domain of f(g(x)) is determined by two conditions.",
+          "formula": "<math display=\"block\"><mi>Dom</mi><mo>(</mo><mi>f</mi><mo>∘</mo><mi>g</mi><mo>)</mo><mo>=</mo><mo>{</mo><mi>x</mi><mo>∈</mo><mi>Dom</mi><mo>(</mo><mi>g</mi><mo>)</mo><mo>:</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>∈</mo><mi>Dom</mi><mo>(</mo><mi>f</mi><mo>)</mo><mo>}</mo></math>",
+          "blocks": [
+            {
+              "title": "Inner",
+              "text": "First require x to be in the domain of g."
+            },
+            {
+              "title": "Outer",
+              "text": "Then require g(x) to lie in the domain of f."
+            },
+            {
+              "title": "Intersection",
+              "text": "Both conditions must hold; checking only the outer expression is not enough."
+            }
+          ],
+          "cue": "Order",
+          "takeaway": "Inside first, then intersect."
+        },
+        {
+          "title": "Example: check both layers",
+          "layout": "derivation",
+          "purpose": "example",
+          "lead": "Take f(u)=1/(u−1) and g(x)=√x.",
+          "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><msqrt><mi>x</mi></msqrt><mo>−</mo><mn>1</mn></mrow></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Inner domain",
+              "text": "g needs x≥0."
+            },
+            {
+              "title": "Outer exclusion",
+              "text": "f needs g(x)≠1, i.e. √x≠1, so x≠1."
+            },
+            {
+              "title": "Combine",
+              "text": "x≥0 and x≠1 gives [0,1)∪(1,+∞)."
+            }
+          ],
+          "cue": "Check conditions",
+          "takeaway": "Inner gives the endpoint; outer removes the forbidden value."
+        },
+        {
+          "title": "Practice: new outer function",
+          "layout": "concept",
+          "purpose": "practice",
+          "lead": "Let f(u)=1/u and g(x)=√(x−1). Find the domain of f(g(x)).",
+          "blocks": [
+            {
+              "title": "Task",
+              "text": "Write inner and outer restrictions separately, then intersect."
+            },
+            {
+              "title": "Note",
+              "text": "When taking a reciprocal outside, its denominator cannot be 0."
+            }
+          ],
+          "cue": "Try it",
+          "takeaway": "List conditions, then combine.",
+          "question_id": "SUP-SEN-040-practice-1"
+        },
+        {
+          "title": "Answer: nonzero outer input",
+          "layout": "summary",
+          "purpose": "answer",
+          "lead": "For f(u)=1/u and g(x)=√(x−1), intersect the steps.",
+          "blocks": [
+            {
+              "title": "Inner",
+              "text": "x−1≥0, so x≥1."
+            },
+            {
+              "title": "Outer",
+              "text": "1/√(x−1) needs x−1≠0, so x≠1."
+            },
+            {
+              "title": "Combine",
+              "text": "x≥1 and x≠1 gives x>1; domain (1,+∞)."
+            }
+          ],
+          "cue": "Check",
+          "takeaway": "Inner gives the endpoint; outer removes the zero.",
+          "answer_to": "SUP-SEN-040-practice-1"
+        }
+      ]
+    }
+  }
+}
