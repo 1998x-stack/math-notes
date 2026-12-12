@@ -1,0 +1,117 @@
+{
+  "title": "正态概率与反求分位点",
+  "series": "A-Level S1 · 正态分布",
+  "theme": "textbook",
+  "mode": "student-feed",
+  "goal": "能先判断尾部，再用标准化和 Φ 值反求分位点。",
+  "platform": "wechat",
+  "stage": "a-level",
+  "language": "zh-CN",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "purpose": "hook",
+      "eyebrow": "A-Level S1 · 学生速学",
+      "title": "正态分位点反求",
+      "lead": "用概率反求分位点。",
+      "cue": "反求分位点",
+      "takeaway": "先标出要求的尾部。"
+    },
+    {
+      "layout": "concept",
+      "purpose": "explain",
+      "title": "尾部概率先画哪一边",
+      "lead": "设 X~N(μ,σ²)，σ>0；Φ 是标准正态分布函数。",
+      "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>&gt;</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>Φ</mi><mo>(</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac><mo>)</mo></math>",
+      "blocks": [
+        {
+          "title": "右尾",
+          "text": "P(X>x) 对应 1−左侧面积。",
+          "tone": "accent"
+        },
+        {
+          "title": "左尾",
+          "text": "P(X<x) 对应 Φ(z)，注意方向。",
+          "tone": "neutral"
+        }
+      ],
+      "cue": "先定尾部",
+      "takeaway": "先标出尾部，再查表或反求。"
+    },
+    {
+      "layout": "derivation",
+      "purpose": "example",
+      "title": "例题：右尾概率",
+      "lead": "X~N(50,4²)，求 P(X>58)。",
+      "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>&gt;</mo><mn>58</mn><mo>)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>Φ</mi><mo>(</mo><mn>2</mn><mo>)</mo></math>",
+      "blocks": [
+        {
+          "title": "标准化",
+          "text": "z=(58−50)/4=2。",
+          "tone": "accent"
+        },
+        {
+          "title": "查表",
+          "text": "Φ(2)≈0.9772，所以 P(X>58)≈0.0228。",
+          "tone": "neutral"
+        }
+      ],
+      "cue": "先标准化",
+      "takeaway": "右尾概率 = 1−左侧面积。"
+    },
+    {
+      "layout": "derivation",
+      "purpose": "example",
+      "title": "例题：反求分位点",
+      "lead": "X~N(50,4²)，已知 P(X<x)=0.95，求 x。",
+      "formula": "<math display=\"block\"><mi>Φ</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mn>0.95</mn><mo>,</mo><mi>z</mi><mo>≈</mo><mn>1.6449</mn></math>",
+      "blocks": [
+        {
+          "title": "读表",
+          "text": "左侧面积 0.95 对应 z≈1.6449。",
+          "tone": "accent"
+        },
+        {
+          "title": "还原",
+          "text": "x=μ+σz≈50+4×1.6449≈56.6。",
+          "tone": "neutral"
+        }
+      ],
+      "cue": "由左尾反求",
+      "takeaway": "先由概率得 z，再用 x=μ+σz 还原。"
+    },
+    {
+      "layout": "concept",
+      "purpose": "practice",
+      "title": "随堂练习：反求分位点",
+      "lead": "设 X~N(20,3²)，且 P(X<a)=0.90，求 a（保留1位小数）。",
+      "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>&lt;</mo><mi>a</mi><mo>)</mo><mo>=</mo><mn>0.90</mn></math>",
+      "cue": "先定左尾",
+      "takeaway": "写出 z 值后再还原 a，答案在下一页。",
+      "question_id": "q-inverse-a"
+    },
+    {
+      "layout": "summary",
+      "purpose": "answer",
+      "title": "答案与检查",
+      "lead": "由 Φ(z)=0.90 得 z≈1.2816，再还原 a。",
+      "formula": "<math display=\"block\"><mi>Φ</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mn>0.90</mn><mo>,</mo><mi>z</mi><mo>≈</mo><mn>1.2816</mn></math>",
+      "blocks": [
+        {
+          "title": "还原",
+          "text": "a=20+3z≈20+3×1.2816≈23.8。",
+          "tone": "accent"
+        },
+        {
+          "title": "检查",
+          "text": "因为 0.90 是左尾面积，所以 a>20。",
+          "tone": "neutral"
+        }
+      ],
+      "cue": "核对尾部",
+      "takeaway": "左尾概率 0.90 对应 z≈1.2816，故 a≈23.8。",
+      "answer_to": "q-inverse-a"
+    }
+  ]
+}
