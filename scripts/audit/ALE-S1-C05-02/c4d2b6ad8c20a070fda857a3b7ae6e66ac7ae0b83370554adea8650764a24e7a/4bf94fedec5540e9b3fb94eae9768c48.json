@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S1-C05-02",
+  "fingerprint": "c4d2b6ad8c20a070fda857a3b7ae6e66ac7ae0b83370554adea8650764a24e7a",
+  "call_id": "4bf94fedec5540e9b3fb94eae9768c48",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "012fdfbe83781db8589efc7ed8466f2520e1cd2d8edd04a410d0d080a4b264da",
+  "image_sha256": [],
+  "repair_round": 1,
+  "usage": {
+    "input": 55552,
+    "output": 14927,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12658,
+    "totalTokens": 70479
+  },
+  "outcome": "completed",
+  "output_sha256": "1d45c1e813d8af216c4e41944eab918362b34b802198b353c9c783286f7d3f06",
+  "completed_at": "2026-12-12T19:28:35.465532+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "正态概率与反求参数",
+      "series": "A-Level S1 · 正态分布",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "能先判断尾部，再用标准化和 Φ 值反求分位点或参数。",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "A-Level S1 · 学生速学",
+          "title": "正态分布反求",
+          "lead": "用概率反求分位点或参数。",
+          "cue": "反求参数",
+          "takeaway": "先标出要求的尾部。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "尾部概率先画哪一边",
+          "lead": "设 X~N(μ,σ²)，σ>0；Φ 是标准正态分布函数。",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>&gt;</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>Φ</mi><mo>(</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "右尾",
+              "text": "P(X>x) 对应 1−左侧面积。",
+              "tone": "accent"
+            },
+            {
+              "title": "左尾",
+              "text": "P(X<x) 对应 Φ(z)，注意方向。",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "先定尾部",
+          "takeaway": "先标出尾部，再查表或反求。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "例题：右尾概率",
+          "lead": "X~N(50,4²)，求 P(X>58)。",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>&gt;</mo><mn>58</mn><mo>)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>Φ</mi><mo>(</mo><mn>2</mn><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "标准化",
+              "text": "z=(58−50)/4=2。",
+              "tone": "accent"
+            },
+            {
+              "title": "查表",
+              "text": "Φ(2)=0.9772，所以 P(X>58)=0.0228。",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "先标准化",
+          "takeaway": "右尾概率 = 1−左侧面积。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "例题：反求分位点",
+          "lead": "X~N(50,4²)，已知 P(X<x)=0.95，求 x。",
+          "formula": "<math display=\"block\"><mi>Φ</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mn>0.95</mn><mo>,</mo><mi>z</mi><mo>=</mo><mn>1.6449</mn></math>",
+          "blocks": [
+            {
+              "title": "读表",
+              "text": "左侧面积 0.95 对应 z=1.6449。",
+              "tone": "accent"
+            },
+            {
+              "title": "还原",
+              "text": "x=μ+σz=50+4×1.6449≈56.6。",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "由左尾反求",
+          "takeaway": "先由概率得 z，再用 x=μ+σz 还原。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "随堂练习：反求上界",
+          "lead": "设 X~N(20,3²)，且 P(X<a)=0.90，求 a（保留1位小数）。",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>&lt;</mo><mi>a</mi><mo>)</mo><mo>=</mo><mn>0.90</mn></math>",
+          "cue": "先定左尾",
+          "takeaway": "写出 z 值后再还原 a，答案在下一页。",
+          "question_id": "q-inverse-a"
+        },
+        {
+          "layout": "summary",
+          "purpose": "answer",
+          "title": "答案与检查",
+          "lead": "由 Φ(z)=0.90 得 z=1.2816，再还原 a。",
+          "formula": "<math display=\"block\"><mi>Φ</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mn>0.90</mn><mo>,</mo><mi>z</mi><mo>=</mo><mn>1.2816</mn></math>",
+          "blocks": [
+            {
+              "title": "还原",
+              "text": "a=20+3×1.2816≈23.8。",
+              "tone": "accent"
+            },
+            {
+              "title": "检查",
+              "text": "因为 0.90 是左尾面积，所以 a>20。",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "核对尾部",
+          "takeaway": "左尾概率 0.90 对应 z≈1.2816，故 a≈23.8。",
+          "answer_to": "q-inverse-a"
+        }
+      ]
+    },
+    "en": {
+      "title": "Normal probabilities and parameters",
+      "series": "A-Level S1 · Normal distribution",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "Identify the required tail, standardise, and use Φ values to find a quantile or parameter.",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "A-Level S1 · Study",
+          "title": "Inverse normal",
+          "lead": "Use probabilities to find quantiles or parameters.",
+          "cue": "Work back",
+          "takeaway": "Mark the tail first."
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "Which tail? Draw it first",
+          "lead": "X~N(μ,σ²), σ>0. Φ is the standard normal CDF.",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>&gt;</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>Φ</mi><mo>(</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "Upper tail",
+              "text": "P(X>x) uses 1−left area.",
+              "tone": "accent"
+            },
+            {
+              "title": "Lower tail",
+              "text": "P(X<x) uses Φ(z). Keep the direction.",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "Draw the tail first",
+          "takeaway": "Mark the tail first, then read or invert."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "Example: upper tail",
+          "lead": "X~N(50,4²). Find P(X>58).",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>&gt;</mo><mn>58</mn><mo>)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>Φ</mi><mo>(</mo><mn>2</mn><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "Standardise",
+              "text": "z=(58−50)/4=2.",
+              "tone": "accent"
+            },
+            {
+              "title": "Table",
+              "text": "Φ(2)=0.9772, so P(X>58)=0.0228.",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "Standardise first",
+          "takeaway": "Upper tail = 1−left area."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "Example: inverse quantile",
+          "lead": "X~N(50,4²). Given P(X<x)=0.95, find x.",
+          "formula": "<math display=\"block\"><mi>Φ</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mn>0.95</mn><mo>,</mo><mi>z</mi><mo>=</mo><mn>1.6449</mn></math>",
+          "blocks": [
+            {
+              "title": "Read table",
+              "text": "Left area 0.95 gives z=1.6449.",
+              "tone": "accent"
+            },
+            {
+              "title": "Restore",
+              "text": "x=μ+σz=50+4×1.6449≈56.6.",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "Invert the left tail",
+          "takeaway": "Find z, then use x=μ+σz."
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "Practice: inverse bound",
+          "lead": "Let X~N(20,3²) and P(X<a)=0.90. Find a to 1 decimal place.",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>&lt;</mo><mi>a</mi><mo>)</mo><mo>=</mo><mn>0.90</mn></math>",
+          "cue": "Fix the left tail",
+          "takeaway": "Find z, then restore a. Answer next page.",
+          "question_id": "q-inverse-a"
+        },
+        {
+          "layout": "summary",
+          "purpose": "answer",
+          "title": "Answer and check",
+          "lead": "From Φ(z)=0.90, z=1.2816; then restore a.",
+          "formula": "<math display=\"block\"><mi>Φ</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mn>0.90</mn><mo>,</mo><mi>z</mi><mo>=</mo><mn>1.2816</mn></math>",
+          "blocks": [
+            {
+              "title": "Restore",
+              "text": "a=20+3×1.2816≈23.8.",
+              "tone": "accent"
+            },
+            {
+              "title": "Check",
+              "text": "0.90 is the left-tail area, so a>20.",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "Check the tail",
+          "takeaway": "Left tail 0.90 gives z≈1.2816, so a≈23.8.",
+          "answer_to": "q-inverse-a"
+        }
+      ]
+    }
+  }
+}
