@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-027",
+  "fingerprint": "d6ac0e1949f9055b2c5f286e627b941045e9692f5e786bcea5390d02c7c2b68d",
+  "call_id": "57a63c17559146cf80caa0b840542f0b",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e87730501ded271a443fb7374fb7561be605d44361898862aa0ad5b14c4097bd",
+  "image_sha256": [],
+  "repair_round": 3,
+  "usage": {
+    "input": 57060,
+    "output": 9405,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 5928,
+    "totalTokens": 66465
+  },
+  "outcome": "completed",
+  "output_sha256": "dd7c372ddb514eac389e8e85d3aa306faef8bfcfae70158ffad197a95e727e9c",
+  "completed_at": "2026-12-12T20:47:41.785069+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "超几何分布",
+      "series": "高中数学 · 概率补充",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "给定 N、K、n 与 k，能写出超几何分布概率并先核对支持范围。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "title": "超几何分布",
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "高中 · 不放回抽样",
+          "lead": "抽 n 个，不放回，成功个数 X 如何求概率？",
+          "blocks": [
+            {
+              "title": "先看条件",
+              "text": "不放回时，每抽一次都会改变剩余构成。",
+              "tone": "accent"
+            }
+          ],
+          "cue": "先看条件",
+          "takeaway": "不放回，成功数不是二项分布。"
+        },
+        {
+          "title": "定义与条件",
+          "layout": "concept",
+          "purpose": "explain",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo>)</mo><mo>=</mo><mfrac><msub><mi>a</mi><mi>k</mi></msub><mrow><mi>C</mi><mo>(</mo><mi>N</mi><mo>,</mo><mi>n</mi><mo>)</mo></mrow></mfrac></math>",
+          "blocks": [
+            {
+              "title": "总体与条件",
+              "text": "N 个对象中 K 个目标，抽 n 个且不放回；N、K、n、k 为整数，N>0，0≤K,n≤N，且 n 个对象等可能地组成样本。",
+              "tone": "neutral"
+            },
+            {
+              "title": "分子",
+              "math": "<math display=\"block\"><msub><mi>a</mi><mi>k</mi></msub><mo>=</mo><mi>C</mi><mo>(</mo><mi>K</mi><mo>,</mo><mi>k</mi><mo>)</mo><mi>C</mi><mo>(</mo><mi>N</mi><mo>−</mo><mi>K</mi><mo>,</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>)</mo></math>",
+              "tone": "accent"
+            }
+          ],
+          "cue": "参数先记",
+          "takeaway": "N、K、n 固定后，P(X=k) 只随 k 变。"
+        },
+        {
+          "title": "支持范围",
+          "layout": "derivation",
+          "purpose": "explain",
+          "formula": "<math display=\"block\"><msub><mi>k</mi><mn>1</mn></msub><mo>≤</mo><mi>k</mi><mo>≤</mo><msub><mi>k</mi><mn>2</mn></msub></math>",
+          "blocks": [
+            {
+              "title": "下界",
+              "math": "<math display=\"block\"><msub><mi>k</mi><mn>1</mn></msub><mo>=</mo><mo>max</mo><mo>(</mo><mn>0</mn><mo>,</mo><mi>n</mi><mo>−</mo><mi>N</mi><mo>+</mo><mi>K</mi><mo>)</mo></math>",
+              "tone": "neutral"
+            },
+            {
+              "title": "上界",
+              "math": "<math display=\"block\"><msub><mi>k</mi><mn>2</mn></msub><mo>=</mo><mo>min</mo><mo>(</mo><mi>n</mi><mo>,</mo><mi>K</mi><mo>)</mo></math>",
+              "tone": "neutral"
+            },
+            {
+              "title": "范围外",
+              "text": "k 在支持范围外时，P(X=k)=0。",
+              "tone": "secondary"
+            }
+          ],
+          "cue": "先定 k 范围",
+          "takeaway": "先检查支持范围，再计算组合数。"
+        },
+        {
+          "title": "例题：算概率",
+          "layout": "methods",
+          "purpose": "example",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mn>2</mn><mo>)</mo><mo>=</mo><mfrac><mn>36</mn><mn>120</mn></mfrac><mo>=</mo><mfrac><mn>3</mn><mn>10</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "设定",
+              "text": "N=10，K=4，n=3；目标 4 个，非目标 6 个。",
+              "tone": "neutral"
+            },
+            {
+              "title": "分子",
+              "text": "C(4,2)C(6,1)=6×6=36。",
+              "tone": "accent"
+            },
+            {
+              "title": "分母",
+              "text": "C(10,3)=120。",
+              "tone": "secondary"
+            }
+          ],
+          "cue": "先列参数",
+          "takeaway": "目标与非目标分开数，再除以全部样本。"
+        },
+        {
+          "title": "练习：求概率",
+          "layout": "concept",
+          "purpose": "practice",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mn>1</mn><mo>)</mo><mo>=</mo><mtext>?</mtext></math>",
+          "blocks": [
+            {
+              "title": "题目",
+              "text": "N=8，K=3，n=2，不放回。求 P(X=1)。",
+              "tone": "neutral"
+            },
+            {
+              "title": "要求",
+              "text": "先写 X 的支持范围，再算组合数。",
+              "tone": "accent"
+            }
+          ],
+          "cue": "独立作答",
+          "takeaway": "先判断 X=1 是否在支持范围内。",
+          "question_id": "q1"
+        },
+        {
+          "title": "答案：15/28",
+          "layout": "derivation",
+          "purpose": "answer",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mn>1</mn><mo>)</mo><mo>=</mo><mfrac><mn>15</mn><mn>28</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "计算",
+              "text": "支持范围 0≤X≤2；C(3,1)=3，C(5,1)=5，C(8,2)=28，故 3×5/28=15/28。",
+              "tone": "accent"
+            },
+            {
+              "title": "核对",
+              "text": "分母数全部 2 个样本，不是 8×2。",
+              "tone": "secondary"
+            }
+          ],
+          "cue": "核对分母",
+          "takeaway": "分母数全部 2 个样本，不是 8×2。",
+          "answer_to": "q1"
+        },
+        {
+          "title": "速查",
+          "layout": "summary",
+          "purpose": "recap",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo>)</mo><mo>=</mo><mfrac><msub><mi>a</mi><mi>k</mi></msub><mrow><mi>C</mi><mo>(</mo><mi>N</mi><mo>,</mo><mi>n</mi><mo>)</mo></mrow></mfrac></math>",
+          "blocks": [
+            {
+              "title": "分子",
+              "math": "<math display=\"block\"><msub><mi>a</mi><mi>k</mi></msub><mo>=</mo><mi>C</mi><mo>(</mo><mi>K</mi><mo>,</mo><mi>k</mi><mo>)</mo><mi>C</mi><mo>(</mo><mi>N</mi><mo>−</mo><mi>K</mi><mo>,</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>)</mo></math>",
+              "tone": "accent"
+            },
+            {
+              "title": "条件与替代",
+              "text": "有限总体、等可能、不放回；放回抽样改用二项分布。",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "逐项检查",
+          "takeaway": "先定支持范围，再代组合数。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Hypergeometric distribution",
+      "series": "High school mathematics · Probability supplement",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Given N, K, n and k, write the hypergeometric probability and check the support first.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "title": "Hypergeometric model",
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "High school · no replacement",
+          "lead": "Draw n items without replacement. How likely are X successes?",
+          "blocks": [
+            {
+              "title": "Check",
+              "text": "Without replacement, each draw changes what remains.",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Check",
+          "takeaway": "Without replacement, this is not binomial."
+        },
+        {
+          "title": "Definition and conditions",
+          "layout": "concept",
+          "purpose": "explain",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo>)</mo><mo>=</mo><mfrac><msub><mi>a</mi><mi>k</mi></msub><mrow><mi>C</mi><mo>(</mo><mi>N</mi><mo>,</mo><mi>n</mi><mo>)</mo></mrow></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Population and conditions",
+              "text": "Among N objects, K are targets; draw n without replacement; N, K, n, k are integers, N>0, 0≤K,n≤N, and the n objects form a uniformly random sample.",
+              "tone": "neutral"
+            },
+            {
+              "title": "Numerator",
+              "math": "<math display=\"block\"><msub><mi>a</mi><mi>k</mi></msub><mo>=</mo><mi>C</mi><mo>(</mo><mi>K</mi><mo>,</mo><mi>k</mi><mo>)</mo><mi>C</mi><mo>(</mo><mi>N</mi><mo>−</mo><mi>K</mi><mo>,</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>)</mo></math>",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Inputs first",
+          "takeaway": "With N, K and n fixed, P(X=k) depends on k."
+        },
+        {
+          "title": "Support range",
+          "layout": "derivation",
+          "purpose": "explain",
+          "formula": "<math display=\"block\"><msub><mi>k</mi><mn>1</mn></msub><mo>≤</mo><mi>k</mi><mo>≤</mo><msub><mi>k</mi><mn>2</mn></msub></math>",
+          "blocks": [
+            {
+              "title": "Lower bound",
+              "math": "<math display=\"block\"><msub><mi>k</mi><mn>1</mn></msub><mo>=</mo><mo>max</mo><mo>(</mo><mn>0</mn><mo>,</mo><mi>n</mi><mo>−</mo><mi>N</mi><mo>+</mo><mi>K</mi><mo>)</mo></math>",
+              "tone": "neutral"
+            },
+            {
+              "title": "Upper bound",
+              "math": "<math display=\"block\"><msub><mi>k</mi><mn>2</mn></msub><mo>=</mo><mo>min</mo><mo>(</mo><mi>n</mi><mo>,</mo><mi>K</mi><mo>)</mo></math>",
+              "tone": "neutral"
+            },
+            {
+              "title": "Outside",
+              "text": "Outside the support, P(X=k)=0.",
+              "tone": "secondary"
+            }
+          ],
+          "cue": "Bound k first",
+          "takeaway": "Check the support before evaluating combinations."
+        },
+        {
+          "title": "Worked example",
+          "layout": "methods",
+          "purpose": "example",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mn>2</mn><mo>)</mo><mo>=</mo><mfrac><mn>36</mn><mn>120</mn></mfrac><mo>=</mo><mfrac><mn>3</mn><mn>10</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Given",
+              "text": "N=10, K=4, n=3; 4 targets, 6 other items.",
+              "tone": "neutral"
+            },
+            {
+              "title": "Numerator",
+              "text": "C(4,2)C(6,1)=6×6=36.",
+              "tone": "accent"
+            },
+            {
+              "title": "Denominator",
+              "text": "C(10,3)=120.",
+              "tone": "secondary"
+            }
+          ],
+          "cue": "List inputs",
+          "takeaway": "Count targets and other items separately, then divide by all samples."
+        },
+        {
+          "title": "Practice: find a probability",
+          "layout": "concept",
+          "purpose": "practice",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mn>1</mn><mo>)</mo><mo>=</mo><mtext>?</mtext></math>",
+          "blocks": [
+            {
+              "title": "Problem",
+              "text": "N=8, K=3, n=2, without replacement. Find P(X=1).",
+              "tone": "neutral"
+            },
+            {
+              "title": "Requirement",
+              "text": "Write the support of X first, then use combinations.",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Try it",
+          "takeaway": "First check whether X=1 lies in the support.",
+          "question_id": "q1"
+        },
+        {
+          "title": "Answer: 15/28",
+          "layout": "derivation",
+          "purpose": "answer",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mn>1</mn><mo>)</mo><mo>=</mo><mfrac><mn>15</mn><mn>28</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Calculate",
+              "text": "Support 0≤X≤2; C(3,1)=3, C(5,1)=5, C(8,2)=28, so 3×5/28=15/28.",
+              "tone": "accent"
+            },
+            {
+              "title": "Check",
+              "text": "The denominator counts all samples of size 2, not 8×2.",
+              "tone": "secondary"
+            }
+          ],
+          "cue": "Check denominator",
+          "takeaway": "The denominator counts all samples of size 2, not 8×2.",
+          "answer_to": "q1"
+        },
+        {
+          "title": "Quick check",
+          "layout": "summary",
+          "purpose": "recap",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo>)</mo><mo>=</mo><mfrac><msub><mi>a</mi><mi>k</mi></msub><mrow><mi>C</mi><mo>(</mo><mi>N</mi><mo>,</mo><mi>n</mi><mo>)</mo></mrow></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Numerator",
+              "math": "<math display=\"block\"><msub><mi>a</mi><mi>k</mi></msub><mo>=</mo><mi>C</mi><mo>(</mo><mi>K</mi><mo>,</mo><mi>k</mi><mo>)</mo><mi>C</mi><mo>(</mo><mi>N</mi><mo>−</mo><mi>K</mi><mo>,</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>)</mo></math>",
+              "tone": "accent"
+            },
+            {
+              "title": "Conditions and alternative",
+              "text": "Finite population, equally likely, without replacement; if sampling is with replacement, use the binomial model.",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "Check each part",
+          "takeaway": "Find the support first, then substitute combinations."
+        }
+      ]
+    }
+  }
+}
