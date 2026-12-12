@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-075",
+  "fingerprint": "19729e4024a479f9c19ef902b91ab0d83d76d0833059fd7a039dde3676d5f731",
+  "call_id": "7b078fcb464248958f409561ffa69a98",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "fd61005c62cf8ccffa3513cdf500c68af2f70585e1f977de79a3715d5ea78b80",
+  "image_sha256": [],
+  "usage": {
+    "input": 50623,
+    "output": 16530,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15751,
+    "totalTokens": 67153
+  },
+  "outcome": "completed",
+  "output_sha256": "e8144f780dda27d5bcfaccb78761d602efaf9028c5f01e517bd9f80ab88162a2",
+  "completed_at": "2026-12-12T23:26:51.175684+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover says 'Water survey' and 'compare amount and rate', omitting the Chinese '节水' and '节约量和节约率'. This loses the water-saving topic and makes the first-screen promise ambiguous; use 'Water-saving survey' and 'compare saving amount and saving rate'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The definition allows New > Original, making the 'saved amount' and 'saving rate' negative. For a primary lesson on 节约, state 新用量≤原用量 or explicitly define the signed difference as change/increase; both languages omit this condition."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example computes 20−15=5 but never labels the result as 5 L; primary measurement work should write 20 L−15 L=5 L. The English title 'Example: washing' also drops 'once' from '洗一次菜', weakening the per-wash basis."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "15÷3×30=150 is under-specified: the 30 is not identified as days, and 150 has no unit. Chinese says '3天共节约15 L' but English says '3 days: 15 L saved' without 'in total'. State 'over 30 days' and '150 L' in both languages."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English 'Original 30 L; improved 24 L each time' places 'each time' only after 24 L, while Chinese '原来每次30 L' says the original 30 L is also per use. Rewrite as 'Original: 30 L each time; improved: 24 L each time' so the 6 L / 20% answer is unambiguous."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The summary says only 'frequency unchanged' / 'same frequency when scaling up', but extrapolation also requires the amount per use/day to stay unchanged (page 4 correctly says 次数和用量不变). Add '每次用量不变' / 'amount per use unchanged'."
+      }
+    ],
+    "evidence": [
+      "Page 3: 20 L − 15 L = 5 L; 5/20 = 0.25 = 25%. Numerically correct, but the card writes only 20−15=5 and does not label 5 L.",
+      "Page 4: 15 L ÷ 3 days = 5 L/day; 5 L/day × 30 days = 150 L. The calculation is correct only with a 30-day target and constant daily saving, neither fully stated in the prose; 150 is shown without L.",
+      "Page 5-6: 30 L − 24 L = 6 L; 6/30 = 0.20 = 20%. Correct, but the English per-use basis is ambiguous because 'each time' is attached only to 24 L.",
+      "Page 7: Constant daily saving requires both the number of uses and the amount saved/used per use to remain unchanged; the summary states only frequency unchanged.",
+      "Page 2: Original > 0 correctly protects the denominator, but New ≤ Original is not stated, so the 'saved' quantities can become negative under the displayed definition.",
+      "Page 1: Chinese cover explicitly says 节水用量调查 and 节约量/节约率; English cover says Water survey and amount/rate, omitting the saving concept."
+    ]
+  }
+}
