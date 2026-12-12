@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-050",
+  "fingerprint": "228c42378c7f5385d4ca09e2f9dab174c20ef7e3e17fb7b329582e6824956169",
+  "call_id": "500b0249a3794d6ea2dd77c22b51709a",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "eb32a7f0127a2e9821ca45c52fecff8e7bd775f1b6d29f5c4865f92aa902c298",
+  "image_sha256": [],
+  "usage": {
+    "input": 50242,
+    "output": 13397,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13032,
+    "totalTokens": 63639
+  },
+  "outcome": "completed",
+  "output_sha256": "d72e6dc140daa6dc38b3066644c2a6dc2da4eaf18b12cc4692815a7d050e4b2e",
+  "completed_at": "2026-12-12T22:44:03.898561+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "In both languages, card 2 displays the formula `30% − 20% = 10` without a unit. As written this is false: 30%−20%=10%=10 percentage points, not 10. Change the result to `10个百分点` in zh-CN and `10 percentage points` in en, matching the adjacent prose; do not leave a bare 10."
+      }
+    ],
+    "evidence": [
+      "Page 1: 20% to 30% gives a gap of 10 percentage points and a relative increase of (30−20)/20=50%; the lead is correct.",
+      "Page 2: The MathML and visible formula show 30%−20%=10 with no unit, while the block text correctly says 10 percentage points; this is a mathematical/unit error reproduced in both zh-CN and en.",
+      "Page 3: (30%−20%)/20%=10%/20%=50%; correct.",
+      "Page 4: For 25% to 30%, gap=5 percentage points and relative increase=(30−25)/25=5/25=20%; the practice page does not reveal these answers.",
+      "Page 5: The answer and formula (30%−25%)/25%=5/25=20% are correct, and answer_to matches SUP-PRI-050-Q1.",
+      "Translation check: both languages have the same page order, data, question/answer IDs, and equivalent calculations; the page 2 unit omission is present in both."
+    ]
+  }
+}
