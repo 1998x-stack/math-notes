@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-081",
+  "fingerprint": "c0ac2b9f4ce3652a601ed7aa4ec362a1121182093d7bbb2ef479d7a25d3aa12a",
+  "call_id": "676339307bbe448d86f09e970bdc2204",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "9e1db9b8d60f008129b9dbe991af976acc9f601a32f481e9205f4c167335d9e7",
+  "image_sha256": [],
+  "usage": {
+    "input": 50502,
+    "output": 25464,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 24752,
+    "totalTokens": 75966
+  },
+  "outcome": "completed",
+  "output_sha256": "bf342e9f5d813123a57d57280a9346991dfe17b23e060b009dd202aa9f2e8087",
+  "completed_at": "2026-12-12T23:40:10.330741+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "zh-CN cover title '乘法阵列与等分模型' uses '等分' (equal-sharing/division), but the deck teaches equal-groups multiplication; the en title says 'Equal groups as arrays'. Rename the zh-CN title to '乘法阵列与等组模型' (or '乘法阵列与相同加数模型') and align the en title, e.g. 'Multiplication arrays and equal groups'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The worked example 2 rows of 5 rotates to 5 rows of 2, but the takeaway only gives 5×2=10 for the rotated array; it never shows the addition sentence 2+2+2+2+2=10. The next practice asks for an addition sentence for exactly 5 rows of 2. Add the rotated addition sentence to the example (while keeping 5+5=10 for 2 rows of 5) so the example models the practice."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The answer page responds to the practice 'write an addition sentence, then a multiplication sentence' but only gives 5×2=10 and the verbal phrase '5个2相加得10' / '5 groups of 2 make 10'. It does not provide the requested written addition sentence. Add '2+2+2+2+2=10' in both languages; the lead already identifies 5 as rows/groups and 2 as items per row/group."
+      }
+    ],
+    "evidence": [
+      "Page 2: 4 rows × 3 per row = 12; area-grid rows=4, columns=3 matches 4×3=12.",
+      "Page 3: rotating the 4×3 array gives 3 rows × 4 per row = 12; area-grid rows=3, columns=4 matches 3×4=12; commutativity holds.",
+      "Page 4: 2 rows × 5 per row = 10; 5+5=10; rotated 5 rows × 2 per row = 10; 5×2=10. The rotated addition 2+2+2+2+2=10 is omitted.",
+      "Page 5: practice 5 rows × 2 per row = 10; expected addition 2+2+2+2+2=10 and multiplication 5×2=10.",
+      "Page 6: 5×2=10 is correct, but the requested written addition sentence is missing; verbal '5个2相加' / '5 groups of 2' is not the written equation.",
+      "Translation check: pages 2–6 formulas and totals agree across zh-CN and en; page 1 title mismatch ('等分' vs 'equal groups') and pages 4/6 addition-feedback gap occur in both languages."
+    ]
+  }
+}
