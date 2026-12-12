@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-CRS-008",
+  "fingerprint": "36b7c8c9681332120684f21f5a270a6f107bc7ad6beb1fa577ec3a6a737df9a4",
+  "call_id": "45715be5bfa74f6681195de04bf8d0be",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "4c7c80a1302e9c3e2fdd15671e1a66838f1b8bf9b49859dce6d11e3a6403258b",
+  "image_sha256": [],
+  "repair_round": 0,
+  "usage": {
+    "input": 49523,
+    "output": 13119,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11344,
+    "totalTokens": 62642
+  },
+  "outcome": "completed",
+  "output_sha256": "e9ccc70fe1e3e6d4879313379f70ad5ddb16aa1b1176f155a22b13f124cfe41e",
+  "completed_at": "2026-12-12T22:15:07.465675+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "函数拟合与区间外推的风险",
+      "series": "跨学段数学建模 · 学生卡片",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "能用残差和观测区间判断模型能否外推。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "拟合 ≠ 外推",
+          "eyebrow": "高中 · 函数建模",
+          "lead": "用残差检查区间内拟合，用观测范围检查区间外风险。",
+          "cue": "先问范围",
+          "takeaway": "残差小，不等于区间外也适用。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "先看残差",
+          "lead": "同一个观测区间内，残差能提示模型是否贴近数据。",
+          "formula": "<math display=\"block\"><mtext>残差</mtext><mo>=</mo><mtext>观测值</mtext><mo>−</mo><mtext>预测值</mtext></math>",
+          "blocks": [
+            {
+              "title": "读法",
+              "text": "残差接近 0 表示区间内拟合较好；正负号说明偏差方向。"
+            },
+            {
+              "title": "边界",
+              "text": "残差只看已观测的 x 范围，不证明范围外仍成立。"
+            }
+          ],
+          "cue": "看区间内",
+          "takeaway": "残差是区间内的证据，不是外推许可证。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "例：3 点与直线",
+          "lead": "已知 3 个点：(0,1)、(1,3)、(2,5)。",
+          "formula": "<math display=\"block\"><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></math>",
+          "blocks": [
+            {
+              "title": "算残差",
+              "text": "3 个点都在直线上，3 个残差均为 0。"
+            },
+            {
+              "title": "试外推",
+              "text": "用 x=10 得 y=21，但 10 不在观测区间 [0,2] 内。"
+            },
+            {
+              "title": "结论",
+              "text": "残差为 0 只说明区间内贴合；区间外要另找证据。"
+            }
+          ],
+          "cue": "先算再问",
+          "takeaway": "小残差可以支持区间内使用，不能自动支持外推。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "练习：能否外推？",
+          "lead": "某模型在 x∈[1,5] 上残差都很小。现在要预测 x=12。",
+          "blocks": [
+            {
+              "title": "任务",
+              "text": "请判断：能否直接把模型用于 x=12？还需要什么信息？"
+            }
+          ],
+          "cue": "独立判断",
+          "takeaway": "先写出观测区间，再说明缺什么证据。",
+          "question_id": "q1"
+        },
+        {
+          "layout": "comparison",
+          "purpose": "answer",
+          "title": "反馈：先别外推",
+          "lead": "x=12 在观测区间 [1,5] 外。",
+          "blocks": [
+            {
+              "title": "错误做法",
+              "text": "把 x=12 直接代入，并把预测值当成可靠结论。",
+              "role": "wrong"
+            },
+            {
+              "title": "正确检查",
+              "text": "检查模型假设，并收集区间外数据或标明不确定性。",
+              "role": "correct"
+            },
+            {
+              "title": "可以怎么说",
+              "text": "若没有区间外证据，只能说这是外推猜测。",
+              "role": "neutral"
+            }
+          ],
+          "cue": "核对区间",
+          "takeaway": "外推结论要注明证据边界。",
+          "answer_to": "q1"
+        },
+        {
+          "layout": "summary",
+          "purpose": "recap",
+          "title": "外推前检查 3 件事",
+          "lead": "残差、假设、区间外证据。",
+          "blocks": [
+            {
+              "title": "残差",
+              "text": "区间内残差小，是拟合良好的线索。"
+            },
+            {
+              "title": "假设",
+              "text": "写清模型形式、变量范围和成立条件。"
+            },
+            {
+              "title": "外推",
+              "text": "区间外没有数据时，结论只作猜测并注明不确定性。"
+            }
+          ],
+          "cue": "带走清单",
+          "takeaway": "先看证据范围，再决定能否外推。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Fitting models and extrapolation risk",
+      "series": "Cross-level modelling · student cards",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Use residuals and the observed interval to judge whether a model can be extrapolated.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "Fit ≠ extrapolate",
+          "eyebrow": "High school · Function modelling",
+          "lead": "Use residuals to check fit inside the interval and the observed range to judge risk outside it.",
+          "cue": "Ask the range first",
+          "takeaway": "Small residuals do not prove the model works outside the interval."
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "Check residuals first",
+          "lead": "Inside the same observed interval, residuals show how closely a model follows the data.",
+          "formula": "<math display=\"block\"><mtext>Residual</mtext><mo>=</mo><mtext>observed</mtext><mo>−</mo><mtext>predicted</mtext></math>",
+          "blocks": [
+            {
+              "title": "How to read them",
+              "text": "Residuals near 0 suggest a good fit inside the interval; the sign shows the direction."
+            },
+            {
+              "title": "The boundary",
+              "text": "Residuals only use observed x-values; they do not prove the model holds outside that range."
+            }
+          ],
+          "cue": "Inside the interval",
+          "takeaway": "Residuals are evidence inside the interval, not a licence to extrapolate."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "Example: 3 points and a line",
+          "lead": "Given 3 points: (0,1), (1,3), (2,5).",
+          "formula": "<math display=\"block\"><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></math>",
+          "blocks": [
+            {
+              "title": "Compute residuals",
+              "text": "All 3 points lie on the line; all 3 residuals are 0."
+            },
+            {
+              "title": "Try extrapolating",
+              "text": "Using x=10 gives y=21, but 10 is outside the observed interval [0,2]."
+            },
+            {
+              "title": "Conclusion",
+              "text": "Residuals of 0 only show a close fit inside; evidence outside must be found separately."
+            }
+          ],
+          "cue": "Compute, then ask",
+          "takeaway": "Small residuals support use inside the interval, not extrapolation by default."
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "Practice: can we extrapolate?",
+          "lead": "A model has small residuals on x∈[1,5]. Predict x=12.",
+          "blocks": [
+            {
+              "title": "Task",
+              "text": "Decide: can the model be used directly at x=12? What information is still needed?"
+            }
+          ],
+          "cue": "Decide independently",
+          "takeaway": "State the observed interval, then say what evidence is missing.",
+          "question_id": "q1"
+        },
+        {
+          "layout": "comparison",
+          "purpose": "answer",
+          "title": "Feedback: do not extrapolate",
+          "lead": "x=12 is outside the observed interval [1,5].",
+          "blocks": [
+            {
+              "title": "Wrong move",
+              "text": "Substitute x=12 directly and treat the prediction as a reliable conclusion.",
+              "role": "wrong"
+            },
+            {
+              "title": "Correct check",
+              "text": "Check the model assumptions, then collect data outside the interval or state the uncertainty.",
+              "role": "correct"
+            },
+            {
+              "title": "How to phrase it",
+              "text": "Without outside evidence, call it an extrapolation guess.",
+              "role": "neutral"
+            }
+          ],
+          "cue": "Check the interval",
+          "takeaway": "Extrapolation claims must state the evidence boundary.",
+          "answer_to": "q1"
+        },
+        {
+          "layout": "summary",
+          "purpose": "recap",
+          "title": "Before extrapolating: 3 checks",
+          "lead": "Residuals, assumptions, and evidence outside the interval.",
+          "blocks": [
+            {
+              "title": "Residuals",
+              "text": "Small residuals inside the interval are a clue of good fit."
+            },
+            {
+              "title": "Assumptions",
+              "text": "State the model form, variable range, and conditions."
+            },
+            {
+              "title": "Extrapolation",
+              "text": "With no data outside the interval, treat conclusions as guesses and note uncertainty."
+            }
+          ],
+          "cue": "Take this checklist",
+          "takeaway": "Check the evidence range before deciding whether to extrapolate."
+        }
+      ]
+    }
+  }
+}
