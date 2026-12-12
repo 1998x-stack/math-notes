@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S1-C14-005",
+  "fingerprint": "7882036f0710b6a63ff8a20f2a392e514cb00ae758f0e4b87b68bf29921c843d",
+  "call_id": "2f36d98701be4bf5a6e52893dc712dda",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d60099b3711aa13bd17e3c280984eb493bf3e709c5288fe93a4dda57a0681c72",
+  "image_sha256": [],
+  "usage": {
+    "input": 52185,
+    "output": 24232,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23751,
+    "totalTokens": 76417
+  },
+  "outcome": "completed",
+  "output_sha256": "6bd720bc6f005aa329afd24137a44bd27d6ce9c85f9a68503a1bdd0c56450854",
+  "completed_at": "2026-12-12T15:07:28.228506+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead says 'Use common points and intersecting lines to prove parallelism', which can imply that common points are a positive proof tool. The definition is the absence of common points. Change to 'Check for common points; use intersecting lines to prove parallelism.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: definition α∩β=∅ ⇔ α∥β is correct for distinct planes; the card explicitly states the distinct-plane assumption.",
+      "Page 3/7: criterion a,b⊂α, a∩b={P}, a∥β, b∥β ⇒ α∥β is valid. If α and β met in a line, two distinct intersecting lines in α both parallel to β would both be parallel to α∩β and hence to each other, contradicting a∩b={P}.",
+      "Page 4: with cube coordinates A(0,0,0), B(1,0,0), C(1,1,0), D(0,1,0), A1(0,0,1), B1(1,0,1), C1(1,1,1), D1(0,1,1), AB1=(1,0,1)=DC1 and AD1=(0,1,1)=BC1; AB1∩AD1=A; planes AB1D1 and C1BD are z=x+y and z=x+y-1, parallel and distinct.",
+      "Page 6: the same coordinates give A1B=(1,0,-1)=D1C and A1D=(0,1,-1)=B1C; plane A1BD is x+y+z=1 and plane CB1D1 is x+y+z=2, so the answer 'parallel' is correct.",
+      "Page 7: α≠β, l⊥α, l⊥β ⇒ α∥β is correct because the planes have parallel normals and are distinct.",
+      "All mathematical formulas and symbolic content are identical between zh-CN and en; the substantive bilingual mismatch is the page 1 English cover lead."
+    ]
+  }
+}
