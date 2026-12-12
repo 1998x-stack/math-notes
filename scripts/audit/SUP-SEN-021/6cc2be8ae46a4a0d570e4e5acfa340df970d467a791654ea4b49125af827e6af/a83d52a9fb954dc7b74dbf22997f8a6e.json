@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-021",
+  "fingerprint": "6cc2be8ae46a4a0d570e4e5acfa340df970d467a791654ea4b49125af827e6af",
+  "call_id": "a83d52a9fb954dc7b74dbf22997f8a6e",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "47036ccb43e5dca4529d35ce240df477696a959825c5726b05b7ce303b6dcdb4",
+  "image_sha256": [],
+  "repair_round": 0,
+  "usage": {
+    "input": 49579,
+    "output": 14432,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12076,
+    "totalTokens": 64011
+  },
+  "outcome": "completed",
+  "output_sha256": "5c15c1abfbd019524598599b2f73c2b8a9999c1e70dd5dc5aedf4dde9304b9fc",
+  "completed_at": "2026-12-12T20:32:56.691741+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "全概率公式",
+      "series": "高中数学 · 概率补充",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "能判定事件划分，并用全概率公式计算 P(B)。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "全概率公式",
+          "eyebrow": "高中 · 概率补充",
+          "lead": "把复杂事件拆成互斥分支，再合起来算概率。",
+          "purpose": "hook",
+          "cue": "先看结构",
+          "takeaway": "先划分，再分支相乘，最后相加。",
+          "blocks": [
+            {
+              "title": "核心条件",
+              "text": "分支互斥且穷尽"
+            }
+          ]
+        },
+        {
+          "layout": "concept",
+          "title": "先做事件划分",
+          "lead": "A₁,…,Aₙ 互斥且穷尽，才能对 B 分情形。",
+          "purpose": "explain",
+          "cue": "检查条件",
+          "blocks": [
+            {
+              "title": "互斥",
+              "text": "任意两个 Aᵢ 不同时发生。"
+            },
+            {
+              "title": "穷尽",
+              "text": "所有 Aᵢ 合起来覆盖样本空间。"
+            }
+          ],
+          "takeaway": "划分保证每种情形恰被算一次。"
+        },
+        {
+          "layout": "derivation",
+          "title": "把 B 拆到各分支",
+          "lead": "对有限划分且 P(Aᵢ)>0，把各分支概率相加。",
+          "formula": "<math display=\"block\"><mrow><mi>P</mi><mo>(</mo><mi>B</mi><mo>)</mo><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>P</mi><mo>(</mo><msub><mi>A</mi><mi>i</mi></msub><mo>)</mo><mi>P</mi><mo>(</mo><mi>B</mi><mo>|</mo><msub><mi>A</mi><mi>i</mi></msub><mo>)</mo></mrow></math>",
+          "purpose": "explain",
+          "cue": "看式子",
+          "blocks": [
+            {
+              "title": "乘法",
+              "text": "在 Aᵢ 分支上，交事件的概率等于分支概率乘条件概率。"
+            },
+            {
+              "title": "相加",
+              "text": "互斥分支的概率可以直接相加。"
+            }
+          ],
+          "takeaway": "先分支相乘，再按划分求和。"
+        },
+        {
+          "layout": "visual",
+          "title": "例题：先乘后加",
+          "caption": "已知 P(A)=0.4，P(B|A)=0.7，P(B|Ā)=0.2。",
+          "figure_spec": {
+            "kind": "probability-tree",
+            "p": 0.4,
+            "q_given_a": 0.7,
+            "q_given_not_a": 0.2
+          },
+          "formula": "<math display=\"block\"><mrow><mi>P</mi><mo>(</mo><mi>B</mi><mo>)</mo><mo>=</mo><mn>0.4</mn><mo>×</mo><mn>0.7</mn><mo>+</mo><mn>0.6</mn><mo>×</mo><mn>0.2</mn><mo>=</mo><mn>0.40</mn></mrow></math>",
+          "purpose": "example",
+          "cue": "跟做一遍",
+          "blocks": [
+            {
+              "title": "补全分支",
+              "text": "P(Ā)=1−0.4=0.6。"
+            },
+            {
+              "title": "代入公式",
+              "text": "两个分支互斥，乘积相加。"
+            }
+          ],
+          "takeaway": "P(B)=0.40。"
+        },
+        {
+          "layout": "concept",
+          "title": "独立练习：求 P(B)",
+          "lead": "已知 P(A)=0.3，P(B|A)=0.8，P(B|Ā)=0.5，求 P(B)。",
+          "purpose": "practice",
+          "cue": "独立试做",
+          "blocks": [
+            {
+              "title": "先写划分",
+              "text": "A 与 Ā 互斥且穷尽。"
+            },
+            {
+              "title": "再列式",
+              "text": "用全概率公式写出两个分支。"
+            }
+          ],
+          "takeaway": "先保留式子，下一页核对。",
+          "question_id": "q1"
+        },
+        {
+          "layout": "derivation",
+          "title": "答案与理由",
+          "formula": "<math display=\"block\"><mrow><mi>P</mi><mo>(</mo><mi>B</mi><mo>)</mo><mo>=</mo><mn>0.3</mn><mo>×</mo><mn>0.8</mn><mo>+</mo><mn>0.7</mn><mo>×</mo><mn>0.5</mn><mo>=</mo><mn>0.24</mn><mo>+</mo><mn>0.35</mn><mo>=</mo><mn>0.59</mn></mrow></math>",
+          "purpose": "answer",
+          "cue": "核对答案",
+          "blocks": [
+            {
+              "title": "补全 Ā",
+              "text": "P(Ā)=1−0.3=0.7。"
+            },
+            {
+              "title": "相加",
+              "text": "两个互斥分支直接相加。"
+            }
+          ],
+          "takeaway": "P(B)=0.59。",
+          "answer_to": "q1"
+        },
+        {
+          "layout": "summary",
+          "title": "用法清单",
+          "purpose": "recap",
+          "cue": "带走一句",
+          "blocks": [
+            {
+              "title": "何时用",
+              "text": "事件由一组互斥且穷尽的分支控制时。"
+            },
+            {
+              "title": "步骤",
+              "text": "划分 → 分支相乘 → 求和。"
+            },
+            {
+              "title": "别漏条件",
+              "text": "每个 P(Aᵢ)>0，且分支不重不漏。"
+            }
+          ],
+          "takeaway": "先检查划分，再代公式。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Law of Total Probability",
+      "series": "High school · Probability supplement",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Determine a partition and use the law of total probability to compute P(B).",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Total Probability",
+          "eyebrow": "High school · Probability supplement",
+          "lead": "Split a complex event into disjoint cases, then add their probabilities.",
+          "purpose": "hook",
+          "cue": "See the structure",
+          "takeaway": "Partition first, multiply along branches, then add.",
+          "blocks": [
+            {
+              "title": "Core condition",
+              "text": "Branches are disjoint and exhaustive"
+            }
+          ]
+        },
+        {
+          "layout": "concept",
+          "title": "Start with a partition",
+          "lead": "A₁,…,Aₙ must be disjoint and exhaustive before splitting B into cases.",
+          "purpose": "explain",
+          "cue": "Check conditions",
+          "blocks": [
+            {
+              "title": "Disjoint",
+              "text": "No two Aᵢ occur together."
+            },
+            {
+              "title": "Exhaustive",
+              "text": "Together the Aᵢ cover the whole sample space."
+            }
+          ],
+          "takeaway": "A partition counts each case exactly once."
+        },
+        {
+          "layout": "derivation",
+          "title": "Split B across branches",
+          "lead": "For a finite partition with P(Aᵢ)>0, add the branch probabilities.",
+          "formula": "<math display=\"block\"><mrow><mi>P</mi><mo>(</mo><mi>B</mi><mo>)</mo><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>P</mi><mo>(</mo><msub><mi>A</mi><mi>i</mi></msub><mo>)</mo><mi>P</mi><mo>(</mo><mi>B</mi><mo>|</mo><msub><mi>A</mi><mi>i</mi></msub><mo>)</mo></mrow></math>",
+          "purpose": "explain",
+          "cue": "Read the formula",
+          "blocks": [
+            {
+              "title": "Multiply",
+              "text": "On branch Aᵢ, the intersection probability is the branch probability times the conditional probability."
+            },
+            {
+              "title": "Add",
+              "text": "Probabilities of disjoint branches add directly."
+            }
+          ],
+          "takeaway": "Multiply along branches, then add over the partition."
+        },
+        {
+          "layout": "visual",
+          "title": "Example: multiply, then add",
+          "caption": "Given P(A)=0.4, P(B|A)=0.7, P(B|Ā)=0.2.",
+          "figure_spec": {
+            "kind": "probability-tree",
+            "p": 0.4,
+            "q_given_a": 0.7,
+            "q_given_not_a": 0.2
+          },
+          "formula": "<math display=\"block\"><mrow><mi>P</mi><mo>(</mo><mi>B</mi><mo>)</mo><mo>=</mo><mn>0.4</mn><mo>×</mo><mn>0.7</mn><mo>+</mo><mn>0.6</mn><mo>×</mo><mn>0.2</mn><mo>=</mo><mn>0.40</mn></mrow></math>",
+          "purpose": "example",
+          "cue": "Work through it",
+          "blocks": [
+            {
+              "title": "Complete the branch",
+              "text": "P(Ā)=1−0.4=0.6."
+            },
+            {
+              "title": "Substitute",
+              "text": "The two branches are disjoint, so add the products."
+            }
+          ],
+          "takeaway": "P(B)=0.40."
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: find P(B)",
+          "lead": "Given P(A)=0.3, P(B|A)=0.8, P(B|Ā)=0.5, find P(B).",
+          "purpose": "practice",
+          "cue": "Try it alone",
+          "blocks": [
+            {
+              "title": "Write the partition",
+              "text": "A and Ā are disjoint and exhaustive."
+            },
+            {
+              "title": "Set up the formula",
+              "text": "Use the law of total probability with the two branches."
+            }
+          ],
+          "takeaway": "Keep the expression; check the next page.",
+          "question_id": "q1"
+        },
+        {
+          "layout": "derivation",
+          "title": "Answer and reason",
+          "formula": "<math display=\"block\"><mrow><mi>P</mi><mo>(</mo><mi>B</mi><mo>)</mo><mo>=</mo><mn>0.3</mn><mo>×</mo><mn>0.8</mn><mo>+</mo><mn>0.7</mn><mo>×</mo><mn>0.5</mn><mo>=</mo><mn>0.24</mn><mo>+</mo><mn>0.35</mn><mo>=</mo><mn>0.59</mn></mrow></math>",
+          "purpose": "answer",
+          "cue": "Check the answer",
+          "blocks": [
+            {
+              "title": "Complete Ā",
+              "text": "P(Ā)=1−0.3=0.7."
+            },
+            {
+              "title": "Add",
+              "text": "Add the two disjoint branches directly."
+            }
+          ],
+          "takeaway": "P(B)=0.59.",
+          "answer_to": "q1"
+        },
+        {
+          "layout": "summary",
+          "title": "Checklist for use",
+          "purpose": "recap",
+          "cue": "Take away",
+          "blocks": [
+            {
+              "title": "When to use it",
+              "text": "Use it when a set of disjoint, exhaustive branches controls the event."
+            },
+            {
+              "title": "Steps",
+              "text": "Partition → multiply along branches → add."
+            },
+            {
+              "title": "Do not omit",
+              "text": "Each P(Aᵢ)>0; branches are neither overlapping nor missing."
+            }
+          ],
+          "takeaway": "Check the partition before substituting."
+        }
+      ]
+    }
+  }
+}
