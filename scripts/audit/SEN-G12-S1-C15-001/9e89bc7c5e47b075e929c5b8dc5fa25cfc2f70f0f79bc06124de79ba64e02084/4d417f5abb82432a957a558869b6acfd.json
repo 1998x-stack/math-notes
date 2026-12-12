@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S1-C15-001",
+  "fingerprint": "9e89bc7c5e47b075e929c5b8dc5fa25cfc2f70f0f79bc06124de79ba64e02084",
+  "call_id": "4d417f5abb82432a957a558869b6acfd",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "5d130ebbba06a70036cb1b82d3bfacd4ab42cd690da35524ba6f200b2b328d99",
+  "image_sha256": [],
+  "usage": {
+    "input": 50542,
+    "output": 10741,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10182,
+    "totalTokens": 61283
+  },
+  "outcome": "completed",
+  "output_sha256": "7a2742683b91b706fa9306024c021e0e5ed4d240044868c65f45996130d74ab0",
+  "completed_at": "2026-12-12T15:12:47.974678+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "The Chinese card says Euler's formula “只对凸多面体直接成立” (only directly holds for convex polyhedra), which is false and stronger than the English. Convexity is sufficient but not necessary: a simple non-convex L-shaped prism has V=12, E=18, F=8 and satisfies V−E+F=2. Correct both languages to “Euler's formula applies directly to convex polyhedra; holes or non-spherical topology require a separate check” (or use the precise term “simple polyhedron”)."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The definitions are too compressed: the deck never defines a polyhedron or convexity, and “vertex: endpoint” is incomplete. The later instruction to “confirm convexity” is not executable for learners without a criterion. Add a concise definition: a polyhedron is a solid bounded by finitely many polygons; a convex polyhedron contains the segment joining any two of its points; an edge is the common segment of two faces; a vertex is a meeting point of at least three edges/faces. If page budget is tight, replace part of the summary."
+      }
+    ],
+    "evidence": [
+      "Page 4 (zh/en): cube counts are correct: V=8, E=12, F=6; 8−12+6=2.",
+      "Page 5 (zh/en): given V=6, F=8, Euler gives E=V+F−2=12. A regular octahedron realizes (V,E,F)=(6,12,8), so the exercise is consistent.",
+      "Page 6 (zh/en): substitution 6−12+8=2 matches E=12; the answer and verification are correct.",
+      "Page 3 (zh/en): the domain statement is the defect. Counterexample: an L-shaped prism is a simple non-convex polyhedron with V=12, E=18, F=8; 12−18+8=2, so convexity is sufficient but not necessary.",
+      "Translation check: pages 1, 2, 4, 5, 6 and 7 have equivalent mathematical content; page 3 does not, because the Chinese “只” has no English counterpart.",
+      "Figure check: the cube preset appears on page 2 and does not print V/E/F counts; page 4 supplies the counts in prose, so there is no answer leak or figure-count mismatch."
+    ]
+  }
+}
