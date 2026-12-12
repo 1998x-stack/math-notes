@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-058",
+  "fingerprint": "9e6642096f51024597ab6f340a4d8f1e6d21513887bc6382b32d771ef64bfbca",
+  "call_id": "b716a527faf7472487f052906e975a8e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e23417944196612a8f2c7f92c61a2e9a8f2988e891ff06a2463f61b29fd91ea4",
+  "image_sha256": [],
+  "usage": {
+    "input": 50736,
+    "output": 17976,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17584,
+    "totalTokens": 68712
+  },
+  "outcome": "completed",
+  "output_sha256": "e2b43e91c451ac8ea30a8a9acb51b7fced2a9eaa64ce7343046ff499dbdcee81",
+  "completed_at": "2026-12-12T21:40:33.208498+00:00",
+  "result": {
+    "verdict": "pass",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [],
+    "evidence": [
+      "Page 2: both languages define the residual as e_i = y_i − ŷ_i; positive residual means observation above prediction, and zero residual at one point only means that point matches. The definition and sign interpretation are correct.",
+      "Page 3: model ŷ = 2x + 1 at x = 3 gives ŷ = 7; observed y = 8; residual e = 8 − 7 = 1. The calculation is correct in both decks.",
+      "Pages 5–6: x = 4 lies within the training range 0 ≤ x ≤ 5, so it is interpolation; ŷ = 3×4 − 2 = 10; residual e = 13 − 10 = 3. The positive-residual interpretation and the caution that one residual alone cannot guarantee reliability are correct. The practice has question_id q1 and the next page has answer_to q1.",
+      "Pages 4 and 7: the decks correctly avoid claiming that small training residuals prove good fit over the whole observed range or beyond; extrapolation uncertainty is stated, and no misleading figure or unsupported domain claim is present.",
+      "Bilingual check: zh-CN and en have the same card order, purposes, formulas, numerical values, and q1/answer_to linkage. The English instructional prose preserves the mathematical meaning, and the en content contains no untranslated Chinese instructional prose.",
+      "Scope/difficulty: the deck is a high-school supplement on residuals and extrapolation risk, with an example → independent practice → feedback → recap sequence. No fabricated exam provenance or official curriculum claim is made. No diagram is used, so there is no figure geometry to audit."
+    ]
+  }
+}
