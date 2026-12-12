@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-074",
+  "fingerprint": "6a0e738f8529f3ecc1e4a0ea98ea139f4194701b5ed345b43e41859b9c1d84a3",
+  "call_id": "5cf5bf0ed8a3477887dbfdcde4bd64d1",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "0a2b6712e534de15f7726815128c5454724d7d15281b9e7a7013468ae8b6ffa1",
+  "image_sha256": [],
+  "usage": {
+    "input": 50718,
+    "output": 13292,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12840,
+    "totalTokens": 64010
+  },
+  "outcome": "completed",
+  "output_sha256": "10e7e52c5401a0e1dd5d33239cdf7eb7c132036b6aa855188f3f11a8ce4582d8",
+  "completed_at": "2026-12-12T23:22:45.738113+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English page 7 takeaway is 'Subtract spent money first.' but the Chinese takeaway is '先减已花，再除以单价。' The English summary omits the second mathematical step of dividing the remaining money by the unit price, so it is not pedagogically equivalent to the Chinese recap. Correction: use 'Subtract spent money first, then divide the remaining money by the unit price.'"
+      }
+    ],
+    "evidence": [
+      "Page 1: cover makes no numeric claim; it only states the budget-based purchase goal.",
+      "Page 2: 'total cost ≤ budget' and 'balance = budget − total cost' are correct when the stated feasibility condition holds; yuan is explicitly used as the common unit.",
+      "Page 3: 4 notebooks at 3 yuan each cost 3×4=12 yuan; 12≤20, so the budget is respected.",
+      "Page 4: after 12 yuan spent, 20−12=8 yuan remain; 8÷2=4 pencils exactly, so the maximum is 4 and the budget is exactly used.",
+      "Page 5: 3 cards at 3 yuan each cost 3×3=9 yuan; 15−9=6 yuan remain; 6÷2=3 stickers exactly, so the practice answer is 3. Page 5 does not reveal the answer and page 6 is linked by q1/answer_to.",
+      "Page 6: 15−9=6 and 6÷2=3 match the practice; checking 9+2×3=15≤15 confirms feasibility.",
+      "Page 7: 9+6=15 yuan exactly matches the 15-yuan budget; the stated common slip about dividing before subtracting 9 is a valid ordering caution.",
+      "Both languages use the same numbers and operations on every page; no arithmetic error or answer leakage was found. No figures are used, so no diagram geometry required checking."
+    ]
+  }
+}
