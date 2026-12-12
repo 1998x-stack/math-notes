@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-036",
+  "fingerprint": "5875826a1bbcdfbd1ffdba35384021ea2da3786057defdd0e7e6143d7735d665",
+  "call_id": "1402ee74ab7343a4953ed7c67b3b6dfd",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a8516cafa5f48362573110a2dc2872e8dd763169dadc7003485d6c3281843d21",
+  "image_sha256": [],
+  "usage": {
+    "input": 51061,
+    "output": 21448,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21038,
+    "totalTokens": 72509
+  },
+  "outcome": "completed",
+  "output_sha256": "8035db45eb534c5370ccfbbe17491e19aa337218ee3ab023779ded6fb451be7c",
+  "completed_at": "2026-12-12T22:28:38.366882+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English block label 'Quotient' is not equivalent to Chinese '商和余数'; it omits the remainder even though the block explains both. Rename it to 'Quotient and remainder'."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "Both leads frame 'not enough for a full portion' and 'must be reported separately' as alternatives, but in the practice the remainder 3 is both not a full box and must be reported. English also mistranslates '不够一份' as 'is not a group' and says 'the remainder is not full'. Reword the lead to ask whether the question wants full boxes or the leftover, and state that the remainder does not make a full box and is reported when asked."
+      }
+    ],
+    "evidence": [
+      "zh-CN p2: 38=6×6+2 and 2<6. p3: 38÷6=6 remainder 2; 6 vehicles carry 36, 7 vehicles carry 42, so the least number is 7. p4-p5: 45÷6=7 remainder 3; 6×7+3=45; 7 full boxes and 3 left.",
+      "en p2-p5: same arithmetic and answers; p4 gives only 45 and 6 with q1, and p5 gives 7 full boxes and 3 biscuits left, so no premature answer disclosure.",
+      "Cross-language pages 1-6 are mathematically equivalent except for the p2 English block label; p7 lead/block wording is not pedagogically equivalent and needs correction.",
+      "No figures are present in either deck, so no SVG geometry was checked; no exam provenance or official curriculum claim is made."
+    ]
+  }
+}
