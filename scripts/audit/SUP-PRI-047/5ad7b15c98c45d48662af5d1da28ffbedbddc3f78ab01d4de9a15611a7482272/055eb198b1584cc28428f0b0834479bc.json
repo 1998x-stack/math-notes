@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-047",
+  "fingerprint": "5ad7b15c98c45d48662af5d1da28ffbedbddc3f78ab01d4de9a15611a7482272",
+  "call_id": "055eb198b1584cc28428f0b0834479bc",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "5d05a82e845c3084c7d7f2da04296e76a50994ed6e6c0bca9515c3df6bfecaa7",
+  "image_sha256": [],
+  "usage": {
+    "input": 51086,
+    "output": 6664,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 6286,
+    "totalTokens": 57750
+  },
+  "outcome": "completed",
+  "output_sha256": "6036423c075579357d38e0297b015a48ea02bffadbe503ccda67a087490d15bd",
+  "completed_at": "2026-12-12T22:38:59.537116+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English lead says “A percentage is a part of the whole.” This conflates the percentage rate with the part quantity. The Chinese says the percentage expresses the part-to-whole ratio. Replace with wording such as “A percentage expresses a part as a proportion of the whole.”"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English lead “A number has 25% equal to 15” is nonstandard and ambiguous for primary readers. The Chinese means “25% of a number is 15”; rewrite the English to that phrasing."
+      }
+    ],
+    "evidence": [
+      "Page 3: 80 × 25% = 80 × 0.25 = 20 books; correct, with unit “本/books”.",
+      "Pages 4–5: 40 × 60% = 40 × 0.60 = 24 people; practice page withholds the answer and the feedback page matches.",
+      "Page 6: 15 ÷ 25% = 15 ÷ 0.25 = 60; the nonzero-percentage condition for reversing is stated.",
+      "Pages 7–8: 12 ÷ 40% = 12 ÷ 0.40 = 30 people; inverse check 30 × 40% = 12 is correct.",
+      "Both zh-CN and en decks use the same four calculations, page order, practice IDs and answer pairings; no figure is present, so no diagram geometry needs checking.",
+      "Translation comparison confirms the two P1 wording defects; the remaining mathematical content and unit handling are equivalent across languages."
+    ]
+  }
+}
