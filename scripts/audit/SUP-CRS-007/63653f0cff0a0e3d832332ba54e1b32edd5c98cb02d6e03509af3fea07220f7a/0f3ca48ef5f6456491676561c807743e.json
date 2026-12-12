@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-CRS-007",
+  "fingerprint": "63653f0cff0a0e3d832332ba54e1b32edd5c98cb02d6e03509af3fea07220f7a",
+  "call_id": "0f3ca48ef5f6456491676561c807743e",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "4e004e0f45777d8a23f920e1715ba71a2cf90b1ad522948859b351807009b3ad",
+  "image_sha256": [],
+  "repair_round": 0,
+  "usage": {
+    "input": 49524,
+    "output": 18745,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16159,
+    "totalTokens": 68269
+  },
+  "outcome": "completed",
+  "output_sha256": "5dd4418da9a4b468ba8877289f5e65e8db7a420c3d5c4f0f5a34c7ec82abb90a",
+  "completed_at": "2026-12-12T22:14:08.958083+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "算法边界案例与正确性检验",
+      "series": "跨学段算法与论证 · 学生笔记",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "能列出边界输入，并用循环不变量解释求和算法的正确性。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "边界案例\n再谈证明",
+          "eyebrow": "高中 · 算法与论证",
+          "lead": "用求和循环分清测试证据与证明。",
+          "purpose": "hook",
+          "blocks": [
+            {
+              "title": "本节目标",
+              "text": "列出边界输入，说明不变量。",
+              "tone": "accent"
+            }
+          ],
+          "cue": "先看任务",
+          "takeaway": "测试给证据，不变量给理由。"
+        },
+        {
+          "layout": "concept",
+          "title": "先找关键输入",
+          "lead": "同一个算法，至少要覆盖这些情形：",
+          "purpose": "explain",
+          "blocks": [
+            {
+              "title": "正常输入",
+              "text": "普通规模，结果容易手算核对。",
+              "tone": "neutral"
+            },
+            {
+              "title": "边界值",
+              "text": "取最小允许值、最大允许值，检查端点。",
+              "tone": "accent"
+            },
+            {
+              "title": "零值与异常",
+              "text": "空结构或零值；非法类型、越界输入。",
+              "tone": "accent"
+            }
+          ],
+          "cue": "检查清单",
+          "takeaway": "测试集只覆盖有限点，不能单独证明所有输入。"
+        },
+        {
+          "layout": "concept",
+          "title": "循环不变量是什么",
+          "lead": "在每次迭代开始和结束时，都检查同一个条件。",
+          "formula": "<math display=\"block\"><mrow><mi>P</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>∧</mo><mrow><mo>(</mo><mi>P</mi><mo>(</mo><mi>i</mi><mo>)</mo><mo>⇒</mo><mi>P</mi><mo>(</mo><mi>i</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>)</mo></mrow><mo>⇒</mo><mi>P</mi><mo>(</mo><mi>n</mi><mo>)</mo></mrow></math>",
+          "purpose": "explain",
+          "blocks": [
+            {
+              "title": "初始化",
+              "text": "第一次迭代前，P 成立。",
+              "tone": "neutral"
+            },
+            {
+              "title": "保持",
+              "text": "若迭代前 P 真，迭代后 P 仍真。",
+              "tone": "accent"
+            },
+            {
+              "title": "终止",
+              "text": "退出时 P 与退出条件共同给出结论。",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "证明骨架",
+          "takeaway": "只测几个 n 不够；不变量覆盖所有迭代。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例：求和循环",
+          "lead": "设 n≥0，循环累加 1 到 n。",
+          "formula": "<math display=\"block\"><mrow><mi>S</mi><mo>(</mo><mi>i</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>i</mi><mo>(</mo><mi>i</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></mfrac></mrow></math>",
+          "purpose": "example",
+          "blocks": [
+            {
+              "title": "初始化",
+              "text": "i=0 时，S(0)=0，右边也为 0。",
+              "tone": "neutral"
+            },
+            {
+              "title": "保持一步",
+              "text": "加入 i+1：S(i+1)=S(i)+(i+1)，化简保持等式。",
+              "tone": "accent"
+            },
+            {
+              "title": "终止",
+              "text": "i=n 时，S(n) 是全部和；n=0 返回空和 0。",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "跟着算",
+          "takeaway": "不变量把一次迭代的局部正确，接到全部 n 次。"
+        },
+        {
+          "layout": "concept",
+          "title": "独立练习",
+          "lead": "按上面的循环，先算再检查不变量。",
+          "purpose": "practice",
+          "blocks": [
+            {
+              "title": "循环",
+              "text": "初始 i=0，S=0；当 i<n 时，每轮 S←S+(i+1)，i←i+1。",
+              "tone": "neutral"
+            },
+            {
+              "title": "任务",
+              "text": "分别取 n=0、n=1，写出返回值；并检查不变量在 i=0 时的等式。",
+              "tone": "accent"
+            }
+          ],
+          "question_id": "sum-boundary-1",
+          "cue": "动手算",
+          "takeaway": "先别算总和，先盯边界与初始化。"
+        },
+        {
+          "layout": "concept",
+          "title": "练习反馈",
+          "lead": "对照答案，重点看不变量在 i=0 的检查。",
+          "purpose": "answer",
+          "answer_to": "sum-boundary-1",
+          "blocks": [
+            {
+              "title": "返回值",
+              "text": "n=0 时循环不执行，返回 0；n=1 时加入 1，返回 1。",
+              "tone": "neutral"
+            },
+            {
+              "title": "初始化检查",
+              "text": "i=0 时 S(0)=0，且 0(0+1)/2=0，等式成立。",
+              "tone": "accent"
+            },
+            {
+              "title": "仍不够",
+              "text": "只测 n=0、n=1 仍不够；保持一步要证明所有 i。",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "核对理由",
+          "takeaway": "边界值能暴露初始化错误，但不能代替保持性证明。"
+        },
+        {
+          "layout": "summary",
+          "title": "带走检查表",
+          "lead": "算法正确性检查的顺序可以固定：",
+          "purpose": "recap",
+          "blocks": [
+            {
+              "title": "测试",
+              "text": "正常、边界、零值、异常输入都要覆盖。",
+              "tone": "neutral"
+            },
+            {
+              "title": "不变量",
+              "text": "初始化真；一步保持；退出条件给出结论。",
+              "tone": "accent"
+            },
+            {
+              "title": "证明",
+              "text": "有限测试是证据；对所有输入的断言仍需证明。",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "复习",
+          "takeaway": "先找边界，再用不变量完成证明。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Boundary Cases and Correctness Checks",
+      "series": "Cross-level Algorithms and Reasoning · Student Notes",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "List boundary inputs and use a loop invariant to explain correctness of a sum algorithm.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Edge cases,\nthen proof",
+          "eyebrow": "High school · Algorithms and proof",
+          "lead": "Separate test evidence from proof in a sum loop.",
+          "purpose": "hook",
+          "blocks": [
+            {
+              "title": "Goal",
+              "text": "List edge inputs; state the invariant.",
+              "tone": "accent"
+            }
+          ],
+          "cue": "First task",
+          "takeaway": "Tests give evidence; invariants give reasons."
+        },
+        {
+          "layout": "concept",
+          "title": "Find key input classes",
+          "lead": "For one algorithm, cover at least these cases:",
+          "purpose": "explain",
+          "blocks": [
+            {
+              "title": "Normal input",
+              "text": "Ordinary size; the result is easy to check by hand.",
+              "tone": "neutral"
+            },
+            {
+              "title": "Boundary values",
+              "text": "Use the smallest and largest allowed values; check endpoints.",
+              "tone": "accent"
+            },
+            {
+              "title": "Zero and invalid",
+              "text": "Empty structure or zero; wrong type or out-of-range input.",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Checklist",
+          "takeaway": "A test set covers finitely many points; it cannot alone prove all inputs."
+        },
+        {
+          "layout": "concept",
+          "title": "What is a loop invariant?",
+          "lead": "Check the same condition at the start and end of every iteration.",
+          "formula": "<math display=\"block\"><mrow><mi>P</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>∧</mo><mrow><mo>(</mo><mi>P</mi><mo>(</mo><mi>i</mi><mo>)</mo><mo>⇒</mo><mi>P</mi><mo>(</mo><mi>i</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>)</mo></mrow><mo>⇒</mo><mi>P</mi><mo>(</mo><mi>n</mi><mo>)</mo></mrow></math>",
+          "purpose": "explain",
+          "blocks": [
+            {
+              "title": "Initialization",
+              "text": "Before the first iteration, P holds.",
+              "tone": "neutral"
+            },
+            {
+              "title": "Preservation",
+              "text": "If P is true before an iteration, it is still true after.",
+              "tone": "accent"
+            },
+            {
+              "title": "Exit",
+              "text": "At exit, P and the exit condition together give the conclusion.",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "Proof frame",
+          "takeaway": "Testing a few n is not enough; an invariant covers every iteration."
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: a sum loop",
+          "lead": "Let n≥0; add 1 through n.",
+          "formula": "<math display=\"block\"><mrow><mi>S</mi><mo>(</mo><mi>i</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>i</mi><mo>(</mo><mi>i</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></mfrac></mrow></math>",
+          "purpose": "example",
+          "blocks": [
+            {
+              "title": "Initialization",
+              "text": "At i=0, S(0)=0; the right side is also 0.",
+              "tone": "neutral"
+            },
+            {
+              "title": "One step",
+              "text": "Add i+1: S(i+1)=S(i)+(i+1); algebra keeps the identity.",
+              "tone": "accent"
+            },
+            {
+              "title": "Exit",
+              "text": "At i=n, S(n) is the full sum; n=0 returns empty sum 0.",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "Work through",
+          "takeaway": "The invariant links one correct step to all n iterations."
+        },
+        {
+          "layout": "concept",
+          "title": "Independent practice",
+          "lead": "Use the loop above; compute first, then check the invariant.",
+          "purpose": "practice",
+          "blocks": [
+            {
+              "title": "Loop",
+              "text": "Initially i=0, S=0; while i<n, each round S←S+(i+1), i←i+1.",
+              "tone": "neutral"
+            },
+            {
+              "title": "Task",
+              "text": "For n=0 and n=1, give the return value; check the invariant equality at i=0.",
+              "tone": "accent"
+            }
+          ],
+          "question_id": "sum-boundary-1",
+          "cue": "Try it",
+          "takeaway": "Before the total, check boundaries and initialization."
+        },
+        {
+          "layout": "concept",
+          "title": "Practice feedback",
+          "lead": "Compare answers; focus on the invariant at i=0.",
+          "purpose": "answer",
+          "answer_to": "sum-boundary-1",
+          "blocks": [
+            {
+              "title": "Return values",
+              "text": "At n=0 the loop does not run, returning 0; at n=1 add 1, returning 1.",
+              "tone": "neutral"
+            },
+            {
+              "title": "Initialization check",
+              "text": "At i=0, S(0)=0 and 0(0+1)/2=0, so the equality holds.",
+              "tone": "accent"
+            },
+            {
+              "title": "Not enough",
+              "text": "Testing only n=0 and n=1 is not enough; preservation must cover every i.",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "Check reasons",
+          "takeaway": "Boundary values expose initialization errors, but do not replace preservation."
+        },
+        {
+          "layout": "summary",
+          "title": "Take this checklist",
+          "lead": "A fixed order for algorithm correctness checks:",
+          "purpose": "recap",
+          "blocks": [
+            {
+              "title": "Tests",
+              "text": "Cover normal, boundary, zero and invalid inputs.",
+              "tone": "neutral"
+            },
+            {
+              "title": "Invariant",
+              "text": "Initialization true; one step preserves; exit gives the conclusion.",
+              "tone": "accent"
+            },
+            {
+              "title": "Proof",
+              "text": "Finite tests are evidence; a claim for all inputs still needs proof.",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "Review",
+          "takeaway": "Find edges, then use an invariant to finish the proof."
+        }
+      ]
+    }
+  }
+}
