@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-069",
+  "fingerprint": "2e534b0754488e69a82a8ce875a9fbcf74179a082a2836cdad05c7f3d06e581d",
+  "call_id": "ee186e77d0634e26ae63af59b316f4bb",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e54281bccaaace226cdb7519ce49bfc24e923d8ced92be398bc4934d46b335e5",
+  "image_sha256": [],
+  "usage": {
+    "input": 49866,
+    "output": 15958,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15380,
+    "totalTokens": 65824
+  },
+  "outcome": "completed",
+  "output_sha256": "a2b003f95c30b03166c4935f077002d41c65837b33e1bf462a4156f63ac3f897",
+  "completed_at": "2026-12-12T23:14:00.800405+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "The pie-chart condition is mathematically imprecise, and the English wording is false for counts. Chinese “各部分比例相加为100%” mixes a ratio (which sums to 1) with a percentage (which sums to 100%); English “Mutually exclusive parts of one whole add to 100%” says the parts themselves add to 100%, rather than their percentage shares. Replace with “各部分占总体的百分比之和为100%（比例之和为1）” and “The percentage shares of mutually exclusive, exhaustive parts of one whole sum to 100% (proportions sum to 1).”"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The final recap is incomplete relative to the cover and stated goal: it closes with “有序变化看折线；只比多少用条形” / “Ordered change: line; comparing amounts: bar” but omits when to use a pie chart. Add “部分占整体用扇形” / “Parts of a whole: pie chart” so all three options are consolidated."
+      }
+    ],
+    "evidence": [
+      "Page 4 data: 12 storybooks + 8 science books + 4 comics = 24 books total; their shares are 12/24 = 50%, 8/24 = 33⅓%, 4/24 = 16⅔%, summing to 100%. This confirms that the counts add to 24, while the percentage shares add to 100%; page 3 must distinguish the two.",
+      "Page 4 asks to compare category amounts 12, 8, and 4; a bar chart is appropriate for that comparison task.",
+      "Page 5 data are Monday–Friday 20, 24, 28, 26, 30 books. The days are ordered and the question asks for a trend, so the line-chart answer on page 6 is correct; a bar chart could compare daily amounts but would not emphasize the ordered trend.",
+      "Both languages preserve the same page order, data values, and selected answers for pages 4–6. The substantive mathematical divergence is page 3: Chinese says “比例…100%” while English says “parts…100%”; both need the percentage-share formulation.",
+      "The topic is a primary editorial supplement with grade null; the deck labels it “小学 / Primary” without claiming a specific grade, official syllabus alignment, or exam provenance.",
+      "No figure objects are present, so no geometric coordinates or SVG labels could be checked; the numerical examples and chart-selection answers remain independently verifiable."
+    ]
+  }
+}
