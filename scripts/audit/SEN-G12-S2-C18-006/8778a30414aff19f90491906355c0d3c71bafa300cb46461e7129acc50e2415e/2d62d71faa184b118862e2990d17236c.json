@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S2-C18-006",
+  "fingerprint": "8778a30414aff19f90491906355c0d3c71bafa300cb46461e7129acc50e2415e",
+  "call_id": "2d62d71faa184b118862e2990d17236c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "5d87a8b16990d334f81f0d3761f3058b9dff927e52ec8fe698b5adcc308d5aee",
+  "image_sha256": [],
+  "usage": {
+    "input": 51834,
+    "output": 9311,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 8620,
+    "totalTokens": 61145
+  },
+  "outcome": "completed",
+  "output_sha256": "f1d96c80c060b522ee901983f912a5f9f725567ebbeac3923f0521232fb8fbb0",
+  "completed_at": "2026-12-12T15:58:30.584134+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead is not equivalent to the Chinese: zh-CN says the sample mean and sample variance are respectively unbiased estimators of the population mean and variance, while en only says 'Estimate population mean and variance from a sample', omitting the named estimators and 'unbiased'. Fix: 'Use the sample mean and sample variance as unbiased estimators of the population mean and variance, respectively.' The cue 'Is the estimator off?' should also be precise, e.g. 'Is the estimator systematically biased?'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The deck uses unbiasedness as its core concept but never states the formal definition. Add: an estimator θ̂ is unbiased for θ if E(θ̂)=θ under the stated sampling model, then apply it to E(X̄)=μ and E(s²)=σ²."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The card titled 'Why n−1?' asserts that using X̄ for μ costs a degree of freedom and states E(s²)=σ², but does not show the key identity E[Σ(Xᵢ−X̄)²]=(n−1)σ² or explain the constraint Σ(Xᵢ−X̄)=0. The summation also lacks limits. Add the derivation, or retitle the card so it does not claim to explain why."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The example wording 's²≈6.67; dividing by n gives 5' is ambiguous because dividing s² by n would not give 5. It means the sum of squares 20 divided by n=4. In both languages clarify: 'the sum of squares 20 divided by n=4 gives 5'."
+      }
+    ],
+    "evidence": [
+      "Page 5: mean of 2,4,6,8 is 5; deviations are −3,−1,1,3; squares 9+1+1+9=20; s²=20/(4−1)=20/3≈6.67; sum of squares/n=20/4=5. Correct but wording ambiguous.",
+      "Page 6: mean of 2,3,5,6 is 4; deviations −2,−1,1,2; squares 4+1+1+4=10; s²=10/(4−1)=10/3≈3.33; sum/n=10/4=2.5. Page 7 answer correctly matches.",
+      "Page 2: E(X̄)=μ and Var(X̄)=σ²/n are correct under iid observations with finite variance; page 3 E(s²)=σ² with n≥2 is correct under iid finite second moment.",
+      "Page 4: the statement that confidence level describes the repeated-sampling procedure, not one realized interval, is mathematically correct; no numerical interval model is supplied.",
+      "Translation check: zh-CN cover specifies sample mean and sample variance as respective unbiased estimators; en cover omits both the named estimators and 'unbiased'."
+    ]
+  }
+}
