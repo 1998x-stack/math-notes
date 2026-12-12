@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-071",
+  "fingerprint": "b1e811311115beb54a9639a18a661ab1f51dd6c1113ec8a2eaef5cdd9ea68f17",
+  "call_id": "a038207ffdcc46c8a6a26e7985a45a07",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "98a2e784a9e3e298d2bef54b4b27cb60b6e9b4446cbd014f1e71b110cb9b62a4",
+  "image_sha256": [],
+  "usage": {
+    "input": 50351,
+    "output": 18644,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17866,
+    "totalTokens": 68995
+  },
+  "outcome": "completed",
+  "output_sha256": "9f33889fba8beb530e4f12ac2d5a6c369fd6ca95b3946f0a2122a2e41ed9ff22",
+  "completed_at": "2026-12-12T23:18:45.772861+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Chinese cover block says “条件不同，判断会变” as a universal; English correctly says “can change”. Counterexample: in 3 red/2 blue, “red or blue” is certain; adding a red ball leaves it certain. Change Chinese to “条件不同，判断可能变” or “要重新判断”."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead “Use balls in a bag to judge events” omits the three categories in Chinese “分清一定、不可能与可能”. Add “distinguish certain, impossible and possible events” to preserve the learning focus and translation equivalence."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Chinese takeaway “同一袋球，不同事件有不同判断” is a false universal; in 3 red/2 blue, “draw red” and “draw blue” are different events but both are possible-not-certain. English correctly says “can get different labels”. Change Chinese to “不同事件可能有不同判断” or “要分别判断”."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English leads on pages 3 and 4 say “draw 1 ball” while Chinese says “任意摸1个”; the random/without-looking assumption is not stated. Add “at random (without looking)” to English and optionally “不看” to Chinese. Page 4’s “A red; B yellow” is also shorthand for “draw a red/yellow ball”."
+      },
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "Chinese takeaway “条件改变，判断也要改” is false as a universal: original 3 red/2 blue plus 1 green changes “green” and “red or blue”, but “draw red” remains possible-not-certain. English “can change” is correct. Change Chinese to “条件改变，判断可能改变；要重新判断”."
+      }
+    ],
+    "evidence": [
+      "Source scope checked: primary supplement with grade null; deck claims primary stage only, no specific grade or exam-board alignment. No figures are present, so no diagram geometry needed checking."
+    ]
+  }
+}
