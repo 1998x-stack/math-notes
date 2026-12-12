@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-043",
+  "fingerprint": "79ee020fd980e67caaa754d6c0ca9f7379b9bb8c5e5a0deee3753b8e29e50c16",
+  "call_id": "517cb0ba28364f459dd60744c4448ca5",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b41339fb775623f581595a09046a944be503e84cdbd588614846e3fce5a05a4b",
+  "image_sha256": [],
+  "usage": {
+    "input": 51417,
+    "output": 10272,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9753,
+    "totalTokens": 61689
+  },
+  "outcome": "completed",
+  "output_sha256": "0484fb538e09c0f6e7d1585768494a8c35538bb1eb5a66e9e3228738517ce472",
+  "completed_at": "2026-12-12T23:58:07.684457+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Three-variable systems' drops both the 'linear' scope and the elimination focus of '三元一次方程组的消元'; use 'Three-variable linear systems: elimination' or equivalent so the English title matches the Chinese topic precisely."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English card title 'Substitute z' is incomplete and omits the Chinese '消去' outcome; use 'Substitute z=2 to eliminate z' or 'Substitute for z' so the worked example's purpose is explicit."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English summary lead 'Choose; substitute or eliminate; solve; check.' mistranslates '代入或加减' as 'substitute or eliminate'; 'eliminate' is the overall goal, while the parallel method is addition/subtraction. Use 'Choose a target; substitute or add/subtract; solve; check.' to match the Chinese and the card's own block text."
+      }
+    ],
+    "evidence": [
+      "Page 3: x+y+z=6, z=2 gives x+y=4; adding x−y=0 gives 2x=4, so x=2, y=2, z=2; checks 2+2+2=6 and 2−2=0.",
+      "Page 4/5: x+y+z=9, z=4 gives x+y=5; adding x−y=1 gives 2x=6, so x=3, y=2, z=4; checks 3+2+4=9 and 3−2=1.",
+      "All equations are linear, have unique solutions, and the deck checks every original equation; practice q1 is followed immediately by answer_to q1 with no x/y answer leakage on the practice page.",
+      "No figures are present, so there are no SVG geometry or label checks. Both decks use 6 student-feed cards and the '选学拓展'/'Optional extension' label, consistent with the editorial-supplement, grade-null source scope without claiming official curriculum verification.",
+      "Chinese and English share formulas, page order, practice/feedback adjacency and core algebra; the identified defects are translation/pedagogical precision issues rather than algebra errors."
+    ]
+  }
+}
