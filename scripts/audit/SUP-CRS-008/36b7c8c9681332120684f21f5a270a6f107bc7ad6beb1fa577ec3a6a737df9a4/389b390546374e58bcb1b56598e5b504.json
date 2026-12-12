@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-CRS-008",
+  "fingerprint": "36b7c8c9681332120684f21f5a270a6f107bc7ad6beb1fa577ec3a6a737df9a4",
+  "call_id": "389b390546374e58bcb1b56598e5b504",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "fc508e797b31793794613613e32752b783fd8ffab25eb877dae1508799b38b6b",
+  "image_sha256": [],
+  "repair_round": 8,
+  "usage": {
+    "input": 54171,
+    "output": 2734,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 1128,
+    "totalTokens": 56905
+  },
+  "outcome": "completed",
+  "output_sha256": "53b6c510618fdbea889f16016b918696d32792fbde80c3d0ebabdf80fa31ead0",
+  "completed_at": "2026-12-12T22:23:05.988930+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "函数拟合与区间外推的风险",
+      "series": "跨学段数学建模 · 学生卡片",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "能用残差和观测区间判断模型能否外推。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "拟合 ≠ 外推",
+          "eyebrow": "高中 · 函数建模",
+          "lead": "检查数据范围内的拟合，警惕范围外的预测风险。",
+          "cue": "先问范围",
+          "takeaway": "残差小，不等于数据范围外也适用。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "先看残差",
+          "lead": "残差比较观测值 y 与预测值 p。",
+          "formula": "<math display=\"block\"><mi>r</mi><mo>=</mo><mi>y</mi><mo>−</mo><mi>p</mi></math>",
+          "blocks": [
+            {
+              "title": "读法与边界",
+              "text": "接近 0 说明对已观测数据拟合较好；不能证明区间外也成立。"
+            }
+          ],
+          "cue": "先看区间内",
+          "takeaway": "残差是区间内证据，不是外推许可证。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "例：3 点与直线",
+          "lead": "已知 3 个点：(0,1)、(1,3)、(2,5)。",
+          "formula": "<math display=\"block\"><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></math>",
+          "blocks": [
+            {
+              "title": "残差",
+              "text": "3 个点都在线上，3 个残差均为 0。"
+            },
+            {
+              "title": "区间外",
+              "text": "x=10 时 y=21；但 x=10 在观测区间 [0,2] 外。"
+            }
+          ],
+          "cue": "先算再问",
+          "takeaway": "残差为 0 只支持区间 [0,2]，不能支持外推。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "练习：能否外推？",
+          "lead": "数据点的 x 坐标都在 [1,5] 内，残差都小。能把模型用于 x=12 吗？",
+          "blocks": [
+            {
+              "title": "任务",
+              "text": "判断能否直接把模型用于 x=12，并说出缺少什么证据。"
+            }
+          ],
+          "cue": "独立判断",
+          "takeaway": "先写出观测区间，再说明缺什么证据。",
+          "question_id": "q1"
+        },
+        {
+          "layout": "comparison",
+          "purpose": "answer",
+          "title": "反馈：先别外推",
+          "lead": "x=12 在观测区间 [1,5] 外。",
+          "blocks": [
+            {
+              "title": "错误做法",
+              "text": "把 x=12 直接代入，并把预测值当成可靠结论。",
+              "role": "wrong"
+            },
+            {
+              "title": "正确检查",
+              "text": "检查模型假设，并收集区间外数据或标明不确定性。",
+              "role": "correct"
+            },
+            {
+              "title": "可以怎么说",
+              "text": "若没有区间外证据，只能说这是外推猜测。",
+              "role": "neutral"
+            }
+          ],
+          "cue": "核对区间",
+          "takeaway": "外推结论要注明证据边界。",
+          "answer_to": "q1"
+        },
+        {
+          "layout": "summary",
+          "purpose": "recap",
+          "title": "外推前检查 3 件事",
+          "lead": "残差、假设、区间外证据。",
+          "blocks": [
+            {
+              "title": "残差",
+              "text": "区间内残差小，是拟合良好的线索。"
+            },
+            {
+              "title": "假设",
+              "text": "写清模型形式、变量范围和成立条件；相关不等于因果。"
+            },
+            {
+              "title": "外推",
+              "text": "区间外没有数据时，结论只作猜测并注明不确定性。"
+            }
+          ],
+          "cue": "带走清单",
+          "takeaway": "先看证据范围，再决定能否外推。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Fitting models and extrapolation risk",
+      "series": "Cross-level modelling · student cards",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Use residuals and the observed interval to judge whether a model can be extrapolated.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "Fit ≠ extrapolate",
+          "eyebrow": "High school · Modelling",
+          "lead": "Check fit inside the data range; flag risk outside it.",
+          "cue": "Ask the range",
+          "takeaway": "Small residuals do not prove fit outside the range."
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "Check residuals first",
+          "lead": "A residual compares observed y with predicted p.",
+          "formula": "<math display=\"block\"><mi>r</mi><mo>=</mo><mi>y</mi><mo>−</mo><mi>p</mi></math>",
+          "blocks": [
+            {
+              "title": "Meaning and limit",
+              "text": "Values near 0 support a close fit to the observed data; they give no evidence outside."
+            }
+          ],
+          "cue": "Inside the interval",
+          "takeaway": "Residuals are evidence inside the interval, not a licence to extrapolate."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "Example: 3 points on a line",
+          "lead": "Given 3 points: (0,1), (1,3), (2,5).",
+          "formula": "<math display=\"block\"><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></math>",
+          "blocks": [
+            {
+              "title": "Residuals",
+              "text": "All 3 points lie on it; all 3 residuals are 0."
+            },
+            {
+              "title": "Outside",
+              "text": "At x=10, y=21; but x=10 is outside [0,2]."
+            }
+          ],
+          "cue": "Compute, then ask",
+          "takeaway": "Residuals of 0 support use on [0,2], not beyond it."
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "Practice: can we extrapolate?",
+          "lead": "The data points have x∈[1,5] and small residuals. Can the model be used at x=12?",
+          "blocks": [
+            {
+              "title": "Task",
+              "text": "Decide whether the model can be used directly at x=12, and name the missing evidence."
+            }
+          ],
+          "cue": "Decide independently",
+          "takeaway": "State the observed interval, then say what evidence is missing.",
+          "question_id": "q1"
+        },
+        {
+          "layout": "comparison",
+          "purpose": "answer",
+          "title": "Feedback: no extrapolation",
+          "lead": "x=12 is outside [1,5].",
+          "blocks": [
+            {
+              "title": "Wrong move",
+              "text": "Using x=12 as reliable is unjustified.",
+              "role": "wrong"
+            },
+            {
+              "title": "Correct check",
+              "text": "Check assumptions; add outside data.",
+              "role": "correct"
+            },
+            {
+              "title": "Phrasing",
+              "text": "No outside data: call it a guess.",
+              "role": "neutral"
+            }
+          ],
+          "cue": "Check the interval",
+          "takeaway": "State the evidence boundary.",
+          "answer_to": "q1"
+        },
+        {
+          "layout": "summary",
+          "purpose": "recap",
+          "title": "Extrapolation: 3 checks",
+          "lead": "Residuals, assumptions, outside evidence.",
+          "blocks": [
+            {
+              "title": "Residuals",
+              "text": "Small residuals inside suggest good fit."
+            },
+            {
+              "title": "Assumptions",
+              "text": "State model form, range and conditions; correlation is not causation."
+            },
+            {
+              "title": "Outside",
+              "text": "No outside data: a guess; flag uncertainty."
+            }
+          ],
+          "cue": "Take this checklist",
+          "takeaway": "Check the evidence range, then decide whether to extrapolate."
+        }
+      ]
+    }
+  }
+}
