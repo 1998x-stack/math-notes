@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-055",
+  "fingerprint": "39dbf89029b1d7a96be3c127d8291e414ad9af7b1297ce6e8507e217d07f77dc",
+  "call_id": "33de2767012a46a8986eb0594b948842",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "76b14f05b0a0216d9ad7cdd3030e3ab1e912d25c2d5228c01a7015916874170a",
+  "image_sha256": [],
+  "repair_round": 0,
+  "usage": {
+    "input": 49539,
+    "output": 16553,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14553,
+    "totalTokens": 66092
+  },
+  "outcome": "completed",
+  "output_sha256": "168c2133d85b7b2ea8a5fc3b745e10217636add60c082ee4c70009921e846d90",
+  "completed_at": "2026-12-12T21:29:19.000998+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "条件概率与样本空间更新",
+      "series": "高中补充 · 统计推断与数据建模",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "能根据条件更新样本空间并计算条件概率。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "条件概率：更新样本空间",
+          "purpose": "hook",
+          "eyebrow": "高中 · 学生版",
+          "lead": "已知B发生，把样本空间缩到B，重新比较A的比例。",
+          "cue": "先看条件",
+          "takeaway": "分母换成P(B)。"
+        },
+        {
+          "layout": "concept",
+          "title": "把B作为新的样本空间",
+          "purpose": "explain",
+          "lead": "B发生后，样本空间缩到B；只比较B内A∩B的比例。",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>A</mi><mo>|</mo><mi>B</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo>(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><mi>B</mi><mo>)</mo></mrow></mfrac><mo>,</mo><mi>P</mi><mo>(</mo><mi>B</mi><mo>)</mo><mo>&gt;</mo><mn>0</mn></math>",
+          "blocks": [
+            {
+              "title": "为什么",
+              "text": "问的是B中的比例，所以总数是B或P(B)。"
+            },
+            {
+              "title": "注意",
+              "text": "P(B)=0时无定义。"
+            }
+          ],
+          "cue": "看分母",
+          "takeaway": "分母换成P(B)，不是把P(A)和P(B)相乘。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例题：只看女生",
+          "purpose": "example",
+          "lead": "10名学生中6名女生，其中3名戴眼镜。已知选到女生，求她戴眼镜的概率。",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>W</mi><mo>|</mo><mi>G</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mfrac><mn>3</mn><mn>10</mn></mfrac></mrow><mrow><mfrac><mn>6</mn><mn>10</mn></mfrac></mrow></mfrac><mo>=</mo><mfrac><mn>3</mn><mn>6</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "直接数",
+              "text": "只保留6名女生，其中3名戴眼镜，所以概率是3/6。"
+            }
+          ],
+          "cue": "先缩样本空间",
+          "takeaway": "条件改变了分母，3/10不是最终答案。"
+        },
+        {
+          "layout": "concept",
+          "title": "练习：已知选到A组",
+          "purpose": "practice",
+          "lead": "12名成员：A组7人、B组5人；A组有3名小提琴手，B组有4名。已知选到A组成员，求会小提琴的概率。",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>V</mi><mo>|</mo><mi>A</mi><mo>)</mo><mo>=</mo><mo>?</mo></math>",
+          "cue": "独立试做",
+          "takeaway": "先确定新的样本空间是A组。",
+          "question_id": "sup-sen-055-q1"
+        },
+        {
+          "layout": "summary",
+          "title": "答案：A组中的小提琴手",
+          "purpose": "answer",
+          "lead": "A组中有3人会小提琴，而A组共7人，所以只数A组：P(V|A)=3/7。",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>V</mi><mo>|</mo><mi>A</mi><mo>)</mo><mo>=</mo><mfrac><mn>3</mn><mn>7</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "为什么不是3/12",
+              "text": "3/12把分母当成全体；条件后的样本空间是A组的7人。"
+            }
+          ],
+          "cue": "核对分母",
+          "takeaway": "先换样本空间，再比较比例。",
+          "answer_to": "sup-sen-055-q1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Conditional probability as updated sample space",
+      "series": "Upper secondary supplement · Statistical inference and data modelling",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Update the sample space from a condition and compute a conditional probability.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Probability given B",
+          "purpose": "hook",
+          "eyebrow": "High school · Student",
+          "lead": "Given B, shrink the sample space to B and compare A's share.",
+          "cue": "Start with B",
+          "takeaway": "Use P(B) as the denominator."
+        },
+        {
+          "layout": "concept",
+          "title": "Use B as the new sample space",
+          "purpose": "explain",
+          "lead": "Once B occurs, shrink the sample space to B; compare A∩B inside B.",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>A</mi><mo>|</mo><mi>B</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo>(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><mi>B</mi><mo>)</mo></mrow></mfrac><mo>,</mo><mi>P</mi><mo>(</mo><mi>B</mi><mo>)</mo><mo>&gt;</mo><mn>0</mn></math>",
+          "blocks": [
+            {
+              "title": "Why",
+              "text": "We ask for a share inside B, so the total is B or P(B)."
+            },
+            {
+              "title": "Note",
+              "text": "If P(B)=0, the probability is undefined."
+            }
+          ],
+          "cue": "Check denominator",
+          "takeaway": "Use P(B) as the denominator; do not multiply P(A)P(B)."
+        },
+        {
+          "layout": "derivation",
+          "title": "Worked example: girls only",
+          "purpose": "example",
+          "lead": "Among 10 students, 6 are girls; 3 of the girls wear glasses. Given a girl is chosen, find the probability she wears glasses.",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>W</mi><mo>|</mo><mi>G</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mfrac><mn>3</mn><mn>10</mn></mfrac></mrow><mrow><mfrac><mn>6</mn><mn>10</mn></mfrac></mrow></mfrac><mo>=</mo><mfrac><mn>3</mn><mn>6</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Count directly",
+              "text": "Keep only the 6 girls; 3 wear glasses, so the probability is 3/6."
+            }
+          ],
+          "cue": "Shrink first",
+          "takeaway": "The condition changes the denominator; 3/10 is not the answer."
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: from Group A",
+          "purpose": "practice",
+          "lead": "12 members: Group A has 7, Group B has 5; Group A has 3 violinists, Group B has 4. Given a Group A member is chosen, find P(plays violin).",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>V</mi><mo>|</mo><mi>A</mi><mo>)</mo><mo>=</mo><mo>?</mo></math>",
+          "cue": "Try independently",
+          "takeaway": "First identify Group A as the new sample space.",
+          "question_id": "sup-sen-055-q1"
+        },
+        {
+          "layout": "summary",
+          "title": "Answer: violinists in A",
+          "purpose": "answer",
+          "lead": "In Group A, 3 of the 7 play violin, so count only Group A: P(V|A)=3/7.",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>V</mi><mo>|</mo><mi>A</mi><mo>)</mo><mo>=</mo><mfrac><mn>3</mn><mn>7</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Why not 3/12?",
+              "text": "3/12 uses all members as the denominator; after the condition, the sample space is the 7 in Group A."
+            }
+          ],
+          "cue": "Check denominator",
+          "takeaway": "Change the sample space first, then compare shares.",
+          "answer_to": "sup-sen-055-q1"
+        }
+      ]
+    }
+  }
+}
