@@ -1,0 +1,123 @@
+{
+  "title": "Poisson approximation to binomial",
+  "series": "A-Level S2 · Probability distributions",
+  "theme": "textbook",
+  "mode": "student-feed",
+  "goal": "Judge when to use the Poisson approximation and compute simple probabilities.",
+  "platform": "xiaohongshu",
+  "stage": "a-level",
+  "language": "en",
+  "content_type": "notes",
+  "cards": [
+    {
+      "title": "Poisson approximation",
+      "layout": "cover",
+      "eyebrow": "A-Level S2 · Probability",
+      "lead": "Large n, small p: approximate B(n,p) with λ=np.",
+      "purpose": "hook",
+      "cue": "Check first",
+      "takeaway": "Check conditions, then substitute."
+    },
+    {
+      "title": "When is it valid?",
+      "layout": "concept",
+      "lead": "Check the sizes of n and np before approximating.",
+      "formula": "<math display='block'><mi>B</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>p</mi><mo>)</mo><mo>≈</mo><mi>P</mi><mi>o</mi><mo>(</mo><mi>n</mi><mi>p</mi><mo>)</mo></math>",
+      "blocks": [
+        {
+          "title": "Rule of thumb",
+          "text": "n is large (e.g. n>50) and np is small (e.g. np<5).",
+          "tone": "accent"
+        },
+        {
+          "title": "Parameter",
+          "text": "Set λ=np; λ is the mean number of successes in the n trials.",
+          "tone": "neutral"
+        }
+      ],
+      "purpose": "explain",
+      "cue": "Rule of thumb",
+      "takeaway": "The thresholds are rules of thumb, not a strict error bound."
+    },
+    {
+      "title": "Binomial to Poisson",
+      "layout": "derivation",
+      "lead": "Fix k and λ, let n→∞ and p=λ/n to obtain the limit.",
+      "blocks": [
+        {
+          "title": "Binomial probability",
+          "math": "<math display='block'><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo>)</mo><mo>=</mo><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>k</mi><mo>)</mo><msup><mi>p</mi><mi>k</mi></msup><msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo></mrow><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></msup></math>",
+          "tone": "neutral"
+        },
+        {
+          "title": "Limit",
+          "math": "<math display='block'><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo>)</mo><mo>→</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi></mrow></msup><msup><mi>λ</mi><mi>k</mi></msup><mo>/</mo><mi>k</mi><mo>!</mo></math>",
+          "tone": "accent"
+        }
+      ],
+      "purpose": "explain",
+      "cue": "Derivation idea",
+      "takeaway": "The approximation follows from a limit; exams use the rule of thumb."
+    },
+    {
+      "title": "Example: B(100, 0.03)",
+      "layout": "methods",
+      "lead": "Find the Poisson approximation to P(X=2).",
+      "formula": "<math display='block'><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mn>2</mn><mo>)</mo><mo>≈</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>3</mn></mrow></msup><msup><mn>3</mn><mn>2</mn></msup><mo>/</mo><mn>2</mn><mo>!</mo></math>",
+      "blocks": [
+        {
+          "title": "Conditions",
+          "text": "n=100>50, np=3<5.",
+          "tone": "neutral"
+        },
+        {
+          "title": "Result",
+          "text": "The Poisson approximation is about 0.2240.",
+          "tone": "accent"
+        }
+      ],
+      "purpose": "example",
+      "cue": "Step by step",
+      "takeaway": "Find λ first, then use the Poisson probability formula."
+    },
+    {
+      "title": "Independent practice",
+      "layout": "concept",
+      "lead": "X~B(200,0.02). First verify whether n>50 and np<5, then find the Poisson approximation to P(X=3), to 4 decimal places.",
+      "blocks": [
+        {
+          "title": "Hint",
+          "text": "First check n>50 and np<5, then find λ=np and use k=3.",
+          "tone": "secondary"
+        }
+      ],
+      "purpose": "practice",
+      "cue": "Try it",
+      "takeaway": "Find λ first, then substitute into the Poisson formula.",
+      "question_id": "poisson-practice-1"
+    },
+    {
+      "title": "Practice feedback",
+      "layout": "summary",
+      "lead": "Substitute into the Poisson formula:",
+      "formula": "<math display='block'><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mn>3</mn><mo>)</mo><mo>≈</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>4</mn></mrow></msup><msup><mn>4</mn><mn>3</mn></msup><mo>/</mo><mn>3</mn><mo>!</mo></math>",
+      "blocks": [
+        {
+          "title": "Parameter, conditions and answer",
+          "text": "n=200>50 and np=4<5; λ=200×0.02=4; P(X=3)≈0.1954.",
+          "tone": "accent"
+        },
+        {
+          "title": "Common error",
+          "text": "Forgetting λ=np, or using p directly as λ.",
+          "tone": "secondary",
+          "role": "wrong"
+        }
+      ],
+      "purpose": "answer",
+      "cue": "Check answer",
+      "takeaway": "Find λ first, then substitute; give the answer to 4 decimal places.",
+      "answer_to": "poisson-practice-1"
+    }
+  ]
+}
