@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P2-C05-02",
+  "fingerprint": "cb8bf15c7e9a815dde85676d659c72a6bcff709202d243f5320ed4c375b48d73",
+  "call_id": "3630a5e3fbd9466a80e7137cf682c62b",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "12f7b6aea6266069627188f0b7b4b6fb07c179acfaf408bf21f5bfe423006f47",
+  "image_sha256": [],
+  "usage": {
+    "input": 51986,
+    "output": 24100,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23550,
+    "totalTokens": 76086
+  },
+  "outcome": "completed",
+  "output_sha256": "d28406754116dcef843e05b3154e11bb29c2bebbab39595f6d45866479c134c0",
+  "completed_at": "2026-12-12T17:55:05.608255+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Both language decks use 'integrable'/'可积形式' as if the identities make sin²x and cos²x integrable, and page 2/4 prose says the rewrite is a 'cosine term' without the constant. These functions are already integrable; the identities rewrite them as a constant plus a cosine term (e.g. cos²x=1/2+(1/2)cos2x). Correct the wording on pages 1, 2 and 4 in both languages."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The student-feed answer page gives the answer and antiderivative but no typical error and correction. Add a concise feedback block, e.g. common sign error in sin²x=(1−cos2x)/2 or dropping the 1/2 factor, with the corrected integration."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The summary says to remember the two power-reducing forms as a pair but displays only the cos²x formula. Add the sin²x identity or narrow the claim so the checklist is self-contained."
+      }
+    ],
+    "evidence": [
+      "Pages 2–3: cos²x=(1+cos2x)/2 and sin²x=(1−cos2x)/2 are correct; cos(2x)=2cos²x−1 rearranges correctly.",
+      "Page 4: d/dx[x/2+sin(2x)/4+C]=1/2+cos(2x)/2=cos²x, so the example is correct.",
+      "Pages 5–6: ∫_0^{π/2} sin²x dx=[x/2−sin(2x)/4]_0^{π/2}=π/4, so the practice answer is correct.",
+      "Translation comparison: both languages match page order, formulas, question/answer pairing, and practice/answer adjacency; no answer leakage found on page 5.",
+      "Source scope: the deck labels A-Level P2 and the content matches the stated topic; no unsupported Cambridge/year claim is visible."
+    ]
+  }
+}
