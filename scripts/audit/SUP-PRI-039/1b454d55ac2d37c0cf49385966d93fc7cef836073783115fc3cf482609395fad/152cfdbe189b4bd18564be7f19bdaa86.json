@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-039",
+  "fingerprint": "1b454d55ac2d37c0cf49385966d93fc7cef836073783115fc3cf482609395fad",
+  "call_id": "152cfdbe189b4bd18564be7f19bdaa86",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e8f6db74fbb691e3d241603747e39ba7b8bd4bb000a7396816539023da6ca127",
+  "image_sha256": [],
+  "usage": {
+    "input": 49905,
+    "output": 7003,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 6385,
+    "totalTokens": 56908
+  },
+  "outcome": "completed",
+  "output_sha256": "a043ab2ce280522175445fd6d80122482eef06e7b1f028cb9b68080c0766a0ab",
+  "completed_at": "2026-12-12T22:31:00.725253+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The English edition translates 百分率 as “rate” throughout (cover, goal, concept, formula). In primary English, “rate” commonly means a unit rate/speed and the sentence “A rate compares a part with a whole” is overbroad. Use “percentage” or “percent” consistently: “Same percentage, different numbers”; “A percentage compares a part with the whole”; “part = whole × percentage.”"
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover weakens the source contrast. “Find each whole” omits “再算人数,” and “Counts can differ” omits “相同百分率” and “实际人数.” Revise to preserve the method and key idea, e.g. “Find each class total, then work out how many students join” and “The same percentage can give different numbers of students.”"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The English title “Calculate two classes” is ungrammatical and misnames the mathematical object: we calculate participating students, not classes. Use “Work out the numbers for two classes” or “Calculate participants in two classes.”"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The English practice takeaway “Find counts first” does not fully convey “先分别求人数，再比较”; it omits the comparison step and “counts” may suggest counting people one by one. Use “Work out each number first, then compare.”"
+      }
+    ],
+    "evidence": [
+      "Page 2 definition and formula checked: part = whole × percentage is valid when the percentage is used as a fraction or decimal; all class totals are positive integers in this deck.",
+      "Page 3 example independently recomputed: 50 × 0.40 = 20 participants in A; 20 × 0.40 = 8 participants in B. The same 40% yields different participant counts, so the arithmetic and conclusion are correct.",
+      "Pages 4–5 exercise and feedback independently recomputed: 30 × 0.50 = 15 in C; 10 × 0.50 = 5 in D; 15 − 5 = 10. C has 10 more participants, so the answer is correct.",
+      "Both languages have the same five-card order, the same question_id/answer_to pair SUP-PRI-039-Q1, and identical numerical MathML; no mathematical contradiction was found between zh-CN and en.",
+      "No figures are used, so there are no figure-label or geometry checks to perform. The source does not claim official curriculum or exam provenance in the deck.",
+      "The defects found are English terminology and translation-equivalence issues, not numerical errors; therefore needs_fix rather than blocked."
+    ]
+  }
+}
