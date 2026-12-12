@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P3-C05-02",
+  "fingerprint": "e33301e772cf051c1bb41fe8f1d486ea092349d931eddb50b533301c13478132",
+  "call_id": "60fe472042b44918aa50943d91d4c98f",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "2085285244cfa84bef8244e95545957a63318ee51bd17257614231b589984f6a",
+  "image_sha256": [],
+  "repair_round": 3,
+  "usage": {
+    "input": 55926,
+    "output": 6400,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 4063,
+    "totalTokens": 62326
+  },
+  "outcome": "completed",
+  "output_sha256": "abfb1bf1c1e5d883ecc105b70b90cb7d7b52c60f53b8cc6f4faf4b5c4c84a283",
+  "completed_at": "2026-12-12T18:29:30.436872+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "分部积分",
+      "series": "A-Level · 积分",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "能选择 u 和 dv，完成分部积分，并用求导检查结果。",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "分部积分：先选 u 和 dv",
+          "eyebrow": "A-Level P3 · 学生笔记",
+          "lead": "学会把乘积积分转成更简单的积分，并检查结果。",
+          "purpose": "hook",
+          "cue": "先看目标",
+          "takeaway": "会选 u 和 dv，并会验算。"
+        },
+        {
+          "layout": "concept",
+          "title": "公式从乘积求导来",
+          "lead": "先移项，再对两边积分。",
+          "formula": "<math display=\"block\"><mo>∫</mo><mi>u</mi><mo>d</mo><mi>v</mi><mo>=</mo><mi>u</mi><mi>v</mi><mo>−</mo><mo>∫</mo><mi>v</mi><mo>d</mo><mi>u</mi></math>",
+          "blocks": [
+            {
+              "title": "推导",
+              "text": "由 (uv)′=u′v+uv′，对 uv′=(uv)′−u′v 积分。",
+              "tone": "accent"
+            },
+            {
+              "title": "选择",
+              "text": "选 u 求导后更简单，选 dv 容易积分。",
+              "tone": "neutral"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "关键",
+          "takeaway": "公式把难积分转成 ∫v du。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例：∫x e^x dx",
+          "lead": "先选 u，再代入公式。",
+          "formula": "<math display=\"block\"><mo>∫</mo><mi>x</mi><msup><mi>e</mi><mi>x</mi></msup><mo>d</mo><mi>x</mi><mo>=</mo><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo><msup><mi>e</mi><mi>x</mi></msup><mo>+</mo><mi>C</mi></math>",
+          "blocks": [
+            {
+              "title": "选 u=x",
+              "text": "dv=e^x dx，du=dx，v=e^x。",
+              "tone": "accent"
+            },
+            {
+              "title": "为什么",
+              "text": "x 求导变 1，e^x 积分仍是 e^x。",
+              "tone": "neutral"
+            }
+          ],
+          "purpose": "example",
+          "cue": "验算",
+          "takeaway": "对结果求导，应得 x e^x。"
+        },
+        {
+          "layout": "concept",
+          "title": "试做：∫x cos x dx",
+          "formula": "<math display=\"block\"><mo>∫</mo><mi>x</mi><mi>cos</mi><mo>⁡</mo><mi>x</mi><mo>d</mo><mi>x</mi></math>",
+          "blocks": [
+            {
+              "title": "提示",
+              "text": "先选 u 和 dv，再代入 ∫u dv=uv−∫v du。",
+              "tone": "neutral"
+            }
+          ],
+          "purpose": "practice",
+          "cue": "独立试做",
+          "takeaway": "先写 u、dv、du、v，再看下一页。",
+          "question_id": "q1"
+        },
+        {
+          "layout": "derivation",
+          "title": "答案：∫x cos x dx",
+          "formula": "<math display=\"block\"><mi>x</mi><mi>sin</mi><mo>⁡</mo><mi>x</mi><mo>+</mo><mi>cos</mi><mo>⁡</mo><mi>x</mi><mo>+</mo><mi>C</mi></math>",
+          "blocks": [
+            {
+              "title": "代入",
+              "text": "u=x，dv=cos x dx，du=dx，v=sin x。",
+              "tone": "neutral"
+            },
+            {
+              "title": "核对",
+              "text": "对 x sin x+cos x+C 求导，可回到 x cos x。",
+              "tone": "accent"
+            }
+          ],
+          "purpose": "answer",
+          "cue": "核对",
+          "takeaway": "求导得 x cos x，说明结果正确。",
+          "answer_to": "q1"
+        },
+        {
+          "layout": "comparison",
+          "title": "选反会变复杂",
+          "blocks": [
+            {
+              "title": "不合适",
+              "text": "u=e^x，dv=x dx：新积分含 x^2 e^x。",
+              "tone": "neutral",
+              "role": "wrong"
+            },
+            {
+              "title": "合适",
+              "text": "u=x，dv=e^x dx：x 求导后降幂。",
+              "tone": "neutral",
+              "role": "correct"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "选择线索",
+          "takeaway": "让 u 求导后更简单。"
+        },
+        {
+          "layout": "summary",
+          "title": "检查清单",
+          "formula": "<math display=\"block\"><mo>∫</mo><mi>u</mi><mo>d</mo><mi>v</mi><mo>=</mo><mi>u</mi><mi>v</mi><mo>−</mo><mo>∫</mo><mi>v</mi><mo>d</mo><mi>u</mi></math>",
+          "blocks": [
+            {
+              "title": "选 u",
+              "text": "优先让 u 求导更简单，dv 容易积分。",
+              "tone": "accent"
+            },
+            {
+              "title": "验算",
+              "text": "对结果求导，应回到原被积函数；不定积分加 C。",
+              "tone": "neutral"
+            }
+          ],
+          "purpose": "recap",
+          "cue": "带走",
+          "takeaway": "先选 u，再验算。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Integration by parts",
+      "series": "A-Level · Integration",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "Choose u and dv, carry out integration by parts, and check the result by differentiating.",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Integration by parts",
+          "eyebrow": "A-Level P3 · Student notes",
+          "lead": "Learn to turn a product integral into simpler parts.",
+          "purpose": "hook",
+          "cue": "Goal",
+          "takeaway": "Choose u and dv, then verify."
+        },
+        {
+          "layout": "concept",
+          "title": "From the product rule",
+          "lead": "Rearrange, then integrate both sides.",
+          "formula": "<math display=\"block\"><mo>∫</mo><mi>u</mi><mo>d</mo><mi>v</mi><mo>=</mo><mi>u</mi><mi>v</mi><mo>−</mo><mo>∫</mo><mi>v</mi><mo>d</mo><mi>u</mi></math>",
+          "blocks": [
+            {
+              "title": "Derivation",
+              "text": "Use (uv)′=u′v+uv′; integrate uv′=(uv)′−u′v.",
+              "tone": "accent"
+            },
+            {
+              "title": "Choice",
+              "text": "Choose u to differentiate simply; choose dv to integrate easily.",
+              "tone": "neutral"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "Key",
+          "takeaway": "The formula turns a hard integral into ∫v du."
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: ∫x e^x dx",
+          "lead": "Choose u, then substitute.",
+          "formula": "<math display=\"block\"><mo>∫</mo><mi>x</mi><msup><mi>e</mi><mi>x</mi></msup><mo>d</mo><mi>x</mi><mo>=</mo><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo><msup><mi>e</mi><mi>x</mi></msup><mo>+</mo><mi>C</mi></math>",
+          "blocks": [
+            {
+              "title": "Let u=x",
+              "text": "dv=e^x dx, du=dx, v=e^x.",
+              "tone": "accent"
+            },
+            {
+              "title": "Why",
+              "text": "x differentiates to 1; e^x integrates to e^x.",
+              "tone": "neutral"
+            }
+          ],
+          "purpose": "example",
+          "cue": "Check",
+          "takeaway": "Differentiate the result to get x e^x."
+        },
+        {
+          "layout": "concept",
+          "title": "Try: ∫x cos x dx",
+          "formula": "<math display=\"block\"><mo>∫</mo><mi>x</mi><mi>cos</mi><mo>⁡</mo><mi>x</mi><mo>d</mo><mi>x</mi></math>",
+          "blocks": [
+            {
+              "title": "Hint",
+              "text": "Choose u and dv, then use ∫u dv=uv−∫v du.",
+              "tone": "neutral"
+            }
+          ],
+          "purpose": "practice",
+          "cue": "Try first",
+          "takeaway": "Write u, dv, du, v, then check the next page.",
+          "question_id": "q1"
+        },
+        {
+          "layout": "derivation",
+          "title": "Answer: ∫x cos x dx",
+          "formula": "<math display=\"block\"><mi>x</mi><mi>sin</mi><mo>⁡</mo><mi>x</mi><mo>+</mo><mi>cos</mi><mo>⁡</mo><mi>x</mi><mo>+</mo><mi>C</mi></math>",
+          "blocks": [
+            {
+              "title": "Substitute",
+              "text": "u=x, dv=cos x dx, du=dx, v=sin x.",
+              "tone": "neutral"
+            },
+            {
+              "title": "Check",
+              "text": "Differentiate x sin x+cos x+C to return to x cos x.",
+              "tone": "accent"
+            }
+          ],
+          "purpose": "answer",
+          "cue": "Check",
+          "takeaway": "Differentiating gives x cos x, so the result is correct.",
+          "answer_to": "q1"
+        },
+        {
+          "layout": "comparison",
+          "title": "The wrong choice gets harder",
+          "blocks": [
+            {
+              "title": "Poor choice",
+              "text": "u=e^x, dv=x dx: the new integral contains x^2 e^x.",
+              "tone": "neutral",
+              "role": "wrong"
+            },
+            {
+              "title": "Good choice",
+              "text": "u=x, dv=e^x dx: differentiating x lowers its power.",
+              "tone": "neutral",
+              "role": "correct"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "Selection cue",
+          "takeaway": "Choose u so differentiating makes it simpler."
+        },
+        {
+          "layout": "summary",
+          "title": "Checklist",
+          "formula": "<math display=\"block\"><mo>∫</mo><mi>u</mi><mo>d</mo><mi>v</mi><mo>=</mo><mi>u</mi><mi>v</mi><mo>−</mo><mo>∫</mo><mi>v</mi><mo>d</mo><mi>u</mi></math>",
+          "blocks": [
+            {
+              "title": "Choose u",
+              "text": "Prefer u that differentiates simply and dv that integrates easily.",
+              "tone": "accent"
+            },
+            {
+              "title": "Verify",
+              "text": "Differentiate the result to get the integrand; add C for indefinite integrals.",
+              "tone": "neutral"
+            }
+          ],
+          "purpose": "recap",
+          "cue": "Take away",
+          "takeaway": "Choose u first, then verify."
+        }
+      ]
+    }
+  }
+}
