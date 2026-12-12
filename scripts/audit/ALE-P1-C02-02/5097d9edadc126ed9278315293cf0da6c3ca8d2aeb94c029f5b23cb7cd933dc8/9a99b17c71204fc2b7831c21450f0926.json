@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P1-C02-02",
+  "fingerprint": "5097d9edadc126ed9278315293cf0da6c3ca8d2aeb94c029f5b23cb7cd933dc8",
+  "call_id": "9a99b17c71204fc2b7831c21450f0926",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "178662a551f2593643cb0beb0a1098f564562d9042f99e88297863c71ef5432c",
+  "image_sha256": [],
+  "repair_round": 3,
+  "usage": {
+    "input": 55663,
+    "output": 9227,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 6820,
+    "totalTokens": 64890
+  },
+  "outcome": "completed",
+  "output_sha256": "7dbca3c220568930a8c951f055ea39188892ad6201edb17ceb5788953e64b3e6",
+  "completed_at": "2026-12-12T16:03:55.800454+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "复合函数：先内后外",
+      "series": "A-Level P1 · 函数",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "给定函数，写出复合函数并确定其最大定义域。",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "复合函数",
+          "purpose": "hook",
+          "eyebrow": "A-Level P1 · 学生",
+          "lead": "先定内层，再查外层：讲清定义域。",
+          "blocks": [
+            {
+              "title": "核心条件",
+              "text": "先看 g 的值域，再看 f 的定义域。"
+            }
+          ],
+          "cue": "先看条件",
+          "takeaway": "定义域由两层限制共同决定。"
+        },
+        {
+          "layout": "concept",
+          "title": "定义与定义域",
+          "purpose": "explain",
+          "eyebrow": "核心定义",
+          "lead": "对 x 先作用 g，再作用 f。",
+          "formula": "<math display=\"block\"><mrow><mo>(</mo><mi>f</mi><mo>∘</mo><mi>g</mi><mo>)</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>f</mi><mo>(</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "定义域",
+              "text": "x 必须属于 Dom(g)，且 g(x) 必须属于 Dom(f)。"
+            }
+          ],
+          "cue": "两层都查",
+          "takeaway": "Dom(f∘g) 是 Dom(g) 中使 g(x)∈Dom(f) 的那些 x。"
+        },
+        {
+          "layout": "comparison",
+          "title": "完整成立还是限制？",
+          "purpose": "explain",
+          "eyebrow": "判断条件",
+          "lead": "比较 g 的值域与 f 的定义域。",
+          "blocks": [
+            {
+              "title": "完整成立",
+              "text": "若 Range(g)⊆Dom(f)，则 f∘g 在 Dom(g) 上完整有定义。"
+            },
+            {
+              "title": "需要限制",
+              "text": "否则排除使 g(x)∉Dom(f) 的 x。"
+            }
+          ],
+          "cue": "先比较集合",
+          "takeaway": "值域包含于外层定义域，才可完整复合。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例：先查外层",
+          "purpose": "example",
+          "eyebrow": "例题",
+          "lead": "设 f(x)=√(x−1)，g(x)=x²；Range(g)=[0,∞) 不包含于 [1,∞)。",
+          "formula": "<math display=\"block\"><mrow><mo>(</mo><mi>f</mi><mo>∘</mo><mi>g</mi><mo>)</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></msqrt></mrow></math>",
+          "blocks": [
+            {
+              "title": "代入",
+              "text": "g(x)=x²，故 f(g(x))=√(x²−1)。"
+            },
+            {
+              "title": "定义域",
+              "text": "x²−1≥0，得 x≤−1 或 x≥1。"
+            }
+          ],
+          "cue": "先看内层值域",
+          "takeaway": "最大定义域是 (−∞,−1]∪[1,∞)。"
+        },
+        {
+          "layout": "concept",
+          "title": "独立练习",
+          "purpose": "practice",
+          "eyebrow": "练习",
+          "lead": "先写复合式，再解定义域。",
+          "formula": "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mi>x</mi><mo>−</mo><mn>3</mn></mrow></mfrac><mo>,</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "题目",
+              "text": "求 (f∘g)(x) 及其最大定义域。"
+            }
+          ],
+          "cue": "独立完成",
+          "takeaway": "先保留内层定义域，再排除外层分母为 0 的 x。",
+          "question_id": "practice-1"
+        },
+        {
+          "layout": "summary",
+          "title": "答案与回看",
+          "purpose": "answer",
+          "eyebrow": "反馈",
+          "lead": "核对代入与限制。",
+          "formula": "<math display=\"block\"><mrow><mo>(</mo><mi>f</mi><mo>∘</mo><mi>g</mi><mo>)</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mfrac><mo>,</mo><mi>x</mi><mo>≠</mo><mn>1</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "代入",
+              "text": "代入得 f(g(x))=1/(2x−2)。"
+            },
+            {
+              "title": "定义域",
+              "text": "2x−2≠0，所以 x≠1；且 g(x)≠3 也排除 x=1。"
+            }
+          ],
+          "cue": "核对两层",
+          "takeaway": "答案：1/(2x−2)，x≠1；最大定义域为 R∖{1}。",
+          "answer_to": "practice-1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Composite functions: inner then outer",
+      "series": "A-Level P1 · Functions",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "Given functions, write the composite and determine its maximal domain.",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Composite functions",
+          "purpose": "hook",
+          "eyebrow": "A-Level P1 · Student",
+          "lead": "Inner first, then outer: control the domain.",
+          "blocks": [
+            {
+              "title": "Core condition",
+              "text": "Check range(g) before domain(f)."
+            }
+          ],
+          "cue": "Check conditions",
+          "takeaway": "The domain is fixed by both layers."
+        },
+        {
+          "layout": "concept",
+          "title": "Definition and domain",
+          "purpose": "explain",
+          "eyebrow": "Core definition",
+          "lead": "Apply g to x first, then apply f.",
+          "formula": "<math display=\"block\"><mrow><mo>(</mo><mi>f</mi><mo>∘</mo><mi>g</mi><mo>)</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>f</mi><mo>(</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "Domain",
+              "text": "x must lie in Dom(g), and g(x) must lie in Dom(f)."
+            }
+          ],
+          "cue": "Use both tests",
+          "takeaway": "Dom(f∘g) consists of x in Dom(g) for which g(x) lies in Dom(f)."
+        },
+        {
+          "layout": "comparison",
+          "title": "Complete or restricted?",
+          "purpose": "explain",
+          "eyebrow": "Decision",
+          "lead": "Compare the range of g with the domain of f.",
+          "blocks": [
+            {
+              "title": "Fully defined",
+              "text": "If Range(g)⊆Dom(f), then f∘g is defined on all of Dom(g)."
+            },
+            {
+              "title": "Restrict",
+              "text": "Otherwise exclude x for which g(x)∉Dom(f)."
+            }
+          ],
+          "cue": "Compare sets",
+          "takeaway": "Full composition needs the inner range inside the outer domain."
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: check the outer",
+          "purpose": "example",
+          "eyebrow": "Worked example",
+          "lead": "Let f(x)=√(x−1), g(x)=x²; Range(g)=[0,∞) is not contained in [1,∞).",
+          "formula": "<math display=\"block\"><mrow><mo>(</mo><mi>f</mi><mo>∘</mo><mi>g</mi><mo>)</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></msqrt></mrow></math>",
+          "blocks": [
+            {
+              "title": "Substitute",
+              "text": "Since g(x)=x², f(g(x))=√(x²−1)."
+            },
+            {
+              "title": "Domain",
+              "text": "x²−1≥0 gives x≤−1 or x≥1."
+            }
+          ],
+          "cue": "Check inner range",
+          "takeaway": "The maximal domain is (−∞,−1]∪[1,∞)."
+        },
+        {
+          "layout": "concept",
+          "title": "Independent practice",
+          "purpose": "practice",
+          "eyebrow": "Practice",
+          "lead": "Write the composite, then solve its domain.",
+          "formula": "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mi>x</mi><mo>−</mo><mn>3</mn></mrow></mfrac><mo>,</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "Question",
+              "text": "Find (f∘g)(x) and its maximal domain."
+            }
+          ],
+          "cue": "Try it",
+          "takeaway": "Keep the inner domain, then exclude x that make the outer denominator 0.",
+          "question_id": "practice-1"
+        },
+        {
+          "layout": "summary",
+          "title": "Answer and recap",
+          "purpose": "answer",
+          "eyebrow": "Feedback",
+          "lead": "Check the substitution and restriction.",
+          "formula": "<math display=\"block\"><mrow><mo>(</mo><mi>f</mi><mo>∘</mo><mi>g</mi><mo>)</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mfrac><mo>,</mo><mi>x</mi><mo>≠</mo><mn>1</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "Substitute",
+              "text": "Substitute: f(g(x))=1/(2x−2)."
+            },
+            {
+              "title": "Domain",
+              "text": "2x−2≠0, so x≠1; and g(x)≠3 also excludes x=1."
+            }
+          ],
+          "cue": "Check both",
+          "takeaway": "Answer: 1/(2x−2), x≠1; maximal domain is R∖{1}.",
+          "answer_to": "practice-1"
+        }
+      ]
+    }
+  }
+}
