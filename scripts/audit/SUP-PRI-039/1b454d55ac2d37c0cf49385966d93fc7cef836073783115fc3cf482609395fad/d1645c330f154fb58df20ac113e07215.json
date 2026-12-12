@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-039",
+  "fingerprint": "1b454d55ac2d37c0cf49385966d93fc7cef836073783115fc3cf482609395fad",
+  "call_id": "d1645c330f154fb58df20ac113e07215",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "cd4cc85aca80424dcb1e6646d01ac71553b55e16a6237189ed7cc51342f347eb",
+  "image_sha256": [],
+  "usage": {
+    "input": 49906,
+    "output": 11222,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10627,
+    "totalTokens": 61128
+  },
+  "outcome": "completed",
+  "output_sha256": "f48ed881b809b13f3c26bb925bc31b4b977debdead66fd128f792a342c68af49",
+  "completed_at": "2026-12-12T22:33:22.614329+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The practice question is ambiguous about what is being compared. Chinese '哪个班多？多几人？' and English 'Who has more? By how many?' do not specify 'participants', and English 'Who' is incorrect for classes. A learner can answer class size (30 vs 10, C by 20) instead of the intended participant count. Correction: '哪个班参加的人数多？多几人？' / 'Which class has more participants? By how many?'"
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English deck/cover title 'Same percentage' omits the Chinese contrast '不同人数' (different numbers of people), so the cover hook is not translation-equivalent and does not state the lesson's key idea. Correction: 'Same percentage, different counts' or 'Same percentage, different numbers of students', updating both the deck title and cover."
+      }
+    ],
+    "evidence": [
+      "Page 1: Chinese title is '相同百分率，不同人数' while English title is only 'Same percentage'; the takeaway does state different counts, but the title omission is a P1 translation and pedagogy defect.",
+      "Page 2: The formula part = whole × percentage is mathematically correct when percentage is used as 0.40 or 40/100; card 3 applies it correctly.",
+      "Page 3: 50 × 0.40 = 20 and 20 × 0.40 = 8; both are 40% of their respective totals, so the example is correct.",
+      "Page 4 practice: 30 × 0.50 = 15 and 10 × 0.50 = 5; the intended difference is 15 − 5 = 10 participants, so C has 10 more participants.",
+      "Page 4 ambiguity check: if 'more' is read as class size, C has 30 students vs D's 10, i.e. 20 more students, which is not the intended answer; the wording must specify participants.",
+      "Page 4/5: question_id SUP-PRI-039-Q1 and answer_to match; no answer appears before the answer page.",
+      "Page 5: 30 × 50% = 15, 10 × 50% = 5, and 15 − 5 = 10 are correct; the takeaway correctly warns not to compare 50% alone."
+    ]
+  }
+}
