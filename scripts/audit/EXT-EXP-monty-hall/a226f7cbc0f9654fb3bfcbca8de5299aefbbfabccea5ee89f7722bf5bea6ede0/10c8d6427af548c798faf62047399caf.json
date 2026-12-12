@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "topic_id": "EXT-EXP-monty-hall",
+  "fingerprint": "a226f7cbc0f9654fb3bfcbca8de5299aefbbfabccea5ee89f7722bf5bea6ede0",
+  "call_id": "10c8d6427af548c798faf62047399caf",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "0b290939429c80311e06f21a3df826da9ffbdd3adeddaaf503db3adb9ad22613",
+  "image_sha256": [],
+  "repair_round": 1,
+  "usage": {
+    "input": 54492,
+    "output": 23648,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21685,
+    "totalTokens": 78140
+  },
+  "outcome": "completed",
+  "output_sha256": "6116dcade207d4bcff11a8c916a8b2997bb97ef72f0c6c13972473b9d01e98df",
+  "completed_at": "2026-12-12T21:36:36.417340+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "三扇门，换不换？",
+      "series": "高中概率拓展 · 有趣数学",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "能用标准主持人规则解释：始终换门的获胜概率是2/3，并识别规则改变时的条件。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "三扇门，换不换？",
+          "eyebrow": "高中概率拓展",
+          "lead": "用标准规则，看换门为何不是五五开。",
+          "purpose": "hook",
+          "cue": "先猜一猜",
+          "takeaway": "直觉说五五开；规则决定概率。"
+        },
+        {
+          "layout": "concept",
+          "title": "标准规则",
+          "lead": "三门中恰有一件奖品，奖品在每扇门后等可能。",
+          "purpose": "explain",
+          "blocks": [
+            {
+              "title": "奖品随机",
+              "text": "奖品在1、2、3号门后概率各为1/3。"
+            },
+            {
+              "title": "主持人知情",
+              "text": "主持人知道奖品位置，必开一扇未选且无奖的门。"
+            },
+            {
+              "title": "始终可换",
+              "text": "主持人总允许换到另一扇未开的门。"
+            }
+          ],
+          "cue": "核对规则",
+          "takeaway": "规则是概率模型的一部分。"
+        },
+        {
+          "layout": "derivation",
+          "title": "为什么是 2/3",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mtext>换门胜</mtext><mo>)</mo><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac></math>",
+          "purpose": "explain",
+          "blocks": [
+            {
+              "title": "初选错误时",
+              "text": "奖品在你未选的两扇门之一；主持人开掉一扇空门，剩下的另一扇必中奖。"
+            },
+            {
+              "title": "初选正确时",
+              "text": "只有这时换门会输；这种情况概率是1/3。"
+            }
+          ],
+          "cue": "盯住初选",
+          "takeaway": "换门等价于押初选错误。"
+        },
+        {
+          "layout": "methods",
+          "title": "算一遍",
+          "lead": "你选1号门；奖品等可能在1、2、3号门后。",
+          "purpose": "example",
+          "blocks": [
+            {
+              "title": "奖品在1号",
+              "text": "初选正确；主持人开2或3，换门输。"
+            },
+            {
+              "title": "奖品在2号",
+              "text": "主持人只能开3；换到2号，赢。"
+            },
+            {
+              "title": "奖品在3号",
+              "text": "主持人只能开2；换到3号，赢。"
+            }
+          ],
+          "cue": "逐项枚举",
+          "takeaway": "3种等可能情形中，换门赢2种。"
+        },
+        {
+          "layout": "comparison",
+          "title": "规则一变",
+          "purpose": "explain",
+          "blocks": [
+            {
+              "title": "主持人不知道",
+              "text": "若主持人随机开门，可能开出奖品；不能直接套用2/3。"
+            },
+            {
+              "title": "主持人必开空门",
+              "text": "标准规则下，换门获胜概率为2/3。"
+            }
+          ],
+          "cue": "核对规则",
+          "takeaway": "主持人是否知情、是否必开空门，决定答案。"
+        },
+        {
+          "layout": "concept",
+          "title": "练习：条件换门",
+          "lead": "标准规则；若2、3号都空，主持人在两门中等概率选择。你选1号，主持人开3号且无奖；换到2号的获胜概率是多少？",
+          "purpose": "practice",
+          "cue": "先列来源",
+          "takeaway": "分母是主持人开到3号的总概率。",
+          "question_id": "q1"
+        },
+        {
+          "layout": "summary",
+          "title": "答案：2/3",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mtext>2号</mtext><mo>|</mo><mtext>开3号</mtext><mo>)</mo><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac></math>",
+          "purpose": "answer",
+          "answer_to": "q1",
+          "blocks": [
+            {
+              "title": "有利情形",
+              "text": "奖品在2号：主持人必开3号；概率1/3。"
+            },
+            {
+              "title": "总情形",
+              "text": "奖品在1号时，主持人开3号的概率为1/2，联合概率为1/6。"
+            },
+            {
+              "title": "条件概率",
+              "text": "分母=1/3+1/6=1/2，故P=2/3。"
+            }
+          ],
+          "cue": "看分母",
+          "takeaway": "条件换门胜率仍是2/3。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Monty Hall: switch or stay?",
+      "series": "High-school probability extension · Fun mathematics",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Explain why switching wins with probability 2/3 under the standard host rules, and note when rules matter.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Monty Hall: switch?",
+          "eyebrow": "High-school probability extension",
+          "lead": "Use standard host rules to see why switching is not an even choice.",
+          "purpose": "hook",
+          "cue": "Guess first",
+          "takeaway": "Intuition says even odds; the host rules decide."
+        },
+        {
+          "layout": "concept",
+          "title": "Standard rules",
+          "lead": "One prize is equally likely behind each of the three doors.",
+          "purpose": "explain",
+          "blocks": [
+            {
+              "title": "Prize random",
+              "text": "The prize is behind door 1, 2, or 3 with probability 1/3 each."
+            },
+            {
+              "title": "Host knows",
+              "text": "The host knows the prize and must open an unchosen empty door."
+            },
+            {
+              "title": "Switch offered",
+              "text": "The host always allows a switch."
+            }
+          ],
+          "cue": "Check the rules",
+          "takeaway": "Host rules are part of the model."
+        },
+        {
+          "layout": "derivation",
+          "title": "Why 2/3",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mtext>switch wins</mtext><mo>)</mo><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac></math>",
+          "purpose": "explain",
+          "blocks": [
+            {
+              "title": "First choice wrong",
+              "text": "The prize is behind one of the two unchosen doors; the host opens an empty one, so the remaining door must win."
+            },
+            {
+              "title": "First choice right",
+              "text": "Only then does switching lose; this happens with probability 1/3."
+            }
+          ],
+          "cue": "Track the first pick",
+          "takeaway": "Switching is equivalent to betting the first pick was wrong."
+        },
+        {
+          "layout": "methods",
+          "title": "Worked example",
+          "lead": "You pick door 1; the prize is equally likely behind 1, 2, or 3.",
+          "purpose": "example",
+          "blocks": [
+            {
+              "title": "Prize behind 1",
+              "text": "First pick is right; the host opens 2 or 3, so switching loses."
+            },
+            {
+              "title": "Prize behind 2",
+              "text": "The host must open 3; switching to 2 wins."
+            },
+            {
+              "title": "Prize behind 3",
+              "text": "The host must open 2; switching to 3 wins."
+            }
+          ],
+          "cue": "Enumerate cases",
+          "takeaway": "In 3 equally likely cases, switching wins in 2."
+        },
+        {
+          "layout": "comparison",
+          "title": "If the rules change",
+          "purpose": "explain",
+          "blocks": [
+            {
+              "title": "Host does not know",
+              "text": "If the host opens a door at random, the prize may be revealed; do not directly apply 2/3."
+            },
+            {
+              "title": "Host must open empty",
+              "text": "Under the standard rules, switching wins with probability 2/3."
+            }
+          ],
+          "cue": "Check the rules",
+          "takeaway": "Whether the host knows and must open an empty door decides the answer."
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: conditional switch",
+          "lead": "Standard rules; if doors 2 and 3 are empty, the host chooses uniformly. You pick door 1; the host opens door 3 empty. Find P(win by switching to door 2).",
+          "purpose": "practice",
+          "cue": "List sources",
+          "takeaway": "The denominator is the total probability that the host opens door 3.",
+          "question_id": "q1"
+        },
+        {
+          "layout": "summary",
+          "title": "Answer: 2/3",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mtext>2</mtext><mo>|</mo><mtext>opens 3</mtext><mo>)</mo><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac></math>",
+          "purpose": "answer",
+          "answer_to": "q1",
+          "blocks": [
+            {
+              "title": "Favourable case",
+              "text": "Prize behind 2: host must open 3; probability 1/3."
+            },
+            {
+              "title": "Total case",
+              "text": "If the prize is behind 1, the host opens 3 with probability 1/2, joint probability 1/6."
+            },
+            {
+              "title": "Conditional probability",
+              "text": "Denominator = 1/3 + 1/6 = 1/2, so P = 2/3."
+            }
+          ],
+          "cue": "Check denominator",
+          "takeaway": "The conditional switch still wins with probability 2/3."
+        }
+      ]
+    }
+  }
+}
