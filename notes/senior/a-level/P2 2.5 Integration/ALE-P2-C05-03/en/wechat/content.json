@@ -1,0 +1,183 @@
+{
+  "title": "Trapezium rule and estimate direction",
+  "series": "A-Level · Numerical integration",
+  "theme": "textbook",
+  "mode": "student-feed",
+  "goal": "Estimate a definite integral with the trapezium rule and use concavity to decide over- or under-estimate.",
+  "platform": "wechat",
+  "stage": "a-level",
+  "language": "en",
+  "content_type": "notes",
+  "cards": [
+    {
+      "title": "Trapezium rule error",
+      "layout": "cover",
+      "purpose": "hook",
+      "eyebrow": "A-Level",
+      "lead": "Estimate an integral; decide over or under.",
+      "cue": "Notice",
+      "takeaway": "Check concavity first."
+    },
+    {
+      "title": "Trapezium rule",
+      "layout": "concept",
+      "purpose": "explain",
+      "lead": "Split [a,b] into n≥1 equal strips, take y_i=f(x_i); when n=1, S=0.",
+      "formula": "<math display=\"block\"><mi>T</mi><mo>=</mo><mi>h</mi><mrow><mo>(</mo><mfrac><mrow><msub><mi>y</mi><mn>0</mn></msub><mo>+</mo><msub><mi>y</mi><mi>n</mi></msub></mrow><mn>2</mn></mfrac><mo>+</mo><mi>S</mi><mo>)</mo></mrow></math>",
+      "blocks": [
+        {
+          "title": "Step width",
+          "math": "<math display=\"block\"><mi>h</mi><mo>=</mo><mfrac><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow><mi>n</mi></mfrac></math>"
+        },
+        {
+          "title": "Middle sum (n≥2)",
+          "math": "<math display=\"block\"><mi>S</mi><mo>=</mo><msub><mi>y</mi><mn>1</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>y</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub></math>"
+        }
+      ],
+      "cue": "Remember",
+      "takeaway": "Halve the first and last ordinates, then add the middle sum."
+    },
+    {
+      "title": "Chord above curve",
+      "layout": "visual",
+      "purpose": "explain",
+      "lead": "On y=x² from x=−1 to x=1, the chord lies above the curve.",
+      "figure_scene": {
+        "bounds": [
+          -1.4,
+          1.4,
+          -0.3,
+          1.5
+        ],
+        "axes": true,
+        "objects": [
+          {
+            "kind": "point",
+            "id": "P",
+            "x": -1,
+            "y": 1
+          },
+          {
+            "kind": "point",
+            "id": "Q",
+            "x": 1,
+            "y": 1
+          },
+          {
+            "kind": "point",
+            "id": "P0",
+            "x": -1,
+            "y": 0,
+            "label": false
+          },
+          {
+            "kind": "point",
+            "id": "Q0",
+            "x": 1,
+            "y": 0,
+            "label": false
+          },
+          {
+            "kind": "polygon",
+            "id": "T",
+            "points": [
+              "P",
+              "Q",
+              "Q0",
+              "P0"
+            ],
+            "style": "guide"
+          },
+          {
+            "kind": "function",
+            "id": "F",
+            "family": "quadratic",
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "domain": [
+              -1.2,
+              1.2
+            ],
+            "style": "accent"
+          }
+        ]
+      },
+      "caption": "The trapezium area is too large.",
+      "cue": "Decide",
+      "takeaway": "Concave up: over-estimate."
+    },
+    {
+      "title": "Example: 2 strips",
+      "layout": "derivation",
+      "purpose": "example",
+      "lead": "Estimate the integral of y=x² on [0,2] with 2 strips.",
+      "formula": "<math display=\"block\"><msub><mi>T</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn><mrow><mo>[</mo><mfrac><mn>0</mn><mn>2</mn></mfrac><mo>+</mo><mn>1</mn><mo>+</mo><mfrac><mn>4</mn><mn>2</mn></mfrac><mo>]</mo></mrow><mo>=</mo><mn>3</mn></math>",
+      "blocks": [
+        {
+          "title": "Compare",
+          "text": "8/3≈2.667, so T₂=3 over-estimates."
+        }
+      ],
+      "cue": "Follow",
+      "takeaway": "Concave up: sum exceeds integral."
+    },
+    {
+      "title": "Practice: 4 strips",
+      "layout": "concept",
+      "purpose": "practice",
+      "lead": "Estimate the integral of y=x² on [0,2] with 4 strips; do not look at the answer yet.",
+      "blocks": [
+        {
+          "title": "Data",
+          "text": "x=0,0.5,1,1.5,2; y=0,0.25,1,2.25,4."
+        }
+      ],
+      "cue": "Try independently",
+      "takeaway": "List values, then substitute.",
+      "question_id": "q1"
+    },
+    {
+      "title": "Practice feedback",
+      "layout": "derivation",
+      "purpose": "answer",
+      "lead": "Halving the first and last ordinates gives 2; middle sum is 3.5. So the bracket is 2+3.5.",
+      "formula": "<math display=\"block\"><msub><mi>T</mi><mn>4</mn></msub><mo>=</mo><mn>0.5</mn><mrow><mo>(</mo><mn>2</mn><mo>+</mo><mn>3.5</mn><mo>)</mo></mrow><mo>=</mo><mn>2.75</mn></math>",
+      "blocks": [
+        {
+          "title": "True value",
+          "text": "8/3≈2.667."
+        },
+        {
+          "title": "Decision",
+          "text": "2.75>8/3, so it is an over-estimate."
+        },
+        {
+          "title": "Error",
+          "text": "Error is 2.75−8/3=1/12."
+        }
+      ],
+      "cue": "Check",
+      "takeaway": "Here, more strips reduce the error.",
+      "answer_to": "q1"
+    },
+    {
+      "title": "Decision flow",
+      "layout": "summary",
+      "purpose": "recap",
+      "lead": "Check concavity, then compare sum and integral.",
+      "blocks": [
+        {
+          "title": "Concave up",
+          "text": "Sum too high."
+        },
+        {
+          "title": "Concave down",
+          "text": "Sum too low."
+        }
+      ],
+      "cue": "Summary",
+      "takeaway": "Near an inflection point, judge each section separately."
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "title": "梯形法则与误差方向",
+  "series": "A-Level · 数值积分",
+  "theme": "textbook",
+  "mode": "student-feed",
+  "goal": "能用梯形法则估算定积分，并依据凹凸性判断高估或低估。",
+  "platform": "xiaohongshu",
+  "stage": "a-level",
+  "language": "zh-CN",
+  "content_type": "notes",
+  "cards": [
+    {
+      "title": "梯形法则与误差",
+      "layout": "cover",
+      "purpose": "hook",
+      "eyebrow": "A-Level",
+      "lead": "估算积分，并判断高估或低估。",
+      "cue": "观察",
+      "takeaway": "先看凹凸。"
+    },
+    {
+      "title": "梯形法则",
+      "layout": "concept",
+      "purpose": "explain",
+      "lead": "分 [a,b] 为 n≥1 个等宽小区间，取 y_i=f(x_i)；当 n=1 时，S=0。",
+      "formula": "<math display=\"block\"><mi>T</mi><mo>=</mo><mi>h</mi><mrow><mo>(</mo><mfrac><mrow><msub><mi>y</mi><mn>0</mn></msub><mo>+</mo><msub><mi>y</mi><mi>n</mi></msub></mrow><mn>2</mn></mfrac><mo>+</mo><mi>S</mi><mo>)</mo></mrow></math>",
+      "blocks": [
+        {
+          "title": "步长",
+          "math": "<math display=\"block\"><mi>h</mi><mo>=</mo><mfrac><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow><mi>n</mi></mfrac></math>"
+        },
+        {
+          "title": "中间和（n≥2）",
+          "math": "<math display=\"block\"><mi>S</mi><mo>=</mo><msub><mi>y</mi><mn>1</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>y</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub></math>"
+        }
+      ],
+      "cue": "记住",
+      "takeaway": "首末纵坐标各取一半，再加中间和。"
+    },
+    {
+      "title": "弦在曲线上方",
+      "layout": "visual",
+      "purpose": "explain",
+      "lead": "在 y=x² 上取 x=−1 到 x=1，弦在曲线上方。",
+      "figure_scene": {
+        "bounds": [
+          -1.4,
+          1.4,
+          -0.3,
+          1.5
+        ],
+        "axes": true,
+        "objects": [
+          {
+            "kind": "point",
+            "id": "P",
+            "x": -1,
+            "y": 1
+          },
+          {
+            "kind": "point",
+            "id": "Q",
+            "x": 1,
+            "y": 1
+          },
+          {
+            "kind": "point",
+            "id": "P0",
+            "x": -1,
+            "y": 0,
+            "label": false
+          },
+          {
+            "kind": "point",
+            "id": "Q0",
+            "x": 1,
+            "y": 0,
+            "label": false
+          },
+          {
+            "kind": "polygon",
+            "id": "T",
+            "points": [
+              "P",
+              "Q",
+              "Q0",
+              "P0"
+            ],
+            "style": "guide"
+          },
+          {
+            "kind": "function",
+            "id": "F",
+            "family": "quadratic",
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "domain": [
+              -1.2,
+              1.2
+            ],
+            "style": "accent"
+          }
+        ]
+      },
+      "caption": "梯形面积偏大。",
+      "cue": "判断",
+      "takeaway": "凹向上：高估。"
+    },
+    {
+      "title": "例题：2 条梯形",
+      "layout": "derivation",
+      "purpose": "example",
+      "lead": "估算 y=x² 在 [0,2] 上的积分，用 2 条梯形。",
+      "formula": "<math display=\"block\"><msub><mi>T</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn><mrow><mo>[</mo><mfrac><mn>0</mn><mn>2</mn></mfrac><mo>+</mo><mn>1</mn><mo>+</mo><mfrac><mn>4</mn><mn>2</mn></mfrac><mo>]</mo></mrow><mo>=</mo><mn>3</mn></math>",
+      "blocks": [
+        {
+          "title": "比较",
+          "text": "8/3≈2.667，所以 T₂=3 高估。"
+        }
+      ],
+      "cue": "跟做",
+      "takeaway": "凹向上时，梯形和大于真实积分。"
+    },
+    {
+      "title": "练习：4 条梯形",
+      "layout": "concept",
+      "purpose": "practice",
+      "lead": "估算 y=x² 在 [0,2] 上的积分，用 4 条梯形；先不要看答案。",
+      "blocks": [
+        {
+          "title": "数据",
+          "text": "x=0,0.5,1,1.5,2；y=0,0.25,1,2.25,4。"
+        }
+      ],
+      "cue": "独立试做",
+      "takeaway": "先列表，再代入梯形法则。",
+      "question_id": "q1"
+    },
+    {
+      "title": "练习反馈",
+      "layout": "derivation",
+      "purpose": "answer",
+      "lead": "首末纵坐标各取一半得 2；中间和 3.5。于是括号内为 2+3.5。",
+      "formula": "<math display=\"block\"><msub><mi>T</mi><mn>4</mn></msub><mo>=</mo><mn>0.5</mn><mrow><mo>(</mo><mn>2</mn><mo>+</mo><mn>3.5</mn><mo>)</mo></mrow><mo>=</mo><mn>2.75</mn></math>",
+      "blocks": [
+        {
+          "title": "真实值",
+          "text": "8/3≈2.667。"
+        },
+        {
+          "title": "判断",
+          "text": "2.75>8/3，所以是高估。"
+        },
+        {
+          "title": "误差",
+          "text": "误差为 2.75−8/3=1/12。"
+        }
+      ],
+      "cue": "核对",
+      "takeaway": "本例中，增加条数后误差变小。",
+      "answer_to": "q1"
+    },
+    {
+      "title": "判断流程",
+      "layout": "summary",
+      "purpose": "recap",
+      "lead": "先看凹凸，再比较梯形和与积分。",
+      "blocks": [
+        {
+          "title": "凹向上",
+          "text": "和偏大。"
+        },
+        {
+          "title": "凹向下",
+          "text": "和偏小。"
+        }
+      ],
+      "cue": "总结",
+      "takeaway": "拐点附近要分段判断。"
+    }
+  ]
+}
