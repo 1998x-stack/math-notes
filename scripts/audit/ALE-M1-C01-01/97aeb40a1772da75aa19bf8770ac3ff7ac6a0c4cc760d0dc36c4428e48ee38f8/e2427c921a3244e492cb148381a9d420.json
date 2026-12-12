@@ -1,0 +1,603 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-M1-C01-01",
+  "fingerprint": "97aeb40a1772da75aa19bf8770ac3ff7ac6a0c4cc760d0dc36c4428e48ee38f8",
+  "call_id": "e2427c921a3244e492cb148381a9d420",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "daa54fe195cec86dd1ce5b3883785e11698835e869171413d37cfbf05f38df5e",
+  "image_sha256": [],
+  "repair_round": 8,
+  "usage": {
+    "input": 56549,
+    "output": 12902,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10414,
+    "totalTokens": 69451
+  },
+  "outcome": "completed",
+  "output_sha256": "8be86dcd4e33527b346cacc798177e96cd658d70e8df912ed31ee0149477db38",
+  "completed_at": "2026-12-12T16:46:34.119275+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "受力分析与受力图",
+      "series": "A-Level 力学 · 力与平衡",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "能识别重力、支持力、拉力和摩擦力，并独立画出静止粒子的受力图。",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "source": "参考 Cambridge International 9709 Mathematics 2026–2027 syllabus §4.1 的自编教学示例；非真题。",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "受力图：先找力",
+          "eyebrow": "A-Level 力学",
+          "lead": "识别实际作用力，画出粒子受力图。",
+          "cue": "本页目标",
+          "takeaway": "说出每个力的施力物体和方向。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "只画粒子受力",
+          "eyebrow": "定义",
+          "lead": "只画作用在粒子上的力。",
+          "formula": "<math><mi>W</mi><mo>=</mo><mi>m</mi><mi>g</mi></math>",
+          "blocks": [
+            {
+              "title": "识别力",
+              "text": "重力竖直向下；支持力垂直于接触面；拉力沿绳；摩擦力沿接触面，阻碍相对运动趋势。",
+              "tone": "accent"
+            }
+          ],
+          "cue": "检查点",
+          "takeaway": "没有接触就不画接触力。"
+        },
+        {
+          "layout": "visual",
+          "purpose": "example",
+          "title": "例题：悬挂",
+          "eyebrow": "静止悬挂",
+          "lead": "2 kg 粒子静止；取 g = 9.8 m/s²，求 T。",
+          "formula": "<math><mi>W</mi><mo>=</mo><mn>2</mn><mo>×</mo><mn>9.8</mn><mo>=</mo><mn>19.6</mn><mtext> N</mtext></math>",
+          "figure_scene": {
+            "bounds": [
+              -5,
+              5,
+              -5,
+              5
+            ],
+            "objects": [
+              {
+                "kind": "point",
+                "id": "P",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "kind": "point",
+                "id": "W",
+                "x": 0,
+                "y": -3
+              },
+              {
+                "kind": "point",
+                "id": "T",
+                "x": 0,
+                "y": 3
+              },
+              {
+                "kind": "point",
+                "id": "W1",
+                "x": -0.35,
+                "y": -2.5,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "W2",
+                "x": 0.35,
+                "y": -2.5,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "T1",
+                "x": -0.35,
+                "y": 2.5,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "T2",
+                "x": 0.35,
+                "y": 2.5,
+                "label": false
+              },
+              {
+                "kind": "segment",
+                "id": "sW",
+                "points": [
+                  "P",
+                  "W"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "segment",
+                "id": "sT",
+                "points": [
+                  "P",
+                  "T"
+                ],
+                "style": "secondary"
+              },
+              {
+                "kind": "polygon",
+                "id": "aW",
+                "points": [
+                  "W1",
+                  "W",
+                  "W2"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "polygon",
+                "id": "aT",
+                "points": [
+                  "T1",
+                  "T",
+                  "T2"
+                ],
+                "style": "secondary"
+              }
+            ],
+            "constraints": [
+              {
+                "kind": "equal_length",
+                "pairs": [
+                  [
+                    "P",
+                    "W"
+                  ],
+                  [
+                    "P",
+                    "T"
+                  ]
+                ]
+              }
+            ]
+          },
+          "cue": "作答",
+          "takeaway": "静止：T = W = 19.6 N，方向向上。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "独立练习",
+          "eyebrow": "练习",
+          "lead": "3 kg 粒子静止在水平桌面上；取 g = 9.8 m/s²。画受力图，求 W、R。",
+          "cue": "独立试做",
+          "takeaway": "先画力，再用竖直方向平衡。",
+          "question_id": "ALE-M1-C01-01-practice-1"
+        },
+        {
+          "layout": "visual",
+          "purpose": "answer",
+          "title": "答案",
+          "eyebrow": "反馈",
+          "lead": "W 向下，R 向上；等大反向。",
+          "formula": "<math><mi>W</mi><mo>=</mo><mn>3</mn><mo>×</mo><mn>9.8</mn><mo>=</mo><mn>29.4</mn><mtext> N</mtext></math>",
+          "figure_scene": {
+            "bounds": [
+              -5,
+              5,
+              -5,
+              5
+            ],
+            "objects": [
+              {
+                "kind": "point",
+                "id": "P",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "kind": "point",
+                "id": "W",
+                "x": 0,
+                "y": -3
+              },
+              {
+                "kind": "point",
+                "id": "R",
+                "x": 0,
+                "y": 3
+              },
+              {
+                "kind": "point",
+                "id": "W1",
+                "x": -0.35,
+                "y": -2.5,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "W2",
+                "x": 0.35,
+                "y": -2.5,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "R1",
+                "x": -0.35,
+                "y": 2.5,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "R2",
+                "x": 0.35,
+                "y": 2.5,
+                "label": false
+              },
+              {
+                "kind": "segment",
+                "id": "sW",
+                "points": [
+                  "P",
+                  "W"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "segment",
+                "id": "sR",
+                "points": [
+                  "P",
+                  "R"
+                ],
+                "style": "secondary"
+              },
+              {
+                "kind": "polygon",
+                "id": "aW",
+                "points": [
+                  "W1",
+                  "W",
+                  "W2"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "polygon",
+                "id": "aR",
+                "points": [
+                  "R1",
+                  "R",
+                  "R2"
+                ],
+                "style": "secondary"
+              }
+            ],
+            "constraints": [
+              {
+                "kind": "equal_length",
+                "pairs": [
+                  [
+                    "P",
+                    "W"
+                  ],
+                  [
+                    "P",
+                    "R"
+                  ]
+                ]
+              }
+            ]
+          },
+          "cue": "核对",
+          "takeaway": "R = W = 29.4 N；不画运动力。",
+          "answer_to": "ALE-M1-C01-01-practice-1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Force diagrams",
+      "series": "A-Level Mechanics · Forces and equilibrium",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "Identify weight, normal reaction, tension and friction, and draw a force diagram for a particle at rest.",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "en",
+      "content_type": "notes",
+      "source": "Editorial teaching example referencing Cambridge International 9709 Mathematics 2026–2027 syllabus §4.1; not an exam question.",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "Force diagrams",
+          "eyebrow": "A-Level Mechanics",
+          "lead": "Identify real forces and draw a particle force diagram.",
+          "cue": "Goal",
+          "takeaway": "Name each force's source and direction."
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "Particle only",
+          "eyebrow": "Definition",
+          "lead": "Draw only the forces acting on the particle.",
+          "formula": "<math><mi>W</mi><mo>=</mo><mi>m</mi><mi>g</mi></math>",
+          "blocks": [
+            {
+              "title": "Identify forces",
+              "text": "Weight acts vertically down. The normal reaction is perpendicular to the surface. Tension acts along a string. Friction acts along the surface and opposes the tendency to slide.",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Check",
+          "takeaway": "No contact, no contact force."
+        },
+        {
+          "layout": "visual",
+          "purpose": "example",
+          "title": "Worked example",
+          "eyebrow": "At rest",
+          "lead": "A 2 kg particle hangs at rest; take g = 9.8 m/s². Find T.",
+          "formula": "<math><mi>W</mi><mo>=</mo><mn>2</mn><mo>×</mo><mn>9.8</mn><mo>=</mo><mn>19.6</mn><mtext> N</mtext></math>",
+          "figure_scene": {
+            "bounds": [
+              -5,
+              5,
+              -5,
+              5
+            ],
+            "objects": [
+              {
+                "kind": "point",
+                "id": "P",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "kind": "point",
+                "id": "W",
+                "x": 0,
+                "y": -3
+              },
+              {
+                "kind": "point",
+                "id": "T",
+                "x": 0,
+                "y": 3
+              },
+              {
+                "kind": "point",
+                "id": "W1",
+                "x": -0.35,
+                "y": -2.5,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "W2",
+                "x": 0.35,
+                "y": -2.5,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "T1",
+                "x": -0.35,
+                "y": 2.5,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "T2",
+                "x": 0.35,
+                "y": 2.5,
+                "label": false
+              },
+              {
+                "kind": "segment",
+                "id": "sW",
+                "points": [
+                  "P",
+                  "W"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "segment",
+                "id": "sT",
+                "points": [
+                  "P",
+                  "T"
+                ],
+                "style": "secondary"
+              },
+              {
+                "kind": "polygon",
+                "id": "aW",
+                "points": [
+                  "W1",
+                  "W",
+                  "W2"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "polygon",
+                "id": "aT",
+                "points": [
+                  "T1",
+                  "T",
+                  "T2"
+                ],
+                "style": "secondary"
+              }
+            ],
+            "constraints": [
+              {
+                "kind": "equal_length",
+                "pairs": [
+                  [
+                    "P",
+                    "W"
+                  ],
+                  [
+                    "P",
+                    "T"
+                  ]
+                ]
+              }
+            ]
+          },
+          "cue": "Solve",
+          "takeaway": "At rest: T = W = 19.6 N, upwards."
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "Independent practice",
+          "eyebrow": "Practice",
+          "lead": "A 3 kg particle rests on a horizontal table; take g = 9.8 m/s². Draw the force diagram; find W and R.",
+          "cue": "Try it",
+          "takeaway": "Forces first, then vertical equilibrium.",
+          "question_id": "ALE-M1-C01-01-practice-1"
+        },
+        {
+          "layout": "visual",
+          "purpose": "answer",
+          "title": "Answer",
+          "eyebrow": "Feedback",
+          "lead": "W down, R up; equal and opposite.",
+          "formula": "<math><mi>W</mi><mo>=</mo><mn>3</mn><mo>×</mo><mn>9.8</mn><mo>=</mo><mn>29.4</mn><mtext> N</mtext></math>",
+          "figure_scene": {
+            "bounds": [
+              -5,
+              5,
+              -5,
+              5
+            ],
+            "objects": [
+              {
+                "kind": "point",
+                "id": "P",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "kind": "point",
+                "id": "W",
+                "x": 0,
+                "y": -3
+              },
+              {
+                "kind": "point",
+                "id": "R",
+                "x": 0,
+                "y": 3
+              },
+              {
+                "kind": "point",
+                "id": "W1",
+                "x": -0.35,
+                "y": -2.5,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "W2",
+                "x": 0.35,
+                "y": -2.5,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "R1",
+                "x": -0.35,
+                "y": 2.5,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "R2",
+                "x": 0.35,
+                "y": 2.5,
+                "label": false
+              },
+              {
+                "kind": "segment",
+                "id": "sW",
+                "points": [
+                  "P",
+                  "W"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "segment",
+                "id": "sR",
+                "points": [
+                  "P",
+                  "R"
+                ],
+                "style": "secondary"
+              },
+              {
+                "kind": "polygon",
+                "id": "aW",
+                "points": [
+                  "W1",
+                  "W",
+                  "W2"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "polygon",
+                "id": "aR",
+                "points": [
+                  "R1",
+                  "R",
+                  "R2"
+                ],
+                "style": "secondary"
+              }
+            ],
+            "constraints": [
+              {
+                "kind": "equal_length",
+                "pairs": [
+                  [
+                    "P",
+                    "W"
+                  ],
+                  [
+                    "P",
+                    "R"
+                  ]
+                ]
+              }
+            ]
+          },
+          "cue": "Check",
+          "takeaway": "R = W = 29.4 N; do not add a motion force.",
+          "answer_to": "ALE-M1-C01-01-practice-1"
+        }
+      ]
+    }
+  }
+}
