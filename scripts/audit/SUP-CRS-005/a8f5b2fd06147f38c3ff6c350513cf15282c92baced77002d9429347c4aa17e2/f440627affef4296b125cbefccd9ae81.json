@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-CRS-005",
+  "fingerprint": "a8f5b2fd06147f38c3ff6c350513cf15282c92baced77002d9429347c4aa17e2",
+  "call_id": "f440627affef4296b125cbefccd9ae81",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "73004e6b9778857ff3b9a81bd45da6e2216f2e8282141d7567bfcc730ddf109e",
+  "image_sha256": [],
+  "usage": {
+    "input": 50354,
+    "output": 14714,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14136,
+    "totalTokens": 65068
+  },
+  "outcome": "completed",
+  "output_sha256": "aa677b7a1b43589569a4231d1193bd92e048cd01c9dabbafe285c772de0d389e",
+  "completed_at": "2026-12-12T22:15:50.522226+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The English card title 'Example: cumulative frequency' is not mathematically equivalent to the Chinese '示例：累计频率' in this context. The formula f_n(A)=N(A)/n is a cumulative relative frequency/proportion, while 'cumulative frequency' conventionally means a cumulative count. The takeaway already says 'Cumulative relative frequency', so the deck is internally inconsistent. Change the English title to 'Example: cumulative relative frequency' or 'Example: running relative frequency'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The independent practice asks students to 'state the simulation assumptions', but the task block already enumerates 'fairness, independence and equally likely faces', which are exactly the assumptions repeated on page 5. This partially leaks the qualitative answer and weakens independent practice. Replace the task block with a prompt such as 'What must be true about the die and rolls for this simulation to represent the problem?' without listing the assumptions."
+      }
+    ],
+    "evidence": [
+      "Page 2: f_n(A)=N(A)/n with n>0 is the standard relative-frequency definition. N(A) is a count, so 0≤N(A)≤n; no domain or endpoint issue.",
+      "Page 3: f20(H)=11/20=0.55; f100(H)=52/100=0.52; f200(H)=96/200=0.48. The cumulative counts are consistent in one run: 20+80=100 with 11+41=52 heads, and 100+100=200 with 52+44=96 heads. The example is possible and illustrates fluctuation under a fair coin.",
+      "Page 4/5: event count 8, total trials 50; 8/50=0.16. The stated assumptions (fair die, independent rolls, equally likely faces) are appropriate for the simulation, and the answer is correct in both languages.",
+      "Pages 1-5: zh-CN and en content match in formulas, numbers, page order, practice/answer linkage (q1/answer_to q1), and mathematical intent, except the page 3 English title terminology noted above.",
+      "No figure or figure_spec is used, so there is no SVG geometry, answer leakage from a diagram, or diagram-label check. The examples are self-authored and the topic is an editorial supplement; no false exam provenance is claimed.",
+      "Source scope: the topic is a cross-level supplement; using coin and die experiments is within the stated scope of simulation, and no unsupported curriculum claim is made."
+    ]
+  }
+}
