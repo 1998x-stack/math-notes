@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-CRS-005",
+  "fingerprint": "a8f5b2fd06147f38c3ff6c350513cf15282c92baced77002d9429347c4aa17e2",
+  "call_id": "ba7f9457034d45b5b62a7bfd24623e29",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "82a01733ee547d2f350466497c3abe04ee1efc6374539b7a7f9915a8a8504f56",
+  "image_sha256": [],
+  "usage": {
+    "input": 50699,
+    "output": 17273,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16536,
+    "totalTokens": 67972
+  },
+  "outcome": "completed",
+  "output_sha256": "3cd111f26891e74f87e5f5774ad8d809dd8c4fad6d7de2aeb44126c76f0c5e6c",
+  "completed_at": "2026-12-12T22:12:32.712139+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck title promises 'Simulation and experimental probability', but no card defines experimental probability or explains how relative frequency estimates it; page 6 only defines relative frequency and pages 1-3 warn that frequency is not probability. Add a definition/relationship or retitle the deck to match the actual scope."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English terminology/translation is not equivalent across pages 1-3: '一次结果' becomes 'One run' instead of 'one outcome/trial result', and '频率' is translated inconsistently as 'frequency' when the taught quantity is 'relative frequency'. Page 2 also drops '不自动' from '不自动等于概率', producing the stronger 'it is not probability'. Page 3 renders '自编示例' as 'Original example', which can be misread as source-original; use 'Self-authored example'. Use 'relative frequency' consistently and restore 'does not automatically equal probability'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The 20-trial and 200-trial data are two separate samples, so they cannot demonstrate a stable trend in frequency. The arithmetic 0.48 is closer to 0.5 than 0.55 only for these two samples. Use a cumulative relative-frequency sequence from one long simulation, or multiple simulations, or label the pair as illustrative and avoid claiming a trend."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The deck goal includes stating the assumptions of a random simulation, but the independent practice and answer feedback only assess calculation. Add a prompt and feedback about fair die, independent rolls, and equally likely faces, or narrow the goal."
+      }
+    ],
+    "evidence": [
+      "Page 2: f_n(A)=N(A)/n with n>0 is mathematically correct; N(A) is the event count and f_n(A) is the observed proportion.",
+      "Page 3: 11/20=0.55 correct. Page 4: 96/200=0.48 correct; |0.48-0.5|=0.02 and |0.55-0.5|=0.05, so the stated closeness is correct for these two samples.",
+      "Pages 5-6: event count 8, total trials 50, so 8/50=0.16; the answer, denominator explanation, and q1/answer_to pairing are correct.",
+      "Translation review found the English pages 1-3 drift from the Chinese in 'One run' vs '一次结果', 'frequency' vs '相对频率/经验频率', 'it is not probability' vs '不自动等于概率', and 'Original example' vs '自编示例'.",
+      "Pedagogical review found no arithmetic error or answer leakage, but the two-sample comparison on page 4 is not a cumulative-frequency demonstration, and pages 5-6 do not assess the stated-simulation-assumptions part of the goal."
+    ]
+  }
+}
