@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-036",
+  "fingerprint": "5875826a1bbcdfbd1ffdba35384021ea2da3786057defdd0e7e6143d7735d665",
+  "call_id": "07fe0238272b4ccab8700fe47d34df48",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "5e450911ddb42e24078b202c67fd12495d0c19bba5c2b61c7dc323e368a5f25d",
+  "image_sha256": [],
+  "usage": {
+    "input": 51334,
+    "output": 16669,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16194,
+    "totalTokens": 68003
+  },
+  "outcome": "completed",
+  "output_sha256": "f09ea9e69953e931c4f3f2798597c913c1ab8c4a72e356d948ad00d347846468",
+  "completed_at": "2026-12-12T22:33:45.065181+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English 'Least vehicles?' is ambiguous (could mean smallest vehicles) and is not equivalent to '至少要几辆'. Use 'Fewest vehicles?' or 'Least number of vehicles?'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English 'Find the most full boxes' is ambiguous because it reads as 'fullest boxes' rather than '最多装满的盒数'. Use 'Find the greatest number of full boxes that can be filled, and the number of biscuits left'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English title 'If least, add one to quotient' is ungrammatical/elliptical, and takeaway 'For least vehicles' is ambiguous. Use 'If the least number is needed, add one to the quotient' and 'For the least number of vehicles, add one if there is a remainder'."
+      }
+    ],
+    "evidence": [
+      "zh-CN p2-p3: 38 = 6×6+2; 6 vehicles hold 36, remaining 2 need a 7th; 7×6=42≥38 and 6×6=36<38, so 7 vehicles is correct.",
+      "Both languages p4-p5: 45÷6=7 remainder 3; 7×6+3=45; 7 full boxes and 3 biscuits left; 3<6 so the remainder is not a full box.",
+      "Both languages p6-p8: round-up rule (quotient+1 when r>0), full-box rule (use quotient), and keep-remainder rule (report only if asked) are mathematically consistent with the examples.",
+      "Checked pages 1-8 in both decks for definitions, assumptions, formulas, answers, difficulty, figure/domain/endpoint/counterexample applicability, and source scope; no figures are used and the deck does not claim an exact grade or official curriculum mapping.",
+      "Translation comparison found the English wording issues above; the zh-CN wording is clear and the underlying mathematics is equivalent."
+    ]
+  }
+}
