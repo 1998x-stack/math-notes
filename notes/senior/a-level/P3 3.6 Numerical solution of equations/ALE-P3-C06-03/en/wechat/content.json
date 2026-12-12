@@ -1,0 +1,118 @@
+{
+  "title": "Numerical solution to specified accuracy",
+  "series": "A-Level P3 · Numerical methods",
+  "theme": "textbook",
+  "mode": "student-feed",
+  "goal": "Use continuity and sign changes to verify a root to a specified decimal-place or significant-figure accuracy.",
+  "platform": "wechat",
+  "stage": "a-level",
+  "language": "en",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "title": "Roots by sign change",
+      "purpose": "hook",
+      "eyebrow": "A-Level P3 · Numerical methods",
+      "lead": "Verify a root to 2 d.p. by a sign change.",
+      "takeaway": "Sign change gives existence; interval gives accuracy.",
+      "cue": "Goal"
+    },
+    {
+      "layout": "concept",
+      "title": "A sign change gives a root",
+      "purpose": "explain",
+      "lead": "Let f be continuous on [a,b] with opposite signs at the ends.",
+      "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mi>a</mi><mo>)</mo><mi>f</mi><mo>(</mo><mi>b</mi><mo>)</mo><mo>&lt;</mo><mn>0</mn></math>",
+      "blocks": [
+        {
+          "title": "Condition",
+          "text": "f is continuous on [a,b]."
+        },
+        {
+          "title": "Conclusion",
+          "text": "There is c in (a,b) with f(c)=0."
+        }
+      ],
+      "takeaway": "Continuous + opposite signs → at least one root.",
+      "cue": "Test"
+    },
+    {
+      "layout": "comparison",
+      "title": "Small residual ≠ high accuracy",
+      "purpose": "explain",
+      "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mn>3</mn></msup></math>",
+      "blocks": [
+        {
+          "title": "Residual only",
+          "text": "f(1.01)=0.000001, but the root is 1.",
+          "role": "wrong"
+        },
+        {
+          "title": "Check interval",
+          "text": "Fix the rounding interval, then check the sign change at both ends.",
+          "role": "correct"
+        }
+      ],
+      "takeaway": "A small residual does not make the variable accurate.",
+      "cue": "Pitfall"
+    },
+    {
+      "layout": "derivation",
+      "title": "Verify root 1.32 (2 d.p.)",
+      "purpose": "example",
+      "lead": "For f(x)=x^3−x−1, check the interval for 1.32.",
+      "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mi>x</mi><mo>−</mo><mn>1</mn></math>",
+      "blocks": [
+        {
+          "title": "Continuity",
+          "text": "f is continuous; f(1.315)<0, f(1.325)>0."
+        },
+        {
+          "title": "Interval and conclusion",
+          "text": "Root in (1.315,1.325); rounds to 1.32."
+        }
+      ],
+      "takeaway": "Opposite signs verify the rounded result.",
+      "cue": "Method"
+    },
+    {
+      "layout": "concept",
+      "title": "Practice: root to 3 s.f.",
+      "purpose": "practice",
+      "lead": "Use a sign-change interval to find the root of f(x)=x^3−2x−5 to 3 significant figures.",
+      "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>5</mn></math>",
+      "blocks": [
+        {
+          "title": "Requirement",
+          "text": "Requirement: state continuity and check the signs at both ends."
+        }
+      ],
+      "takeaway": "Choose the rounding interval first, then check the sign change.",
+      "cue": "Try it",
+      "question_id": "root-3sf"
+    },
+    {
+      "layout": "summary",
+      "title": "Answer: root = 2.09 (3 s.f.)",
+      "purpose": "answer",
+      "blocks": [
+        {
+          "title": "Check",
+          "text": "f is continuous; f(2.085)<0 and f(2.095)>0, so the root lies in (2.085,2.095)."
+        },
+        {
+          "title": "Conclusion",
+          "text": "Thus the root = 2.09 to 3 significant figures."
+        },
+        {
+          "title": "Common error",
+          "text": "Reporting the answer from one small residual without checking the rounding interval."
+        }
+      ],
+      "takeaway": "The answer must be supported by both the interval and sign change.",
+      "cue": "Feedback",
+      "answer_to": "root-3sf"
+    }
+  ]
+}
