@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-057",
+  "fingerprint": "4a0f7516db79248570d7fb2c8324e134c9d8097a56b19eca1d52e41f81260531",
+  "call_id": "45825cb869594f5bb51b45dbfe4d12a2",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a6f91fadbc4133d21ea0455beaec30bec0971b7a3188b644dc06587e6d8cff0e",
+  "image_sha256": [],
+  "repair_round": 0,
+  "usage": {
+    "input": 49530,
+    "output": 20842,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18452,
+    "totalTokens": 70372
+  },
+  "outcome": "completed",
+  "output_sha256": "5798bd27ebe054635a8cc0153102b296da4665cc20347b9c33e25d50ed4e1347",
+  "completed_at": "2026-12-12T21:33:29.417390+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "抽样估计的随机误差",
+      "series": "高中数学 · 统计推断补充",
+      "theme": "academic",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "mode": "student-feed",
+      "goal": "能解释样本均值的随机波动，用标准误比较样本量，并识别大样本不能消除的抽样偏差。",
+      "cards": [
+        {
+          "title": "抽样误差",
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "高中统计",
+          "lead": "增大 n 能修正什么？",
+          "blocks": [
+            {
+              "title": "随机与偏差",
+              "text": "方差看波动；抽样方式看偏差。"
+            }
+          ],
+          "cue": "学习目标",
+          "takeaway": "波动可估，偏差要防。"
+        },
+        {
+          "title": "样本均值为何波动",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "设样本独立同分布，且总体方差有限。",
+          "formula": "<math display=\"block\"><mi>Var</mi><mo>(</mo><mover><mi>X</mi><mo>¯</mo></mover><mo>)</mo><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mi>n</mi></mfrac></math>",
+          "blocks": [
+            {
+              "title": "关键条件",
+              "text": "独立同分布且方差有限；有偏抽样不会被公式修正。"
+            },
+            {
+              "title": "标准误",
+              "math": "<math display=\"block\"><mi>SE</mi><mo>=</mo><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac></math>"
+            }
+          ],
+          "cue": "一句话",
+          "takeaway": "n 增大，随机波动通常减小；偏差不会自动消失。"
+        },
+        {
+          "title": "例：n=2 的波动",
+          "layout": "derivation",
+          "purpose": "example",
+          "lead": "总体取值 2、4、6、8 等可能，有放回抽取 2 个。",
+          "formula": "<math display=\"block\"><mi>Var</mi><mo>(</mo><mover><mi>X</mi><mo>¯</mo></mover><mo>)</mo><mo>=</mo><mfrac><mn>5</mn><mn>2</mn></mfrac><mo>=</mo><mn>2.5</mn></math>",
+          "blocks": [
+            {
+              "title": "总体方差",
+              "math": "<math display=\"block\"><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mn>5</mn></math>"
+            },
+            {
+              "title": "前提",
+              "text": "有放回，所以两次抽取独立同分布；n=2。"
+            },
+            {
+              "title": "标准误",
+              "math": "<math display=\"block\"><mi>SE</mi><mo>=</mo><msqrt><mn>2.5</mn></msqrt><mo>≈</mo><mn>1.58</mn></math>"
+            }
+          ],
+          "cue": "核对",
+          "takeaway": "方差为2.5，标准误约1.58；样本均值仍可能偏离总体均值5。"
+        },
+        {
+          "title": "练习：把 n 改成 8",
+          "layout": "concept",
+          "purpose": "practice",
+          "lead": "总体方差为5；独立抽取8个观测。求样本均值的方差与标准误；这能消除便利抽样的偏差吗？",
+          "blocks": [
+            {
+              "title": "提示",
+              "text": "先算方差，再开方得标准误。"
+            }
+          ],
+          "cue": "独立试做",
+          "takeaway": "写出方差与标准误，并说明大样本能否修正抽样方式。",
+          "question_id": "sup-sen-057-q1"
+        },
+        {
+          "title": "答案与辨析",
+          "layout": "concept",
+          "purpose": "answer",
+          "lead": "先算，再解释。",
+          "formula": "<math display=\"block\"><mi>Var</mi><mo>(</mo><mover><mi>X</mi><mo>¯</mo></mover><mo>)</mo><mo>=</mo><mfrac><mn>5</mn><mn>8</mn></mfrac><mo>=</mo><mn>0.625</mn></math>",
+          "blocks": [
+            {
+              "title": "标准误",
+              "math": "<math display=\"block\"><mi>SE</mi><mo>=</mo><msqrt><mn>0.625</mn></msqrt><mo>≈</mo><mn>0.79</mn></math>"
+            },
+            {
+              "title": "关键判断",
+              "text": "不能。便利样本的系统偏差仍在，n=8 并不会自动修复。"
+            }
+          ],
+          "cue": "纠错",
+          "takeaway": "方差降到0.625，标准误约0.79；无偏抽取仍不可少。",
+          "answer_to": "sup-sen-057-q1"
+        },
+        {
+          "title": "抽样波动的边界",
+          "layout": "summary",
+          "purpose": "recap",
+          "lead": "方差有限、样本独立同分布时，标准误通常缩小。",
+          "blocks": [
+            {
+              "title": "随机误差",
+              "math": "<math display=\"block\"><mi>Var</mi><mo>(</mo><mover><mi>X</mi><mo>¯</mo></mover><mo>)</mo><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mi>n</mi></mfrac></math>"
+            },
+            {
+              "title": "系统偏差",
+              "text": "增大 n 通常减小波动；有偏抽样不会自动变正确。"
+            },
+            {
+              "title": "判断顺序",
+              "text": "先看抽样方式，再看标准误。"
+            }
+          ],
+          "cue": "记住",
+          "takeaway": "大样本让估计更稳定，不等于让有偏估计变正确。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Sampling error and uncertainty",
+      "series": "High school · Statistics supplement",
+      "theme": "academic",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "mode": "student-feed",
+      "goal": "Explain why means vary; compare sample sizes by standard error; identify bias a larger sample cannot remove.",
+      "cards": [
+        {
+          "title": "Sampling error",
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "High school",
+          "lead": "What can larger n fix?",
+          "blocks": [
+            {
+              "title": "Spread and bias",
+              "text": "Variance for spread; sampling method for bias."
+            }
+          ],
+          "cue": "Goal",
+          "takeaway": "Estimate spread; prevent bias."
+        },
+        {
+          "title": "Why the sample mean varies",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "Assume iid sampling with finite population variance.",
+          "formula": "<math display=\"block\"><mi>Var</mi><mo>(</mo><mover><mi>X</mi><mo>¯</mo></mover><mo>)</mo><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mi>n</mi></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Key condition",
+              "text": "The sample must be iid with finite variance. A biased sample is not corrected by the formula."
+            },
+            {
+              "title": "Standard error",
+              "math": "<math display=\"block\"><mi>SE</mi><mo>=</mo><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac></math>"
+            }
+          ],
+          "cue": "Takeaway",
+          "takeaway": "As n grows, random variability usually falls; bias does not disappear automatically."
+        },
+        {
+          "title": "Example: variation at n=2",
+          "layout": "derivation",
+          "purpose": "example",
+          "lead": "Population values 2, 4, 6, 8 are equally likely; draw 2 with replacement.",
+          "formula": "<math display=\"block\"><mi>Var</mi><mo>(</mo><mover><mi>X</mi><mo>¯</mo></mover><mo>)</mo><mo>=</mo><mfrac><mn>5</mn><mn>2</mn></mfrac><mo>=</mo><mn>2.5</mn></math>",
+          "blocks": [
+            {
+              "title": "Population variance",
+              "math": "<math display=\"block\"><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mn>5</mn></math>"
+            },
+            {
+              "title": "Setup",
+              "text": "With replacement, the two draws are iid; n=2."
+            },
+            {
+              "title": "Standard error",
+              "math": "<math display=\"block\"><mi>SE</mi><mo>=</mo><msqrt><mn>2.5</mn></msqrt><mo>≈</mo><mn>1.58</mn></math>"
+            }
+          ],
+          "cue": "Check",
+          "takeaway": "Variance 2.5, standard error about 1.58; the sample mean can still differ from population mean 5."
+        },
+        {
+          "title": "Practice: change n to 8",
+          "layout": "concept",
+          "purpose": "practice",
+          "lead": "Population variance 5; take 8 independent observations. Find sample mean variance and standard error; can this remove convenience-sample bias?",
+          "blocks": [
+            {
+              "title": "Hint",
+              "text": "Compute the variance, then take its square root for the standard error."
+            }
+          ],
+          "cue": "Try it",
+          "takeaway": "Give the variance and standard error, and state whether a larger sample fixes the sampling method.",
+          "question_id": "sup-sen-057-q1"
+        },
+        {
+          "title": "Answer and check",
+          "layout": "concept",
+          "purpose": "answer",
+          "lead": "Calculate, then interpret.",
+          "formula": "<math display=\"block\"><mi>Var</mi><mo>(</mo><mover><mi>X</mi><mo>¯</mo></mover><mo>)</mo><mo>=</mo><mfrac><mn>5</mn><mn>8</mn></mfrac><mo>=</mo><mn>0.625</mn></math>",
+          "blocks": [
+            {
+              "title": "Standard error",
+              "math": "<math display=\"block\"><mi>SE</mi><mo>=</mo><msqrt><mn>0.625</mn></msqrt><mo>≈</mo><mn>0.79</mn></math>"
+            },
+            {
+              "title": "Key judgement",
+              "text": "No. The convenience sample's systematic bias remains; n=8 does not fix it automatically."
+            }
+          ],
+          "cue": "Fix",
+          "takeaway": "Variance falls to 0.625 and standard error is about 0.79; unbiased selection is still essential.",
+          "answer_to": "sup-sen-057-q1"
+        },
+        {
+          "title": "Limits of sampling precision",
+          "layout": "summary",
+          "purpose": "recap",
+          "lead": "With finite variance and iid sampling, standard error usually shrinks.",
+          "blocks": [
+            {
+              "title": "Random error",
+              "math": "<math display=\"block\"><mi>Var</mi><mo>(</mo><mover><mi>X</mi><mo>¯</mo></mover><mo>)</mo><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mi>n</mi></mfrac></math>"
+            },
+            {
+              "title": "Bias",
+              "text": "Increasing n usually reduces variability; biased sampling does not become correct automatically."
+            },
+            {
+              "title": "Check order",
+              "text": "Check sampling first, then standard error."
+            }
+          ],
+          "cue": "Remember",
+          "takeaway": "A larger sample makes an estimate more stable, not automatically correct."
+        }
+      ]
+    }
+  }
+}
