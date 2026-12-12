@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P3-C05-01",
+  "fingerprint": "2d2dfc21a5709ce9710c9a3e181d9df593997e636e4edd314004fc93c36cfc18",
+  "call_id": "a1496d6fd65d47d8a8bd57b11d2eae66",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "7c81cdd7964da68a083f30316215acb1d19af0700cdf9d1e7eeca04eb1078b0a",
+  "image_sha256": [],
+  "usage": {
+    "input": 51687,
+    "output": 13011,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12474,
+    "totalTokens": 64698
+  },
+  "outcome": "completed",
+  "output_sha256": "f70886aee7a1210e65ad21bfef5e118c32e8c429af058c765e88b5543eb42468",
+  "completed_at": "2026-12-12T18:30:38.112266+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example gives u=x^2+1 and the new limits, then jumps to 78 without showing the transformed integral or the factor 1/2. Add the intermediate step (1/2)∫_1^5 u^3 du = (1/8)(5^4−1) = 78 so students can verify the calculation."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The independent practice states the inner function 2x+1 and du=2dx in the hint, so it does not assess the deck goal of choosing u=g(x). Remove the explicit substitution from the hint (or relabel the task as guided practice and adjust the goal)."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The recap is not a general substitution checklist: 'du=2 dx' is specific to the practice u=2x+1, not the general relation du=g′(x)dx. The Chinese lead also specifies definite-integral substitution while the English lead is generic. Replace with the general differential relation and align the leads."
+      }
+    ],
+    "evidence": [
+      "Page 3: u=x^2+1, du=2x dx; x=0→u=1, x=2→u=5; (1/2)∫_1^5 u^3 du = (1/8)(625−1)=78. The numerical answer is correct, but the intermediate transformed integral/factor is omitted.",
+      "Page 5/6: u=2x+1, du=2 dx; x=0→u=1, x=1→u=3; (1/2)∫_1^3 u^4 du = (1/2)(243−1)/5 = 121/5. The practice page does not reveal the answer, and card 6’s formula and title match 121/5.",
+      "Page 2/4: the substitution rule ∫f(g(x))g′(x)dx=∫f(u)du and the definite-change-limits vs indefinite-back-substitute distinction are mathematically correct; no figures are present to check.",
+      "Source scope: the deck labels the material as Cambridge 9709 P3 3.5 editorial teaching notes and does not present the examples as past-paper questions; no invented exam provenance was found."
+    ]
+  }
+}
