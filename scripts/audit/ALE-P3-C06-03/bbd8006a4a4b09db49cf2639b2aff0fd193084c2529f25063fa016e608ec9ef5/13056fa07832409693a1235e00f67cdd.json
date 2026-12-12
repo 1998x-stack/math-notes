@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P3-C06-03",
+  "fingerprint": "bbd8006a4a4b09db49cf2639b2aff0fd193084c2529f25063fa016e608ec9ef5",
+  "call_id": "13056fa07832409693a1235e00f67cdd",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "0dc7a98c4af19acfbe40ea353ad7d07c49cd06907039b08a884634fa390e00a9",
+  "image_sha256": [],
+  "repair_round": 2,
+  "usage": {
+    "input": 54874,
+    "output": 7012,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 4927,
+    "totalTokens": 61886
+  },
+  "outcome": "completed",
+  "output_sha256": "5907c0233a38a156a9fe2e4f08b5ea13ee69204b30415e0d80422060f014a0d3",
+  "completed_at": "2026-12-12T18:35:45.288795+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "规定精度的数值解",
+      "series": "A-Level P3 · 数值方法",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "用连续性与变号，验证根到指定小数位或有效数字精度。",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "变号区间验根",
+          "purpose": "hook",
+          "eyebrow": "A-Level P3 · 数值方法",
+          "lead": "用连续函数变号，验证根到 2 位小数。",
+          "takeaway": "变号保证存在，区间保证精度。",
+          "cue": "本页目标"
+        },
+        {
+          "layout": "concept",
+          "title": "变号给出根的存在",
+          "purpose": "explain",
+          "lead": "设 f 在 [a,b] 连续且两端异号。",
+          "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mi>a</mi><mo>)</mo><mi>f</mi><mo>(</mo><mi>b</mi><mo>)</mo><mo>&lt;</mo><mn>0</mn></math>",
+          "blocks": [
+            {
+              "title": "条件",
+              "text": "f 在 [a,b] 连续。"
+            },
+            {
+              "title": "结论",
+              "text": "存在 c∈(a,b)，使 f(c)=0。"
+            }
+          ],
+          "takeaway": "连续 + 异号 → 至少一个根。",
+          "cue": "判定条件"
+        },
+        {
+          "layout": "comparison",
+          "title": "小残差 ≠ 高精度",
+          "purpose": "explain",
+          "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mn>3</mn></msup></math>",
+          "blocks": [
+            {
+              "title": "只看残差",
+              "text": "f(1.01)=0.000001，但根是 1。",
+              "role": "wrong"
+            },
+            {
+              "title": "检查区间",
+              "text": "先固定舍入区间，再在两端检查变号。",
+              "role": "correct"
+            }
+          ],
+          "takeaway": "残差小不代表自变量准。",
+          "cue": "易错点"
+        },
+        {
+          "layout": "derivation",
+          "title": "验证根为 1.32（2 位小数）",
+          "purpose": "example",
+          "lead": "取 f(x)=x^3−x−1，检查 1.32 的舍入区间。",
+          "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mi>x</mi><mo>−</mo><mn>1</mn></math>",
+          "blocks": [
+            {
+              "title": "连续性",
+              "text": "f 连续；f(1.315)<0，f(1.325)>0。"
+            },
+            {
+              "title": "区间与结论",
+              "text": "故根在 (1.315,1.325)，舍入到 1.32。"
+            }
+          ],
+          "takeaway": "两端异号，舍入结果才被验证。",
+          "cue": "规范步骤"
+        },
+        {
+          "layout": "concept",
+          "title": "练习：求根到 3 位有效数字",
+          "purpose": "practice",
+          "lead": "用变号区间求 f(x)=x^3−2x−5 的根，精确到 3 位有效数字。",
+          "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>5</mn></math>",
+          "blocks": [
+            {
+              "title": "要求",
+              "text": "要求：写出连续性与两端符号检查。"
+            }
+          ],
+          "takeaway": "先选舍入区间，再检查变号。",
+          "cue": "独立试做",
+          "question_id": "root-3sf"
+        },
+        {
+          "layout": "summary",
+          "title": "答案：根 = 2.09（3 位有效数字）",
+          "purpose": "answer",
+          "blocks": [
+            {
+              "title": "验证",
+              "text": "f 连续；f(2.085)<0，f(2.095)>0，故根在 (2.085,2.095)。"
+            },
+            {
+              "title": "结论",
+              "text": "因此根 = 2.09 到 3 位有效数字。"
+            },
+            {
+              "title": "常见错误",
+              "text": "只凭一个很小的残差就报答案，没有检查舍入区间。"
+            }
+          ],
+          "takeaway": "答案要由区间和变号共同支持。",
+          "cue": "反馈",
+          "answer_to": "root-3sf"
+        }
+      ]
+    },
+    "en": {
+      "title": "Numerical solution to specified accuracy",
+      "series": "A-Level P3 · Numerical methods",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "Use continuity and sign changes to verify a root to a specified decimal-place or significant-figure accuracy.",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Roots by sign change",
+          "purpose": "hook",
+          "eyebrow": "A-Level P3 · Numerical methods",
+          "lead": "Verify a root to 2 d.p. by a sign change.",
+          "takeaway": "Sign change gives existence; interval gives accuracy.",
+          "cue": "Goal"
+        },
+        {
+          "layout": "concept",
+          "title": "A sign change gives a root",
+          "purpose": "explain",
+          "lead": "Let f be continuous on [a,b] with opposite signs at the ends.",
+          "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mi>a</mi><mo>)</mo><mi>f</mi><mo>(</mo><mi>b</mi><mo>)</mo><mo>&lt;</mo><mn>0</mn></math>",
+          "blocks": [
+            {
+              "title": "Condition",
+              "text": "f is continuous on [a,b]."
+            },
+            {
+              "title": "Conclusion",
+              "text": "There is c in (a,b) with f(c)=0."
+            }
+          ],
+          "takeaway": "Continuous + opposite signs → at least one root.",
+          "cue": "Test"
+        },
+        {
+          "layout": "comparison",
+          "title": "Small residual ≠ high accuracy",
+          "purpose": "explain",
+          "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mn>3</mn></msup></math>",
+          "blocks": [
+            {
+              "title": "Residual only",
+              "text": "f(1.01)=0.000001, but the root is 1.",
+              "role": "wrong"
+            },
+            {
+              "title": "Check interval",
+              "text": "Fix the rounding interval, then check the sign change at both ends.",
+              "role": "correct"
+            }
+          ],
+          "takeaway": "A small residual does not make the variable accurate.",
+          "cue": "Pitfall"
+        },
+        {
+          "layout": "derivation",
+          "title": "Verify root 1.32 (2 d.p.)",
+          "purpose": "example",
+          "lead": "For f(x)=x^3−x−1, check the interval for 1.32.",
+          "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mi>x</mi><mo>−</mo><mn>1</mn></math>",
+          "blocks": [
+            {
+              "title": "Continuity",
+              "text": "f is continuous; f(1.315)<0, f(1.325)>0."
+            },
+            {
+              "title": "Interval and conclusion",
+              "text": "Root in (1.315,1.325); rounds to 1.32."
+            }
+          ],
+          "takeaway": "Opposite signs verify the rounded result.",
+          "cue": "Method"
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: root to 3 s.f.",
+          "purpose": "practice",
+          "lead": "Use a sign-change interval to find the root of f(x)=x^3−2x−5 to 3 significant figures.",
+          "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>5</mn></math>",
+          "blocks": [
+            {
+              "title": "Requirement",
+              "text": "Requirement: state continuity and check the signs at both ends."
+            }
+          ],
+          "takeaway": "Choose the rounding interval first, then check the sign change.",
+          "cue": "Try it",
+          "question_id": "root-3sf"
+        },
+        {
+          "layout": "summary",
+          "title": "Answer: root = 2.09 (3 s.f.)",
+          "purpose": "answer",
+          "blocks": [
+            {
+              "title": "Check",
+              "text": "f is continuous; f(2.085)<0 and f(2.095)>0, so the root lies in (2.085,2.095)."
+            },
+            {
+              "title": "Conclusion",
+              "text": "Thus the root = 2.09 to 3 significant figures."
+            },
+            {
+              "title": "Common error",
+              "text": "Reporting the answer from one small residual without checking the rounding interval."
+            }
+          ],
+          "takeaway": "The answer must be supported by both the interval and sign change.",
+          "cue": "Feedback",
+          "answer_to": "root-3sf"
+        }
+      ]
+    }
+  }
+}
