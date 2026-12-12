@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S2-C03-03",
+  "fingerprint": "aef8ad7d8af093d85852bed685e00a036b59702a43e7359972781d47cfc13eb6",
+  "call_id": "ed66acb25bf74db3b4debf21bd6d95c8",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "1c907f15c223efa0179d1570be9dbfa139e80062d59adefcc0c4280e0330d298",
+  "image_sha256": [],
+  "repair_round": 0,
+  "usage": {
+    "input": 49504,
+    "output": 20758,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17923,
+    "totalTokens": 70262
+  },
+  "outcome": "completed",
+  "output_sha256": "241c155e8e8f8dd9679a74999c96d7e6a379fdf8730825ba67133dc0502d77b9",
+  "completed_at": "2026-12-12T19:40:24.326845+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "连续型期望与方差",
+      "series": "A-Level S2 · 连续随机变量",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "给定支持区间上的密度函数，能求 E(X)、E(X²) 与 Var(X)，并说明积分条件。",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "期望与方差",
+          "eyebrow": "A-Level S2 · 连续变量",
+          "lead": "求 E(X) 与 Var(X)。",
+          "cue": "本节",
+          "takeaway": "先核对支持区间。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "E(X)：加权平均",
+          "lead": "先确认 f(x) 是密度函数，再积分。",
+          "formula": "<math display=\"block\"><mi>E</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><msub><mo>∫</mo><mi>S</mi></msub><mi>x</mi><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>d</mo><mi>x</mi></math>",
+          "blocks": [
+            {
+              "title": "条件",
+              "text": "f(x) ≥ 0 且 ∫_S f(x) dx = 1。",
+              "tone": "neutral",
+              "role": "neutral"
+            },
+            {
+              "title": "含义",
+              "text": "E(X) 是概率加权平均；支持区间外 f(x)=0。",
+              "tone": "accent",
+              "role": "neutral"
+            }
+          ],
+          "cue": "先核对",
+          "takeaway": "先核对支持区间，再积分。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "Var(X)：二阶矩公式",
+          "lead": "用 E(X²)−[E(X)]²。",
+          "formula": "<math display=\"block\"><mi>Var</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mi>E</mi><mo>(</mo><msup><mi>X</mi><mn>2</mn></msup><mo>)</mo><mo>−</mo><msup><mrow><mo>[</mo><mi>E</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>]</mo></mrow><mn>2</mn></msup></math>",
+          "blocks": [
+            {
+              "title": "二阶矩",
+              "text": "E(X²)=∫_S x² f(x) dx。",
+              "tone": "neutral",
+              "role": "neutral"
+            },
+            {
+              "title": "条件",
+              "text": "两个积分都收敛；方差非负。",
+              "tone": "accent",
+              "role": "neutral"
+            }
+          ],
+          "cue": "顺序",
+          "takeaway": "先求 E(X²)，再减去 [E(X)]²。"
+        },
+        {
+          "layout": "methods",
+          "purpose": "example",
+          "title": "例：f(x)=3x²/8",
+          "lead": "在 0≤x≤2 上，求 E(X)、E(X²) 与 Var(X)。",
+          "formula": "<math display=\"block\"><mi>E</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><msub><mo>∫</mo><mrow><mn>0</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>2</mn></mrow></msub><mi>x</mi><mo>·</mo><mfrac><mn>3</mn><mn>8</mn></mfrac><msup><mi>x</mi><mn>2</mn></msup><mo>d</mo><mi>x</mi><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "二阶矩",
+              "text": "E(X²)=∫_0^2 x²(3/8 x²) dx=12/5。",
+              "tone": "neutral",
+              "role": "neutral"
+            },
+            {
+              "title": "方差",
+              "text": "Var(X)=12/5−(3/2)²=3/20。",
+              "tone": "accent",
+              "role": "neutral"
+            },
+            {
+              "title": "核对",
+              "text": "∫_0^2 3/8 x² dx=1。",
+              "tone": "neutral",
+              "role": "neutral"
+            }
+          ],
+          "cue": "例题",
+          "takeaway": "先求 E(X²)，再减。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "练习：f(x)=(x+1)/4",
+          "lead": "在 0≤x≤2 上，求 E(X) 与 Var(X)。",
+          "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mn>4</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "先检查",
+              "text": "∫_0^2 (x+1)/4 dx=1。",
+              "tone": "neutral",
+              "role": "neutral"
+            },
+            {
+              "title": "要求",
+              "text": "写出 E(X²) 后求 Var(X)。",
+              "tone": "accent",
+              "role": "neutral"
+            }
+          ],
+          "cue": "独立试做",
+          "takeaway": "先算 E(X)，再算 E(X²)，最后减平方。",
+          "question_id": "q1"
+        },
+        {
+          "layout": "concept",
+          "purpose": "answer",
+          "title": "反馈：核对答案",
+          "lead": "核对两个积分。",
+          "formula": "<math display=\"block\"><mi>E</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mfrac><mn>7</mn><mn>6</mn></mfrac><mo>,</mo><mi>Var</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mfrac><mn>11</mn><mn>36</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "期望",
+              "text": "E(X)=7/6，E(X²)=5/3。",
+              "tone": "neutral",
+              "role": "neutral"
+            },
+            {
+              "title": "方差",
+              "text": "Var(X)=5/3−(7/6)²=11/36。",
+              "tone": "accent",
+              "role": "neutral"
+            },
+            {
+              "title": "纠错",
+              "text": "把 5/3 当作方差，是漏减 [E(X)]²。",
+              "tone": "neutral",
+              "role": "neutral"
+            }
+          ],
+          "cue": "反馈",
+          "takeaway": "Var(X) 要用 [E(X)]²。",
+          "answer_to": "q1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Expectation and variance of continuous variables",
+      "series": "A-Level S2 · Continuous random variables",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "Given a density on its support, find E(X), E(X²) and Var(X), and state the integral conditions.",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "Expectation & variance",
+          "eyebrow": "A-Level S2 · continuous variables",
+          "lead": "Find E(X) and Var(X).",
+          "cue": "Focus",
+          "takeaway": "Check support first."
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "E(X): weighted mean",
+          "lead": "First check f(x) is a density, then integrate.",
+          "formula": "<math display=\"block\"><mi>E</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><msub><mo>∫</mo><mi>S</mi></msub><mi>x</mi><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>d</mo><mi>x</mi></math>",
+          "blocks": [
+            {
+              "title": "Condition",
+              "text": "f(x) ≥ 0; ∫_S f(x) dx = 1.",
+              "tone": "neutral",
+              "role": "neutral"
+            },
+            {
+              "title": "Meaning",
+              "text": "E(X) is a weighted mean; f(x)=0 outside.",
+              "tone": "accent",
+              "role": "neutral"
+            }
+          ],
+          "cue": "Check",
+          "takeaway": "Check support, then integrate."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "Var(X): second-moment formula",
+          "lead": "Use E(X²) − [E(X)]².",
+          "formula": "<math display=\"block\"><mi>Var</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mi>E</mi><mo>(</mo><msup><mi>X</mi><mn>2</mn></msup><mo>)</mo><mo>−</mo><msup><mrow><mo>[</mo><mi>E</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>]</mo></mrow><mn>2</mn></msup></math>",
+          "blocks": [
+            {
+              "title": "Second moment",
+              "text": "E(X²)=∫_S x² f(x) dx.",
+              "tone": "neutral",
+              "role": "neutral"
+            },
+            {
+              "title": "Condition",
+              "text": "Both integrals converge; variance is non-negative.",
+              "tone": "accent",
+              "role": "neutral"
+            }
+          ],
+          "cue": "Order",
+          "takeaway": "Find E(X²), then subtract [E(X)]²."
+        },
+        {
+          "layout": "methods",
+          "purpose": "example",
+          "title": "Example: f(x)=3x²/8",
+          "lead": "On 0≤x≤2, find E(X), E(X²), Var(X).",
+          "formula": "<math display=\"block\"><mi>E</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><msub><mo>∫</mo><mrow><mn>0</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>2</mn></mrow></msub><mi>x</mi><mo>·</mo><mfrac><mn>3</mn><mn>8</mn></mfrac><msup><mi>x</mi><mn>2</mn></msup><mo>d</mo><mi>x</mi><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Second moment",
+              "text": "E(X²)=∫_0^2 x²(3/8 x²) dx=12/5.",
+              "tone": "neutral",
+              "role": "neutral"
+            },
+            {
+              "title": "Variance",
+              "text": "Var(X)=12/5−(3/2)²=3/20.",
+              "tone": "accent",
+              "role": "neutral"
+            },
+            {
+              "title": "Check",
+              "text": "∫_0^2 3/8 x² dx=1.",
+              "tone": "neutral",
+              "role": "neutral"
+            }
+          ],
+          "cue": "Example",
+          "takeaway": "Find E(X²), then subtract."
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "Practice: f(x)=(x+1)/4",
+          "lead": "On 0≤x≤2, find E(X) and Var(X).",
+          "formula": "<math display=\"block\"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mn>4</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Check first",
+              "text": "∫_0^2 (x+1)/4 dx=1.",
+              "tone": "neutral",
+              "role": "neutral"
+            },
+            {
+              "title": "Requirement",
+              "text": "Write E(X²) before finding Var(X).",
+              "tone": "accent",
+              "role": "neutral"
+            }
+          ],
+          "cue": "Try",
+          "takeaway": "Find E(X), then E(X²), then subtract.",
+          "question_id": "q1"
+        },
+        {
+          "layout": "concept",
+          "purpose": "answer",
+          "title": "Feedback: check answers",
+          "lead": "Check both integrals.",
+          "formula": "<math display=\"block\"><mi>E</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mfrac><mn>7</mn><mn>6</mn></mfrac><mo>,</mo><mi>Var</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mfrac><mn>11</mn><mn>36</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Expectation",
+              "text": "E(X)=7/6, E(X²)=5/3.",
+              "tone": "neutral",
+              "role": "neutral"
+            },
+            {
+              "title": "Variance",
+              "text": "Var(X)=5/3−(7/6)²=11/36.",
+              "tone": "accent",
+              "role": "neutral"
+            },
+            {
+              "title": "Common error",
+              "text": "Using 5/3 as Var(X) omits [E(X)]².",
+              "tone": "neutral",
+              "role": "neutral"
+            }
+          ],
+          "cue": "Check",
+          "takeaway": "Use [E(X)]² in Var(X).",
+          "answer_to": "q1"
+        }
+      ]
+    }
+  }
+}
