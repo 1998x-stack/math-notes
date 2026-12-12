@@ -1,0 +1,161 @@
+{
+  "title": "Hypergeometric distribution",
+  "series": "High school mathematics · Probability supplement",
+  "theme": "academic",
+  "mode": "student-feed",
+  "goal": "Given N, K, n and k, write the hypergeometric probability and check the support first.",
+  "platform": "douyin",
+  "stage": "high-school",
+  "language": "en",
+  "content_type": "notes",
+  "cards": [
+    {
+      "title": "Hypergeometric",
+      "layout": "cover",
+      "purpose": "hook",
+      "eyebrow": "High school · no replacement",
+      "lead": "Draw n without replacement. How do we find the probability for the number of successes X?",
+      "blocks": [
+        {
+          "title": "Key",
+          "text": "Each draw changes what remains.",
+          "tone": "accent"
+        }
+      ],
+      "cue": "Check",
+      "takeaway": "For n>1 and 0<K<N, X is usually not binomial."
+    },
+    {
+      "title": "Model and conditions",
+      "layout": "concept",
+      "purpose": "explain",
+      "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo>)</mo><mo>=</mo><mfrac><msub><mi>a</mi><mi>k</mi></msub><mrow><mi>C</mi><mo>(</mo><mi>N</mi><mo>,</mo><mi>n</mi><mo>)</mo></mrow></mfrac></math>",
+      "blocks": [
+        {
+          "title": "Conditions",
+          "text": "N objects, K targets; draw n without replacement. N,K,n,k integers; N>0; 0≤K,n≤N; all samples equally likely.",
+          "tone": "neutral"
+        },
+        {
+          "title": "Numerator",
+          "math": "<math display=\"block\"><msub><mi>a</mi><mi>k</mi></msub><mo>=</mo><mi>C</mi><mo>(</mo><mi>K</mi><mo>,</mo><mi>k</mi><mo>)</mo><mi>C</mi><mo>(</mo><mi>N</mi><mo>−</mo><mi>K</mi><mo>,</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>)</mo></math>",
+          "tone": "accent"
+        }
+      ],
+      "cue": "Inputs first",
+      "takeaway": "With N, K and n fixed, P(X=k) depends on k."
+    },
+    {
+      "title": "Support range",
+      "layout": "derivation",
+      "purpose": "explain",
+      "formula": "<math display=\"block\"><msub><mi>k</mi><mn>1</mn></msub><mo>≤</mo><mi>k</mi><mo>≤</mo><msub><mi>k</mi><mn>2</mn></msub></math>",
+      "blocks": [
+        {
+          "title": "Lower bound",
+          "math": "<math display=\"block\"><msub><mi>k</mi><mn>1</mn></msub><mo>=</mo><mo>max</mo><mo>(</mo><mn>0</mn><mo>,</mo><mi>n</mi><mo>−</mo><mi>N</mi><mo>+</mo><mi>K</mi><mo>)</mo></math>",
+          "tone": "neutral"
+        },
+        {
+          "title": "Upper bound",
+          "math": "<math display=\"block\"><msub><mi>k</mi><mn>2</mn></msub><mo>=</mo><mo>min</mo><mo>(</mo><mi>n</mi><mo>,</mo><mi>K</mi><mo>)</mo></math>",
+          "tone": "neutral"
+        },
+        {
+          "title": "Outside",
+          "text": "Outside the support, P(X=k)=0.",
+          "tone": "secondary"
+        }
+      ],
+      "cue": "Bound k first",
+      "takeaway": "Check the support before evaluating combinations."
+    },
+    {
+      "title": "Worked example",
+      "layout": "methods",
+      "purpose": "example",
+      "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mn>2</mn><mo>)</mo><mo>=</mo><mfrac><mn>36</mn><mn>120</mn></mfrac><mo>=</mo><mfrac><mn>3</mn><mn>10</mn></mfrac></math>",
+      "blocks": [
+        {
+          "title": "Given",
+          "text": "N=10, K=4, n=3; 4 targets, 6 other items.",
+          "tone": "neutral"
+        },
+        {
+          "title": "Numerator",
+          "text": "C(4,2)C(6,1)=6×6=36.",
+          "tone": "accent"
+        },
+        {
+          "title": "Denominator",
+          "text": "C(10,3)=120.",
+          "tone": "secondary"
+        }
+      ],
+      "cue": "List inputs",
+      "takeaway": "Count targets and other items separately, then divide by all samples."
+    },
+    {
+      "title": "Practice: find a probability",
+      "layout": "concept",
+      "purpose": "practice",
+      "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mn>1</mn><mo>)</mo><mo>=</mo><mtext>?</mtext></math>",
+      "blocks": [
+        {
+          "title": "Problem",
+          "text": "N=8, K=3, n=2, without replacement. Find P(X=1).",
+          "tone": "neutral"
+        },
+        {
+          "title": "Requirement",
+          "text": "Write the support of X first, then use combinations.",
+          "tone": "accent"
+        }
+      ],
+      "cue": "Try it",
+      "takeaway": "First check whether X=1 lies in the support.",
+      "question_id": "q1"
+    },
+    {
+      "title": "Answer: 15/28",
+      "layout": "derivation",
+      "purpose": "answer",
+      "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mn>1</mn><mo>)</mo><mo>=</mo><mfrac><mn>15</mn><mn>28</mn></mfrac></math>",
+      "blocks": [
+        {
+          "title": "Calculate",
+          "text": "Support 0≤X≤2; C(3,1)=3, C(5,1)=5, C(8,2)=28, so 3×5/28=15/28.",
+          "tone": "accent"
+        },
+        {
+          "title": "Check",
+          "text": "The denominator counts all samples of size 2, not 8×2.",
+          "tone": "secondary"
+        }
+      ],
+      "cue": "Check denominator",
+      "takeaway": "The denominator counts all samples of size 2, not 8×2.",
+      "answer_to": "q1"
+    },
+    {
+      "title": "Quick check",
+      "layout": "summary",
+      "purpose": "recap",
+      "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo>)</mo><mo>=</mo><mfrac><msub><mi>a</mi><mi>k</mi></msub><mrow><mi>C</mi><mo>(</mo><mi>N</mi><mo>,</mo><mi>n</mi><mo>)</mo></mrow></mfrac></math>",
+      "blocks": [
+        {
+          "title": "Numerator",
+          "math": "<math display=\"block\"><msub><mi>a</mi><mi>k</mi></msub><mo>=</mo><mi>C</mi><mo>(</mo><mi>K</mi><mo>,</mo><mi>k</mi><mo>)</mo><mi>C</mi><mo>(</mo><mi>N</mi><mo>−</mo><mi>K</mi><mo>,</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>)</mo></math>",
+          "tone": "accent"
+        },
+        {
+          "title": "Conditions and alternative",
+          "text": "Finite population, equally likely, without replacement; if sampling is with replacement, use the binomial model.",
+          "tone": "neutral"
+        }
+      ],
+      "cue": "Check each part",
+      "takeaway": "Find the support first, then substitute combinations."
+    }
+  ]
+}
