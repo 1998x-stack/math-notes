@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P3-C08-02",
+  "fingerprint": "3320a59695406908cf6841eb3a3db4918d3f18ab48060063463d464faa677288",
+  "call_id": "fd9c6b92212f4503a7b36f611d689de1",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a61f044e1b107ccd79028bfdb21c0bc62b011bbd28e5305b8efbffda63d21eb1",
+  "image_sha256": [],
+  "usage": {
+    "input": 51272,
+    "output": 25823,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 25007,
+    "totalTokens": 77095
+  },
+  "outcome": "completed",
+  "output_sha256": "a39bf3d6e9633de59fd6050c2095a612cebf52b4cd2fc5d04ec3ed6b2439a55e",
+  "completed_at": "2026-12-12T18:51:24.567814+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "卡片2把 y'=ky 的通解直接写成 y=C e^{kx}，但没有说明 k 是常数。若 k 随 x 变化，通解应为 y=C exp(∫k dx)，所以该公式在未限定 k 为常数时不是一般解。请在卡片2的 lead 或公式旁补上“设 k 为常数”/“for constant k”，并让卡片3的区间结论继承这一条件。"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "例题 y'=2y, y(0)=3 只写到 y=3e^{2x}，没有按 deck goal（“并说明适用区间”）给出适用区间。该例的适用区间是全体实数。请在例题结论中补上“适用区间：全体实数”/“Interval: all real x”，以完整示范目标。"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "独立练习只要求先求通解、再定出 C，没有要求说明特解的适用区间；但 deck goal 和答案页都包含区间。请把任务改为“先求通解，用 y(0)=8 定出常数，并说明特解的适用区间”/“...and state its interval”，使练习与目标一致。"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "中文“更一般的方程还要检查初值所在区间”有歧义：初值通常指 y 值，而解区间是包含初始 x 坐标的 x 区间。英文已写“initial x-value”。请把中文改为“包含初值点 x=0 的区间”或“包含初始 x 值的区间”，与英文及区间含义一致。"
+      }
+    ],
+    "evidence": [
+      "Page 3: y(0)=C e^{k·0}=C; with y(0)=y0, C=y0. For constant k, y=C e^{kx} has interval all real x.",
+      "Page 4: y'=2y, y(0)=3 gives y=C e^{2x}; y(0)=C=3, so y=3e^{2x}; y'=6e^{2x}=2y and y(0)=3. Correct, but interval omitted.",
+      "Page 5/6: dy/dx=−y/2, y(0)=8 gives y=C e^{−x/2}; y(0)=C=8, so y=8e^{−x/2}; y'=−4e^{−x/2}=−y/2 and y(0)=8. Interval all real x. Correct.",
+      "Page 2/3: The formula y=C e^{kx} is the general solution of y'=ky only when k is constant; for nonconstant k the solution is y=C exp(∫k dx). The deck does not state this assumption.",
+      "Translation check: Chinese page 3 says “初值所在区间” (ambiguous between y-value and x-coordinate); English says “initial x-value.” The two language versions are not fully equivalent.",
+      "Goal alignment: deck goal includes stating the interval; page 4 example and page 5 practice omit asking/modeling it, while page 6 answer supplies it."
+    ]
+  }
+}
