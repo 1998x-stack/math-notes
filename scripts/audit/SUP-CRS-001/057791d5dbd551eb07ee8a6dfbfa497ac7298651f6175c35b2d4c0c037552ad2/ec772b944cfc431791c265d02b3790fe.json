@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-CRS-001",
+  "fingerprint": "057791d5dbd551eb07ee8a6dfbfa497ac7298651f6175c35b2d4c0c037552ad2",
+  "call_id": "ec772b944cfc431791c265d02b3790fe",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3f141c980dac65601149e458a68872673b590734de67485e897cb0c5fc7698b5",
+  "image_sha256": [],
+  "usage": {
+    "input": 50473,
+    "output": 14788,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14390,
+    "totalTokens": 65261
+  },
+  "outcome": "completed",
+  "output_sha256": "84fddc39369a30d46f707367538e45014b78ae86c99f191ac3d868c32d12e062",
+  "completed_at": "2026-12-12T21:59:53.194929+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "In both languages, the 'Variables and units' block defines q, p and F but never explicitly defines C (total cost, yuan), and p/F are given only as units rather than meaning plus unit. This contradicts the card's stated goal and takeaway to name every quantity with meaning and unit. Add explicit definitions: C: total cost (yuan); F: fixed fee (yuan); p: unit price (yuan/item); q: number of items (nonnegative integer)."
+      }
+    ],
+    "evidence": [
+      "Page 2: formula C=F+p×q is mathematically correct, but the variables block omits C's meaning/unit and omits explicit meanings for p and F; the word relation alone requires the reader to infer the symbol mapping.",
+      "Page 3: 20 + 3×8 = 20 + 24 = 44 yuan; unit check: yuan + (yuan/item)(items) = yuan. Correct in zh-CN and en.",
+      "Page 4: practice asks for C when q=12 using C=20+3q; no numeric answer is shown on the practice card; question_id and answer_to are correctly paired.",
+      "Page 5: 20 + 3×12 = 20 + 36 = 56 yuan; answer follows the practice page and is correct in both languages.",
+      "Pages 1–6: Chinese and English versions match on all numbers, symbols, units, worked example, practice, answer and summary intent; no translation-induced mathematical discrepancy found.",
+      "Source scope: deck does not claim official curriculum or exam provenance; it is consistent with an editorial modelling supplement, though the page 2 definition gap remains a pedagogical P1."
+    ]
+  }
+}
