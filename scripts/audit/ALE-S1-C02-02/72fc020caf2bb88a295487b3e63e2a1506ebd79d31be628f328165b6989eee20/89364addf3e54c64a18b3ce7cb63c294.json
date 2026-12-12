@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S1-C02-02",
+  "fingerprint": "72fc020caf2bb88a295487b3e63e2a1506ebd79d31be628f328165b6989eee20",
+  "call_id": "89364addf3e54c64a18b3ce7cb63c294",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a034345b66527f961ddde3bbe6b39fbfad2991406fa8919dacdf6dc75df73f78",
+  "image_sha256": [],
+  "repair_round": 0,
+  "usage": {
+    "input": 49551,
+    "output": 15570,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13228,
+    "totalTokens": 65121
+  },
+  "outcome": "completed",
+  "output_sha256": "9b6ba867da1d44de1bb13b4599857eb133cb535912b455adf96fa838e248a691",
+  "completed_at": "2026-12-12T19:10:59.807078+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "重复元素的排列",
+      "series": "A-Level S1 · 排列组合",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "能判断重复元素排列的适用条件，并用总阶乘除以各组阶乘完成计数。",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "重复元素排列",
+          "eyebrow": "A-Level S1 · 学生速览",
+          "lead": "用除法修正重复计数，再独立练一道。",
+          "cue": "先看条件",
+          "takeaway": "只有组内元素不可区分时才除。",
+          "purpose": "hook"
+        },
+        {
+          "layout": "concept",
+          "title": "为什么除以重复数",
+          "eyebrow": "核心公式",
+          "lead": "n 个位置放 k 类元素，第 i 类有 n_i 个，组内不可区分。",
+          "formula": "<math display=\"block\"><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>!</mo><mo>⋯</mo><msub><mi>n</mi><mi>k</mi></msub><mo>!</mo></mrow></mfrac></math>",
+          "blocks": [
+            {
+              "title": "条件",
+              "text": "n = n_1 + ... + n_k；所有元素都排列。",
+              "tone": "neutral"
+            },
+            {
+              "title": "修正",
+              "text": "先按 n! 排，再除以各组 n_i!。",
+              "tone": "accent"
+            }
+          ],
+          "cue": "先查条件",
+          "takeaway": "先确认不可区分，再除以各组阶乘。",
+          "purpose": "explain"
+        },
+        {
+          "layout": "derivation",
+          "title": "例题：6 个字母",
+          "eyebrow": "完整示范",
+          "lead": "排列 2 个 A、1 个 B、3 个 C，全部使用。",
+          "formula": "<math display=\"block\"><mfrac><mrow><mn>6</mn><mo>!</mo></mrow><mrow><mn>2</mn><mo>!</mo><mo>·</mo><mn>1</mn><mo>!</mo><mo>·</mo><mn>3</mn><mo>!</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>720</mn></mrow><mrow><mn>2</mn><mo>·</mo><mn>1</mn><mo>·</mo><mn>6</mn></mrow></mfrac><mo>=</mo><mn>60</mn></math>",
+          "blocks": [
+            {
+              "title": "分母",
+              "text": "分母是 2!、1!、3!，分别修正三组内部顺序。",
+              "tone": "accent"
+            },
+            {
+              "title": "结果",
+              "text": "共有 60 个不同排列。",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "核对分母",
+          "takeaway": "先排全部 6 个，再除去重复。",
+          "purpose": "example"
+        },
+        {
+          "layout": "concept",
+          "title": "独立练习：5 个字母",
+          "eyebrow": "先自己算",
+          "lead": "排列 2 个 X、2 个 Y、1 个 Z；共有多少种不同排列？",
+          "blocks": [
+            {
+              "title": "提示",
+              "text": "先写总个数，再除以各组阶乘。",
+              "tone": "secondary"
+            }
+          ],
+          "cue": "先写式子",
+          "takeaway": "独立完成后再核对下一页。",
+          "purpose": "practice",
+          "question_id": "repeat-practice-1"
+        },
+        {
+          "layout": "derivation",
+          "title": "练习反馈：5 个字母",
+          "eyebrow": "答案与理由",
+          "lead": "总排列 5!，再除以 X、Y、Z 三组的阶乘。",
+          "formula": "<math display=\"block\"><mfrac><mrow><mn>5</mn><mo>!</mo></mrow><mrow><mn>2</mn><mo>!</mo><mo>·</mo><mn>2</mn><mo>!</mo><mo>·</mo><mn>1</mn><mo>!</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>120</mn></mrow><mrow><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mn>30</mn></math>",
+          "blocks": [
+            {
+              "title": "答案",
+              "text": "共有 30 种不同排列。",
+              "tone": "accent"
+            },
+            {
+              "title": "纠错",
+              "text": "漏除任一组阶乘都会高估结果。",
+              "tone": "secondary"
+            }
+          ],
+          "cue": "核对分母",
+          "takeaway": "分子用总阶乘，分母用各组阶乘。",
+          "purpose": "answer",
+          "answer_to": "repeat-practice-1"
+        },
+        {
+          "layout": "summary",
+          "title": "条件与检查",
+          "eyebrow": "带走这张卡",
+          "lead": "先判断元素是否可区分，再决定是否除以组内阶乘。",
+          "blocks": [
+            {
+              "title": "公式",
+              "text": "有重复元素的线性全排列：总阶乘除以各组阶乘。",
+              "tone": "accent"
+            },
+            {
+              "title": "边界",
+              "text": "若组内可区分，不能除；有位置限制时要重新计数。",
+              "tone": "secondary"
+            },
+            {
+              "title": "检查",
+              "text": "检查分子分母都是阶乘，且所有元素都被排列。",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "复习",
+          "takeaway": "先问：谁不可区分？是否有额外位置限制？",
+          "purpose": "recap"
+        }
+      ]
+    },
+    "en": {
+      "title": "Permutations with repetitions",
+      "series": "A-Level S1 · Permutations and combinations",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "Decide when a repeated-item permutation applies, then count by dividing the total factorial by each group factorial.",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Repeated items",
+          "eyebrow": "A-Level S1 · Student guide",
+          "lead": "Fix overcounting with division, then try one task.",
+          "cue": "Check conditions",
+          "takeaway": "Divide only when items in a group are indistinguishable.",
+          "purpose": "hook"
+        },
+        {
+          "layout": "concept",
+          "title": "Why divide by repeats",
+          "eyebrow": "Key formula",
+          "lead": "n positions, k types; type i has n_i indistinguishable items.",
+          "formula": "<math display=\"block\"><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>!</mo><mo>⋯</mo><msub><mi>n</mi><mi>k</mi></msub><mo>!</mo></mrow></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Conditions",
+              "text": "n = n_1 + ... + n_k; all items are arranged.",
+              "tone": "neutral"
+            },
+            {
+              "title": "Correction",
+              "text": "Start with n!, then divide by each n_i!.",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Check first",
+          "takeaway": "Check indistinguishability, then divide by group factorials.",
+          "purpose": "explain"
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: 6 letters",
+          "eyebrow": "Worked example",
+          "lead": "Arrange 2 A, 1 B and 3 C, using all items.",
+          "formula": "<math display=\"block\"><mfrac><mrow><mn>6</mn><mo>!</mo></mrow><mrow><mn>2</mn><mo>!</mo><mo>·</mo><mn>1</mn><mo>!</mo><mo>·</mo><mn>3</mn><mo>!</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>720</mn></mrow><mrow><mn>2</mn><mo>·</mo><mn>1</mn><mo>·</mo><mn>6</mn></mrow></mfrac><mo>=</mo><mn>60</mn></math>",
+          "blocks": [
+            {
+              "title": "Denominator",
+              "text": "Denominator uses 2!, 1!, 3! to correct internal order in each group.",
+              "tone": "accent"
+            },
+            {
+              "title": "Result",
+              "text": "There are 60 distinct arrangements.",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "Check denominator",
+          "takeaway": "Order all 6 items, then remove repeats.",
+          "purpose": "example"
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: 5 letters",
+          "eyebrow": "Try it",
+          "lead": "Arrange 2 X, 2 Y and 1 Z; how many distinct arrangements?",
+          "blocks": [
+            {
+              "title": "Hint",
+              "text": "Write the total count, then divide by group factorials.",
+              "tone": "secondary"
+            }
+          ],
+          "cue": "Write first",
+          "takeaway": "Finish independently before checking the next page.",
+          "purpose": "practice",
+          "question_id": "repeat-practice-1"
+        },
+        {
+          "layout": "derivation",
+          "title": "Practice feedback: 5 letters",
+          "eyebrow": "Answer and reason",
+          "lead": "Start with 5!, then divide by X, Y and Z group factorials.",
+          "formula": "<math display=\"block\"><mfrac><mrow><mn>5</mn><mo>!</mo></mrow><mrow><mn>2</mn><mo>!</mo><mo>·</mo><mn>2</mn><mo>!</mo><mo>·</mo><mn>1</mn><mo>!</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>120</mn></mrow><mrow><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mn>30</mn></math>",
+          "blocks": [
+            {
+              "title": "Answer",
+              "text": "There are 30 distinct arrangements.",
+              "tone": "accent"
+            },
+            {
+              "title": "Correction",
+              "text": "Missing any group factorial overcounts the result.",
+              "tone": "secondary"
+            }
+          ],
+          "cue": "Check denominator",
+          "takeaway": "Use the total factorial over each group factorial.",
+          "purpose": "answer",
+          "answer_to": "repeat-practice-1"
+        },
+        {
+          "layout": "summary",
+          "title": "Conditions and checks",
+          "eyebrow": "Takeaway card",
+          "lead": "Decide whether items are distinguishable before dividing by group factorials.",
+          "blocks": [
+            {
+              "title": "Formula",
+              "text": "For linear arrangements with repeats, divide the total factorial by each group factorial.",
+              "tone": "accent"
+            },
+            {
+              "title": "Boundary",
+              "text": "If items within a group are distinguishable, do not divide; if positions are restricted, recount.",
+              "tone": "secondary"
+            },
+            {
+              "title": "Check",
+              "text": "Check that numerator and denominator use factorials and all items are arranged.",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "Review",
+          "takeaway": "Ask: which items are indistinguishable, and are there extra position restrictions?",
+          "purpose": "recap"
+        }
+      ]
+    }
+  }
+}
