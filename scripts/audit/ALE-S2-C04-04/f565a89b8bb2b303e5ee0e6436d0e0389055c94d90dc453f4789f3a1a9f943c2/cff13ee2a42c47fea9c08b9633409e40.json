@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S2-C04-04",
+  "fingerprint": "f565a89b8bb2b303e5ee0e6436d0e0389055c94d90dc453f4789f3a1a9f943c2",
+  "call_id": "cff13ee2a42c47fea9c08b9633409e40",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "ff2f2c16f9717eeedbb0a616f25d1bfc0beee094d874d25860101bb0e8e4fb68",
+  "image_sha256": [],
+  "repair_round": 0,
+  "usage": {
+    "input": 49698,
+    "output": 15483,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12236,
+    "totalTokens": 65181
+  },
+  "outcome": "completed",
+  "output_sha256": "32150508508873e783587ece0b7ce1e80c295efe63d02c549c087b2a336227b8",
+  "completed_at": "2026-12-12T19:47:35.596559+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "总体均值的置信区间",
+      "series": "A-Level S2 · 抽样与估计",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "能根据 σ 是否已知和样本大小，构造并解释总体均值的置信区间。",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "均值的置信区间",
+          "purpose": "hook",
+          "eyebrow": "A-Level S2 · 统计推断",
+          "lead": "用样本均值估计总体均值，并给出可解释的区间。",
+          "cue": "先看条件",
+          "takeaway": "置信区间把估计与不确定性一起写出。"
+        },
+        {
+          "layout": "concept",
+          "title": "已知 σ：标准误",
+          "purpose": "explain",
+          "lead": "独立随机样本；已知 σ。若总体正态，区间精确；否则需大样本近似。",
+          "formula": "<math display=\"block\"><mrow><mi>x̄</mi><mo>±</mo><msub><mi>z</mi><mrow><mn>1</mn><mo>−</mo><mfrac><mi>α</mi><mn>2</mn></mfrac></mrow></msub><mo>·</mo><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac></mrow></math>",
+          "blocks": [
+            {
+              "title": "标准误",
+              "text": "σ/√n 是样本均值的标准误。",
+              "tone": "accent"
+            },
+            {
+              "title": "95% 区间",
+              "text": "常用 1.96 对应 95%；分位数由置信水平决定。",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "抓住 z 与 SE",
+          "takeaway": "先算标准误，再乘以对应正态分位数。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例：已知 σ",
+          "purpose": "example",
+          "lead": "n=25，x̄=52.0，σ=6.0；设总体正态，求 95% 置信区间。",
+          "formula": "<math display=\"block\"><mrow><mn>52.0</mn><mo>±</mo><mn>1.96</mn><mo>·</mo><mfrac><mn>6.0</mn><msqrt><mn>25</mn></msqrt></mfrac><mo>=</mo><mo>(</mo><mn>49.648</mn><mo>,</mo><mn>54.352</mn><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "先算标准误",
+              "text": "6.0/√25=1.2，边际误差为 1.96×1.2=2.352。",
+              "tone": "neutral"
+            },
+            {
+              "title": "写出区间",
+              "text": "(49.648, 54.352)，可报告为约 (49.65, 54.35)。",
+              "tone": "accent"
+            }
+          ],
+          "cue": "按三步算",
+          "takeaway": "区间中心是 x̄，半宽是 z×SE。"
+        },
+        {
+          "layout": "concept",
+          "title": "独立练习",
+          "purpose": "practice",
+          "lead": "n=100，x̄=18.4，s=5.0，求 95% 置信区间。",
+          "formula": "<math display=\"block\"><mrow><mi>x̄</mi><mo>±</mo><msub><mi>z</mi><mrow><mn>1</mn><mo>−</mo><mfrac><mi>α</mi><mn>2</mn></mfrac></mrow></msub><mo>·</mo><mfrac><mi>s</mi><msqrt><mi>n</mi></msqrt></mfrac></mrow></math>",
+          "blocks": [
+            {
+              "title": "已知",
+              "text": "大样本，总体方差未知；s² 为无偏估计，用 s 近似 σ。",
+              "tone": "neutral"
+            },
+            {
+              "title": "要求",
+              "text": "算标准误、边际误差和区间，保留两位小数。",
+              "tone": "accent"
+            }
+          ],
+          "question_id": "ci-mean-practice-1",
+          "cue": "先算 SE",
+          "takeaway": "独立完成后再看下一页。"
+        },
+        {
+          "layout": "derivation",
+          "title": "练习反馈",
+          "purpose": "answer",
+          "answer_to": "ci-mean-practice-1",
+          "lead": "大样本近似：用 s=5.0 代替 σ。",
+          "formula": "<math display=\"block\"><mrow><mn>18.4</mn><mo>±</mo><mn>1.96</mn><mo>·</mo><mfrac><mn>5.0</mn><msqrt><mn>100</mn></msqrt></mfrac><mo>=</mo><mo>(</mo><mn>17.42</mn><mo>,</mo><mn>19.38</mn><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "计算",
+              "text": "SE=5.0/√100=0.5；边际误差=1.96×0.5=0.98。",
+              "tone": "neutral"
+            },
+            {
+              "title": "结果",
+              "text": "(17.42, 19.38)。常见错因：把 s 当成已知 σ 的精确值。",
+              "tone": "accent"
+            }
+          ],
+          "cue": "核对依据",
+          "takeaway": "大样本下 s 替代 σ 只给近似区间。"
+        },
+        {
+          "layout": "summary",
+          "title": "条件与解释",
+          "purpose": "recap",
+          "lead": "置信水平描述重复抽样下区间覆盖固定参数的长期比例。",
+          "blocks": [
+            {
+              "title": "条件",
+              "text": "独立随机样本；有限、非零方差。已知 σ 时可精确或近似。",
+              "tone": "neutral"
+            },
+            {
+              "title": "未知 σ",
+              "text": "大样本时用 s 和 z 近似；小样本需 t 方法（本卡未展开）。",
+              "tone": "neutral"
+            },
+            {
+              "title": "解释",
+              "text": "95% 置信区间不是“参数有 95% 概率落入此区间”。",
+              "tone": "accent"
+            }
+          ],
+          "cue": "别误读概率",
+          "takeaway": "区间随样本变化；覆盖率先由方法保证。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Confidence intervals for a mean",
+      "series": "A-Level S2 · Sampling and estimation",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "Construct and interpret a confidence interval for a population mean, using known σ or a large-sample approximation.",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "CI for a mean",
+          "purpose": "hook",
+          "eyebrow": "A-Level S2 · Statistical inference",
+          "lead": "Estimate a population mean and report a justified interval.",
+          "cue": "Check conditions",
+          "takeaway": "A CI pairs the estimate with uncertainty."
+        },
+        {
+          "layout": "concept",
+          "title": "Known σ: standard error",
+          "purpose": "explain",
+          "lead": "Independent random sample; σ known. Normal population gives an exact interval; otherwise use a large-sample approximation.",
+          "formula": "<math display=\"block\"><mrow><mi>x̄</mi><mo>±</mo><msub><mi>z</mi><mrow><mn>1</mn><mo>−</mo><mfrac><mi>α</mi><mn>2</mn></mfrac></mrow></msub><mo>·</mo><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac></mrow></math>",
+          "blocks": [
+            {
+              "title": "Standard error",
+              "text": "σ/√n is the standard error of the sample mean.",
+              "tone": "accent"
+            },
+            {
+              "title": "95% interval",
+              "text": "1.96 is common for 95%; the quantile follows from the confidence level.",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "Use z and SE",
+          "takeaway": "Find the standard error, then multiply by the normal quantile."
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: known σ",
+          "purpose": "example",
+          "lead": "n=25, x̄=52.0, σ=6.0; assume a normal population and find a 95% confidence interval.",
+          "formula": "<math display=\"block\"><mrow><mn>52.0</mn><mo>±</mo><mn>1.96</mn><mo>·</mo><mfrac><mn>6.0</mn><msqrt><mn>25</mn></msqrt></mfrac><mo>=</mo><mo>(</mo><mn>49.648</mn><mo>,</mo><mn>54.352</mn><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "Standard error",
+              "text": "6.0/√25=1.2, so the margin is 1.96×1.2=2.352.",
+              "tone": "neutral"
+            },
+            {
+              "title": "Write the interval",
+              "text": "(49.648, 54.352), reported approximately as (49.65, 54.35).",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Three steps",
+          "takeaway": "The interval is centred at x̄ with half-width z×SE."
+        },
+        {
+          "layout": "concept",
+          "title": "Independent practice",
+          "purpose": "practice",
+          "lead": "n=100, x̄=18.4, s=5.0; find a 95% confidence interval.",
+          "formula": "<math display=\"block\"><mrow><mi>x̄</mi><mo>±</mo><msub><mi>z</mi><mrow><mn>1</mn><mo>−</mo><mfrac><mi>α</mi><mn>2</mn></mfrac></mrow></msub><mo>·</mo><mfrac><mi>s</mi><msqrt><mi>n</mi></msqrt></mfrac></mrow></math>",
+          "blocks": [
+            {
+              "title": "Given",
+              "text": "Large sample, unknown population variance; s² is unbiased, so use s to approximate σ.",
+              "tone": "neutral"
+            },
+            {
+              "title": "Task",
+              "text": "Find the standard error, margin and interval; round to two decimal places.",
+              "tone": "accent"
+            }
+          ],
+          "question_id": "ci-mean-practice-1",
+          "cue": "Find SE first",
+          "takeaway": "Work it out before the next page."
+        },
+        {
+          "layout": "derivation",
+          "title": "Practice feedback",
+          "purpose": "answer",
+          "answer_to": "ci-mean-practice-1",
+          "lead": "Large-sample approximation: use s=5.0 in place of σ.",
+          "formula": "<math display=\"block\"><mrow><mn>18.4</mn><mo>±</mo><mn>1.96</mn><mo>·</mo><mfrac><mn>5.0</mn><msqrt><mn>100</mn></msqrt></mfrac><mo>=</mo><mo>(</mo><mn>17.42</mn><mo>,</mo><mn>19.38</mn><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "Calculation",
+              "text": "SE=5.0/√100=0.5; margin=1.96×0.5=0.98.",
+              "tone": "neutral"
+            },
+            {
+              "title": "Result",
+              "text": "(17.42, 19.38). Common error: treating s as if σ were exactly known.",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Check the reasoning",
+          "takeaway": "With a large sample, replacing σ by s gives an approximate interval."
+        },
+        {
+          "layout": "summary",
+          "title": "Conditions and interpretation",
+          "purpose": "recap",
+          "lead": "The confidence level is the long-run proportion of intervals that cover the fixed parameter under repeated sampling.",
+          "blocks": [
+            {
+              "title": "Conditions",
+              "text": "Independent random sample; finite, non-zero variance. With known σ the interval can be exact or approximate.",
+              "tone": "neutral"
+            },
+            {
+              "title": "Unknown σ",
+              "text": "For large samples use s and z approximately; small samples need a t method (not developed here).",
+              "tone": "neutral"
+            },
+            {
+              "title": "Interpretation",
+              "text": "A 95% confidence interval is not 'the parameter has a 95% probability of lying here'.",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Avoid misreading",
+          "takeaway": "The interval varies by sample; coverage is a property of the method."
+        }
+      ]
+    }
+  }
+}
