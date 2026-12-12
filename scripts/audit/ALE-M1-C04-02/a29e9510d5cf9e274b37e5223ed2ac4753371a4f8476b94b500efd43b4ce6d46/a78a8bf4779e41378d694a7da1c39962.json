@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-M1-C04-02",
+  "fingerprint": "a29e9510d5cf9e274b37e5223ed2ac4753371a4f8476b94b500efd43b4ce6d46",
+  "call_id": "a78a8bf4779e41378d694a7da1c39962",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "cc05b085e25b4dc3220a0f24b6b96e51c5920b1fc382db7c16a38502edfec578",
+  "image_sha256": [],
+  "usage": {
+    "input": 51539,
+    "output": 20430,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19771,
+    "totalTokens": 71969
+  },
+  "outcome": "completed",
+  "output_sha256": "0eda6fc23f654776dd7bcc9f7aa9c1ec2a2f65cb7cb7c128a84856c5ad9fa5a2",
+  "completed_at": "2026-12-12T17:02:51.700672+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "封面中英文均写“分解重力与摩擦 / Resolve weight and friction”，但本课只分解重力；摩擦力已沿斜面，不应作为待分解矢量。改为“分解重力并判断摩擦方向” / “Resolve weight and determine the direction of friction”。"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "第3页用同一个 μ 同时表示滑动前的摩擦上限 F≤μR 和滑动时的 F=μR，而例题把 μ 明确定义为动摩擦因数。除非明确假设 μ_s=μ_k，否则应区分静/动摩擦系数或说明该简化模型；否则“滑动前 F≤μR”用动摩擦系数并不普遍成立。"
+      }
+    ],
+    "evidence": [
+      "Checked all 7 pages in both zh-CN and en; page order, data, directions, question_id q-incline-1, and answer_to q-incline-1 match between languages.",
+      "Page 2: with θ measured from the horizontal, the weight components are mg sinθ down the slope and mg cosθ normal to the slope; both languages state this correctly.",
+      "Page 4: m=2 kg, θ=30°, g=10 m s⁻², μ=1/√3 gives R=2·10·cos30°=10√3 N; friction μR=(1/√3)(10√3)=10 N; weight component mg sinθ=2·10·sin30°=10 N. Up-slope motion makes friction down, so net down-slope force=10+10=20 N.",
+      "Page 5: a=20/2=10 m s⁻² down the slope; this is consistent with deceleration of upward motion.",
+      "Pages 6–7: m=4 kg, θ=30°, g=10 m s⁻², μ=1/(2√3) gives R=4·10·cos30°=20√3 N; friction μR=(1/(2√3))(20√3)=10 N; weight component mg sinθ=4·10·sin30°=20 N; net down-slope force=20−10=10 N; a=10/4=2.5 m s⁻² down. The answer matches the practice question and direction.",
+      "Page 1 wording is a conceptual defect: friction is not resolved in this lesson, so the cover should not say ‘resolve weight and friction’.",
+      "Page 3 notation is a conceptual/assumption defect: the same μ is used for the pre-sliding bound and kinetic friction without stating μ_s=μ_k or distinguishing coefficients."
+    ]
+  }
+}
