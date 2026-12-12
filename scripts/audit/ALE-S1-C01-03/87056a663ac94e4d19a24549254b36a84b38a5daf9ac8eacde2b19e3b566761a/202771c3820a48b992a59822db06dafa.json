@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S1-C01-03",
+  "fingerprint": "87056a663ac94e4d19a24549254b36a84b38a5daf9ac8eacde2b19e3b566761a",
+  "call_id": "202771c3820a48b992a59822db06dafa",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "15123958a6327994dedafbf509b93ffb86fdf232f663c90d41e0ead19ecfa71b",
+  "image_sha256": [],
+  "usage": {
+    "input": 51418,
+    "output": 19246,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18589,
+    "totalTokens": 70664
+  },
+  "outcome": "completed",
+  "output_sha256": "a300e4b8c592ebd9f9c393576996c0e179d9d8a7d9725a8d57f7009bf721b0b9",
+  "completed_at": "2026-12-12T19:13:38.979759+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "Both languages mislabel class intervals as class widths: '组距 0–10、10–20、20–40' and 'Class widths 0–10, 10–20, 20–40'. These are classes/intervals; their widths are 10, 10, 20. Replace with '分组' / 'Class intervals' (or 'Classes') to avoid teaching a false definition of 'class width' in the very lesson on frequency density."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The practice answer interpolates the median but does not restate the necessary assumption of uniform distribution within each class. The examples state it, but the practice/answer pair should be self-contained. Add 'assuming uniform within class' to page 7 or page 6."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Frequency density' omits 'Histograms' from the Chinese '直方图：频数密度', so the English cover is less specific than the Chinese and the deck topic. Use 'Histograms: frequency density' (or equivalent) for parity."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Chinese cover lead '再连累积频数' is awkward/incorrect; '连' suggests connecting/plotting, while the English says merely 'then cumulative frequency'. Use '再算累积频数' or '再画累积频数曲线' to make the intended action clear and equivalent."
+      }
+    ],
+    "evidence": [
+      "Page 3: 1.2×10=12, 2.0×10=20, 1.5×20=30; total 12+20+30=62. Correct.",
+      "Page 4: n=62, n/2=31; cumulative frequencies at 10 and 20 are 12 and 32; median class 10–20; 10+(31−12)/20×10=19.5. Correct under uniform-within-class assumption.",
+      "Page 5: 0.9×62=55.8; cumulative at 20 is 32; 20+(55.8−32)/30×20=35.866…≈35.9. Correct under uniform-within-class assumption.",
+      "Pages 6–7: practice frequencies 10,20,10; total 40; densities 10/10=1, 20/10=2, 10/20=0.5; cumulative 10,30,40; median position 20; 10+(20−10)/20×10=15. Correct.",
+      "Both languages use the same numerical data and formulas; no answer leakage on page 6; answer appears on page 7 as required.",
+      "No figures are present, so no diagram geometry to verify; source is an editorial syllabus extension and the deck does not claim an official exam question."
+    ]
+  }
+}
