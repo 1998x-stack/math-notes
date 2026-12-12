@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-059",
+  "fingerprint": "b4a1ca231b30f309e85dc2d885f2e03f367bbe9d2d0015d8b3644d397ce13939",
+  "call_id": "aab38b91f5d44a75a2fbd300125cb940",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "9d6d17df0b02eff1de9815d44c625c2e677ce894ba4b63c34f2b0371af972898",
+  "image_sha256": [],
+  "usage": {
+    "input": 51098,
+    "output": 11564,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11013,
+    "totalTokens": 62662
+  },
+  "outcome": "completed",
+  "output_sha256": "d0b83d3c63003198bf73e602584d53238db9407279fad36835b8132a32b86fae",
+  "completed_at": "2026-12-12T21:36:52.400739+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The Chinese title uses “假设检验”, which in high-school mathematics denotes statistical hypothesis testing, but the deck teaches model-assumption auditing and sensitivity analysis. The English title “Assumptions and sensitivity in models” is not a mathematical equivalent of “假设检验”. Rename the Chinese title to “模型假设审查与敏感性分析” or add actual hypothesis-testing content (null/alternative hypotheses, test statistic, significance level)."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example uses C=300+12n without stating the model assumptions and domain: n should be a nonnegative integer, fixed cost and per-person material cost are treated as constant, no bulk discount is assumed, and 300/12 should be identified as illustrative values. The English lead also drops the yuan unit present in Chinese. Add these assumptions, domain, units and source note to match page 2’s own checklist."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The practice shows C=200+10n while asking for a change of material cost to 12, making the parameterization ambiguous (baseline vs changed model). The English text again omits yuan. State the n domain and units, and display C=200+pn with p0=10 and p1=12, or clearly label baseline and new formulas."
+      }
+    ],
+    "evidence": [
+      "zh-CN p3: 300+12×25=600.",
+      "zh-CN p4: 300+15×25=675; (675−600)/600=75/600=0.125=12.5%; parameter change (15−12)/12=3/12=25%.",
+      "zh-CN p6–p7: 200+10×20=400; 200+12×20=440; (440−400)/400=40/400=0.1=10%; parameter change (12−10)/10=2/10=20%.",
+      "English p3–p7 repeats the same numerical sequence and immediate practice/answer pairing; no numerical discrepancy found.",
+      "No figures are used, so figure geometry and label checks are N/A; the source is labeled as a general curriculum reference, not a verbatim excerpt.",
+      "The deck contains no null/alternative hypotheses, test statistic, p-value or significance level, so the Chinese term “假设检验” is unsupported by the taught content."
+    ]
+  }
+}
