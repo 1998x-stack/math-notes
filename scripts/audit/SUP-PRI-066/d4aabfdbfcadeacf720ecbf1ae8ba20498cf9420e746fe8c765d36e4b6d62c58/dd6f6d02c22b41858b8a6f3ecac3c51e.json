@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-066",
+  "fingerprint": "d4aabfdbfcadeacf720ecbf1ae8ba20498cf9420e746fe8c765d36e4b6d62c58",
+  "call_id": "dd6f6d02c22b41858b8a6f3ecac3c51e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "1ad06ef5d0f301937605f687f287c061e0b539dda223de1ceceb8ab3be021f55",
+  "image_sha256": [],
+  "usage": {
+    "input": 50862,
+    "output": 15139,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14534,
+    "totalTokens": 66001
+  },
+  "outcome": "completed",
+  "output_sha256": "b0f0edab0cdf50ed2c0855483afc3c92017f5924ae1099b6e2c4bb3e2ffc80e8",
+  "completed_at": "2026-12-12T23:15:03.001628+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P0",
+        "message": "The zh/en cover lead overgeneralizes: '无盖少的是顶面，不是底面' / 'lacks its lid, not its base.' For the cylinder taught on page 4, both circular ends are bases; an open cylinder lacks its top base and keeps only one base. This contradicts page 4. Revise the cover to distinguish the open cuboid (top face missing, base retained) from the open cylinder (one circular base retained, the top base missing)."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The zh-CN takeaway '不再加底' omits '另一个' and is weaker than the English 'Do not add another base.' It can be read as saying no base should be added at all, even though the formula already includes one base. Change to '不再加另一个底' to match the English and the one-base formula."
+      }
+    ],
+    "evidence": [
+      "Page 2: open cuboid area S=lw+2lh+2wh matches 1 base plus two pairs of side faces; no missing top face is counted.",
+      "Page 3: l=4, w=3, h=2 gives base 4×3=12; sides 2×4×2=16 and 2×3×2=12; total 12+16+12=40 dm².",
+      "Page 4: open-cylinder formula πr²+2πrh correctly keeps one circular base and the curved surface; but the page-1 statement 'not its base' conflicts with the fact that the missing top circular face is also a base.",
+      "Pages 5-6: practice l=5, w=4, h=3 has base 5×4=20 and sides 2×5×3=30 plus 2×4×3=24; total 20+30+24=74 dm². The answer page follows the practice page, and the practice page does not leak the numeric answer.",
+      "Translation checks: pages 2, 3, 5 and 6 are mathematically aligned across zh-CN and en; page 4 zh '不再加底' is less precise than en 'Do not add another base.'",
+      "Source scope: the deck does not claim official exam provenance, and the ideal-material caveat is stated on pages 4 and 6; no other arithmetic, unit, or answer-adjacency defect found."
+    ]
+  }
+}
