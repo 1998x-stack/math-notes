@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S1-C04-03",
+  "fingerprint": "cac36d65d0b5b1f2148bdaed519475e916c73f633ce22f481878adff40b69b2a",
+  "call_id": "7fd925212df24f5da47398cfdf7f8d04",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "01be39c81f365d4b4a0060a2a5e0b3a67bc11c6ce90cc015e769039f8aa3664a",
+  "image_sha256": [],
+  "repair_round": 5,
+  "usage": {
+    "input": 56145,
+    "output": 4585,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 2222,
+    "totalTokens": 60730
+  },
+  "outcome": "completed",
+  "output_sha256": "e7b2ae3b2332b447b6c4fa05c9338a4d2c83479efd071e176b54691329ce854d",
+  "completed_at": "2026-12-12T19:27:34.116914+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "二项分布",
+      "series": "A-Level S1 · 离散随机变量",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "能判断二项分布条件，并计算概率、期望与方差。",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "二项分布：先判条件",
+          "purpose": "hook",
+          "eyebrow": "A-Level S1 · 概率",
+          "lead": "从四个条件到概率、均值、方差。",
+          "cue": "先看条件",
+          "takeaway": "固定 n 次、两类结果、独立、同一成功概率 p：才写 X~B(n,p)。"
+        },
+        {
+          "layout": "concept",
+          "title": "四条识别条件",
+          "purpose": "explain",
+          "lead": "先确认模型，再计算。",
+          "formula": "<math><mi>X</mi><mo>∼</mo><mi>B</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>p</mi><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "固定 n 次，只有两类结果",
+              "text": "n 次在开始前固定；每次只记录成功或失败。"
+            },
+            {
+              "title": "独立，且成功概率同为 p",
+              "text": "各次互不影响，成功概率都为 p；X 为成功次数。"
+            }
+          ],
+          "cue": "模型检查",
+          "takeaway": "四条都满足，才可直接套二项公式。"
+        },
+        {
+          "layout": "visual",
+          "title": "例：答对2题",
+          "purpose": "example",
+          "lead": "X~B(4,0.5)，求恰好答对2题的概率。",
+          "figure_spec": {
+            "kind": "binomial-distribution",
+            "n": 4,
+            "p": 0.5
+          },
+          "caption": "X~B(4,0.5) 的概率分布；X=2 对应 0.375。",
+          "cue": "看图定位",
+          "takeaway": "先确认 X~B(4,0.5)，再在图上看 X=2 的概率。"
+        },
+        {
+          "layout": "derivation",
+          "title": "代入公式",
+          "purpose": "example",
+          "lead": "P(X=2) 的计算。",
+          "formula": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>0.375</mn></math>",
+          "blocks": [
+            {
+              "title": "计算",
+              "text": "C(4,2)=6；6×0.5^4=0.375。"
+            }
+          ],
+          "cue": "先写分布",
+          "takeaway": "P(X=2)=0.375；先确认 X~B(4,0.5)，再代入。"
+        },
+        {
+          "layout": "concept",
+          "title": "期望与方差",
+          "purpose": "explain",
+          "lead": "二项分布的期望和方差只由 n、p 决定。",
+          "formula": "<math><mtext>Var</mtext><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mi>n</mi><mi>p</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "期望",
+              "math": "<math><mtext>E</mtext><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mi>n</mi><mi>p</mi></math>"
+            },
+            {
+              "title": "用途",
+              "text": "先求 E(X) 定位平均成功次数，再用 Var(X) 看波动。"
+            }
+          ],
+          "cue": "记结构",
+          "takeaway": "E(X)=np，Var(X)=np(1−p)。"
+        },
+        {
+          "layout": "concept",
+          "title": "练习：命中4次",
+          "purpose": "practice",
+          "lead": "独立射击 5 次，每次命中概率 0.8。",
+          "blocks": [
+            {
+              "title": "求",
+              "text": "设 X 为命中次数。求 P(X=4)、E(X) 与 Var(X)。"
+            }
+          ],
+          "cue": "独立试做",
+          "takeaway": "先检查固定次数、独立性与同概率。",
+          "question_id": "prac-hit-4"
+        },
+        {
+          "layout": "derivation",
+          "title": "答案与理由",
+          "purpose": "answer",
+          "blocks": [
+            {
+              "title": "模型",
+              "text": "X~B(5,0.8)；C(5,4)=5。"
+            },
+            {
+              "title": "概率",
+              "text": "5×0.8^4×0.2=0.4096。"
+            },
+            {
+              "title": "期望与方差",
+              "text": "E(X)=5×0.8=4；Var(X)=5×0.8×0.2=0.8。"
+            }
+          ],
+          "cue": "对照步骤",
+          "takeaway": "P(X=4)=0.4096，E(X)=4，Var(X)=0.8。",
+          "answer_to": "prac-hit-4"
+        },
+        {
+          "layout": "summary",
+          "title": "一页检查",
+          "purpose": "recap",
+          "lead": "看到题先核对四条件，再计算。",
+          "blocks": [
+            {
+              "title": "四条条件",
+              "text": "固定 n 次、只有两类结果、各次独立、成功概率同为 p。"
+            },
+            {
+              "title": "写二项公式",
+              "text": "P(X=r)=C(n,r)p^r(1−p)^(n−r)。"
+            },
+            {
+              "title": "期望与方差",
+              "text": "E(X)=np；Var(X)=np(1−p)。"
+            }
+          ],
+          "cue": "带走这张",
+          "takeaway": "四条件先核对，再代公式；均值与方差都由 n,p 决定。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Binomial distribution",
+      "series": "A-Level S1 · Discrete random variables",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "Identify binomial conditions, and calculate probabilities, mean and variance.",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Binomial: check first",
+          "purpose": "hook",
+          "eyebrow": "A-Level S1 · Probability",
+          "lead": "From the four conditions to probability, mean and variance.",
+          "cue": "Check conditions",
+          "takeaway": "Fixed n trials, two outcomes, independence and the same success probability p: then write X~B(n,p)."
+        },
+        {
+          "layout": "concept",
+          "title": "Four conditions",
+          "purpose": "explain",
+          "lead": "Confirm the model before calculating.",
+          "formula": "<math><mi>X</mi><mo>∼</mo><mi>B</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>p</mi><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "Fixed n trials, exactly two outcomes",
+              "text": "The number of trials n is fixed in advance; each trial is recorded as success or failure."
+            },
+            {
+              "title": "Independent, with the same probability p",
+              "text": "Trials do not affect one another, and each has success probability p; X counts successes."
+            }
+          ],
+          "cue": "Model check",
+          "takeaway": "Use the binomial formula directly only when all four conditions hold."
+        },
+        {
+          "layout": "visual",
+          "title": "Example: exactly 2 correct",
+          "purpose": "example",
+          "lead": "X~B(4,0.5); find the probability of exactly 2 successes.",
+          "figure_spec": {
+            "kind": "binomial-distribution",
+            "n": 4,
+            "p": 0.5
+          },
+          "caption": "X~B(4,0.5); X=2 is 0.375.",
+          "cue": "Read chart",
+          "takeaway": "Confirm X~B(4,0.5), then read P(X=2)."
+        },
+        {
+          "layout": "derivation",
+          "title": "Substitute into formula",
+          "purpose": "example",
+          "lead": "Calculating P(X=2).",
+          "formula": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>0.375</mn></math>",
+          "blocks": [
+            {
+              "title": "Calculate",
+              "text": "C(4,2)=6; 6×0.5^4=0.375."
+            }
+          ],
+          "cue": "Write the model",
+          "takeaway": "P(X=2)=0.375; first confirm X~B(4,0.5), then substitute."
+        },
+        {
+          "layout": "concept",
+          "title": "Mean and variance",
+          "purpose": "explain",
+          "lead": "The mean and variance depend only on n and p.",
+          "formula": "<math><mtext>Var</mtext><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mi>n</mi><mi>p</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "Mean",
+              "math": "<math><mtext>E</mtext><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mi>n</mi><mi>p</mi></math>"
+            },
+            {
+              "title": "Use",
+              "text": "Use E(X) for the average number of successes, then Var(X) for spread."
+            }
+          ],
+          "cue": "Remember structure",
+          "takeaway": "E(X)=np, Var(X)=np(1−p)."
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: 4 hits",
+          "purpose": "practice",
+          "lead": "5 independent shots; each hits with probability 0.8.",
+          "blocks": [
+            {
+              "title": "Find",
+              "text": "Let X be the number of hits. Find P(X=4), E(X) and Var(X)."
+            }
+          ],
+          "cue": "Try independently",
+          "takeaway": "First check fixed trials, independence and the same probability.",
+          "question_id": "prac-hit-4"
+        },
+        {
+          "layout": "derivation",
+          "title": "Answer and reason",
+          "purpose": "answer",
+          "blocks": [
+            {
+              "title": "Model",
+              "text": "X~B(5,0.8); C(5,4)=5."
+            },
+            {
+              "title": "Probability",
+              "text": "5×0.8^4×0.2=0.4096."
+            },
+            {
+              "title": "Mean and variance",
+              "text": "E(X)=5×0.8=4; Var(X)=5×0.8×0.2=0.8."
+            }
+          ],
+          "cue": "Compare steps",
+          "takeaway": "P(X=4)=0.4096, E(X)=4, Var(X)=0.8.",
+          "answer_to": "prac-hit-4"
+        },
+        {
+          "layout": "summary",
+          "title": "One-page check",
+          "purpose": "recap",
+          "lead": "When you see a problem, check all four conditions first.",
+          "blocks": [
+            {
+              "title": "Four conditions",
+              "text": "Fixed n trials, exactly two outcomes, independent trials, and the same success probability p."
+            },
+            {
+              "title": "Write the formula",
+              "text": "P(X=r)=C(n,r)p^r(1−p)^(n−r)."
+            },
+            {
+              "title": "Mean and variance",
+              "text": "E(X)=np; Var(X)=np(1−p)."
+            }
+          ],
+          "cue": "Take this away",
+          "takeaway": "Check all four conditions before substituting; mean and variance depend only on n and p."
+        }
+      ]
+    }
+  }
+}
