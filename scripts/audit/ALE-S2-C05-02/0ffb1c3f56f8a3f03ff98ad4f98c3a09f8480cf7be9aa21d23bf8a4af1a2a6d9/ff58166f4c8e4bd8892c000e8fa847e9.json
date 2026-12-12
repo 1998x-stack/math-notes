@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S2-C05-02",
+  "fingerprint": "0ffb1c3f56f8a3f03ff98ad4f98c3a09f8480cf7be9aa21d23bf8a4af1a2a6d9",
+  "call_id": "ff58166f4c8e4bd8892c000e8fa847e9",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "778b1802d2be849a36776c9a19ed307830ddab9038d23030917efd5c8028d8f1",
+  "image_sha256": [],
+  "repair_round": 1,
+  "usage": {
+    "input": 53853,
+    "output": 9556,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 7196,
+    "totalTokens": 63409
+  },
+  "outcome": "completed",
+  "output_sha256": "072ee7e8f40d31ea040f6e02ff21a76fbe54a6a40e8be82835942e1b1325b0dc",
+  "completed_at": "2026-12-12T19:51:34.679694+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "二项与泊松检验",
+      "series": "A-Level S2 · 假设检验",
+      "theme": "textbook",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "mode": "student-feed",
+      "goal": "给定离散观测，能写出 H0/H1、计算右尾 p 值并作 5% 决策。",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "二项与泊松检验",
+          "eyebrow": "A-Level S2 · 检验",
+          "lead": "用精确尾概率做单侧检验。",
+          "purpose": "hook",
+          "blocks": [
+            {
+              "title": "先看 p 值",
+              "text": "临界域与 p 值同判。",
+              "tone": "accent"
+            }
+          ],
+          "cue": "先定 H0/H1",
+          "takeaway": "先写 H0、H1 与 α，再算尾概率。"
+        },
+        {
+          "layout": "concept",
+          "title": "单侧检验的逻辑",
+          "lead": "H1 的方向决定取哪一尾。",
+          "formula": "<math display=\"block\"><mi>p</mi><mo>=</mo><mi>P</mi><mo>(</mo><mi>T</mi><mo>≥</mo><msub><mi>t</mi><mtext>obs</mtext></msub><mo>∣</mo><msub><mi>H</mi><mn>0</mn></msub><mo>)</mo></math>",
+          "purpose": "explain",
+          "blocks": [
+            {
+              "title": "尾概率",
+              "text": "右尾 p = P(T ≥ 观测值 | H0)。"
+            },
+            {
+              "title": "决策",
+              "text": "若 p < α 则拒绝 H0，否则不拒绝 H0。"
+            },
+            {
+              "title": "精确优先",
+              "text": "二项或泊松尾概率可直接计算；近似需说明理由。"
+            }
+          ],
+          "cue": "先看尾侧",
+          "takeaway": "单侧检验只取 H1 指向的一尾。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例：二项右尾检验",
+          "lead": "X~Bin(10,0.2)，观测 5 个次品，α=0.05。",
+          "formula": "<math display=\"block\"><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>p</mi><mo>=</mo><mn>0.2</mn><mo>;</mo><msub><mi>H</mi><mn>1</mn></msub><mo>:</mo><mi>p</mi><mo>&gt;</mo><mn>0.2</mn></math>",
+          "purpose": "example",
+          "blocks": [
+            {
+              "title": "候选边界",
+              "text": "P(X ≥ 5) ≈ 0.0328 ≤ 0.05，P(X ≥ 4) ≈ 0.1209 > 0.05。"
+            },
+            {
+              "title": "临界域",
+              "text": "5% 下临界域为 X ≥ 5；观测 5 落入临界域，拒绝 H0。"
+            }
+          ],
+          "cue": "比较 α",
+          "takeaway": "尾概率不超过 α 的最小右尾给出临界域。"
+        },
+        {
+          "layout": "concept",
+          "title": "练习：泊松右尾",
+          "lead": "X~Poisson(4)，观测 8 次，H1: λ>4，α=0.05。",
+          "formula": "<math display=\"block\"><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>λ</mi><mo>=</mo><mn>4</mn><mo>;</mo><msub><mi>H</mi><mn>1</mn></msub><mo>:</mo><mi>λ</mi><mo>&gt;</mo><mn>4</mn></math>",
+          "purpose": "practice",
+          "blocks": [
+            {
+              "title": "任务",
+              "text": "计算右尾 p 值，并判断是否拒绝 H0。"
+            }
+          ],
+          "cue": "独立试做",
+          "takeaway": "先算 P(X ≥ 8)，再与 0.05 比较。",
+          "question_id": "poisson-tail-1"
+        },
+        {
+          "layout": "comparison",
+          "title": "练习反馈",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>≥</mo><mn>8</mn><mo>)</mo><mo>≈</mo><mn>0.0511</mn></math>",
+          "purpose": "answer",
+          "blocks": [
+            {
+              "title": "尾概率",
+              "text": "P(X ≥ 8) ≈ 0.0511 > 0.05。"
+            },
+            {
+              "title": "临界域",
+              "text": "P(X ≥ 9) ≈ 0.0214 ≤ 0.05，故 5% 临界域为 X ≥ 9。"
+            },
+            {
+              "title": "决策",
+              "text": "观测 8 不在临界域，不拒绝 H0；5% 下证据不足。"
+            }
+          ],
+          "cue": "核对理由",
+          "takeaway": "p 值略大于 α 时不能拒绝 H0。",
+          "answer_to": "poisson-tail-1"
+        },
+        {
+          "layout": "summary",
+          "title": "一页速查",
+          "lead": "先定尾侧，再算尾概率。",
+          "purpose": "recap",
+          "blocks": [
+            {
+              "title": "步骤",
+              "text": "写 H0/H1 → 选分布 → 算尾概率 → 比较 α。"
+            },
+            {
+              "title": "判断",
+              "text": "若 p ≤ α 拒绝 H0；若 p > α 不拒绝 H0。"
+            },
+            {
+              "title": "提醒",
+              "text": "临界域与 p 值给同一结论；近似要说明条件。"
+            }
+          ],
+          "cue": "带走这张卡",
+          "takeaway": "离散检验的核心是精确尾概率与 α 的比较。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Binomial/Poisson tests",
+      "series": "A-Level S2 · Hypothesis tests",
+      "theme": "textbook",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "en",
+      "content_type": "notes",
+      "mode": "student-feed",
+      "goal": "Given a discrete observation, write H0/H1, compute a right-tail p-value and decide at 5%.",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Binomial/\nPoisson test",
+          "eyebrow": "A-Level S2 · Tests",
+          "lead": "Exact tails for one-tailed tests.",
+          "purpose": "hook",
+          "blocks": [
+            {
+              "title": "Start with p",
+              "text": "Critical region and p-value agree.",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Set H0/H1",
+          "takeaway": "State H0, H1 and α before the tail."
+        },
+        {
+          "layout": "concept",
+          "title": "One-tailed logic",
+          "lead": "The direction of H1 fixes the tail.",
+          "formula": "<math display=\"block\"><mi>p</mi><mo>=</mo><mi>P</mi><mo>(</mo><mi>T</mi><mo>≥</mo><msub><mi>t</mi><mtext>obs</mtext></msub><mo>∣</mo><msub><mi>H</mi><mn>0</mn></msub><mo>)</mo></math>",
+          "purpose": "explain",
+          "blocks": [
+            {
+              "title": "Tail probability",
+              "text": "Right-tail p = P(T ≥ observed | H0)."
+            },
+            {
+              "title": "Decision",
+              "text": "If p < α, reject H0; otherwise do not reject H0."
+            },
+            {
+              "title": "Exact first",
+              "text": "Binomial or Poisson tails can be computed directly; justify any approximation."
+            }
+          ],
+          "cue": "Choose the tail",
+          "takeaway": "A one-tailed test uses only the tail indicated by H1."
+        },
+        {
+          "layout": "derivation",
+          "title": "Worked: binomial tail",
+          "lead": "X~Bin(10,0.2), observe 5 defectives, α=0.05.",
+          "formula": "<math display=\"block\"><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>p</mi><mo>=</mo><mn>0.2</mn><mo>;</mo><msub><mi>H</mi><mn>1</mn></msub><mo>:</mo><mi>p</mi><mo>&gt;</mo><mn>0.2</mn></math>",
+          "purpose": "example",
+          "blocks": [
+            {
+              "title": "Candidate boundary",
+              "text": "P(X ≥ 5) ≈ 0.0328 ≤ 0.05, P(X ≥ 4) ≈ 0.1209 > 0.05."
+            },
+            {
+              "title": "Critical region",
+              "text": "At 5%, the critical region is X ≥ 5; observed 5 rejects H0."
+            }
+          ],
+          "cue": "Compare with α",
+          "takeaway": "The smallest right tail with probability at most α gives the critical region."
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: Poisson tail",
+          "lead": "X~Poisson(4), observe 8 calls, H1: λ>4, α=0.05.",
+          "formula": "<math display=\"block\"><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>λ</mi><mo>=</mo><mn>4</mn><mo>;</mo><msub><mi>H</mi><mn>1</mn></msub><mo>:</mo><mi>λ</mi><mo>&gt;</mo><mn>4</mn></math>",
+          "purpose": "practice",
+          "blocks": [
+            {
+              "title": "Task",
+              "text": "Compute the right-tail p-value and decide whether to reject H0."
+            }
+          ],
+          "cue": "Try independently",
+          "takeaway": "Compute P(X ≥ 8), then compare it with 0.05.",
+          "question_id": "poisson-tail-1"
+        },
+        {
+          "layout": "comparison",
+          "title": "Practice feedback",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>≥</mo><mn>8</mn><mo>)</mo><mo>≈</mo><mn>0.0511</mn></math>",
+          "purpose": "answer",
+          "blocks": [
+            {
+              "title": "Tail probability",
+              "text": "P(X ≥ 8) ≈ 0.0511 > 0.05."
+            },
+            {
+              "title": "Critical region",
+              "text": "P(X ≥ 9) ≈ 0.0214 ≤ 0.05, so the 5% critical region is X ≥ 9."
+            },
+            {
+              "title": "Decision",
+              "text": "Observed 8 is outside the critical region; do not reject H0 at 5%."
+            }
+          ],
+          "cue": "Check the reason",
+          "takeaway": "If the p-value is just above α, do not reject H0.",
+          "answer_to": "poisson-tail-1"
+        },
+        {
+          "layout": "summary",
+          "title": "Quick recap",
+          "lead": "Fix the tail, then compute its probability.",
+          "purpose": "recap",
+          "blocks": [
+            {
+              "title": "Steps",
+              "text": "Write H0/H1 → choose distribution → compute tail → compare with α."
+            },
+            {
+              "title": "Decision",
+              "text": "If p ≤ α, reject H0; if p > α, do not reject H0."
+            },
+            {
+              "title": "Reminder",
+              "text": "Critical region and p-value agree; state conditions for any approximation."
+            }
+          ],
+          "cue": "Take this card",
+          "takeaway": "Discrete tests compare an exact tail probability with α."
+        }
+      ]
+    }
+  }
+}
