@@ -1,0 +1,439 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-030",
+  "fingerprint": "4b36b43b6b81e0467d579c1d9ceeb3b52ea3abc4153e7fe255e9d12aad96ff4b",
+  "call_id": "8d5747c19b66478ebd7f77fe09918811",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "78956b02d9fde2589c7c5f103e427e2d32b589c86ff7dd4c720ca4951427b3ad",
+  "image_sha256": [],
+  "repair_round": 0,
+  "usage": {
+    "input": 49492,
+    "output": 26757,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 24671,
+    "totalTokens": 76249
+  },
+  "outcome": "completed",
+  "output_sha256": "3a7c9ceb7692d259e497c0fc468a83ebc2112fc7d29534645fd659c93c5d0d11",
+  "completed_at": "2026-12-12T20:48:31.488175+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "相关系数与相关性",
+      "series": "高中数学 · 统计推断补充",
+      "theme": "morandi",
+      "mode": "student-feed",
+      "goal": "给定散点图或 r，能判断线性相关的方向与强弱，并说明相关不等于因果。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "title": "相关系数\n先看方向",
+          "layout": "cover",
+          "eyebrow": "高中统计",
+          "lead": "看方向、强弱与因果。",
+          "purpose": "hook",
+          "cue": "先看方向",
+          "takeaway": "r 表示线性方向与强弱。",
+          "blocks": [
+            {
+              "title": "目标",
+              "text": "先看符号，再看强弱。"
+            }
+          ]
+        },
+        {
+          "title": "先看符号，再看绝对值",
+          "layout": "concept",
+          "lead": "设两变量的样本标准差均非零。",
+          "formula": "<math display=\"block\"><mo>−</mo><mn>1</mn><mo>≤</mo><mi>r</mi><mo>≤</mo><mn>1</mn></math>",
+          "purpose": "explain",
+          "cue": "先看方向",
+          "takeaway": "r 只描述线性相关。",
+          "blocks": [
+            {
+              "title": "方向",
+              "text": "r 为正：同向；r 为负：反向。"
+            },
+            {
+              "title": "强弱",
+              "text": "|r| 越接近1，线性关系越强；越接近0越弱。"
+            }
+          ]
+        },
+        {
+          "title": "例题：强正相关",
+          "layout": "visual",
+          "lead": "样本点：(1,1),(2,4),(3,5),(4,6),(5,9)。",
+          "formula": "<math display=\"block\"><mi>r</mi><mo>=</mo><mfrac><mn>18</mn><msqrt><mn>340</mn></msqrt></mfrac><mo>≈</mo><mn>0.976</mn></math>",
+          "figure_scene": {
+            "bounds": [
+              0,
+              6,
+              0,
+              10
+            ],
+            "axes": true,
+            "objects": [
+              {
+                "kind": "scatter",
+                "id": "S",
+                "points": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    3,
+                    5
+                  ],
+                  [
+                    4,
+                    6
+                  ],
+                  [
+                    5,
+                    9
+                  ]
+                ]
+              }
+            ]
+          },
+          "caption": "散点整体上升；r≈0.976。",
+          "purpose": "example",
+          "cue": "看图再算",
+          "takeaway": "先看整体趋势，再用 r 定量。",
+          "blocks": [
+            {
+              "title": "解读",
+              "text": "r 为正且接近1，说明强正线性相关。"
+            }
+          ]
+        },
+        {
+          "title": "r=0 也可能有关系",
+          "layout": "comparison",
+          "lead": "对称样本点落在抛物线上。",
+          "formula": "<math display=\"block\"><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></math>",
+          "figure_scene": {
+            "bounds": [
+              -2.5,
+              2.5,
+              -0.5,
+              4.5
+            ],
+            "axes": true,
+            "objects": [
+              {
+                "kind": "function",
+                "id": "F",
+                "family": "quadratic",
+                "a": 1,
+                "b": 0,
+                "c": 0,
+                "domain": [
+                  -2.2,
+                  2.2
+                ]
+              },
+              {
+                "kind": "scatter",
+                "id": "S",
+                "points": [
+                  [
+                    -2,
+                    4
+                  ],
+                  [
+                    -1,
+                    1
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    4
+                  ]
+                ]
+              }
+            ]
+          },
+          "caption": "对称样本点；r=0。",
+          "purpose": "explain",
+          "cue": "看反例",
+          "takeaway": "r=0 只说明没有线性相关。",
+          "blocks": [
+            {
+              "title": "反例",
+              "text": "样本点关于 y 轴对称，算得 r=0。"
+            },
+            {
+              "title": "结论",
+              "text": "但 y 与 x 有确定的非线性关系，所以 r=0 不代表无关。"
+            }
+          ]
+        },
+        {
+          "title": "相关不等于因果",
+          "layout": "concept",
+          "lead": "r 大只说明线性同变，不能证明一个变量导致另一个。",
+          "purpose": "explain",
+          "cue": "别急着下结论",
+          "takeaway": "因果要靠实验设计或更强证据。",
+          "blocks": [
+            {
+              "title": "可能原因",
+              "text": "共同原因、反向影响或选择偏差。"
+            }
+          ]
+        },
+        {
+          "title": "练习：解读 r",
+          "layout": "concept",
+          "lead": "某组数据算得 r=−0.92。请判断线性相关的方向与强弱，并说明能否直接推出因果。",
+          "purpose": "practice",
+          "cue": "先答再看",
+          "takeaway": "写出符号、强弱和限制。",
+          "question_id": "q1"
+        },
+        {
+          "title": "答案：负向强线性",
+          "layout": "summary",
+          "lead": "r=−0.92：负号反向，0.92 接近1表示强线性；不能直接推出因果。",
+          "purpose": "answer",
+          "cue": "核对理由",
+          "takeaway": "先读符号，再读绝对值；因果另证。",
+          "answer_to": "q1",
+          "blocks": [
+            {
+              "title": "核对",
+              "text": "若散点整体下降且贴近直线，与 r<0、|r|大一致。"
+            }
+          ]
+        }
+      ]
+    },
+    "en": {
+      "title": "Correlation coefficient",
+      "series": "High school mathematics · Statistical inference supplement",
+      "theme": "morandi",
+      "mode": "student-feed",
+      "goal": "Given a scatterplot or r, judge linear direction and strength, and explain that correlation is not causation.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "title": "Correlation\nSign first",
+          "layout": "cover",
+          "eyebrow": "High school statistics",
+          "lead": "Direction, strength, causation.",
+          "purpose": "hook",
+          "cue": "Sign first",
+          "takeaway": "r shows linear direction and strength.",
+          "blocks": [
+            {
+              "title": "Goal",
+              "text": "Sign, then strength."
+            }
+          ]
+        },
+        {
+          "title": "Sign first, then magnitude",
+          "layout": "concept",
+          "lead": "Assume both variables have nonzero sample standard deviations.",
+          "formula": "<math display=\"block\"><mo>−</mo><mn>1</mn><mo>≤</mo><mi>r</mi><mo>≤</mo><mn>1</mn></math>",
+          "purpose": "explain",
+          "cue": "Read the sign",
+          "takeaway": "r only describes linear correlation.",
+          "blocks": [
+            {
+              "title": "Direction",
+              "text": "r positive: same direction; r negative: opposite direction."
+            },
+            {
+              "title": "Strength",
+              "text": "The closer |r| is to 1, the stronger the linear relation; the closer to 0, the weaker."
+            }
+          ]
+        },
+        {
+          "title": "Example: strong positive",
+          "layout": "visual",
+          "lead": "Sample points: (1,1), (2,4), (3,5), (4,6), (5,9).",
+          "formula": "<math display=\"block\"><mi>r</mi><mo>=</mo><mfrac><mn>18</mn><msqrt><mn>340</mn></msqrt></mfrac><mo>≈</mo><mn>0.976</mn></math>",
+          "figure_scene": {
+            "bounds": [
+              0,
+              6,
+              0,
+              10
+            ],
+            "axes": true,
+            "objects": [
+              {
+                "kind": "scatter",
+                "id": "S",
+                "points": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    3,
+                    5
+                  ],
+                  [
+                    4,
+                    6
+                  ],
+                  [
+                    5,
+                    9
+                  ]
+                ]
+              }
+            ]
+          },
+          "caption": "Points rise overall; r≈0.976.",
+          "purpose": "example",
+          "cue": "Read then compute",
+          "takeaway": "Read the overall trend, then quantify with r.",
+          "blocks": [
+            {
+              "title": "Interpretation",
+              "text": "r is positive and close to 1, so the linear association is strong and positive."
+            }
+          ]
+        },
+        {
+          "title": "r=0 can still mean a relation",
+          "layout": "comparison",
+          "lead": "Symmetric sample points lie on a parabola.",
+          "formula": "<math display=\"block\"><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></math>",
+          "figure_scene": {
+            "bounds": [
+              -2.5,
+              2.5,
+              -0.5,
+              4.5
+            ],
+            "axes": true,
+            "objects": [
+              {
+                "kind": "function",
+                "id": "F",
+                "family": "quadratic",
+                "a": 1,
+                "b": 0,
+                "c": 0,
+                "domain": [
+                  -2.2,
+                  2.2
+                ]
+              },
+              {
+                "kind": "scatter",
+                "id": "S",
+                "points": [
+                  [
+                    -2,
+                    4
+                  ],
+                  [
+                    -1,
+                    1
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    4
+                  ]
+                ]
+              }
+            ]
+          },
+          "caption": "Symmetric sample points; r=0.",
+          "purpose": "explain",
+          "cue": "See counterexample",
+          "takeaway": "r=0 only means no linear correlation.",
+          "blocks": [
+            {
+              "title": "Counterexample",
+              "text": "The points are symmetric about the y-axis, giving r=0."
+            },
+            {
+              "title": "Conclusion",
+              "text": "But y and x have a nonlinear relation, so r=0 does not mean no relation."
+            }
+          ]
+        },
+        {
+          "title": "Correlation is not causation",
+          "layout": "concept",
+          "lead": "A large r only shows linear co-movement; it does not prove one variable causes the other.",
+          "purpose": "explain",
+          "cue": "Do not jump to cause",
+          "takeaway": "Causal claims need experimental design or stronger evidence.",
+          "blocks": [
+            {
+              "title": "Possible reasons",
+              "text": "Common cause, reverse influence, or selection bias."
+            }
+          ]
+        },
+        {
+          "title": "Practice: interpret r",
+          "layout": "concept",
+          "lead": "A data set gives r=−0.92. State the direction and strength of the linear association, and whether causation follows directly.",
+          "purpose": "practice",
+          "cue": "Answer first",
+          "takeaway": "Give the sign, strength, and limitation.",
+          "question_id": "q1"
+        },
+        {
+          "title": "Answer: strong negative linear",
+          "layout": "summary",
+          "lead": "r=−0.92: negative sign, opposite direction; 0.92 close to 1 means strong linear; causation does not follow.",
+          "purpose": "answer",
+          "cue": "Check the reason",
+          "takeaway": "Read the sign, then the absolute value; causation needs separate evidence.",
+          "answer_to": "q1",
+          "blocks": [
+            {
+              "title": "Check",
+              "text": "If the points fall overall and hug a line, this matches r<0 and large |r|."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
