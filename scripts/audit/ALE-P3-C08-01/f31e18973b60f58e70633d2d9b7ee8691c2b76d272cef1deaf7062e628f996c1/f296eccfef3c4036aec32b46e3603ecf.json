@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P3-C08-01",
+  "fingerprint": "f31e18973b60f58e70633d2d9b7ee8691c2b76d272cef1deaf7062e628f996c1",
+  "call_id": "f296eccfef3c4036aec32b46e3603ecf",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "df1745da695047b4b15dbc5edfcda46f3a42b97c03df09b1e17883b9aeb57135",
+  "image_sha256": [],
+  "usage": {
+    "input": 51900,
+    "output": 20477,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19989,
+    "totalTokens": 72377
+  },
+  "outcome": "completed",
+  "output_sha256": "04b9cdb0e7a440db809962747ad49ae8a69e31b181d078719a852f5554808850",
+  "completed_at": "2026-12-12T18:47:06.364883+00:00",
+  "result": {
+    "verdict": "pass",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [],
+    "evidence": [
+      "Deck-level: both languages use the same 7-card student-feed sequence (cover, method, worked example, practice, answer, summary), match the A-Level P3 separable-equations scope, and make no board-provenance or outcome claims.",
+      "Page 1: cover states separation → integration → constant-solution check; it is consistent with the rest of the deck and does not overpromise.",
+      "Page 2: the separated form (1/g(y))dy=f(x)dx is valid where g(y)≠0; the card explicitly states this condition and warns that division can lose a constant solution y=c, with g(c)=0 checked later.",
+      "Pages 3-4: independently solving dy/dx=xy, y(0)=2 gives ln|y|=x^2/2+C, C=ln2, y=2e^{x^2/2}; differentiating gives y'=x y and y(0)=2, while y=0 is correctly identified as an excluded constant solution.",
+      "Pages 5-6: independently solving dy/dx=y sin x, y(0)=1 gives ln|y|=-cos x+C, C=1, y=e^{1-cos x}; differentiating gives y'=y sin x and y(0)=1, while y=0 is correctly excluded.",
+      "Page 7: the checklist correctly requires g(y)≠0 for separation, integration with C, and solving g(c)=0 to test constant solutions against the initial condition; no endpoint, equality, or domain issue arises in these entire-function examples.",
+      "Language parity: zh-CN and en have matching page order, formulas, initial values, answers, question_id/answer_to pairing, and equivalent instructional prose; the English 'IVP' abbreviation is clarified by 'Independent practice' and 'initial value'.",
+      "Figures: neither deck uses a figure, figure_spec, or figure_scene, so there are no diagram labels, domains, or geometric claims to verify."
+    ]
+  }
+}
