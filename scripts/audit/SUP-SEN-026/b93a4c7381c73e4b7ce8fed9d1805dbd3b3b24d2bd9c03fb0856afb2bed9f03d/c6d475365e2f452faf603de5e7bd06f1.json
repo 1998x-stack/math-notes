@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-026",
+  "fingerprint": "b93a4c7381c73e4b7ce8fed9d1805dbd3b3b24d2bd9c03fb0856afb2bed9f03d",
+  "call_id": "c6d475365e2f452faf603de5e7bd06f1",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "921e38bafc9c5c40f18c35b7f80e819942eef6a6a9aab44fc3d789634b8d1308",
+  "image_sha256": [],
+  "repair_round": 4,
+  "usage": {
+    "input": 54794,
+    "output": 8019,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 5294,
+    "totalTokens": 62813
+  },
+  "outcome": "completed",
+  "output_sha256": "9390b03559d57edfabd8d88c9bcfafea9f66b399909a529b3c1338c333a55ebc",
+  "completed_at": "2026-12-12T20:46:39.153531+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "伯努利试验与二项分布",
+      "series": "高中数学 · 概率专题",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "能判断独立同分布试验，并用二项分布公式求指定次数的概率。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "高中 · 概率补充",
+          "title": "二项分布",
+          "lead": "先判断独立同分布，再算固定次数成功概率。",
+          "cue": "适用条件",
+          "takeaway": "固定 n、独立、同一 p，三者缺一不可。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "二项分布的条件",
+          "lead": "设 X 为 n 次独立伯努利试验中的成功次数，记 P(k)=P(X=k)。",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>k</mi><mo>)</mo><mo>=</mo><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>k</mi><mo>)</mo><msup><mi>p</mi><mi>k</mi></msup><msup><mi>q</mi><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></msup></math>",
+          "blocks": [
+            {
+              "title": "试验要求",
+              "text": "每次只有成功或失败；各次独立；成功概率同为 p，记 q=1−p。"
+            },
+            {
+              "title": "取值范围",
+              "text": "n 为正整数，0<p<1，k 为整数且 0≤k≤n；p=0 或 1 时为退化情形。"
+            }
+          ],
+          "cue": "先核对",
+          "takeaway": "先核对条件，再代公式。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "一种顺序的概率",
+          "lead": "先固定 k 个成功位置，其余 n−k 次失败。",
+          "formula": "<math display=\"block\"><msup><mi>p</mi><mi>k</mi></msup><msup><mi>q</mi><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></msup></math>",
+          "blocks": [
+            {
+              "title": "同一顺序",
+              "text": "每一种指定顺序的概率都是 p^k q^{n−k}，其中 q=1−p。"
+            }
+          ],
+          "cue": "定顺序",
+          "takeaway": "顺序固定时，先乘出这一种顺序的概率。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "再乘组合数",
+          "lead": "满足恰有 k 次成功的顺序共有 C(n,k) 种。",
+          "formula": "<math display=\"block\"><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>k</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mi>k</mi><mo>!</mo><mo>(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>)</mo><mo>!</mo></mrow></mfrac></math>",
+          "blocks": [
+            {
+              "title": "数顺序",
+              "text": "把每种顺序的概率相加：共 C(n,k) 种，每种概率相同。"
+            }
+          ],
+          "cue": "乘组合数",
+          "takeaway": "C(n,k) 只数顺序，不改变每种顺序的概率。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "example",
+          "title": "例题：n=3, p=1/2",
+          "lead": "在 3 次独立试验中，求恰有 2 次成功的概率。",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mn>2</mn><mo>)</mo><mo>=</mo><mfrac><mn>3</mn><mn>8</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "代公式",
+              "text": "n=3，p=1/2，k=2；C(3,2)=3，(1/2)^3=1/8。"
+            },
+            {
+              "title": "计算",
+              "text": "所以 P(2)=3·1/8=3/8。"
+            }
+          ],
+          "cue": "按步代入",
+          "takeaway": "先定 n 与 p，再定 k，最后代公式。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "练习：n=4, p=1/3",
+          "lead": "在 4 次独立试验中，求恰有 2 次成功的概率。",
+          "formula": "<math display=\"block\"><mi>X</mi><mo>∼</mo><mi>B</mi><mo>(</mo><mn>4</mn><mo>,</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "要求",
+              "text": "写出条件、公式和最终最简分数。"
+            }
+          ],
+          "cue": "独立完成",
+          "takeaway": "先确认固定次数、独立、同一成功概率。",
+          "question_id": "q1"
+        },
+        {
+          "layout": "concept",
+          "purpose": "answer",
+          "title": "答案与理由",
+          "lead": "4 次独立试验，p=1/3，恰有 2 次成功。",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mn>2</mn><mo>)</mo><mo>=</mo><mi>C</mi><mo>(</mo><mn>4</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>·</mo><mfrac><mn>4</mn><mn>81</mn></mfrac><mo>=</mo><mfrac><mn>8</mn><mn>27</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "公式",
+              "text": "C(4,2)=6，且成功项乘积 (1/3)^2(2/3)^2=4/81。"
+            },
+            {
+              "title": "代入",
+              "text": "所以 P(2)=6·4/81=8/27；失败概率是 2/3。"
+            }
+          ],
+          "cue": "核对答案",
+          "takeaway": "答案 8/27；先核对 n、p、k 再代入。",
+          "answer_to": "q1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Binomial distribution",
+      "series": "High School · Probability",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Identify independent, identical trials and use the binomial formula for a specified success count.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "High School · Probability",
+          "title": "Binomial Distribution",
+          "lead": "Check independent, identical trials; then compute a fixed-success probability.",
+          "cue": "Conditions",
+          "takeaway": "Fixed n, independence, common p—all required."
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "Binomial conditions",
+          "lead": "Let X count successes in n independent Bernoulli trials; P(k)=P(X=k).",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>k</mi><mo>)</mo><mo>=</mo><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>k</mi><mo>)</mo><msup><mi>p</mi><mi>k</mi></msup><msup><mi>q</mi><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></msup></math>",
+          "blocks": [
+            {
+              "title": "Trial requirements",
+              "text": "Success or failure; independent trials; common p, with q=1−p."
+            },
+            {
+              "title": "Range",
+              "text": "n is a positive integer, 0<p<1, and k is an integer with 0≤k≤n; p=0 or 1 gives a degenerate case."
+            }
+          ],
+          "cue": "Check first",
+          "takeaway": "Check the conditions before substituting."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "Probability of one order",
+          "lead": "Choose k success positions; the other n−k fail.",
+          "formula": "<math display=\"block\"><msup><mi>p</mi><mi>k</mi></msup><msup><mi>q</mi><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></msup></math>",
+          "blocks": [
+            {
+              "title": "Same order",
+              "text": "Each specified order has probability p^k q^{n−k}, where q=1−p."
+            }
+          ],
+          "cue": "Fix order",
+          "takeaway": "With the order fixed, multiply to get its probability."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "Multiply by C(n,k)",
+          "lead": "For exactly k successes, there are C(n,k) orders.",
+          "formula": "<math display=\"block\"><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>k</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mi>k</mi><mo>!</mo><mo>(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>)</mo><mo>!</mo></mrow></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Count orders",
+              "text": "Add the probabilities of all orders: C(n,k) orders, each with equal probability."
+            }
+          ],
+          "cue": "Multiply",
+          "takeaway": "C(n,k) counts orders; it does not change each order's probability."
+        },
+        {
+          "layout": "concept",
+          "purpose": "example",
+          "title": "Example: n=3, p=1/2",
+          "lead": "In 3 independent trials, find the probability of exactly 2 successes.",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mn>2</mn><mo>)</mo><mo>=</mo><mfrac><mn>3</mn><mn>8</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Substitute",
+              "text": "n=3, p=1/2, k=2; C(3,2)=3, (1/2)^3=1/8."
+            },
+            {
+              "title": "Calculate",
+              "text": "So P(2)=3·1/8=3/8."
+            }
+          ],
+          "cue": "Substitute",
+          "takeaway": "Set n and p, then k; finally substitute."
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "Practice: n=4, p=1/3",
+          "lead": "4 independent trials: find P(exactly 2 successes).",
+          "formula": "<math display=\"block\"><mi>X</mi><mo>∼</mo><mi>B</mi><mo>(</mo><mn>4</mn><mo>,</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "Requirements",
+              "text": "Show the conditions, formula and final simplified fraction."
+            }
+          ],
+          "cue": "Try independently",
+          "takeaway": "Check fixed n, independence and common p first.",
+          "question_id": "q1"
+        },
+        {
+          "layout": "concept",
+          "purpose": "answer",
+          "title": "Answer and reason",
+          "lead": "4 independent trials, p=1/3; exactly 2 successes.",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mn>2</mn><mo>)</mo><mo>=</mo><mi>C</mi><mo>(</mo><mn>4</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>·</mo><mfrac><mn>4</mn><mn>81</mn></mfrac><mo>=</mo><mfrac><mn>8</mn><mn>27</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Formula",
+              "text": "C(4,2)=6 and (1/3)^2(2/3)^2=4/81."
+            },
+            {
+              "title": "Substitute",
+              "text": "So P(2)=6·4/81=8/27; failure probability 2/3."
+            }
+          ],
+          "cue": "Check answer",
+          "takeaway": "Answer 8/27; check n, p, k before substituting.",
+          "answer_to": "q1"
+        }
+      ]
+    }
+  }
+}
