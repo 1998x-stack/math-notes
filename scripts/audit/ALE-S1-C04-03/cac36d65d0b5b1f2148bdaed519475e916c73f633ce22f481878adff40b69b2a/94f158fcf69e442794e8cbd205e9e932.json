@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S1-C04-03",
+  "fingerprint": "cac36d65d0b5b1f2148bdaed519475e916c73f633ce22f481878adff40b69b2a",
+  "call_id": "94f158fcf69e442794e8cbd205e9e932",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "9d92e279396b21c927dd713021e89178128e670fd201a77f79948ebf1ddd01cd",
+  "image_sha256": [],
+  "repair_round": 0,
+  "usage": {
+    "input": 49590,
+    "output": 21506,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18418,
+    "totalTokens": 71096
+  },
+  "outcome": "completed",
+  "output_sha256": "55be4b62457af6e388cd03b9c00cee60eb5c64772d4399248566d037ccc39cc8",
+  "completed_at": "2026-12-12T19:23:03.411382+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "二项分布",
+      "series": "A-Level S1 · 离散随机变量",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "能判断二项分布条件，并计算概率、期望与方差。",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "二项分布：先判条件",
+          "purpose": "hook",
+          "eyebrow": "A-Level S1 · 概率",
+          "lead": "从条件到概率、均值、方差。",
+          "cue": "先看条件",
+          "takeaway": "固定 n 次、独立、同概率，才写 X~B(n,p)。"
+        },
+        {
+          "layout": "concept",
+          "title": "三条识别条件",
+          "purpose": "explain",
+          "lead": "先确认模型，再计算。",
+          "formula": "<math><mi>X</mi><mo>∼</mo><mi>B</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>p</mi><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "固定次数与两类结果",
+              "text": "n 次试验在开始前确定；每次只有成功或失败。"
+            },
+            {
+              "title": "独立且同概率",
+              "text": "各次试验相互独立，每次成功概率都是 p。"
+            },
+            {
+              "title": "X 的含义",
+              "text": "X 记录成功次数；写成 X~B(n,p)。"
+            }
+          ],
+          "cue": "模型检查",
+          "takeaway": "条件不齐时，不能直接套二项公式。"
+        },
+        {
+          "layout": "visual",
+          "title": "例：答对2题",
+          "purpose": "example",
+          "lead": "4 道独立题，每题答对概率 0.5。",
+          "formula": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mn>2</mn><mo>)</mo><mo>=</mo><mi>C</mi><mo>(</mo><mn>4</mn><mo>,</mo><mn>2</mn><mo>)</mo><msup><mrow><mo>(</mo><mn>0.5</mn><mo>)</mo></mrow><mn>2</mn></msup><msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mn>0.5</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>0.375</mn></math>",
+          "figure_spec": {
+            "kind": "binomial-distribution",
+            "n": 4,
+            "p": 0.5
+          },
+          "caption": "X~B(4,0.5) 的概率分布；X=2 对应 0.375。",
+          "blocks": [
+            {
+              "title": "为什么",
+              "text": "4 次独立、每次成功概率 0.5，所以 X~B(4,0.5)。"
+            }
+          ],
+          "cue": "先写分布",
+          "takeaway": "P(X=2)=0.375；先确认 X~B(4,0.5)，再代入。"
+        },
+        {
+          "layout": "concept",
+          "title": "期望与方差",
+          "purpose": "explain",
+          "lead": "二项分布的期望和方差只由 n、p 决定。",
+          "formula": "<math><mtext>Var</mtext><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mi>n</mi><mi>p</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "期望",
+              "math": "<math><mtext>E</mtext><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mi>n</mi><mi>p</mi></math>"
+            },
+            {
+              "title": "用途",
+              "text": "先求 E(X) 定位平均成功次数，再用 Var(X) 看波动。"
+            }
+          ],
+          "cue": "记结构",
+          "takeaway": "E(X)=np，Var(X)=np(1−p)。"
+        },
+        {
+          "layout": "concept",
+          "title": "练习：命中4次",
+          "purpose": "practice",
+          "lead": "独立射击 5 次，每次命中概率 0.8。",
+          "blocks": [
+            {
+              "title": "求",
+              "text": "设 X 为命中次数。求 P(X=4) 与 E(X)。"
+            }
+          ],
+          "cue": "独立试做",
+          "takeaway": "先说明 X~B(5,0.8)，再分别求概率与期望。",
+          "question_id": "prac-hit-4"
+        },
+        {
+          "layout": "derivation",
+          "title": "答案与理由",
+          "purpose": "answer",
+          "blocks": [
+            {
+              "title": "概率",
+              "math": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mn>4</mn><mo>)</mo><mo>=</mo><mi>C</mi><mo>(</mo><mn>5</mn><mo>,</mo><mn>4</mn><mo>)</mo><msup><mrow><mo>(</mo><mn>0.8</mn><mo>)</mo></mrow><mn>4</mn></msup><mo>(</mo><mn>1</mn><mo>−</mo><mn>0.8</mn><mo>)</mo><mo>=</mo><mn>0.4096</mn></math>"
+            },
+            {
+              "title": "期望",
+              "math": "<math><mtext>E</mtext><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mn>5</mn><mo>×</mo><mn>0.8</mn><mo>=</mo><mn>4</mn></math>"
+            },
+            {
+              "title": "检查",
+              "text": "5 次独立、每次同概率，X~B(5,0.8)。"
+            }
+          ],
+          "cue": "对照步骤",
+          "takeaway": "P(X=4)=0.4096，E(X)=4。",
+          "answer_to": "prac-hit-4"
+        },
+        {
+          "layout": "summary",
+          "title": "一页检查",
+          "purpose": "recap",
+          "lead": "看到题先做三件事。",
+          "blocks": [
+            {
+              "title": "先判条件",
+              "text": "固定 n 次、独立、同概率、只有两类结果。"
+            },
+            {
+              "title": "再写公式",
+              "math": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mi>r</mi><mo>)</mo><mo>=</mo><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>r</mi><mo>)</mo><msup><mi>p</mi><mi>r</mi></msup><msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo></mrow><mrow><mi>n</mi><mo>−</mo><mi>r</mi></mrow></msup></math>"
+            },
+            {
+              "title": "最后检查",
+              "text": "概率在 0 到 1；期望 np；方差 np(1−p)。"
+            }
+          ],
+          "cue": "带走这张",
+          "takeaway": "先验条件，再代公式；期望与方差都只由 n,p 决定。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Binomial distribution",
+      "series": "A-Level S1 · Discrete random variables",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "Identify binomial conditions; calculate probabilities, mean and variance.",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Binomial: check first",
+          "purpose": "hook",
+          "eyebrow": "A-Level S1 · Probability",
+          "lead": "Conditions to probability, mean, variance.",
+          "cue": "Check conditions",
+          "takeaway": "Fixed n, independent, same p: then write X~B(n,p)."
+        },
+        {
+          "layout": "concept",
+          "title": "Three conditions",
+          "purpose": "explain",
+          "lead": "Confirm the model before calculating.",
+          "formula": "<math><mi>X</mi><mo>∼</mo><mi>B</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>p</mi><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "Fixed trials, two outcomes",
+              "text": "The number of trials n is fixed in advance; each trial is success or failure."
+            },
+            {
+              "title": "Independent, same probability",
+              "text": "Trials are independent, and each has the same success probability p."
+            },
+            {
+              "title": "Meaning of X",
+              "text": "X counts successes; write X~B(n,p)."
+            }
+          ],
+          "cue": "Model check",
+          "takeaway": "If a condition fails, do not use the binomial formula."
+        },
+        {
+          "layout": "visual",
+          "title": "Example: exactly 2 correct",
+          "purpose": "example",
+          "lead": "4 independent questions; each is correct with probability 0.5.",
+          "formula": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mn>2</mn><mo>)</mo><mo>=</mo><mi>C</mi><mo>(</mo><mn>4</mn><mo>,</mo><mn>2</mn><mo>)</mo><msup><mrow><mo>(</mo><mn>0.5</mn><mo>)</mo></mrow><mn>2</mn></msup><msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mn>0.5</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>0.375</mn></math>",
+          "figure_spec": {
+            "kind": "binomial-distribution",
+            "n": 4,
+            "p": 0.5
+          },
+          "caption": "Probability distribution for X~B(4,0.5); X=2 corresponds to 0.375.",
+          "blocks": [
+            {
+              "title": "Why",
+              "text": "4 independent trials with success probability 0.5, so X~B(4,0.5)."
+            }
+          ],
+          "cue": "Write the model",
+          "takeaway": "P(X=2)=0.375; first confirm X~B(4,0.5), then substitute."
+        },
+        {
+          "layout": "concept",
+          "title": "Mean and variance",
+          "purpose": "explain",
+          "lead": "The mean and variance depend only on n and p.",
+          "formula": "<math><mtext>Var</mtext><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mi>n</mi><mi>p</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "Mean",
+              "math": "<math><mtext>E</mtext><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mi>n</mi><mi>p</mi></math>"
+            },
+            {
+              "title": "Use",
+              "text": "Use E(X) for the average number of successes, then Var(X) for spread."
+            }
+          ],
+          "cue": "Remember structure",
+          "takeaway": "E(X)=np, Var(X)=np(1−p)."
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: 4 hits",
+          "purpose": "practice",
+          "lead": "5 independent shots; each hits with probability 0.8.",
+          "blocks": [
+            {
+              "title": "Find",
+              "text": "Let X be the number of hits. Find P(X=4) and E(X)."
+            }
+          ],
+          "cue": "Try independently",
+          "takeaway": "First state X~B(5,0.8), then find the probability and mean.",
+          "question_id": "prac-hit-4"
+        },
+        {
+          "layout": "derivation",
+          "title": "Answer and reason",
+          "purpose": "answer",
+          "blocks": [
+            {
+              "title": "Probability",
+              "math": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mn>4</mn><mo>)</mo><mo>=</mo><mi>C</mi><mo>(</mo><mn>5</mn><mo>,</mo><mn>4</mn><mo>)</mo><msup><mrow><mo>(</mo><mn>0.8</mn><mo>)</mo></mrow><mn>4</mn></msup><mo>(</mo><mn>1</mn><mo>−</mo><mn>0.8</mn><mo>)</mo><mo>=</mo><mn>0.4096</mn></math>"
+            },
+            {
+              "title": "Mean",
+              "math": "<math><mtext>E</mtext><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mn>5</mn><mo>×</mo><mn>0.8</mn><mo>=</mo><mn>4</mn></math>"
+            },
+            {
+              "title": "Check",
+              "text": "5 independent trials with the same probability, so X~B(5,0.8)."
+            }
+          ],
+          "cue": "Compare steps",
+          "takeaway": "P(X=4)=0.4096, E(X)=4.",
+          "answer_to": "prac-hit-4"
+        },
+        {
+          "layout": "summary",
+          "title": "One-page check",
+          "purpose": "recap",
+          "lead": "When you see a problem, do three checks.",
+          "blocks": [
+            {
+              "title": "Check conditions",
+              "text": "Fixed n trials, independent, same probability, two outcomes."
+            },
+            {
+              "title": "Write the formula",
+              "math": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mi>r</mi><mo>)</mo><mo>=</mo><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>r</mi><mo>)</mo><msup><mi>p</mi><mi>r</mi></msup><msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo></mrow><mrow><mi>n</mi><mo>−</mo><mi>r</mi></mrow></msup></math>"
+            },
+            {
+              "title": "Final check",
+              "text": "Probability lies from 0 to 1; mean np; variance np(1−p)."
+            }
+          ],
+          "cue": "Take this away",
+          "takeaway": "Check conditions before substituting; mean and variance depend only on n and p."
+        }
+      ]
+    }
+  }
+}
