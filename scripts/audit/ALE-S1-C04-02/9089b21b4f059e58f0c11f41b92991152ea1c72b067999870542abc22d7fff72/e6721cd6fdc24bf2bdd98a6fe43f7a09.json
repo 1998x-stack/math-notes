@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S1-C04-02",
+  "fingerprint": "9089b21b4f059e58f0c11f41b92991152ea1c72b067999870542abc22d7fff72",
+  "call_id": "e6721cd6fdc24bf2bdd98a6fe43f7a09",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "4e919164cefb596a67ced7ac3a07ac395a95a06234808e0508acb7875c71b057",
+  "image_sha256": [],
+  "repair_round": 0,
+  "usage": {
+    "input": 49560,
+    "output": 22119,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18587,
+    "totalTokens": 71679
+  },
+  "outcome": "completed",
+  "output_sha256": "b72f9a4d99a21fe5f5dc75d93f903a12fa7521d54041eeea101578c6522c965c",
+  "completed_at": "2026-12-12T19:22:51.089830+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "期望与方差",
+      "series": "A-Level Mathematics · 9709 S1 5.4",
+      "theme": "textbook",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "mode": "student-feed",
+      "goal": "给定分布列，能计算 E(X) 与 Var(X)，并解释长期平均和波动。",
+      "source": "Cambridge International 9709 syllabus §5.4（编辑补充）",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "A-Level S1 · 离散随机变量",
+          "title": "期望与方差",
+          "lead": "用分布列算 E(X) 与 Var(X)，读懂平均和波动。",
+          "cue": "本页目标",
+          "takeaway": "先算平均，再量偏离。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "eyebrow": "核心定义",
+          "title": "定义：平均与波动",
+          "lead": "设 P(X=x)=p(x)，μ=E(X)。",
+          "formula": "<math><mi>E</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mo>∑</mo><mi>x</mi><mi>p</mi><mo>(</mo><mi>x</mi><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "方差定义",
+              "math": "<math><mi>Var</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mo>∑</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><mo>)</mo></mrow><mn>2</mn></msup><mi>p</mi><mo>(</mo><mi>x</mi><mo>)</mo></math>"
+            },
+            {
+              "title": "等价式",
+              "math": "<math><mi>Var</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mi>E</mi><mo>(</mo><msup><mi>X</mi><mn>2</mn></msup><mo>)</mo><mo>−</mo><msup><mrow><mo>[</mo><mi>E</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>]</mo></mrow><mn>2</mn></msup></math>"
+            }
+          ],
+          "cue": "看定义",
+          "takeaway": "E(X) 是加权平均；Var(X) 是偏离平方的加权平均。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "eyebrow": "例题 1/2",
+          "title": "例：先求平均",
+          "lead": "X 的分布列为 P(X=0)=0.2，P(X=1)=0.5，P(X=2)=0.3。",
+          "formula": "<math><mi>E</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mn>0</mn><mo>×</mo><mn>0.2</mn><mo>+</mo><mn>1</mn><mo>×</mo><mn>0.5</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>0.3</mn><mo>=</mo><mn>1.1</mn></math>",
+          "blocks": [
+            {
+              "title": "计算",
+              "text": "长期平均约为 1.1。"
+            },
+            {
+              "title": "条件",
+              "text": "概率和为 1，且各概率在 0 与 1 之间。"
+            }
+          ],
+          "cue": "先加权",
+          "takeaway": "期望是取值按概率的加权平均。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "eyebrow": "例题 2/2",
+          "title": "例：再求方差",
+          "lead": "用 μ=E(X)=1.1，计算偏离平方的加权平均。",
+          "formula": "<math><mi>Var</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mn>1.7</mn><mo>−</mo><msup><mn>1.1</mn><mn>2</mn></msup><mo>=</mo><mn>0.49</mn></math>",
+          "blocks": [
+            {
+              "title": "先算平方平均",
+              "math": "<math><mi>E</mi><mo>(</mo><msup><mi>X</mi><mn>2</mn></msup><mo>)</mo><mo>=</mo><msup><mn>0</mn><mn>2</mn></msup><mo>×</mo><mn>0.2</mn><mo>+</mo><msup><mn>1</mn><mn>2</mn></msup><mo>×</mo><mn>0.5</mn><mo>+</mo><msup><mn>2</mn><mn>2</mn></msup><mo>×</mo><mn>0.3</mn><mo>=</mo><mn>1.7</mn></math>"
+            },
+            {
+              "title": "解释",
+              "text": "方差 0.49 描述分布的波动程度。"
+            }
+          ],
+          "cue": "看偏离",
+          "takeaway": "先求平方的期望，再减去平均的平方。"
+        },
+        {
+          "layout": "methods",
+          "purpose": "practice",
+          "eyebrow": "轮到你了",
+          "title": "独立练习",
+          "lead": "Y 取 0, 2, 4，概率分别为 0.5, 0.3, 0.2。求 E(Y) 与 Var(Y)。",
+          "blocks": [
+            {
+              "title": "提示",
+              "text": "先算期望，再用平方的期望减去期望的平方。"
+            }
+          ],
+          "cue": "独立试做",
+          "takeaway": "先求平均，再求平方的平均。",
+          "question_id": "var-practice-1"
+        },
+        {
+          "layout": "summary",
+          "purpose": "answer",
+          "eyebrow": "练习反馈",
+          "title": "答案与回顾",
+          "lead": "Y 的分布列为 P(Y=0)=0.5，P(Y=2)=0.3，P(Y=4)=0.2。",
+          "formula": "<math><mi>E</mi><mo>(</mo><mi>Y</mi><mo>)</mo><mo>=</mo><mn>0</mn><mo>×</mo><mn>0.5</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>0.3</mn><mo>+</mo><mn>4</mn><mo>×</mo><mn>0.2</mn><mo>=</mo><mn>1.4</mn></math>",
+          "blocks": [
+            {
+              "title": "平方平均",
+              "math": "<math><mi>E</mi><mo>(</mo><msup><mi>Y</mi><mn>2</mn></msup><mo>)</mo><mo>=</mo><msup><mn>0</mn><mn>2</mn></msup><mo>×</mo><mn>0.5</mn><mo>+</mo><msup><mn>2</mn><mn>2</mn></msup><mo>×</mo><mn>0.3</mn><mo>+</mo><msup><mn>4</mn><mn>2</mn></msup><mo>×</mo><mn>0.2</mn><mo>=</mo><mn>4.4</mn></math>"
+            },
+            {
+              "title": "方差",
+              "math": "<math><mi>Var</mi><mo>(</mo><mi>Y</mi><mo>)</mo><mo>=</mo><mn>4.4</mn><mo>−</mo><msup><mn>1.4</mn><mn>2</mn></msup><mo>=</mo><mn>2.44</mn></math>"
+            },
+            {
+              "title": "解释",
+              "text": "长期平均 1.4，波动程度用方差 2.44 表示。"
+            }
+          ],
+          "cue": "对答案",
+          "takeaway": "E(Y)=1.4，Var(Y)=2.44；方差不是标准差。",
+          "answer_to": "var-practice-1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Expectation & variance",
+      "series": "A-Level Mathematics · 9709 S1 5.4",
+      "theme": "textbook",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "en",
+      "content_type": "notes",
+      "mode": "student-feed",
+      "goal": "Given a discrete random variable's distribution, calculate E(X) and Var(X), and interpret the long-run mean and spread.",
+      "source": "Cambridge International 9709 syllabus §5.4 (editorial supplement)",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "A-Level S1 · Discrete variables",
+          "title": "Expectation & variance",
+          "lead": "Compute E(X) and Var(X), then read the mean and spread.",
+          "cue": "Goal",
+          "takeaway": "Mean first, then spread."
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "eyebrow": "Core definition",
+          "title": "Definition: mean and spread",
+          "lead": "Let P(X=x)=p(x) and μ=E(X).",
+          "formula": "<math><mi>E</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mo>∑</mo><mi>x</mi><mi>p</mi><mo>(</mo><mi>x</mi><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "Variance definition",
+              "math": "<math><mi>Var</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mo>∑</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><mo>)</mo></mrow><mn>2</mn></msup><mi>p</mi><mo>(</mo><mi>x</mi><mo>)</mo></math>"
+            },
+            {
+              "title": "Equivalent form",
+              "math": "<math><mi>Var</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mi>E</mi><mo>(</mo><msup><mi>X</mi><mn>2</mn></msup><mo>)</mo><mo>−</mo><msup><mrow><mo>[</mo><mi>E</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>]</mo></mrow><mn>2</mn></msup></math>"
+            }
+          ],
+          "cue": "Definition",
+          "takeaway": "E(X) is a weighted mean; Var(X) averages squared deviations."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "eyebrow": "Worked example 1/2",
+          "title": "Worked example: mean first",
+          "lead": "The distribution is P(X=0)=0.2, P(X=1)=0.5, P(X=2)=0.3.",
+          "formula": "<math><mi>E</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mn>0</mn><mo>×</mo><mn>0.2</mn><mo>+</mo><mn>1</mn><mo>×</mo><mn>0.5</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>0.3</mn><mo>=</mo><mn>1.1</mn></math>",
+          "blocks": [
+            {
+              "title": "Calculation",
+              "text": "The long-run mean is about 1.1."
+            },
+            {
+              "title": "Conditions",
+              "text": "The probabilities sum to 1, and each lies between 0 and 1."
+            }
+          ],
+          "cue": "Weight first",
+          "takeaway": "Expectation is the probability-weighted mean."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "eyebrow": "Worked example 2/2",
+          "title": "Worked example: variance next",
+          "lead": "Use μ=E(X)=1.1 to average the squared deviations.",
+          "formula": "<math><mi>Var</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mn>1.7</mn><mo>−</mo><msup><mn>1.1</mn><mn>2</mn></msup><mo>=</mo><mn>0.49</mn></math>",
+          "blocks": [
+            {
+              "title": "Find the mean square",
+              "math": "<math><mi>E</mi><mo>(</mo><msup><mi>X</mi><mn>2</mn></msup><mo>)</mo><mo>=</mo><msup><mn>0</mn><mn>2</mn></msup><mo>×</mo><mn>0.2</mn><mo>+</mo><msup><mn>1</mn><mn>2</mn></msup><mo>×</mo><mn>0.5</mn><mo>+</mo><msup><mn>2</mn><mn>2</mn></msup><mo>×</mo><mn>0.3</mn><mo>=</mo><mn>1.7</mn></math>"
+            },
+            {
+              "title": "Interpretation",
+              "text": "A variance of 0.49 describes the spread."
+            }
+          ],
+          "cue": "Use deviations",
+          "takeaway": "Find the mean square, then subtract the square of the mean."
+        },
+        {
+          "layout": "methods",
+          "purpose": "practice",
+          "eyebrow": "Your turn",
+          "title": "Independent practice",
+          "lead": "Y takes 0, 2, 4 with probabilities 0.5, 0.3, 0.2. Find E(Y) and Var(Y).",
+          "blocks": [
+            {
+              "title": "Hint",
+              "text": "First find the mean, then subtract its square from the mean square."
+            }
+          ],
+          "cue": "Try independently",
+          "takeaway": "Find the mean, then the mean of the squares.",
+          "question_id": "var-practice-1"
+        },
+        {
+          "layout": "summary",
+          "purpose": "answer",
+          "eyebrow": "Practice feedback",
+          "title": "Answers and recap",
+          "lead": "The distribution is P(Y=0)=0.5, P(Y=2)=0.3, P(Y=4)=0.2.",
+          "formula": "<math><mi>E</mi><mo>(</mo><mi>Y</mi><mo>)</mo><mo>=</mo><mn>0</mn><mo>×</mo><mn>0.5</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>0.3</mn><mo>+</mo><mn>4</mn><mo>×</mo><mn>0.2</mn><mo>=</mo><mn>1.4</mn></math>",
+          "blocks": [
+            {
+              "title": "Mean square",
+              "math": "<math><mi>E</mi><mo>(</mo><msup><mi>Y</mi><mn>2</mn></msup><mo>)</mo><mo>=</mo><msup><mn>0</mn><mn>2</mn></msup><mo>×</mo><mn>0.5</mn><mo>+</mo><msup><mn>2</mn><mn>2</mn></msup><mo>×</mo><mn>0.3</mn><mo>+</mo><msup><mn>4</mn><mn>2</mn></msup><mo>×</mo><mn>0.2</mn><mo>=</mo><mn>4.4</mn></math>"
+            },
+            {
+              "title": "Variance",
+              "math": "<math><mi>Var</mi><mo>(</mo><mi>Y</mi><mo>)</mo><mo>=</mo><mn>4.4</mn><mo>−</mo><msup><mn>1.4</mn><mn>2</mn></msup><mo>=</mo><mn>2.44</mn></math>"
+            },
+            {
+              "title": "Interpretation",
+              "text": "Long-run mean 1.4; spread is summarized by variance 2.44."
+            }
+          ],
+          "cue": "Check answers",
+          "takeaway": "E(Y)=1.4 and Var(Y)=2.44; variance is not standard deviation.",
+          "answer_to": "var-practice-1"
+        }
+      ]
+    }
+  }
+}
