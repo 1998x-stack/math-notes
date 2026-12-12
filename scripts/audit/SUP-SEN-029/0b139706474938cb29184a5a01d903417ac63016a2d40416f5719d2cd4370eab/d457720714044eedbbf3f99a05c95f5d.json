@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-029",
+  "fingerprint": "0b139706474938cb29184a5a01d903417ac63016a2d40416f5719d2cd4370eab",
+  "call_id": "d457720714044eedbbf3f99a05c95f5d",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "4f498fddb49016cae66af58abd7ae32b614bc0c1d72cc08bc87edc4c32787e01",
+  "image_sha256": [],
+  "repair_round": 1,
+  "usage": {
+    "input": 54266,
+    "output": 18388,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16403,
+    "totalTokens": 72654
+  },
+  "outcome": "completed",
+  "output_sha256": "60eeb06d88253b22ddf19d033a5dda19142664f57033ec5f05b78e5e5f5b679f",
+  "completed_at": "2026-12-12T20:45:45.925116+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "列联表与独立性检验",
+      "series": "高中统计 · 独立性检验",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "能检查独立性检验条件，计算期望频数与 χ²，并正确表述结论。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "列联表与独立性检验",
+          "eyebrow": "高中统计 · 独立性检验",
+          "lead": "先查条件，再用 χ² 检验两类变量是否相关。",
+          "purpose": "hook",
+          "cue": "先问条件",
+          "takeaway": "检验不能“证明独立”。",
+          "blocks": [
+            {
+              "title": "核心问题",
+              "text": "观测频数与期望频数差多少？"
+            }
+          ]
+        },
+        {
+          "layout": "concept",
+          "title": "先看条件，再算统计量",
+          "eyebrow": "判定框架",
+          "lead": "列联表给观测频数；期望频数用行、列合计。",
+          "formula": "<math display=\"block\"><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><mo>Σ</mo><mfrac><msup><mrow><mo>(</mo><mi>O</mi><mo>−</mo><mi>E</mi><mo>)</mo></mrow><mn>2</mn></msup><mi>E</mi></mfrac></math>",
+          "purpose": "explain",
+          "cue": "条件先行",
+          "takeaway": "期望频数太小，χ² 近似不可靠。",
+          "blocks": [
+            {
+              "title": "条件与结论",
+              "text": "独立观测；期望频数通常每格至少 5。未拒绝独立 ≠ 证明独立。"
+            }
+          ]
+        },
+        {
+          "layout": "derivation",
+          "title": "例：课程与通过情况",
+          "eyebrow": "原创示例",
+          "lead": "把观测频数放进 2×2 表，先算期望频数。",
+          "purpose": "example",
+          "cue": "先算 E",
+          "takeaway": "E 用行合计 × 列合计 ÷ 总人数。",
+          "blocks": [
+            {
+              "title": "观测表",
+              "text": "A：通过 30、未通过 10；B：通过 20、未通过 20。"
+            },
+            {
+              "title": "合计与期望",
+              "text": "行合计 40/40，列合计 50/30，总人数 80；A 通过期望 25。"
+            }
+          ]
+        },
+        {
+          "layout": "derivation",
+          "title": "算 χ²，再与临界值比较",
+          "eyebrow": "自由度 1",
+          "lead": "在 5% 显著性水平下，临界值为 3.841。",
+          "purpose": "explain",
+          "cue": "看临界值",
+          "takeaway": "拒绝独立：有相关证据，非因果。",
+          "blocks": [
+            {
+              "title": "计算与判断",
+              "text": "χ² = 25/25 + 25/15 + 25/25 + 25/15 ≈ 5.33 > 3.841，拒绝独立；课程与通过情况相关。"
+            }
+          ]
+        },
+        {
+          "layout": "concept",
+          "title": "独立练习：另一种数据",
+          "eyebrow": "先别计算期望",
+          "lead": "某校调查 100 人；在 5% 水平检验性别与运动是否独立。",
+          "purpose": "practice",
+          "cue": "独立作答",
+          "takeaway": "先检查条件，再比较 χ²。",
+          "question_id": "practice-1",
+          "blocks": [
+            {
+              "title": "观测表",
+              "text": "男生：运动 30、不运动 20；女生：运动 20、不运动 30。"
+            },
+            {
+              "title": "任务",
+              "text": "总人数 100；完成 2×2 表并算 χ²。"
+            }
+          ]
+        },
+        {
+          "layout": "summary",
+          "title": "答案与反馈",
+          "eyebrow": "练习反馈",
+          "lead": "期望频数均为 25，χ²=4。",
+          "purpose": "answer",
+          "answer_to": "practice-1",
+          "cue": "核对条件",
+          "takeaway": "结论只针对这份数据与模型，不证明因果。",
+          "blocks": [
+            {
+              "title": "计算",
+              "text": "每格期望 25；χ² = 4×25/25 = 4。"
+            },
+            {
+              "title": "判断",
+              "text": "4 > 3.841，在 5% 水平拒绝独立；数据支持性别与运动有关。"
+            }
+          ]
+        },
+        {
+          "layout": "summary",
+          "title": "带走这张检查表",
+          "eyebrow": "复习",
+          "lead": "检验顺序：条件→期望→χ²→结论。",
+          "purpose": "recap",
+          "cue": "复习",
+          "takeaway": "结论写“有/无证据”，不写“必然”。",
+          "blocks": [
+            {
+              "title": "先查再算",
+              "text": "独立观测；期望频数足够大。E = 行合计 × 列合计 ÷ 总人数。"
+            },
+            {
+              "title": "最后说",
+              "text": "未拒绝独立 ≠ 证明独立；拒绝独立 ≠ 因果。"
+            }
+          ]
+        }
+      ]
+    },
+    "en": {
+      "title": "Contingency tables and independence",
+      "series": "High-school statistics · Independence",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "Check the conditions for an independence test, calculate expected counts and χ², and state the conclusion correctly.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Independence tests",
+          "eyebrow": "High-school · Independence",
+          "lead": "Check conditions, then test association with χ².",
+          "purpose": "hook",
+          "cue": "Check first",
+          "takeaway": "A test cannot prove independence.",
+          "blocks": [
+            {
+              "title": "Core question",
+              "text": "Observed vs expected counts?"
+            }
+          ]
+        },
+        {
+          "layout": "concept",
+          "title": "Check conditions, then compute",
+          "eyebrow": "Decision framework",
+          "lead": "A contingency table gives observed counts; expected counts use row and column totals.",
+          "formula": "<math display=\"block\"><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><mo>Σ</mo><mfrac><msup><mrow><mo>(</mo><mi>O</mi><mo>−</mo><mi>E</mi><mo>)</mo></mrow><mn>2</mn></msup><mi>E</mi></mfrac></math>",
+          "purpose": "explain",
+          "cue": "Conditions first",
+          "takeaway": "Small expected counts make χ² unreliable.",
+          "blocks": [
+            {
+              "title": "Conditions and conclusion",
+              "text": "Independent observations; expected counts usually at least 5 per cell. Not rejecting independence ≠ proof of independence."
+            }
+          ]
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: course and pass rate",
+          "eyebrow": "Original example",
+          "lead": "Put observed counts in a 2×2 table, then find expected counts.",
+          "purpose": "example",
+          "cue": "Find E first",
+          "takeaway": "E: row total × column total ÷ total.",
+          "blocks": [
+            {
+              "title": "Observed table",
+              "text": "A: pass 30, fail 10; B: pass 20, fail 20."
+            },
+            {
+              "title": "Totals",
+              "text": "Rows 40/40, columns 50/30, total 80; expected A pass 25."
+            }
+          ]
+        },
+        {
+          "layout": "derivation",
+          "title": "Compute χ², then compare",
+          "eyebrow": "Degree of freedom 1",
+          "lead": "At the 5% significance level, critical value 3.841.",
+          "purpose": "explain",
+          "cue": "Check critical value",
+          "takeaway": "Rejecting independence: evidence of association, not causation.",
+          "blocks": [
+            {
+              "title": "Calculation and decision",
+              "text": "χ² = 25/25 + 25/15 + 25/25 + 25/15 ≈ 5.33 > 3.841, so reject independence; course and pass status are associated."
+            }
+          ]
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: another data set",
+          "eyebrow": "Try it first",
+          "lead": "A school surveys 100 people; test independence of sex and exercise at the 5% level.",
+          "purpose": "practice",
+          "cue": "Work independently",
+          "takeaway": "Check conditions first, then compare χ².",
+          "question_id": "practice-1",
+          "blocks": [
+            {
+              "title": "Observed table",
+              "text": "Boys: exercise 30, no exercise 20; girls: exercise 20, no exercise 30."
+            },
+            {
+              "title": "Task",
+              "text": "Total 100; complete the 2×2 table and calculate χ²."
+            }
+          ]
+        },
+        {
+          "layout": "summary",
+          "title": "Answer and feedback",
+          "eyebrow": "Practice feedback",
+          "lead": "All expected counts are 25, and χ²=4.",
+          "purpose": "answer",
+          "answer_to": "practice-1",
+          "cue": "Check conditions",
+          "takeaway": "The conclusion is only for this data and model; it does not prove causation.",
+          "blocks": [
+            {
+              "title": "Calculation",
+              "text": "Each expected count is 25; χ² = 4×25/25 = 4."
+            },
+            {
+              "title": "Decision",
+              "text": "4 > 3.841; at the 5% level, reject independence; the data support an association between sex and exercise."
+            }
+          ]
+        },
+        {
+          "layout": "summary",
+          "title": "Take-away checklist",
+          "eyebrow": "Recap",
+          "lead": "Order: conditions → expected counts → χ² → conclusion.",
+          "purpose": "recap",
+          "cue": "Recap",
+          "takeaway": "State evidence or no evidence, not certainty.",
+          "blocks": [
+            {
+              "title": "Check and compute",
+              "text": "Independent observations; expected counts large. E = row total × column total ÷ total."
+            },
+            {
+              "title": "State",
+              "text": "Not rejecting independence ≠ proof; rejecting independence ≠ causation."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
