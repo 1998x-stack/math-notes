@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S1-C16-005",
+  "fingerprint": "14680c1d7adcd54e2ec936beeb5575795130d1b2277c6ac7bb6f18f40c47018f",
+  "call_id": "fab94733b197403d85e6434c895e8bf1",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d2c2dc61639b072fa0a8f9ed78b345295f8f0ad0f1afba3bd7550416fe9bd168",
+  "image_sha256": [],
+  "repair_round": 3,
+  "usage": {
+    "input": 56875,
+    "output": 13860,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10990,
+    "totalTokens": 70735
+  },
+  "outcome": "completed",
+  "output_sha256": "197e37776ef3011bd60cec892d3c3f5387fbf63a687120f0234a6a1295143e19",
+  "completed_at": "2026-12-12T15:36:59.301816+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "二项式定理",
+      "series": "高中 · 组合数学 · 通项定位",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "给定二项式，能用通项定位指定项并求系数，同时检查定义域。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "二项式定理：通项",
+          "eyebrow": "高中 · 组合数学",
+          "lead": "先写通项，再定位指定项。",
+          "purpose": "hook",
+          "cue": "先抓主线",
+          "takeaway": "用通项定位每一项。"
+        },
+        {
+          "layout": "concept",
+          "title": "通项公式",
+          "eyebrow": "概念",
+          "lead": "按 b 的次数分组。",
+          "formula": "<math display=\"block\"><msub><mi>T</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>k</mi><mo>)</mo><msup><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></msup><msup><mi>b</mi><mi>k</mi></msup></math>",
+          "purpose": "explain",
+          "blocks": [
+            {
+              "title": "项数",
+              "text": "展开式共有 n+1 项。"
+            },
+            {
+              "title": "指数",
+              "text": "b 的次数从 0 到 n。"
+            }
+          ],
+          "cue": "看指数",
+          "takeaway": "指数 k 决定每一项。"
+        },
+        {
+          "layout": "concept",
+          "title": "系数行与对称",
+          "eyebrow": "直观",
+          "lead": "用三次展开检查系数。",
+          "formula": "<math display=\"block\"><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo>)</mo></mrow><mn>3</mn></msup><mo>=</mo><mn>1</mn><mo>+</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>x</mi><mn>3</mn></msup></math>",
+          "purpose": "explain",
+          "blocks": [
+            {
+              "title": "系数行",
+              "text": "系数 1, 3, 3, 1 对称。"
+            },
+            {
+              "title": "生成规则",
+              "text": "相邻两数相加得下一行。"
+            }
+          ],
+          "cue": "看对称",
+          "takeaway": "二项式系数对称。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例题：求 x^4 的系数",
+          "eyebrow": "示范",
+          "lead": "在 (2+x)^6 中求 x^4 的系数；先写通项，再令 k=4。",
+          "formula": "<math display=\"block\"><msup><mrow><mo>(</mo><mn>2</mn><mo>+</mo><mi>x</mi><mo>)</mo></mrow><mn>6</mn></msup><mo>,</mo><msub><mi>T</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>C</mi><mo>(</mo><mn>6</mn><mo>,</mo><mi>k</mi><mo>)</mo><msup><mn>2</mn><mrow><mn>6</mn><mo>−</mo><mi>k</mi></mrow></msup><msup><mi>x</mi><mi>k</mi></msup></math>",
+          "purpose": "example",
+          "blocks": [
+            {
+              "title": "代入",
+              "text": "令 k=4。"
+            },
+            {
+              "title": "求系数",
+              "text": "C(6,4)=15，2^2=4，所以系数为 60。"
+            }
+          ],
+          "cue": "先通项",
+          "takeaway": "先锁定 k，再代值计算。"
+        },
+        {
+          "layout": "concept",
+          "title": "练习：常数项",
+          "eyebrow": "自测",
+          "lead": "设 x≠0，求展开式中的常数项。",
+          "formula": "<math display=\"block\"><msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mfrac><mn>2</mn><mi>x</mi></mfrac><mo>)</mo></mrow><mn>6</mn></msup></math>",
+          "purpose": "practice",
+          "blocks": [
+            {
+              "title": "范围",
+              "text": "分母含 x，故 x≠0。"
+            },
+            {
+              "title": "提示",
+              "text": "先写通项，令 x 的指数为 0。"
+            }
+          ],
+          "cue": "独立试做",
+          "takeaway": "先设指数条件，再求系数。",
+          "question_id": "practice-constant-term"
+        },
+        {
+          "layout": "derivation",
+          "title": "答案：常数项是 160",
+          "eyebrow": "反馈",
+          "lead": "设 x≠0；令 6−2k=0，得 k=3。",
+          "formula": "<math display=\"block\"><msub><mi>T</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>C</mi><mo>(</mo><mn>6</mn><mo>,</mo><mi>k</mi><mo>)</mo><msup><mn>2</mn><mi>k</mi></msup><msup><mi>x</mi><mrow><mn>6</mn><mo>−</mo><mn>2</mn><mi>k</mi></mrow></msup></math>",
+          "purpose": "answer",
+          "blocks": [
+            {
+              "title": "定 k",
+              "text": "由 6−2k=0，得 k=3。"
+            },
+            {
+              "title": "求值",
+              "text": "C(6,3)·2^3 = 20·8 = 160。"
+            }
+          ],
+          "cue": "核对条件",
+          "takeaway": "指数为 0 时，项与 x 无关。",
+          "answer_to": "practice-constant-term"
+        },
+        {
+          "layout": "summary",
+          "title": "通项定位法",
+          "eyebrow": "小结",
+          "lead": "把指定项转化为 k 的方程。",
+          "purpose": "recap",
+          "blocks": [
+            {
+              "title": "通项",
+              "text": "第 k+1 项：C(n,k)a^(n−k)b^k。"
+            },
+            {
+              "title": "定位",
+              "text": "列出指数方程。"
+            },
+            {
+              "title": "检查",
+              "text": "把 k 代回。"
+            }
+          ],
+          "cue": "带走方法",
+          "takeaway": "先通项，再列条件。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Binomial theorem",
+      "series": "Upper secondary · Combinatorics · General terms",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Given a binomial, use the general term to locate a specified term and find its coefficient, checking the domain.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Binomial theorem terms",
+          "eyebrow": "Upper secondary · Combinatorics",
+          "lead": "Write the general term, then locate a term.",
+          "purpose": "hook",
+          "cue": "Start with structure",
+          "takeaway": "Use the general term to locate terms."
+        },
+        {
+          "layout": "concept",
+          "title": "General term",
+          "eyebrow": "Concept",
+          "lead": "Group by b's power.",
+          "formula": "<math display=\"block\"><msub><mi>T</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>k</mi><mo>)</mo><msup><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></msup><msup><mi>b</mi><mi>k</mi></msup></math>",
+          "purpose": "explain",
+          "blocks": [
+            {
+              "title": "Number of terms",
+              "text": "The expansion has n+1 terms."
+            },
+            {
+              "title": "Powers",
+              "text": "The power of b runs from 0 to n."
+            }
+          ],
+          "cue": "Look at powers",
+          "takeaway": "The index k fixes each term."
+        },
+        {
+          "layout": "concept",
+          "title": "Coefficient row and symmetry",
+          "eyebrow": "Intuition",
+          "lead": "Check coefficients with a cubic.",
+          "formula": "<math display=\"block\"><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo>)</mo></mrow><mn>3</mn></msup><mo>=</mo><mn>1</mn><mo>+</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>x</mi><mn>3</mn></msup></math>",
+          "purpose": "explain",
+          "blocks": [
+            {
+              "title": "Coefficient row",
+              "text": "1, 3, 3, 1 are symmetric."
+            },
+            {
+              "title": "Generation rule",
+              "text": "Add adjacent entries for the next row."
+            }
+          ],
+          "cue": "Check symmetry",
+          "takeaway": "Coefficients are symmetric."
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: coefficient of x^4",
+          "eyebrow": "Model",
+          "lead": "In (2+x)^6, find the coefficient of x^4; write the general term, then set k=4.",
+          "formula": "<math display=\"block\"><msup><mrow><mo>(</mo><mn>2</mn><mo>+</mo><mi>x</mi><mo>)</mo></mrow><mn>6</mn></msup><mo>,</mo><msub><mi>T</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>C</mi><mo>(</mo><mn>6</mn><mo>,</mo><mi>k</mi><mo>)</mo><msup><mn>2</mn><mrow><mn>6</mn><mo>−</mo><mi>k</mi></mrow></msup><msup><mi>x</mi><mi>k</mi></msup></math>",
+          "purpose": "example",
+          "blocks": [
+            {
+              "title": "Set k",
+              "text": "Set k=4."
+            },
+            {
+              "title": "Evaluate",
+              "text": "C(6,4)=15, 2^2=4, coefficient 60."
+            }
+          ],
+          "cue": "General term first",
+          "takeaway": "Find k first, then evaluate."
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: constant term",
+          "eyebrow": "Self-check",
+          "lead": "For x≠0, find the constant term.",
+          "formula": "<math display=\"block\"><msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mfrac><mn>2</mn><mi>x</mi></mfrac><mo>)</mo></mrow><mn>6</mn></msup></math>",
+          "purpose": "practice",
+          "blocks": [
+            {
+              "title": "Domain",
+              "text": "The denominator contains x, so x≠0."
+            },
+            {
+              "title": "Hint",
+              "text": "Write the general term; set x's exponent to 0."
+            }
+          ],
+          "cue": "Try it yourself",
+          "takeaway": "Set the exponent condition, then find the coefficient.",
+          "question_id": "practice-constant-term"
+        },
+        {
+          "layout": "derivation",
+          "title": "Answer: constant term is 160",
+          "eyebrow": "Feedback",
+          "lead": "For x≠0, set 6−2k=0, so k=3.",
+          "formula": "<math display=\"block\"><msub><mi>T</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>C</mi><mo>(</mo><mn>6</mn><mo>,</mo><mi>k</mi><mo>)</mo><msup><mn>2</mn><mi>k</mi></msup><msup><mi>x</mi><mrow><mn>6</mn><mo>−</mo><mn>2</mn><mi>k</mi></mrow></msup></math>",
+          "purpose": "answer",
+          "blocks": [
+            {
+              "title": "Find k",
+              "text": "From 6−2k=0, k=3."
+            },
+            {
+              "title": "Evaluate",
+              "text": "C(6,3)·2^3 = 20·8 = 160."
+            }
+          ],
+          "cue": "Check condition",
+          "takeaway": "An exponent of 0 gives a constant.",
+          "answer_to": "practice-constant-term"
+        },
+        {
+          "layout": "summary",
+          "title": "General-term method",
+          "eyebrow": "Recap",
+          "lead": "Turn a term into an equation in k.",
+          "purpose": "recap",
+          "blocks": [
+            {
+              "title": "General term",
+              "text": "The (k+1)th term: C(n,k)a^(n−k)b^k."
+            },
+            {
+              "title": "Locate",
+              "text": "List the exponent equation."
+            },
+            {
+              "title": "Check",
+              "text": "Put k back."
+            }
+          ],
+          "cue": "Keep this method",
+          "takeaway": "General term first, then the condition."
+        }
+      ]
+    }
+  }
+}
