@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-037",
+  "fingerprint": "ce3e2946efc998193a804fc59d90678c058c0a1c28e9125750f15c64c20c993c",
+  "call_id": "2340dd65b6834ae19d376e43721f11b7",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6be940b49af64e1bfe979b5d4cade9aff076b4d1b85d9f6571fe99cbd1e4d2ae",
+  "image_sha256": [],
+  "usage": {
+    "input": 50989,
+    "output": 7500,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 7064,
+    "totalTokens": 58489
+  },
+  "outcome": "completed",
+  "output_sha256": "5eaf46d50c607b4e01f509bac495e2ff2fa10a89cdbd195da6bd8b6e2fe6d2a3",
+  "completed_at": "2026-12-12T23:50:08.559654+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "Chinese card 3 states “负指数不是负数”; read literally this is false because the exponent −n is negative, and if read as the value of a^(−n), it is not universally true (e.g. a=−2, n=3 gives 1/(−8)=−1/8). The English “the power need not be negative” is not an equivalent translation. Replace with an equivalent correct warning such as zh: “负指数幂不一定是负数；负指数表示取倒数” and en: “A negative exponent does not necessarily make the value negative; it denotes a reciprocal.”"
+      }
+    ],
+    "evidence": [
+      "Page 2: the quotient-rule derivation a^m/a^m=a^(m−m)=a^0=1 requires a≠0; the stated a^0=1, a≠0 condition is correct.",
+      "Page 3: the formula a^(−n)=1/a^n with a≠0 and positive integer n is correct; counterexample to the Chinese warning: (−2)^(−3)=1/(−2)^3=−1/8, so a negative-exponent power can be negative when the base is negative and n is odd.",
+      "Page 4: 2^(−3)=1/2^3=1/8 is verified in both languages.",
+      "Pages 5–6: 3^(−2)+5^0=1/9+1=10/9 is verified; 5^0=1 uses nonzero base 5; the practice question_id and answer_to match.",
+      "Pages 1–6: both decks have matching page order, formulas, examples, exercises and answer; no figure, figure_spec or figure_scene is present to verify; the source is an editorial supplement and the deck labels only the broad stage without claiming an exact grade or official exam provenance."
+    ]
+  }
+}
