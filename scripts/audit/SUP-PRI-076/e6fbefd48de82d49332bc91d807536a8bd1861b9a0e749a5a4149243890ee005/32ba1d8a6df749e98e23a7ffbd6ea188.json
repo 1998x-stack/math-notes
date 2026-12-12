@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-076",
+  "fingerprint": "e6fbefd48de82d49332bc91d807536a8bd1861b9a0e749a5a4149243890ee005",
+  "call_id": "32ba1d8a6df749e98e23a7ffbd6ea188",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "afec70be4e4ac2812ff1daa016b9fa8a180f911545e078898376dfdb0e4fb81e",
+  "image_sha256": [],
+  "usage": {
+    "input": 49841,
+    "output": 22507,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21763,
+    "totalTokens": 72348
+  },
+  "outcome": "completed",
+  "output_sha256": "a10c9c117a4b3ea5df6c53d4b0688e194c6f03e62d047e94646e3d5c7ed42814",
+  "completed_at": "2026-12-12T23:26:44.073090+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck goal and some takeaways state or imply “same waterline → equal mass” without consistently repeating the necessary same-boat/same-water condition. Correction: make the goal say “同一条船、同一水域且同一船身水位标记下，总质量才相等” and use “同船同水位，质量才相等” in takeaways."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The practice statement “同一水位：4 kg和5 kg” does not explicitly say the two batches are loaded together to the same mark. It could be misread as two separate batches each reaching the same waterline, which is inconsistent. Correction: “两批替代物一起放上船，水面到达同一标记；两批分别为4 kg和5 kg。” English: “The two batches, 4 kg and 5 kg, are loaded together to the same mark.”"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The label “总质量6 kg” is ambiguous between the total mass of boat plus load and the total mass of the substitute load. The sum 2+3+1=6 kg is the substitute mass, not boat+load. Correction: “替代物总质量6 kg；因船和条件相同，被测物质量也是6 kg。” English: “Total substitute mass: 6 kg. Object mass: 6 kg.”"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The answer reason “水位相同，所以质量是9 kg” omits the addition that actually produces 9. Waterline equality gives equality with the substitute load; 9 comes from 4+5. Correction: “替代物总质量4+5=9 kg；水位相同，所以被测物质量是9 kg。” English: “Substitute total 4+5=9 kg; equal waterline, so object mass is 9 kg.”"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Terminology is inconsistent: Chinese alternates “水位” and “标记,” and English alternates “waterline” and “mark.” The actual observable is the waterline mark on the same boat. Correction: use “船身水位标记” / “waterline mark” consistently in both languages."
+      }
+    ],
+    "evidence": [
+      "Page 3: 2+3+1=6 kg; under the same boat, same water and same waterline mark, the fixed boat mass cancels, so the object mass is 6 kg. The arithmetic is correct; the label “总质量” needs qualification.",
+      "Pages 4–5: 4+5=9 kg; the answer 9 kg is correct only under the intended reading that both batches are combined to the same mark. The current Chinese and English practice statements do not state “together.”",
+      "Page 2: same boat + same water + same waterline gives equal total mass; this is present in the lead, but the goal and some takeaways omit the condition.",
+      "Translation comparison: page 4 Chinese “同一水位” vs English “Same mark” is not terminologically parallel; otherwise the example, practice, answer and recap sentences are mathematically equivalent.",
+      "No figures are present, so no figure-coordinate or answer-leak issue was found. The deck claims no official curriculum or exam provenance; source scope remains an editorial supplement."
+    ]
+  }
+}
