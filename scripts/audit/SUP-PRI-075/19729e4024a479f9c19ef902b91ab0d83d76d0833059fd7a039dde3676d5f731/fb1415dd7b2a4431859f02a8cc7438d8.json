@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-075",
+  "fingerprint": "19729e4024a479f9c19ef902b91ab0d83d76d0833059fd7a039dde3676d5f731",
+  "call_id": "fb1415dd7b2a4431859f02a8cc7438d8",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "fc078b7ea1c4a4e9a176660513a545cecf53bab53b2c932a66ef15851c98ca22",
+  "image_sha256": [],
+  "usage": {
+    "input": 50860,
+    "output": 28245,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 27700,
+    "totalTokens": 79105
+  },
+  "outcome": "completed",
+  "output_sha256": "87f3a57c180ddb70aa73b85617d68d4fcf3b6ccc19e18b3703cd95054067ad09",
+  "completed_at": "2026-12-12T23:29:14.829141+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English deck uses three labels for the same quantity 节约量: “Saved” in the card 2 formula, “Savings amount” in card 5, and “Amount saved” in card 6. Standardise to “Amount saved” and use “Original use”/“New use” in the formula; otherwise bilingual term consistency is weakened."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The definition card states only 新用量≤原用量 and 原用量>0, but omits the necessary comparability condition that original and new use must be recorded under the same time/conditions/task. Card 3 does state “同一水盆、同一时段”, but card 2 and the card 7 checklist do not require recording that condition. Add the same-condition requirement to prevent invalid subtraction."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The extrapolation 15 L ÷ 3 days × 30 days = 150 L assumes a constant daily saving. The stated assumption—number of uses per day and amount used each time unchanged—fixes the new per-use amount and frequency but does not explicitly fix the baseline original per-use amount, so constant saving per use is not guaranteed. State that the daily saving amount is constant, or that both original and new per-use amounts remain unchanged."
+      }
+    ],
+    "evidence": [
+      "Card 3: 20 L − 15 L = 5 L; 5/20 = 0.25 = 25%. Correct.",
+      "Card 5/6: 30 L − 24 L = 6 L; 6/30 = 0.2 = 20%. Correct; original use 30 L > 0.",
+      "Card 4: 15 L ÷ 3 days = 5 L/day; 5 L/day × 30 days = 150 L. Arithmetic is correct, but the stated constancy assumption does not by itself fix the baseline original per-use amount.",
+      "Chinese 节约量 is rendered inconsistently in English across formula, practice, and answer pages: “Saved”, “Savings amount”, “Amount saved”.",
+      "Card 2 gives conditions only 新用量≤原用量 and 原用量>0; card 3 supplies “同一水盆、同一时段”, but card 7 records time/original/new/units without explicitly requiring the same task/conditions."
+    ]
+  }
+}
