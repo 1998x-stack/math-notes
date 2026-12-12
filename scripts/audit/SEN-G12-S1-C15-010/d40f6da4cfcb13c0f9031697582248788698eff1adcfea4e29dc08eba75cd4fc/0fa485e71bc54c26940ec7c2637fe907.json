@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S1-C15-010",
+  "fingerprint": "d40f6da4cfcb13c0f9031697582248788698eff1adcfea4e29dc08eba75cd4fc",
+  "call_id": "0fa485e71bc54c26940ec7c2637fe907",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b0afe21c22652750f4e7896681ab47e7bc951c4fc454dd2057230cba6972b03c",
+  "image_sha256": [],
+  "usage": {
+    "input": 50775,
+    "output": 10924,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10427,
+    "totalTokens": 61699
+  },
+  "outcome": "completed",
+  "output_sha256": "26b80bd77069c251698ac65c894de77a57f715bf345d55e837d96e0233a7b8ca",
+  "completed_at": "2026-12-12T14:58:49.063203+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover lead 'Turn a plane figure into a spatial sketch' is not equivalent to the Chinese '把平面图形画成有立体感的直观图'. It suggests the result is a 3D solid rather than a flat drawing that looks three-dimensional. Rewrite it as a flat pictorial drawing with a 3D appearance."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English block 'Along z: Length unchanged and perpendicular to x.' makes 'length' the subject of 'perpendicular'. The Chinese says the z-axis direction is perpendicular to the x-axis. Rewrite: 'Lengths along z are unchanged; the z-direction is perpendicular to the x-axis.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example is a drawing procedure but contains no actual figure. Add an exact diagram of the original square and its oblique image; otherwise the lesson relies only on prose for a visual drawing method."
+      }
+    ],
+    "evidence": [
+      "zh-CN p3: original square side 2; x-direction image length = 2; y-direction image length = 2 × 1/2 = 1. The resulting parallelogram has adjacent sides 2 and 1. Correct.",
+      "zh-CN p5: original square side 4; x-direction image length = 4; y-direction image length = 4 × 1/2 = 2. Answer '4 and 2' is correct.",
+      "en p3 and p5 reproduce the same arithmetic: side 2 gives 2 and 1; side 4 gives 4 and 2. No numerical discrepancy found.",
+      "zh-CN p2 states z-axis length is unchanged and the z-direction is perpendicular to x. The English p2 wording assigns 'perpendicular' to 'length', so the sentences are not mathematically equivalent.",
+      "zh-CN p1 describes a flat '直观图' that looks three-dimensional; en p1 says 'spatial sketch', which can imply a solid object.",
+      "Both languages p3 describe the oblique image as a parallelogram with sides 2 and 1, but no figure field/SVG is present to show the construction."
+    ]
+  }
+}
