@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-007",
+  "fingerprint": "4901a2b648f5e2032790c5b67e945c907f09a73cb5c727ad4a3d956ce4a5c9b1",
+  "call_id": "439f5156059c493d812228a68b5e2f8c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f9feacf4120976ba61087e555e44d2c26ba3d032970aeb7757b4d3d7a2e034c3",
+  "image_sha256": [],
+  "usage": {
+    "input": 51240,
+    "output": 14827,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14362,
+    "totalTokens": 66067
+  },
+  "outcome": "completed",
+  "output_sha256": "b9341915301eb73062cc82f98833dcb02ff0b4e3f679cd8fcf4154b2ece3305e",
+  "completed_at": "2026-12-12T20:17:18.368087+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The worked example differentiates an unnamed function and only states f′(x)=3x²−3; f(x) is never defined. Add the original function, e.g. f(x)=x³−3x (an additive constant does not affect monotonicity), before the differentiation step so the example is mathematically self-contained in both languages."
+      }
+    ],
+    "evidence": [
+      "Page 1: cover-only content; no mathematical claim requiring verification.",
+      "Page 2: independently checked f′>0 ⇒ strictly increasing and f′<0 ⇒ strictly decreasing on an interval for a differentiable f; the stated sign implications are correct. No figure is present.",
+      "Page 3: checked f(x)=x³: f′(x)=3x²≥0, with f′(0)=0 isolated, and f is strictly increasing on R; this correctly illustrates that f′≥0 gives non-decreasing while an isolated zero need not prevent strict increase.",
+      "Page 4: taking the implied f(x)=x³−3x+C gives f′(x)=3x²−3=3(x−1)(x+1); the sign chart + on (-∞,-1), − on (-1,1), + on (1,∞) and the stated monotonic intervals are correct. However, f(x) is omitted, so the differentiation step is not grounded.",
+      "Pages 5–6: checked the practice and feedback for f(x)=x³+3x: f′(x)=3x²+3=3(x²+1)>0 for all real x, so f is strictly increasing on R; the stated answer is correct.",
+      "Page 7: summary reuses only the already-checked f′ sign rules and the isolated-zero caveat; no new mathematical claim.",
+      "Bilingual comparison: zh-CN and en use the same formulas, signs, intervals, practice question and answer; the only material defect is the same missing f(x) definition on page 4 in both languages."
+    ]
+  }
+}
