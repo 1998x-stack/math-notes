@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-070",
+  "fingerprint": "91aea5ed1d68d2cfdd76e0ee15a54a8d75f02619e54556d6dfa6b1b899d4ec7a",
+  "call_id": "de15dc74c0484d6a9d62947b8795382c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f6564f93bebd704af5d7a92b804435c5fe68f90db305b5bbc606981f3f983339",
+  "image_sha256": [],
+  "usage": {
+    "input": 51071,
+    "output": 15338,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14716,
+    "totalTokens": 66409
+  },
+  "outcome": "completed",
+  "output_sha256": "0d451aae39f010adce6c334af3d37dcfa4c23deed3a8febd32f0ed75ec6fe83a",
+  "completed_at": "2026-12-12T23:22:17.877920+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The general formula appears on page 2 using n1, n2, m1, m2 before page 3 defines n as group size and m as group mean. For a primary student-feed deck, introduce a concrete table/bar model and define the symbols before the general formula, or move the example before the formula."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "'记录口径一致' / 'same record standard' is vague jargon for primary learners and does not specify the mathematical condition. Replace it with a concrete statement such as '两组用同样的单位和记录方法' / 'use the same units and recording method for both groups'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The takeaway '人数不同，合并平均数偏向人数多的一组' / 'With unequal sizes, the combined mean leans toward the group with more people' omits the condition that the two group means differ. If m1 = m2, the combined mean equals both and does not lean. Add '若两组平均数不同' / 'when the two group means differ' or state that the larger group's mean receives more weight."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The block titled '错因' / 'Why not' has role='wrong', but its text '不能把70和85直接平均' / 'Do not simply average 70 and 85' is a correct admonition, not a wrong statement. Either show the actual wrong computation (70+85)/2=77.5 with role='wrong', or change this block to neutral/correct and retitle it as a caution."
+      }
+    ],
+    "evidence": [
+      "Re-solved page 4 example: (4×80+2×92)/(4+2)=504/6=84; the stated direct-average error is (80+92)/2=86, so the wrong method and correct answer are numerically correct.",
+      "Re-solved pages 5–6 practice: 3×70=210, 2×85=170, total 380; total people 3+2=5; 380/5=76. The answer-card formula and text match.",
+      "Checked the weighted-mean domain: n1>0 and n2>0 are required so n1+n2>0 and both group means are defined; both decks state positive group sizes and a consistent recording basis, though the wording needs the page-3 clarification above.",
+      "Compared zh-CN and en pages 1–7: page order, question_id q_combined_practice / answer_to pairing, numerical formulas, and computed answers are aligned. The listed differences concern primary-level clarity, missing equality condition, and semantic role labeling rather than changing the arithmetic."
+    ]
+  }
+}
