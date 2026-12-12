@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S1-C05-02",
+  "fingerprint": "c4d2b6ad8c20a070fda857a3b7ae6e66ac7ae0b83370554adea8650764a24e7a",
+  "call_id": "45097ce0629b4942a07444dc8759ce45",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "9fe2a6c1c4710b0f7578b0641462cd8b1eb27faa68ad20050c3dd3eaeebb6088",
+  "image_sha256": [],
+  "usage": {
+    "input": 51170,
+    "output": 23542,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23111,
+    "totalTokens": 74712
+  },
+  "outcome": "completed",
+  "output_sha256": "6af200d6e260995e65eb3dcd5a41991dcbdf44b07fb4050284a938c073240a51",
+  "completed_at": "2026-12-12T19:29:54.591111+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck title/goal and cover cue promise inverse parameter inference ('反求参数' / 'parameters'), and the selected topic includes inferring μ or σ, but every example and practice only finds a quantile with known μ and σ. Add a worked example and independent practice for unknown μ or σ (e.g. using two tail probabilities) or narrow the title/goal/cue to inverse normal quantiles."
+      }
+    ],
+    "evidence": [
+      "Page 2 formula P(X>x)=1−Φ((x−μ)/σ) is correct for X~N(μ,σ²), σ>0; left tail P(X<x)=Φ((x−μ)/σ) is also correct.",
+      "Page 3 zh/en: z=(58−50)/4=2; Φ(2)=0.9772; P(X>58)=1−0.9772=0.0228, matching both languages.",
+      "Page 4 zh/en: z_{0.95}=1.6449; x=50+4×1.6449=56.5796≈56.6, matching both languages.",
+      "Page 5/6 zh/en: z_{0.90}=1.2816; a=20+3×1.2816=23.8448≈23.8 to 1 d.p.; since 0.90 is a left-tail probability >0.5, a>20; q-inverse-a and answer_to match.",
+      "Both languages have identical page order, formulas, conditions, numerical answers and practice/answer linkage; no figure/counterexample errors are present because no figure/counterexample is used.",
+      "Scope check: no card demonstrates finding μ or σ from a probability, despite the deck-level title/goal/cue including parameters; this is the basis for the P1 issue."
+    ]
+  }
+}
