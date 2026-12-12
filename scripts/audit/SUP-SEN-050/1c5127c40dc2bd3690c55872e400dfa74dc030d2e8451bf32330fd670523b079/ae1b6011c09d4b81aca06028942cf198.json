@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-050",
+  "fingerprint": "1c5127c40dc2bd3690c55872e400dfa74dc030d2e8451bf32330fd670523b079",
+  "call_id": "ae1b6011c09d4b81aca06028942cf198",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "8aa39c9e194c352ff529fc3c9b36a35dded970a413c5c3ae23a2d38f99e8baaf",
+  "image_sha256": [],
+  "usage": {
+    "input": 51401,
+    "output": 19208,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18367,
+    "totalTokens": 70609
+  },
+  "outcome": "completed",
+  "output_sha256": "7f5ed62b35322971d08232bfa4bd6d271d176c9298e19a01818c4bdb76cf611a",
+  "completed_at": "2026-12-12T21:23:17.709254+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover eyebrow is only “High school”, while Chinese is “高中 · 数列补充” and the topic is an editorial supplement. The supplement status is lost in English; add “Sequences supplement” or “Supplement” to avoid implying core curriculum coverage."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The monotonicity criterion is stated only as a_{n+1}-a_n≥0 / >0 and omits the non-increasing/strictly decreasing analogues; it also does not explicitly say “for all n”. Add “for all n” and the ≤0/<0 cases, or explicitly restrict the lesson to increasing sequences."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English lead “A positive M has |a_n|≤M for all terms.” is ungrammatical and does not explicitly assert existence of one common bound. Rewrite as “There exists a positive M such that |a_n|≤M for all n.”"
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Terminology is inconsistent: card 2 defines difference >0 as “strictly increasing/严格递增”, but cards 5–6 use “increasing/递增” for sequences proved with difference >0. Use “strictly increasing/严格递增” consistently."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English answer omits parts of the Chinese teaching sequence: lead “Compute for n≥1.” drops “and find a bound”, and result “Increasing, bounded above by 2; limit 2.” does not explicitly state “hence it converges”. Rewrite to include the bound-finding instruction and the convergence conclusion."
+      }
+    ],
+    "evidence": [
+      "Page 5: a_{n+1}-a_n = ((n+1)/(n+2) - n/(n+1)) = 1/((n+1)(n+2)) = 1/(n^2+3n+2) > 0 for n≥1; 0<a_n<1; the convergence claim is mathematically correct.",
+      "Page 6: b_{n+1}-b_n = 2(n+1)/(n+3) - 2n/(n+2) = 4/((n+2)(n+3)) = 4/(n^2+5n+6) > 0; b_n=2-4/(n+2), so 0<b_n<2 and limit 2; the answer is mathematically correct.",
+      "Page 2: the inequality criterion is valid as a universal statement over all indices n; a single positive difference does not prove strict increase, and the decreasing cases are not shown.",
+      "Page 3: the displayed formula ∃M>0 ∀n |a_n|≤M is correct; the English prose should state the same existential/common-bound meaning.",
+      "Page 4: the theorem “monotone and bounded real sequence converges” is correct; the deck correctly warns that the value is not supplied by the theorem.",
+      "Page 1: Chinese “高中 · 数列补充” marks an editorial supplement; English “High school” alone does not preserve that source-scope label.",
+      "Pages 5–6: difference >0 proves strict increase, so “increasing/递增” is weaker/ambiguous after card 2’s explicit “strictly increasing/严格递增” distinction."
+    ]
+  }
+}
