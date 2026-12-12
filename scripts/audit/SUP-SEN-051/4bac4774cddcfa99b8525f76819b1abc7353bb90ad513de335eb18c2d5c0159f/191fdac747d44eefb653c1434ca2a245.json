@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-051",
+  "fingerprint": "4bac4774cddcfa99b8525f76819b1abc7353bb90ad513de335eb18c2d5c0159f",
+  "call_id": "191fdac747d44eefb653c1434ca2a245",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "7a8167d721c73b9828c3604fb596ab0beabcce7057b9516b043f2365038bd2da",
+  "image_sha256": [],
+  "usage": {
+    "input": 52478,
+    "output": 9152,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 8432,
+    "totalTokens": 61630
+  },
+  "outcome": "completed",
+  "output_sha256": "79d0128572c15b0f528cfbcf8a3a6b073bc6bfdb956c53fb8d506923ffeb203c",
+  "completed_at": "2026-12-12T21:27:59.053762+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level title/goal says 'invariant(s)', but all worked material proves closed forms a_n=2^n−1 and b_n=n^2; no invariant quantity is identified. Reframe the goal/title as closed-form induction, or add a genuine invariant example."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The lead says 'for every k≥1, complete the base and step' (zh: 对任意 k≥1，完成基础与递推两步), which conflates the single base case P(1) with the induction step. Rewrite as 'First verify P(1); then for arbitrary k≥1 prove P(k)⇒P(k+1).'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The target closed form a_n=2^n−1 is not explicitly stated; card 3 displays only the recurrence a_{n+1}=2a_n+1, a1=1, while the lead says 'given formula/conjecture.' Add the claim a_n=2^n−1 (n≥1) before the base and induction hypothesis."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English takeaway 'the next guessed term' does not precisely match Chinese '下一项的猜想式'; it can be read as the numerical next term. Change to 'the conjectured expression for the (k+1)th term' (and page 3 cue 'Check first step' to 'Check the base case')."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Answer-card lead puts the induction hypothesis before the base check ('Assume b_k=k^2; write both steps'), although the blocks and template require base first. Rewrite as 'First verify b1=1=1^2; then assume b_k=k^2 and prove the next case.'"
+      }
+    ],
+    "evidence": [
+      "Page 3-4 independent check: a1=1=2^1−1; if a_k=2^k−1, then a_{k+1}=2(2^k−1)+1=2^{k+1}−1. The algebra and induction range k≥1 are correct.",
+      "Page 5-6 independent check: b1=1=1^2; if b_k=k^2, then b_{k+1}=k^2+2k+1=(k+1)^2. The practice has no premature proof/answer and the answer card correctly completes both steps.",
+      "Page 2 logical structure: base P(1) plus ∀k≥1[P(k)⇒P(k+1)] is sufficient; the blocks state this correctly, but the lead wording is imprecise.",
+      "Translation comparison: mathematical content and page order match across zh-CN and en for both examples; the noted issues are wording, sequencing, and claim-statement problems, not calculation errors.",
+      "Source scope: the topic is marked as an editorial syllabus extension with planned status; the deck makes no fabricated exam-board or official-coverage claim.",
+      "No P0 mathematical error, answer leakage, domain/endpoint error, or fabricated source claim found in the supplied two-language student-feed deck."
+    ]
+  }
+}
