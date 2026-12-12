@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-068",
+  "fingerprint": "19f0eba7c9c6ab7aaf04e41e3deb1b3d7497e8bc310ccf31e2c3667a783b695c",
+  "call_id": "b06a5aba8adc4306bb3531bf325a1619",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6d85b74f29e5597fa74e86b909c282c089411744c89f075018973e3f5d110347",
+  "image_sha256": [],
+  "usage": {
+    "input": 50387,
+    "output": 26975,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 26493,
+    "totalTokens": 77362
+  },
+  "outcome": "completed",
+  "output_sha256": "b90427a269688277b5c4910e21e6699decdde4d16197a2874d169e80c34c851f",
+  "completed_at": "2026-12-12T23:15:02.365444+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English MathML concatenates the number and unit: '★=4people' and '½★=2people'. Insert a visible space or nonbreaking space so the rendered text is '4 people' and '2 people'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English practice MathML concatenates '4.5icons' and '?people'. Insert spaces so it renders '4.5 icons = ? people'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The English summary says only 'if allowed', while the Chinese says '图例和数据允许' (the key and data allow). Preserve the full necessary condition: 'Only use half icons if the key and data allow them; then calculate and check units.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: full icon key 4 people and half icon 2 people are arithmetically correct when the key permits half icons; the takeaway states that condition.",
+      "Page 3: 3.5 icons = 3 full icons + 0.5 icon = 3×4 + 2 = 14 people; correct.",
+      "Pages 4-5: 4.5 icons = 4 full icons + 0.5 icon = 4×6 + 3 = 27 people; correct, and the answer is on the immediately following page.",
+      "Page 6 translation comparison: zh-CN requires both the key and the data to allow half icons; en says only 'if allowed', omitting that condition.",
+      "Pages 2 and 4 English source strings contain '<mn>4</mn><mtext>people</mtext>' and '<mn>4.5</mn><mtext>icons</mtext>' with no spacing, so localized MathML can render '4people' and '4.5icons'.",
+      "Both language decks have the same six page purposes and the same numeric formulas; no arithmetic discrepancy between zh-CN and en was found. No figure/geometry input is present, so there is no diagram-coordinate claim to verify."
+    ]
+  }
+}
