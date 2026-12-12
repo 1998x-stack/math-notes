@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-023",
+  "fingerprint": "b906e90bd100ab2bab63c5cd33f00c9e50a50fe6bb69af527eedc628aa93deb8",
+  "call_id": "b60de1e90a1c4e718f598c2a0fd46fe2",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "46a35aa8304276d2bff7e2b9afa75ad1cf1371dc70ebc4ae8c86284a5b551912",
+  "image_sha256": [],
+  "usage": {
+    "input": 50715,
+    "output": 9949,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9446,
+    "totalTokens": 60664
+  },
+  "outcome": "completed",
+  "output_sha256": "bbc6de1a17c8d50941bfee4a9b08e430db09f80684ea661b32238fb91e36c3a8",
+  "completed_at": "2026-12-12T20:40:44.481223+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "The English example card says 'Toss 2 fair coins' but omits the independence condition stated in Chinese ('独立掷'). The listed probabilities P(X=0)=1/4, P(X=1)=1/2, P(X=2)=1/4 and the four equally likely ordered outcomes require independent tosses; add 'independently' or an equivalent condition to the English prompt."
+      },
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "The English practice card says 'Toss 3 fair coins' but omits the independence condition present in Chinese. The page 5 answer (1/8, 3/8, 3/8, 1/8 from 8 equally likely outcomes) requires independent fair tosses; add 'independently' to the English question."
+      }
+    ],
+    "evidence": [
+      "Page 3 Chinese: independent fair coins give P(X=0)=1/4, P(X=1)=1/2, P(X=2)=1/4; sum is 1. Correct.",
+      "Pages 4-5 Chinese: for 3 independent fair coins with X=number of tails, P(X=0)=1/8, P(X=1)=3/8, P(X=2)=3/8, P(X=3)=1/8; sum is 1. Page 4 does not leak the answer and page 5 is linked by answer_to q-tails-3.",
+      "Page 2 and page 6: p_i≥0 and Σp_i=1 are correct checks for a finite distribution table with distinct possible values; the summary correctly says list all values, assign probabilities, then check both conditions.",
+      "Pages 1-6: no figures are used; no exam-board provenance or source claim is made; the high-school difficulty and student-feed sequence are appropriate.",
+      "Counterexample for the missing English condition: two fair but perfectly correlated coins always landing the same way have P(X=0)=1/2 and P(X=2)=1/2, not 1/4, 1/2, 1/4. Thus 'fair' alone does not establish the stated distribution."
+    ]
+  }
+}
