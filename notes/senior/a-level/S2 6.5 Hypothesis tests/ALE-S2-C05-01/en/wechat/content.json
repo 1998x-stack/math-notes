@@ -1,0 +1,156 @@
+{
+  "title": "Null and alternative hypotheses and significance level",
+  "series": "A-Level Statistics · S2 6.5 Hypothesis tests",
+  "theme": "textbook",
+  "mode": "student-feed",
+  "goal": "Given H0, H1, α and an observed result, choose a one- or two-tailed test and decide whether to reject or retain H0.",
+  "platform": "wechat",
+  "stage": "a-level",
+  "language": "en",
+  "content_type": "notes",
+  "cards": [
+    {
+      "title": "Null vs alternative",
+      "layout": "cover",
+      "purpose": "hook",
+      "eyebrow": "A-Level S2 · Hypothesis tests",
+      "lead": "Set the tail first, then use α to decide on H0.",
+      "cue": "Decision",
+      "takeaway": "Direction first; data second."
+    },
+    {
+      "title": "What H0 and H1 state",
+      "layout": "concept",
+      "purpose": "explain",
+      "lead": "Write both hypotheses before choosing the test direction.",
+      "blocks": [
+        {
+          "title": "Null hypothesis H0",
+          "math": "<math><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>p</mi><mo>=</mo><msub><mi>p</mi><mn>0</mn></msub></math>",
+          "text": "The parameter equals a given value; H0 can be rejected, not proved."
+        },
+        {
+          "title": "Alternative hypothesis H1",
+          "math": "<math><msub><mi>H</mi><mn>1</mn></msub><mo>:</mo><mi>p</mi><mo>≠</mo><msub><mi>p</mi><mn>0</mn></msub></math>",
+          "text": "State the departure to detect; use > or < for a one-tailed test."
+        }
+      ],
+      "cue": "Write in order",
+      "takeaway": "H0 must contain equality; H1 gives the direction of departure."
+    },
+    {
+      "title": "What α controls",
+      "layout": "concept",
+      "purpose": "explain",
+      "lead": "α is the maximum allowed probability of rejecting H0 when H0 is true.",
+      "formula": "<math><mi>P</mi><mo>(</mo><mtext>reject </mtext><msub><mi>H</mi><mn>0</mn></msub><mo>|</mo><msub><mi>H</mi><mn>0</mn></msub><mtext> true</mtext><mo>)</mo><mo>≤</mo><mi>α</mi></math>",
+      "blocks": [
+        {
+          "title": "Meaning of α",
+          "text": "The upper bound on the probability of rejecting H0 when H0 is true."
+        },
+        {
+          "title": "Common mistake",
+          "text": "α is not P(H0 true), and it is not the p-value computed from the data."
+        }
+      ],
+      "cue": "Set α first",
+      "takeaway": "α is chosen before data collection; the p-value is computed from the data."
+    },
+    {
+      "title": "One tail or two?",
+      "layout": "comparison",
+      "purpose": "explain",
+      "lead": "The sign in H1 determines whether the p-value uses one side or both sides.",
+      "blocks": [
+        {
+          "title": "One-tailed",
+          "math": "<math><msub><mi>H</mi><mn>1</mn></msub><mo>:</mo><mi>p</mi><mo>&gt;</mo><msub><mi>p</mi><mn>0</mn></msub><mtext> or </mtext><mi>p</mi><mo>&lt;</mo><msub><mi>p</mi><mn>0</mn></msub></math>",
+          "text": "The p-value comes from one tail only."
+        },
+        {
+          "title": "Two-tailed",
+          "math": "<math><msub><mi>H</mi><mn>1</mn></msub><mo>:</mo><mi>p</mi><mo>≠</mo><msub><mi>p</mi><mn>0</mn></msub></math>",
+          "text": "Equally extreme results in both tails contribute to the p-value."
+        }
+      ],
+      "cue": "Read H1 sign",
+      "takeaway": "Read the sign in H1 first, then take one or both tails."
+    },
+    {
+      "title": "Worked upper-tail test",
+      "layout": "concept",
+      "purpose": "example",
+      "lead": "Let H0: p = 0.5, H1: p > 0.5, n = 10, X = 8 and α = 0.05.",
+      "formula": "<math><mi>X</mi><mo>~</mo><mi>Bin</mi><mo>(</mo><mn>10</mn><mo>,</mo><mn>0.5</mn><mo>)</mo></math>",
+      "blocks": [
+        {
+          "title": "Direction",
+          "text": "H1 uses >, so use the right tail."
+        },
+        {
+          "title": "Observed",
+          "text": "X = 8, α = 0.05."
+        }
+      ],
+      "cue": "Set distribution",
+      "takeaway": "Under H0, X~Bin(10,0.5)."
+    },
+    {
+      "title": "p-value and decision",
+      "layout": "derivation",
+      "purpose": "example",
+      "lead": "Compute the right-tail probability under H0, then compare with α.",
+      "blocks": [
+        {
+          "title": "Tail probability",
+          "math": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>≥</mo><mn>8</mn><mo>)</mo><mo>=</mo><mfrac><mn>56</mn><mn>1024</mn></mfrac></math>"
+        },
+        {
+          "title": "Approximate value and decision",
+          "text": "0.0547 > 0.05, so do not reject H0."
+        }
+      ],
+      "cue": "Compare p and α",
+      "takeaway": "When the p-value exceeds α, the data are not sufficient to reject H0."
+    },
+    {
+      "title": "Practice: change α",
+      "layout": "concept",
+      "purpose": "practice",
+      "lead": "A right-tailed test has p-value about 0.0547. If α changes from 0.05 to 0.10, does the decision to reject H0 change?",
+      "blocks": [
+        {
+          "title": "Task",
+          "text": "Compare p with α only; do not recompute the distribution."
+        }
+      ],
+      "cue": "Decide alone",
+      "takeaway": "Changing α does not change the p-value.",
+      "question_id": "q-alpha-change"
+    },
+    {
+      "title": "Answer: reject at α = 0.10",
+      "layout": "summary",
+      "purpose": "answer",
+      "lead": "The p-value stays 0.0547; compare it with the new α.",
+      "blocks": [
+        {
+          "title": "At α = 0.05",
+          "text": "0.0547 > 0.05, do not reject H0."
+        },
+        {
+          "title": "At α = 0.10",
+          "text": "0.0547 < 0.10, reject H0."
+        },
+        {
+          "title": "Conclusion",
+          "text": "The decision changes; α is a threshold chosen in advance."
+        }
+      ],
+      "cue": "Threshold changed",
+      "takeaway": "The same p-value can give different decisions at different α.",
+      "answer_to": "q-alpha-change"
+    }
+  ]
+}
