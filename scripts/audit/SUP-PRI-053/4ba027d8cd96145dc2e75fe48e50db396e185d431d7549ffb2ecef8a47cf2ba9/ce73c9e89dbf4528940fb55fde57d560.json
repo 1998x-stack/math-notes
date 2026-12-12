@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-053",
+  "fingerprint": "4ba027d8cd96145dc2e75fe48e50db396e185d431d7549ffb2ecef8a47cf2ba9",
+  "call_id": "ce73c9e89dbf4528940fb55fde57d560",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "7e4635f846baf1ab621511b95b4284b63aebddc5572d668d64c5131d906132b6",
+  "image_sha256": [],
+  "usage": {
+    "input": 50729,
+    "output": 25224,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 24616,
+    "totalTokens": 75953
+  },
+  "outcome": "completed",
+  "output_sha256": "457dddbed92ab77464391f8866888262e24e5989e6549045aab9d2a83d3a5b8e",
+  "completed_at": "2026-12-12T22:54:47.174570+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English takeaway 'the most groups with the same number of each kind' is ambiguous and can mean equal pencils and erasers inside each group. Change it to 'the most groups when every group has the same number of pencils and the same number of erasers, with all items used' to match the zh-CN condition and the worked example."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English Check block drops the units and the word 'pieces': '24 ÷ 12 = 2; 36 ÷ 12 = 3.' The zh-CN block says '24 cm÷12 cm=2段; 36 cm÷12 cm=3段.' Add '24 cm ÷ 12 cm = 2 pieces; 36 cm ÷ 12 cm = 3 pieces' for primary measurement clarity."
+      }
+    ],
+    "evidence": [
+      "Page 2: factors of 24 are 1,2,3,4,6,8,12,24; factors of 36 are 1,2,3,4,6,9,12,18,36; common factors are 1,2,3,4,6,12, so GCF(24,36)=12.",
+      "Page 3: 24÷12=2 pieces and 36÷12=3 pieces with no remainder; 12 cm is the greatest common length, so the cutting answer is correct.",
+      "Page 4: groups must divide both 24 and 36, so maximum group count is GCF(24,36)=12; each group has 24÷12=2 pencils and 36÷12=3 erasers.",
+      "Page 5: practice asks for maximum groups from 18 apples and 30 oranges; any valid group count must divide both 18 and 30.",
+      "Page 6: common factors of 18 and 30 are 1,2,3,6, so GCF=6; 18÷6=3 apples and 30÷6=5 oranges per group, confirming the answer.",
+      "Page 7: recap correctly limits GCF use to equal pieces with no remainder and maximum length, or equal groups using all items with maximum group count; the caveat that GCF may not be the answer otherwise is correct.",
+      "Translation check: both languages have the same page order, formulas, common-factor lists, worked answers, practice answer pairing, and no answer leakage on page 5."
+    ]
+  }
+}
