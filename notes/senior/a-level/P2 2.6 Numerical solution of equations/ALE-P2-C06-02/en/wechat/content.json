@@ -1,0 +1,119 @@
+{
+  "title": "Iterative sequences and fixed points",
+  "series": "A-Level Maths · Numerical methods",
+  "theme": "textbook",
+  "mode": "student-feed",
+  "goal": "Iterate from a starting value and decide whether the limit is a fixed point.",
+  "platform": "wechat",
+  "stage": "a-level",
+  "language": "en",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "title": "Fixed-point iteration",
+      "eyebrow": "A-Level · Numerical methods",
+      "lead": "Compute terms from a start, then test the limit.",
+      "blocks": [
+        {
+          "title": "Core question",
+          "text": "What does repeated substitution approach?"
+        }
+      ],
+      "takeaway": "Iterate, then test convergence and the fixed point.",
+      "cue": "Goal",
+      "purpose": "hook"
+    },
+    {
+      "layout": "concept",
+      "title": "What iteration does",
+      "lead": "Start at x0 and apply the same rule F repeatedly.",
+      "formula": "<math display=\"block\"><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>F</mi><mo>(</mo><msub><mi>x</mi><mi>n</mi></msub><mo>)</mo><mo>;</mo><mi>x</mi><mo>=</mo><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+      "blocks": [
+        {
+          "title": "Sequence",
+          "text": "Repeated substitution gives x0, x1, x2, …."
+        },
+        {
+          "title": "Fixed point",
+          "text": "If the limit L exists, L lies in the domain of F, and F is continuous at L, then it satisfies the equation below.",
+          "math": "<math display=\"block\"><mrow><mi>L</mi><mo>=</mo><mi>F</mi><mo>(</mo><mi>L</mi><mo>)</mo></mrow></math>"
+        }
+      ],
+      "takeaway": "The limit must satisfy x=F(x).",
+      "cue": "Key condition",
+      "purpose": "explain"
+    },
+    {
+      "layout": "derivation",
+      "title": "Example: four steps",
+      "lead": "Use the function and starting value below.",
+      "formula": "<math display=\"block\"><mrow><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msqrt><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></msqrt><mo>,</mo><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></mrow></math>",
+      "blocks": [
+        {
+          "title": "Substitute",
+          "text": "x1=√3≈1.732; x2≈1.932; x3≈1.983; x4≈1.996."
+        },
+        {
+          "title": "Solve the fixed-point equation",
+          "text": "From x=√(x+2) with x≥0, squaring gives x²=x+2, so (x−2)(x+1)=0; take x=2."
+        }
+      ],
+      "takeaway": "The sequence appears to converge to 2.",
+      "cue": "Trend",
+      "purpose": "example"
+    },
+    {
+      "layout": "concept",
+      "title": "Practice: iterate again",
+      "lead": "Use the same method: compute three terms, then predict.",
+      "formula": "<math display=\"block\"><mrow><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>x</mi><mo>+</mo><mn>3</mn></mrow><mn>2</mn></mfrac><mo>,</mo><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></mrow></math>",
+      "blocks": [
+        {
+          "title": "Task",
+          "text": "Find x1, x2, x3 and predict the limit."
+        }
+      ],
+      "takeaway": "Substitute first, then compare consecutive terms.",
+      "cue": "Try it",
+      "question_id": "iteration-practice-1",
+      "purpose": "practice"
+    },
+    {
+      "layout": "derivation",
+      "title": "Answer and reason",
+      "lead": "Using the rule from the practice card, substitute repeatedly to get:",
+      "answer_to": "iteration-practice-1",
+      "formula": "<math display=\"block\"><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mfrac><mn>5</mn><mn>2</mn></mfrac><mo>,</mo><msub><mi>x</mi><mn>3</mn></msub><mo>=</mo><mfrac><mn>11</mn><mn>4</mn></mfrac></mrow></math>",
+      "blocks": [
+        {
+          "title": "Limit check",
+          "text": "The gap to 3 halves each time, so the limit is 3.",
+          "math": "<math display=\"block\"><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><mn>3</mn><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>(</mo><msub><mi>x</mi><mi>n</mi></msub><mo>−</mo><mn>3</mn><mo>)</mo></mrow></math>"
+        }
+      ],
+      "takeaway": "Compute three terms, then use the gap to 3 to confirm the limit.",
+      "cue": "Check answer",
+      "purpose": "answer"
+    },
+    {
+      "layout": "summary",
+      "title": "Where can we stop?",
+      "lead": "Closeness is only a clue; verify the fixed point.",
+      "formula": "<math display=\"block\"><mrow><mi>L</mi><mo>=</mo><mi>F</mi><mo>(</mo><mi>L</mi><mo>)</mo></mrow></math>",
+      "blocks": [
+        {
+          "title": "Convergence condition",
+          "text": "If the sequence tends to L and F is continuous at L, then L=F(L)."
+        },
+        {
+          "title": "Stopping check",
+          "text": "Close terms are only a clue; substitute the candidate into L=F(L)."
+        }
+      ],
+      "takeaway": "Verify convergence, then the fixed point; closeness is not proof.",
+      "cue": "Check conditions",
+      "purpose": "recap"
+    }
+  ]
+}
