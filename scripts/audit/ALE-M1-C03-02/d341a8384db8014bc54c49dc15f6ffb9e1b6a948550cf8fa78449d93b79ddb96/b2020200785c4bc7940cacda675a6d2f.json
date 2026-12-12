@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-M1-C03-02",
+  "fingerprint": "d341a8384db8014bc54c49dc15f6ffb9e1b6a948550cf8fa78449d93b79ddb96",
+  "call_id": "b2020200785c4bc7940cacda675a6d2f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "1c689400dd8f0035d745cd0f4811ebaa4f802d9a33abfb94e065bf5a3031ce68",
+  "image_sha256": [],
+  "usage": {
+    "input": 51984,
+    "output": 24942,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 24465,
+    "totalTokens": 76926
+  },
+  "outcome": "completed",
+  "output_sha256": "7ef6b1a55ab3ba5db57231a2057da0b6795bfabfb8e0a897cf8fc671ba024bd6",
+  "completed_at": "2026-12-12T17:05:18.233939+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English card 6 block title \"Check and error\" is not equivalent to Chinese \"检验与纠错\"; it omits the correction instruction and is not idiomatic. Change it to \"Check and correct the error\" or \"Check and common error\"."
+      }
+    ],
+    "evidence": [
+      "Pages 1-2: the condition is correctly stated as negligible external impulse; the formula m1u1+m2u2=m1v1+m2v2 uses signed one-dimensional velocities.",
+      "Page 3: Δp1+Δp2=0 and J1=-J2 correctly express cancellation of internal impulses under the page-1/2 condition; no domain or endpoint issue applies.",
+      "Page 4 zh-CN/en: 2(4)+3(-2)=2(-1)+3vB gives 8-6=-2+3vB, so vB=4/3 m/s; positive means right. The coefficient of restitution is 7/18 and kinetic energy falls from 22 J to 11/3 J, so the collision is physically admissible.",
+      "Page 5 zh-CN/en: 0.6(3)+0.4(-1)=1.8-0.4=1.4 kg m/s; total mass is 1.0 kg, so the common velocity is 1.4 m/s right. Kinetic energy falls from 2.9 J to 0.98 J, consistent with sticking.",
+      "Page 6 zh-CN/en: 1.8-0.4=1.0v gives v=1.4 m/s right; total momentum is 1.4 kg m/s. The sign-error feedback is mathematically correct.",
+      "Translation: masses, speeds, directions, equations and answer values match across zh-CN/en on pages 2-6; the page-6 English block-title wording is the only pedagogical mismatch.",
+      "Source scope: the deck stays within two-body one-dimensional momentum conservation and coalescence; it does not introduce coefficient of restitution or claim exam provenance."
+    ]
+  }
+}
