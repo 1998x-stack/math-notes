@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P2-C05-01",
+  "fingerprint": "b9b3c112fe852097da38ee1f1f5b1a606a25b165f478acdc3e26a7da83f950e8",
+  "call_id": "387c29a2469642928b9b8997275ab70a",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "5ab96ac39523491c35bbf15c408f7a219ec18281c43222867f51d712e67a6462",
+  "image_sha256": [],
+  "usage": {
+    "input": 53104,
+    "output": 28846,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 28031,
+    "totalTokens": 81950
+  },
+  "outcome": "completed",
+  "output_sha256": "bb0949c0c5e9e70b811f7f9494620b71ca37dad4631188ce686deb1d2637b330",
+  "completed_at": "2026-12-12T17:54:07.979555+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level assumption is incomplete: the rules on pages 2-5 and 9 use ax+b but state only a≠0. They also require a and b to be constants; otherwise d/dx[e^(ax+b)/a] is not e^(ax+b). Add 'a,b are constants, a≠0' to the rules and summary."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English check block is incomplete: 'e^{2x+1}, cos(3x).' does not state that these are the derivatives of the two antiderivatives and can be misread as the antiderivatives themselves. Replace with 'Differentiating the two antiderivatives gives e^{2x+1} and cos(3x).'"
+      },
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "English 'Factors 3, 2' mistranslates Chinese '系数 3、2'. In this context 3 and 2 are inner x-coefficients, not factors. Replace with 'Coefficients 3 and 2 (inner coefficients).'"
+      },
+      {
+        "page": 9,
+        "severity": "P1",
+        "message": "The quick-reference summary omits necessary domain restrictions: reciprocal requires ax+b≠0, and sec² requires cos(ax+b)≠0. Also a≠0 is placed only under the trig block though it applies to the general formula. Add these conditions beside the relevant lines/formula."
+      }
+    ],
+    "evidence": [
+      "Page 1: cover only; Chinese and English titles/lead align; no mathematical claim to verify.",
+      "Pages 2-5: independent differentiation gives d/dx[e^(ax+b)/a]=e^(ax+b) (a≠0), d/dx[ln|ax+b|/a]=1/(ax+b) (ax+b≠0), d/dx[-cos(ax+b)/a]=sin(ax+b), d/dx[sin(ax+b)/a]=cos(ax+b), and d/dx[tan(ax+b)/a]=sec²(ax+b) (cos(ax+b)≠0). Formulas are correct for constant a,b; the missing constant assumption is noted.",
+      "Page 6: d/dx[(1/2)e^(2x+1)]=e^(2x+1) and d/dx[(1/3)sin(3x)]=cos(3x). Both worked-example answers are correct; the English check sentence is incomplete.",
+      "Pages 7-8: ∫(e^(3x-2)-sin(2x+1))dx = (1/3)e^(3x-2)+(1/2)cos(2x+1)+C; differentiating returns e^(3x-2)-sin(2x+1); domain is all real. The answer is correct; English 'Factors' should be 'coefficients'.",
+      "Page 9: the general rule ∫f(ax+b)dx=F(ax+b)/a+C is valid for constant a≠0 and F'=f, but the summary omits the reciprocal and sec² domain restrictions stated on pages 3 and 5.",
+      "Translation check: all other Chinese/English pairs match mathematically; no human or external verification is claimed."
+    ]
+  }
+}
