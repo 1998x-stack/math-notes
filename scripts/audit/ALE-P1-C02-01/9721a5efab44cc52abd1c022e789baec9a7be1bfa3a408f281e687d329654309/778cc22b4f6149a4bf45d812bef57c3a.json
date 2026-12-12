@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P1-C02-01",
+  "fingerprint": "9721a5efab44cc52abd1c022e789baec9a7be1bfa3a408f281e687d329654309",
+  "call_id": "778cc22b4f6149a4bf45d812bef57c3a",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "8f50340d5a698d2c888d8fcf81795bcd876a0916590587ad6658a51297e1d3f8",
+  "image_sha256": [],
+  "usage": {
+    "input": 51098,
+    "output": 26306,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 25891,
+    "totalTokens": 77404
+  },
+  "outcome": "completed",
+  "output_sha256": "834a8f0262a677117432e8e4647c07009b70989ec17704fd09804870e2c2260e",
+  "completed_at": "2026-12-12T16:03:34.054618+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The zh-CN cover lead “先定输入，再由限制求定义域与值域。” is not equivalent to the en lead “Use restrictions to find domain and range.” The Chinese wording suggests fixing inputs before applying restrictions, which reverses the intended method. Replace it with “先看输入限制，再求定义域与值域。” to match the English and the lesson sequence."
+      }
+    ],
+    "evidence": [
+      "Re-solved both languages page 4: f(x)=1/(x−3). Domain: x−3≠0, so x≠3. Range: solving y=1/(x−3) gives x=3+1/y; y=0 is impossible, and every y≠0 gives x≠3, so range is y≠0. Correct.",
+      "Re-solved both languages pages 5–6: g(x)=√(x−2). Domain: x−2≥0, so x≥2, i.e. [2,∞), including endpoint 2. Range: √(x−2)≥0, and every y≥0 is attained by x=y²+2≥2, so range is [0,∞), including endpoint 0. Correct.",
+      "Checked definition page 2 in both languages: range definition is correct; domain formula is acceptable as a real-valued-expression shorthand alongside the stated “allowed inputs” lead.",
+      "Checked translations pages 2–6: mathematical conditions, formulas, answers, interval endpoints and common-error statements are equivalent between zh-CN and en.",
+      "No figures are used, so no figure-specific mismatch exists. No exam-board provenance is invented beyond the catalog’s A-Level P1 scope. Difficulty and practice/feedback sequence are appropriate for A-Level P1 student-feed notes."
+    ]
+  }
+}
