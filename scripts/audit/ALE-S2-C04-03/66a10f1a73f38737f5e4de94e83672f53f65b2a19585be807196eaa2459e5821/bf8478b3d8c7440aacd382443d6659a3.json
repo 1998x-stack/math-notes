@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S2-C04-03",
+  "fingerprint": "66a10f1a73f38737f5e4de94e83672f53f65b2a19585be807196eaa2459e5821",
+  "call_id": "bf8478b3d8c7440aacd382443d6659a3",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "46fd88173fd377b33adf2f84021e6471422e2d9352ac8209bf3dff80402a19f6",
+  "image_sha256": [],
+  "usage": {
+    "input": 51956,
+    "output": 20575,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19877,
+    "totalTokens": 72531
+  },
+  "outcome": "completed",
+  "output_sha256": "5f3818cab1f8ccc08e07b3b8afb9334e83daf5470ec3c0af01a7f743486d4742",
+  "completed_at": "2026-12-12T19:55:18.579688+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover takeaway \"Bias is about expectation.\" drops the Chinese contrast \"不看单样本\" (not a single sample). Bias is a property of an estimator over repeated sampling, so the omission weakens the intended misconception warning. Correction: \"Bias is about expectation, not a single sample.\""
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The card is labelled as a key identity / derivation and cues \"推导\", but it only states E(S)=(n−1)σ² and then divides. It does not show why that expectation holds, so the deck's central \"why n−1\" explanation is asserted rather than derived. Correction: add the standard step E(S)=E[Σ(Xᵢ−X̄)²]=nσ²−n(σ²/n)=(n−1)σ² under iid finite variance, or relabel the card as a stated identity and adjust the cue."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English practice lead \"Find the unbiased estimate s².\" omits \"of the population variance\" present in the Chinese \"求总体方差的无偏估计 s²\". The target parameter is implicit and the question becomes tautological. Correction: \"Find the unbiased estimate of the population variance, s².\""
+      },
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "English summary lead \"Use divisor n−1 for σ².\" omits \"estimate\" and \"population variance\" and can be misread as dividing σ² by n−1. Correction: \"Use divisor n−1 to estimate the population variance σ².\""
+      }
+    ],
+    "evidence": [
+      "Page 2: Under a random sample with finite mean, E(x̄)=μ by linearity of expectation; correct.",
+      "Page 3: For iid finite-variance data with n>1, s²=Σ(xᵢ−x̄)²/(n−1) satisfies E(s²)=σ²; correct.",
+      "Page 4: From E(S)=(n−1)σ² and s²=S/(n−1), E(s²)=σ²; algebra correct, but the identity is asserted rather than derived.",
+      "Page 5: x̄=(2+4+6)/3=4; squared deviations 4,0,4 sum 8; s²=8/(3−1)=4; correct.",
+      "Page 6/7: x̄=(1+3+5+7)/4=4; squared deviations 9,1,1,9 sum 20; s²=20/(4−1)=20/3; correct.",
+      "Page 8: The n-divisor estimator has expectation (n−1)σ²/n, so it is biased; the n−1 estimator is unbiased; correct.",
+      "Translation check: pages 1, 6 and 8 English omit pedagogical elements present in Chinese; detailed in issues.",
+      "Source scope: Content matches the planned A-Level S2 6.4 unbiased-estimation topic; no false official-coverage claim found."
+    ]
+  }
+}
