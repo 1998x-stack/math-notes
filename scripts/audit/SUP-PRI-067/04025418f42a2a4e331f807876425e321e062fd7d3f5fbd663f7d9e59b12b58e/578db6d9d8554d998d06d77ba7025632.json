@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-067",
+  "fingerprint": "04025418f42a2a4e331f807876425e321e062fd7d3f5fbd663f7d9e59b12b58e",
+  "call_id": "578db6d9d8554d998d06d77ba7025632",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "1c1b88d4d860a1ef8b352323ee81d5cd62b310310692c6634314cbc5835430cf",
+  "image_sha256": [],
+  "usage": {
+    "input": 50025,
+    "output": 15821,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15178,
+    "totalTokens": 65846
+  },
+  "outcome": "completed",
+  "output_sha256": "4f70b2eb905a40d077a35c32fead4beb15d1f8df3ed533f076b3fd476c472b0e",
+  "completed_at": "2026-12-12T23:11:10.145238+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover takeaway 'Clear questions prevent duplicates and gaps' strengthens the Chinese '记录少重复遗漏' into 'prevent' and attributes the result only to clear questions. Correction: 'Clear questions and a clear record method reduce duplicates and omissions.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English record rule says 'check gaps', omitting '重复' (duplicates) from '查重复遗漏'. Correction: 'keep raw records and check for duplicates or omissions.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English uses 'objects' for '对象' on pages 1–2 ('objects and record method', 'Question, objects, record'). In a survey context this is unnatural and can mean inanimate objects; use 'people/items surveyed' or 'respondents' consistently."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English worked-example lead 'Survey 22 classmates' favourite sport; choose one' does not clearly render '每人只选一项'; 'choose one' has no clear subject and can read as an instruction to the reader. Correction: 'Ask each of 22 classmates to choose exactly one favourite sport.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Both languages conclude '记录完整'/'the record is complete' from the category counts summing to 22. A matching total is only a consistency check; one duplicate plus one omission can still sum to 22. Correction: 'The tally agrees with the 22 respondents; raw records must still be checked for duplicates or omissions.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English practice prompt 'Survey 20 classmates' favourite season' is ungrammatical and makes the season the object of 'survey'. Correction: 'Ask 20 classmates about their favourite season' or 'Survey 20 classmates about their favourite season.'"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English answer takeaway '5 choose winter' has an omitted subject/agreement problem. Correction: '5 students chose winter' (or '5 students choose winter')."
+      }
+    ],
+    "evidence": [
+      "Page 2: the rule 'non-overlapping categories covering all objects' is mathematically correct for a frequency table; raw-record checking is correctly required there.",
+      "Page 3: 8+6+5+3=22 is arithmetically correct, but the sum alone does not exclude a duplicate/omission pair; this is the basis for the page-3 completeness issue.",
+      "Page 4: 20−4−6−5=5; page 5 checks 4+6+5+5=20, so winter=5 is correct in both languages.",
+      "Both decks use the same five-page sequence and the same numerical data; no false grade/exam provenance is claimed. English translation issues are noted above."
+    ]
+  }
+}
