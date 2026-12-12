@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-001",
+  "fingerprint": "b1a81bd3beaf5c53229c1c75d4f5c57ab6db9b89d8ef1137b2aa03c28b6d15e0",
+  "call_id": "60fd2504130f4c18957dc1f824fbe2bd",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "c75b56c00cf2c760277940a5922b614cebd13bc1a7dc0d123a56e5b64a736e85",
+  "image_sha256": [],
+  "usage": {
+    "input": 50832,
+    "output": 13040,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12477,
+    "totalTokens": 63872
+  },
+  "outcome": "completed",
+  "output_sha256": "747714837d95095c2df513883db600cf0186f4d0b95714df5a47667d26139446",
+  "completed_at": "2026-12-12T20:04:16.436508+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "Both decks' feedback card uses f′(x)=2x to answer the instantaneous rate at x=2, but the deck only defines f′(x) as a difference-quotient limit and never works that limit for x². The only worked example (p4) computes an average rate. Add a worked limit such as [f(2+h)−f(2)]/h=(4+4h+h²−4)/h=4+h→4, or derive f′(x)=2x from the limit, before the independent practice."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The English takeaway says “As Q→P, the secant approaches the tangent,” while the Chinese requires Q to approach P along the curve. Without “along the curve,” the English statement is not mathematically justified. Change it to “As Q approaches P along the curve, the secant approaches the tangent.”"
+      }
+    ],
+    "evidence": [
+      "Deck-level: source is an editorial high-school supplement with grade null; the decks do not claim exact grade or exam provenance.",
+      "p2: average-rate formula and conditions checked; a≠b prevents a zero denominator and endpoint values f(a), f(b) must exist.",
+      "p3: derivative preset checked: P=(1,1), Q=(2,4); secant slope is (4−1)/(2−1)=3, and the tangent at P has slope 2.",
+      "p4: (f(2)−f(1))/(2−1)=(4−1)/1=3; the tangent slope 2 at x=1 is correct.",
+      "p5: difference quotient [f(x+h)−f(x)]/h with h≠0 is correct; the finite two-sided limit definition of instantaneous rate is correct.",
+      "p6: f(3)=9 and f(2)=4 give average rate 5; the instantaneous rate at x=2 is (4+4h+h²−4)/h=4+h→4. No answer is exposed on the practice page.",
+      "p7: stated answers 5 and 4 are correct, but the deck jumps to f′(x)=2x without deriving it.",
+      "Translation check: p1–p7 mathematical values align across languages; p3 English omits the Chinese condition “along the curve.”",
+      "Both decks were checked page by page; p6 has question_id practice-1 and p7 has matching answer_to practice-1."
+    ]
+  }
+}
