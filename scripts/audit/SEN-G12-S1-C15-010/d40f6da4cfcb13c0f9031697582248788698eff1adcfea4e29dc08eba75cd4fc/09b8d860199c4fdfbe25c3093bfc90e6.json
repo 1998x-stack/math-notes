@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S1-C15-010",
+  "fingerprint": "d40f6da4cfcb13c0f9031697582248788698eff1adcfea4e29dc08eba75cd4fc",
+  "call_id": "09b8d860199c4fdfbe25c3093bfc90e6",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "689046b90a059550857e6cc03cc32ebf86d9ed7b46624e795a2b3125af3d2932",
+  "image_sha256": [],
+  "usage": {
+    "input": 51684,
+    "output": 29209,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 28625,
+    "totalTokens": 80893
+  },
+  "outcome": "completed",
+  "output_sha256": "e920e8592d2b6f2789cc729c4bbe522a0fe9ef2386ac6667155c618390eecdac",
+  "completed_at": "2026-12-12T15:02:20.826613+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level scope/definition mismatch: the source topic defines 直观图 as a method for representing space figures (空间图形), but the cover says '把平面图形画成有立体感的直观图' and the only worked figure is a square. The visible/hidden-line rule appears only in the recap and is never applied. Correction: add a simple solid example (e.g. cuboid/cube) using x/y/z scaling and dashed hidden edges, or explicitly retitle/reframe the note as '斜二测长度规则' and state that it is a prerequisite step for space figures."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The note states the z-direction rule ('沿 z 方向的长度不变；z 轴方向与 x 轴垂直') and promises three length rules, but the worked example (square) and independent practice use only x and y; the z rule is never applied or assessed. Correction: include a z-direction segment or a simple solid example/practice, or narrow the goal/title to the two planar rules and defer z to a later note."
+      }
+    ],
+    "evidence": [
+      "Page 3 figure: original square A(0,0), B(2,0), C(2,2), D(0,2) has side 2; image E(3,0), F(5,0), G(5+√2/2,√2/2), H(3+√2/2,√2/2) gives EF=2, EH=1, and angle FEH=45°, so the image parallelogram with adjacent sides 2 and 1 is correct.",
+      "Pages 4-5: original square side 4 with sides parallel to x/y gives image x-side 4 and y-side 4×1/2=2; the answer 4 and 2 is correct.",
+      "Page 2: the x unchanged, y halved, z unchanged, and y-at-45°/135° statements are mathematically correct.",
+      "Both languages have matching mathematical content for the square example and the 4/2 practice; no calculation or translation math mismatch was found. The remaining defects are scope/pedagogical: the source topic is about space figures and hidden edges, while the deck only demonstrates a plane square and never applies z or visible/hidden lines."
+    ]
+  }
+}
