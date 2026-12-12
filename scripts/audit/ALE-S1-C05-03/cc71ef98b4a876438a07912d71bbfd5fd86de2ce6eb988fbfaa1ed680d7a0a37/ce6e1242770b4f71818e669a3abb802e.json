@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S1-C05-03",
+  "fingerprint": "cc71ef98b4a876438a07912d71bbfd5fd86de2ce6eb988fbfaa1ed680d7a0a37",
+  "call_id": "ce6e1242770b4f71818e669a3abb802e",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "29c868c9c21da84fb6a72afdb79044e5d520c1d2abc92ab01423699720d5004d",
+  "image_sha256": [],
+  "repair_round": 1,
+  "usage": {
+    "input": 55977,
+    "output": 8906,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 6976,
+    "totalTokens": 64883
+  },
+  "outcome": "completed",
+  "output_sha256": "e385fb30700c04e8610053d4df703296ab98b7cd54ac1a947eba17a75c4058e6",
+  "completed_at": "2026-12-12T19:28:40.542288+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "二项分布的正态近似",
+      "series": "A-Level S1 · 正态分布",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "给定二项分布，检查 np 与 n(1−p)，并用连续性修正求近似概率。",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "title": "二项分布的正态近似",
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "A-Level S1 · 学生版",
+          "lead": "检查 np 与 n(1−p)，再用连续性修正。",
+          "cue": "适用条件",
+          "takeaway": "先看条件，再近似。"
+        },
+        {
+          "title": "何时可以使用？",
+          "layout": "concept",
+          "purpose": "explain",
+          "eyebrow": "条件与参数",
+          "lead": "若 np 与 n(1−p) 都大于 5，可用正态近似。",
+          "formula": "<math display=\"block\"><mi>μ</mi><mo>=</mo><mi>n</mi><mi>p</mi><mo>,</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mi>n</mi><mi>p</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo></math>",
+          "figure": "normal-symmetric",
+          "caption": "示意图：均值 μ，标准差 σ；不表示具体概率。",
+          "cue": "核心思路",
+          "takeaway": "条件满足后，标准化；整数计数用半单位边界。"
+        },
+        {
+          "title": "例题：P(X≤18)",
+          "layout": "derivation",
+          "purpose": "example",
+          "eyebrow": "连续性修正",
+          "lead": "设 X ~ B(50,0.4)，求 P(X≤18) 的近似值。",
+          "formula": "<math display=\"block\"><mi>z</mi><mo>=</mo><mfrac><mrow><mn>18.5</mn><mo>−</mo><mn>20</mn></mrow><msqrt><mn>12</mn></msqrt></mfrac></math>",
+          "blocks": [
+            {
+              "title": "检查与修正",
+              "text": "np=20，n(1−p)=30，均大于5；P(X≤18) 用上界18.5。"
+            },
+            {
+              "title": "结果",
+              "text": "μ=20，σ=√12，所以 P(X≤18)≈0.333。"
+            }
+          ],
+          "cue": "关键一步",
+          "takeaway": "离散变量先加 0.5 到上界，再标准化。"
+        },
+        {
+          "title": "独立练习",
+          "layout": "concept",
+          "purpose": "practice",
+          "eyebrow": "你来试试",
+          "lead": "设 X ~ B(80,0.3)，求 P(X≥20) 的近似值。先检查条件。",
+          "formula": "<math display=\"block\"><mi>X</mi><mo>∼</mo><mi>B</mi><mo>(</mo><mn>80</mn><mo>,</mo><mn>0.3</mn><mo>)</mo><mo>,</mo><mi>P</mi><mo>(</mo><mi>X</mi><mo>≥</mo><mn>20</mn><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "提示",
+              "text": "先算 np 与 n(1−p)，再选择修正后的边界。"
+            }
+          ],
+          "cue": "独立试做",
+          "takeaway": "先写条件，再动笔近似。",
+          "question_id": "q1"
+        },
+        {
+          "title": "答案与反馈",
+          "layout": "summary",
+          "purpose": "answer",
+          "eyebrow": "对应练习",
+          "lead": "X ~ B(80,0.3)：np=24，n(1−p)=56，均大于5。",
+          "formula": "<math display=\"block\"><mi>z</mi><mo>=</mo><mfrac><mrow><mn>19.5</mn><mo>−</mo><mn>24</mn></mrow><msqrt><mn>16.8</mn></msqrt></mfrac></math>",
+          "blocks": [
+            {
+              "title": "修正后",
+              "text": "P(X≥20) 用下界19.5；μ=24，σ²=16.8。"
+            },
+            {
+              "title": "结果",
+              "text": "z≈−1.098，概率≈0.864。"
+            }
+          ],
+          "cue": "纠错线索",
+          "takeaway": "下界减 0.5，再标准化。",
+          "answer_to": "q1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Normal approximation to binomial",
+      "series": "A-Level S1 · Normal distribution",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "Given a binomial distribution, check np and n(1−p), then use a continuity correction to approximate a probability.",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "title": "Binomial to Normal",
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "A-Level S1 · Student",
+          "lead": "Check np and n(1−p), then use a continuity correction.",
+          "cue": "Check first",
+          "takeaway": "Check conditions before approximating."
+        },
+        {
+          "title": "When to use it?",
+          "layout": "concept",
+          "purpose": "explain",
+          "eyebrow": "Conditions",
+          "lead": "If np and n(1−p) both exceed 5, use a normal approximation.",
+          "formula": "<math display=\"block\"><mi>μ</mi><mo>=</mo><mi>n</mi><mi>p</mi><mo>,</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mi>n</mi><mi>p</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo></math>",
+          "figure": "normal-symmetric",
+          "caption": "Schematic: mean μ, standard deviation σ; no numeric probability.",
+          "cue": "Core idea",
+          "takeaway": "Once conditions hold, standardise; use half-unit boundaries for integer counts."
+        },
+        {
+          "title": "Example: P(X ≤ 18)",
+          "layout": "derivation",
+          "purpose": "example",
+          "eyebrow": "Continuity correction",
+          "lead": "Let X ~ B(50,0.4). Approximate P(X ≤ 18).",
+          "formula": "<math display=\"block\"><mi>z</mi><mo>=</mo><mfrac><mrow><mn>18.5</mn><mo>−</mo><mn>20</mn></mrow><msqrt><mn>12</mn></msqrt></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Check and correct",
+              "text": "np=20 and n(1−p)=30, both greater than 5; for P(X ≤ 18), use 18.5."
+            },
+            {
+              "title": "Result",
+              "text": "μ=20, σ=√12, so P(X ≤ 18) ≈ 0.333."
+            }
+          ],
+          "cue": "Key step",
+          "takeaway": "Add 0.5 to the upper bound, then standardise."
+        },
+        {
+          "title": "Independent practice",
+          "layout": "concept",
+          "purpose": "practice",
+          "eyebrow": "Your turn",
+          "lead": "Let X ~ B(80,0.3). Approximate P(X ≥ 20). Check conditions first.",
+          "formula": "<math display=\"block\"><mi>X</mi><mo>∼</mo><mi>B</mi><mo>(</mo><mn>80</mn><mo>,</mo><mn>0.3</mn><mo>)</mo><mo>,</mo><mi>P</mi><mo>(</mo><mi>X</mi><mo>≥</mo><mn>20</mn><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "Hint",
+              "text": "Find np and n(1−p), then choose the corrected boundary."
+            }
+          ],
+          "cue": "Try independently",
+          "takeaway": "Write conditions before approximating.",
+          "question_id": "q1"
+        },
+        {
+          "title": "Answer and feedback",
+          "layout": "summary",
+          "purpose": "answer",
+          "eyebrow": "Practice answer",
+          "lead": "X ~ B(80,0.3): np=24, n(1−p)=56, both greater than 5.",
+          "formula": "<math display=\"block\"><mi>z</mi><mo>=</mo><mfrac><mrow><mn>19.5</mn><mo>−</mo><mn>24</mn></mrow><msqrt><mn>16.8</mn></msqrt></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Corrected",
+              "text": "For P(X ≥ 20), use 19.5; μ=24, σ²=16.8."
+            },
+            {
+              "title": "Result",
+              "text": "z ≈ −1.098, probability ≈ 0.864."
+            }
+          ],
+          "cue": "Check yourself",
+          "takeaway": "Subtract 0.5 from the lower bound, then standardise.",
+          "answer_to": "q1"
+        }
+      ]
+    }
+  }
+}
