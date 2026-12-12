@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-036",
+  "fingerprint": "5875826a1bbcdfbd1ffdba35384021ea2da3786057defdd0e7e6143d7735d665",
+  "call_id": "0c869bf9a70545fab2763c73c4b70aff",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "8e47d82dde01b80ef1e647a43919d374d78047f91b5d6ee195c13bb060acbe21",
+  "image_sha256": [],
+  "usage": {
+    "input": 50854,
+    "output": 12957,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12496,
+    "totalTokens": 63811
+  },
+  "outcome": "completed",
+  "output_sha256": "f219ac2fa560009208a2647c8832fd251f30b3fa22ede13b6ea41fde74fd653c",
+  "completed_at": "2026-12-12T22:25:32.986331+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The English deck omits explicit units for remainders on pages 2–5: “6 full vehicles, 2 left”, “2 remain”, “the number left”, “Answer: 7 boxes, 3 left”, and “leaving 3” do not say students or biscuits. This is ambiguous for primary readers (e.g. “2 left” can be read as 2 vehicles left) and fails the primary-stage explicit-unit check. Add the nouns consistently: “2 students left”, “2 students remain”, “the number of biscuits left”, “3 biscuits left”, and “leaving 3 biscuits”."
+      }
+    ],
+    "evidence": [
+      "Page 2: 38 = 6×6 + 2, remainder 2 < 6; quotient/remainder relation is correct.",
+      "Page 3: 38 ÷ 6 = 6 remainder 2, so least vehicles = 6 + 1 = 7; 6×6+2=38 and 7×6=42≥38, so the answer is correct.",
+      "Page 4: 45 ÷ 6 = 7 remainder 3; 6×7+3=45; 7 full boxes and 3 biscuits left, so the practice prompt and answer are mathematically correct.",
+      "Page 5: answer and check match 45 ÷ 6 = 7 remainder 3; no numeric answer is printed on page 4, so no answer leakage.",
+      "Page 6: summary correctly distinguishes rounding up for least vehicles from not counting the remainder as a full box and reporting it separately.",
+      "Chinese deck checked page by page; definitions, conditions, answers, and practice/answer adjacency are correct. English mathematics is equivalent, but the omitted remainder units create the P1 clarity/translation defect.",
+      "No figures are used, so no SVG geometry or label checks apply.",
+      "Source scope: no exam-board or authentic-problem claim; stage is primary and no specific grade is asserted."
+    ]
+  }
+}
