@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S2-C17-005",
+  "fingerprint": "e17a46e7e8c2abd17920cdc03d0580bcf06f8b2afa2d897b06dbe43652b28942",
+  "call_id": "488268c56d1d4db29ee1d4951db70077",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "09a156fa63487589b40eb0c061e3f0055c730d478d45031e2eb507ed1a5e3935",
+  "image_sha256": [],
+  "repair_round": 5,
+  "usage": {
+    "input": 56311,
+    "output": 5708,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 3290,
+    "totalTokens": 62019
+  },
+  "outcome": "completed",
+  "output_sha256": "6ade81c5eb69244bee761f9168c456632f7c5ac62125e56ff3ad2f71f4060276",
+  "completed_at": "2026-12-12T15:47:34.246003+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "条件概率与独立事件",
+      "series": "高三 · 概率论初步",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "给定 P(B)>0，能计算 P(A|B)，并用 P(A∩B)=P(A)P(B) 判断独立。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "source": "https://github.com/1998x-stack/manim_math/blob/313f1c0b2265640651795ec4ea65b91886c6ffb3/files/grade12.json",
+      "cards": [
+        {
+          "title": "条件概率与独立事件",
+          "layout": "cover",
+          "eyebrow": "高中 · 学生笔记",
+          "lead": "用骰子题分清条件概率与独立。",
+          "blocks": [
+            {
+              "title": "本页目标",
+              "text": "会算 P(A|B)，会用乘积判断独立。"
+            }
+          ],
+          "cue": "先看条件",
+          "takeaway": "分母 P(B) 必须为正。",
+          "purpose": "hook"
+        },
+        {
+          "title": "先除以 P(B)",
+          "layout": "concept",
+          "lead": "已知 B 发生，样本空间缩小到 B。",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>A</mi><mo>|</mo><mi>B</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo>(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><mi>B</mi><mo>)</mo></mrow></mfrac></math>",
+          "blocks": [
+            {
+              "title": "定义",
+              "text": "P(B)>0 时，按上式定义条件概率。"
+            },
+            {
+              "title": "注意",
+              "text": "P(A|B) 与 P(B|A) 一般不相等。"
+            }
+          ],
+          "cue": "条件检查",
+          "takeaway": "先确认 P(B)>0。",
+          "purpose": "explain"
+        },
+        {
+          "title": "乘法公式与独立",
+          "layout": "derivation",
+          "lead": "当 P(B)>0 时，移项得到乘法公式；独立另有乘积判据。",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>A</mi><mo>)</mo><mi>P</mi><mo>(</mo><mi>B</mi><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "乘法公式",
+              "text": "P(B)>0 时，P(A∩B)=P(B)P(A|B)。"
+            },
+            {
+              "title": "判据",
+              "text": "P(B)>0 时，P(A|B)=P(A) 也可检验独立。"
+            }
+          ],
+          "cue": "判断独立",
+          "takeaway": "独立看 P(A∩B) 是否等于 P(A)P(B)。",
+          "purpose": "explain"
+        },
+        {
+          "title": "例题：掷骰子",
+          "layout": "derivation",
+          "lead": "掷一枚均匀的六面骰子。A={2,4,6}，B={3,6}。",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>A</mi><mo>|</mo><mi>B</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "交集",
+              "text": "A∩B={6}，P(A∩B)=1/6，P(B)=1/3。"
+            },
+            {
+              "title": "结论",
+              "text": "P(A)=1/2，所以 P(A|B)=P(A)，A 与 B 独立。"
+            }
+          ],
+          "cue": "看结论",
+          "takeaway": "条件概率等于原概率，正是独立信号。",
+          "purpose": "example"
+        },
+        {
+          "title": "独立练习",
+          "layout": "concept",
+          "lead": "掷同一枚均匀骰子。C={1,2}，D={2,3}。求 P(C|D)，并判断 C 与 D 是否独立。",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>C</mi><mo>|</mo><mi>D</mi><mo>)</mo><mo>=</mo><mo>?</mo></math>",
+          "blocks": [
+            {
+              "title": "先算",
+              "text": "先求 P(D) 与 P(C∩D)。"
+            },
+            {
+              "title": "再判断",
+              "text": "比较 P(C∩D) 与 P(C)P(D)。"
+            }
+          ],
+          "cue": "独立试做",
+          "takeaway": "先条件，再独立。",
+          "purpose": "practice",
+          "question_id": "practice-1"
+        },
+        {
+          "title": "答案与反馈",
+          "layout": "derivation",
+          "lead": "P(D)=1/3，P(C∩D)=1/6。",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>C</mi><mo>|</mo><mi>D</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "独立检查",
+              "text": "P(C)P(D)=1/9≠1/6，所以不独立。"
+            },
+            {
+              "title": "常见错误",
+              "text": "把 P(C|D) 与 P(C) 混为一谈。"
+            }
+          ],
+          "cue": "核对理由",
+          "takeaway": "答案 1/2；独立检查看乘积。",
+          "purpose": "answer",
+          "answer_to": "practice-1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Conditional probability and independent events",
+      "series": "Upper secondary · Introduction to probability",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Given P(B)>0, compute P(A|B) and use P(A∩B)=P(A)P(B) to test independence.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "source": "https://github.com/1998x-stack/manim_math/blob/313f1c0b2265640651795ec4ea65b91886c6ffb3/files/grade12.json",
+      "cards": [
+        {
+          "title": "P(A|B) & Independence",
+          "layout": "cover",
+          "eyebrow": "High school · Student notes",
+          "lead": "Use a die: conditional or independent?",
+          "blocks": [
+            {
+              "title": "Goal",
+              "text": "Compute P(A|B); test independence by product."
+            }
+          ],
+          "cue": "Check condition",
+          "takeaway": "P(B) must be positive.",
+          "purpose": "hook"
+        },
+        {
+          "title": "Divide by P(B)",
+          "layout": "concept",
+          "lead": "Given B occurs, restrict the sample space to B.",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>A</mi><mo>|</mo><mi>B</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo>(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><mi>B</mi><mo>)</mo></mrow></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Definition",
+              "text": "When P(B)>0, define conditional probability by the formula."
+            },
+            {
+              "title": "Note",
+              "text": "P(A|B) and P(B|A) are generally not equal."
+            }
+          ],
+          "cue": "Check condition",
+          "takeaway": "First confirm P(B)>0.",
+          "purpose": "explain"
+        },
+        {
+          "title": "Product formula & independence",
+          "layout": "derivation",
+          "lead": "When P(B)>0, rearranging gives the multiplication rule; independence has a product test.",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>A</mi><mo>)</mo><mi>P</mi><mo>(</mo><mi>B</mi><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "Multiplication rule",
+              "text": "When P(B)>0, P(A∩B)=P(B)P(A|B)."
+            },
+            {
+              "title": "Test",
+              "text": "When P(B)>0, P(A|B)=P(A) also tests independence."
+            }
+          ],
+          "cue": "Test independence",
+          "takeaway": "Check whether P(A∩B) equals P(A)P(B).",
+          "purpose": "explain"
+        },
+        {
+          "title": "Example: roll a die",
+          "layout": "derivation",
+          "lead": "Roll a fair six-sided die. A={2,4,6}, B={3,6}.",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>A</mi><mo>|</mo><mi>B</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Intersection",
+              "text": "A∩B={6}; P(A∩B)=1/6, P(B)=1/3."
+            },
+            {
+              "title": "Conclusion",
+              "text": "P(A)=1/2, so P(A|B)=P(A); independent."
+            }
+          ],
+          "cue": "Read result",
+          "takeaway": "Conditional probability matching the original probability signals independence.",
+          "purpose": "example"
+        },
+        {
+          "title": "Independent practice",
+          "layout": "concept",
+          "lead": "Roll the same fair die. C={1,2}, D={2,3}. Find P(C|D) and decide whether C and D are independent.",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>C</mi><mo>|</mo><mi>D</mi><mo>)</mo><mo>=</mo><mo>?</mo></math>",
+          "blocks": [
+            {
+              "title": "First",
+              "text": "First find P(D) and P(C∩D)."
+            },
+            {
+              "title": "Then",
+              "text": "Compare P(C∩D) with P(C)P(D)."
+            }
+          ],
+          "cue": "Try independently",
+          "takeaway": "Condition first, then independence.",
+          "purpose": "practice",
+          "question_id": "practice-1"
+        },
+        {
+          "title": "Answer and feedback",
+          "layout": "derivation",
+          "lead": "P(D)=1/3, P(C∩D)=1/6.",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>C</mi><mo>|</mo><mi>D</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Check independence",
+              "text": "P(C)P(D)=1/9≠1/6, so not independent."
+            },
+            {
+              "title": "Common error",
+              "text": "Confusing P(C|D) with P(C)."
+            }
+          ],
+          "cue": "Check reason",
+          "takeaway": "Answer 1/2; independence checks the product.",
+          "purpose": "answer",
+          "answer_to": "practice-1"
+        }
+      ]
+    }
+  }
+}
