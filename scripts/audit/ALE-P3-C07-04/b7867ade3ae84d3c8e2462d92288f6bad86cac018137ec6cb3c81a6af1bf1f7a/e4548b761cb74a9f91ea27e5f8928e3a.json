@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P3-C07-04",
+  "fingerprint": "b7867ade3ae84d3c8e2462d92288f6bad86cac018137ec6cb3c81a6af1bf1f7a",
+  "call_id": "e4548b761cb74a9f91ea27e5f8928e3a",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "53c1df0ddbb15c292276c5a9f82ec0d416da3f52ed6f9b0021d40de979ceaf87",
+  "image_sha256": [],
+  "usage": {
+    "input": 51746,
+    "output": 18404,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17580,
+    "totalTokens": 70150
+  },
+  "outcome": "completed",
+  "output_sha256": "bac1e490c30c6fc387f8c04b94f5c886e2495a2aa613e6bb0821f231eeacc166",
+  "completed_at": "2026-12-12T18:43:40.363395+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 7,
+        "severity": "P0",
+        "message": "The recap says '方向平行→平行' / 'Parallel directions: parallel.' This omits the coincident/same-line case. If d ∥ e and the lines share a point, they are the same line (or intersect in infinitely many points), not distinct parallel lines. The earlier cards tell students to check for a common point but never state the outcome. Add a coincident/same-line branch (or explicitly restrict the deck to distinct lines) and align page 7 with pages 2 and 4."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The general method '先解 x、y，再检验 z' / 'Solve x and y first, then test z' is stated without the required non-degeneracy condition. If the x,y coefficient determinant is zero, those two equations do not determine t,u; students must choose another coordinate pair with nonzero determinant or solve the full system. State this condition and mention the dependent/no-solution cases."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The formula a+td=b+ue is the main definition but a,b,d,e are not defined on the card as position/direction vectors and t,u are not stated to be real parameters. The MathML also does not mark vector quantities. Add explicit notation (bold/arrow vectors or a sentence defining a,b,d,e and t,u∈R) so the equation cannot be read as scalar."
+      }
+    ],
+    "evidence": [
+      "Page 3, both languages: L1=(1,2,0)+t(2,-1,1), L2=(3,1,1)+u(0,1,1). x: 1+2t=3 gives t=1; y: 2-t=1+u gives u=0; z: t=1+u gives 1=1. Intersection is (3,1,1). Correct.",
+      "Pages 5-6, both languages: L1=(1,0,1)+t(1,2,-1), L2=(2,3,0)+u(0,1,1). x: 1+t=2 gives t=1; y: 2t=3+u gives u=-1; z: 1-t=u gives 0=-1, a contradiction. No intersection. Directions (1,2,-1) and (0,1,1) are not parallel because the x-component 1 cannot equal k*0; hence the lines are skew. Correct.",
+      "Page 7 conflicts with pages 2 and 4: page 2 says if d ∥ e, test for a common point; page 7 reduces the rule to 'parallel directions -> parallel' and therefore misclassifies coincident lines.",
+      "Page 2 takeaway and page 7 first block assume x,y can always solve for t,u. This fails, for example, when the direction vectors have proportional x,y components and the x,y equations are dependent or inconsistent; another coordinate pair or the full system is then required.",
+      "Page 2 formula uses a,b,d,e without on-card vector definitions; both language versions render the same ambiguous a+td=b+ue expression.",
+      "Translation check: pages 3, 5 and 6 contain the same coordinate equations and arithmetic in zh-CN and en; pages 1, 2, 4 and 7 convey the same instructional prose. No translation-specific mathematical error was found.",
+      "Source-scope check: the topic is an editorial_syllabus_extension under 9709 §3.7 and is marked planned; the deck labels A-Level P3 but does not claim official Cambridge coverage, so no source-scope overclaim was found."
+    ]
+  }
+}
