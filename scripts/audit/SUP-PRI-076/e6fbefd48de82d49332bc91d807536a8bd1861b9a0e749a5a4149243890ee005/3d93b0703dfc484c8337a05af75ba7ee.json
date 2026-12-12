@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-076",
+  "fingerprint": "e6fbefd48de82d49332bc91d807536a8bd1861b9a0e749a5a4149243890ee005",
+  "call_id": "3d93b0703dfc484c8337a05af75ba7ee",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "685f31364213880b4fa223496df03f79a700a8859e2a4a21b82868a6b940d5ad",
+  "image_sha256": [],
+  "usage": {
+    "input": 50096,
+    "output": 18104,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17435,
+    "totalTokens": 68200
+  },
+  "outcome": "completed",
+  "output_sha256": "8d49c868e991eabaa9fe6da017377bd016aa6aba1c96ce866e70eb641c5ba9c7",
+  "completed_at": "2026-12-12T23:28:48.096471+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The condition is written only as a necessary condition ('总质量才相等' / 'only when ... are total masses equal'), but the lesson uses the sufficient direction (same mark -> equal total mass) to justify substitution. State the forward implication explicitly for a fixed boat and water, e.g. '若水面到达同一标记，则总质量相等' / 'if the water reaches the same mark, the total masses are equal'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example and practice use '同一船身水位标记' / 'same waterline mark' without explicitly stating that the object was first loaded to establish that mark. Add the missing step: load the object, mark the waterline, replace it with substitutes until the same mark is reached."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The English practice asks for the object's mass from two substitute batches but does not state the object's initial mark premise; the English cover also omits the 'weighing the elephant' context, so the problem is not self-contained. Add the object-mark step in both languages."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English 'water area' is an ambiguous translation of '水域'; it can mean surface area rather than the same body of water. Use 'same body of water' to preserve the equal-density condition."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Translation inequivalence: Chinese '才能等量代换' means 'only then can you make an equal substitution'; English 'equal mass only then' and page 2 'equal mass' change the claim. Also page 4 cue '先想条件' (think about the conditions) vs 'Check mark' narrows the instruction. Align the English with the Chinese pedagogical claim."
+      }
+    ],
+    "evidence": [
+      "Page 3 arithmetic: 2+3+1=6 kg; correct. Page 5 arithmetic: 4+5=9 kg; correct. Both use the same unit kg.",
+      "Page 2: for the same boat and same body of water, equal waterline mark means equal displaced volume, hence equal buoyant force and equal total mass; the boat's own mass is common and cancels. The deck states only '才/only when', not the sufficient direction used in the example.",
+      "Page 4: the answer 9 kg follows only if the object previously produced the reference waterline mark; that premise is implicit in the Chinese title '称象' but not stated in the practice text and is absent from the English cover.",
+      "Translation check: '水域' -> 'water area' is ambiguous; '才能等量代换' -> 'equal mass only then' is not the same claim; '先想条件' -> 'Check mark' omits the condition-checking instruction.",
+      "All six cards were checked; no figure/domain/endpoint issues arise because the deck uses only whole-kilogram addition within 10."
+    ]
+  }
+}
