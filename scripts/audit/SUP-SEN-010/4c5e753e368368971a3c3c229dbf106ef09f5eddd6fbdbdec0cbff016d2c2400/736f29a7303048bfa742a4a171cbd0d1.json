@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-010",
+  "fingerprint": "4c5e753e368368971a3c3c229dbf106ef09f5eddd6fbdbdec0cbff016d2c2400",
+  "call_id": "736f29a7303048bfa742a4a171cbd0d1",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "8362675886af3142cbd82eb23e78c58f88e02c9432c529f9dbece41000c17b86",
+  "image_sha256": [],
+  "usage": {
+    "input": 51255,
+    "output": 9220,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 8705,
+    "totalTokens": 60475
+  },
+  "outcome": "completed",
+  "output_sha256": "6049f4b0491dded34b3dc14f7906e7354e95323d44179b4842eca283d383723b",
+  "completed_at": "2026-12-12T20:21:22.323915+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Derivative proofs' is not equivalent to the Chinese '导数与不等式证明' and can be read as proofs about derivatives; it drops the inequality focus. Replace with 'Inequality proofs' or 'Proving inequalities with derivatives' while keeping the lead."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "In both languages the exponential worked example never explicitly states the target inequality e^x ≥ x+1 or its domain x∈R. Card 4 proves F≥0 but the learner must infer the original claim. State the inequality and domain before introducing F, or in the card 4 lead."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "In both decks the main formula is G′(x)=1−1/x, but G(x)=x−1−ln x is only introduced in a block below. This reverses the logical order. Define G first, then show G′, then the sign/minimum analysis."
+      }
+    ],
+    "evidence": [
+      "Pages 3–4: F(x)=e^x−x−1, F′(x)=e^x−1; F′<0 for x<0, F′>0 for x>0, F(0)=0, so F(x)≥0 and e^x≥x+1, equality only at x=0. The calculation is correct; the omitted explicit domain/inequality statement is pedagogical, not a false result.",
+      "Pages 5–6: For x>0, G(x)=x−1−ln x, G′(x)=1−1/x. On (0,1), G′<0; on (1,∞), G′>0; G(1)=0, so G(x)≥0 and ln x≤x−1, equality only at x=1. Domain x>0 and endpoint behavior are consistent.",
+      "Translation check: cards 2, 4, 5, 6, 7 instructional prose and MathML match mathematically, except the English cover title and the card 6 definition/derivative ordering issue.",
+      "Source scope: deck is a high-school editorial supplement and does not claim official curriculum/exam provenance; no figures are used, so no diagram checks apply."
+    ]
+  }
+}
