@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P1-C01-06",
+  "fingerprint": "65124f2c420f61bc8a30d12f73f9faf00ba07043789bab2f4f7528dbc7184367",
+  "call_id": "e2cf6cb11b774fffb94a4d3d59d1dd3f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6b953b6ec738694a9edf8e86624191b446f2a2e915960336e6ab6eb546c945ba",
+  "image_sha256": [],
+  "usage": {
+    "input": 52534,
+    "output": 15764,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15044,
+    "totalTokens": 68298
+  },
+  "outcome": "completed",
+  "output_sha256": "8fe39fa8337ec866d6dbfa9f6da481cb1a1d29ed1e41b90558a41c24ca02e998",
+  "completed_at": "2026-12-12T17:28:26.100055+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover route/lead is not equivalent to the Chinese: “Square → vertex → opening” translates 配方 as “Square” (suggesting squaring the expression), and the lead omits “find the vertex” and “determine the extremum.” Correction: “Complete the square → vertex → opening”; “Complete the square to find the vertex, then use the opening direction to determine the extremum.”"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English explanation ends “the sign of a decides” without an object; Chinese says “a 的符号决定最值.” Correction: “the sign of a determines whether k is a minimum or maximum” or “determines the extremum.”"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Chinese uses “取得点” for an x-value (“取得点是 x=3”; repeated on pages 5–6), but the attainment point on the graph is (h,k), not x=h. This weakens the value/location distinction. Correction: “在 x=3 处取得最大值 4” or “取得最值时的 x 值为 3”; reserve “点” for (3,4)."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English lead “Check each item after completing the square” mistranslates “做完题后逐项检查” (after finishing the problem) and incorrectly narrows the checklist to the square-completion step. Correction: “Check each item after finishing the problem.”"
+      }
+    ],
+    "evidence": [
+      "zh-CN p2 and en p2: a≠0, x∈R; (x−h)²≥0; a>0 gives global minimum k at x=h; a<0 gives global maximum k at x=h. Mathematical content is correct.",
+      "zh-CN p3 and en p3: (x−2)²−3 = x²−4x+1; vertex (2,−3); a=1>0 gives global minimum −3 at x=2; figure_spec a=1,h=2,k=−3 matches the formula.",
+      "zh-CN p4 and en p4: 4−(x−3)² = −x²+6x−5; a=−1<0 gives global maximum 4 at x=3; the wrong statement “maximum is x=3” is correctly rejected.",
+      "zh-CN p5/p6 and en p5/p6: −(x−2)²+5 = −x²+4x+1; global maximum 5 at x=2; practice page has question_id q1 and the next page has matching answer_to q1; practice page does not leak the answer.",
+      "zh-CN p7 and en p7: checklist correctly states a≠0 and global extrema on R; the source’s optional restricted-interval extension is omitted rather than misrepresented, so no endpoint claim is made.",
+      "Translation/pedagogy checks found the P1 issues on pages 1, 2, 4–6, and 7; all arithmetic and answer checks pass, so the defects are wording/terminology rather than P0 mathematical errors."
+    ]
+  }
+}
