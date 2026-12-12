@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "EXT-GEO-ellipse-reflection",
+  "fingerprint": "99125b08dc86ca697f27f667f1d25887b98fa1f8e903aeb4da055a54c174969b",
+  "call_id": "b49ede70be9e4ad19836bf209656cac6",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3d91e7c7b6cbbbe1221bc484a12bbeb1e6c3b0cbbd696ad35b02dc422a6f9a39",
+  "image_sha256": [],
+  "usage": {
+    "input": 51175,
+    "output": 15405,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14773,
+    "totalTokens": 66580
+  },
+  "outcome": "completed",
+  "output_sha256": "51c8d162d251cc0edbe7a49910918c392f12c62ec9fb173757101ab5c82475aa",
+  "completed_at": "2026-12-12T20:08:07.908112+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both decks state PF₁+PF₂=2a and introduce the normal relation without explicitly saying P=(x,y) lies on the ellipse. The displayed equation alone does not bind P to the ellipse; add “设 P(x,y) 在椭圆上” / “Let P(x,y) lie on the ellipse” before the focal-radius and normal statements."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The “why the normal bisects” card only asserts that the sum of unit vectors is parallel to n; it does not define the unit vectors or show the comparison. Add the unit vectors from P to F₁ and P to F₂ and a short algebraic check that their sum is parallel to (x/a²,y/b²)."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English lead “P not collinear” is incomplete/ambiguous; write “P is not collinear with F₁ and F₂” to match the Chinese condition and avoid an underspecified assumption."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English “tangent -9/20” omits “slope”; the Chinese says “切线斜率 -9/20”. Write “tangent slope -9/20” or “the slope of the tangent is -9/20”."
+      }
+    ],
+    "evidence": [
+      "Page 4: P(0,3) satisfies 0²/25+3²/9=1; tangent is y=3; PF₁=PF₂=5; 5+5=10=2a with a=5; reflected direction from (4,3) to (4,-3) passes through F₂(4,0).",
+      "Page 5: P(3,12/5) satisfies 9/25+(144/25)/9=9/25+16/25=1; n=(3/25,(12/5)/9)=(3/25,4/15); normal slope=(4/15)/(3/25)=20/9; tangent slope=-9/20.",
+      "Page 3: at P(0,3), unit vectors from P to the foci sum to (-4/5,-3/5)+(4/5,-3/5)=(0,-6/5), parallel to n=(0,1/3); the mathematical claim is correct, but the deck does not show this comparison.",
+      "Page 2: The focal-radius identity requires P on the ellipse; the deck displays the ellipse equation but does not explicitly bind P to it.",
+      "Page 6: answer values in both languages agree with the independent calculation; only the English “tangent” wording is incomplete.",
+      "No exam-board provenance or fabricated source is claimed; the topic source is an editor summary and the examples are self-contained."
+    ]
+  }
+}
