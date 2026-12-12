@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-053",
+  "fingerprint": "a665fea49230d7af1c7dc044c73456d30624cf60b7e94e744bd665e2e17a20f8",
+  "call_id": "754ff7795fc646879d7a1e82190f0764",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "46e638a5c184a0ef626484a428d21815fd95b1d462d4d05fff152a87af7440e1",
+  "image_sha256": [],
+  "usage": {
+    "input": 51067,
+    "output": 15749,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15267,
+    "totalTokens": 66816
+  },
+  "outcome": "completed",
+  "output_sha256": "67ecd1a751762a2d647fe71b104594fabe1f13eeb40894c5dac32b428b75a179",
+  "completed_at": "2026-12-12T21:29:13.270760+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The deck's goal and page 2 present e=c/a as a 'unified ratio' and state ellipse: 0<e<1 without explicitly scoping to a non-circular ellipse. A circle is an ellipse with e=0 (c=0), so the classification 0<e<1, e=1, e>1 omits the circle case; page 6 later says 'non-circular ellipse, c>0', creating an internal inconsistency. Correction: either state the non-circular-ellipse scope consistently on the cover/goal/page 2 (and note e=0 for a circle), or include the circle case and write 0≤e<1 for ellipses. Also separate e=c/a (ellipse/hyperbola) from e=1 by focus-directrix definition (parabola) rather than calling e=c/a the unified ratio for all conics."
+      }
+    ],
+    "evidence": [
+      "Page 3 zh-CN/en: ellipse a=5, c=3 gives e=3/5; 0<3/5<1 is correct for a non-circular ellipse.",
+      "Pages 4-5 zh-CN/en: a=3, c=5 gives e=5/3>1, so the conic is a hyperbola; page 4 does not reveal the answer and page 5 gives the matching answer.",
+      "Page 2: e=c/a and hyperbola e>1 imply c>a>0 when a>0; the parabola is correctly stated as e=1 by definition, but the heading 'unified ratio e=c/a' is overbroad because the parabola does not use c/a.",
+      "Page 6: summary explicitly writes 'non-circular ellipse, c>0', which conflicts with the unqualified ellipse range 0<e<1 on page 2 and the deck goal.",
+      "Bilingual check: all six pages have matching mathematical prose and MathML; the only substantive discrepancy is the non-circular/circle scope described above. No figures are used, so no SVG geometry checks apply."
+    ]
+  }
+}
