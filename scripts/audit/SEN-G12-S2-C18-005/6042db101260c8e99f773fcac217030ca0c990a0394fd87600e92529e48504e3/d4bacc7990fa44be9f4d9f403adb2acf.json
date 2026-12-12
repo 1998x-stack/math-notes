@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S2-C18-005",
+  "fingerprint": "6042db101260c8e99f773fcac217030ca0c990a0394fd87600e92529e48504e3",
+  "call_id": "d4bacc7990fa44be9f4d9f403adb2acf",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "8808bfc77179d937cb7c9fe120d391ca2eddd76477d7962f0a1b969234f634da",
+  "image_sha256": [],
+  "usage": {
+    "input": 52365,
+    "output": 23460,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 22961,
+    "totalTokens": 75825
+  },
+  "outcome": "completed",
+  "output_sha256": "2ec027de6a864ead0bef79bbfa6d5bbae322a0be3bd26fb829ec41bf123fe028",
+  "completed_at": "2026-12-12T15:54:45.665502+00:00",
+  "result": {
+    "verdict": "pass",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [],
+    "evidence": [
+      "Deck-level: both languages use the same 7-card sequence and identical data sets; scope is high-school basic statistics with no invented exam provenance.",
+      "p2: Independently checked v=Σ(xi−x̄)²/n and σ=√v; the card consistently treats v as descriptive variance when the data set is the population.",
+      "p3: Checked s²=Σ(xi−x̄)²/(n−1), n≥2; the unbiased-estimator condition is stated as random sample, finite variance, n≥2 in both languages.",
+      "p4: For 2,4,6, x̄=4; squared deviations (−2)²+0²+2²=8; v=8/3; s²=8/(3−1)=4; s=2. zh-CN and en MathML agree.",
+      "p5: For x̄=4 and v=8/3, CV=√(8/3)/4=√6/6; positive-mean and ratio-scale conditions are present in both languages.",
+      "p6: For 1,3,5,7, x̄=16/4=4; squared deviations 9+1+1+9=20; v=20/4=5; s²=20/(4−1)=20/3; since x̄>0, CV=√5/4. No answer is shown on the practice page.",
+      "p7: Answer v=5, s²=20/3, CV=√5/4 matches the independent re-solve; answer_to 'disp-practice-1' pairs with the p6 question_id.",
+      "Translation check: p1–p7 prose and MathML correspond; p3 conditions and p5 positive-mean/ratio-scale conditions are retained in English; p6's conditional CV request is equivalent because x̄=4>0.",
+      "No figure or diagram inputs are used, so there is no SVG geometry or answer-leak-through-figure issue to verify."
+    ]
+  }
+}
