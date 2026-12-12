@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S1-C05-01",
+  "fingerprint": "3ada013dfc2cfa98f08dba7d0d33bb09d3b4d3988c2c76975bb2e1cc1acc4e0b",
+  "call_id": "04ad8981a45743e7882be19472e89923",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e004f83efe4130eaeb4b6db6925939953e71dc97eb3b774f7de8963a914ca43e",
+  "image_sha256": [],
+  "usage": {
+    "input": 51411,
+    "output": 12569,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11901,
+    "totalTokens": 63980
+  },
+  "outcome": "completed",
+  "output_sha256": "9563f99c0d866af8ed067a74574ce209bccb58e01f16c577b6631378311a9a75",
+  "completed_at": "2026-12-12T19:28:20.983699+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "zh-CN and en cover takeaways are mathematically imprecise: Z=(X−μ)/σ changes both location and scale; the English 'changes scale, not position' is false, and the Chinese '只改变尺度' omits the location shift. Revise to: standardisation changes location and scale but preserves relative position measured in standard-deviation units."
+      },
+      {
+        "page": 5,
+        "severity": "P0",
+        "message": "zh-CN and en answer takeaways misidentify the area: Φ(−0.6)=0.2743 is the area to the left of z=−0.6, not the area to the left of the mean (which is 0.5). Revise to 'a negative z-value gives the cumulative area to the left of that z-value'."
+      },
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "zh-CN and en wrong-method explanations say dividing by σ² instead of σ makes the z-value 'too small'; this is sign-dependent. For X<μ such as X=17 under N(20,5²), the wrong calculation gives z=(17−20)/25=−0.12 versus correct −0.6, so the numeric value is greater, while only |z| is too small. Revise to 'the denominator is too large, so |z|/the standardised distance is underestimated'."
+      }
+    ],
+    "evidence": [
+      "Page 2 formula Z=(X−μ)/σ with σ>0 and Z~N(0,1) checked; condition is correct.",
+      "Page 3: (13−10)/2=1.5; Φ(1.5)=0.9332, correct for P(X<13).",
+      "Pages 4–5: (17−20)/5=−0.6; Φ(−0.6)=0.2743; practice question_id normal-practice-1 is paired with answer_to on the immediately following page, and the practice page does not show the answer.",
+      "Page 5 error check: 0.2743 is P(Z<−0.6), i.e. area left of z=−0.6; P(Z<0)=0.5, so 'area left of the mean' is incorrect.",
+      "Page 6 counterexample: for X=17 under N(20,5²), wrong denominator 25 gives z=−0.12, which is not less than correct z=−0.6; the 'too small' wording fails for negative deviations.",
+      "Page 1: standardisation is the affine map x↦(x−μ)/σ; it shifts by −μ and scales by 1/σ, preserving relative position in SD units, not unchanged position.",
+      "Bilingual check: pages 2–4 and 7 are mathematically equivalent in zh-CN/en; no exam-board claim or out-of-scope right-tail/interval method is asserted, and the deck is within the stated left-tail standardisation goal."
+    ]
+  }
+}
