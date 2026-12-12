@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-035",
+  "fingerprint": "919f9eda16ecae4072e24b3d04d7f132841414b0374ce1c7a3b69540f67de3c1",
+  "call_id": "fa9cce5a5d32431bbd9c1551a7889fff",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "53b83a5df32c1f00baedfd95e756d3f4f8af9ea2f089059c378a8cb617550fac",
+  "image_sha256": [],
+  "usage": {
+    "input": 51743,
+    "output": 11276,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10761,
+    "totalTokens": 63019
+  },
+  "outcome": "completed",
+  "output_sha256": "7f453f81b963b35e70ef4945f6ee43f1a2cf9c313e4ae5224cffc2e621a78c4b",
+  "completed_at": "2026-12-12T23:43:49.372229+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P0",
+        "message": "Both zh-CN and en answer cards conclude that because M(4,3) is equidistant from A(2,1) and B(6,5), 'so it is the midpoint' / '故为中点'. Equidistance alone is insufficient: points on the perpendicular bisector of AB are equidistant from A and B but need not lie on AB. The coordinate averages are correct, but the justification must add that M lies on segment AB (A, M, B collinear) or state that M came from the midpoint formula and AM=MB is only a consistency check. Clarify the same 'check equal distances' wording on page 6 if it is intended as verification."
+      }
+    ],
+    "evidence": [
+      "Page 2: A(0,0), B(4,2) gives midpoint (2,1); AM²=MB²=5 and A, M, B are collinear, matching the formula and scene constraints.",
+      "Page 3: A(1,2), B(5,6) gives M=((1+5)/2,(2+6)/2)=(3,4); AM²=2²+2²=8 and MB²=8, correct.",
+      "Page 4: A(2,1), B(6,5) gives expected M=((2+6)/2,(1+5)/2)=(4,3); the practice page does not reveal this value.",
+      "Page 5: the x/y computations to (4,3) are correct and AM²=MB²=8, but equidistance alone does not imply midpoint; e.g. (5,2) is equidistant from A and B (distance squared 10 to each) but is not on segment AB. Need also A, M, B collinear/on-segment.",
+      "Page 6: the midpoint formula and 'any segment' scope are correct; distance equality is a true midpoint property but is only a necessary consistency check, not a sufficient verification by itself.",
+      "Both language decks have the same page sequence, formulas, numerical examples, practice/answer pairing, and the same page 5 logical gap; the English wording matches the Chinese mathematical statements and examples without an additional mathematical translation divergence."
+    ]
+  }
+}
