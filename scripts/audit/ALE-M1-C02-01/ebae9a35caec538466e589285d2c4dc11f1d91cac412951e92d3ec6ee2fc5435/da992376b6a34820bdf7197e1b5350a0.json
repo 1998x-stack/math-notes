@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-M1-C02-01",
+  "fingerprint": "ebae9a35caec538466e589285d2c4dc11f1d91cac412951e92d3ec6ee2fc5435",
+  "call_id": "da992376b6a34820bdf7197e1b5350a0",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "47efc0b754918b5eb43150a63df8e20014e47b921fbac236cf15dfe91250c5bf",
+  "image_sha256": [],
+  "usage": {
+    "input": 51856,
+    "output": 12743,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11688,
+    "totalTokens": 64599
+  },
+  "outcome": "completed",
+  "output_sha256": "c149dc0ada0acc4a4388c786fb1f8e3848c41ebb6032d4d1f76f7c2c82426489",
+  "completed_at": "2026-12-12T16:48:56.997186+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P0",
+        "message": "Both decks give only x(0)=0, x(2)=6, x(5)=2 and then claim distance = 10 m. Positions at sampled times do not determine path length unless motion is specified as monotone on each interval; extra reversals would change distance. State an explicit path assumption or provide velocity/path data. Displacement 2 m is correct."
+      },
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "The average velocity 2/5=0.4 m/s is correct from displacement, but average speed 10/5=2 m/s depends on the unjustified distance 10 m from page 5. Add the missing path assumption or revise the example."
+      },
+      {
+        "page": 7,
+        "severity": "P0",
+        "message": "The practice asks for distance and average speed from only x(0)=4, x(3)=10, x(8)=1. Displacement is determined, but distance is path-dependent. Without a monotonic/path assumption, distance and average speed are not determined. Specify the path or ask only for displacement/average velocity."
+      },
+      {
+        "page": 8,
+        "severity": "P0",
+        "message": "The answer distance 15 m and average speed 15/8 m/s rely on the same missing path assumption from page 7. Displacement −3 m and average velocity −3/8 m/s are correct; distance and average speed are not established by the stated data alone."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover is not pedagogically equivalent to Chinese: zh title asks '位移还是路程？' and lead mentions straight-line motion plus distinguishing direction and speed; en uses 'Signed motion' and 'Use a positive direction', dropping the displacement-vs-distance focus and straight-line context. Revise the English cover to match the Chinese teaching hook."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English lead 'Velocity is displacement over time' is ambiguous and can denote average velocity, while the formula v=dx/dt is instantaneous. Chinese says '位移对时间的变化率'. Use 'rate of change of displacement with respect to time' and distinguish instantaneous speed |v| from average speed."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English lead 'Acceleration is velocity change over time' is similarly ambiguous and can denote average acceleration, while a=dv/dt is instantaneous. Use 'rate of change of velocity'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Both languages state the same-sign/opposite-sign speed rule without the necessary condition v≠0. At v=0 the sign of v is undefined and the rule cannot be applied. Add 'when v≠0' and handle the rest case separately."
+      }
+    ],
+    "evidence": [
+      "Page 2: Δx=x2−x1; displacement can be negative, while distance is path length and nonnegative. Definitions are correct.",
+      "Page 3: v=dx/dt; instantaneous speed is |v|. Average velocity uses Δx/Δt, but average speed uses path length/Δt.",
+      "Page 4: a=dv/dt; for v≠0, same sign of a and v means speed increasing and opposite signs means speed decreasing; v=0 needs a separate statement.",
+      "Page 5 check: displacement = 2−0 = 2 m. Claimed distance 6+4=10 m is valid only if motion is monotone on [0,2] and [2,5]. Counterexample meeting the sampled positions: 0→10→6 on the first interval gives first-interval distance 10+4=14 m and total distance 18 m, not 10 m.",
+      "Page 6 check: average velocity = 2/5 = 0.4 m/s is correct; average speed = 10/5 = 2 m/s inherits page 5's missing path assumption.",
+      "Page 7 check: displacement = 1−4 = −3 m. Claimed distance 6+9=15 m is valid only with a monotonic-segment assumption. Counterexample: 4→12→10 on the first segment gives 8+2=10 m instead of 6 m while meeting x(3)=10.",
+      "Page 8 check: average velocity = −3/8 m/s is correct; distance 15 m and average speed 15/8 m/s inherit page 7's missing path assumption.",
+      "Translation check: page 1 zh title/hook versus en 'Signed motion'; page 3 and page 4 use 'over time' where Chinese uses '变化率' (rate of change). These are not sentence-level mathematical equivalents.",
+      "Source scope: the decks do not label the examples as authentic exam questions; topic metadata is editorial syllabus extension with planned status. No fake exam-board provenance was found."
+    ]
+  }
+}
