@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S1-C14-004",
+  "fingerprint": "1368ea7f09349902934fb873dc2d87795e8c2fe1b442fc8812b606dce93dc76b",
+  "call_id": "0dd95d10b6d24961840a3fe31358cbd2",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "8bcd85685b0cc0d2ef3c96acb617b7aae2d9c213aa4c604944ee3820d2550fd5",
+  "image_sha256": [],
+  "usage": {
+    "input": 51508,
+    "output": 20715,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20035,
+    "totalTokens": 72223
+  },
+  "outcome": "completed",
+  "output_sha256": "5ffec9f2086d9a2a535bb192b7a482dabfe9acb299e9513dd7edac05f2a4b415",
+  "completed_at": "2026-12-12T15:06:45.526678+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Chinese cover takeaway '垂直平面，不是只垂直于一条线。' and English 'It is perpendicular to every line in the plane.' are not equivalent: the English states the full definition, while the Chinese only gives a contrast. Align both to a precise statement, e.g. '直线垂直于平面内每一条直线。' / 'It is perpendicular to every line in the plane.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The explanatory text '两条相交直线都要垂直。' / 'Both intersecting lines must be perpendicular.' omits the object of perpendicularity and can be misread as requiring the two lines to be perpendicular to each other. Rewrite as '直线 l 要与两条相交直线都垂直。' / 'The line must be perpendicular to both intersecting lines.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English block title 'Same plane' is not equivalent to '同垂一面'. The Chinese means both lines are perpendicular to the same plane; 'Same plane' could be read as the two lines lying in one plane. Use 'Both perpendicular to one plane' or 'Perpendicular to the same plane'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Chinese practice title includes '证' (prove), but English title 'Practice: BD⊥plane ACC1A1' omits the proof instruction. Use 'Practice: prove BD⊥plane ACC1A1' or equivalent."
+      }
+    ],
+    "evidence": [
+      "Page 2 definition and test theorem are standard: l⊥α iff l is perpendicular to every line in α; the test requires l perpendicular to two intersecting lines in α.",
+      "Page 3 counterexample check: take α: z=0, m: x-axis, n: x-axis shifted to y=1, l: y-axis; l is perpendicular to both parallel lines m,n but l is not perpendicular to α, confirming parallel lines are insufficient.",
+      "Pages 5-7 coordinate check: A(0,0,0), B(1,0,0), C(1,1,0), D(0,1,0), A1(0,0,1). For page 5, AA1=(0,0,1), AB=(1,0,0), AD=(0,1,0); dot products are 0, and AB,AD intersect at A and lie in plane ABCD, so AA1⊥plane ABCD.",
+      "Pages 6-7 coordinate check: BD=(-1,1,0), AC=(1,1,0), AA1=(0,0,1); BD·AC=0 and BD·AA1=0; AC and AA1 lie in plane ACC1A1 and intersect at A, so BD⊥plane ACC1A1. BD meets that plane at the midpoint (0.5,0.5,0).",
+      "No figure fields are present in either deck; the cube relationships were verified by the coordinate calculations above rather than by a rendered diagram."
+    ]
+  }
+}
