@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-058",
+  "fingerprint": "9e6642096f51024597ab6f340a4d8f1e6d21513887bc6382b32d771ef64bfbca",
+  "call_id": "df9c7b6b32a34b04ba0a15f3f27d1977",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "0c3d89ac70628dcfe54b39280adcfc64343a086b90d2626e431d2bf235e13469",
+  "image_sha256": [],
+  "usage": {
+    "input": 50588,
+    "output": 9888,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9451,
+    "totalTokens": 60476
+  },
+  "outcome": "completed",
+  "output_sha256": "e2b8439609bcab8071feeecb700505ec4116c847025298c96e76019d93c24286",
+  "completed_at": "2026-12-12T21:35:18.281023+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English block text 'A small residual in the data only shows a good fit in that range' turns the Chinese collective claim '训练数据内残差小' into a single-residual claim. One small residual only shows agreement at that point, not a good fit across the range. Revise to 'Small residuals in the observed data only show a good fit within that range' or equivalent."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English 'mark the range break' is not equivalent to '标明超出范围' and can be misread as a discontinuity in the range. Revise to 'state that the prediction is outside the observed range' or 'mark that the value lies beyond the observed range'."
+      }
+    ],
+    "evidence": [
+      "Page 2: e_i=y_i−ŷ_i is the standard observed-minus-predicted residual; the positive-sign interpretation is correct.",
+      "Page 3: model ŷ=2x+1 at x=3 gives 7; observed y=8 gives e=8−7=1. Correct.",
+      "Pages 5–6: model ŷ=3x−2 at x=4 gives 10; observed y=13 gives e=13−10=3; positive residual means observation above prediction. Correct, and feedback immediately follows practice q1.",
+      "Pages 1–7 structure matches the requested student-feed notes sequence: hook, definition, worked example, extrapolation caution, independent practice, answer, recap. Both languages use the same page order and practice pairing.",
+      "Translation review found the page 4 singular/plural residual issue and page 7 'range break' ambiguity; the remaining mathematical sentences and the extrapolation-risk scope match the supplied topic description.",
+      "Content-only inspection of the supplied packet; no human, external, rendered-PNG, or brand/footer verification is claimed."
+    ]
+  }
+}
