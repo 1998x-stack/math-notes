@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S1-C01-03",
+  "fingerprint": "87056a663ac94e4d19a24549254b36a84b38a5daf9ac8eacde2b19e3b566761a",
+  "call_id": "35f04eb72ab74f26aaf5b03c50f903ba",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f5851843899f90fb4a58079939e5663987af958a3fcdac2f13b854c2fbf48c31",
+  "image_sha256": [],
+  "repair_round": 8,
+  "usage": {
+    "input": 52751,
+    "output": 8000,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 6015,
+    "totalTokens": 60751
+  },
+  "outcome": "completed",
+  "output_sha256": "39df3cb9bfd85eb946ee6af8edd7d792fb4bdc7d9bdb6fd99dcc48984613ea16",
+  "completed_at": "2026-12-12T19:15:53.532469+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "直方图与累积频数",
+      "series": "A-Level S1 · 数据表示",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "用频数密度处理不等组距，并由累积频数估计中位数与百分位数。",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "频数密度",
+          "eyebrow": "A-Level S1 · 数据表示",
+          "lead": "不等组距先算密度，再用累积频数定位中位数与百分位。",
+          "purpose": "hook",
+          "cue": "本节目标",
+          "takeaway": "先密度，后累积频数。"
+        },
+        {
+          "layout": "concept",
+          "title": "频数密度：高度不是频数",
+          "lead": "设 f 为频数密度，n 为频数，w 为组距。",
+          "formula": "<math display=\"block\"><mi>f</mi><mo>=</mo><mfrac><mi>n</mi><mi>w</mi></mfrac></math>",
+          "blocks": [
+            {
+              "title": "面积",
+              "text": "频数密度×组距=频数；比较密度，不比较高度。"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "核心关系",
+          "takeaway": "频数=密度×组距。"
+        },
+        {
+          "layout": "methods",
+          "title": "例题：密度与中位数",
+          "lead": "组距与密度：0–10:1.2，10–20:2.0，20–40:1.5；总频数62。",
+          "blocks": [
+            {
+              "title": "频数",
+              "text": "12，20，30；合计62。"
+            },
+            {
+              "title": "中位位置",
+              "text": "n/2=31；10–20 组内，31−12=19。"
+            },
+            {
+              "title": "估计",
+              "math": "<math display=\"block\"><mn>10</mn><mo>+</mo><mfrac><mn>19</mn><mn>20</mn></mfrac><mo>×</mo><mn>10</mn><mo>=</mo><mn>19.5</mn></math>"
+            }
+          ],
+          "purpose": "example",
+          "cue": "先乘后查",
+          "takeaway": "中位数估计19.5；假定组内均匀。"
+        },
+        {
+          "layout": "derivation",
+          "title": "第90百分位估计",
+          "lead": "同一数据：位置0.9×62=55.8；在20–40组内插值。",
+          "blocks": [
+            {
+              "title": "组内位置",
+              "text": "55.8−32=23.8；组频数30。"
+            },
+            {
+              "title": "插值",
+              "math": "<math display=\"block\"><mn>20</mn><mo>+</mo><mfrac><mn>23.8</mn><mn>30</mn></mfrac><mo>×</mo><mn>20</mn><mo>≈</mo><mn>35.9</mn></math>"
+            }
+          ],
+          "purpose": "example",
+          "cue": "同类迁移",
+          "takeaway": "第90百分位≈35.9；假定组内均匀。"
+        },
+        {
+          "layout": "concept",
+          "title": "练习：估计中位数",
+          "lead": "组距0–10、10–20、20–40；频数10、20、10。求频数密度并估计中位数。",
+          "purpose": "practice",
+          "cue": "独立完成",
+          "takeaway": "先密度，再累积定位。",
+          "question_id": "median-practice"
+        },
+        {
+          "layout": "summary",
+          "title": "答案：中位数15",
+          "lead": "密度1、2、0.5；累积10、30、40；位置n/2=20。",
+          "blocks": [
+            {
+              "title": "组内位置",
+              "text": "20−10=10；该组频数20。"
+            },
+            {
+              "title": "插值",
+              "math": "<math display=\"block\"><mn>10</mn><mo>+</mo><mfrac><mn>10</mn><mn>20</mn></mfrac><mo>×</mo><mn>10</mn><mo>=</mo><mn>15</mn></math>"
+            }
+          ],
+          "purpose": "answer",
+          "cue": "核对步骤",
+          "takeaway": "估计中位数15；不等组距先算密度。",
+          "answer_to": "median-practice"
+        },
+        {
+          "layout": "comparison",
+          "title": "速查：两种表示",
+          "lead": "直方图看频数密度；累积频数估计百分位数。",
+          "blocks": [
+            {
+              "title": "频数密度",
+              "text": "高度=频数÷组距；面积才代表频数。"
+            },
+            {
+              "title": "累积与百分位",
+              "text": "在组上限累加；按位置线性插值。"
+            }
+          ],
+          "purpose": "recap",
+          "cue": "带走一句",
+          "takeaway": "先密度，累积后按位置插值。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Histograms and cumulative frequency",
+      "series": "A-Level S1 · Data representation",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "Use frequency density for unequal class widths and estimate median and percentiles from cumulative frequency.",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Frequency density",
+          "eyebrow": "A-Level S1 · Data representation",
+          "lead": "For unequal widths, find density, then locate median and percentiles by cumulative frequency.",
+          "purpose": "hook",
+          "cue": "Goal",
+          "takeaway": "Density first, then cumulative frequency."
+        },
+        {
+          "layout": "concept",
+          "title": "Density is not frequency",
+          "lead": "Let f be frequency density, n frequency, w class width.",
+          "formula": "<math display=\"block\"><mi>f</mi><mo>=</mo><mfrac><mi>n</mi><mi>w</mi></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Area",
+              "text": "Frequency density × class width = frequency; compare density, not height."
+            }
+          ],
+          "purpose": "explain",
+          "cue": "Key relation",
+          "takeaway": "Frequency = density × width."
+        },
+        {
+          "layout": "methods",
+          "title": "Example: density and median",
+          "lead": "Widths and densities: 0–10:1.2, 10–20:2.0, 20–40:1.5; total frequency 62.",
+          "blocks": [
+            {
+              "title": "Frequencies",
+              "text": "12, 20, 30; total 62."
+            },
+            {
+              "title": "Median position",
+              "text": "n/2=31; in 10–20, 31−12=19."
+            },
+            {
+              "title": "Estimate",
+              "math": "<math display=\"block\"><mn>10</mn><mo>+</mo><mfrac><mn>19</mn><mn>20</mn></mfrac><mo>×</mo><mn>10</mn><mo>=</mo><mn>19.5</mn></math>"
+            }
+          ],
+          "purpose": "example",
+          "cue": "Multiply then check",
+          "takeaway": "Median estimate 19.5; assume uniform within class."
+        },
+        {
+          "layout": "derivation",
+          "title": "Estimating the 90th percentile",
+          "lead": "Same data: position 0.9×62=55.8; interpolate within 20–40.",
+          "blocks": [
+            {
+              "title": "Within class",
+              "text": "55.8−32=23.8; class frequency 30."
+            },
+            {
+              "title": "Interpolation",
+              "math": "<math display=\"block\"><mn>20</mn><mo>+</mo><mfrac><mn>23.8</mn><mn>30</mn></mfrac><mo>×</mo><mn>20</mn><mo>≈</mo><mn>35.9</mn></math>"
+            }
+          ],
+          "purpose": "example",
+          "cue": "Transfer",
+          "takeaway": "90th percentile≈35.9; assume uniform within class."
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: estimate median",
+          "lead": "Widths 0–10, 10–20, 20–40; frequencies 10, 20, 10. Find densities and estimate the median.",
+          "purpose": "practice",
+          "cue": "Work independently",
+          "takeaway": "Densities first, then cumulative position.",
+          "question_id": "median-practice"
+        },
+        {
+          "layout": "summary",
+          "title": "Answer: median 15",
+          "lead": "Densities 1, 2, 0.5; cumulative 10, 30, 40; position n/2=20.",
+          "blocks": [
+            {
+              "title": "Within class",
+              "text": "20−10=10; class frequency 20."
+            },
+            {
+              "title": "Interpolation",
+              "math": "<math display=\"block\"><mn>10</mn><mo>+</mo><mfrac><mn>10</mn><mn>20</mn></mfrac><mo>×</mo><mn>10</mn><mo>=</mo><mn>15</mn></math>"
+            }
+          ],
+          "purpose": "answer",
+          "cue": "Check steps",
+          "takeaway": "Estimated median 15; for unequal widths, density first.",
+          "answer_to": "median-practice"
+        },
+        {
+          "layout": "comparison",
+          "title": "Recap: two representations",
+          "lead": "Histograms show density; cumulative frequency estimates percentiles.",
+          "blocks": [
+            {
+              "title": "Frequency density",
+              "text": "Height = frequency ÷ width; area represents frequency."
+            },
+            {
+              "title": "Cumulative and percentiles",
+              "text": "Add at upper boundaries; interpolate linearly by position."
+            }
+          ],
+          "purpose": "recap",
+          "cue": "Takeaway",
+          "takeaway": "Density first; accumulate, then interpolate by position."
+        }
+      ]
+    }
+  }
+}
