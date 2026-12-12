@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-CRS-010",
+  "fingerprint": "71a0b7da68a95d6b6a303354d663452d0fb31386ed1a8723041243b5f5877d28",
+  "call_id": "c44a91d179e941a691ce1406b7cba74b",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6bb3e7f2b597113d0b13e9e6c7053f76117c3b9f50a832c4a393e9e6f8baab30",
+  "image_sha256": [],
+  "usage": {
+    "input": 50922,
+    "output": 15989,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15550,
+    "totalTokens": 66911
+  },
+  "outcome": "completed",
+  "output_sha256": "a693d4f32aafababc2fe0ba91c58cc7da79b93210ab534d97010a1acac374401",
+  "completed_at": "2026-12-12T22:23:07.347711+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "The reading-precision rule is wrong for an analogue ruler. The Chinese card says a 0.1 cm-division ruler makes 12.34 cm 'over-precise' and the English lead says 'Read only to the finest division'; standard school measurement estimates one digit beyond the smallest division (to 0.01 cm), so 12.34 cm can be a valid reading. Correct the rule/examples to teach the estimated digit, or explicitly switch to a digital instrument with 0.1 cm resolution."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The English answer lead states 'relative error 1.88%' as if exact, while the Chinese says '约 1.88%' and the computation gives 1.875% rounded to 1.88%. Add 'approximately' or '≈' in English."
+      }
+    ],
+    "evidence": [
+      "Card 4: |12.3−12.5|=0.2 cm and 0.2/12.5=0.016=1.6%; the arithmetic and nonzero reference condition are correct.",
+      "Cards 5–6: |7.85−8.00|=0.15 cm; 0.15/8.00=0.01875=1.875%≈1.88% to 2 d.p.; the absolute and relative errors are correct.",
+      "Significant-figure counts checked: 12.50 cm has 4 s.f.; 0.0250 m has 3 s.f.; 8.00 cm and 7.85 cm each have 3 s.f.",
+      "Card 2 correctly states x_r≠0, absolute error is nonnegative with the measurement unit, and relative error is dimensionless.",
+      "Card 3's ruler-reading claim conflicts with the standard analogue-ruler convention of estimating one digit beyond the smallest division."
+    ]
+  }
+}
