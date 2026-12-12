@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-009",
+  "fingerprint": "423287ddb500c1788c46fb4843c731563cfbb76246bdc3f83684099d1a11524a",
+  "call_id": "44bca62bedff4555aaef3372c8148129",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "18d23e115da97019a7119fa13ce993b2328dd079f34fb1bf8d258361d9d13c0c",
+  "image_sha256": [],
+  "usage": {
+    "input": 50458,
+    "output": 11676,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11231,
+    "totalTokens": 62134
+  },
+  "outcome": "completed",
+  "output_sha256": "5fce6775577da3a7483cdb96ab0dd0bea5c46eccd716ac926ce56d74343d0eff",
+  "completed_at": "2026-12-12T20:18:19.873694+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover takeaway drops the Chinese statement that a continuous function on a closed interval is guaranteed to attain a maximum and minimum. Add the existence clause so the theorem and bilingual equivalence are preserved, e.g. 'For a continuous function on a closed interval, a maximum and minimum exist; include every candidate.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English cue 'Close answers' is not an idiomatic or accurate translation of '先合上答案' and may confuse learners. Replace it with 'Hide answers' or 'Cover answers' so the practice instruction is clear."
+      }
+    ],
+    "evidence": [
+      "Page 2: candidate list for continuous f on [a,b] is correct: endpoints, stationary points where f′(x)=0, and interior points where f is defined but f′ does not exist.",
+      "Page 3: f(x)=x^3−3x on [−2,2]; f′(x)=3x^2−3=3(x−1)(x+1); f(−2)=−2, f(−1)=2, f(1)=−2, f(2)=2; max 2 at x=−1,2 and min −2 at x=−2,1. Verified in both languages.",
+      "Pages 4–5: g(x)=x^3−12x on [−3,3]; g′(x)=3x^2−12=3(x−2)(x+2); candidates x=−3,−2,2,3 give values 9,16,−16,−9; max 16 at x=−2 and min −16 at x=2. No non-differentiable points because g is a polynomial. Verified in both languages.",
+      "Translation review found no mathematical errors in the stated examples or practice, but the English cover takeaway and the practice cue are not fully equivalent to the Chinese deck."
+    ]
+  }
+}
