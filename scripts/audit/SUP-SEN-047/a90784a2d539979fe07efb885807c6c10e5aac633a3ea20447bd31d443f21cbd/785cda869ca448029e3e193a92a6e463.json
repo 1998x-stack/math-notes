@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-047",
+  "fingerprint": "a90784a2d539979fe07efb885807c6c10e5aac633a3ea20447bd31d443f21cbd",
+  "call_id": "785cda869ca448029e3e193a92a6e463",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a46c05f86bbafc3ace18ecc3586ecd88de01f694963c7355b0a98805ea5ecc2a",
+  "image_sha256": [],
+  "usage": {
+    "input": 51363,
+    "output": 23783,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23063,
+    "totalTokens": 75146
+  },
+  "outcome": "completed",
+  "output_sha256": "8e70f9a9a42a4634acb2d393f03ba66704f986c4cd6f11a8feeca6038c98b929",
+  "completed_at": "2026-12-12T21:16:09.267453+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P0",
+        "message": "The cover rule '数量投影的符号决定方向' / 'The scalar projection's sign sets direction' lacks the condition that the scalar projection is nonzero. If a·b=0 (e.g. a=(0,1), b=(1,0)), the scalar projection is 0 and the vector projection is (0,0); no same/opposite direction is defined. Add the a·b≠0 qualification and a zero-projection case, and align the deck goal."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Pages 4–5 conflate positive/negative scalar projection with vector projection. '正投影' conventionally means orthogonal projection, not a positive scalar projection; '负投影' is also nonstandard. The formulas show only scalar projections (3 and −3), while the takeaways state vector projections (3,0) and (−3,0) without the '向量投影' label. Rename to '数量投影为正/负' (or 'positive/negative scalar projection') and label both scalar and vector results explicitly."
+      },
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "The independent practice asks for both projections, but the answer formula only shows the scalar projection 2. The block gives a·b=2 and b·b=1 but never computes (a·b)/(b·b)b=(2/1)(1,0)=(2,0). Add the vector-projection calculation and state that a·b>0 gives the same direction as b."
+      }
+    ],
+    "evidence": [
+      "Page 2: (a·b)/|b| and ((a·b)/(b·b))b are correct for b≠0; b·b>0.",
+      "Page 3: q=a−((a·b)/(b·b))b gives q·b=a·b−a·b=0; the decomposition is valid for b≠0.",
+      "Page 4: a=(3,2), b=(4,0): a·b=12, |b|=4, scalar=3, vector=(12/16)(4,0)=(3,0); matches the projection preset.",
+      "Page 5: a=(−3,2), b=(4,0): a·b=−12, scalar=−3, vector=(−12/16)(4,0)=(−3,0); matches the negative-projection preset.",
+      "Page 7/8: a=(2,−1), b=(1,0): a·b=2, b·b=1, scalar=2, vector=(2/1)(1,0)=(2,0); the answer values are correct but the vector calculation is not shown.",
+      "Pages 1/6: the sign-direction rule is only valid for nonzero scalar projection; a·b=0 gives scalar 0 and vector (0,0), where direction is undefined.",
+      "Both zh-CN and en decks have matching formulas, figures, question_id/answer_to links and numerical answers; the terminology and feedback issues above remain.",
+      "Source scope: deck labels remain '补充/supplement' and do not claim a specific grade or official curriculum alignment; consistent with the editorial supplement source."
+    ]
+  }
+}
