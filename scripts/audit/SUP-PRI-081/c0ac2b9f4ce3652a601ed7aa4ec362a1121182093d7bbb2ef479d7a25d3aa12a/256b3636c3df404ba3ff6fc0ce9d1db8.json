@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-081",
+  "fingerprint": "c0ac2b9f4ce3652a601ed7aa4ec362a1121182093d7bbb2ef479d7a25d3aa12a",
+  "call_id": "256b3636c3df404ba3ff6fc0ce9d1db8",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "823ee85f832544dea9e298c37580fbdbf1feb2b93a17f3953190d4f4fb9e300c",
+  "image_sha256": [],
+  "usage": {
+    "input": 50625,
+    "output": 31058,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 30267,
+    "totalTokens": 81683
+  },
+  "outcome": "completed",
+  "output_sha256": "78d5ab8f81c1975eeff6ec021e2cb03827f5b533949e52fb39c3911aa1c83b2d",
+  "completed_at": "2026-12-12T23:42:48.484628+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English goal is not equivalent to Chinese: zh says '两个因数的单位量含义可能变化' (the unit meanings of the two factors may change), while en says 'the unit meaning changes' (definite, singular, omits 'two factors'). Change en to 'explain how the unit meanings of the two factors can change when the array is rotated.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Chinese takeaway '每份数的含义可能改变' misstates the rotation. In 4 rows of 3 -> 3 rows of 4, 3 is no longer the per-row count; the per-row count becomes 4. What changes is the roles/units attached to the two factors (rows vs items per row), not the meaning of '每份数'. Use '两个因数的实际含义可能互换' and align English to 'the roles of the two factors can swap.'"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Practice prompt asks students to explain what 5 and 2 mean, but the title and caption already state '5行，每行2个' / '5 rows of 2', directly giving that mapping. Remove the explanation sub-question or change the given wording so the mapping is not pre-answered; keep the independent task to writing the addition and multiplication sentences."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck title/model does not match the canonical topic title: packet topic is '乘法阵列与等分模型' (equal-sharing/division model), while the deck teaches '乘法阵列与等组模型' (equal groups). The content and description are about equal groups, so reconcile the title with the source or document the editorial correction to '等组' to avoid teaching a different model."
+      }
+    ],
+    "evidence": [
+      "Page 2: 4 rows × 3 per row = 12; area-grid rows=4, columns=3 draws 12 cells; addition 3+3+3+3=12. Correct.",
+      "Page 3: rotation of 4 rows of 3 gives 3 rows of 4; 3×4=12 and the rows=3, columns=4 grid has 12 cells. Correct.",
+      "Page 4: 2 rows of 5 gives 5+5=10 and 2×5=10; rotated 5 rows of 2 gives 2+2+2+2+2=10 and 5×2=10. Both calculations are correct.",
+      "Pages 5-6: practice array is 5 rows of 2; 2+2+2+2+2=10 and 5×2=10, and the answer card immediately follows with matching question_id/answer_to. Calculation and sequencing are correct.",
+      "Translation check found the zh/en goal mismatch: '可能变化' and '两个因数' are not preserved in the English goal.",
+      "Card 3 translation/concept check: '每份数' is used for a factor-role swap; the per-row quantity changes from 3 to 4, so the wording is imprecise.",
+      "Page 5 practice check: the prompt asks what 5 and 2 mean, but the visible title/caption already says 5 rows of 2, pre-answering that part of the practice.",
+      "Source check: canonical topic title is '乘法阵列与等分模型' while the deck says '乘法阵列与等组模型'; the lesson content is arrays/equal groups, so the title/model needs reconciliation."
+    ]
+  }
+}
