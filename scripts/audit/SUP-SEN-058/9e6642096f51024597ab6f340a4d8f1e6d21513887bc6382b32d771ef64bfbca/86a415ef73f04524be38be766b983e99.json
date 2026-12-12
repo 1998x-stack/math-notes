@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-058",
+  "fingerprint": "9e6642096f51024597ab6f340a4d8f1e6d21513887bc6382b32d771ef64bfbca",
+  "call_id": "86a415ef73f04524be38be766b983e99",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "ada648d12c4c3a78b25953806f8f96806969aa937db4ebcd1cf856e3b7a8dd9a",
+  "image_sha256": [],
+  "usage": {
+    "input": 50596,
+    "output": 17539,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17035,
+    "totalTokens": 68135
+  },
+  "outcome": "completed",
+  "output_sha256": "0d1ac528b0e7cdd5e76221f588518dc6963d25f0396beab1946e4bdfaf9c8c75",
+  "completed_at": "2026-12-12T21:38:33.625810+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "English page 4 says 'A small residual in the data only shows a good fit in that range.' A single small residual only shows that one observation is close to its prediction; it does not establish fit across the training range and contradicts page 2's zero-residual caution. Change to 'Small residuals at the observed points only show a close fit there; they do not guarantee good fit throughout the range or beyond.'"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The independent practice (page 5) and its feedback (page 6) only ask for the arithmetic residual e=3 and explain its sign. They do not assess the second stated goal: distinguishing fit within the observed range from extrapolation risk beyond it. Add a stated training range and a second part asking whether the prediction at the given x is interpolation or extrapolation and whether the residual justifies reliability; update the feedback accordingly."
+      }
+    ],
+    "evidence": [
+      "Page 2: e_i=y_i−ŷ_i; a positive residual means y_i>ŷ_i, and a zero residual at one point confirms only that point. Correct.",
+      "Page 3: model ŷ=2x+1 at x=3 gives 7; y=8 gives e=8−7=1. Correct.",
+      "Pages 5-6: model ŷ=3x−2 at x=4 gives 10; y=13 gives e=13−10=3, positive because 13>10. Correct.",
+      "Page 4 English: singular 'A small residual' overgeneralizes one point to the whole range and conflicts with page 2. The Chinese collective '残差小' does not carry the same singular claim.",
+      "Pages 2, 3, 5, 6, and 7 have mathematically equivalent zh-CN/en formulas, examples, answers and sign explanations; no arithmetic or domain/equality/endpoint error found in the checked examples.",
+      "Page 5-6 practice alignment: the exercise verifies e=y−ŷ only, while the deck goal also requires distinguishing fit within observed data from extrapolation risk; that second objective is not independently practiced or fed back."
+    ]
+  }
+}
