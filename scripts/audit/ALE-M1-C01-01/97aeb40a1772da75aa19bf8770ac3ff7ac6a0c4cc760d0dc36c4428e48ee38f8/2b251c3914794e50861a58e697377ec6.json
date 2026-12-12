@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-M1-C01-01",
+  "fingerprint": "97aeb40a1772da75aa19bf8770ac3ff7ac6a0c4cc760d0dc36c4428e48ee38f8",
+  "call_id": "2b251c3914794e50861a58e697377ec6",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "7d7aa27cb57057d6b7cc1b9ef502f1f7a50596bde8fdab4077e63f44718fa1e1",
+  "image_sha256": [],
+  "usage": {
+    "input": 50997,
+    "output": 17241,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16747,
+    "totalTokens": 68238
+  },
+  "outcome": "completed",
+  "output_sha256": "f85f023535570c048400630833b565c5b3dc7cd743c0113e74709f02b0b8d2c7",
+  "completed_at": "2026-12-12T16:40:19.112649+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "Contact-force direction is wrong/incomplete in both languages. zh-CN says the directions are 沿接触面法线、绳或运动趋势, which places friction along the motion tendency; friction must act along the surface opposite to relative motion or the tendency to move. English says “use the surface, string or motion tendency,” also omitting that the normal reaction is perpendicular to the surface and that friction opposes motion. Correct to: 支持力垂直于接触面；拉力沿绳；摩擦力沿接触面，与相对运动或相对运动趋势方向相反. Mirror this precisely in English."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck’s stated goal and practice require drawing/checking a force diagram, but no card contains an actual force diagram; the worked example and answer only give verbal directions (W down, T up; W down, R up). Add a labeled particle-and-arrow diagram for the worked example and the practice answer, or narrow the goal/title to verbal force identification."
+      }
+    ],
+    "evidence": [
+      "Page 3: W=2×9.8=19.6 N; a particle hanging at rest from a vertical string has T=19.6 N upward. Correct.",
+      "Pages 5–6: W=3×9.8=29.4 N; a 3 kg particle at rest on a horizontal table with no other vertical force has R=29.4 N. Correct; answer_to matches ALE-M1-C01-01-practice-1.",
+      "Page 4: friction direction is the substantive mathematical defect; the normal-reaction direction is also under-specified in English (“use the surface” instead of perpendicular to the surface).",
+      "Pages 1–6: apart from page 4, zh-CN and en match in conditions, numbers, page order and answer linkage; the source is explicitly marked editorial/non-exam and does not claim official or exam provenance.",
+      "No figure fields are present in either deck, so there are no figure coordinates to recompute; this is why the missing force diagram is recorded as a pedagogical gap rather than a geometry error."
+    ]
+  }
+}
