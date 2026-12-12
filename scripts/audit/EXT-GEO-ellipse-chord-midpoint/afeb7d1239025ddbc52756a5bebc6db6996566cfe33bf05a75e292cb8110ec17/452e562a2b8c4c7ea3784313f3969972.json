@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "topic_id": "EXT-GEO-ellipse-chord-midpoint",
+  "fingerprint": "afeb7d1239025ddbc52756a5bebc6db6996566cfe33bf05a75e292cb8110ec17",
+  "call_id": "452e562a2b8c4c7ea3784313f3969972",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "4a40fd72032622c6a66ca41918d9fe66442a49e9b576661575db7005daca6434",
+  "image_sha256": [],
+  "repair_round": 0,
+  "usage": {
+    "input": 49645,
+    "output": 19397,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16175,
+    "totalTokens": 69042
+  },
+  "outcome": "completed",
+  "output_sha256": "08169ed52fee860cfdef675e03a62b7ae69f4d8ceb3399961db7be41f7784be0",
+  "completed_at": "2026-12-12T19:59:57.126391+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "椭圆弦中点",
+      "series": "高中解析几何 · 圆锥曲线拓展",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "给定椭圆与弦中点，求非中心弦的斜率，并说明中心弦例外。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "椭圆弦中点",
+          "eyebrow": "高中数学 · 选学拓展",
+          "lead": "用点差法，由弦中点直接求弦的斜率与方向。",
+          "purpose": "hook",
+          "cue": "先看关系",
+          "takeaway": "弦中点与弦方向由同一个线性关系联系。"
+        },
+        {
+          "layout": "derivation",
+          "title": "点差法得到关系",
+          "lead": "椭圆 x²/a²+y²/b²=1（a,b>0）；设弦中点为 M=(x0,y0)，方向向量 (dx,dy)≠0。",
+          "formula": "<math display=\"block\"><mfrac><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><msub><mi>d</mi><mi>x</mi></msub><mo>+</mo><mfrac><mrow><msub><mi>y</mi><mn>0</mn></msub></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><msub><mi>d</mi><mi>y</mi></msub><mo>=</mo><mn>0</mn></math>",
+          "blocks": [
+            {
+              "title": "设端点",
+              "text": "A=M+v，B=M−v，v=(dx,dy)/2；v≠0。"
+            },
+            {
+              "title": "相减",
+              "text": "方程相减，平方项抵消，只剩中点与方向。"
+            },
+            {
+              "title": "含义",
+              "text": "中点固定时，满足该式的方向就是对应的弦方向。"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "核心结论",
+          "takeaway": "中点坐标与方向分量满足同一线性关系。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例：求弦的斜率",
+          "lead": "椭圆 x²/16+y²/9=1，弦中点 M=(2,3/2)。",
+          "formula": "<math display=\"block\"><mi>k</mi><mo>=</mo><mo>−</mo><mfrac><mrow><msup><mi>b</mi><mn>2</mn></msup><msub><mi>x</mi><mn>0</mn></msub></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup><msub><mi>y</mi><mn>0</mn></msub></mrow></mfrac><mo>=</mo><mo>−</mo><mfrac><mrow><mn>9</mn><mo>·</mo><mn>2</mn></mrow><mrow><mn>16</mn><mo>·</mo><mfrac><mn>3</mn><mn>2</mn></mfrac></mrow></mfrac><mo>=</mo><mo>−</mo><mfrac><mn>3</mn><mn>4</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "代公式",
+              "text": "a²=16，b²=9，x0=2，y0=3/2。"
+            },
+            {
+              "title": "核对端点",
+              "text": "端点 (0,3) 与 (4,0) 在椭圆上，中点为 (2,3/2)，斜率为 −3/4。"
+            },
+            {
+              "title": "结论",
+              "text": "斜率由中点坐标决定，不需要先求端点。"
+            }
+          ],
+          "purpose": "example",
+          "cue": "代点检查",
+          "takeaway": "先代中点，再取负号；最后用端点核对。"
+        },
+        {
+          "layout": "comparison",
+          "title": "中心弦与分母例外",
+          "lead": "当 M=O，关系式变成 0=0；不能直接用斜率公式。",
+          "formula": "<math display=\"block\"><mi>k</mi><mo>=</mo><mo>−</mo><mfrac><mrow><msup><mi>b</mi><mn>2</mn></msup><msub><mi>x</mi><mn>0</mn></msub></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup><msub><mi>y</mi><mn>0</mn></msub></mrow></mfrac><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>≠</mo><mn>0</mn></math>",
+          "blocks": [
+            {
+              "title": "误用",
+              "text": "M=O 时硬套斜率式，会漏掉中心弦的任意方向。",
+              "role": "wrong"
+            },
+            {
+              "title": "正确",
+              "text": "M=O：过中心的弦方向任意；M≠O 且 y0=0：弦竖直。",
+              "role": "correct"
+            },
+            {
+              "title": "有限斜率",
+              "text": "y0≠0 时 k 有限；x0=0 时 k=0。",
+              "role": "neutral"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "先判例外",
+          "takeaway": "先判中点和分母，再写斜率；中心弦没有唯一斜率。"
+        },
+        {
+          "layout": "concept",
+          "title": "练习：求弦斜率",
+          "lead": "椭圆 x²/25+y²/16=1，弦中点 M=(3,2)。求非中心弦的斜率 k。",
+          "formula": "<math display=\"block\"><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mn>25</mn></mfrac><mo>+</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mn>16</mn></mfrac><mo>=</mo><mn>1</mn></math>",
+          "blocks": [
+            {
+              "title": "要求",
+              "text": "写出关系式，化简为最简分数，并说明所用条件。"
+            }
+          ],
+          "purpose": "practice",
+          "cue": "独立试做",
+          "takeaway": "先确认 M≠O 且 y0≠0，再代公式。",
+          "question_id": "ellipse-chord-slope-practice"
+        },
+        {
+          "layout": "summary",
+          "title": "答案与回看",
+          "lead": "答案：k=−24/25；由同一关系式得到。",
+          "formula": "<math display=\"block\"><mi>k</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mn>16</mn><mo>·</mo><mn>3</mn></mrow><mrow><mn>25</mn><mo>·</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mo>−</mo><mfrac><mn>24</mn><mn>25</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "理由",
+              "text": "a²=25，b²=16，x0=3，y0=2；代入 k=−b²x0/(a²y0)。"
+            },
+            {
+              "title": "回看",
+              "text": "若 M=O 或 y0=0，先按例外情形处理，不能直接套用。"
+            }
+          ],
+          "purpose": "answer",
+          "cue": "答案",
+          "takeaway": "中点定方向：先判例外，再代斜率式。",
+          "answer_to": "ellipse-chord-slope-practice"
+        }
+      ]
+    },
+    "en": {
+      "title": "Ellipse chord midpoint",
+      "series": "High-school analytic geometry · Conic extension",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Given an ellipse and a chord midpoint, find a non-central chord's slope and state the central-chord exception.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Ellipse chord midpoint",
+          "eyebrow": "High-school mathematics · Extension",
+          "lead": "Use the point-difference method to find a chord's slope and direction from its midpoint.",
+          "purpose": "hook",
+          "cue": "See the link",
+          "takeaway": "A chord midpoint and its direction satisfy one linear relation."
+        },
+        {
+          "layout": "derivation",
+          "title": "Point-difference relation",
+          "lead": "Ellipse x²/a²+y²/b²=1 (a,b>0); chord midpoint M=(x0,y0), direction vector (dx,dy)≠0.",
+          "formula": "<math display=\"block\"><mfrac><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><msub><mi>d</mi><mi>x</mi></msub><mo>+</mo><mfrac><mrow><msub><mi>y</mi><mn>0</mn></msub></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><msub><mi>d</mi><mi>y</mi></msub><mo>=</mo><mn>0</mn></math>",
+          "blocks": [
+            {
+              "title": "Set endpoints",
+              "text": "A=M+v, B=M−v, v=(dx,dy)/2; v≠0."
+            },
+            {
+              "title": "Subtract",
+              "text": "Subtract the equations; squared terms cancel, leaving the midpoint and direction."
+            },
+            {
+              "title": "Meaning",
+              "text": "With the midpoint fixed, a direction satisfying this relation is the corresponding chord direction."
+            }
+          ],
+          "purpose": "explain",
+          "cue": "Core relation",
+          "takeaway": "Midpoint coordinates and direction components satisfy one linear relation."
+        },
+        {
+          "layout": "derivation",
+          "title": "Worked example: chord slope",
+          "lead": "Ellipse x²/16+y²/9=1; chord midpoint M=(2,3/2).",
+          "formula": "<math display=\"block\"><mi>k</mi><mo>=</mo><mo>−</mo><mfrac><mrow><msup><mi>b</mi><mn>2</mn></msup><msub><mi>x</mi><mn>0</mn></msub></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup><msub><mi>y</mi><mn>0</mn></msub></mrow></mfrac><mo>=</mo><mo>−</mo><mfrac><mrow><mn>9</mn><mo>·</mo><mn>2</mn></mrow><mrow><mn>16</mn><mo>·</mo><mfrac><mn>3</mn><mn>2</mn></mfrac></mrow></mfrac><mo>=</mo><mo>−</mo><mfrac><mn>3</mn><mn>4</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Use formula",
+              "text": "a²=16, b²=9, x0=2, y0=3/2."
+            },
+            {
+              "title": "Check endpoints",
+              "text": "Endpoints (0,3) and (4,0) lie on the ellipse; midpoint (2,3/2); slope −3/4."
+            },
+            {
+              "title": "Conclusion",
+              "text": "The midpoint coordinates determine the slope; endpoints need not be found first."
+            }
+          ],
+          "purpose": "example",
+          "cue": "Check endpoints",
+          "takeaway": "Substitute the midpoint, keep the negative sign, then check with endpoints."
+        },
+        {
+          "layout": "comparison",
+          "title": "Centre chord exceptions",
+          "lead": "When M=O the relation becomes 0=0; do not use the slope formula directly.",
+          "formula": "<math display=\"block\"><mi>k</mi><mo>=</mo><mo>−</mo><mfrac><mrow><msup><mi>b</mi><mn>2</mn></msup><msub><mi>x</mi><mn>0</mn></msub></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup><msub><mi>y</mi><mn>0</mn></msub></mrow></mfrac><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>≠</mo><mn>0</mn></math>",
+          "blocks": [
+            {
+              "title": "Misuse",
+              "text": "Using the slope formula when M=O misses the arbitrary direction of a central chord.",
+              "role": "wrong"
+            },
+            {
+              "title": "Correct",
+              "text": "M=O: central chord directions are arbitrary; M≠O and y0=0: the chord is vertical.",
+              "role": "correct"
+            },
+            {
+              "title": "Finite slope",
+              "text": "If y0≠0, k is finite; if x0=0, k=0.",
+              "role": "neutral"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "Check exceptions",
+          "takeaway": "Check the midpoint and denominator first; a central chord has no unique slope."
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: find chord slope",
+          "lead": "Ellipse x²/25+y²/16=1; chord midpoint M=(3,2). Find the slope k of the non-central chord.",
+          "formula": "<math display=\"block\"><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mn>25</mn></mfrac><mo>+</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mn>16</mn></mfrac><mo>=</mo><mn>1</mn></math>",
+          "blocks": [
+            {
+              "title": "Task",
+              "text": "Write the relation, simplify to a lowest-terms fraction, and state the conditions used."
+            }
+          ],
+          "purpose": "practice",
+          "cue": "Try independently",
+          "takeaway": "First check M≠O and y0≠0, then use the formula.",
+          "question_id": "ellipse-chord-slope-practice"
+        },
+        {
+          "layout": "summary",
+          "title": "Answer and recap",
+          "lead": "Answer: k=−24/25; obtained from the same relation.",
+          "formula": "<math display=\"block\"><mi>k</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mn>16</mn><mo>·</mo><mn>3</mn></mrow><mrow><mn>25</mn><mo>·</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mo>−</mo><mfrac><mn>24</mn><mn>25</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Reason",
+              "text": "a²=25, b²=16, x0=3, y0=2; substitute into k=−b²x0/(a²y0)."
+            },
+            {
+              "title": "Recap",
+              "text": "If M=O or y0=0, handle the exception first; do not substitute blindly."
+            }
+          ],
+          "purpose": "answer",
+          "cue": "Answer",
+          "takeaway": "The midpoint fixes the direction: check exceptions first, then substitute.",
+          "answer_to": "ellipse-chord-slope-practice"
+        }
+      ]
+    }
+  }
+}
