@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "EXT-GEO-simson-line",
+  "fingerprint": "71ea441840249228cba12487564da17260cfeed216859d0fc5bd7b436dcf4a99",
+  "call_id": "ed0c8149d4094e3f9ed35195b4311003",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "295946294cbdc0a479b9c6cb8fe7c84faad15ba38b834da924c9f64d494c9389",
+  "image_sha256": [],
+  "usage": {
+    "input": 51096,
+    "output": 21957,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21033,
+    "totalTokens": 73053
+  },
+  "outcome": "completed",
+  "output_sha256": "1b12ca2529904dab8292d8891b9713e2a4d7f163b589cea621ad0f1f85c83fcc",
+  "completed_at": "2026-12-12T21:59:17.424726+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "Both language versions assert 'DB and DC are opposite' / 'DB 与 DC 反向'. This is only true when D lies between B and C. The setup explicitly allows D on side-line extensions; when D is outside segment BC, rays DB and DC point the same way. Replace with: DB and DC lie on the same line BC, and directed angles mod 180 give ∠BDF=∠CDE, so DF and DE are the same line. Also spell out the missing link ∠BPF=∠CPE from P on the circumcircle (∠PBA=∠PCA)."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The statement allows P=A,B,C. For P=A, the feet to AB and AC coincide at A, and the page 3 angle/cyclic steps (e.g. ∠BFP and quadrilateral BDPF) are undefined. The topic requires degenerate-case handling. Add 'for P distinct from A,B,C' to the angle proof and a separate sentence for coincident feet (P=A gives the altitude from A; similarly for B,C). Revise the page 6 antipode feedback when P=B or C in a right triangle, where ∠ABP or ∠ACP is undefined."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The worked example uses A(0,2), B(-2,0), C(2,0), so BC is a diameter of x²+y²=4. For every P on the circle, D=(x_P,0) lies on segment BC, so the example never illustrates the note's 'side lines' caveat and cannot expose the page 3 'opposite rays' error. Use a non-right triangle or add a diagram with D outside segment BC."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover lead 'Why are the three feet collinear?' omits the Chinese lead's condition '圆上一点向三边作垂线'. Restore the condition in English, e.g. 'For a point on the circumcircle, why are the perpendicular feet to the three side lines collinear?'"
+      }
+    ],
+    "evidence": [
+      "Page 4 coordinates verified: A(0,2), B(-2,0), C(2,0), P(6/5,-8/5) all satisfy x²+y²=4; D=(6/5,0), E=(12/5,-2/5), F=(-6/5,4/5); all satisfy 5x+15y=6. The algebra and collinearity in the worked example are correct.",
+      "Counterexample to page 3 'DB and DC are opposite': unit circle with A=(0,1), B=(-√3/2,-1/2), C=(√3/2,-1/2), P=(1,0). The foot to BC is D=(1,-1/2), outside segment BC. DB has x-component -(2+√3)/2 and DC has x-component (√3-2)/2; both are negative, so rays DB and DC point the same way. The Simson line still exists, but the stated reason is false.",
+      "Page 5 practice answer verified for generic P: if P is the antipode of A and P is distinct from B,C, AP is a diameter, so PB⊥AB and PC⊥AC; the feet are B and C, and the third foot lies on BC. Thus the Simson line is BC.",
+      "Degenerate check: P=A makes E=F=A and the page 3 proof's ∠BFP/cyclic BDPF step undefined. The conclusion is still the altitude from A, so a separate degenerate-case sentence is needed.",
+      "Page 4 special-case check: BC is a diameter, so for any P=(x_P,y_P) on x²+y²=4, D=(x_P,0) satisfies -2≤x_P≤2 and lies on segment BC. The example cannot demonstrate an external foot.",
+      "Both languages were checked page by page. The formulas on pages 2-4 match, but the English page 1 lead drops the circumcircle/side-line condition present in Chinese."
+    ]
+  }
+}
