@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-M1-C02-04",
+  "fingerprint": "0cf61153f67fc5c33bc1a523d054d8810c182613e36d7b9a84d6c69883a53319",
+  "call_id": "18b2b308d4c14cc4b2e77e97b38c7dd6",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "7f8aec14b846e221ee378fd3333a010130339967c05c4479779f9c1d8a42fc45",
+  "image_sha256": [],
+  "usage": {
+    "input": 52086,
+    "output": 22253,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21805,
+    "totalTokens": 74339
+  },
+  "outcome": "completed",
+  "output_sha256": "f11d9a772cbe5e15656ae0bc672f4bcadcbce7746947c9179524fa5b54f06dd7",
+  "completed_at": "2026-12-12T16:59:50.923026+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Both decks title the practice card '先定常数' / 'Practice: fix constants first', but the same card's takeaway correctly says to integrate first and then use initial values to fix each constant. The title states the wrong order for the practice task. Change it to something like '练习：积分并定常数' / 'Practice: integrate and fix constants'."
+      }
+    ],
+    "evidence": [
+      "zh-CN p4: d/dt(3t^2-12t+9)=6t-12 and v(0)=9, so v(t)=3t^2-12t+9 is correct.",
+      "zh-CN p5: d/dt(t^3-6t^2+9t)=3t^2-12t+9 and s(0)=0, so s(t)=t^3-6t^2+9t is correct.",
+      "zh-CN p6-p7: a(t)=6t with v(0)=1 gives v(t)=3t^2+1; s(0)=0 gives s(t)=t^3+t; s(2)-s(1)=10-2=8 m, so the exercise answer and interval displacement are correct.",
+      "Definitions p2-p3: v=ds/dt, a=dv/dt=d^2s/dt^2, and s(t)=∫v(t)dt+C with initial conditions are correct for straight-line motion; each integration constant is fixed by an initial condition.",
+      "English p1-p8 matches the Chinese mathematics, initial values, formulas, q1/answer_to pairing, and summary; no altered conditions or answers were found.",
+      "No figures are used, so there are no figure geometry or label claims to verify. The content fits 9709 M1 kinematics calculus scope; examples are editorial/original, not claimed as past-paper items, and the difficulty is appropriate."
+    ]
+  }
+}
