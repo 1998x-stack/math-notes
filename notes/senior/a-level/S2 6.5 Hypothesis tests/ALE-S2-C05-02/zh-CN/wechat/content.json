@@ -1,0 +1,124 @@
+{
+  "title": "二项与泊松检验",
+  "series": "A-Level S2 · 假设检验",
+  "theme": "textbook",
+  "platform": "wechat",
+  "stage": "a-level",
+  "language": "zh-CN",
+  "content_type": "notes",
+  "mode": "student-feed",
+  "goal": "给定离散观测，能写出 H0/H1、计算右尾 p 值并作 5% 决策。",
+  "cards": [
+    {
+      "layout": "cover",
+      "title": "二项与泊松检验",
+      "eyebrow": "A-Level S2 · 检验",
+      "lead": "用精确尾概率做单侧检验。",
+      "purpose": "hook",
+      "blocks": [
+        {
+          "title": "先看 p 值",
+          "text": "临界域与 p 值给出同一结论。",
+          "tone": "accent"
+        }
+      ],
+      "cue": "先定 H0/H1",
+      "takeaway": "先写 H0、H1 与 α，再算尾概率。"
+    },
+    {
+      "layout": "concept",
+      "title": "单侧检验的逻辑",
+      "lead": "H1 的方向决定取哪一尾；所有概率均在 H0 下计算。",
+      "formula": "<math display=\"block\"><mi>p</mi><mo>=</mo><mi>P</mi><mo>(</mo><mi>T</mi><mo>≥</mo><msub><mi>t</mi><mtext>obs</mtext></msub><mo>∣</mo><msub><mi>H</mi><mn>0</mn></msub><mo>)</mo></math>",
+      "purpose": "explain",
+      "blocks": [
+        {
+          "title": "决策规则",
+          "text": "若 p≤α 拒绝 H0，否则不拒绝 H0。"
+        },
+        {
+          "title": "精确优先",
+          "text": "二项或泊松尾概率直接计算；近似必须说明理由。"
+        }
+      ],
+      "cue": "先看尾侧",
+      "takeaway": "单侧检验只取 H1 指向的一尾；所有概率均在 H0 下计算。"
+    },
+    {
+      "layout": "derivation",
+      "title": "例：二项右尾检验",
+      "lead": "X~Bin(10,0.2)，观测 5 个次品，α=0.05。",
+      "formula": "<math display=\"block\"><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>p</mi><mo>=</mo><mn>0.2</mn><mo>;</mo><msub><mi>H</mi><mn>1</mn></msub><mo>:</mo><mi>p</mi><mo>&gt;</mo><mn>0.2</mn></math>",
+      "purpose": "example",
+      "blocks": [
+        {
+          "title": "候选边界",
+          "text": "P(X≥5)≈0.0328≤0.05，P(X≥4)≈0.1209>0.05。"
+        },
+        {
+          "title": "临界域",
+          "text": "5%下临界域为 X≥5；观测5落入临界域，拒绝H0。"
+        }
+      ],
+      "cue": "比较 α",
+      "takeaway": "临界域由满足 P(X≥c)≤α 的最小整数 c 给出；本例 c=5。"
+    },
+    {
+      "layout": "concept",
+      "title": "练习：泊松右尾",
+      "lead": "X~Poisson(4)，观测 8 次，H1: λ>4，α=0.05。",
+      "formula": "<math display=\"block\"><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>λ</mi><mo>=</mo><mn>4</mn><mo>;</mo><msub><mi>H</mi><mn>1</mn></msub><mo>:</mo><mi>λ</mi><mo>&gt;</mo><mn>4</mn></math>",
+      "purpose": "practice",
+      "blocks": [
+        {
+          "title": "任务",
+          "text": "计算 P(X≥8)，再与 0.05 比较，并判断是否拒绝 H0。"
+        }
+      ],
+      "cue": "独立试做",
+      "takeaway": "先算 P(X≥8)，再与0.05比较。",
+      "question_id": "poisson-tail-1"
+    },
+    {
+      "layout": "comparison",
+      "title": "练习反馈",
+      "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>≥</mo><mn>8</mn><mo>)</mo><mo>≈</mo><mn>0.0511</mn></math>",
+      "purpose": "answer",
+      "blocks": [
+        {
+          "title": "尾概率与临界域",
+          "text": "P(X≥8)≈0.0511>0.05；P(X≥9)≈0.0214≤0.05，故5%临界域为 X≥9。"
+        },
+        {
+          "title": "决策",
+          "text": "观测8不在临界域；5%下不拒绝H0，证据不足。"
+        }
+      ],
+      "cue": "核对理由",
+      "takeaway": "p 值略大于 α 时不拒绝 H0。",
+      "answer_to": "poisson-tail-1"
+    },
+    {
+      "layout": "summary",
+      "title": "一页速查",
+      "lead": "先定尾侧，再算尾概率。",
+      "purpose": "recap",
+      "blocks": [
+        {
+          "title": "步骤",
+          "text": "写 H0/H1 → 选分布 → 算尾概率 → 比较 α。"
+        },
+        {
+          "title": "判断",
+          "text": "若 p≤α 拒绝 H0；否则不拒绝 H0。"
+        },
+        {
+          "title": "提醒",
+          "text": "临界域与 p 值结论一致；近似须说明条件。"
+        }
+      ],
+      "cue": "带走这张卡",
+      "takeaway": "离散检验的核心是精确尾概率与 α 的比较。"
+    }
+  ]
+}

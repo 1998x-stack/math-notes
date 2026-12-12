@@ -1,0 +1,124 @@
+{
+  "title": "Binomial/Poisson test",
+  "series": "A-Level S2 · Hypothesis tests",
+  "theme": "textbook",
+  "platform": "wechat",
+  "stage": "a-level",
+  "language": "en",
+  "content_type": "notes",
+  "mode": "student-feed",
+  "goal": "Given a discrete observation, state H0/H1, compute a right-tail p-value and decide at 5%.",
+  "cards": [
+    {
+      "layout": "cover",
+      "title": "Binomial/\nPoisson test",
+      "eyebrow": "A-Level S2 · Tests",
+      "lead": "Exact tails for one-tailed tests.",
+      "purpose": "hook",
+      "blocks": [
+        {
+          "title": "Start with p",
+          "text": "Critical region and p-value give the same conclusion.",
+          "tone": "accent"
+        }
+      ],
+      "cue": "Set H0/H1",
+      "takeaway": "State H0, H1 and α before the tail."
+    },
+    {
+      "layout": "concept",
+      "title": "One-tailed logic",
+      "lead": "The direction of H1 fixes the tail; all probabilities are calculated under H0.",
+      "formula": "<math display=\"block\"><mi>p</mi><mo>=</mo><mi>P</mi><mo>(</mo><mi>T</mi><mo>≥</mo><msub><mi>t</mi><mtext>obs</mtext></msub><mo>∣</mo><msub><mi>H</mi><mn>0</mn></msub><mo>)</mo></math>",
+      "purpose": "explain",
+      "blocks": [
+        {
+          "title": "Decision rule",
+          "text": "If p≤α, reject H0; otherwise do not reject H0."
+        },
+        {
+          "title": "Exact first",
+          "text": "Compute binomial or Poisson tails directly; justify any approximation."
+        }
+      ],
+      "cue": "Choose the tail",
+      "takeaway": "A one-tailed test uses only the tail indicated by H1; all probabilities are under H0."
+    },
+    {
+      "layout": "derivation",
+      "title": "Worked: binomial tail",
+      "lead": "X~Bin(10,0.2), observe 5 defectives, α=0.05.",
+      "formula": "<math display=\"block\"><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>p</mi><mo>=</mo><mn>0.2</mn><mo>;</mo><msub><mi>H</mi><mn>1</mn></msub><mo>:</mo><mi>p</mi><mo>&gt;</mo><mn>0.2</mn></math>",
+      "purpose": "example",
+      "blocks": [
+        {
+          "title": "Candidate boundary",
+          "text": "P(X≥5)≈0.0328≤0.05, P(X≥4)≈0.1209>0.05."
+        },
+        {
+          "title": "Critical region",
+          "text": "At 5%, the critical region is X≥5; observed 5 lies in it, so reject H0."
+        }
+      ],
+      "cue": "Compare with α",
+      "takeaway": "The critical region starts at the smallest integer c with P(X≥c)≤α; here c=5."
+    },
+    {
+      "layout": "concept",
+      "title": "Practice: Poisson tail",
+      "lead": "X~Poisson(4), observe 8 calls, H1: λ>4, α=0.05.",
+      "formula": "<math display=\"block\"><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>λ</mi><mo>=</mo><mn>4</mn><mo>;</mo><msub><mi>H</mi><mn>1</mn></msub><mo>:</mo><mi>λ</mi><mo>&gt;</mo><mn>4</mn></math>",
+      "purpose": "practice",
+      "blocks": [
+        {
+          "title": "Task",
+          "text": "Compute P(X≥8), compare it with 0.05, and decide whether to reject H0."
+        }
+      ],
+      "cue": "Try independently",
+      "takeaway": "Compute P(X≥8), then compare it with 0.05.",
+      "question_id": "poisson-tail-1"
+    },
+    {
+      "layout": "comparison",
+      "title": "Practice feedback",
+      "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>≥</mo><mn>8</mn><mo>)</mo><mo>≈</mo><mn>0.0511</mn></math>",
+      "purpose": "answer",
+      "blocks": [
+        {
+          "title": "Tail and critical region",
+          "text": "P(X≥8)≈0.0511>0.05; P(X≥9)≈0.0214≤0.05, so the 5% critical region is X≥9."
+        },
+        {
+          "title": "Decision",
+          "text": "Observed 8 is outside the critical region; at 5%, do not reject H0."
+        }
+      ],
+      "cue": "Check the reason",
+      "takeaway": "If the p-value is just above α, do not reject H0.",
+      "answer_to": "poisson-tail-1"
+    },
+    {
+      "layout": "summary",
+      "title": "Quick recap",
+      "lead": "Fix the tail, then compute its probability.",
+      "purpose": "recap",
+      "blocks": [
+        {
+          "title": "Steps",
+          "text": "State H0/H1 → choose distribution → compute tail → compare α."
+        },
+        {
+          "title": "Decision",
+          "text": "If p≤α, reject H0; otherwise do not reject H0."
+        },
+        {
+          "title": "Reminder",
+          "text": "Critical region and p-value agree; state conditions for approximations."
+        }
+      ],
+      "cue": "Take this card",
+      "takeaway": "Discrete tests compare an exact tail probability with α."
+    }
+  ]
+}
