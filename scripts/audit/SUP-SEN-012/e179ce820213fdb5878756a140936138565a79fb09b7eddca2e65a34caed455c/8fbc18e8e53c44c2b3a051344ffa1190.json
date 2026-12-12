@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-012",
+  "fingerprint": "e179ce820213fdb5878756a140936138565a79fb09b7eddca2e65a34caed455c",
+  "call_id": "8fbc18e8e53c44c2b3a051344ffa1190",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6c94897c30e63561c276beac8382d8befc24b7f4d2f7f452758e8bdadbc2d498",
+  "image_sha256": [],
+  "usage": {
+    "input": 51601,
+    "output": 12846,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12419,
+    "totalTokens": 64447
+  },
+  "outcome": "completed",
+  "output_sha256": "ba6c5ed5295b1748a39a886e497a0e862c1a1a764b0e80aa09efbfbe72ce9d4f",
+  "completed_at": "2026-12-12T20:24:12.348244+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "In both languages, the displayed derivative condition f'(x)=3x^2−3<0 lacks its interval and is false on the stated [0,1] interval at x=1, where f'(1)=0. The block text correctly restricts to (0,1); the formula should also state x∈(0,1) or otherwise handle the endpoint precisely. With that restriction, the uniqueness argument is valid."
+      }
+    ],
+    "evidence": [
+      "p2: The IVT statement is correct: continuity on [a,b] and f(a)f(b)<0 imply f(a), f(b) are nonzero with opposite signs, so a root exists in (a,b).",
+      "p3: A strictly monotone function on an interval has at most one zero; when differentiable, f'>0 or f'<0 on the interval is a valid sufficient condition.",
+      "p4: f(0)=1 and f(1)=−1 give existence in (0,1). f'(x)=3x^2−3 is negative on (0,1) but equals 0 at x=1; the endpoint values are nonzero, so exactly one root in [0,1] follows from the correctly restricted argument.",
+      "p5–p6: g(0)=−1 and g(1)=3 give a root in (0,1); g'(x)=3x^2+3>0 for all real x, so g is strictly increasing and the root is unique. The answer page matches the practice question_id root-count-1.",
+      "p1 and p7: The cover and summary correctly signal existence first, then uniqueness. The English statements, conditions, practice/answer pairing, and pedagogical sequence are equivalent to the Chinese deck. No figures are used, so no diagram geometry requires checking."
+    ]
+  }
+}
