@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-M1-C01-04",
+  "fingerprint": "d9e38dfd8d8d2bfcf219c2cee1efdd1ac4728450956cbabf7306214a28f13643",
+  "call_id": "43718f5185ab4184a35149873b7b175c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "cbe8e2a176592b3edd3f78a030756a836899bb39bf32781f8a9856873ad05e56",
+  "image_sha256": [],
+  "usage": {
+    "input": 51188,
+    "output": 26090,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 25206,
+    "totalTokens": 77278
+  },
+  "outcome": "completed",
+  "output_sha256": "e9001ef47f7b6629cd21400d9de870ab97a1e8172c1226b3d3b7362227f9b85b",
+  "completed_at": "2026-12-12T16:49:40.586716+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck never demonstrates the critical equality case F=μR as the actual friction. Both numerical cases (p4: 10 N < 20 N; p5: 12 N < 20 N) are below the limit, so the stated goal '在临界状态正确使用 F=μR' is not met by a worked example or practice. Add or replace a practice at limiting equilibrium, e.g. 4 kg, μ=0.5, push 20 N, answer F=20 N=μR."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The cover promises '判断静止、临界，还是已经滑动' / 'Decide rest, limiting equilibrium, or sliding', but the deck only solves rest cases and does not cover already sliding/kinetic friction. This overpromises and conflicts with the source/topic scope of static friction and limiting equilibrium. Change to '静止还是临界' / 'rest or limiting equilibrium', or add a correct kinetic-friction card."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Friction & equilibrium' omits 'limiting' and is not equivalent to the Chinese cover title '摩擦力与临界平衡' or topic title_en 'Friction and limiting equilibrium'. The eyebrow includes the full term, but the main cover title under-specifies the lesson. Change to 'Friction & limiting equilibrium' (allow two lines if needed)."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The final takeaway 'Use F=μR only at limiting equilibrium' is only true for static friction; as written it can be read as a general friction law and conflicts with the M1 kinetic-friction model, and with the cover's sliding mention. Qualify it: 'For static friction, F=μR only at limiting equilibrium; when sliding, use the kinetic friction model', or remove sliding from the deck scope."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The example asks '求摩擦力' / 'Find friction' but the answer gives only 'F=10 N' without direction. In A-Level mechanics friction is a force and should be stated as acting horizontally opposite the push. Also, the English practice says 'Find the static friction' while Chinese asks '求静摩擦力大小' (magnitude); make the English explicit as 'Find the magnitude of the static friction'."
+      }
+    ],
+    "evidence": [
+      "Page 4 zh/en: m=5 kg, g=10 m/s² -> R=5×10=50 N; μR=0.4×50=20 N; push=10 N < 20 N, so block stays at rest and F=10 N. Magnitude correct; direction opposite the push is not stated.",
+      "Page 5 zh/en: m=4 kg, g=10 m/s² -> R=4×10=40 N; μR=0.5×40=20 N; push=12 N < 20 N, so block stays at rest and F=12 N. Magnitude correct; this is another below-limit rest case, not a limiting-equilibrium case.",
+      "Page 6 zh/en: 12 N < 20 N, so rest and F=12 N is correct. No card has push=20 N or push>20 N, so the equality case F=μR is defined but never exercised numerically.",
+      "Page 1 translation check: zh title '摩擦力与临界平衡' versus en main title 'Friction & equilibrium'; en eyebrow 'Friction and limiting equilibrium' is more precise, but the main cover title drops 'limiting'. zh lead '已经滑动' is not covered by any card; both worked cases remain at rest.",
+      "Page 6 takeaway check: 'F=μR only at limiting equilibrium' is valid for static friction but unqualified as a general statement; M1 kinetic friction also uses F=μR when sliding, so the wording can mislead given the cover's sliding mention."
+    ]
+  }
+}
