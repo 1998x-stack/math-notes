@@ -1,0 +1,125 @@
+{
+  "title": "Monty Hall: switch or stay?",
+  "series": "High-school probability extension · Fun mathematics",
+  "theme": "academic",
+  "mode": "student-feed",
+  "goal": "Explain why switching wins with probability 2/3 under the standard host rules, and note when rules matter.",
+  "platform": "wechat",
+  "stage": "high-school",
+  "language": "en",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "title": "Monty Hall: switch?",
+      "eyebrow": "High-school probability extension",
+      "lead": "Use standard host rules to see why switching is not an even choice.",
+      "purpose": "hook",
+      "cue": "Guess first",
+      "takeaway": "Intuition says even odds; the host rules decide."
+    },
+    {
+      "layout": "concept",
+      "title": "Standard rules",
+      "lead": "One prize is equally likely behind each of three doors.",
+      "purpose": "explain",
+      "blocks": [
+        {
+          "title": "Prize random",
+          "text": "The prize is behind door 1, 2, or 3 with probability 1/3 each."
+        },
+        {
+          "title": "Host rule",
+          "text": "The host knows the prize, must open an unchosen empty door, and always offers a switch."
+        }
+      ],
+      "cue": "Check the rules",
+      "takeaway": "Host rules are part of the model."
+    },
+    {
+      "layout": "derivation",
+      "title": "Why 2/3",
+      "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mtext>switch wins</mtext><mo>)</mo><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac></math>",
+      "purpose": "explain",
+      "blocks": [
+        {
+          "title": "First pick wrong",
+          "text": "The prize is behind one of the two unchosen doors; the host opens the empty one, so the remaining door wins."
+        },
+        {
+          "title": "First pick right",
+          "text": "Only then does switching lose; this has probability 1/3."
+        }
+      ],
+      "cue": "Track first pick",
+      "takeaway": "Switching bets that the first pick was wrong."
+    },
+    {
+      "layout": "methods",
+      "title": "Worked example",
+      "lead": "You pick door 1; the prize is equally likely behind 1, 2, or 3.",
+      "purpose": "example",
+      "blocks": [
+        {
+          "title": "Prize behind 1",
+          "text": "Pick right; host opens 2 or 3; switch loses."
+        },
+        {
+          "title": "Prize behind 2",
+          "text": "Host must open 3; switch to 2 wins."
+        },
+        {
+          "title": "Prize behind 3",
+          "text": "Host must open 2; switch to 3 wins."
+        }
+      ],
+      "cue": "Enumerate cases",
+      "takeaway": "Of 3 equally likely cases, switching wins in 2."
+    },
+    {
+      "layout": "comparison",
+      "title": "If the rules change",
+      "purpose": "explain",
+      "blocks": [
+        {
+          "title": "Host does not know",
+          "text": "If the host opens at random, the prize may be revealed; do not directly use 2/3."
+        },
+        {
+          "title": "Host must open empty",
+          "text": "Under standard rules, switching wins with probability 2/3."
+        }
+      ],
+      "cue": "Check the rules",
+      "takeaway": "Whether the host knows and must open empty decides the answer."
+    },
+    {
+      "layout": "concept",
+      "title": "Practice: conditional switch",
+      "lead": "Standard rules; if doors 2 and 3 are empty, the host picks uniformly. You pick 1; the host opens 3 empty. Find P(win by switching to 2).",
+      "purpose": "practice",
+      "cue": "List sources",
+      "takeaway": "The denominator is the total probability that the host opens 3.",
+      "question_id": "q1"
+    },
+    {
+      "layout": "summary",
+      "title": "Answer: 2/3",
+      "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mtext>2</mtext><mo>|</mo><mtext>opens 3</mtext><mo>)</mo><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac></math>",
+      "purpose": "answer",
+      "answer_to": "q1",
+      "blocks": [
+        {
+          "title": "Favourable case",
+          "text": "Prize at 2: host opens 3; P=1/3."
+        },
+        {
+          "title": "Denominator",
+          "text": "P((prize at 1)∩(opens 3))=1/2×1/3=1/6; P(opens 3)=1/3+1/6=1/2; P(switch to 2 | opens 3)=1/3÷1/2=2/3."
+        }
+      ],
+      "cue": "Check denominator",
+      "takeaway": "Conditional switch still wins with probability 2/3."
+    }
+  ]
+}
