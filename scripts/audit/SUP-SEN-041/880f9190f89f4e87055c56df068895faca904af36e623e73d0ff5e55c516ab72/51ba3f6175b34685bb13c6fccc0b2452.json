@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-041",
+  "fingerprint": "880f9190f89f4e87055c56df068895faca904af36e623e73d0ff5e55c516ab72",
+  "call_id": "51ba3f6175b34685bb13c6fccc0b2452",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "009de3455f626fe0e5f5758c16f79585f5512e1ea0fee3fa40d41e2f2d3279fb",
+  "image_sha256": [],
+  "usage": {
+    "input": 51388,
+    "output": 15250,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14577,
+    "totalTokens": 66638
+  },
+  "outcome": "completed",
+  "output_sha256": "562fe279e1ce53340089ee6ae860e5dd5dc42413657313fd6eca4edf5256576c",
+  "completed_at": "2026-12-12T21:06:01.411037+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The unqualified continuity formula and takeaway on p.3 require both one-sided limits to equal f(c), but at a domain endpoint only the approachable one-sided limit exists. The small endpoint note says this, but the main formula/lead/takeaway contradict it. Qualify the main statement: interior c requires both one-sided limits; a domain endpoint requires only the side lying in the domain. Update both languages."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Piecewise continuity' is not equivalent to Chinese '分段函数连续'; 'piecewise continuity' normally denotes a different property (piecewise continuous). Use 'Continuity of piecewise functions' or 'Continuity at a breakpoint'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The feedback page is cued '纠错线索' / 'Error clue' but gives no typical error or remedy, only the three equal values. Add a common error (e.g., treating the excluded left-branch value at (1,3) as leaving a hole while ignoring that the right branch defines g(1)=3) or change the cue to a conclusion-check label."
+      }
+    ],
+    "evidence": [
+      "Page 2/4 example: for f(x)=x+1 (x<0), f(x)=0 (x≥0), the left limit at 0 is 1, the right limit is 0, and f(0)=0. Since 1≠0, the two-sided limit does not exist and f is not continuous at 0; the figure_spec matches this exactly.",
+      "Page 5/6 practice: g(x)=x+2 (x<1), g(x)=3 (x≥1). g(1)=3, lim_{x→1−} g(x)=3, lim_{x→1+} g(x)=3, so g is continuous at 1; the answer-page values and conclusion are correct.",
+      "Page 3 endpoint check: on a domain interval [a,b], continuity at a is defined by the right-hand limit equaling f(a), and at b by the left-hand limit equaling f(b). The page's unqualified three-way equality is only a theorem for interior points, so the endpoint note and the main takeaway must be made consistent.",
+      "Language comparison: the six cards correspond page-for-page and the Chinese/English mathematical data and answers are the same; the p.1 English cover term and p.6 feedback are the substantive equivalence gaps.",
+      "Page 6 answer calculations are independently correct, but the feedback lacks the common-error/remedy component promised by the cue '纠错线索' / 'Error clue'."
+    ]
+  }
+}
