@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "topic_id": "EXT-EXP-odd-squares",
+  "fingerprint": "cbae8d5dacd0387a6576b6c05da83b6018c7ef505825c682844f9a2315fcc3b1",
+  "call_id": "6e9871326d1d4b5f88756dea27719f2b",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "df28a3460087131ef636da8038d8b33e9d52bdbcc3b0184636c79fef2a9aafdb",
+  "image_sha256": [],
+  "repair_round": 0,
+  "usage": {
+    "input": 49558,
+    "output": 12839,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10586,
+    "totalTokens": 62397
+  },
+  "outcome": "completed",
+  "output_sha256": "fa94de5f7061c1af3dd89b1f923c2fe1a4b0a1d136bfc25307fdaa02362e09da",
+  "completed_at": "2026-12-12T21:36:22.771967+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "奇数为什么能拼出正方形？",
+      "series": "有趣数学 · 数形结合",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "能解释前 n 个连续奇数之和为什么等于 n²，并用 n=5 独立求值。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "source": "https://github.com/1998x-stack/manim_math/blob/313f1c0b2265640651795ec4ea65b91886c6ffb3/external/interesting-math/odd-squares/description.json",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "奇数为什么能拼出正方形？",
+          "purpose": "hook",
+          "eyebrow": "高中 · 数形直觉",
+          "lead": "连续奇数逐层拼 L 形，会得到什么？",
+          "blocks": [
+            {
+              "title": "核心问题",
+              "text": "连续奇数的和何时是完全平方？",
+              "tone": "accent"
+            }
+          ],
+          "cue": "观察",
+          "takeaway": "每个奇数是一层 L 形。"
+        },
+        {
+          "layout": "concept",
+          "title": "每一层都是一个 L",
+          "purpose": "explain",
+          "lead": "把正方形逐层扩大，新增加的点围成 L 形。",
+          "formula": "<math><mrow><msup><mrow><mo>(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mo>(</mo><mn>2</mn><mi>k</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>=</mo><msup><mi>k</mi><mn>2</mn></msup></mrow></math>",
+          "blocks": [
+            {
+              "title": "看增量",
+              "text": "相邻平方数之差就是新增的 L 形点数。",
+              "tone": "accent"
+            }
+          ],
+          "cue": "看增量",
+          "takeaway": "相邻平方数之差是连续奇数。"
+        },
+        {
+          "layout": "derivation",
+          "title": "把增量累加",
+          "purpose": "explain",
+          "lead": "逐层累加，正方形边长就是 n。",
+          "formula": "<math><mrow><mn>1</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>5</mn><mo>+</mo><mo>⋯</mo><mo>+</mo><mo>(</mo><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>=</mo><msup><mi>n</mi><mn>2</mn></msup></mrow></math>",
+          "blocks": [
+            {
+              "title": "起点",
+              "text": "从 1×1 的正方形开始。"
+            },
+            {
+              "title": "累加",
+              "text": "第 k 层增加 2k−1 个点。"
+            }
+          ],
+          "cue": "逐层相加",
+          "takeaway": "前 n 个奇数之和等于 n²。"
+        },
+        {
+          "layout": "methods",
+          "title": "n=4 时",
+          "purpose": "example",
+          "lead": "连续加 4 个奇数，得到边长为 4 的正方形。",
+          "formula": "<math><mrow><mn>1</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>7</mn><mo>=</mo><mn>16</mn><mo>=</mo><msup><mn>4</mn><mn>2</mn></msup></mrow></math>",
+          "blocks": [
+            {
+              "title": "对应层数",
+              "text": "第 4 层新增 7 个点，正好补成 4×4。",
+              "tone": "accent"
+            }
+          ],
+          "cue": "跟做",
+          "takeaway": "前 4 个奇数的和是 16。"
+        },
+        {
+          "layout": "concept",
+          "title": "试一个 n=5",
+          "purpose": "practice",
+          "lead": "求 1+3+5+7+9 的和，再与 5² 比较。",
+          "blocks": [
+            {
+              "title": "提示",
+              "text": "先数共有几个连续奇数。"
+            }
+          ],
+          "cue": "独立试做",
+          "takeaway": "用层数 n 写出 n²，再核对。",
+          "question_id": "odd-squares-practice-1"
+        },
+        {
+          "layout": "summary",
+          "title": "答案：n=5",
+          "purpose": "answer",
+          "lead": "共有 5 个连续奇数，所以和是 5²=25。",
+          "formula": "<math><mrow><mn>1</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>7</mn><mo>+</mo><mn>9</mn><mo>=</mo><mn>25</mn><mo>=</mo><msup><mn>5</mn><mn>2</mn></msup></mrow></math>",
+          "blocks": [
+            {
+              "title": "核对",
+              "text": "第 5 层新增 9 个点，补成 5×5 正方形。",
+              "tone": "accent"
+            }
+          ],
+          "cue": "核对",
+          "takeaway": "前 5 个奇数之和是 25。",
+          "answer_to": "odd-squares-practice-1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Odd sums form squares",
+      "series": "Interesting mathematics · Number and shape",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Explain why the sum of the first n consecutive odd numbers is n², then evaluate it independently for n=5.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "source": "https://github.com/1998x-stack/manim_math/blob/313f1c0b2265640651795ec4ea65b91886c6ffb3/external/interesting-math/odd-squares/description.json",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Odd sums form squares",
+          "purpose": "hook",
+          "eyebrow": "High school · Number-shape",
+          "lead": "What do consecutive odd layers build?",
+          "blocks": [
+            {
+              "title": "Core question",
+              "text": "When is a sum of odd numbers a square?",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Look",
+          "takeaway": "Each odd is one L-shaped layer."
+        },
+        {
+          "layout": "concept",
+          "title": "Each layer is an L",
+          "purpose": "explain",
+          "lead": "Grow a square layer by layer; the new dots form an L shape.",
+          "formula": "<math><mrow><msup><mrow><mo>(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mo>(</mo><mn>2</mn><mi>k</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>=</mo><msup><mi>k</mi><mn>2</mn></msup></mrow></math>",
+          "blocks": [
+            {
+              "title": "Increment",
+              "text": "The difference of consecutive squares is the new L-shaped layer.",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Increment",
+          "takeaway": "Differences of consecutive squares are consecutive odd numbers."
+        },
+        {
+          "layout": "derivation",
+          "title": "Add the increments",
+          "purpose": "explain",
+          "lead": "Add layer by layer; the square's side length is n.",
+          "formula": "<math><mrow><mn>1</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>5</mn><mo>+</mo><mo>⋯</mo><mo>+</mo><mo>(</mo><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>=</mo><msup><mi>n</mi><mn>2</mn></msup></mrow></math>",
+          "blocks": [
+            {
+              "title": "Start",
+              "text": "Start with a 1×1 square."
+            },
+            {
+              "title": "Accumulate",
+              "text": "Layer k adds 2k−1 dots."
+            }
+          ],
+          "cue": "Add layers",
+          "takeaway": "The sum of the first n odd numbers is n²."
+        },
+        {
+          "layout": "methods",
+          "title": "When n=4",
+          "purpose": "example",
+          "lead": "Add 4 consecutive odd numbers to get a square of side 4.",
+          "formula": "<math><mrow><mn>1</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>7</mn><mo>=</mo><mn>16</mn><mo>=</mo><msup><mn>4</mn><mn>2</mn></msup></mrow></math>",
+          "blocks": [
+            {
+              "title": "Layer count",
+              "text": "Layer 4 adds 7 dots to complete a 4×4 square.",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Follow",
+          "takeaway": "The sum of the first 4 odd numbers is 16."
+        },
+        {
+          "layout": "concept",
+          "title": "Try n=5",
+          "purpose": "practice",
+          "lead": "Find 1+3+5+7+9, then compare with 5².",
+          "blocks": [
+            {
+              "title": "Hint",
+              "text": "First count how many consecutive odd numbers there are."
+            }
+          ],
+          "cue": "Try first",
+          "takeaway": "Use the number of layers n to write n², then check.",
+          "question_id": "odd-squares-practice-1"
+        },
+        {
+          "layout": "summary",
+          "title": "Answer: n=5",
+          "purpose": "answer",
+          "lead": "There are 5 consecutive odd numbers, so the sum is 5²=25.",
+          "formula": "<math><mrow><mn>1</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>7</mn><mo>+</mo><mn>9</mn><mo>=</mo><mn>25</mn><mo>=</mo><msup><mn>5</mn><mn>2</mn></msup></mrow></math>",
+          "blocks": [
+            {
+              "title": "Check",
+              "text": "Layer 5 adds 9 dots to complete a 5×5 square.",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Check",
+          "takeaway": "The sum of the first 5 odd numbers is 25.",
+          "answer_to": "odd-squares-practice-1"
+        }
+      ]
+    }
+  }
+}
