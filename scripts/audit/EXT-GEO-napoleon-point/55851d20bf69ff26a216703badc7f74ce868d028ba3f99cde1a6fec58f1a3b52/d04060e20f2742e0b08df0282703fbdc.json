@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "EXT-GEO-napoleon-point",
+  "fingerprint": "55851d20bf69ff26a216703badc7f74ce868d028ba3f99cde1a6fec58f1a3b52",
+  "call_id": "d04060e20f2742e0b08df0282703fbdc",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "9d1d91f6494b30b5acf1a54e79cc27e37cc219a9bd0c116b4b12c26c21039063",
+  "image_sha256": [],
+  "usage": {
+    "input": 50863,
+    "output": 24382,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23777,
+    "totalTokens": 75245
+  },
+  "outcome": "completed",
+  "output_sha256": "461ff0801afd4fe7fde932819a13589aa24c36a880afbf1d65e5b7b26f078a43",
+  "completed_at": "2026-12-12T22:05:45.757905+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck never defines the Napoleon point itself. Card 3 only says that AN_a, BN_b, CN_c concur; it does not name the common point as the first Napoleon point. Card 2 compares 'Napoleon point' with the Fermat point without defining it, and the plural English title / inward-direction sentence are not followed by the inward or second Napoleon point. Add an explicit definition: the three outward joins concur at the first Napoleon point, and either name the inward counterpart (second Napoleon point) or narrow the title/scope explicitly to the outward first Napoleon point."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The worked example lists N_a, N_b, N_c without showing how those centers are obtained, while the practice asks the learner to compute new centers with only 'the center is the centroid' as a hint. Add at least one center derivation (midpoint of the side plus side·√3/6 along the outward normal) or state the general offset formula before the practice."
+      }
+    ],
+    "evidence": [
+      "Both language decks use the same coordinates, formulas, page order and answer linkage; no translation changes the mathematics.",
+      "Page 4 zh-CN/en: A(0,0), B(2,0), C(0,2), r=√3/3; the listed outward centers are N_a=(1+r,1+r), N_b=(-r,1), N_c=(1,-r). Recomputing N_aN_b^2 gives (1+2r)^2+r^2=(8+4√3)/3; N_bN_c^2 and N_cN_a^2 equal the same value.",
+      "Page 6 zh-CN/en: A(0,0), B(4,0), C(0,3); the listed outward centers are N_a=(2+3r/2,3/2+2r), N_b=(-3r/2,3/2), N_c=(2,-2r). Recomputing N_aN_b^2 gives (2+3r)^2+(2r)^2=(25+12√3)/3; the other two squared center-distances match, and the outward theorem gives concurrence of AN_a, BN_b, CN_c.",
+      "Page 2 correctly requires a non-degenerate triangle and warns not to mix inward/outward constructions or confuse Napoleon with Fermat points.",
+      "Pages 5-6 form a valid practice/answer pair: unique question_id napoleon-practice-1 and answer_to napoleon-practice-1; the answer page supplies the computed squared distance and the concurrence conclusion."
+    ]
+  }
+}
