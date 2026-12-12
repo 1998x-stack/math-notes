@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "topic_id": "EXT-EXP-odd-squares",
+  "fingerprint": "cbae8d5dacd0387a6576b6c05da83b6018c7ef505825c682844f9a2315fcc3b1",
+  "call_id": "aa19494cb5894093bd61c1e6efb62c73",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "dcf6b3d16036617ff322a6e278f64aa97c59beaf179e62d4d7472b9605c8bc12",
+  "image_sha256": [],
+  "usage": {
+    "input": 51099,
+    "output": 22439,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21379,
+    "totalTokens": 73538
+  },
+  "outcome": "completed",
+  "output_sha256": "e9e127cd7a4b5af80708725c4a061e8cb6e84d54d75ca079420025062ca30ce7",
+  "completed_at": "2026-12-12T21:38:34.053556+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P0",
+        "message": "The practice page leaks the answer: '再与 5² 比较' / 'then compare with 5²' prints 5²=25, so the n=5 task is not independent. The takeaway also tells students to write n². Remove the 5² comparison and the n² cue from the practice page; keep the comparison and method explanation only on the answer page."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The takeaway '每个奇数是一层 L 形' / 'Each odd is one L-shaped layer' is false for the first odd 1: 1 is the starting 1×1 square, and the first actual L-shaped layer is 3 around it. Reword to '1 is the starting square; each subsequent odd is one L-shaped layer' and align page 2."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The cover question is too broad and not translation-equivalent. Chinese asks '连续奇数的和何时是完全平方？' and English asks 'When is a sum of odd numbers a square?'; the theorem is only for the first n consecutive odd numbers starting at 1, and English drops 'consecutive'. The English title also changes the Chinese why-question into the broad claim 'Odd sums form squares'. Reword both to '从1开始的前n个连续奇数之和为什么是n²？' / 'Why does the sum of the first n consecutive odd numbers starting at 1 equal n²?'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English page 2 says 'The difference of consecutive squares is the new L-shaped layer'; the Chinese says the difference is the number of dots in the layer. A number is not a layer. Change to '...equals the number of dots in the new L-shaped layer.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The summation formula is used without stating that n is a positive integer. The source formula explicitly includes n∈Z+. Add 'n=1,2,3,…' or 'n∈Z+' on the derivation card so the number of terms and the sum index are well-defined."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck labels a cross-level topic '高中' / 'High school', but the topic metadata says stage=cross-level and grade_label=小学高年级／初一. This forces a stage mapping. Use a cross-level label, or explicitly mark the deck as a high-school enrichment edition rather than a curriculum placement."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck repeatedly claims L-shaped layers but contains no L-shape dot-grid figure. For a number-shape explanation, the central visual proof is absent. Add a deterministic figure showing 1×1, 2×2, 3×3 with each new L layer highlighted, or a validated figure_scene; otherwise the 'why' is only asserted."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The answer page gives 25 and a layer check but no typical error/remedy. Student-feed feedback should include a common mistake and correction, such as miscounting the number of terms or confusing n² with 2n."
+      }
+    ],
+    "evidence": [
+      "Page 2 identity: (k−1)²+(2k−1)=k²−2k+1+2k−1=k²; valid algebraically, but geometrically the added 1 for k=1 is the starting 1×1 square, not an L-shaped layer.",
+      "Page 3: n=1 gives 1=1²; n=2 gives 1+3=4=2²; n=3 gives 1+3+5=9=3²; the formula is correct for positive integers, but n∈Z+ is not stated.",
+      "Page 4: 1+3+5+7=16=4²; layer 4 adds 2·4−1=7 dots, correct.",
+      "Page 5/6: 1+3+5+7+9=25=5²; five terms, layer 5 adds 9 dots, correct, but 5² is printed on the practice page, revealing the target.",
+      "Translation comparison: Chinese page 1 says '连续奇数的和'; English says 'a sum of odd numbers', dropping 'consecutive'. Chinese page 2 says '新增的 L 形点数'; English says 'is the new L-shaped layer', omitting 'number of dots'.",
+      "Source scope: topic stage is cross-level and grade_label is 小学高年级／初一; both decks set stage high-school and print '高中'/'High school'. Neither deck contains a figure, figure_spec, or figure_scene for the L-shaped dot layers."
+    ]
+  }
+}
