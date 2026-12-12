@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P1-C05-02",
+  "fingerprint": "a0e31e71af9ed3bf91b66ae9cdba1374f0d8e967b23e9f2b4aab9d6a7692a2be",
+  "call_id": "535a7b0f8166490eb89459db0d2e8986",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f92758d776bbeb4f820f9360b8524b3ebddb66ee01b7e86a9513bd7993a9d477",
+  "image_sha256": [],
+  "usage": {
+    "input": 50863,
+    "output": 8986,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 8507,
+    "totalTokens": 59849
+  },
+  "outcome": "completed",
+  "output_sha256": "2e21faa14e52503b8e9a198ca205520cc0dd3c9eb85ee29dd1ce4555a5ac7c41",
+  "completed_at": "2026-12-12T16:17:19.849232+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Both the zh-CN and en page 5 'common error' text says that mistaking sin²θ+cos²θ for 0 gives the wrong sign. If the sum is mistakenly set to 0, the expression becomes 2(0)−3=−3, which still has a negative sign; it is the wrong value, not the wrong sign. Replace 'wrong sign' with 'wrong value (e.g. −3 instead of −1)' or equivalent."
+      }
+    ],
+    "evidence": [
+      "Page 1: cover and goal are consistent with the topic; no mathematical claim requiring proof.",
+      "Page 2: sin²θ+cos²θ=1 and the rearrangements sin²θ=1−cos²θ and cos²θ=1−sin²θ are valid for all real θ.",
+      "Page 3: set x=sin²θ, y=cos²θ, x+y=1; sin⁴θ−cos⁴θ=(x−y)(x+y)=x−y=sin²θ−cos²θ, so the displayed identity and proof are correct.",
+      "Page 4: 2sin²θ+2cos²θ−3=2(sin²θ+cos²θ)−3=2(1)−3=−1; the practice problem is correct and does not display its answer.",
+      "Page 5: The main substitution 2(1)−3=−1 is correct, but the common-error statement is false: using sum=0 gives −3, not a changed sign.",
+      "Page 6: The summary's claim that the identity holds for all θ and the reminder to keep coefficients are correct; no false source or exam-paper provenance is asserted.",
+      "Pages 1–6 zh-CN/en: formulas, question_id/answer_to pairing, and mathematical prose are otherwise equivalent; no figures are used."
+    ]
+  }
+}
