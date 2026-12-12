@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-042",
+  "fingerprint": "2a94eba8e711959ade1d8c5a0fb53967511c83ff0d81de8d78880863683055b0",
+  "call_id": "7ef0714b6e574c9f9801f3d8b21447e0",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "054bb9ebdfb8579d9ca0991626d59cc5c5f20b331e8738e7dc3e2f66a8a05277",
+  "image_sha256": [],
+  "usage": {
+    "input": 50868,
+    "output": 27692,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 26947,
+    "totalTokens": 78560
+  },
+  "outcome": "completed",
+  "output_sha256": "e0e544be7b77946de57d76c28c0a65749acbb2cad4f22e91b817faedafebddbc",
+  "completed_at": "2026-12-12T23:53:07.867502+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both decks state only a≥0, b≥0, a≠b. This is sufficient for the algebraic identity but not for rationalising the denominator: a=√2, b=0 satisfies the conditions, yet (√a−√b)/(a−b)=2^(1/4)/√2 still has a surd in the denominator. Add that a,b are rational (or that a−b is rational) in both languages."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover loses the specific object and supplement provenance: 'Rationalise surds' / 'clear surds' omit 'denominator', and 'Lower secondary · Surds' omits 'supplement' present in the Chinese '分母' and '初中补充'. Use 'Rationalise surd denominators', 'Lower secondary supplement · Surds', and 'clear surds from the denominator'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "For a=b>0 the correct block stops at 1/(2√a), which still has a surd in the denominator. Since the deck's goal is rationalising denominators, add the rationalised form √a/(2a), or explicitly say this is only the simplified pre-rationalised form."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Both decks say 'multiplying by 0 gives 0/0'. The actual invalid operation is multiplying numerator and denominator by the zero conjugate. Reword to 'multiplying numerator and denominator by the zero conjugate gives 0/0' to avoid the false literal reading that ordinary multiplication by zero gives 0/0."
+      }
+    ],
+    "evidence": [
+      "Re-solved page 3 in both languages: 1/(√5+√2) = (√5−√2)/(5−2) = (√5−√2)/3 ≈ 0.274; correct.",
+      "Re-solved pages 5–6 in both languages: 1/(√7+√3) = (√7−√3)/(7−3) = (√7−√3)/4 ≈ 0.228; conjugate nonzero since 7≠3; correct.",
+      "Page 2 counterexample: a=√2, b=0 satisfies a≥0, b≥0, a≠b, but the transformed denominator is a−b=√2, so the result is not rationalised.",
+      "Page 4: a=b>0 gives 1/(2√a); multiplying numerator and denominator by √a gives the rationalised form √a/(2a), which the current block omits.",
+      "Page 1 English cover omits 'denominator' and 'supplement' that are present in the Chinese cover; the source topic is kind=supplement.",
+      "Page 4 wording: multiplying numerator and denominator by the zero conjugate yields 0/0; multiplying a single quantity by zero yields 0, so the current phrase is imprecise."
+    ]
+  }
+}
