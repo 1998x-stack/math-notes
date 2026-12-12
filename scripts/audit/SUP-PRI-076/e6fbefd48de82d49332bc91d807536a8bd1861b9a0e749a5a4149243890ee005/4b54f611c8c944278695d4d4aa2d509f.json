@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-076",
+  "fingerprint": "e6fbefd48de82d49332bc91d807536a8bd1861b9a0e749a5a4149243890ee005",
+  "call_id": "4b54f611c8c944278695d4d4aa2d509f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "469a70c07ba669966a1cd474096157ef7e571442386a4d505d5867df13bf7f04",
+  "image_sha256": [],
+  "usage": {
+    "input": 50132,
+    "output": 16596,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15956,
+    "totalTokens": 66728
+  },
+  "outcome": "completed",
+  "output_sha256": "ce5f31d954fbdb6fefff51ed5cb1a75031d241a838d866c91ad12c29530458e0",
+  "completed_at": "2026-12-12T23:31:52.544579+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English example omits the explicit 'same boat and water' condition present in Chinese. Without it, the worked example's equal-mass inference is not self-contained. Add 'Same boat and water:' before the marking instruction."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English practice title '2 batches' does not explicitly preserve 'together' from Chinese '2批一起放'. The two batches must be used together to reach the same mark; otherwise the problem can be read as separate trials. Change to 'Practice: 2 batches together' or state 'Place both batches together...'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English recap says 'add substitute batches to the same mark', translating physical placement but losing '并相加' (sum the masses). The method recap should say 'add the masses of the substitute batches' or 'sum the batch masses'."
+      }
+    ],
+    "evidence": [
+      "Page 1: cover condition 'same boat, water and mark' is consistent with the topic's equal-substitution model; no numerical claim.",
+      "Page 2: under the intended ideal model (same boat, same water, same waterline mark, upright/symmetric loading), equal displaced volume gives equal buoyant force and hence equal total load mass; the stated condition is correct for the primary model.",
+      "Page 3: independently recomputed 2+3+1=6 kg; the object mass equals the total substitute mass when both use the same boat, water and mark. The Chinese lead states all conditions; the English lead omits 'same boat and water' (P1).",
+      "Page 4: independently recomputed 4+5=9 kg for the two batches used together. The Chinese title says '一起放'; the English title/title-level instruction does not (P1).",
+      "Page 5: answer 9 kg is correct and immediately follows the practice with matching question_id/answer_to; the reason 'same mark' is valid under the fixed conditions.",
+      "Page 6: Chinese recap correctly states '先标记，后相加'; English recap keeps 'mark first, then add' but loses the arithmetic sum of masses (P1).",
+      "Source scope: topic is an editorial curriculum supplement with grade null; the deck labels stage 'primary' but does not claim official grade or exam provenance. No source-scope violation found.",
+      "No figures are present, so there are no diagram-coordinate or answer-leakage issues; no domains, endpoints, or counterexamples apply to this arithmetic model."
+    ]
+  }
+}
