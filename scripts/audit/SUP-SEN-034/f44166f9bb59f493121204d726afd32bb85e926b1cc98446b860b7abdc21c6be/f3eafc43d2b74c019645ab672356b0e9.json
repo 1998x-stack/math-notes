@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-034",
+  "fingerprint": "f44166f9bb59f493121204d726afd32bb85e926b1cc98446b860b7abdc21c6be",
+  "call_id": "f3eafc43d2b74c019645ab672356b0e9",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "920cbd92c63d5d43f406e40e596e7c4efa06b60c8203e6735718a79bf1a5b216",
+  "image_sha256": [],
+  "repair_round": 6,
+  "usage": {
+    "input": 56563,
+    "output": 10757,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 7735,
+    "totalTokens": 67320
+  },
+  "outcome": "completed",
+  "output_sha256": "4e8a8e23dcc7049b28b7b4b1dc150c0523400276ab5985d52db1cc0c561d6f5b",
+  "completed_at": "2026-12-12T20:59:03.041170+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "柯西不等式",
+      "series": "高中数学 · 补充专题",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "会算内积与模长乘积，并用线性相关判断取等。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "柯西不等式：内积的上界",
+          "purpose": "hook",
+          "eyebrow": "高中 · 学生笔记",
+          "lead": "用内积看清上界，并会用等号条件判断取等。",
+          "cue": "先看结论",
+          "takeaway": "内积的绝对值不超过两个模长的乘积。"
+        },
+        {
+          "layout": "concept",
+          "title": "柯西–施瓦茨不等式",
+          "purpose": "explain",
+          "lead": "对任意有限实向量 a、b，有：",
+          "formula": "<math display='block'><mrow><mo>|</mo><mi>a</mi><mo>·</mo><mi>b</mi><mo>|</mo></mrow><mo>≤</mo><mo>‖</mo><mi>a</mi><mo>‖</mo><mo>‖</mo><mi>b</mi><mo>‖</mo></math>",
+          "blocks": [
+            {
+              "title": "向量形式",
+              "text": "内积记作 a·b，模长记作 ‖a‖。"
+            },
+            {
+              "title": "取等条件",
+              "text": "等号当且仅当 a、b 线性相关（含零向量）。"
+            }
+          ],
+          "cue": "先记条件",
+          "takeaway": "有限实向量都适用；取等看线性相关。"
+        },
+        {
+          "layout": "visual",
+          "title": "内积的几何边界",
+          "purpose": "explain",
+          "lead": "有向投影可能为负，先取绝对值。",
+          "figure": "projection",
+          "caption": "a=(3,2)，b=(4,0)；有向投影 3，内积 12。",
+          "cue": "看图",
+          "takeaway": "有向投影绝对值不超过 ‖a‖，乘 ‖b‖ 得上界。"
+        },
+        {
+          "layout": "derivation",
+          "title": "展开平方和",
+          "purpose": "explain",
+          "lead": "把平方和展开为关于 t 的二次式。",
+          "formula": "<math display='block'><mn>0</mn><mo>≤</mo><msub><mo>∑</mo><mi>i</mi></msub><msup><mrow><mo>(</mo><msub><mi>a</mi><mi>i</mi></msub><mo>−</mo><mi>t</mi><msub><mi>b</mi><mi>i</mi></msub><mo>)</mo></mrow><mn>2</mn></msup></math>",
+          "blocks": [
+            {
+              "title": "记 A、B、C",
+              "text": "设 A=Σaᵢ²，B=Σaᵢbᵢ，C=Σbᵢ²。"
+            },
+            {
+              "title": "利用非负性",
+              "text": "由 Σ(aᵢ−t bᵢ)²=A−2Bt+Ct²≥0，对一切实数 t 成立。"
+            }
+          ],
+          "cue": "跟推导",
+          "takeaway": "展开后得到恒非负的二次式。"
+        },
+        {
+          "layout": "derivation",
+          "title": "判别式与零向量",
+          "purpose": "explain",
+          "lead": "二次式恒非负，判别式就不大于零。",
+          "blocks": [
+            {
+              "title": "C>0",
+              "text": "Δ=4(B²−AC)≤0，故 |B|≤√(AC)=‖a‖‖b‖；又 B=a·b，所以 |a·b|≤‖a‖‖b‖。"
+            },
+            {
+              "title": "C=0",
+              "text": "此时 b=0，B=0，结论也成立。"
+            }
+          ],
+          "cue": "分情况",
+          "takeaway": "先分 C>0 与 C=0，再比较 |B| 与 √(AC)。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例题：验证取等",
+          "purpose": "example",
+          "lead": "设 a=(3,4)，b=(6,8)，先算内积与模长。",
+          "formula": "<math display='block'><mi>a</mi><mo>=</mo><mo>(</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>)</mo><mo>,</mo><mi>b</mi><mo>=</mo><mo>(</mo><mn>6</mn><mo>,</mo><mn>8</mn><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "内积",
+              "math": "<math display='block'><mi>a</mi><mo>·</mo><mi>b</mi><mo>=</mo><mn>3</mn><mo>·</mo><mn>6</mn><mo>+</mo><mn>4</mn><mo>·</mo><mn>8</mn><mo>=</mo><mn>50</mn></math>"
+            },
+            {
+              "title": "模长与取等",
+              "text": "‖a‖‖b‖=5·10=50，且 b=2a，所以取等。"
+            }
+          ],
+          "cue": "跟做",
+          "takeaway": "内积等于模长乘积时，两向量共线。"
+        },
+        {
+          "layout": "concept",
+          "title": "独立试做",
+          "purpose": "practice",
+          "lead": "设 a=(1,2)，b=(3,1)。求 a·b，并判断柯西不等式是否取等。",
+          "formula": "<math display='block'><mi>a</mi><mo>=</mo><mo>(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>,</mo><mi>b</mi><mo>=</mo><mo>(</mo><mn>3</mn><mo>,</mo><mn>1</mn><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "提示",
+              "text": "先算内积，再比较两个模长的乘积。"
+            }
+          ],
+          "cue": "先别看下一张",
+          "takeaway": "独立完成后再核对答案。",
+          "question_id": "cauchy-practice-1"
+        },
+        {
+          "layout": "summary",
+          "title": "答案与取等判断",
+          "purpose": "answer",
+          "lead": "核对：内积为 5，模长乘积为 √50，比较后判断取等。",
+          "formula": "<math display='block'><mi>a</mi><mo>·</mo><mi>b</mi><mo>=</mo><mn>1</mn><mo>·</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo>·</mo><mn>1</mn><mo>=</mo><mn>5</mn></math>",
+          "blocks": [
+            {
+              "title": "模长乘积",
+              "text": "‖a‖‖b‖=√50。"
+            },
+            {
+              "title": "比较与结论",
+              "text": "5<√50，严格小于，不取等；b 不是 a 的倍数。"
+            }
+          ],
+          "cue": "核对",
+          "takeaway": "内积先算，取等再看两个向量是否共线。",
+          "answer_to": "cauchy-practice-1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Cauchy–Schwarz inequality",
+      "series": "High-school mathematics · supplement",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Compute a dot product and length product, then test equality by linear dependence.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Cauchy–Schwarz bound",
+          "purpose": "hook",
+          "eyebrow": "High school · student notes",
+          "lead": "Use the dot product to see the bound and test equality.",
+          "cue": "Start here",
+          "takeaway": "The absolute dot product is at most the product of the two lengths."
+        },
+        {
+          "layout": "concept",
+          "title": "Cauchy–Schwarz inequality",
+          "purpose": "explain",
+          "lead": "For any finite real vectors a and b:",
+          "formula": "<math display='block'><mrow><mo>|</mo><mi>a</mi><mo>·</mo><mi>b</mi><mo>|</mo></mrow><mo>≤</mo><mo>‖</mo><mi>a</mi><mo>‖</mo><mo>‖</mo><mi>b</mi><mo>‖</mo></math>",
+          "blocks": [
+            {
+              "title": "Vector form",
+              "text": "Use a·b for the dot product and ‖a‖ for length."
+            },
+            {
+              "title": "Equality case",
+              "text": "Equality exactly when a and b are linearly dependent (zero vector included)."
+            }
+          ],
+          "cue": "Recall the condition",
+          "takeaway": "Finite real vectors apply; equality is governed by linear dependence."
+        },
+        {
+          "layout": "visual",
+          "title": "Geometric bound",
+          "purpose": "explain",
+          "lead": "A signed projection may be negative, so take its absolute value.",
+          "figure": "projection",
+          "caption": "a=(3,2), b=(4,0); signed projection 3, dot product 12.",
+          "cue": "Read the figure",
+          "takeaway": "The absolute signed projection is at most ‖a‖; multiply by ‖b‖ for the bound."
+        },
+        {
+          "layout": "derivation",
+          "title": "Expand the square sum",
+          "purpose": "explain",
+          "lead": "Expand the square sum as a quadratic in t.",
+          "formula": "<math display='block'><mn>0</mn><mo>≤</mo><msub><mo>∑</mo><mi>i</mi></msub><msup><mrow><mo>(</mo><msub><mi>a</mi><mi>i</mi></msub><mo>−</mo><mi>t</mi><msub><mi>b</mi><mi>i</mi></msub><mo>)</mo></mrow><mn>2</mn></msup></math>",
+          "blocks": [
+            {
+              "title": "Notation",
+              "text": "Let A=Σaᵢ², B=Σaᵢbᵢ, C=Σbᵢ²."
+            },
+            {
+              "title": "Nonnegativity",
+              "text": "From Σ(aᵢ−t bᵢ)²=A−2Bt+Ct²≥0 for every real t."
+            }
+          ],
+          "cue": "Follow the proof",
+          "takeaway": "The expansion gives a quadratic that is always nonnegative."
+        },
+        {
+          "layout": "derivation",
+          "title": "Discriminant and zero vector",
+          "purpose": "explain",
+          "lead": "A nonnegative quadratic has discriminant at most zero.",
+          "blocks": [
+            {
+              "title": "C>0",
+              "text": "Δ=4(B²−AC)≤0, so |B|≤√(AC)=‖a‖‖b‖; since B=a·b, |a·b|≤‖a‖‖b‖."
+            },
+            {
+              "title": "C=0",
+              "text": "Then b=0 and B=0, so the bound still holds."
+            }
+          ],
+          "cue": "Split the cases",
+          "takeaway": "Split into C>0 and C=0, then compare |B| with √(AC)."
+        },
+        {
+          "layout": "derivation",
+          "title": "Worked example: equality",
+          "purpose": "example",
+          "lead": "Let a=(3,4), b=(6,8); compute the dot product and lengths.",
+          "formula": "<math display='block'><mi>a</mi><mo>=</mo><mo>(</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>)</mo><mo>,</mo><mi>b</mi><mo>=</mo><mo>(</mo><mn>6</mn><mo>,</mo><mn>8</mn><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "Dot product",
+              "math": "<math display='block'><mi>a</mi><mo>·</mo><mi>b</mi><mo>=</mo><mn>3</mn><mo>·</mo><mn>6</mn><mo>+</mo><mn>4</mn><mo>·</mo><mn>8</mn><mo>=</mo><mn>50</mn></math>"
+            },
+            {
+              "title": "Lengths and equality",
+              "text": "‖a‖‖b‖=5·10=50; b=2a, so equality holds."
+            }
+          ],
+          "cue": "Follow along",
+          "takeaway": "When the dot product equals the length product, the vectors are collinear."
+        },
+        {
+          "layout": "concept",
+          "title": "Try it yourself",
+          "purpose": "practice",
+          "lead": "Let a=(1,2), b=(3,1). Find a·b and decide whether Cauchy–Schwarz equality holds.",
+          "formula": "<math display='block'><mi>a</mi><mo>=</mo><mo>(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>,</mo><mi>b</mi><mo>=</mo><mo>(</mo><mn>3</mn><mo>,</mo><mn>1</mn><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "Hint",
+              "text": "Compute the dot product, then compare with the product of the two lengths."
+            }
+          ],
+          "cue": "Do not peek yet",
+          "takeaway": "Finish it before checking the answer.",
+          "question_id": "cauchy-practice-1"
+        },
+        {
+          "layout": "summary",
+          "title": "Answer check",
+          "purpose": "answer",
+          "lead": "Check: the dot product is 5, the length product is √50; compare and test equality.",
+          "formula": "<math display='block'><mi>a</mi><mo>·</mo><mi>b</mi><mo>=</mo><mn>1</mn><mo>·</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo>·</mo><mn>1</mn><mo>=</mo><mn>5</mn></math>",
+          "blocks": [
+            {
+              "title": "Length product",
+              "text": "‖a‖‖b‖=√50."
+            },
+            {
+              "title": "Conclusion",
+              "text": "5<√50: strict inequality, no equality; b is not a multiple of a."
+            }
+          ],
+          "cue": "Check",
+          "takeaway": "Compute the dot product, then test linear dependence for equality.",
+          "answer_to": "cauchy-practice-1"
+        }
+      ]
+    }
+  }
+}
