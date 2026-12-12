@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-080",
+  "fingerprint": "0dadbd22559f5e0980947130844abdecb1b835098d1024030466b243363d10c2",
+  "call_id": "102bf84b8b434644938b5efa634310af",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e95df8b43503b28cf0b8b931083d4ab73381ff2bd6c49175f76170d67b8b5b8f",
+  "image_sha256": [],
+  "usage": {
+    "input": 50167,
+    "output": 13182,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12747,
+    "totalTokens": 63349
+  },
+  "outcome": "completed",
+  "output_sha256": "4034cc68d8433eded85244355c6e6bc08a81fd052dc9d9c055ebbf5fe291bff6",
+  "completed_at": "2026-12-12T23:36:22.264143+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "Both language versions of the independent practice give only “14 counters; 9 are black” and ask for white. Without stating that the remaining counters are white or that only black/white counters exist, the white count is not determined (it could be 0–5 if other colours exist). The page-5 answer 5 assumes an exhaustive black/white partition. Add the missing condition, e.g. “14 counters, only black and white; 9 are black” / “14颗棋子只有黑色和白色，其中9颗是黑色”."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover cue “Start with parts” is not equivalent to zh-CN “先抓总量” (“start with/focus on the whole/total”); it reverses the stated strategy. Use “Start with the whole” in English or align both cues to the same strategy."
+      }
+    ],
+    "evidence": [
+      "Pages 2–3: 8+7=15 and 15−7=8; check 8+7=15. Correct in both languages under the two-part model.",
+      "Page 3 example: 15 total, 7 red, other part 8; 8+7=15. Correct if “other part” means the complement of the red subset.",
+      "Pages 4–5 arithmetic: 14−9=5 and 5+9=14 are correct, but the page-4 condition is insufficient as noted because white is not defined as the complement of black.",
+      "Page 6 recap: “part + part = total” check is correctly stated; no answer leakage on page 4 and feedback immediately follows on page 5.",
+      "No figures/counterexamples/endpoints to verify; primary difficulty and six-page student-feed sequence are appropriate; no fabricated source or exam claim observed."
+    ]
+  }
+}
