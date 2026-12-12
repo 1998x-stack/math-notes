@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S1-C15-002",
+  "fingerprint": "872fdd0b0544c3428cecc0242c68753552f4e2bff72357d990c86b851c1363d2",
+  "call_id": "4d3f100085b84ba7a75ff6f23150cbed",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "4d7abced8588dfc6ab2c7a4fa447b1f150b221206d7ffc5ef4baca1c235ad006",
+  "image_sha256": [],
+  "usage": {
+    "input": 51346,
+    "output": 29165,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 28413,
+    "totalTokens": 80511
+  },
+  "outcome": "completed",
+  "output_sha256": "bdfbc39e154dc26a4a78f6b63a15400b7c57f01584e67640a0bfd8c10ba7b457",
+  "completed_at": "2026-12-12T15:15:21.840406+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead is not equivalent to the Chinese: 'Use bases, lateral faces and height to calculate' omits distinguishing lateral edges, using base area, and calculating volume. Revise to: 'Distinguish the bases, lateral faces and lateral edges, then use the base area and height to calculate volume.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The cuboid figure does not identify a unique pair of bases; a cuboid has three pairs of parallel congruent opposite faces, so 'find the 2 bases' is ambiguous. Either use a triangular-prism figure with labeled bases or explicitly state and label that the top and bottom faces are the chosen bases."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English takeaway 'check lateral-edge direction' is less precise than the Chinese 'check whether the lateral edges are perpendicular to the base.' Revise to 'then check whether the lateral edges are perpendicular to the base.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English lead 'Perpendicular lateral edges give a right prism' is ambiguous about what the edges are perpendicular to. Revise to 'Lateral edges perpendicular to the base give a right prism; otherwise it is oblique.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English lead 'h is not a lateral edge' equates a length with an edge. Revise to 'h is not the length of a lateral edge' to match the Chinese and mathematical meaning."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Both decks say 'base 3×4' / 'Base 3×4' without explicitly stating the base is rectangular. The calculations V=60 and S=94 require a 3×4 rectangle. Add 'rectangular base 3×4' (or equivalent) in both languages."
+      }
+    ],
+    "evidence": [
+      "Page 5: V=3×4×5=60; S_L=2(3+4)×5=70; S=2(3×4)+70=94. Correct in both languages under the intended rectangular-base interpretation.",
+      "Page 6-7: Regular triangular prism lateral area = 3×(4×6)=72; answer, reason, and n a h recap are correct in both languages.",
+      "Page 4: V=S_B h and S=2S_B+S_L are correct; h is the perpendicular distance between base planes, and for an oblique prism h is not the lateral-edge length.",
+      "Pages 2-3: Prism definition, right/oblique/regular classifications, and the statement that a cuboid is a right prism are mathematically correct; the cuboid caption correctly warns projected length ≠ true edge length.",
+      "Translation comparison found the listed English precision/equivalence defects on pages 1-4; they do not change the numerical answers but should be corrected for mathematical and pedagogical equivalence."
+    ]
+  }
+}
