@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-070",
+  "fingerprint": "91aea5ed1d68d2cfdd76e0ee15a54a8d75f02619e54556d6dfa6b1b899d4ec7a",
+  "call_id": "c4537ccc6abc42b8ba6cf5ae4a4fa674",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "be88ace33b3e260beb3018b7597dcb645f02f538006b55dd37c668d46268d6ef",
+  "image_sha256": [],
+  "usage": {
+    "input": 50875,
+    "output": 13899,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13020,
+    "totalTokens": 64774
+  },
+  "outcome": "completed",
+  "output_sha256": "f39d0fe692a5d99047ab5390e125842a2950ebf96792584889751ce36d0d2d94",
+  "completed_at": "2026-12-12T23:19:10.551819+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck goal overgeneralizes: '不能直接平均两个平均数' / 'the means cannot simply be averaged' omits the necessary condition that the two group sizes differ. If n1 = n2, averaging the two group means is valid. Add '人数不同时' / 'when the group sizes differ'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The concept formula uses m1 and m2 without defining them. The prose says mean × size = total but never states that n1, n2 are group sizes and m1, m2 are the two group means. Add a symbol legend so primary readers can interpret the formula."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The summary repeats the unqualified rule '不要直接把两个平均数再平均' / 'Do not simply average the group means again.' It is false when the group sizes are equal; qualify it with '人数不同时' / 'when the group sizes differ'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover takeaway 'Find totals first.' omits the Chinese second step '再除以总人数' ('then divide by the total number of people'). Restore the full step for translation and pedagogical equivalence."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English 'the mean leans toward the larger group' is ambiguous: 'larger' can refer to the group with the larger mean, not the group with more people. The Chinese says '人数多的一组'; use 'the group with more people'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The answer lead says '总分为...' / 'Total score: ...' but the practice prompt only gives means 70 and 85 with no score/unit context. Use '总和' / 'Total' unless the data are explicitly scores."
+      }
+    ],
+    "evidence": [
+      "Page 3 zh/en: 4×80+2×92=320+184=504; 4+2=6; 504/6=84. The stated wrong method (80+92)/2=86 is correctly identified as wrong for unequal group sizes.",
+      "Pages 4–5 zh/en: 3×70+2×85=210+170=380; 3+2=5; 380/5=76. The answer 76 is correct and immediately follows the practice page with matching question_id/answer_to.",
+      "Page 2 zh/en: the displayed formula is algebraically the correct combined mean (n1 m1 + n2 m2)/(n1 + n2) with positive group sizes; the missing part is the definition of m1 and m2, not the arithmetic.",
+      "Page 6 condition check: if n1 = n2 = 2, m1 = 70, m2 = 85, then (2×70 + 2×85)/4 = 77.5 = (70+85)/2, so the blanket statement that the two means cannot be averaged is not universally valid; the unequal-size condition is necessary.",
+      "Translation check: page 1 Chinese takeaway includes '再除以总人数'; English only says 'Find totals first.' Page 3 Chinese '人数多的一组' is more precise than English 'larger group.'",
+      "Page 5 assumption check: the practice statement gives only '平均70/85' and no unit; '总分' / 'Total score' adds a score context not present in the problem."
+    ]
+  }
+}
