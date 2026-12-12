@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S1-C15-007",
+  "fingerprint": "eaa0ae3a1af61184bdd9ebf6c0d23842e4821fc25fd2e09d60c7ead845d9e178",
+  "call_id": "dfc9d6ab0c684c14ad8806062ec20d5c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e140da359b194f7a0bdb206cb93ffb69208c3851ac5173feeb57235f42e5e74b",
+  "image_sha256": [],
+  "usage": {
+    "input": 53341,
+    "output": 27848,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 27285,
+    "totalTokens": 81189
+  },
+  "outcome": "completed",
+  "output_sha256": "8b7694403253d33f6b455d3cd44fb948d9733f2be368c7f74c134b20f407fefd",
+  "completed_at": "2026-12-12T15:30:30.995151+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English block title 'Bases' mistranslates Chinese '条件' and then places 'generators equal' under it. This miscategorises generator equality as a base property and is not equivalent to the Chinese. Retitle to 'Conditions'/'Key features' and state 'all generators (slant heights) are equal in length'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Chinese takeaway '侧面积乘 l' literally reads 'lateral area multiplied by l' (S_L × l), which is not the formula; it should say '侧面积含 l' or explicitly S_L=π(r1+r2)l. The English takeaway drops this lateral-area cue, so the bilingual decks are not fully equivalent."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The axial-section derivation and the practice instruction '先画轴截面' refer to a geometric figure that is neither defined nor shown. Add an axial-section diagram (isosceles trapezoid with r1,r2,h,l labelled) or a frustum schematic; keep practice answers hidden."
+      }
+    ],
+    "evidence": [
+      "Page 3: l=sqrt((r2-r1)^2+h^2) is correct for a right circular frustum with r2>r1>0, h>0.",
+      "Page 4: V=(1/3)πh(r1^2+r2^2+r1r2) matches the canonical formula.",
+      "Page 5: S_L=π(r1+r2)l and S=π(r1^2+r2^2)+S_L are correct.",
+      "Page 6: r1=2,r2=5,h=4 gives l=sqrt(3^2+4^2)=5 and V=(1/3)π·4(4+25+10)=52π.",
+      "Page 7: S_L=π(2+5)·5=35π and S=35π+π(4+25)=64π.",
+      "Page 9: practice r1=3,r2=6,h=4 gives l=5; V=(1/3)π·4(9+36+18)=84π; S_L=π(3+6)·5=45π; S=45π+π(9+36)=90π.",
+      "Both language decks use the same formulas and numeric answers; no P0 arithmetic error was found."
+    ]
+  }
+}
