@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-027",
+  "fingerprint": "d6ac0e1949f9055b2c5f286e627b941045e9692f5e786bcea5390d02c7c2b68d",
+  "call_id": "15442d1b69244649bd66aa136ee681b0",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a58fad8c83ee5d4e3194933e4f7fde2630c2cf01dc25a309e7809e0f475ed025",
+  "image_sha256": [],
+  "usage": {
+    "input": 52592,
+    "output": 16225,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15590,
+    "totalTokens": 68817
+  },
+  "outcome": "completed",
+  "output_sha256": "59ba1fcb32d78b31c59a78f753da38b5e0490e49689e59a470cf517f3035e3f8",
+  "completed_at": "2026-12-12T20:50:00.877758+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The cover takeaway overgeneralizes: '不放回，成功数不是二项分布' / 'Without replacement, this is not binomial' is false for cases allowed by the deck's conditions, e.g. n=1 gives X~Bernoulli(K/N)=Binomial(1,K/N), and K=0 or K=N gives a degenerate binomial. Qualify: for n>1 and 0<K<N, without replacement generally does not yield a binomial distribution. Also say X 不服从二项分布 rather than '成功数不是二项分布'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The Chinese check reads '分母数全部 2 个样本，不是 8×2', which literally means 'the denominator counts all two samples' rather than 'all samples of size 2'. Correct it to '分母数的是全部大小为 2 的样本，不是 8×2' to match the English 'all samples of size 2' and the calculation C(8,2)=28."
+      }
+    ],
+    "evidence": [
+      "Card 2 formula and conditions: N objects with K targets, n drawn without replacement, equal-likelihood samples; numerator C(K,k)C(N-K,n-k), denominator C(N,n); this is the hypergeometric probability on the support.",
+      "Card 3 support bounds max(0,n-N+K)≤k≤min(n,K) are correct; outside the support P(X=k)=0.",
+      "Card 4: N=10,K=4,n=3, support 0≤k≤3; P(X=2)=C(4,2)C(6,1)/C(10,3)=6×6/120=36/120=3/10.",
+      "Cards 5-6: N=8,K=3,n=2, support 0≤X≤2; P(X=1)=C(3,1)C(5,1)/C(8,2)=3×5/28=15/28; denominator is C(8,2)=28, not 8×2=16.",
+      "Both languages preserve the same N,K,n,k parameters, support bounds, formulas, practice/answer linkage q1, and 15/28 answer; the two issues above are the material wording/overgeneralization defects.",
+      "Page 1 counterexample check: N=2,K=1,n=1 without replacement gives P(X=1)=1/2, so X is Bernoulli(1/2)=Binomial(1,1/2); the absolute 'not binomial' wording fails in this allowed case.",
+      "No figures are present in either deck, so there is no SVG geometry/answer-leakage check to perform; source framing is a high-school probability supplement and does not claim official exam provenance."
+    ]
+  }
+}
