@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-037",
+  "fingerprint": "ce3e2946efc998193a804fc59d90678c058c0a1c28e9125750f15c64c20c993c",
+  "call_id": "94b6f4938cc648b2869f33c79c6d16b0",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a402aad1bfafa22494fb91673586dd58b41826fcb1436a245f76ab43b589d9c5",
+  "image_sha256": [],
+  "usage": {
+    "input": 51072,
+    "output": 12396,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12016,
+    "totalTokens": 63468
+  },
+  "outcome": "completed",
+  "output_sha256": "0139df79462306925bef377a80584081d16dd5dd5475be76debf1be25dd7f66b",
+  "completed_at": "2026-12-12T23:55:00.644633+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "English page 3 says 'take a reciprocal, not a negative value,' omitting the Chinese '不一定' (not necessarily). This asserts that a negative exponent never gives a negative value, but for a≠0 and odd n, e.g. (-2)^(-3)=1/(-2)^3=-1/8, the value is negative. Correct to: 'A negative exponent does not necessarily give a negative value; it indicates a reciprocal.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: a^0=a^n/a^n=1 for a≠0; the stated condition a≠0 correctly excludes 0^0 and makes the quotient derivation valid.",
+      "Page 3: a^{-n}=a^{0-n}=a^0/a^n=1/a^n for a≠0, n∈N+; the Chinese statement '负指数幂不一定是负数' is correct, as shown by (-2)^(-2)=1/4 and (-2)^(-3)=-1/8.",
+      "Page 4: 2^(-3)=1/2^3=1/8, correct.",
+      "Pages 5-6: 3^(-2)=1/9 and 5^0=1, so 3^(-2)+5^0=1/9+1=10/9; the answer follows the practice page and the question_id/answer_to match.",
+      "Pages 1-6 otherwise align in formula, conditions, sequence, worked example, practice and feedback; no figures are used, and the source is an editorial syllabus extension without an official-coverage claim."
+    ]
+  }
+}
