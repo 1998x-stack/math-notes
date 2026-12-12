@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-022",
+  "fingerprint": "84c7438616b1a6e41218002be001e4f8ef62096bdb4d1ee9c5a70b29bbbcd670",
+  "call_id": "28f07090899b4c26bc736d424857f86b",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a692d9ca7f0b573c3e9cac9f70fc56b4d3f06aa823684ae15fd006982b19fe15",
+  "image_sha256": [],
+  "usage": {
+    "input": 50701,
+    "output": 11640,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11005,
+    "totalTokens": 62341
+  },
+  "outcome": "completed",
+  "output_sha256": "07c37c1349b0cd23cc3e43786b966b1f9cddd1990030b9dd86a59ce0a2ed1b97",
+  "completed_at": "2026-12-12T20:39:31.967502+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover eyebrow is \"High school · Bayes theorem\" while Chinese is \"高中 · 条件概率\" (High school · Conditional probability); the English repeats the title and drops the conditional-probability framing. Use the same eyebrow in both decks."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English goal block says \"Write and explain the denominator.\" but Chinese says \"会写分母，解释后验。\" (write the denominator and explain the posterior). Change the English to \"Write the denominator and explain the posterior.\""
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The answer formula uses P(A|D) but only D is explicitly defined; A is not explicitly identified with 甲线/Line A. Add \"记 A 为甲线\" / \"Let A be line A\" before the formula or write the event directly."
+      }
+    ],
+    "evidence": [
+      "Page 2: P(A|B)=P(B|A)P(A)/P(B) is correctly qualified by P(A)>0 and P(B)>0; if P(A)=0 and P(B)>0, P(A∩B)=0, so P(A|B)=0. The special case and denominator condition are correct.",
+      "Page 3: For P(A)>0, P(A∩B)=P(B|A)P(A); with P(B)>0, dividing by P(B) gives P(A|B)=P(B|A)P(A)/P(B). Correct derivation.",
+      "Page 4: P(+)=0.02×0.95+0.98×0.10=0.019+0.098=0.117; P(D|+)=0.019/0.117=19/117=0.162393..., so 19/117≈0.162 and the stated joint probability 0.019 are correct.",
+      "Page 5: P(D)=0.60×0.02+0.40×0.05=0.012+0.020=0.032; P(A|D)=0.012/0.032=0.375. The practice page gives the full problem without revealing the numeric answer.",
+      "Page 6: 12/32=0.375; 0.012 and 0.020 are the correct joint probabilities and 0.032 is the correct denominator. The only page-6 defect is the unstated A/甲线 definition.",
+      "Source scope: the topic is an editorial syllabus extension, not an official excerpt; the decks make no exam-board or official-curriculum claim. No figures are present, so no figure-coordinate/endpoint checks apply.",
+      "Translation check: page 1 has the concrete English eyebrow and goal-block mismatches above; the remaining formulas and numerical prose correspond across the two languages."
+    ]
+  }
+}
