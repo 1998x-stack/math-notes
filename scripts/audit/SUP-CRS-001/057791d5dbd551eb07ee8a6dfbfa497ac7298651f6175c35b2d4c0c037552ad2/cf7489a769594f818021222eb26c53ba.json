@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-CRS-001",
+  "fingerprint": "057791d5dbd551eb07ee8a6dfbfa497ac7298651f6175c35b2d4c0c037552ad2",
+  "call_id": "cf7489a769594f818021222eb26c53ba",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "ed44a7dc2ced082cad0dcec3d176cff157bec8ca959697d803e04eec4a7f1075",
+  "image_sha256": [],
+  "usage": {
+    "input": 50531,
+    "output": 13612,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13105,
+    "totalTokens": 64143
+  },
+  "outcome": "completed",
+  "output_sha256": "197d63bf946cc580756ec4a24078463a1f8db15ccec1bdadc1d705473e198aa6",
+  "completed_at": "2026-12-12T22:03:54.801118+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Chinese practice prompt says '并用 C、q 表示总费用', but C is already defined as total cost; this is self-referential and not equivalent to the English 'write C using q'. Change it to '用 q 表示 C（总费用）' or '写出 C 与 q 的关系'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The answer asserts q ≥ 0 for a print job. Under the natural reading, q = 0 means no pages are printed, so the setup fee would not be incurred; C = 20 + 3q would give 20 yuan for zero pages. State q ≥ 1 for a real print job, or explicitly assume the setup fee is charged even when q = 0."
+      }
+    ],
+    "evidence": [
+      "Page 2: generic model C = F + p×q; F and p are nonnegative, q is a nonnegative integer, p is yuan/item and q is items, so p×q has yuan units and F has yuan units.",
+      "Page 3: F = 20, p = 3, q = 8 gives C = 20 + 3×8 = 44; arithmetic and units are correct.",
+      "Pages 4–5: both languages give C = 20 + 3q for q pages, with 3 yuan/page and 20 yuan setup; the formula is algebraically consistent for positive integer q.",
+      "Page 4 Chinese wording mismatch: '用 C、q 表示总费用' is not the same as English 'write C using q'; C is already total cost.",
+      "Page 5 domain check: q = 0 yields C = 20 under the stated formula, which is not naturally interpretable as a print job with no pages; the constraint needs clarification.",
+      "Page 6: checklist of variables, constraints and recheck is consistent with the model; no figures or exam-provenance claims are present."
+    ]
+  }
+}
