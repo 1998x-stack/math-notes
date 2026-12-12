@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-033",
+  "fingerprint": "80b6216f6e97a27e46f04052a85be21588965a94abdf6c393e9fbb7157ee8353",
+  "call_id": "9d3d8c30e4c84de3bef0c47ec54a5996",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "c675cdb3b21c1365f6140d4952b83e63bf16f05205e038ed3ce0d4857f384466",
+  "image_sha256": [],
+  "usage": {
+    "input": 52277,
+    "output": 9932,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9435,
+    "totalTokens": 62209
+  },
+  "outcome": "completed",
+  "output_sha256": "5ce4158ebfafb16964c4bb5701de620ac9e4e02d3e59ae8c562e84e985ab5a12",
+  "completed_at": "2026-12-12T20:54:55.660976+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Page 2 in both zh-CN and en asserts the shift identity a_{n+1}−c=r(a_n−c) without displaying the governing recurrence a_{n+1}=r a_n+b (n≥1). Thus “两式相减”/“Subtract” refers to an unshown equation, leaving the definition/derivation incomplete. Add the general recurrence before the fixed-point equation in both decks."
+      }
+    ],
+    "evidence": [
+      "Page 5 zh/en: c=3/(1−2)=−3; d_n=a_n+3 has d1=4, so a_n=−3+4·2^(n−1)=2^(n+1)−3. Check n=1 gives 1; n=2 gives 5=2·1+3.",
+      "Page 7 zh/en: c=−2/(1−3)=1; d1=4−1=3; a_n=1+3^n. Check n=1 gives 4; n=2 gives 10=3·4−2; n=3 gives 28=3·10−2.",
+      "Page 3 zh/en formula check: a1=c+(a1−c)=a1; a2=c+r(a1−c)=r a1+c(1−r)=r a1+b for r≠1, r≠0.",
+      "Page 4 zh/en special cases: r=1 gives a_n=a1+(n−1)b; r=0 gives a2=b and a_{n+1}=b thereafter, so a_n=b for n≥2, with a1 retained at n=1.",
+      "Page 2 zh/en: c=rc+b gives c=b/(1−r) for r≠1; subtracting this from a_{n+1}=r a_n+b would give the shift identity, but the recurrence equation is not stated on the page.",
+      "No figures are present. MathML formulas match symbolically across languages. Page 6 practice does not reveal its answer; page 7 immediately follows with the checked answer. No official exam-board claim is made."
+    ]
+  }
+}
