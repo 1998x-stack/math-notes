@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S2-C01-04",
+  "fingerprint": "346c15538d6a69dbbf501be8c66e8f25768207eacbe40d028df000a2e19c1670",
+  "call_id": "b67fbe3c6a9a4ab7913ff6f8ee286d44",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d232124491fbf5032c24092dcb07dff86333b01f8d3d3969f7adcb9a359fd40b",
+  "image_sha256": [],
+  "repair_round": 0,
+  "usage": {
+    "input": 49681,
+    "output": 11764,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9968,
+    "totalTokens": 61445
+  },
+  "outcome": "completed",
+  "output_sha256": "0e1c1932928379034de877df074c692f4d2c07129ae57fa002bed915f7ba940c",
+  "completed_at": "2026-12-12T19:34:01.338721+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "正态近似泊松",
+      "series": "A-Level S2 · 泊松分布",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "在 λ>15 时，用正态分布与连续性修正近似泊松概率。",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "title": "泊松 → 正态",
+          "layout": "cover",
+          "eyebrow": "A-Level S2 · 笔记",
+          "lead": "λ>15：正态近似 + 0.5 修正。",
+          "takeaway": "先修正，再标准化。",
+          "purpose": "hook",
+          "cue": "条件"
+        },
+        {
+          "title": "为什么可以近似",
+          "layout": "concept",
+          "lead": "若 X∼Po(λ) 且 λ>15，可用同均值正态分布。",
+          "formula": "<math display=\"block\"><mi>Po</mi><mo>(</mo><mi>λ</mi><mo>)</mo><mo>≈</mo><mi>N</mi><mo>(</mo><mi>λ</mi><mo>,</mo><mi>λ</mi><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "均值与方差",
+              "text": "Po(λ) 的均值和方差都是 λ，所以近似为 N(λ,λ)（第二参数为方差）。"
+            },
+            {
+              "title": "适用边界",
+              "text": "λ>15 常用；尾概率很小时要谨慎。"
+            }
+          ],
+          "takeaway": "近似不是恒等；λ 很小时不要用。",
+          "purpose": "explain",
+          "cue": "近似条件"
+        },
+        {
+          "title": "例题：P(X≤16)",
+          "layout": "derivation",
+          "lead": "设 X∼Po(20)。求 P(X≤16) 的近似值。",
+          "formula": "<math display=\"block\"><mi>z</mi><mo>=</mo><mfrac><mrow><mn>16.5</mn><mo>−</mo><mn>20</mn></mrow><msqrt><mn>20</mn></msqrt></mfrac><mo>≈</mo><mo>−</mo><mn>0.783</mn></math>",
+          "blocks": [
+            {
+              "title": "连续性修正",
+              "text": "整数 ≤16 取上界 16.5。"
+            },
+            {
+              "title": "标准化",
+              "text": "z≈−0.783，概率≈0.217。"
+            }
+          ],
+          "takeaway": "P(X≤16)≈0.217；先修正再查 Φ。",
+          "purpose": "example",
+          "cue": "步骤"
+        },
+        {
+          "title": "练习：P(X≤21)",
+          "layout": "concept",
+          "lead": "设 X∼Po(25)。用正态近似求 P(X≤21)。",
+          "blocks": [
+            {
+              "title": "提示",
+              "text": "先写连续性修正后的上界。"
+            }
+          ],
+          "takeaway": "先修正，再标准化。",
+          "purpose": "practice",
+          "cue": "独立试做",
+          "question_id": "po-normal-practice-1"
+        },
+        {
+          "title": "练习答案",
+          "layout": "derivation",
+          "lead": "P(X≤21)≈0.242。",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>≤</mo><mn>21</mn><mo>)</mo><mo>≈</mo><mi>Φ</mi><mo>(</mo><mfrac><mrow><mn>21.5</mn><mo>−</mo><mn>25</mn></mrow><msqrt><mn>25</mn></msqrt></mfrac><mo>)</mo><mo>=</mo><mi>Φ</mi><mo>(</mo><mo>−</mo><mn>0.7</mn><mo>)</mo><mo>≈</mo><mn>0.242</mn></math>",
+          "blocks": [
+            {
+              "title": "修正上界",
+              "text": "整数 ≤21 对应上界 21.5。"
+            },
+            {
+              "title": "标准化",
+              "text": "z=(21.5−25)/5=−0.7，概率约 0.242。"
+            }
+          ],
+          "takeaway": "λ=25>15；连续性修正后约 0.242。",
+          "purpose": "answer",
+          "cue": "核对条件",
+          "answer_to": "po-normal-practice-1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Normal approximation to Poisson",
+      "series": "A-Level S2 · Poisson distribution",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "For λ>15, approximate Poisson probabilities with a normal distribution and continuity correction.",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "title": "Poisson → Normal",
+          "layout": "cover",
+          "eyebrow": "A-Level S2 · notes",
+          "lead": "λ>15: normal approximation + 0.5 correction.",
+          "takeaway": "Correct first, then standardise.",
+          "purpose": "hook",
+          "cue": "Check"
+        },
+        {
+          "title": "Why approximate",
+          "layout": "concept",
+          "lead": "If X∼Po(λ) and λ>15, use a normal with the same mean.",
+          "formula": "<math display=\"block\"><mi>Po</mi><mo>(</mo><mi>λ</mi><mo>)</mo><mo>≈</mo><mi>N</mi><mo>(</mo><mi>λ</mi><mo>,</mo><mi>λ</mi><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "Mean and variance",
+              "text": "For Po(λ), mean and variance are both λ, so approximate by N(λ,λ) (second parameter is variance)."
+            },
+            {
+              "title": "Scope",
+              "text": "Often λ>15; be cautious with very small tail probabilities."
+            }
+          ],
+          "takeaway": "Approximation is not identity; do not use for small λ.",
+          "purpose": "explain",
+          "cue": "Condition"
+        },
+        {
+          "title": "Example: P(X≤16)",
+          "layout": "derivation",
+          "lead": "Let X∼Po(20). Approximate P(X≤16).",
+          "formula": "<math display=\"block\"><mi>z</mi><mo>=</mo><mfrac><mrow><mn>16.5</mn><mo>−</mo><mn>20</mn></mrow><msqrt><mn>20</mn></msqrt></mfrac><mo>≈</mo><mo>−</mo><mn>0.783</mn></math>",
+          "blocks": [
+            {
+              "title": "Continuity correction",
+              "text": "For integer ≤16, use upper boundary 16.5."
+            },
+            {
+              "title": "Standardise",
+              "text": "z≈−0.783, probability≈0.217."
+            }
+          ],
+          "takeaway": "P(X≤16)≈0.217; correct, then use Φ.",
+          "purpose": "example",
+          "cue": "Steps"
+        },
+        {
+          "title": "Practice: P(X≤21)",
+          "layout": "concept",
+          "lead": "Let X∼Po(25). Use a normal approximation to find P(X≤21).",
+          "blocks": [
+            {
+              "title": "Hint",
+              "text": "First write the upper boundary after continuity correction."
+            }
+          ],
+          "takeaway": "Correct first, then standardise.",
+          "purpose": "practice",
+          "cue": "Try it",
+          "question_id": "po-normal-practice-1"
+        },
+        {
+          "title": "Practice answer",
+          "layout": "derivation",
+          "lead": "P(X≤21)≈0.242.",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>≤</mo><mn>21</mn><mo>)</mo><mo>≈</mo><mi>Φ</mi><mo>(</mo><mfrac><mrow><mn>21.5</mn><mo>−</mo><mn>25</mn></mrow><msqrt><mn>25</mn></msqrt></mfrac><mo>)</mo><mo>=</mo><mi>Φ</mi><mo>(</mo><mo>−</mo><mn>0.7</mn><mo>)</mo><mo>≈</mo><mn>0.242</mn></math>",
+          "blocks": [
+            {
+              "title": "Corrected upper bound",
+              "text": "For integer ≤21, use upper boundary 21.5."
+            },
+            {
+              "title": "Standardise",
+              "text": "z=(21.5−25)/5=−0.7, probability about 0.242."
+            }
+          ],
+          "takeaway": "λ=25>15; after continuity correction, about 0.242.",
+          "purpose": "answer",
+          "cue": "Check conditions",
+          "answer_to": "po-normal-practice-1"
+        }
+      ]
+    }
+  }
+}
