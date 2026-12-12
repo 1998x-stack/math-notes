@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "topic_id": "EXT-EXP-pascal-fractal",
+  "fingerprint": "c1c9628fb831623db301e5aaeb9a7ce295adefbb02a060148e2a02aace732594",
+  "call_id": "6230bc60eaa145a1acb0253a404363c9",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "1ba7b29bd97fbfd5d7be4d71dde8fe19fa0788affd01c6e205fa47aecfc13ad1",
+  "image_sha256": [],
+  "repair_round": 1,
+  "usage": {
+    "input": 54134,
+    "output": 8815,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 6576,
+    "totalTokens": 62949
+  },
+  "outcome": "completed",
+  "output_sha256": "5c5c8591b33fd16f23cbdb18e50f120308adc7dbd113897983a90bc64bab230b",
+  "completed_at": "2026-12-12T21:42:41.281481+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "杨辉三角里的分形",
+      "series": "高中拓展 · 有趣数学",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "能用奇偶递推解释杨辉三角为何出现分形图案。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "杨辉三角里的分形",
+          "purpose": "hook",
+          "eyebrow": "高中拓展 · 组合数",
+          "lead": "只把奇偶性留下，三角会自己长出分形。",
+          "cue": "先看奇偶",
+          "takeaway": "奇偶递推决定图案。"
+        },
+        {
+          "layout": "concept",
+          "title": "奇偶递推",
+          "purpose": "explain",
+          "lead": "把组合数换成0或1：只看奇偶。",
+          "formula": "<math display=\"block\"><mrow><msub><mi>a</mi><mrow><mi>n</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>≡</mo><mrow><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>k</mi><mo>)</mo></mrow><mo>(</mo><mo>mod</mo><mn>2</mn><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "局部规则",
+              "text": "每个位置的奇偶，只由上方相邻两数的和对2取余决定。"
+            },
+            {
+              "title": "边界",
+              "text": "越出三角形的组合数取0。"
+            }
+          ],
+          "cue": "看余数",
+          "takeaway": "同为0或同为1得0，不同得1。"
+        },
+        {
+          "layout": "visual",
+          "title": "前8行",
+          "purpose": "explain",
+          "lead": "1表示奇数，0表示偶数。",
+          "blocks": [
+            {
+              "title": "前8行奇偶",
+              "text": "0:1；1:1 1；2:1 0 1；3:1 1 1 1；4:1 0 0 0 1；5:1 1 0 0 1 1；6:1 0 1 0 1 0 1；7:1 1 1 1 1 1 1 1。"
+            }
+          ],
+          "cue": "看三角形",
+          "takeaway": "奇数块围出三角形空洞。"
+        },
+        {
+          "layout": "derivation",
+          "title": "算一个奇偶",
+          "purpose": "example",
+          "blocks": [
+            {
+              "title": "递推拆开",
+              "math": "<math display=\"block\"><mrow><mi>C</mi><mo>(</mo><mn>6</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>=</mo><mi>C</mi><mo>(</mo><mn>5</mn><mo>,</mo><mn>1</mn><mo>)</mo><mo>+</mo><mi>C</mi><mo>(</mo><mn>5</mn><mo>,</mo><mn>2</mn><mo>)</mo></mrow></math>"
+            },
+            {
+              "title": "代入求值",
+              "math": "<math display=\"block\"><mrow><mi>C</mi><mo>(</mo><mn>6</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>5</mn><mo>+</mo><mn>10</mn><mo>=</mo><mn>15</mn></mrow></math>"
+            },
+            {
+              "title": "余数",
+              "text": "15除以2余1，所以C(6,2)是奇数。"
+            }
+          ],
+          "cue": "先拆再算",
+          "takeaway": "偶数+奇数=奇数。"
+        },
+        {
+          "layout": "concept",
+          "title": "二进制判据",
+          "purpose": "explain",
+          "lead": "看行号与列号的二进制。",
+          "blocks": [
+            {
+              "title": "判据",
+              "text": "对整数0≤k≤n，C(n,k)为奇数，当且仅当k的每个二进制1位都出现在n的二进制中。"
+            },
+            {
+              "title": "例",
+              "text": "n=6=110₂：C(6,2)为奇数，C(6,3)为偶数。"
+            }
+          ],
+          "cue": "看二进制",
+          "takeaway": "子集规则生成自相似。"
+        },
+        {
+          "layout": "concept",
+          "title": "轮到你了",
+          "purpose": "practice",
+          "lead": "先写二进制，再比较1位。",
+          "blocks": [
+            {
+              "title": "题目",
+              "text": "判断C(7,2)与C(7,3)的奇偶，并说明理由。"
+            }
+          ],
+          "cue": "独立判断",
+          "takeaway": "先写7=111₂，再比1位。",
+          "question_id": "pascal-parity-1"
+        },
+        {
+          "layout": "summary",
+          "title": "答案与回顾",
+          "purpose": "answer",
+          "lead": "7=111₂，两个k的1位都在7中。",
+          "blocks": [
+            {
+              "title": "答案",
+              "text": "C(7,2)=21，C(7,3)=35，二者都是奇数。"
+            },
+            {
+              "title": "回顾",
+              "text": "只留奇偶，递推图案自相似，像谢尔宾斯基三角形。"
+            }
+          ],
+          "cue": "核对条件",
+          "takeaway": "判据与数值互相验证。",
+          "answer_to": "pascal-parity-1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Pascal's fractal",
+      "series": "High-school extension · Fun maths",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Use parity recursion to explain why Pascal's triangle produces a fractal pattern.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Pascal's fractal",
+          "purpose": "hook",
+          "eyebrow": "High-school extension · Binomial coefficients",
+          "lead": "Keep only parity, and the triangle grows a fractal.",
+          "cue": "Check parity",
+          "takeaway": "Parity recursion drives the pattern."
+        },
+        {
+          "layout": "concept",
+          "title": "Parity recursion",
+          "purpose": "explain",
+          "lead": "Replace each binomial coefficient by its parity: 0 or 1.",
+          "formula": "<math display=\"block\"><mrow><msub><mi>a</mi><mrow><mi>n</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>≡</mo><mrow><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>k</mi><mo>)</mo></mrow><mo>(</mo><mo>mod</mo><mn>2</mn><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "Local rule",
+              "text": "The parity at one position is the sum of the two entries above it modulo 2."
+            },
+            {
+              "title": "Boundary",
+              "text": "Entries outside the triangle count as 0."
+            }
+          ],
+          "cue": "Use remainders",
+          "takeaway": "Same 0 or same 1 gives 0; different gives 1."
+        },
+        {
+          "layout": "visual",
+          "title": "First 8 rows",
+          "purpose": "explain",
+          "lead": "1 marks odd, 0 marks even.",
+          "blocks": [
+            {
+              "title": "Parity in 8 rows",
+              "text": "0:1; 1:1 1; 2:1 0 1; 3:1 1 1 1; 4:1 0 0 0 1; 5:1 1 0 0 1 1; 6:1 0 1 0 1 0 1; 7:1 1 1 1 1 1 1 1."
+            }
+          ],
+          "cue": "See the shape",
+          "takeaway": "Odd blocks outline triangular gaps."
+        },
+        {
+          "layout": "derivation",
+          "title": "A parity check",
+          "purpose": "example",
+          "blocks": [
+            {
+              "title": "Split by recursion",
+              "math": "<math display=\"block\"><mrow><mi>C</mi><mo>(</mo><mn>6</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>=</mo><mi>C</mi><mo>(</mo><mn>5</mn><mo>,</mo><mn>1</mn><mo>)</mo><mo>+</mo><mi>C</mi><mo>(</mo><mn>5</mn><mo>,</mo><mn>2</mn><mo>)</mo></mrow></math>"
+            },
+            {
+              "title": "Substitute",
+              "math": "<math display=\"block\"><mrow><mi>C</mi><mo>(</mo><mn>6</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>5</mn><mo>+</mo><mn>10</mn><mo>=</mo><mn>15</mn></mrow></math>"
+            },
+            {
+              "title": "Remainder",
+              "text": "15 mod 2 leaves 1, so C(6,2) is odd."
+            }
+          ],
+          "cue": "Split first",
+          "takeaway": "Even + odd = odd."
+        },
+        {
+          "layout": "concept",
+          "title": "Binary test",
+          "purpose": "explain",
+          "lead": "Look at the binary forms of n and k.",
+          "blocks": [
+            {
+              "title": "Test",
+              "text": "For integers 0≤k≤n, C(n,k) is odd exactly when every binary bit equal to 1 in k also appears in the binary form of n."
+            },
+            {
+              "title": "Example",
+              "text": "n=6=110₂: C(6,2) is odd, C(6,3) is even."
+            }
+          ],
+          "cue": "Use binary",
+          "takeaway": "Subset rule creates self-similarity."
+        },
+        {
+          "layout": "concept",
+          "title": "Your turn",
+          "purpose": "practice",
+          "lead": "Write binary forms, then compare bits equal to 1.",
+          "blocks": [
+            {
+              "title": "Problem",
+              "text": "Decide the parity of C(7,2) and C(7,3), and explain why."
+            }
+          ],
+          "cue": "Work independently",
+          "takeaway": "First write 7=111₂, then compare bits equal to 1.",
+          "question_id": "pascal-parity-1"
+        },
+        {
+          "layout": "summary",
+          "title": "Answer and recap",
+          "purpose": "answer",
+          "lead": "7=111₂; both k values have bits equal to 1 inside 7.",
+          "blocks": [
+            {
+              "title": "Answer",
+              "text": "C(7,2)=21 and C(7,3)=35; both are odd."
+            },
+            {
+              "title": "Recap",
+              "text": "Keep only parity: the recursion is self-similar, like the Sierpinski triangle."
+            }
+          ],
+          "cue": "Check the condition",
+          "takeaway": "The test and the values agree.",
+          "answer_to": "pascal-parity-1"
+        }
+      ]
+    }
+  }
+}
