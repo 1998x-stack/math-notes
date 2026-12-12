@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P1-C01-01",
+  "fingerprint": "1d481c3550e7fcbc339d8ba204b8e911c20d620f8c7d604160612d32ca881e51",
+  "call_id": "f409c9a1de964f88a9e94bdfe6cb5c5c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "60143484832e6169134160a878ed2946366d750f22fd3fdfc99446203a9d0fe7",
+  "image_sha256": [],
+  "usage": {
+    "input": 52014,
+    "output": 9561,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9119,
+    "totalTokens": 61575
+  },
+  "outcome": "completed",
+  "output_sha256": "f6b0fb4618fa2506f34c68ae6308d04c5f4204d3cbe38e7b2b68474f3a218459",
+  "completed_at": "2026-12-12T17:13:17.957573+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Both languages: the answer to 2x²−10x+12=0 shows the factorisation as (x−2)(x−3)=0. That is the factorisation only after dividing by 2; the factorised form of the given equation is 2(x−2)(x−3)=0. Add the factor 2, or explicitly label the displayed equation as the result after dividing by 2."
+      }
+    ],
+    "evidence": [
+      "Page 3: x²−5x+6=(x−2)(x−3); substituting x=2 gives 4−10+6=0 and x=3 gives 9−15+6=0, so roots 2 and 3 are correct in both languages.",
+      "Page 4/5: 2x²−10x+12=2(x²−5x+6)=2(x−2)(x−3). The roots 2 and 3 are correct, but page 5 omits the leading factor 2 when stating the factorised form.",
+      "Page 5: back-substitution checks 2(2)²−10(2)+12=8−20+12=0 and 2(3)²−10(3)+12=18−30+12=0; these arithmetic checks match both languages.",
+      "Page 6: the zero-product method gives x−2=0 or x−3=0, hence x=2 or x=3; dividing by x−2 without separately considering x=2 loses the root 2.",
+      "Pages 1–6: zh-CN and en have matching card order, formulas, question_id/answer_to linkage, goals and mathematical operations; the only identified defect is the page 5 factorisation statement. Source scope is consistent with an A-Level P1 factorisation lesson and does not claim official exam-board provenance."
+    ]
+  }
+}
