@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-062",
+  "fingerprint": "0513b8e45d39e3bfe720364926034d4286f594547973f909cdf13c905a7f60a9",
+  "call_id": "7dd5fef4cc1d4feaa74c539eff978463",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "550c70e52e3410f910a81f585934cc57f9c60f65bdd9d7367eb6de8e25336af9",
+  "image_sha256": [],
+  "usage": {
+    "input": 51778,
+    "output": 7666,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 7102,
+    "totalTokens": 59444
+  },
+  "outcome": "completed",
+  "output_sha256": "d5c6d7ed351653b2aca461cc4877d16eccc3241444907af6fbef3b393a9f5215",
+  "completed_at": "2026-12-12T23:04:28.193571+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "Both editions state the formula condition incompletely and ambiguously: zh '完全重合时可直接相减' and en 'subtract when it matches completely.' The formula P=P1+P2−2L applies only when two non-overlapping shapes share exactly one boundary segment of length L; if the shapes overlap or share an area, the subtraction is invalid. Replace with an explicit non-overlap and single-shared-edge condition in both languages.",
+        "page_note": "Summary card"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The card title is not translation-equivalent: zh '检查条件' means 'check the conditions', while en 'Check first' means perform a check before something else. Change en to 'Check the conditions' or 'Conditions to check'.",
+        "page_note": "Summary card title"
+      }
+    ],
+    "evidence": [
+      "Page 1: cover contains no mathematical claim; the visible goal and takeaway match the lesson scope and do not add a grade or exam-board claim.",
+      "Page 2: the scene correctly places a 5×3 rectangle A-B-C-D and a 4×3 rectangle B-F-G-C on opposite sides of BC; BC is marked as the guide shared edge, so the internal edge explanation is geometrically consistent.",
+      "Page 3: zh and en both compute 2(5+3)=16, 2(4+3)=14, L=3, hence 16+14−2×3=24; the outer 9×3 rectangle also gives 2(9+3)=24. The formula, answer, and 24 cm unit agree across languages.",
+      "Page 4: zh and en both state left 6×2 and right 3×2 with shared side 2, so the later answer should be 2(6+2)+2(3+2)−2×2=16+10−4=22. The practice page does not reveal 22 and uses question_id q1.",
+      "Page 5: 16+10−4=22 is correct; the independent check of the outer 9×2 rectangle gives 2(9+2)=22. The answer_to q1 correctly follows page 4, and both language versions agree.",
+      "Page 6: the displayed formula P=P1+P2−2L is correct under the intended condition, but the stated condition in both languages omits non-overlap and uses ambiguous wording, so the condition must be corrected before pass."
+    ]
+  }
+}
