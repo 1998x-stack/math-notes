@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S2-C04-04",
+  "fingerprint": "f565a89b8bb2b303e5ee0e6436d0e0389055c94d90dc453f4789f3a1a9f943c2",
+  "call_id": "78b799b1b578462d83a0e65178da3dea",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d82aada73c1aacc2671db79e74ad31328dd238dbe539f3d0856771250fb42547",
+  "image_sha256": [],
+  "usage": {
+    "input": 51291,
+    "output": 21718,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20890,
+    "totalTokens": 73009
+  },
+  "outcome": "completed",
+  "output_sha256": "f44085047df6ed691a3cb17488fcb90ae0788e0d0b82caea2c3450e195794e25",
+  "completed_at": "2026-12-12T19:56:00.829267+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Confidence interval' omits the parameter 'for a mean', while the Chinese cover says '均值的置信区间'. Change to 'Confidence interval for a mean' to preserve the teaching focus."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The formula uses z_{1−α/2} but α is never defined in either deck. Define α as the significance level (e.g. 95% ⇒ α=0.05) or replace the general quantile with z_{0.975}=1.96 for the 95% example."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English lead 'Exact if normal; otherwise large-sample' is incomplete: it omits 'population' and 'approximation'. Use 'Exact if the population is normal; otherwise use a large-sample approximation.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example states 'assume normal' but does not explicitly state that the sample is an independent random sample, a necessary condition for the exact known-σ interval. Add 'from an independent random sample' to the given conditions."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The practice problem states 'large sample; σ unknown' but omits the independent random sample condition. Add it so the exercise is self-contained."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English block omits the Chinese phrase '大样本时用 s 作为 σ 的相合估计' ('for large samples use s as a consistent estimator of σ'). Add the consistency/large-sample qualification to match the Chinese and justify the approximation."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The conditions block lists only independent random sample and finite non-zero variance; it omits that the exact known-σ interval also requires a normal population. Add the normality condition or explicitly scope the listed conditions to the large-sample approximation."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English interpretation says 'for unknown σ with large n, use s and z' without 'approximately'; the Chinese says '用 s 与 z 近似'. Add 'as an approximation' to preserve the mathematical status of the large-sample interval."
+      }
+    ],
+    "evidence": [
+      "Page 2: For 95%, α=0.05 and z_{1−α/2}=z_{0.975}=1.96; the formula x̄±1.96σ/√n is the correct known-σ normal interval under independent random sampling.",
+      "Page 3: SE=6/√25=1.2; margin=1.96×1.2=2.352; interval=52.0±2.352=(49.648,54.352), approximately (49.65,54.35). Correct in both languages.",
+      "Page 5: SE=5/√100=0.5; margin=1.96×0.5=0.98; interval=18.4±0.98=(17.42,19.38). Correct in both languages.",
+      "Page 6: The frequentist interpretation that 95% is long-run coverage, not the probability for a single realized interval, is mathematically correct; however the condition block omits normality for the exact known-σ case.",
+      "Translation check: Chinese page 4 includes 's² is unbiased for σ²' and 'for large samples use s as a consistent estimator of σ'; English page 4 omits the consistent-estimator/large-sample qualification. Chinese page 6 says 'use s and z as an approximation'; English omits 'approximately'. Chinese cover title '均值的置信区间' vs English 'Confidence interval'."
+    ]
+  }
+}
