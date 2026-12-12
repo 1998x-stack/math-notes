@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S2-C18-003",
+  "fingerprint": "2616554bcc0d1774f58cf0b0bc32b49e1e0a80fe541e6bf371f1c5000ece5409",
+  "call_id": "436ecfb472a34535b045d0d248191ba7",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "9c9617821980eb06b86cdd6abd96ef91c041a2f8e98f0b42da24af23cfb21f0e",
+  "image_sha256": [],
+  "usage": {
+    "input": 51389,
+    "output": 15821,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15106,
+    "totalTokens": 67210
+  },
+  "outcome": "completed",
+  "output_sha256": "d760729d09a38f682e0f7bdc449ddb8fe590442b88a650faf8f5154c5071f41e",
+  "completed_at": "2026-12-12T15:51:38.792234+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English terminology is not mathematically equivalent to the Chinese: the deck uses 'frequency' for f=c/n and says frequencies sum to 1, but standard English uses 'relative frequency' for count/sample size and 'frequency' for the count. This makes phrases such as 'frequencies sum to 1' and 'cumulative frequency ≤ 1' nonstandard or misleading. Use relative frequency consistently for f, reserve frequency/count for c, and write cumulative relative frequency where intended."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Notation collision: the formula A = f/h × h = f uses h as class width, but page 5 uses h = f/width for height. Since h is undefined on page 3, students can read the formula as area = frequency/height × height. Use w or d for class width and reserve h for height, e.g. height = f/w and area = (f/w)w = f."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The recap introduces 'line chart' and 'cumulative frequency' although no earlier card defines or teaches these charts. The summary layout should only index explained content. Add teaching cards for frequency polygon and cumulative relative frequency, or remove those recap items. Also use 'frequency polygon' rather than the generic 'line chart' for 频率折线图."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Scope overpromise: the title is 'Frequency distributions and statistical charts', but the deck only teaches frequency and histogram area. Frequency polygon, cumulative frequency graph, and stem-and-leaf from the topic description are absent or only named. Narrow the title and goal to the frequency histogram, or add coverage for the missing charts."
+      }
+    ],
+    "evidence": [
+      "Pages 1-3 definitions: f=c/n and height=f/class width give area=(f/class width)*class width=f. Correct for partitioned classes; page 2 states the left-closed, right-open convention as usual rather than universal.",
+      "Page 4: 14/40=0.35; class width 30−20=10; height 0.35/10=0.035; area 0.035×10=0.35. Correct.",
+      "Pages 5-6: 15/50=0.3; width 20; height 0.3/20=0.015; the three class areas are 5/50=0.1, 15/50=0.3, 30/50=0.6, summing to 1. Correct, and the practice card does not display the answer.",
+      "Page 7: Chinese 累积频率 ≤ 1 is cumulative relative frequency; the English 'cumulative frequency ≤ 1' is not equivalent under standard English terminology.",
+      "Translations otherwise match card by card; page 7 'line chart' is not the precise English term for a frequency polygon.",
+      "Topic description lists frequency polygon, cumulative frequency graph, and stem-and-leaf; the deck has no card explaining them.",
+      "No P0 calculation error found; the remaining issues are notation consistency, English terminology, recap pedagogy, and deck scope."
+    ]
+  }
+}
