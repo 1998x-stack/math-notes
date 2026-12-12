@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S2-C18-006",
+  "fingerprint": "8778a30414aff19f90491906355c0d3c71bafa300cb46461e7129acc50e2415e",
+  "call_id": "637365fc23f04a42963ce34ba4a7e1d3",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "435957b9028c3137389f5b91fa8bd82fda195c2ab475973084357b96999e8a80",
+  "image_sha256": [],
+  "repair_round": 5,
+  "usage": {
+    "input": 56619,
+    "output": 9032,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 6308,
+    "totalTokens": 65651
+  },
+  "outcome": "completed",
+  "output_sha256": "728a52f84ed9a920fe612a11f134441e3520f599166c47ea9d959e2ad35f4962",
+  "completed_at": "2026-12-12T15:57:41.158847+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "统计估计",
+      "series": "高中数学 · 统计估计",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "能说明无偏性的条件，正确计算样本方差，并解释置信水平的含义。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "统计估计：无偏",
+          "eyebrow": "高中 · 统计",
+          "lead": "用样本均值与样本方差分别无偏估计总体均值和总体方差。",
+          "blocks": [
+            {
+              "title": "先问",
+              "text": "估计量有没有系统偏差？",
+              "tone": "accent"
+            }
+          ],
+          "cue": "核心问题",
+          "takeaway": "先看期望，再看区间。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "样本均值为何无偏",
+          "eyebrow": "无偏性",
+          "lead": "设观测独立同分布，均值 μ、方差 σ² 有限。",
+          "formula": "<math display=\"block\"><mrow><mi>E</mi><mo>(</mo><mover><mi>X</mi><mo>¯</mo></mover><mo>)</mo><mo>=</mo><mi>μ</mi></mrow></math>",
+          "blocks": [
+            {
+              "title": "抽样波动",
+              "text": "Var(X̄)=σ²/n；n 越大，波动越小。",
+              "tone": "accent"
+            }
+          ],
+          "cue": "抓住期望",
+          "takeaway": "无偏看期望，波动看 σ²/n。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "为什么是 n−1？",
+          "eyebrow": "无偏修正",
+          "lead": "独立同分布、二阶矩有限；用 X̄ 估计 μ 会损失自由度。",
+          "formula": "<math display=\"block\"><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mo>∑</mo><msup><mrow><mo>(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><mover><mi>X</mi><mo>¯</mo></mover><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></math>",
+          "blocks": [
+            {
+              "title": "无偏结论",
+              "math": "<math display=\"block\"><mrow><mi>E</mi><mo>(</mo><msup><mi>s</mi><mn>2</mn></msup><mo>)</mo><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>,</mo><mi>n</mi><mo>≥</mo><mn>2</mn></mrow></math>",
+              "tone": "accent"
+            }
+          ],
+          "cue": "记住条件",
+          "takeaway": "分母 n−1 修正用 X̄ 估计 μ 带来的偏差。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "区间估计",
+          "eyebrow": "方法边界",
+          "lead": "区间估计要说明模型与置信水平。",
+          "blocks": [
+            {
+              "title": "置信水平",
+              "text": "重复抽样中，约 95% 的区间覆盖参数；报告模型、样本量与置信水平。",
+              "tone": "accent"
+            }
+          ],
+          "cue": "分清对象",
+          "takeaway": "置信水平描述方法，不描述单个区间。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "例题：计算 s²",
+          "eyebrow": "样本方差",
+          "lead": "样本 2、4、6、8；n=4，均值 5。",
+          "formula": "<math display=\"block\"><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mn>9</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>9</mn></mrow><mrow><mn>4</mn><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mn>20</mn><mn>3</mn></mfrac></mrow></math>",
+          "blocks": [
+            {
+              "title": "偏差与结果",
+              "text": "偏差 −3、−1、1、3；平方和 20；s²≈6.67；除以 n 得 5。",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "跟着算",
+          "takeaway": "先求均值，再算离差平方和；分母用 n−1。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "练习：求 s²",
+          "eyebrow": "独立练习",
+          "lead": "样本 2,3,5,6，求 s²；再用分母 n 计算作比较。",
+          "blocks": [
+            {
+              "title": "要求",
+              "text": "写出 x̄、偏差平方和与最终结果，再用分母 n 计算作比较。",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "独立试做",
+          "takeaway": "先算 x̄，再算离差平方和，再除以 n−1。",
+          "question_id": "variance-practice-1"
+        },
+        {
+          "layout": "comparison",
+          "purpose": "answer",
+          "title": "答案：s²=10/3",
+          "eyebrow": "反馈",
+          "lead": "均值 4；偏差 −2、−1、1、2。",
+          "formula": "<math display=\"block\"><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>10</mn><mn>3</mn></mfrac><mo>≈</mo><mn>3.33</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "正确：用 n−1",
+              "text": "平方和 10；s²=10/3≈3.33。",
+              "tone": "accent",
+              "role": "correct"
+            },
+            {
+              "title": "错误：除以 n",
+              "text": "10/4=2.5。",
+              "tone": "secondary",
+              "role": "wrong"
+            }
+          ],
+          "cue": "核对分母",
+          "takeaway": "总体方差的无偏估计用 n−1；写出计算依据。",
+          "answer_to": "variance-practice-1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Statistical estimation",
+      "series": "High-school mathematics · Statistical estimation",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Explain conditions for unbiasedness, compute a sample variance and interpret confidence level.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "Unbiased estimation",
+          "eyebrow": "High school · Statistics",
+          "lead": "Estimate population mean and variance from a sample.",
+          "blocks": [
+            {
+              "title": "Ask first",
+              "text": "Is the estimator off?",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Core question",
+          "takeaway": "Expectation first."
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "Why sample mean is unbiased",
+          "eyebrow": "Unbiasedness",
+          "lead": "Assume independent and identically distributed (iid) observations with mean μ and finite variance σ².",
+          "formula": "<math display=\"block\"><mrow><mi>E</mi><mo>(</mo><mover><mi>X</mi><mo>¯</mo></mover><mo>)</mo><mo>=</mo><mi>μ</mi></mrow></math>",
+          "blocks": [
+            {
+              "title": "Sampling variability",
+              "text": "Var(X̄)=σ²/n; larger n means smaller variance.",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Check expectation",
+          "takeaway": "Expectation shows bias; σ²/n shows variability."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "Why n−1?",
+          "eyebrow": "Unbiased correction",
+          "lead": "Independent and identically distributed (iid) observations with finite second moment; using X̄ for μ costs a degree of freedom.",
+          "formula": "<math display=\"block\"><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mo>∑</mo><msup><mrow><mo>(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><mover><mi>X</mi><mo>¯</mo></mover><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></math>",
+          "blocks": [
+            {
+              "title": "Unbiased result",
+              "math": "<math display=\"block\"><mrow><mi>E</mi><mo>(</mo><msup><mi>s</mi><mn>2</mn></msup><mo>)</mo><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>,</mo><mi>n</mi><mo>≥</mo><mn>2</mn></mrow></math>",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Keep condition",
+          "takeaway": "The n−1 denominator corrects bias from using X̄ for μ."
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "Interval estimation",
+          "eyebrow": "Method limits",
+          "lead": "Interval estimation requires a model and a confidence level.",
+          "blocks": [
+            {
+              "title": "Confidence level",
+              "text": "In repeated sampling, about 95% of intervals cover the parameter; report the model, sample size and confidence level.",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Mind the object",
+          "takeaway": "Confidence level describes the method, not one interval."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "Example: compute s²",
+          "eyebrow": "Sample variance",
+          "lead": "Sample 2, 4, 6, 8; n=4, mean 5.",
+          "formula": "<math display=\"block\"><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mn>9</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>9</mn></mrow><mrow><mn>4</mn><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mn>20</mn><mn>3</mn></mfrac></mrow></math>",
+          "blocks": [
+            {
+              "title": "Deviations and result",
+              "text": "Deviations −3, −1, 1, 3; sum of squares 20; s²≈6.67; dividing by n gives 5.",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "Work through",
+          "takeaway": "Find the mean, then find the sum of squared deviations; divide by n−1."
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "Practice: find s²",
+          "eyebrow": "Independent practice",
+          "lead": "For sample 2, 3, 5, 6, find s²; then divide by n for comparison.",
+          "blocks": [
+            {
+              "title": "Show",
+              "text": "Write x̄, the sum of squared deviations and the final result; then divide by n for comparison.",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "Try independently",
+          "takeaway": "First find x̄, then the sum of squared deviations, then divide by n−1.",
+          "question_id": "variance-practice-1"
+        },
+        {
+          "layout": "comparison",
+          "purpose": "answer",
+          "title": "Answer: s² = 10/3",
+          "eyebrow": "Feedback",
+          "lead": "Mean 4; deviations −2, −1, 1, 2.",
+          "formula": "<math display=\"block\"><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>10</mn><mn>3</mn></mfrac><mo>≈</mo><mn>3.33</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "Correct: use n−1",
+              "text": "Sum of squares 10; s²=10/3≈3.33.",
+              "tone": "accent",
+              "role": "correct"
+            },
+            {
+              "title": "Wrong: divide by n",
+              "text": "10/4=2.5.",
+              "tone": "secondary",
+              "role": "wrong"
+            }
+          ],
+          "cue": "Check denominator",
+          "takeaway": "Use n−1 for the unbiased estimator of the population variance; show the calculation.",
+          "answer_to": "variance-practice-1"
+        }
+      ]
+    }
+  }
+}
