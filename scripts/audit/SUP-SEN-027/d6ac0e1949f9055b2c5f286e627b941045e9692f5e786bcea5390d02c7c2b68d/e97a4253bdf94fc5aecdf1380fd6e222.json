@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-027",
+  "fingerprint": "d6ac0e1949f9055b2c5f286e627b941045e9692f5e786bcea5390d02c7c2b68d",
+  "call_id": "e97a4253bdf94fc5aecdf1380fd6e222",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "19eaec4ffc5ef7fabe9e127e7c99e4f0cba4f8bf6c6a868dd899a3dec92a908d",
+  "image_sha256": [],
+  "usage": {
+    "input": 52528,
+    "output": 17072,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16518,
+    "totalTokens": 69600
+  },
+  "outcome": "completed",
+  "output_sha256": "a7b076af284a1e14c2a76cdd9e04a1600bb14fd37c08110bcdaf6992c26cb72e",
+  "completed_at": "2026-12-12T20:46:58.646700+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The takeaway says 'N、K、n 固定后，X 只随 k 变' / 'With N, K and n fixed, X depends on k.' This reverses the random variable and its index: X is the random count; k is a possible value, and P(X=k) depends on k. Change to 'P(X=k) 只随 k 变' / 'P(X=k) depends on k' (or 'the distribution assigns probabilities to k')."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Page 2 introduces the pmf with only 'N objects, K targets, n draws without replacement'; it omits that the n-subset is drawn uniformly/at random and that N,K,n,k are integers with N>0 and 0≤K,n≤N. Page 7 later says 'equally likely', but the definition page's formula lacks the condition and integer domain. Add these on page 2 (or explicitly forward-reference them) and state k∈Z."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English block 'A success changes the next draw' is not equivalent to the Chinese '不放回会影响下一次' and is misleading: without replacement, drawing a failure also changes the remaining composition. Use 'Each draw changes what remains' (or align both languages to the same precise statement)."
+      }
+    ],
+    "evidence": [
+      "Page 3 support bounds are correct: k1=max(0,n−N+K), k2=min(n,K); for N=10,K=4,n=3 this gives 0≤k≤3.",
+      "Page 4 example re-solved: C(4,2)C(6,1)=36, C(10,3)=120, so P(X=2)=36/120=3/10; k=2 is in the support.",
+      "Pages 5–6 exercise re-solved: N=8,K=3,n=2 gives support k=0,1,2; C(3,1)C(5,1)=15, C(8,2)=28, so P(X=1)=15/28. Check sum: 10+15+3=28.",
+      "Page 2 formula numerator/denominator and page 7 summary formula agree with the hypergeometric pmf, but the condition set and the X/k wording need correction as noted."
+    ]
+  }
+}
