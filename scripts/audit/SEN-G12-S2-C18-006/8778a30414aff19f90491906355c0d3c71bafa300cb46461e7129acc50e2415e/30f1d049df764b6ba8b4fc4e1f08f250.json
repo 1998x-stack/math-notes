@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S2-C18-006",
+  "fingerprint": "8778a30414aff19f90491906355c0d3c71bafa300cb46461e7129acc50e2415e",
+  "call_id": "30f1d049df764b6ba8b4fc4e1f08f250",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e24472e357adafb76fd095a725a1a702ea6438ac95925076319713df88820557",
+  "image_sha256": [],
+  "usage": {
+    "input": 51922,
+    "output": 25182,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 24420,
+    "totalTokens": 77104
+  },
+  "outcome": "completed",
+  "output_sha256": "aa22de59489e9a88f8cea81ee8cc4dc59e9cf213cdaa00b3f7ff40dc75d2f920",
+  "completed_at": "2026-12-12T15:56:17.176110+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover: 'sample mean and variance as unbiased estimates' omits 'sample' before variance and uses 'estimates' for 'estimators'. Change to 'Use the sample mean and the sample variance as unbiased estimators of the population mean and population variance.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English deck uses 'iid' without expansion while the Chinese deck spells out '独立同分布'. Expand first use to 'independent and identically distributed (iid)' and use the same at page 3."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English title/lead uses 'interval estimate(s)' for the method; the Chinese '区间估计' is interval estimation. Change title to 'Interval estimation: conditions' and lead to 'Interval estimation requires a model and a confidence level.'"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English example takeaway says 'then squared deviations' but Chinese says '离差平方和' (sum of squared deviations). Change to 'then find the sum of squared deviations; divide by n−1.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Both decks' page 6 practice instructions are incomplete: the lead asks to divide by n for comparison, but the requirement block and takeaway omit that step; the takeaway says 'then the sum of squared deviations and n−1' instead of 'divide by n−1'. Add the n-division comparison to the requirement and change the takeaway to 'first x̄, then the sum of squared deviations, then divide by n−1'."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English answer takeaway 'Use n−1 for the unbiased estimate' is imprecise; n−1 is used for the unbiased estimator of the variance. Change to 'Use n−1 for the unbiased estimator of the population variance; show the calculation.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: E(X̄)=μ and Var(X̄)=σ²/n are correct under iid observations with mean μ and finite variance σ².",
+      "Page 3: s²=Σ(X_i−X̄)²/(n−1) and E(s²)=σ² for n≥2 are correct under iid observations with finite second moment; the degree-of-freedom explanation is heuristic but not mathematically false.",
+      "Page 4: The statement that about 95% of repeated-sample intervals cover the parameter and that confidence level describes the method, not a single interval, is mathematically correct.",
+      "Page 5: Sample 2,4,6,8: mean 5; deviations −3,−1,1,3; squared sum 9+1+1+9=20; s²=20/(4−1)=20/3≈6.67; dividing by n gives 20/4=5. Correct.",
+      "Page 6/7: Sample 2,3,5,6: mean 4; deviations −2,−1,1,2; squared sum 4+1+1+4=10; s²=10/(4−1)=10/3≈3.33; dividing by n gives 10/4=2.5. Correct.",
+      "No figure or geometry claims are present, so no figure-coordinate check applies; source scope is high-school statistics and no exam provenance is claimed."
+    ]
+  }
+}
