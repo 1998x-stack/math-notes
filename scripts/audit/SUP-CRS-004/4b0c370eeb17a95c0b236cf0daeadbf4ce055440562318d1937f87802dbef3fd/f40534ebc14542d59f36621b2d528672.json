@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-CRS-004",
+  "fingerprint": "4b0c370eeb17a95c0b236cf0daeadbf4ce055440562318d1937f87802dbef3fd",
+  "call_id": "f40534ebc14542d59f36621b2d528672",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d53b419209b8e90ef304a79d90596d03036e1134ad01ecf7f1ab56924b0d453c",
+  "image_sha256": [],
+  "usage": {
+    "input": 50865,
+    "output": 21345,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20592,
+    "totalTokens": 72210
+  },
+  "outcome": "completed",
+  "output_sha256": "91336c4f27aa9adf4c2a206fce3704b73f99ad7ea1cd5c52740621acf024a396",
+  "completed_at": "2026-12-12T22:10:34.518713+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English deck-level goal says 'Given a chart or headline' for Chinese '给定图表或图题' (chart or chart title). 'Headline' changes the object from chart title to news headline and conflicts with the deck title 'Chart titles'. Correct to 'Given a chart or chart title ...'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English lead 'Check the chart claim' translates Chinese '检查图题是否可信' (check whether the chart title is credible). It broadens the task from title credibility to any chart claim. Correct to 'Check whether the chart title is credible.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English block 'State the measure / Name population, measure and unit' does not match Chinese '标题写清对象 / 指标和单位都要出现，不要只写“人数”或“比例”'. Using 'population' can encourage the exact sample-to-population overgeneralization later corrected on pages 5-6, and it omits the title requirement. Correct to 'Make the title specific: name the group/sample, measure and unit; do not write only “number of people” or “percentage”.'"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English practice lead uses 'the headline says' for Chinese '图题写' (the chart title says), and the English title 'Practice: credible?' omits 'chart title'. This shifts the exercise from checking a chart title to checking a news headline. Correct to 'the chart title says “40% of residents meet it”' and 'Practice: is this chart title credible?'"
+      }
+    ],
+    "evidence": [
+      "p0: Source scope is an editorial cross-level supplement (grade null); the deck does not claim official curriculum coverage.",
+      "p1: Checklist (measure, unit, time, sample, scale) and takeaway are internally consistent; no mathematical claim beyond checking is made.",
+      "p2: For N>0, a/N × 100% is the correct percentage formula; the Chinese states N>0 and the example uses a=18, N=40 only on p4. No division error.",
+      "p3: With a hidden baseline at 19, values 20 and 25 would draw lengths 1 and 6 from the axis start, exaggerating the true ratio 20:25 = 4:5; the warning about hidden truncation is mathematically sound.",
+      "p4: 18/40 = 0.45 = 45%, so the worked example is correct and 40>0 satisfies the denominator condition.",
+      "p5: 240/800 = 0.30 = 30%, so the stated 40% is arithmetically inconsistent with the given denominator; 800 valid respondents do not establish a claim about all residents.",
+      "p6: The answer correctly gives 30%, notes valid-sample scope, and the q1/answer_to pairing is consistent; p5 does not leak the correct 30% answer."
+    ]
+  }
+}
