@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-074",
+  "fingerprint": "6a0e738f8529f3ecc1e4a0ea98ea139f4194701b5ed345b43e41859b9c1d84a3",
+  "call_id": "edb32f85de1844cc8338d36ffe80e585",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "075b551dff8c4b191619790b597e882fe566fe38373767cbfdc9b856a470e622",
+  "image_sha256": [],
+  "usage": {
+    "input": 51081,
+    "output": 14963,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14308,
+    "totalTokens": 66044
+  },
+  "outcome": "completed",
+  "output_sha256": "390c04d50541bb050fc6a97d4b635cc26e5c3eb9576aa08c95524b307a09345d",
+  "completed_at": "2026-12-12T23:29:17.870706+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English problem statement says “spend 15, save 3” for “满15减3”. This omits the threshold “or more” and can be read as requiring exactly 15 yuan spent, which conflicts with the 20-yuan purchase. Change the lead to “spend 15 or more, save 3” (the block already has the correct wording)."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English “Buy 4 notebooks. Most pencils?” is not an equivalent or complete rendering of “先买4本，最多再买几支铅笔？”. “Most pencils?” does not clearly ask for a maximum count and omits “additional”. Use “Buy 4 notebooks. What is the greatest number of pencils you can also buy?” and apply the same fix on page 4."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The source description asks for listing feasible purchase combinations under budget and quantity limits and comparing totals/remainders. The deck only uses fixed quantities (4 notebooks, 5 notebooks); page 6 compares one feasible plan with one over-budget plan rather than enumerating feasible combinations under a quantity limit or choosing an optimal feasible combination. Add a card that enumerates feasible combinations with a quantity limit, or narrow the title/goal away from “optimal combinations”."
+      }
+    ],
+    "evidence": [
+      "Page 3 zh-CN/en: 3×4=12; 20−12=8; 8÷2=4; 12+8=20≤20, so 4 pencils is correct.",
+      "Pages 4–5 zh-CN/en: 3×4=12; 21−12=9; 9÷4=2 remainder 1; 2×4=8; 12+8=20≤21, while 3 pencils would cost 12>9, so 2 pencils and 1 yuan left is correct.",
+      "Page 6 zh-CN/en: Plan A = 2×2+2×3 = 10≤10; Plan B = 3×2+2×3 = 12>10 by 2 yuan. Feasibility labels are correct.",
+      "Page 7 zh-CN/en: 5×4=20; 20≥15, so discount 3; 20−3=17; 20−17=3. The computed payment and balance are correct after applying the threshold rule.",
+      "Pages 1–2 and 8 definitions are consistent with the worked examples: balance = budget − actual total spend, and total spend must not exceed budget.",
+      "Translation check found page 7 English lead drops the threshold condition and pages 3–4 English practice wording is incomplete.",
+      "Source-scope check found no card that lists feasible combinations under an explicit quantity limit; page 6 has only one feasible plan and one infeasible plan."
+    ]
+  }
+}
