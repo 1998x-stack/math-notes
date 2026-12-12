@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-027",
+  "fingerprint": "d6ac0e1949f9055b2c5f286e627b941045e9692f5e786bcea5390d02c7c2b68d",
+  "call_id": "039d98431fb5472aa4d17cbb78f5734d",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f48a44956bd11abd977682850693c0781c0f6b83d35ef6bec462eedde0b85f43",
+  "image_sha256": [],
+  "usage": {
+    "input": 52606,
+    "output": 25971,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 25343,
+    "totalTokens": 78577
+  },
+  "outcome": "completed",
+  "output_sha256": "5eb0db731fe515c19597185a35c8eceda2256d1867f953f57dc36c6fd7d3afb8",
+  "completed_at": "2026-12-12T20:53:03.059114+00:00",
+  "result": {
+    "verdict": "pass",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [],
+    "evidence": [
+      "Deck-level: topic is SUP-SEN-027 超几何分布 / Hypergeometric distribution; series labels it a probability supplement; no false exam-board or official-curriculum provenance is claimed. Both decks use the same 7-card sequence, goal, practice ID q1, and answer_to q1.",
+      "Page 1: cover condition 0<K<N and n>1 is consistent with the later general conditions; the qualified 'usually not binomial' statement is not a false universal claim (e.g. K=1 or n=N can be binomial/degenerate). English lead and block preserve the without-replacement idea.",
+      "Page 2: formula P(X=k)=a_k/C(N,n) with a_k=C(K,k)C(N-K,n-k) is the standard hypergeometric mass function. Conditions N,K,n,k integers, N>0, 0<=K,n<=N are correct; English 'N objects, K targets' is disambiguated by 0<=K<=N and the N-K numerator block, so no mathematical change.",
+      "Page 3: support k1<=k<=k2 with k1=max(0,n-N+K) and k2=min(n,K) is correct. Checked N=10,K=4,n=3 gives 0<=X<=3; N=8,K=3,n=2 gives 0<=X<=2. Outside support P=0 is correctly stated in both languages.",
+      "Page 4: example N=10,K=4,n=3, P(X=2)=C(4,2)C(6,1)/C(10,3)=6*6/120=36/120=3/10. Support includes 2; English translation matches setting, numerator, denominator, and result.",
+      "Page 5: practice N=8,K=3,n=2 asks P(X=1) with ? and does not leak the answer; support requirement is pedagogically appropriate. English matches.",
+      "Page 6: answer P(X=1)=C(3,1)C(5,1)/C(8,2)=3*5/28=15/28. Full distribution check: P0=10/28, P1=15/28, P2=3/28, sum=1. The denominator feedback is true: C(8,2)=28, not 8*2. English matches.",
+      "Page 7: summary formula and numerator are correct; finite population/equally likely/without replacement conditions match the model. The with-replacement alternative is correctly identified as binomial in context (p=K/N), without claiming it is the hypergeometric model. English matches."
+    ]
+  }
+}
