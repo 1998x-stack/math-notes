@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-056",
+  "fingerprint": "69ef92936c793fef19deebeb2d73a3b561ca8f0caef63189637d5173b34c1866",
+  "call_id": "97b06f5a9a8f4fb8bdd8813af1688962",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "655c3a2793cece40197c0d3c70e511aeb11c583bb88f946b486900fb9b0bacb1",
+  "image_sha256": [],
+  "usage": {
+    "input": 50056,
+    "output": 19210,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18736,
+    "totalTokens": 69266
+  },
+  "outcome": "completed",
+  "output_sha256": "2f0c719725c21bbc57a2ef56b99643846efddf40b15337c860881eef81dbd07d",
+  "completed_at": "2026-12-12T22:56:09.194269+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck titles are not semantically equivalent: zh-CN '测量误差与最小刻度' says measurement error, while en 'Measurement precision and least count' says precision. The deck does not define measurement error; it only notes that repeated readings may differ by a small step. Align the titles to the actual content (e.g. zh-CN '测量精度与最小刻度') or add an explicit error definition and align the English title."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover translates '量杯' as 'cup'. A plain cup is not necessarily graduated; use 'measuring cup' (or 'measuring jug') to preserve the measurement-scale meaning."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The practice lead states both start 4 cm and end 10 cm, so the learner only performs 10−4 and does not read the scale. This bypasses the stated goal of reading using the unit and least count. Remove at least one reading from the lead and require it to be read from the ruler figure while keeping the answer hidden."
+      }
+    ],
+    "evidence": [
+      "Page 3 zh-CN/en: start 2 cm, end 9 cm, 9−2=7 cm; figure_spec ruler start=2,length=7 matches the endpoints and the stated 1 cm least count.",
+      "Pages 4–5 zh-CN/en: practice start 4 cm, end 10 cm, 10−4=6 cm; answer page gives 6 cm and answer_to matches question_id ruler-length-1.",
+      "Page 2 zh-CN/en: least-count formula is arithmetically correct for a uniform scale: adjacent marked-value difference divided by number of equal intervals; with 1 cm spacing and one interval, least count is 1 cm.",
+      "Page 6 zh-CN/en: eye-level and repeat-reading caveats are mentioned; the deck does not claim infinite precision, but it also does not explicitly define measurement error, supporting the title/content mismatch."
+    ]
+  }
+}
