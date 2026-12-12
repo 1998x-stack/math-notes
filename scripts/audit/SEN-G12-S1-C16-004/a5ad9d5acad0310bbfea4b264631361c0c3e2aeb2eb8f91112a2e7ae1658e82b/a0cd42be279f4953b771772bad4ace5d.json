@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S1-C16-004",
+  "fingerprint": "a5ad9d5acad0310bbfea4b264631361c0c3e2aeb2eb8f91112a2e7ae1658e82b",
+  "call_id": "a0cd42be279f4953b771772bad4ace5d",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "282e2379536e0e544dd75a1c6fc535df406944b197cf800c5646cfacebb20725",
+  "image_sha256": [],
+  "repair_round": 0,
+  "usage": {
+    "input": 49771,
+    "output": 16876,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14318,
+    "totalTokens": 66647
+  },
+  "outcome": "completed",
+  "output_sha256": "c27dfe107abc7bf26e96ef7e7b30c5d467ab5ed9bedafedec476e35b206e9133",
+  "completed_at": "2026-12-12T15:30:23.874756+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "排列组合应用",
+      "series": "高中数学 · 计数原理",
+      "theme": "academic",
+      "mode": "student-feed",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "goal": "能判断排列还是组合，并用捆绑法或插空法完成一道计数题。",
+      "cards": [
+        {
+          "title": "排列组合应用：先判序，再建模",
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "高三 · 计数",
+          "lead": "用三个检查点选对模型，并完成一道相邻与不相邻题。",
+          "blocks": [
+            {
+              "title": "检查点",
+              "text": "先问：有顺序吗？"
+            }
+          ],
+          "cue": "先看目标",
+          "takeaway": "先判顺序，再选模型。"
+        },
+        {
+          "title": "第一步：判有无顺序",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "把问题翻译成“取并排列”还是“只取不排”。",
+          "formula": "<math><msubsup><mi>A</mi><mi>n</mi><mi>k</mi></msubsup><mo>=</mo><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mo>(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>)</mo><mo>!</mo></mrow></mfrac></math>",
+          "blocks": [
+            {
+              "title": "有顺序",
+              "text": "选出后位置不同即不同结果，如排队、排座位。"
+            },
+            {
+              "title": "无顺序",
+              "text": "选出的元素不再排先后，如选代表。",
+              "math": "<math><msubsup><mi>C</mi><mi>n</mi><mi>k</mi></msubsup><mo>=</mo><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mi>k</mi><mo>!</mo><mo>(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>)</mo><mo>!</mo></mrow></mfrac></math>"
+            }
+          ],
+          "cue": "先问顺序",
+          "takeaway": "有顺序用 A，无顺序用 C。"
+        },
+        {
+          "title": "相邻与不相邻",
+          "layout": "methods",
+          "purpose": "explain",
+          "lead": "先看元素之间有没有位置限制，再选模型。",
+          "blocks": [
+            {
+              "title": "相邻：捆绑",
+              "text": "把相邻元素捆成一个整体；整体与其余元素排列，再乘内部排列数。"
+            },
+            {
+              "title": "不相邻：插空",
+              "text": "先排其余元素，形成空位，再把受限元素插入；两端空位也要算。"
+            }
+          ],
+          "cue": "看限制",
+          "takeaway": "相邻先捆绑；不相邻先留空再插入。"
+        },
+        {
+          "title": "例：女生相邻",
+          "layout": "derivation",
+          "purpose": "example",
+          "lead": "3名男生和2名女生排成一排，2名女生必须相邻，有多少种排法？",
+          "formula": "<math><mn>4</mn><mo>!</mo><mo>×</mo><mn>2</mn><mo>!</mo><mo>=</mo><mn>48</mn></math>",
+          "blocks": [
+            {
+              "title": "捆绑",
+              "text": "把2名女生看作一个整体，与3名男生共4个单位。"
+            },
+            {
+              "title": "内部",
+              "text": "2名女生在整体内可交换，乘2!。"
+            }
+          ],
+          "cue": "先捆绑",
+          "takeaway": "先整体、后排内，计数不重不漏。"
+        },
+        {
+          "title": "独立试做：女生不相邻",
+          "layout": "concept",
+          "purpose": "practice",
+          "lead": "3名男生和3名女生排成一排，要求3名女生互不相邻。",
+          "blocks": [
+            {
+              "title": "先排谁",
+              "text": "先排没有位置限制的3名男生。"
+            },
+            {
+              "title": "再插入",
+              "text": "男生之间及两端共有4个空位，选3个放女生。"
+            }
+          ],
+          "cue": "独立试做",
+          "takeaway": "先排普通元素，再插受限元素。",
+          "question_id": "q-girls-not-adjacent"
+        },
+        {
+          "title": "答案：144种",
+          "layout": "derivation",
+          "purpose": "answer",
+          "lead": "把“不相邻”转成“先排男生，再插女生”。",
+          "formula": "<math><mn>3</mn><mo>!</mo><mo>×</mo><msubsup><mi>C</mi><mn>4</mn><mn>3</mn></msubsup><mo>×</mo><mn>3</mn><mo>!</mo><mo>=</mo><mn>144</mn></math>",
+          "blocks": [
+            {
+              "title": "空位",
+              "text": "3名男生排好后形成4个空位（含两端）。"
+            },
+            {
+              "title": "选择与排列",
+              "text": "选3个空位，再排女生：C(4,3)=4，女生有3!种。"
+            },
+            {
+              "title": "常见错因",
+              "text": "只算插入，忘了女生内部还要排列。"
+            }
+          ],
+          "cue": "核对依据",
+          "takeaway": "不相邻用插空；空位数=已排元素数+1。",
+          "answer_to": "q-girls-not-adjacent"
+        },
+        {
+          "title": "三步检查",
+          "layout": "summary",
+          "purpose": "recap",
+          "lead": "遇到排列组合题，先停三秒。",
+          "blocks": [
+            {
+              "title": "顺序",
+              "text": "交换后是否产生新结果？是则用排列，否则用组合。"
+            },
+            {
+              "title": "限制",
+              "text": "相邻先捆绑，不相邻先插空；特殊元素优先。"
+            },
+            {
+              "title": "圆排列",
+              "text": "圆排列：n个不同元素围成一圈，旋转重合算同一种。",
+              "math": "<math><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>!</mo></math>"
+            }
+          ],
+          "cue": "最后检查",
+          "takeaway": "先判顺序，再看限制，最后查遗漏与重复。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Applications of permutations and combinations",
+      "series": "High-school mathematics · Counting",
+      "theme": "academic",
+      "mode": "student-feed",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "goal": "Decide between permutations and combinations, and use bundling or gaps to complete a counting problem.",
+      "cards": [
+        {
+          "title": "Order or combine?",
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "High-school · Counting",
+          "lead": "Use three checks to choose a model, then solve an adjacent/non-adjacent problem.",
+          "blocks": [
+            {
+              "title": "Checks",
+              "text": "Ask: Is order relevant?"
+            }
+          ],
+          "cue": "Check the goal",
+          "takeaway": "Check order first, then choose the model."
+        },
+        {
+          "title": "First step: order or not?",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "Translate the problem: arrange after choosing, or only choose?",
+          "formula": "<math><msubsup><mi>A</mi><mi>n</mi><mi>k</mi></msubsup><mo>=</mo><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mo>(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>)</mo><mo>!</mo></mrow></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Order matters",
+              "text": "If different positions give different results, use permutations: queues or seats."
+            },
+            {
+              "title": "No order",
+              "text": "If the chosen items are not ordered, use combinations: choosing a committee.",
+              "math": "<math><msubsup><mi>C</mi><mi>n</mi><mi>k</mi></msubsup><mo>=</mo><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mi>k</mi><mo>!</mo><mo>(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>)</mo><mo>!</mo></mrow></mfrac></math>"
+            }
+          ],
+          "cue": "Check order",
+          "takeaway": "Use A when order matters; use C when it does not."
+        },
+        {
+          "title": "Adjacent vs non-adjacent",
+          "layout": "methods",
+          "purpose": "explain",
+          "lead": "Check whether the items have position restrictions, then choose a model.",
+          "blocks": [
+            {
+              "title": "Adjacent: bundle",
+              "text": "Treat adjacent items as one block; arrange the block with the rest, then order inside the block."
+            },
+            {
+              "title": "Non-adjacent: insert into gaps",
+              "text": "Arrange the other items first, then insert restricted items into the gaps; include both ends."
+            }
+          ],
+          "cue": "Check limits",
+          "takeaway": "Bundle adjacent items; leave gaps first for non-adjacent items."
+        },
+        {
+          "title": "Worked: girls adjacent",
+          "layout": "derivation",
+          "purpose": "example",
+          "lead": "3 boys and 2 girls stand in a row, and the 2 girls must be adjacent. How many arrangements?",
+          "formula": "<math><mn>4</mn><mo>!</mo><mo>×</mo><mn>2</mn><mo>!</mo><mo>=</mo><mn>48</mn></math>",
+          "blocks": [
+            {
+              "title": "Bundle",
+              "text": "Treat the 2 girls as one block with the 3 boys: 4 units."
+            },
+            {
+              "title": "Inside",
+              "text": "The 2 girls can swap inside the block, so multiply by 2!."
+            }
+          ],
+          "cue": "Bundle first",
+          "takeaway": "Block first, then order inside; avoid double counting."
+        },
+        {
+          "title": "Try: girls not adjacent",
+          "layout": "concept",
+          "purpose": "practice",
+          "lead": "3 boys and 3 girls stand in a row; the 3 girls must not be adjacent.",
+          "blocks": [
+            {
+              "title": "Arrange first",
+              "text": "First arrange the 3 boys, who have no position restriction."
+            },
+            {
+              "title": "Insert next",
+              "text": "The boys create 4 gaps including the two ends; choose 3 for the girls."
+            }
+          ],
+          "cue": "Try it",
+          "takeaway": "Arrange ordinary items first, then insert restricted items.",
+          "question_id": "q-girls-not-adjacent"
+        },
+        {
+          "title": "Answer: 144 ways",
+          "layout": "derivation",
+          "purpose": "answer",
+          "lead": "Turn “not adjacent” into “arrange boys first, then insert girls”.",
+          "formula": "<math><mn>3</mn><mo>!</mo><mo>×</mo><msubsup><mi>C</mi><mn>4</mn><mn>3</mn></msubsup><mo>×</mo><mn>3</mn><mo>!</mo><mo>=</mo><mn>144</mn></math>",
+          "blocks": [
+            {
+              "title": "Gaps",
+              "text": "After the 3 boys are arranged, there are 4 gaps, including the two ends."
+            },
+            {
+              "title": "Choose and order",
+              "text": "Choose 3 gaps, then arrange the girls: C(4,3)=4, and the girls have 3! orders."
+            },
+            {
+              "title": "Common error",
+              "text": "Inserting the girls but forgetting their internal order."
+            }
+          ],
+          "cue": "Check the logic",
+          "takeaway": "Use gaps for non-adjacent items; number of gaps = arranged items + 1.",
+          "answer_to": "q-girls-not-adjacent"
+        },
+        {
+          "title": "Three checks",
+          "layout": "summary",
+          "purpose": "recap",
+          "lead": "Pause for a moment before counting.",
+          "blocks": [
+            {
+              "title": "Order",
+              "text": "Does swapping create a new result? If yes, use permutations; if no, combinations."
+            },
+            {
+              "title": "Restrictions",
+              "text": "Bundle adjacent items; use gaps for non-adjacent items; handle special items first."
+            },
+            {
+              "title": "Circular order",
+              "text": "Circular order: n distinct items around a circle; rotations count as the same arrangement.",
+              "math": "<math><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>!</mo></math>"
+            }
+          ],
+          "cue": "Final check",
+          "takeaway": "Check order, then restrictions, then omissions and repetitions."
+        }
+      ]
+    }
+  }
+}
