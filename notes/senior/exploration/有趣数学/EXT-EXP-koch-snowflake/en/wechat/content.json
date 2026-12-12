@@ -1,0 +1,158 @@
+{
+  "title": "Koch snowflake: infinite perimeter, finite area",
+  "series": "High school · Limits extension",
+  "theme": "academic",
+  "mode": "student-feed",
+  "goal": "Compute P_n and A_n for the Koch snowflake, and explain why perimeter diverges while area converges.",
+  "platform": "wechat",
+  "stage": "high-school",
+  "language": "en",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "purpose": "hook",
+      "title": "Infinite P, finite A?",
+      "eyebrow": "High school · Limits",
+      "lead": "Infinite perimeter, finite area; compute P_n and A_n from generation 0.",
+      "blocks": [
+        {
+          "title": "Goal",
+          "text": "See divergence and convergence."
+        }
+      ],
+      "cue": "Start with paradox",
+      "takeaway": "Infinite perimeter can coexist with finite area."
+    },
+    {
+      "layout": "concept",
+      "purpose": "explain",
+      "title": "Construction rule",
+      "lead": "Start with an equilateral triangle of side s>0; split each edge into 3 equal parts and replace the middle part by 2 outward sides.",
+      "formula": "<math display=\"block\"><msub><mi>N</mi><mi>n</mi></msub><mo>=</mo><mn>3</mn><mo>·</mo><msup><mn>4</mn><mi>n</mi></msup></math>",
+      "blocks": [
+        {
+          "title": "Edge count",
+          "text": "Each old edge becomes 4 new edges."
+        },
+        {
+          "title": "Length",
+          "text": "Each new edge has length s/3^n."
+        }
+      ],
+      "cue": "Use multiples",
+      "takeaway": "Length becomes 1/3 of the previous length; edge count multiplies by 4 each generation."
+    },
+    {
+      "layout": "derivation",
+      "purpose": "explain",
+      "title": "Why perimeter diverges",
+      "lead": "At generation n, each edge has length s/3^n and there are 3·4^n edges.",
+      "formula": "<math display=\"block\"><msub><mi>P</mi><mi>n</mi></msub><mo>=</mo><mn>3</mn><mi>s</mi><msup><mrow><mo>(</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mo>)</mo></mrow><mi>n</mi></msup></math>",
+      "blocks": [
+        {
+          "title": "Substitute",
+          "text": "Edge count × edge length."
+        },
+        {
+          "title": "Limit",
+          "text": "Since 4/3>1, P_n→∞."
+        }
+      ],
+      "cue": "Use ratio",
+      "takeaway": "4/3>1, so P_n has no upper bound."
+    },
+    {
+      "layout": "derivation",
+      "purpose": "explain",
+      "title": "Added area",
+      "lead": "Generation n adds 3·4^{n−1} small triangles, each with area A_0/9^n.",
+      "formula": "<math display=\"block\"><mi>Δ</mi><msub><mi>A</mi><mi>n</mi></msub><mo>=</mo><mfrac><msub><mi>A</mi><mn>0</mn></msub><mn>3</mn></mfrac><msup><mrow><mo>(</mo><mfrac><mn>4</mn><mn>9</mn></mfrac><mo>)</mo></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>,</mo><mi>n</mi><mo>≥</mo><mn>1</mn></math>",
+      "blocks": [
+        {
+          "title": "Generation 1",
+          "text": "3 new triangles, each side s/3."
+        },
+        {
+          "title": "Ratio",
+          "text": "Added area is multiplied by 4/9 each generation."
+        }
+      ],
+      "cue": "Count additions",
+      "takeaway": "The added areas form a geometric series."
+    },
+    {
+      "layout": "derivation",
+      "purpose": "explain",
+      "title": "Finite area",
+      "lead": "Sum the added areas; the ratio is 4/9<1.",
+      "formula": "<math display=\"block\"><msub><mi>A</mi><mi>∞</mi></msub><mo>=</mo><msub><mi>A</mi><mn>0</mn></msub><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><mfrac><mn>1</mn><mn>3</mn></mfrac><mrow><mn>1</mn><mo>−</mo><mfrac><mn>4</mn><mn>9</mn></mfrac></mrow></mfrac><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>8</mn><msub><mi>A</mi><mn>0</mn></msub></mrow><mn>5</mn></mfrac></math>",
+      "blocks": [
+        {
+          "title": "Sum",
+          "text": "The geometric series converges."
+        },
+        {
+          "title": "Conclusion",
+          "text": "A_∞=8A_0/5, so the area is finite."
+        }
+      ],
+      "cue": "Take the limit",
+      "takeaway": "P_n diverges while A_n converges."
+    },
+    {
+      "layout": "methods",
+      "purpose": "example",
+      "title": "Example: s=1",
+      "lead": "With side 1, compute P_1 first, then A_1.",
+      "formula": "<math display=\"block\"><msub><mi>P</mi><mn>1</mn></msub><mo>=</mo><mn>4</mn><mo>,</mo><msub><mi>A</mi><mn>1</mn></msub><mo>=</mo><msub><mi>A</mi><mn>0</mn></msub><mo>+</mo><mfrac><msub><mi>A</mi><mn>0</mn></msub><mn>3</mn></mfrac><mo>=</mo><mfrac><msqrt><mn>3</mn></msqrt><mn>3</mn></mfrac></math>",
+      "blocks": [
+        {
+          "title": "Generation 0",
+          "text": "P_0=3, A_0=√3/4."
+        },
+        {
+          "title": "Generation 1",
+          "text": "P_1=4, A_1=√3/3."
+        }
+      ],
+      "cue": "Follow one step",
+      "takeaway": "Perimeter is multiplied by 4/3 each generation; the first area addition is A_0/3, and later additions are multiplied by 4/9."
+    },
+    {
+      "layout": "concept",
+      "purpose": "practice",
+      "title": "Independent practice",
+      "lead": "Take side 2 and find the exact values of P_2 and A_2.",
+      "blocks": [
+        {
+          "title": "Task",
+          "text": "Use the P_n formula; add the area increments for the first 2 generations."
+        }
+      ],
+      "cue": "Try it first",
+      "takeaway": "Compute perimeter and area separately; do not miss a generation.",
+      "question_id": "koch-s2-p2-a2"
+    },
+    {
+      "layout": "summary",
+      "purpose": "answer",
+      "title": "Answer and feedback",
+      "lead": "P_2=32/3, A_2=40√3/27.",
+      "formula": "<math display=\"block\"><msub><mi>P</mi><mn>2</mn></msub><mo>=</mo><mfrac><mn>32</mn><mn>3</mn></mfrac><mo>,</mo><msub><mi>A</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mn>40</mn><msqrt><mn>3</mn></msqrt></mrow><mn>27</mn></mfrac></math>",
+      "blocks": [
+        {
+          "title": "Perimeter",
+          "text": "P_n=3s(4/3)^n; substitute s=2, n=2."
+        },
+        {
+          "title": "Area",
+          "text": "A_2=A_0+ΔA_1+ΔA_2; generation 2 adds 12 new triangles."
+        }
+      ],
+      "cue": "Check feedback",
+      "takeaway": "Include both increments; do not omit generation 2.",
+      "answer_to": "koch-s2-p2-a2"
+    }
+  ]
+}
