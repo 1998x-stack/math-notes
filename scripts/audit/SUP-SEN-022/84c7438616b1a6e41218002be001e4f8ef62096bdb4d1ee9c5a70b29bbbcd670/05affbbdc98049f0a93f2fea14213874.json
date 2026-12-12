@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-022",
+  "fingerprint": "84c7438616b1a6e41218002be001e4f8ef62096bdb4d1ee9c5a70b29bbbcd670",
+  "call_id": "05affbbdc98049f0a93f2fea14213874",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "375b2256022ed654905c5a5912644a19037bbd3e0f98b976251aed988bb8b311",
+  "image_sha256": [],
+  "usage": {
+    "input": 50711,
+    "output": 22752,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21909,
+    "totalTokens": 73463
+  },
+  "outcome": "completed",
+  "output_sha256": "91e0ddb27ff139c6fbd4301eb989025e06b0962a01da4b90735b62aa9a2b6088",
+  "completed_at": "2026-12-12T20:42:01.557546+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English series 'High school mathematics · Conditional probability' omits the '进阶' (extension/advanced) marker in the Chinese series '高中数学 · 条件概率进阶'. Align the English series label to preserve the intended level, e.g. 'High school mathematics · Conditional probability extension'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead 'Find posterior probabilities from test evidence' drops the production-line context in the Chinese '用检测与生产线情境求后验概率'. Include both contexts in English, e.g. 'Find posterior probabilities in test and production contexts'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The test example states '阳性总概率 0.117' / 'total positive probability 0.117' as given, so the false-positive rate 0.10 is unused and the denominator is not derived. It also does not define sensitivity and false-positive rate as P(+|D) and P(+|D^c). Replace the asserted 0.117 with the total-probability calculation and add the two conditional definitions."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The practice stem says '产量 0.60' / 'output 0.60' and 0.40 without stating these are shares of total output or that lines A and B exhaust production; the answer 0.375 relies on P(A)=0.60, P(B)=0.40. Reword to '甲线产量占总量 0.60' / 'Line A accounts for 0.60 of total output' and state that these are the only two lines. Also make the conditioning explicit: '已知取到次品' / 'Given that a randomly selected item is defective'."
+      }
+    ],
+    "evidence": [
+      "Page 2: formula requires P(A)>0 and P(B)>0; if P(A)=0 and P(B)>0, then P(A∩B)=0, so P(A|B)=0. The stated conditions are correct.",
+      "Page 3: P(A∩B)=P(B|A)P(A); with P(A)>0 and P(B)>0, dividing by P(B) gives P(A|B)=P(B|A)P(A)/P(B). Correct.",
+      "Page 4 arithmetic: P(D∩+)=0.02×0.95=0.019; P(+)=0.02×0.95+0.98×0.10=0.117; P(D|+)=0.019/0.117=19/117≈0.162393, displayed as 0.162. Arithmetic is correct, but the denominator is asserted rather than derived from the stated rates.",
+      "Pages 5-6 arithmetic: P(A∩D)=0.60×0.02=0.012; P(B∩D)=0.40×0.05=0.020; P(D)=0.012+0.020=0.032; P(A|D)=0.012/0.032=12/32=0.375. Correct under the intended proportion interpretation.",
+      "Both languages use identical MathML formulas and the same q1/answer_to q1 sequence. No figures are used, so no SVG geometry or figure-label checks apply.",
+      "Translation comparison: formula and card 2-4/6 prose are mathematically equivalent; the cover lead and series differences noted above are the substantive bilingual mismatches."
+    ]
+  }
+}
