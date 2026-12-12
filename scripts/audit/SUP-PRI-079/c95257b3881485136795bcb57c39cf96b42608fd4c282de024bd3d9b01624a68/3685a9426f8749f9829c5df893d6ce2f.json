@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-079",
+  "fingerprint": "c95257b3881485136795bcb57c39cf96b42608fd4c282de024bd3d9b01624a68",
+  "call_id": "3685a9426f8749f9829c5df893d6ce2f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d51b08bfebb2f96bfbf49422084957a356507797684563ad22f280c96ff742b0",
+  "image_sha256": [],
+  "usage": {
+    "input": 51005,
+    "output": 13940,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13443,
+    "totalTokens": 64945
+  },
+  "outcome": "completed",
+  "output_sha256": "5694246df9c3f33addb5a242df63347055c7970e9ec68a15ffc3f70369f4d791",
+  "completed_at": "2026-12-12T23:36:18.367297+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Both language decks contain no figure, figure_spec, or figure_scene, yet the primary brief and card 2 announce base-ten blocks and a number line. The learner never sees 3 hundreds/0 tens/5 ones or the 300→305 line, so the concrete/pictorial representation is missing. Add validated base-ten and number-line diagrams, or revise the claims and stage fit."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "zh-CN says '从300向右走5格到305；位置不变，名称相同', which is contradictory because the point moves to 305; en omits that clause. Reword Chinese, for example '从300向右数5格到305；终点表示305', and mirror the same sentence in English."
+      }
+    ],
+    "evidence": [
+      "Page 3: 300=30×10 and 10×10=100, so 3 hundreds = 30 tens; 300=290+10 is also correct.",
+      "Page 4: 305=300+5 with 300=290+10 gives 305=290+15; checking 290+15=305.",
+      "Page 5: 15−7=8 and 290+8=298, so 305−7=298; reverse check 298+7=305.",
+      "Page 6–7: page 6 does not reveal the answer; page 7 gives 403=390+13, 13−6=7, 390+7=397, and 397+6=403, consistent with 403−6=397.",
+      "Both languages use the same formulas and the same q1→answer_to q1 sequence; page 3 30×10, page 4 290+15, page 5 305−7=298, and page 7 403−6=397 all agree.",
+      "No figure/figure_spec/figure_scene is present in either deck, and page 2 zh-CN contains the extra '位置不变，名称相同' clause absent from en; no rendered PNGs were supplied, so no visual pass is claimed."
+    ]
+  }
+}
