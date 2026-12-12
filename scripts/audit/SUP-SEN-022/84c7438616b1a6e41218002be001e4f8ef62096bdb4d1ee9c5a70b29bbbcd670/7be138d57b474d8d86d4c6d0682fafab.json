@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-022",
+  "fingerprint": "84c7438616b1a6e41218002be001e4f8ef62096bdb4d1ee9c5a70b29bbbcd670",
+  "call_id": "7be138d57b474d8d86d4c6d0682fafab",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d1fe3bd0fe6078b145eefa9e02dfe402f3d922e4c9101b73625c2cc21bea0a95",
+  "image_sha256": [],
+  "repair_round": 8,
+  "usage": {
+    "input": 53993,
+    "output": 10108,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 7874,
+    "totalTokens": 64101
+  },
+  "outcome": "completed",
+  "output_sha256": "3eee47f517a02725e167bea781d8e226a964ae3eb1570f1065947f900006a8f0",
+  "completed_at": "2026-12-12T20:42:54.124265+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "贝叶斯公式",
+      "series": "高中数学 · 条件概率进阶",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "能写出贝叶斯公式，解释分母，并在检测或生产线情境中求后验概率。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "贝叶斯公式",
+          "purpose": "hook",
+          "eyebrow": "高中 · 条件概率",
+          "lead": "用检测与生产线情境求后验概率。",
+          "blocks": [
+            {
+              "title": "目标",
+              "text": "会写分母，解释后验。",
+              "tone": "accent",
+              "role": "neutral"
+            }
+          ],
+          "cue": "先看结构",
+          "takeaway": "贝叶斯公式把条件概率整理成后验。"
+        },
+        {
+          "layout": "concept",
+          "title": "公式与条件",
+          "purpose": "explain",
+          "lead": "把 B 看作证据；右端需 P(A)>0 且 P(B)>0。",
+          "formula": "<math><mrow><mi>P</mi><mo>(</mo><mi>A</mi><mo>|</mo><mi>B</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo>(</mo><mi>B</mi><mo>|</mo><mi>A</mi><mo>)</mo><mi>P</mi><mo>(</mo><mi>A</mi><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><mi>B</mi><mo>)</mo></mrow></mfrac></mrow></math>",
+          "cue": "盯住分母",
+          "takeaway": "若 P(A)=0 且 P(B)>0，则 P(A|B)=0；分母 P(B) 必须为正。"
+        },
+        {
+          "layout": "derivation",
+          "title": "从联合概率推出",
+          "purpose": "explain",
+          "lead": "当 P(A)>0 时，条件概率给出联合概率。",
+          "formula": "<math><mrow><mi>P</mi><mo>(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>B</mi><mo>|</mo><mi>A</mi><mo>)</mo><mi>P</mi><mo>(</mo><mi>A</mi><mo>)</mo></mrow></math>",
+          "cue": "先写交集",
+          "takeaway": "再要求 P(B)>0，两边除以 P(B) 得公式。"
+        },
+        {
+          "layout": "concept",
+          "title": "检测例子：求后验",
+          "purpose": "example",
+          "lead": "记 D 为患病，+ 为阳性。P(+|D)=0.95，P(+|D^c)=0.10，P(D)=0.02。",
+          "formula": "<math><mrow><mi>P</mi><mo>(</mo><mi>D</mi><mo>|</mo><mo>+</mo><mo>)</mo><mo>=</mo><mfrac><mn>19</mn><mn>117</mn></mfrac><mo>≈</mo><mn>0.162</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "总概率",
+              "math": "<math><mrow><mi>P</mi><mo>(</mo><mo>+</mo><mo>)</mo><mo>=</mo><mn>0.02</mn><mo>×</mo><mn>0.95</mn><mo>+</mo><mn>0.98</mn><mo>×</mo><mn>0.10</mn><mo>=</mo><mn>0.117</mn></mrow></math>",
+              "tone": "accent",
+              "role": "neutral"
+            }
+          ],
+          "cue": "先算证据",
+          "takeaway": "患病且阳性概率 0.019；后验由它除以 0.117。"
+        },
+        {
+          "layout": "concept",
+          "title": "独立练习",
+          "purpose": "practice",
+          "lead": "甲、乙为仅有的两条生产线；甲线产量占总量 0.60，乙线占 0.40。已知取到一件次品，求它来自甲线的概率。",
+          "cue": "先列分母",
+          "takeaway": "分母是次品总概率；不要直接平均两个次品率。",
+          "question_id": "q1"
+        },
+        {
+          "layout": "derivation",
+          "title": "答案与纠错",
+          "purpose": "answer",
+          "lead": "记 A 为甲线，D 为次品。甲线联合概率 0.012，乙线联合概率 0.020；分母 0.032。",
+          "formula": "<math><mrow><mi>P</mi><mo>(</mo><mi>A</mi><mo>|</mo><mi>D</mi><mo>)</mo><mo>=</mo><mfrac><mn>12</mn><mn>32</mn></mfrac><mo>=</mo><mn>0.375</mn></mrow></math>",
+          "cue": "核对分母",
+          "takeaway": "后验是甲线联合概率除以次品总概率；不能直接平均 0.02 与 0.05。",
+          "answer_to": "q1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Bayes theorem",
+      "series": "High school mathematics · Conditional probability extension",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Write Bayes theorem, explain the denominator, and find posterior probabilities in test or production-line contexts.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Bayes theorem",
+          "purpose": "hook",
+          "eyebrow": "High school · Conditional probability",
+          "lead": "Find posterior probabilities in test and production-line contexts.",
+          "blocks": [
+            {
+              "title": "Goal",
+              "text": "Write the denominator; explain the posterior.",
+              "tone": "accent",
+              "role": "neutral"
+            }
+          ],
+          "cue": "Structure",
+          "takeaway": "Bayes turns conditional probability into a posterior."
+        },
+        {
+          "layout": "concept",
+          "title": "Formula and conditions",
+          "purpose": "explain",
+          "lead": "Treat B as evidence; the right side needs P(A)>0 and P(B)>0.",
+          "formula": "<math><mrow><mi>P</mi><mo>(</mo><mi>A</mi><mo>|</mo><mi>B</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo>(</mo><mi>B</mi><mo>|</mo><mi>A</mi><mo>)</mo><mi>P</mi><mo>(</mo><mi>A</mi><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><mi>B</mi><mo>)</mo></mrow></mfrac></mrow></math>",
+          "cue": "Watch denominator",
+          "takeaway": "If P(A)=0 and P(B)>0, then P(A|B)=0; denominator P(B) must be positive."
+        },
+        {
+          "layout": "derivation",
+          "title": "From joint probability",
+          "purpose": "explain",
+          "lead": "When P(A)>0, conditional probability gives the joint probability.",
+          "formula": "<math><mrow><mi>P</mi><mo>(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>B</mi><mo>|</mo><mi>A</mi><mo>)</mo><mi>P</mi><mo>(</mo><mi>A</mi><mo>)</mo></mrow></math>",
+          "cue": "Start with joint",
+          "takeaway": "Then require P(B)>0 and divide both sides by P(B) to get the formula."
+        },
+        {
+          "layout": "concept",
+          "title": "Test example: posterior",
+          "purpose": "example",
+          "lead": "Let D be disease and + be positive. P(+|D)=0.95, P(+|D^c)=0.10, P(D)=0.02.",
+          "formula": "<math><mrow><mi>P</mi><mo>(</mo><mi>D</mi><mo>|</mo><mo>+</mo><mo>)</mo><mo>=</mo><mfrac><mn>19</mn><mn>117</mn></mfrac><mo>≈</mo><mn>0.162</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "Total probability",
+              "math": "<math><mrow><mi>P</mi><mo>(</mo><mo>+</mo><mo>)</mo><mo>=</mo><mn>0.02</mn><mo>×</mo><mn>0.95</mn><mo>+</mo><mn>0.98</mn><mo>×</mo><mn>0.10</mn><mo>=</mo><mn>0.117</mn></mrow></math>",
+              "tone": "accent",
+              "role": "neutral"
+            }
+          ],
+          "cue": "Evidence first",
+          "takeaway": "Disease-and-positive probability 0.019; divide it by 0.117 for the posterior."
+        },
+        {
+          "layout": "concept",
+          "title": "Independent practice",
+          "purpose": "practice",
+          "lead": "Only lines A and B produce items; A supplies 0.60 and B supplies 0.40 of total output. Given the item is defective, find the probability it came from Line A.",
+          "cue": "Denominator first",
+          "takeaway": "The denominator is total defective probability; do not average the two defect rates.",
+          "question_id": "q1"
+        },
+        {
+          "layout": "derivation",
+          "title": "Answer and check",
+          "purpose": "answer",
+          "lead": "Let A denote Line A and D denote defective. Line A joint probability 0.012, Line B joint probability 0.020; denominator 0.032.",
+          "formula": "<math><mrow><mi>P</mi><mo>(</mo><mi>A</mi><mo>|</mo><mi>D</mi><mo>)</mo><mo>=</mo><mfrac><mn>12</mn><mn>32</mn></mfrac><mo>=</mo><mn>0.375</mn></mrow></math>",
+          "cue": "Check denominator",
+          "takeaway": "The posterior is Line A's joint probability divided by total defective probability; do not average 0.02 and 0.05 directly.",
+          "answer_to": "q1"
+        }
+      ]
+    }
+  }
+}
