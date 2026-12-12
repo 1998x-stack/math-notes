@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-020",
+  "fingerprint": "18b6e4560da0429d735e23b53989c180534f4f4a0672aa8f686373d739020786",
+  "call_id": "993036d16a9f4ed89a19a70649181e1d",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "79a79a5aeba892dfc1647c7d5bf097188b7eb63c3cd5f55a14b39bab46ab34cc",
+  "image_sha256": [],
+  "usage": {
+    "input": 51226,
+    "output": 20526,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19740,
+    "totalTokens": 71752
+  },
+  "outcome": "completed",
+  "output_sha256": "cad43daf6e5114b6226e0ee70f82e075f5a1daeccfa2a27ece58636b553223d7",
+  "completed_at": "2026-12-12T20:37:03.017326+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover takeaway says 'Distance is the shortest path'; distance is a scalar length, not the path itself. The Chinese says '最短长度'. The English core-move block also drops the Chinese caveat that the projection may be negative. Replace with 'Distance is the shortest length from the point to the plane' and retain the signed-projection caveat."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The formula uses x0, y0, z0 without explicitly defining P(x0,y0,z0) as the given point. The English lead 'distance is the absolute normal projection' is also ambiguous; it should say the absolute value of the scalar projection (or the length of the vector projection) onto a unit normal. State the point and projection precisely in both languages."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The worked example and this practice both have positive signed numerators: page 3 gives +5 and page 4 gives +4. Omitting the absolute value therefore still gives the correct answers 5/3 and 4/3, so the exercise does not test the sign/absolute-value condition. The page-5 'common error' is consequently not demonstrated, and the English 'Use signed projection' is imprecise because computing the signed projection is necessary; the error is treating it as the final distance. Use a practice point with a negative signed numerator or add an explicit negative counterexample, and reword the error block."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English title 'Three-step routine' is followed by four comma-separated actions: find, evaluate, divide, take the absolute value. The Chinese lead groups 'divide by the normal length and take the absolute value' as one step. 'its length' is also ambiguous, since the nearest noun is the expression rather than the normal vector. Align the English to three steps and say 'the normal's length'."
+      }
+    ],
+    "evidence": [
+      "Page 3 zh/en: M(1,2,3) to x+2y+2z−6=0 gives numerator 1+4+6−6=5, norm sqrt(1+4+4)=3, distance 5/3; both decks show 5/3.",
+      "Pages 4-5 zh/en: N(2,−1,1) to 2x−y+2z−3=0 gives numerator 4+1+2−3=4, norm sqrt(4+1+4)=3, distance 4/3; the answer is correct and is not leaked on page 4 because question_id q-distance-1 is answered only on page 5.",
+      "Page 2 zh/en formula d=|Ax0+By0+Cz0+D|/sqrt(A²+B²+C²) is mathematically correct for a plane with A²+B²+C²>0 and a point (x0,y0,z0) in standard orthonormal coordinates; the deck states the nonzero-normal condition.",
+      "Page 5 note: the signed numerator for the practice is +4, so a learner who omits the absolute value still obtains 4/3; this supports the pedagogical issue rather than an arithmetic error.",
+      "Deck-level: six-page student-feed sequence is cover, concept, worked example, independent practice, next-page answer, recap; no figures are present, so no figure geometry was available to check. The topic source is an editorial syllabus extension and the deck does not claim official exam provenance."
+    ]
+  }
+}
