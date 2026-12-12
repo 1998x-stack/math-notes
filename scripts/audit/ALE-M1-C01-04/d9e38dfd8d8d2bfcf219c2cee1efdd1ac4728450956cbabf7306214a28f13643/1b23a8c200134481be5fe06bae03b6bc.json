@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-M1-C01-04",
+  "fingerprint": "d9e38dfd8d8d2bfcf219c2cee1efdd1ac4728450956cbabf7306214a28f13643",
+  "call_id": "1b23a8c200134481be5fe06bae03b6bc",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "820d904a770a874159a2904e63c37a7c00e0f9271273030ae9f815742d719592",
+  "image_sha256": [],
+  "usage": {
+    "input": 51136,
+    "output": 22952,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 22184,
+    "totalTokens": 74088
+  },
+  "outcome": "completed",
+  "output_sha256": "d02e77db80953c1fa1d57c93b75a60af361831a26a79eb1253a1943ca51be861",
+  "completed_at": "2026-12-12T16:45:45.482778+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Limiting friction' is narrower than the Chinese title '摩擦力与临界平衡' and the catalog title_en 'Friction and limiting equilibrium'; it omits the equilibrium aspect. Correction: use 'Friction and limiting equilibrium' (or an equally complete English title) on the English cover."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The deck uses μ in 0≤F≤μR and in the examples but never defines μ as the coefficient of friction (dimensionless). Correction: add a short definition in the rough-contact block or on the formula card."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Both examples use g=9.8 m/s² implicitly, but the cited Cambridge 9709 M1 context conventionally uses g=10 m/s², and the note never states its assumed g. With g=10, the 5 kg example has R=50 N and Fmax=20 N (not 49/19.6), and the 4 kg practice has R=40 N and Fmax=20 N (not 39.2/19.6). Final friction answers remain 10 N and 12 N, but the intermediate values and source alignment need correction: state g=9.8 explicitly or use g=10."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The example asks whether the block slides but does not explicitly state the block is initially at rest; the static-friction comparison assumes this. Correction: add 'initially at rest' to the example lead."
+      }
+    ],
+    "evidence": [
+      "Page 2: 0≤F≤μR correctly represents static friction magnitude; smooth contact F=0 is correct. Page 3: limiting equilibrium F=μR is correct; if required friction exceeds μR, equilibrium fails.",
+      "Page 4: 5 kg, μ=0.4, P=10 N. Using g=9.8: R=5×9.8=49 N, Fmax=0.4×49=19.6 N, 10<19.6, so rest and F=10 N. Using g=10: R=50 N, Fmax=20 N, same conclusion. The note uses 9.8 without stating g.",
+      "Pages 5–6: 4 kg, μ=0.5, P=12 N. Using g=9.8: R=4×9.8=39.2 N, Fmax=0.5×39.2=19.6 N, 12<19.6, so rest and F=12 N. Using g=10: R=40 N, Fmax=20 N, same conclusion.",
+      "Translation check: cards 2–6 are mathematically equivalent between zh-CN and en, including the practice/answer pair friction-practice-1; the main mismatch is the English cover title. No figures are present, so no figure checks apply.",
+      "Checked both languages and all six pages; no P0 mathematical error found in F values or limiting-condition statements."
+    ]
+  }
+}
