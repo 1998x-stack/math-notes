@@ -1,0 +1,99 @@
+{
+  "title": "正态分布与标准化",
+  "series": "高中 · 概率统计 · 学生笔记",
+  "theme": "academic",
+  "mode": "student-feed",
+  "goal": "把正态区间概率化为标准正态 Z 的概率，并说明 μ、σ 的作用。",
+  "platform": "xiaohongshu",
+  "stage": "high-school",
+  "language": "zh-CN",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "title": "正态分布与标准化",
+      "eyebrow": "高中 · 概率 · 学生笔记",
+      "lead": "用一条曲线看懂 μ、σ 和标准化。",
+      "purpose": "hook",
+      "cue": "先抓参数",
+      "takeaway": "μ 定位置，σ 定宽窄；标准化后统一查表。"
+    },
+    {
+      "layout": "visual",
+      "title": "认识 μ 和 σ",
+      "lead": "X~N(μ,σ²) 时，μ 是中心，σ>0 是尺度。",
+      "figure": "normal-symmetric",
+      "caption": "示意：曲线关于 μ 对称，μ±σ 标出尺度。",
+      "purpose": "explain",
+      "cue": "先认参数",
+      "takeaway": "μ 定位置，σ 定宽窄；σ 越大曲线越宽、峰值越低。"
+    },
+    {
+      "layout": "derivation",
+      "title": "标准化：X 变成 Z",
+      "lead": "若 X~N(μ,σ²)，令 Z=(X−μ)/σ，则 Z~N(0,1)。",
+      "formula": "<math display=\"block\"><mi>Z</mi><mo>=</mo><mfrac><mrow><mi>X</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac><mo>~</mo><mi>N</mi><mo>(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>)</mo></math>",
+      "blocks": [
+        {
+          "title": "区间同步",
+          "text": "若 a≤X≤b，则 (a−μ)/σ≤Z≤(b−μ)/σ；σ>0 保持不等号方向。"
+        }
+      ],
+      "purpose": "explain",
+      "cue": "同减同除",
+      "takeaway": "标准化只做平移和缩放，不改变区间概率。"
+    },
+    {
+      "layout": "derivation",
+      "title": "例题：X~N(10,2²)",
+      "lead": "已知 X~N(10,2²)，求 P(X≤13)。",
+      "blocks": [
+        {
+          "title": "标准化",
+          "math": "<math display=\"block\"><mi>z</mi><mo>=</mo><mfrac><mrow><mn>13</mn><mo>−</mo><mn>10</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>1.5</mn></math>"
+        },
+        {
+          "title": "等价概率",
+          "text": "所以 P(X≤13)=P(Z≤1.5)≈0.9332；无表时保留 P(Z≤1.5)。"
+        }
+      ],
+      "purpose": "example",
+      "cue": "先减再除",
+      "takeaway": "z=1.5 表示比均值高 1.5 个标准差。"
+    },
+    {
+      "layout": "concept",
+      "title": "练习：标准正态化",
+      "lead": "X~N(50,5²)。求 X=42 对应的 z 值，并写成 P(X≤42)=P(Z≤?)。",
+      "blocks": [
+        {
+          "title": "要求",
+          "text": "只做标准化，不查表；负号要保留。"
+        }
+      ],
+      "purpose": "practice",
+      "cue": "独立试做",
+      "takeaway": "先算 X−μ，再除以 σ；注意不等号方向。",
+      "question_id": "q1"
+    },
+    {
+      "layout": "concept",
+      "title": "答案：z=−1.6",
+      "lead": "由 X~N(50,5²)，令 Z=(X−50)/5。",
+      "blocks": [
+        {
+          "title": "代入",
+          "math": "<math display=\"block\"><mi>z</mi><mo>=</mo><mfrac><mrow><mn>42</mn><mo>−</mo><mn>50</mn></mrow><mn>5</mn></mfrac><mo>=</mo><mo>−</mo><mn>1.6</mn></math>"
+        },
+        {
+          "title": "改写",
+          "text": "所以 P(X≤42)=P(Z≤−1.6)；−1.6 表示 42 在均值左侧 1.6 个标准差。"
+        }
+      ],
+      "purpose": "answer",
+      "cue": "对照检查",
+      "takeaway": "z 为负表示低于均值；概率仍用标准正态表示。",
+      "answer_to": "q1"
+    }
+  ]
+}
