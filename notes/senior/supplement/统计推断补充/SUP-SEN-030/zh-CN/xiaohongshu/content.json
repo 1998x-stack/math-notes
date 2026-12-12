@@ -1,0 +1,219 @@
+{
+  "title": "相关系数与相关性",
+  "series": "高中数学 · 统计推断补充",
+  "theme": "morandi",
+  "mode": "student-feed",
+  "goal": "给定散点图或 r，能判断线性相关的方向与强弱，并说明相关不等于因果。",
+  "platform": "xiaohongshu",
+  "stage": "high-school",
+  "language": "zh-CN",
+  "content_type": "notes",
+  "cards": [
+    {
+      "title": "相关系数\n先看方向",
+      "layout": "cover",
+      "eyebrow": "高中统计",
+      "lead": "看方向、强弱与因果。",
+      "purpose": "hook",
+      "cue": "先看方向",
+      "takeaway": "r 表示线性方向与强弱。",
+      "blocks": [
+        {
+          "title": "目标",
+          "text": "先看符号，再看强弱。"
+        }
+      ]
+    },
+    {
+      "title": "符号与绝对值",
+      "layout": "concept",
+      "lead": "各变量样本标准差均大于0。",
+      "formula": "<math display=\"block\"><mo>−</mo><mn>1</mn><mo>≤</mo><mi>r</mi><mo>≤</mo><mn>1</mn></math>",
+      "purpose": "explain",
+      "cue": "先读符号",
+      "takeaway": "r 只描述线性相关。",
+      "blocks": [
+        {
+          "title": "方向",
+          "text": "r>0 同向；r<0 反向。"
+        },
+        {
+          "title": "强弱",
+          "text": "|r| 越接近1越强，越接近0越弱。"
+        }
+      ]
+    },
+    {
+      "title": "例题：看散点",
+      "layout": "visual",
+      "lead": "样本点如下。",
+      "figure_scene": {
+        "bounds": [
+          0,
+          6,
+          0,
+          10
+        ],
+        "axes": true,
+        "objects": [
+          {
+            "kind": "scatter",
+            "id": "S",
+            "points": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                4,
+                6
+              ],
+              [
+                5,
+                9
+              ]
+            ]
+          }
+        ]
+      },
+      "caption": "点整体上升。",
+      "purpose": "example",
+      "cue": "看趋势",
+      "takeaway": "先读整体趋势。"
+    },
+    {
+      "title": "再算相关系数",
+      "layout": "concept",
+      "lead": "这组数据。",
+      "formula": "<math display=\"block\"><mi>r</mi><mo>=</mo><mfrac><mn>18</mn><msqrt><mn>340</mn></msqrt></mfrac><mo>≈</mo><mn>0.976</mn></math>",
+      "purpose": "example",
+      "cue": "算后解读",
+      "takeaway": "r 为正且接近1。",
+      "blocks": [
+        {
+          "title": "解读",
+          "text": "强正线性相关。"
+        }
+      ]
+    },
+    {
+      "title": "反例：对称散点",
+      "layout": "visual",
+      "lead": "点落在抛物线上。",
+      "figure_scene": {
+        "bounds": [
+          -2.5,
+          2.5,
+          -0.5,
+          4.5
+        ],
+        "axes": true,
+        "objects": [
+          {
+            "kind": "function",
+            "id": "F",
+            "family": "quadratic",
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "domain": [
+              -2.2,
+              2.2
+            ]
+          },
+          {
+            "kind": "scatter",
+            "id": "S",
+            "points": [
+              [
+                -2,
+                4
+              ],
+              [
+                -1,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                4
+              ]
+            ]
+          }
+        ]
+      },
+      "caption": "关于 y 轴对称；r=0。",
+      "purpose": "explain",
+      "cue": "看对称",
+      "takeaway": "r=0，但仍有关系。"
+    },
+    {
+      "title": "r=0 的含义",
+      "layout": "concept",
+      "lead": "没有线性相关，不等于没有关系。",
+      "formula": "<math display=\"block\"><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></math>",
+      "purpose": "explain",
+      "cue": "区分概念",
+      "takeaway": "r=0 不排除非线性关系。",
+      "blocks": [
+        {
+          "title": "反例",
+          "text": "x 变，y 按平方变。"
+        }
+      ]
+    },
+    {
+      "title": "相关不等于因果",
+      "layout": "concept",
+      "lead": "r 大只说明线性同变，不能证明因果。",
+      "purpose": "explain",
+      "cue": "别急着下结论",
+      "takeaway": "因果需实验或更强证据。",
+      "blocks": [
+        {
+          "title": "可能原因",
+          "text": "共同原因、反向影响或选择偏差。"
+        }
+      ]
+    },
+    {
+      "title": "练习：解读 r",
+      "layout": "concept",
+      "lead": "某组数据 r=−0.92；判断方向、强弱，能否推出因果。",
+      "purpose": "practice",
+      "cue": "先答再看",
+      "takeaway": "写出符号、强弱和限制。",
+      "question_id": "q1"
+    },
+    {
+      "title": "答案：强负相关",
+      "layout": "summary",
+      "lead": "r=−0.92：负向；0.92 接近1，线性关系强；不能推出因果。",
+      "purpose": "answer",
+      "cue": "核对理由",
+      "takeaway": "先读符号，再读绝对值；因果另证。",
+      "answer_to": "q1",
+      "blocks": [
+        {
+          "title": "核对",
+          "text": "散点整体下降且贴近直线。"
+        }
+      ]
+    }
+  ]
+}
