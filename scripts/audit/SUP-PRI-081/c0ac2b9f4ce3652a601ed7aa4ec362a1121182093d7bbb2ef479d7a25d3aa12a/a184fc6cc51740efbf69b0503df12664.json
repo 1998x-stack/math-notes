@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-081",
+  "fingerprint": "c0ac2b9f4ce3652a601ed7aa4ec362a1121182093d7bbb2ef479d7a25d3aa12a",
+  "call_id": "a184fc6cc51740efbf69b0503df12664",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "dde101a07047ee4a1bc0e52f4caa670993d26d766f2d49281201c13ea71320f8",
+  "image_sha256": [],
+  "usage": {
+    "input": 50646,
+    "output": 24451,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23928,
+    "totalTokens": 75097
+  },
+  "outcome": "completed",
+  "output_sha256": "c964187dc1c93e5f212f034038d349529c256a7c34e971ea2d103977af383715",
+  "completed_at": "2026-12-12T23:45:23.457644+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The Chinese deck title is '乘法阵列与等分模型' (equal-sharing model), but page 1's cover title is '乘法阵列与等组模型' and every card teaches arrays/equal groups; the English deck title is 'Arrays and equal groups'. The source note acknowledges the catalogue title, but '等分' (equal sharing/division) is not the same as '等组' (equal groups/multiplication), so the deck-level title is misleading and not translation-equivalent to the English title. Align the Chinese deck title to '乘法阵列与等组模型' and update the source note, or add actual equal-sharing content if the catalogue title must be retained."
+      }
+    ],
+    "evidence": [
+      "zh/en page 2: 4 rows × 3 items = 12; repeated addition 3+3+3+3=12; figure_spec rows=4, columns=3 matches the prose and formula.",
+      "zh/en page 3: rotating the 4×3 array gives 3 rows of 4; 3×4=12 and 4+4+4=12; figure_spec rows=3, columns=4; commutativity 4×3=3×4=12 is correct.",
+      "zh/en page 4: 2 rows of 5 gives 5+5=10=2×5; rotated 5 rows of 2 gives 2+2+2+2+2=10=5×2; both formulas resolve to 10.",
+      "zh/en page 5: practice 5 rows of 2; expected addition is 2+2+2+2+2=10 and multiplication is 5×2=10; the JSON contains no formula or total on this page, and question_id 'array-practice-1' is present.",
+      "zh/en page 6: answer 5×2=10 matches the practice; block verifies 2×5=10; answer_to matches 'array-practice-1'; takeaway correctly distinguishes 5 groups of 2 from 2 groups of 5.",
+      "Translation check: page 2–6 arithmetic, captions and practice/answer wording are mathematically equivalent; the deck-level Chinese/English title mismatch is the substantive defect."
+    ]
+  }
+}
