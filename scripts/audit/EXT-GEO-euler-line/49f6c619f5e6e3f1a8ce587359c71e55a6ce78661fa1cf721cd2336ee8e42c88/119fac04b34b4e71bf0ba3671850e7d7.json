@@ -1,0 +1,437 @@
+{
+  "schema_version": 1,
+  "topic_id": "EXT-GEO-euler-line",
+  "fingerprint": "49f6c619f5e6e3f1a8ce587359c71e55a6ce78661fa1cf721cd2336ee8e42c88",
+  "call_id": "119fac04b34b4e71bf0ba3671850e7d7",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "7413bf64c0ebb2bb95078d6c73173396b4101e19ac395b1dfc4767a66f1d5b6e",
+  "image_sha256": [],
+  "repair_round": 1,
+  "usage": {
+    "input": 49631,
+    "output": 18351,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15656,
+    "totalTokens": 67982
+  },
+  "outcome": "completed",
+  "output_sha256": "beb39525d44be766b70f1391521d3595c8054975dd7af8a17fac20f96471cc4f",
+  "completed_at": "2026-12-12T21:50:29.425070+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "欧拉线",
+      "series": "高中数学 · 几何专题",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "给定非等边三角形，能说明 O、G、H 共线，并用 OG:GH=1:2 求长度。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "欧拉线：O、G、H",
+          "eyebrow": "高中数学 · 平面几何",
+          "lead": "用坐标验证 O、G、H 共线，并掌握 1:2。",
+          "cue": "先看比例",
+          "takeaway": "非等边三角形中，O、G、H 共线且 OG:GH=1:2。"
+        },
+        {
+          "layout": "visual",
+          "purpose": "explain",
+          "title": "欧拉线：O、G、H 共线",
+          "lead": "设 △ABC 非等边且非退化，O、G、H 分别为外心、重心、垂心。",
+          "formula": "<math display=\"block\"><mi>O</mi><mi>G</mi><mo>:</mo><mi>G</mi><mi>H</mi><mo>=</mo><mn>1</mn><mo>:</mo><mn>2</mn></math>",
+          "figure_scene": {
+            "bounds": [
+              -0.5,
+              6.5,
+              -0.5,
+              4.5
+            ],
+            "axes": false,
+            "objects": [
+              {
+                "kind": "point",
+                "id": "A",
+                "x": 0,
+                "y": 0,
+                "role": "given",
+                "style": "accent"
+              },
+              {
+                "kind": "point",
+                "id": "B",
+                "x": 6,
+                "y": 0,
+                "role": "given",
+                "style": "accent"
+              },
+              {
+                "kind": "point",
+                "id": "C",
+                "x": 2,
+                "y": 4,
+                "role": "given",
+                "style": "accent"
+              },
+              {
+                "kind": "point",
+                "id": "O",
+                "x": 3,
+                "y": 1,
+                "role": "given",
+                "style": "secondary"
+              },
+              {
+                "kind": "point",
+                "id": "G",
+                "x": 2.6666666667,
+                "y": 1.3333333333,
+                "role": "given",
+                "style": "accent"
+              },
+              {
+                "kind": "point",
+                "id": "H",
+                "x": 2,
+                "y": 2,
+                "role": "given",
+                "style": "secondary"
+              },
+              {
+                "kind": "segment",
+                "id": "AB",
+                "points": [
+                  "A",
+                  "B"
+                ],
+                "role": "given",
+                "style": "guide"
+              },
+              {
+                "kind": "segment",
+                "id": "BC",
+                "points": [
+                  "B",
+                  "C"
+                ],
+                "role": "given",
+                "style": "guide"
+              },
+              {
+                "kind": "segment",
+                "id": "CA",
+                "points": [
+                  "C",
+                  "A"
+                ],
+                "role": "given",
+                "style": "guide"
+              },
+              {
+                "kind": "segment",
+                "id": "OH",
+                "points": [
+                  "O",
+                  "H"
+                ],
+                "role": "given",
+                "style": "accent"
+              }
+            ],
+            "constraints": [
+              {
+                "kind": "collinear",
+                "points": [
+                  "O",
+                  "G",
+                  "H"
+                ]
+              }
+            ]
+          },
+          "caption": "示例三角形中三点的位置。",
+          "blocks": [
+            {
+              "title": "顺序",
+              "text": "G 在 O 与 H 之间，且 OG 是 OH 的 1/3。"
+            }
+          ],
+          "cue": "识别线索",
+          "takeaway": "看到外心、重心、垂心，先找欧拉线。"
+        },
+        {
+          "layout": "methods",
+          "purpose": "example",
+          "title": "例题：坐标验证",
+          "lead": "把 O、G、H 的坐标算出来，再比较向量。",
+          "formula": "<math display=\"block\"><mi>O</mi><mo>(</mo><mn>3</mn><mo>,</mo><mn>1</mn><mo>)</mo><mo>,</mo><mi>G</mi><mo>(</mo><mfrac><mn>8</mn><mn>3</mn></mfrac><mo>,</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mo>)</mo><mo>,</mo><mi>H</mi><mo>(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "计算",
+              "text": "O 是外心，G 是重心，H 是垂心。"
+            },
+            {
+              "title": "比例",
+              "text": "G−O=(−1/3,1/3)，H−G=(−2/3,2/3)，所以 OG:GH=1:2。"
+            }
+          ],
+          "cue": "看差值",
+          "takeaway": "同一比例同时出现在坐标差和长度上。"
+        },
+        {
+          "layout": "methods",
+          "purpose": "practice",
+          "title": "练习：求 GH",
+          "lead": "非等边 △ABC 中，O、G、H 共线，OG:GH=1:2。已知 OG=2，求 GH。",
+          "formula": "<math display=\"block\"><mi>O</mi><mi>G</mi><mo>=</mo><mn>2</mn></math>",
+          "cue": "独立试做",
+          "takeaway": "先写出比例，再代入 OG=2。",
+          "question_id": "euler-gh-1"
+        },
+        {
+          "layout": "summary",
+          "purpose": "answer",
+          "title": "答案：GH=4",
+          "lead": "由比例 1:2 得 GH=2×2=4。",
+          "formula": "<math display=\"block\"><mi>G</mi><mi>H</mi><mo>=</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>4</mn></math>",
+          "blocks": [
+            {
+              "title": "理由",
+              "text": "G 在 O、H 之间，OG 对应 1 份，GH 对应 2 份。"
+            }
+          ],
+          "cue": "核对",
+          "takeaway": "OG:GH=1:2，所以 GH=2·OG=4。",
+          "answer_to": "euler-gh-1"
+        },
+        {
+          "layout": "summary",
+          "purpose": "recap",
+          "title": "小结：识别欧拉线",
+          "lead": "看到 O、G、H，先检查是否非等边，再找 1:2。",
+          "blocks": [
+            {
+              "title": "使用条件",
+              "text": "非等边且非退化；否则 O、G、H 可能重合，比例无意义。"
+            }
+          ],
+          "cue": "带走",
+          "takeaway": "非等边三角形中，O、G、H 共线且 OG:GH=1:2；等边三角形要排除。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Euler line",
+      "series": "High school · Geometry",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Given a non-equilateral triangle, explain why O, G, H are collinear and use OG:GH=1:2 to find lengths.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "Euler line: O, G, H",
+          "eyebrow": "High school · Plane geometry",
+          "lead": "Use coordinates to verify O, G, H are collinear and learn the 1:2 ratio.",
+          "cue": "Ratio first",
+          "takeaway": "In a non-equilateral triangle, O, G, H are collinear and OG:GH=1:2."
+        },
+        {
+          "layout": "visual",
+          "purpose": "explain",
+          "title": "Euler line: O, G, H collinear",
+          "lead": "Let △ABC be non-equilateral and non-degenerate; O, G, H are its circumcenter, centroid and orthocenter.",
+          "formula": "<math display=\"block\"><mi>O</mi><mi>G</mi><mo>:</mo><mi>G</mi><mi>H</mi><mo>=</mo><mn>1</mn><mo>:</mo><mn>2</mn></math>",
+          "figure_scene": {
+            "bounds": [
+              -0.5,
+              6.5,
+              -0.5,
+              4.5
+            ],
+            "axes": false,
+            "objects": [
+              {
+                "kind": "point",
+                "id": "A",
+                "x": 0,
+                "y": 0,
+                "role": "given",
+                "style": "accent"
+              },
+              {
+                "kind": "point",
+                "id": "B",
+                "x": 6,
+                "y": 0,
+                "role": "given",
+                "style": "accent"
+              },
+              {
+                "kind": "point",
+                "id": "C",
+                "x": 2,
+                "y": 4,
+                "role": "given",
+                "style": "accent"
+              },
+              {
+                "kind": "point",
+                "id": "O",
+                "x": 3,
+                "y": 1,
+                "role": "given",
+                "style": "secondary"
+              },
+              {
+                "kind": "point",
+                "id": "G",
+                "x": 2.6666666667,
+                "y": 1.3333333333,
+                "role": "given",
+                "style": "accent"
+              },
+              {
+                "kind": "point",
+                "id": "H",
+                "x": 2,
+                "y": 2,
+                "role": "given",
+                "style": "secondary"
+              },
+              {
+                "kind": "segment",
+                "id": "AB",
+                "points": [
+                  "A",
+                  "B"
+                ],
+                "role": "given",
+                "style": "guide"
+              },
+              {
+                "kind": "segment",
+                "id": "BC",
+                "points": [
+                  "B",
+                  "C"
+                ],
+                "role": "given",
+                "style": "guide"
+              },
+              {
+                "kind": "segment",
+                "id": "CA",
+                "points": [
+                  "C",
+                  "A"
+                ],
+                "role": "given",
+                "style": "guide"
+              },
+              {
+                "kind": "segment",
+                "id": "OH",
+                "points": [
+                  "O",
+                  "H"
+                ],
+                "role": "given",
+                "style": "accent"
+              }
+            ],
+            "constraints": [
+              {
+                "kind": "collinear",
+                "points": [
+                  "O",
+                  "G",
+                  "H"
+                ]
+              }
+            ]
+          },
+          "caption": "Positions of the three points in a sample triangle.",
+          "blocks": [
+            {
+              "title": "Order",
+              "text": "G lies between O and H, and OG is 1/3 of OH."
+            }
+          ],
+          "cue": "Cue",
+          "takeaway": "When you see circumcenter, centroid and orthocenter, look for the Euler line."
+        },
+        {
+          "layout": "methods",
+          "purpose": "example",
+          "title": "Worked example: coordinates",
+          "lead": "Compute the coordinates of O, G, H, then compare the vectors.",
+          "formula": "<math display=\"block\"><mi>O</mi><mo>(</mo><mn>3</mn><mo>,</mo><mn>1</mn><mo>)</mo><mo>,</mo><mi>G</mi><mo>(</mo><mfrac><mn>8</mn><mn>3</mn></mfrac><mo>,</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mo>)</mo><mo>,</mo><mi>H</mi><mo>(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "Calculation",
+              "text": "O is the circumcenter, G the centroid, H the orthocenter."
+            },
+            {
+              "title": "Ratio",
+              "text": "G−O=(−1/3,1/3), H−G=(−2/3,2/3), so OG:GH=1:2."
+            }
+          ],
+          "cue": "Compare",
+          "takeaway": "The same ratio appears in coordinate differences and lengths."
+        },
+        {
+          "layout": "methods",
+          "purpose": "practice",
+          "title": "Practice: find GH",
+          "lead": "In a non-equilateral △ABC, O, G, H are collinear and OG:GH=1:2. Given OG=2, find GH.",
+          "formula": "<math display=\"block\"><mi>O</mi><mi>G</mi><mo>=</mo><mn>2</mn></math>",
+          "cue": "Try it",
+          "takeaway": "Write the ratio first, then substitute OG=2.",
+          "question_id": "euler-gh-1"
+        },
+        {
+          "layout": "summary",
+          "purpose": "answer",
+          "title": "Answer: GH=4",
+          "lead": "From the ratio 1:2, GH=2×2=4.",
+          "formula": "<math display=\"block\"><mi>G</mi><mi>H</mi><mo>=</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>4</mn></math>",
+          "blocks": [
+            {
+              "title": "Reason",
+              "text": "G lies between O and H; OG is 1 part and GH is 2 parts."
+            }
+          ],
+          "cue": "Check",
+          "takeaway": "Since OG:GH=1:2, GH=2·OG=4.",
+          "answer_to": "euler-gh-1"
+        },
+        {
+          "layout": "summary",
+          "purpose": "recap",
+          "title": "Recap: spot the Euler line",
+          "lead": "When you see O, G, H, first check the triangle is non-equilateral, then look for 1:2.",
+          "blocks": [
+            {
+              "title": "Condition",
+              "text": "Non-equilateral and non-degenerate; otherwise O, G, H may coincide and the ratio is undefined."
+            }
+          ],
+          "cue": "Take away",
+          "takeaway": "In a non-equilateral triangle, O, G, H are collinear and OG:GH=1:2; exclude the equilateral case."
+        }
+      ]
+    }
+  }
+}
