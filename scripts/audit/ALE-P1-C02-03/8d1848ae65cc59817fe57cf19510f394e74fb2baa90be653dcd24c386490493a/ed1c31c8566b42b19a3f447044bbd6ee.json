@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P1-C02-03",
+  "fingerprint": "8d1848ae65cc59817fe57cf19510f394e74fb2baa90be653dcd24c386490493a",
+  "call_id": "ed1c31c8566b42b19a3f447044bbd6ee",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "7e835fb2335cd3d9244acb35e07b29670a6ba0e98be19ae6c6c1f5306594f2fd",
+  "image_sha256": [],
+  "usage": {
+    "input": 51814,
+    "output": 20520,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19907,
+    "totalTokens": 72334
+  },
+  "outcome": "completed",
+  "output_sha256": "6f8994245ec518d7faaf078c51ec4ec8ad8fc7bb030807d93cb05866e634269b",
+  "completed_at": "2026-12-12T16:05:30.050666+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'One-to-one inverses' is not equivalent to Chinese '一一函数与反函数'; it can be read as 'inverses that are one-to-one' and omits the one-to-one-function topic. Change it to 'One-to-one functions and inverses' or 'One-to-one and inverse functions'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The page 5 practice asks learners to explain why f(x)=x^2+1, x>=0 is invertible, but the page 6 answer gives only the inverse/domain and one composition check. Add an explicit one-to-one justification (f is strictly increasing on x>=0) and, if checking compositions, show both f^-1(f(x))=x for x>=0 and f(f^-1(x))=x for x>=1."
+      }
+    ],
+    "evidence": [
+      "Page 2 correctly states the injectivity condition f(a)=f(b) => a=b for all a,b in the domain and the horizontal-line test.",
+      "Page 3: f(x)=2x+3 gives y=2x+3, so x=(y-3)/2; the algebra is correct and f is strictly increasing on R, hence one-to-one.",
+      "Page 4: f^-1(x)=(x-3)/2 is correct; f^-1(f(x))=((2x+3)-3)/2=x and f(f^-1(x))=2((x-3)/2)+3=x for all real x; domain and range are R.",
+      "Pages 5-6: f(x)=x^2+1 with x>=0 has range [1,infinity); solving y=x^2+1 with x>=0 gives x=sqrt(y-1), so f^-1(x)=sqrt(x-1) on x>=1. Also f^-1(f(x))=sqrt((x^2+1)-1)=sqrt(x^2)=x for x>=0, and f(f^-1(x))=(sqrt(x-1))^2+1=x for x>=1.",
+      "Page 7 correctly distinguishes f^-1(x) from 1/f(x) and gives the correct swap/solve/domain procedure.",
+      "Page 8 correctly states the horizontal-line/algebraic criterion, graph reflection in y=x, domain-range swap, and both composition identities on their domains.",
+      "Bilingual comparison: pages 2-8 mathematical statements, formulas, domains, and practice/answer pairing match between zh-CN and en; page 1 English cover title is shortened into a non-equivalent phrase; page 6 both languages omit an explicit one-to-one justification and the second composition check."
+    ]
+  }
+}
