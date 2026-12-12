@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-019",
+  "fingerprint": "f5b423285c3e25f56f718c26e867f7f3c9e3182665095a9cce4edb424c4fb4a8",
+  "call_id": "312cda4d787a4a0c94730a13eaf5ad2c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "18293e33a4b553464dd872b3934e36c1e759f3803462c014dfd43a2c2ab66da3",
+  "image_sha256": [],
+  "usage": {
+    "input": 53808,
+    "output": 16203,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15412,
+    "totalTokens": 70011
+  },
+  "outcome": "completed",
+  "output_sha256": "2c2f876f6855acf683f8aa4159999db901ff13f300bc9fda52860b9b454e72ca",
+  "completed_at": "2026-12-12T20:31:58.269596+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Both languages say the 'acute angle' with the normal is complementary to the line-plane angle. At θ=0 or θ=π/2 that angle is π/2 or 0, not acute. Replace with 'the angle β∈[0,π/2] between the line and the normal' (or 'smaller angle') and keep the endpoint range."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The Chinese caption identifies the diagram as a '截面示意' (schematic cross-section), but the English caption 'OP, its projection OQ and normal ON' omits this. LR is only a cross-section of the plane; without that label English readers may read it as the whole plane. Align the English caption to say 'Schematic cross-section: θ is the angle between OP and its projection OQ.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The deck goal includes computing dihedral angles and deciding whether to take the supplement, but the only worked example and independent practice/feedback (pages 5–7) are line-plane only. The dihedral/supplement decision is never demonstrated or assessed. Add a worked dihedral example using normals and half-plane orientation, plus a paired practice and next-page feedback."
+      },
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "The dihedral summary block gives only 0≤φ≤π/2 and α=φ or α=π−φ. It omits cosφ=|n1·n2|/(|n1||n2|) and the range α∈[0,π], even though the lead says '二面角用 cos'. Include the cosine formula and α range so the quick guide is self-contained."
+      }
+    ],
+    "evidence": [
+      "Page 5: d=(1,1,1), n=(0,0,1); d·n=1, |d|=√3, |n|=1; sinθ=1/√3; θ=arcsin(1/√3)≈35.264°≈35.3°. Correct.",
+      "Pages 6–7: d=(1,−2,2), n=(0,0,1); d·n=2, |d|=√(1+4+4)=3, |n|=1; sinθ=2/3; θ=arcsin(2/3)≈41.810°≈41.8°. Practice answer is correct and follows the practice page.",
+      "Page 2: OP=(2,1), OQ=(2,0), ON=(0,3); OQ is the projection of OP, PQ⊥OQ and ON⊥OQ; θ=atan(1/2)≈26.565°, sinθ=1/√5. The cross-section geometry is internally consistent.",
+      "Page 3: sinθ=|d·n|/(|d||n|) with θ∈[0,π/2] is correct for nonzero d,n; the formula itself is correct, but the 'acute angle' wording misses endpoint cases.",
+      "Page 4: φ∈[0,π/2] from cosφ=|n1·n2|/(|n1||n2|) and α=φ or π−φ is correct for a specified dihedral angle; no numerical dihedral example or exercise is present.",
+      "Page 8: line-plane summary includes the sine formula; dihedral summary omits the cosine formula and α range, so the recap is incomplete."
+    ]
+  }
+}
