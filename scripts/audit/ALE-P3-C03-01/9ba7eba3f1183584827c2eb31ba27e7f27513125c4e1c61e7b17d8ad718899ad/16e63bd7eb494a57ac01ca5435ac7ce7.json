@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P3-C03-01",
+  "fingerprint": "9ba7eba3f1183584827c2eb31ba27e7f27513125c4e1c61e7b17d8ad718899ad",
+  "call_id": "16e63bd7eb494a57ac01ca5435ac7ce7",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6477bb3ffbdb72ae5f234b21e9dec112967e9c8212207762ded46a287dbe55db",
+  "image_sha256": [],
+  "usage": {
+    "input": 52664,
+    "output": 21814,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20897,
+    "totalTokens": 74478
+  },
+  "outcome": "completed",
+  "output_sha256": "1040ea55680ddaba0dc96c1d1d4d8a2c44466e700c74c560bbb38b84328c4b4b",
+  "completed_at": "2026-12-12T18:19:10.123096+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P0",
+        "message": "Cover lead says '六个函数的定义域都由 sin 或 cos 的零点决定' / 'the domains depend on zeros of sin or cos' for all six functions. This is false: sin x and cos x have domain ℝ; only tan/sec require cos x≠0 and cot/csc require sin x≠0. It also contradicts page 4's correct statement that sin and cos are defined for all real numbers. Replace with a statement that distinguishes sin/cos from the four quotient/reciprocal functions."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "Page 7 takeaway '先算 sin 或 cos，再取倒数' / 'Find sin or cos first, then take the reciprocal' is not valid for cot. cot x = cos x/sin x or 1/tan x; it is not the reciprocal of sin x or cos x. The page's own cot example uses tan(π/4). Revise to: sec/csc take the reciprocal of cos/sin; cot uses cos/sin or the reciprocal of tan."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English title/lead on page 7 loses the Chinese method cue. Chinese: '例题：先算 cos 与 tan' and '把倒数关系代回已知精确值'; English: 'Example: sec and cot' and 'Use known exact values.' Add the 'compute cos and tan first / use the reciprocal relations' cue in English so the pedagogical emphasis matches."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level notation: the packet source is Cambridge 9709 A-Level P3, where the reciprocal function is normally written cosec x. The deck uses csc x throughout without an alias. Use cosec x (or explicitly state csc x ≡ cosec x) to match the intended syllabus notation; this affects pages 3, 8, 9 and the English/Chinese wording."
+      }
+    ],
+    "evidence": [
+      "Pages 2-5: definitions and domains checked: tan=sin/cos, sec=1/cos with cos≠0; cot=cos/sin, csc=1/sin with sin≠0; cos x=0 iff x=π/2+kπ; sin x=0 iff x=kπ. All correct.",
+      "Page 1 vs page 4: page 1 falsely says all six domains depend on sin/cos zeros; page 4 correctly says sin and cos are defined for all real numbers. This is an internal contradiction.",
+      "Page 6: sin/cos/sec/csc period 2π; tan/cot period π; discontinuities at denominator zeros. Correct.",
+      "Page 7: sec(π/3)=1/(1/2)=2; cot(π/4)=cos(π/4)/sin(π/4)=1. Numeric results correct; the takeaway's general reciprocal rule is wrong for cot.",
+      "Pages 8-9: tan(π/2) undefined since cos(π/2)=0; csc(π/6)=1/(1/2)=2. Practice/answer pair is correct, answer not leaked on page 8.",
+      "Translation check: MathML formulas and all numeric claims match across zh-CN/en; pages 2-6 and 8-9 are semantically equivalent; page 7 English title/lead omits the Chinese method cue; page 1 has the same false all-six claim in both languages.",
+      "Source check: packet identifies Cambridge 9709 2026-2027 §3.3 as editorial_syllabus_extension; deck does not claim official verification, but csc/cosec notation should be aligned or aliased."
+    ]
+  }
+}
