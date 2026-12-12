@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S2-C17-003",
+  "fingerprint": "6d855c96aba1f4cd46cc06fd79e6a50279899dbc1778278ffd37b12a24860691",
+  "call_id": "ac1afa0c832f450b81290119c797db51",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "ba923d4b7f98443e999fe014a11dab3f785c1fcfa4c0f645983abbaf448a9636",
+  "image_sha256": [],
+  "usage": {
+    "input": 51172,
+    "output": 17443,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16718,
+    "totalTokens": 68615
+  },
+  "outcome": "completed",
+  "output_sha256": "8f83615bbe77aff273ece7a3330463b3f2772238ddf622425ecb547ca4314a2e",
+  "completed_at": "2026-12-12T15:43:14.477659+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck goal says learners will use frequency to estimate probability, but the only practice (page 5) asks for f_400 and Var(f_400) with known p=0.5; no task asks for an estimate of p from the observed frequency or explains 0.55 as an estimate rather than the exact probability. Add an estimation prompt/answer or narrow the goal."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover block says 'Under the law' instead of 'Under the law of large numbers'; Chinese explicitly says 大数定律. Use the full name so the mathematical object is identified."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English lead 'In n trials, m is the count' is not equivalent to the Chinese lead: it does not state that m is the number of event occurrences or that frequency is m/n. Change to 'In n trials, if the event occurs m times, the frequency is m/n.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English card wording 'What the law says' and eyebrow 'Stable law' omit or nonstandardly render the named 'law of large numbers' that is explicit in Chinese ('大数定律'). Use 'What the law of large numbers says' and 'Law of large numbers' (or 'Stability')."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The example asks for 'this frequency and standard deviation' / 'frequency and SD' without specifying SD(f_100), expanding SD, or restating the independent Bernoulli model required by Var(f_n)=p(1-p)/n. State '100 independent Bernoulli trials with p=0.5; find f_100 and the standard deviation of f_100'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The block titled '纠错'/'Correction' is marked role='wrong', but its text gives the correct variance and a warning against a mistake. This may render or announce the correct correction as a wrong statement. Set role to neutral/correct, or split the wrong method and correct fix into separate blocks."
+      }
+    ],
+    "evidence": [
+      "Page 2: with n>0 and 0≤m≤n, f_n=m/n lies in [0,1]; definition is correct.",
+      "Page 3: for IID Bernoulli trials with success probability p, P(|f_n−p|≥ε)→0 as n→∞ for every ε>0; the stated weak law is correct.",
+      "Page 4: f_100=52/100=0.52; Var(f_100)=0.5(1−0.5)/100=0.0025; SD=0.05; all correct.",
+      "Page 5: f_400=220/400=0.55; Var(f_400)=0.5(1−0.5)/400=0.000625; all correct.",
+      "Page 6: answer matches the practice and does not leak the answer on page 5; no numerical answer error.",
+      "Cross-language: both formulas and numerical answers are identical; the identified issues are prose, assumption, goal-alignment and semantic-role precision, not calculation errors."
+    ]
+  }
+}
