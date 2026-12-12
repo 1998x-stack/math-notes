@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-061",
+  "fingerprint": "7b567e47c19ee6fa067d5903dde04eaf0ee6c76acddc0df0bb1eeb9d37c86117",
+  "call_id": "ceba69008e0f43638fc4492ae1d12df4",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "63c5a671895c2093a4d71c86c826e96fdb74bba4af152fea08ed1ccd9ce63fcf",
+  "image_sha256": [],
+  "usage": {
+    "input": 50325,
+    "output": 13119,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12521,
+    "totalTokens": 63444
+  },
+  "outcome": "completed",
+  "output_sha256": "87e23571cf817df7c04e16e7200378cd95feb55ccbcd8f45dacf2e5440b784f6",
+  "completed_at": "2026-12-12T23:03:09.065756+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover title \"Same perimeter?\" omits the area question in the Chinese \"周长相同，面积相同吗\" (\"Same perimeter, same area?\"). It asks a question the block immediately answers and weakens the lesson hook. Change it to \"Same perimeter, same area?\" or equivalent.",
+        "message_zh": "英文封面标题 \"Same perimeter?\" 漏掉了中文 \"周长相同，面积相同吗\" 中的面积问题，且该问题在下方文本中立刻被回答。改为 \"Same perimeter, same area?\" 等。"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The English lead \"Perimeter measures the boundary\" is imprecise: perimeter is the length or distance around the boundary, not the boundary itself. Replace with \"Perimeter is the distance around the boundary; area is the amount of surface covered\" to match the Chinese \"周长看边界长度\".",
+        "message_zh": "英文 \"Perimeter measures the boundary\" 不精确：周长是边界长度/绕边一周的距离，不是边界本身。改为与中文 \"边界长度\" 对应的表述。"
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Both decks state perimeters and areas as bare numbers throughout (12, 5, 8, 14, 6, etc.) without units or square units. For a primary measurement deck, explicitly define a common unit or write \"units\" and \"square units\" consistently in formulas and answers.",
+        "message_zh": "两套卡片在所有周长和面积结果中只写数字，未注明长度单位或面积单位。小学测量内容应明确统一单位，或在公式和答案中写 \"单位\" 与 \"平方单位\"。"
+      }
+    ],
+    "evidence": [
+      "Page 2: 2(1+5)=12 and 2(2+4)=12, so the equal-perimeter claim is correct.",
+      "Page 3: 1×5=5 and 2×4=8, so the equal-perimeter/different-area counterexample is valid.",
+      "Pages 4-5: 2(1+6)=14, 2(2+3)=10, 1×6=6, 2×3=6; the answer page correctly states perimeters are unequal and areas are equal.",
+      "Page 6: both general claims are true: equal perimeter does not force equal area, and equal area does not force equal perimeter.",
+      "Bilingual review found a cover-title meaning loss on page 1 and an imprecise English perimeter definition on page 6; the primary explicit-units requirement is also unmet across the numeric statements."
+    ]
+  }
+}
