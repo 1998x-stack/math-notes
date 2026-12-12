@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P2-C05-01",
+  "fingerprint": "b9b3c112fe852097da38ee1f1f5b1a606a25b165f478acdc3e26a7da83f950e8",
+  "call_id": "1e59a2d957a24aa99c686d3d5fa91b83",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "ea8f65878edde628c9809f8b27fe9d99b52a0e1a083dcd02829a4f5002fec7aa",
+  "image_sha256": [],
+  "usage": {
+    "input": 53161,
+    "output": 26111,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 25537,
+    "totalTokens": 79272
+  },
+  "outcome": "completed",
+  "output_sha256": "5615b1825af164773ea7465c9bdcf94abcbe29bb04e021cd379abbf37737d8dd",
+  "completed_at": "2026-12-12T17:57:03.032200+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The practice prompt asks students to state 'a≠0', but the given integrand has no parameter a; the answer on page 8 only lists inner coefficients 3 and 2 and the domain. Reword the prompt to 'state that the inner coefficients are nonzero' and have the answer explicitly state 3≠0 and 2≠0, or remove the a≠0 requirement."
+      },
+      {
+        "page": 9,
+        "severity": "P1",
+        "message": "The summary formula ∫f(u)dx=F(u)/a+C uses u without defining u=ax+b on that card. Add 'u=ax+b' or rewrite as ∫f(ax+b)dx=F(ax+b)/a+C so the recap is self-contained."
+      }
+    ],
+    "evidence": [
+      "Both languages have the same 9-page sequence and the same q1/answer_to q1 practice-feedback pairing; the symbolic formulas and final answers are structurally identical.",
+      "p2: d/dx(e^(ax+b)/a)=e^(ax+b), with a≠0; the condition is present in both languages.",
+      "p3: d/dx(ln|ax+b|/a)=1/(ax+b) on intervals with ax+b≠0; the condition is present.",
+      "p4: d/dx(-cos(ax+b)/a)=sin(ax+b) and d/dx(sin(ax+b)/a)=cos(ax+b); a≠0 and u=ax+b are stated.",
+      "p5: d/dx(tan(ax+b)/a)=sec²(ax+b) where cos(ax+b)≠0; the condition is present.",
+      "p6: d/dx(1/2 e^(2x+1))=e^(2x+1); d/dx(1/3 sin(3x))=cos(3x).",
+      "p7-p8: ∫(e^(3x−2)−sin(2x+1))dx = 1/3 e^(3x−2)+1/2 cos(2x+1)+C; differentiating returns the integrand; the domain is all real; both languages match.",
+      "p9: the general rule is consistent only with u=ax+b; F′=f and the reciprocal/sec² domain restrictions are stated, but the u definition is omitted on the summary card.",
+      "No figures are used, so no figure-label or geometry check applies. The topic source is an editorial syllabus extension; the deck does not claim official exam-board provenance."
+    ]
+  }
+}
