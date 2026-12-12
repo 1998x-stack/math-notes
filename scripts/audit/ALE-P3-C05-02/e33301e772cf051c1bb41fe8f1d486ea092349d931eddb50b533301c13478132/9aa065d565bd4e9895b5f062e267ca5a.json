@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P3-C05-02",
+  "fingerprint": "e33301e772cf051c1bb41fe8f1d486ea092349d931eddb50b533301c13478132",
+  "call_id": "9aa065d565bd4e9895b5f062e267ca5a",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "393ce81a642d119764b4643aea81f9573d34b90a892a1820c4fc76dc494c10c3",
+  "image_sha256": [],
+  "usage": {
+    "input": 51268,
+    "output": 16431,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15902,
+    "totalTokens": 67699
+  },
+  "outcome": "completed",
+  "output_sha256": "3b0f6a4807eb60cdf9b17d489c5c35152a07fa3bb7a51174680be4bfdac4142d",
+  "completed_at": "2026-12-12T18:28:13.639502+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both languages say the formula follows by merely rearranging (uv)′=u′v+uv′, but the displayed integral formula requires integrating both sides after rearrangement. Add the integration step (or show uv′=(uv)′−u′v and then integrate) so the derivation is mathematically complete."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The zh-CN takeaway says “代回后求导”, which suggests substituting back before differentiating, while the en version correctly says “Differentiate the result”. There is no substitution-back step here. Change the Chinese to “对结果求导，应得 x e^x。” to match the mathematics and the English deck."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The answer setup lists u=x, dv=cos x dx, v=sin x but omits du=dx, even though page 4 asks learners to write u, dv, du, v. Add du=dx and show x sin x−∫sin x dx=x sin x+cos x+C so the feedback models the complete method."
+      }
+    ],
+    "evidence": [
+      "Page 3: d/dx[(x−1)e^x+C]=e^x+(x−1)e^x=x e^x, so the displayed example answer is mathematically correct.",
+      "Page 5: d/dx[x sin x+cos x+C]=sin x+x cos x−sin x=x cos x, so the displayed practice answer is mathematically correct; the defect is the incomplete setup.",
+      "Page 6: choosing u=e^x, dv=x dx gives v=x^2/2 and du=e^x dx, so the new integral is (1/2)∫x^2 e^x dx; the “harder choice” comparison is mathematically valid.",
+      "Page 2: (uv)′=u′v+uv′ must be rearranged to uv′=(uv)′−u′v and then integrated to obtain ∫u dv=uv−∫v du; both decks omit that integration step.",
+      "Pages 1–7 checked in zh-CN and en: definitions, source scope (A-Level P3 integration by parts), and domain assumptions are otherwise consistent; the integrands x e^x and x cos x are smooth on R, so no endpoint or domain restrictions are needed."
+    ]
+  }
+}
