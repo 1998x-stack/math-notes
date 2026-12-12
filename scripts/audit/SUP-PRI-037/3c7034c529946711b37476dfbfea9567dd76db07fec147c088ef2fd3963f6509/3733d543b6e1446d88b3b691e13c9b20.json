@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-037",
+  "fingerprint": "3c7034c529946711b37476dfbfea9567dd76db07fec147c088ef2fd3963f6509",
+  "call_id": "3733d543b6e1446d88b3b691e13c9b20",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "473cf8e870993a4d4858bc56de89a9dfe9c286d2f7b9f57ed9a47f815d89a263",
+  "image_sha256": [],
+  "usage": {
+    "input": 50671,
+    "output": 24887,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 24139,
+    "totalTokens": 75558
+  },
+  "outcome": "completed",
+  "output_sha256": "5e69ed3e4921820357f8464f3378d9695f8d321a233a4b230b9a89c34c7c8ee9",
+  "completed_at": "2026-12-12T22:26:51.339479+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "The central claim m_left = m_right is stated without the ideal equal-arm balance assumption. A general lever or balance with unequal arms can balance when L_left·m_left = L_right·m_right, so equal total mass is not necessary. State the standard equal-arm ideal balance model on the card (and uniform gravity if using weight), or replace the claim with the correct torque condition."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Chinese uses 同重 on page 2 and 等重 on page 3, while English says equal mass and the formula uses m for mass. These are not sentence-by-sentence equivalent unless uniform gravity is stated. Use 同质量/等质量 in Chinese or equal weight in English consistently."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The topic source explicitly aims at understanding through diagrams (通过图示理解), and primary design requires concrete or pictorial support, but there is no balance-scale figure anywhere. Page 2 even labels 看图口诀 with no picture, while English renders it as Rule. Add exact before/after balance diagrams with labelled masses (or a validated figure_scene) on the concept, example, and practice cards, and keep the equations alongside."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English page 4 changes the pedagogical point: Chinese says 左边总质量不变，所以继续平衡 and takeaway 等质量替换，左边总质量不变, while English says Same mass, so balance stays and Same mass keeps the balance. The English omits the same-side total unchanged condition that is the reason for balance. Use same-left-total wording so both languages teach the same mechanism."
+      }
+    ],
+    "evidence": [
+      "Page 1: cover goal and lead are consistent with the topic; no arithmetic claim to verify, but no balance figure is present.",
+      "Page 2: m_left=m_right is correct only under an ideal equal-arm balance; the deck omits that condition. Chinese 同重 and English equal mass also differ in physical quantity unless uniform gravity is stated.",
+      "Page 3: a=b and b=c implies a=c is valid equality transitivity; replacing one side's object by an equal quantity preserves that side's total under the intended model. Chinese 等重 vs English equal-mass is the same terminology issue.",
+      "Page 4: left 4 g + 2 g = 6 g; right 4 g + 2 g = 6 g; swapping the left 2 g block for a 2 g ball leaves left total 6 g, so the balance is preserved. English takeaway Same mass keeps the balance omits the Chinese mechanism 左边总质量不变.",
+      "Pages 5–6: left 5 g + 3 g = 8 g; right 8 g; swapping the left 3 g triangle for a 3 g star leaves left total 8 g; answer still balanced is correct. Page 5 does not reveal 8, and page 6 supplies the reason."
+    ]
+  }
+}
