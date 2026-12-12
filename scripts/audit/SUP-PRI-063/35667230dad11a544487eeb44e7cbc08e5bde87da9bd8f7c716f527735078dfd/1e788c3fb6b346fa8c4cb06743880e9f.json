@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-063",
+  "fingerprint": "35667230dad11a544487eeb44e7cbc08e5bde87da9bd8f7c716f527735078dfd",
+  "call_id": "1e788c3fb6b346fa8c4cb06743880e9f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "c34847d90368fc1438cb14fa14603bea297afa6a52105074942d1f59edf97291",
+  "image_sha256": [],
+  "usage": {
+    "input": 50405,
+    "output": 14268,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13764,
+    "totalTokens": 64673
+  },
+  "outcome": "completed",
+  "output_sha256": "75b9e3bc4016f6c5a942dff6b837f1330a92ad2c54db7802dfaf76c32cfcb94d",
+  "completed_at": "2026-12-12T23:02:58.861405+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The square example (page 4) and hexagon practice/answer (pages 5-6) assert 'no overlap/no gaps' and edge-to-edge tiling without any diagram. For a primary tessellation lesson, learners cannot visually verify the arrangement, and the hexagon answer is asserted rather than shown. Add exact diagrams: four squares around a shared vertex on the example, a masked/question vertex for the practice, and three regular hexagons around a shared vertex on the answer page."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English page 5 says 'Each angle is 120°' and 'Each regular hexagon angle is 120°', while zh-CN specifies 内角 (interior angle). Write 'Each interior angle of a regular hexagon is 120°' to avoid confusion with the exterior angle (60°)."
+      }
+    ],
+    "evidence": [
+      "Page 4: independently checked 4×90°=360°; four squares with shared edges form the standard square grid, so the example's arithmetic and tiling conclusion are correct.",
+      "Pages 5-6: independently checked 360°/120°=3; a regular hexagon's interior angle is 120°, and three such angles meet at each vertex of the edge-to-edge honeycomb. The practice answer 3 and 'it tiles' are mathematically correct.",
+      "Page 3: the statement that interior angles around a shared vertex of a full-plane tiling sum to 360° is correct; pages 2 and 6 also correctly require no overlap/no gaps and edge-to-edge meeting.",
+      "Translation comparison: titles, leads, block texts, formulas and answer linkage match semantically; the only translation precision defect is the missing 'interior' qualifier on page 5 English.",
+      "Source scope: the deck uses only primary-level square and regular-hexagon examples; it does not claim a specific grade or exhaustive classification of all tessellating polygons."
+    ]
+  }
+}
