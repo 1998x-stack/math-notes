@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S1-C15-007",
+  "fingerprint": "eaa0ae3a1af61184bdd9ebf6c0d23842e4821fc25fd2e09d60c7ead845d9e178",
+  "call_id": "a69ffe072f3248cd9983b14d4149074d",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "156b48c48c9487216475a1c27060ec2c99c82d7244bae56b08d897e715f96c02",
+  "image_sha256": [],
+  "usage": {
+    "input": 53236,
+    "output": 21726,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20819,
+    "totalTokens": 74962
+  },
+  "outcome": "completed",
+  "output_sha256": "4a3ed2545dceee66d632484a41783f0f7a45f5fbaa03ed8e7ef15e06e4079ce5",
+  "completed_at": "2026-12-12T15:23:38.868791+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "Chinese lead says '把轴截面画成直角梯形'. The full axial section of a right circular frustum is an isosceles trapezoid; only the half-section cut along the axis is a right trapezoid. The right triangle has legs h and r₂−r₁ and hypotenuse l. This is not equivalent to the English lead. Replace with: '轴截面是等腰梯形；沿轴取一半，得到直角梯形，其中母线 l、高 h 和半径差 r₂−r₁ 构成直角三角形。' Align English: 'The axial section is an isosceles trapezoid; half of it gives a right triangle with legs h and r₂−r₁ and hypotenuse l.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both decks use '圆台/frustum' and 'all 母线 equal/all slant heights equal' without stating '直圆台/right circular frustum'. The equal-generatrix property, l=√((r₂−r₁)²+h²), and S_L=π(r₁+r₂)l require a right circular frustum; they are false for a general oblique circular frustum. Add 'right circular frustum' to the title/definition and use 'all generators have equal length' in English."
+      },
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "The deck goal and cover promise total surface area S, and page 5 gives S=π(r₁²+r₂²+(r₁+r₂)l), but neither the worked example (page 7) nor the independent practice (page 8) asks for S; page 9 only gives l, V, S_L. Add S to the example/practice or remove total area from the goal. For the practice r₁=3, r₂=6, h=4, l=5, S=π(9+36+9·5)=90π (example: S=64π)."
+      },
+      {
+        "page": 9,
+        "severity": "P1",
+        "message": "English answer block titles 'Slant' and 'Lateral' are incomplete and not equivalent to '母线' and '侧面积'; use 'Slant height' and 'Lateral area'. The same terminology issue appears in 'all slant heights equal' (page 2), where 'all generators have equal length' is mathematically clearer."
+      }
+    ],
+    "evidence": [
+      "Pages 6–7: with r₁=2, r₂=5, h=4, l=√((5−2)²+4²)=5; V=⅓π·4(2²+5²+2·5)=52π; S_L=π(2+5)·5=35π. Arithmetic correct in both languages.",
+      "Pages 8–9: with r₁=3, r₂=6, h=4, l=√((6−3)²+4²)=5; V=⅓π·4(3²+6²+3·6)=84π; S_L=π(3+6)·5=45π. Independent practice answer is correct and is not leaked on page 8.",
+      "Page 3: the formula l=√((r₂−r₁)²+h²) is correct for the half axial section with legs h and r₂−r₁, but the Chinese lead incorrectly calls the full axial section a right trapezoid; the full section is an isosceles trapezoid.",
+      "Pages 2/3: the formulas and equal-generatrix statement are valid only for a right circular frustum; the deck never states '直圆台/right circular frustum'.",
+      "Page 8 vs goal: goal includes total surface area, but practice asks only l, V, S_L; example S=64π and practice S=90π are not computed. No arithmetic error found in the formulas that are assessed.",
+      "Translation check: cards 4–7 are mathematically equivalent; page 3 is not equivalent because of the right-trapezoid statement; page 9 English 'Slant'/'Lateral' are incomplete."
+    ]
+  }
+}
