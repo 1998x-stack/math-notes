@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S2-C05-05",
+  "fingerprint": "c7fe677183a1d381e8f15050db2fd81d1ecc244bf1190a6d96aec19409d52406",
+  "call_id": "342025498b214620bd8bf59df4ef6d9d",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6e65c2a5cfb43251cce85573493546c52257d66b568c863bc0c40a4ceaa82c5f",
+  "image_sha256": [],
+  "repair_round": 4,
+  "usage": {
+    "input": 55584,
+    "output": 10692,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 8303,
+    "totalTokens": 66276
+  },
+  "outcome": "completed",
+  "output_sha256": "23744a7d5346ab63451b70524012c346574a6ca9d61039f4c140a11a26fc5cfe",
+  "completed_at": "2026-12-12T19:59:56.985211+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "错误概率与检验解释",
+      "series": "A-Level S2 · 假设检验",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "给定固定拒绝域和指定参数，能计算 α、β，并解释未拒绝 H0 的含义。",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "两类错误",
+          "purpose": "hook",
+          "eyebrow": "A-Level S2 · 假设检验",
+          "lead": "固定拒绝域，算 α、β，解释未拒绝。",
+          "cue": "先看规则",
+          "takeaway": "拒绝域固定后，α 与 β 才可比较。"
+        },
+        {
+          "layout": "concept",
+          "title": "定义",
+          "purpose": "explain",
+          "formula": "<math><mi>α</mi><mo>=</mo><mi>P</mi><mo>(</mo><mi>R</mi><mo>|</mo><msub><mi>H</mi><mn>0</mn></msub><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "关键",
+              "text": "R 表示拒绝 H0，Rᶜ 表示未拒绝 H0；α 用 H0，β 用指定 H1。"
+            },
+            {
+              "title": "二类错误",
+              "math": "<math><mi>β</mi><mo>=</mo><mi>P</mi><mo>(</mo><msup><mi>R</mi><mi>c</mi></msup><mo>|</mo><msub><mi>H</mi><mn>1</mn></msub><mo>)</mo></math>"
+            }
+          ],
+          "cue": "条件",
+          "takeaway": "α 是实际显著性水平；β 依赖指定备择参数。α 变小通常使 β 变大。"
+        },
+        {
+          "layout": "concept",
+          "title": "例题：固定拒绝域",
+          "purpose": "example",
+          "lead": "X~B(10,p)，H0:p=0.2，H1:p=0.5；当 X≥4 时拒绝 H0。P_c(·) 为 p=c 时的概率。",
+          "formula": "<math><mi>α</mi><mo>=</mo><msub><mi>P</mi><mn>0.2</mn></msub><mo>(</mo><mi>X</mi><mo>≥</mo><mn>4</mn><mo>)</mo><mo>≈</mo><mn>0.1209</mn></math>",
+          "blocks": [
+            {
+              "title": "二类错误",
+              "math": "<math><mi>β</mi><mo>=</mo><msub><mi>P</mi><mn>0.5</mn></msub><mo>(</mo><mi>X</mi><mo>≤</mo><mn>3</mn><mo>)</mo><mo>≈</mo><mn>0.1719</mn></math>"
+            },
+            {
+              "title": "结论",
+              "text": "此处 α≈0.1209，β≈0.1719。"
+            }
+          ],
+          "cue": "先算 α",
+          "takeaway": "两类错误都用同一个拒绝域，只是代入的参数不同。"
+        },
+        {
+          "layout": "concept",
+          "title": "练习：求 α 与 β",
+          "purpose": "practice",
+          "lead": "X~B(8,p)，H0:p=0.25，H1:p=0.5；当 X≥5 时拒绝 H0。",
+          "formula": "<math><mi>X</mi><mo>≥</mo><mn>5</mn></math>",
+          "blocks": [
+            {
+              "title": "任务",
+              "text": "求 α 与 β，保留 4 位小数。"
+            }
+          ],
+          "question_id": "ale-s2-c05-05-q1",
+          "cue": "独立试做",
+          "takeaway": "先写条件概率，再算二项分布尾概率。"
+        },
+        {
+          "layout": "concept",
+          "title": "答案：α 与 β",
+          "purpose": "answer",
+          "answer_to": "ale-s2-c05-05-q1",
+          "formula": "<math><mi>α</mi><mo>≈</mo><mn>0.0273</mn><mo>,</mo><mi>β</mi><mo>≈</mo><mn>0.6367</mn></math>",
+          "blocks": [
+            {
+              "title": "一类错误",
+              "math": "<math><mi>α</mi><mo>=</mo><msub><mi>P</mi><mn>0.25</mn></msub><mo>(</mo><mi>X</mi><mo>≥</mo><mn>5</mn><mo>)</mo><mo>≈</mo><mn>0.0273</mn></math>"
+            },
+            {
+              "title": "二类错误",
+              "math": "<math><mi>β</mi><mo>=</mo><msub><mi>P</mi><mn>0.5</mn></msub><mo>(</mo><mi>X</mi><mo>≤</mo><mn>4</mn><mo>)</mo><mo>≈</mo><mn>0.6367</mn></math>"
+            }
+          ],
+          "cue": "核对",
+          "takeaway": "两问都用 X≥5；α、β 分别条件于 H0 与指定 H1 参数。"
+        },
+        {
+          "layout": "summary",
+          "title": "检验解释",
+          "purpose": "recap",
+          "blocks": [
+            {
+              "title": "未拒绝",
+              "text": "未拒绝 H0 只说明数据在此规则下没有足够强的矛盾。"
+            },
+            {
+              "title": "功效",
+              "text": "对指定备择参数，功效 = 1−β，仍用同一拒绝域。"
+            }
+          ],
+          "cue": "记住",
+          "takeaway": "固定规则、指定参数、分别计算；未拒绝 ≠ 证明 H0。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Error probabilities and conclusions",
+      "series": "A-Level S2 · Hypothesis tests",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "Given a fixed rejection region and specified parameters, compute α and β and interpret a non-rejection of H0.",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Two error types",
+          "purpose": "hook",
+          "eyebrow": "A-Level S2 · Hypothesis tests",
+          "lead": "Keep the rule fixed, compute α and β, explain a non-rejection.",
+          "cue": "Fixed rule",
+          "takeaway": "With the rule fixed, α and β can be compared."
+        },
+        {
+          "layout": "concept",
+          "title": "Definitions",
+          "purpose": "explain",
+          "formula": "<math><mi>α</mi><mo>=</mo><mi>P</mi><mo>(</mo><mi>R</mi><mo>|</mo><msub><mi>H</mi><mn>0</mn></msub><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "Key point",
+              "text": "R means reject H0, Rᶜ means not reject H0; α uses H0, β uses specified H1."
+            },
+            {
+              "title": "Type II error",
+              "math": "<math><mi>β</mi><mo>=</mo><mi>P</mi><mo>(</mo><msup><mi>R</mi><mi>c</mi></msup><mo>|</mo><msub><mi>H</mi><mn>1</mn></msub><mo>)</mo></math>"
+            }
+          ],
+          "cue": "Condition",
+          "takeaway": "α is the actual significance level; β depends on the specified alternative. A smaller α usually makes β larger."
+        },
+        {
+          "layout": "concept",
+          "title": "Example: fixed-rule errors",
+          "purpose": "example",
+          "lead": "X~B(10,p), H0:p=0.2, H1:p=0.5; when X≥4 reject H0. P_c(·) is probability at p=c.",
+          "formula": "<math><mi>α</mi><mo>=</mo><msub><mi>P</mi><mn>0.2</mn></msub><mo>(</mo><mi>X</mi><mo>≥</mo><mn>4</mn><mo>)</mo><mo>≈</mo><mn>0.1209</mn></math>",
+          "blocks": [
+            {
+              "title": "Type II error",
+              "math": "<math><mi>β</mi><mo>=</mo><msub><mi>P</mi><mn>0.5</mn></msub><mo>(</mo><mi>X</mi><mo>≤</mo><mn>3</mn><mo>)</mo><mo>≈</mo><mn>0.1719</mn></math>"
+            },
+            {
+              "title": "Conclusion",
+              "text": "Here α≈0.1209 and β≈0.1719."
+            }
+          ],
+          "cue": "Find α",
+          "takeaway": "Both errors use the same rejection region but different parameter values."
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: find α and β",
+          "purpose": "practice",
+          "lead": "X~B(8,p), H0:p=0.25, H1:p=0.5; when X≥5 reject H0.",
+          "formula": "<math><mi>X</mi><mo>≥</mo><mn>5</mn></math>",
+          "blocks": [
+            {
+              "title": "Task",
+              "text": "Find α and β, giving both to 4 d.p."
+            }
+          ],
+          "question_id": "ale-s2-c05-05-q1",
+          "cue": "Try it",
+          "takeaway": "Write each conditional probability, then evaluate the binomial tail."
+        },
+        {
+          "layout": "concept",
+          "title": "Answer: α and β",
+          "purpose": "answer",
+          "answer_to": "ale-s2-c05-05-q1",
+          "formula": "<math><mi>α</mi><mo>≈</mo><mn>0.0273</mn><mo>,</mo><mi>β</mi><mo>≈</mo><mn>0.6367</mn></math>",
+          "blocks": [
+            {
+              "title": "Type I",
+              "math": "<math><mi>α</mi><mo>=</mo><msub><mi>P</mi><mn>0.25</mn></msub><mo>(</mo><mi>X</mi><mo>≥</mo><mn>5</mn><mo>)</mo><mo>≈</mo><mn>0.0273</mn></math>"
+            },
+            {
+              "title": "Type II",
+              "math": "<math><mi>β</mi><mo>=</mo><msub><mi>P</mi><mn>0.5</mn></msub><mo>(</mo><mi>X</mi><mo>≤</mo><mn>4</mn><mo>)</mo><mo>≈</mo><mn>0.6367</mn></math>"
+            }
+          ],
+          "cue": "Check",
+          "takeaway": "Both use the rule X≥5; α and β are conditional on H0 and the specified H1 parameter."
+        },
+        {
+          "layout": "summary",
+          "title": "Interpretation",
+          "purpose": "recap",
+          "blocks": [
+            {
+              "title": "Non-rejection",
+              "text": "Not rejecting H0 means the data are not sufficiently inconsistent with the null under this rule."
+            },
+            {
+              "title": "Power",
+              "text": "For a specified alternative, power = 1−β using the same rejection region."
+            }
+          ],
+          "cue": "Remember",
+          "takeaway": "Fix the rule, specify parameters, compute separately; non-rejection ≠ proof of H0."
+        }
+      ]
+    }
+  }
+}
