@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P3-C09-05",
+  "fingerprint": "c602fc50470b65284a9f415352314e179af720c984a782fe89fea9df443cd7b7",
+  "call_id": "2a24c8e6a71a4e16984e6777a1497aeb",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "4f7be1d61ef9914e1dc6407d271bebeab48ff4fd9aacc9f3f317a7f553855fca",
+  "image_sha256": [],
+  "usage": {
+    "input": 51254,
+    "output": 21866,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21296,
+    "totalTokens": 73120
+  },
+  "outcome": "completed",
+  "output_sha256": "fe296470f0bf09aa785cc3e4e67d2df10933b59afd78eb06f068706b371c9725",
+  "completed_at": "2026-12-12T18:58:40.385553+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level scope gap: the topic description includes half-plane loci from modulus inequalities, but the deck only covers |z−z0|=r (circle), |z−z1|=|z−z2| (perpendicular bisector), and argument ray/region. Add a card for a modulus inequality such as |z−z1|<|z−z2| or >, stating which side of the perpendicular bisector is included and whether the boundary is included/excluded, with a matching practice/answer pair."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "No Argand diagram is supplied for the worked example or the sketch-based practice. Page 5 says 'Sketch' and page 6 says 'draw', but page 7 gives only y=2x−3. Add exact diagrams (circle centre 1+2i radius 3; perpendicular bisector y=2x−3; argument ray/region with open endpoints and z0 excluded) and keep the practice page answer-free."
+      }
+    ],
+    "evidence": [
+      "Page 2: |z−z0|=r with r>0 is correctly identified as the circle centred at z0 with radius r; both languages state the r>0 and centre/radius conditions.",
+      "Page 3: |z−z1|=|z−z2| with z1≠z2 is correctly the perpendicular bisector of the segment joining z1 and z2; the Chinese and English blocks are equivalent.",
+      "Page 4: arg(z−z0)=θ is correctly a ray from z0 excluding z0, and strict θ1<arg(z−z0)<θ2 gives the open angular region; both languages match on endpoint exclusion.",
+      "Page 5: |z−(1+2i)|=3 has centre 1+2i and radius 3; both languages state the same centre and radius.",
+      "Pages 6–7: For z=x+iy, (x−4)^2+y^2=x^2+(y−2)^2 simplifies to y=2x−3; midpoint (2,1) and perpendicular slope 2 confirm the perpendicular bisector. Page 7 is correctly paired with q1 and page 6 does not leak the answer.",
+      "Translation comparison: all shared formulas, conditions, practice IDs, and page order match; no mathematical condition is present in one language and absent in the other. The flagged issues are scope/pedagogical completeness, not a calculation error."
+    ]
+  }
+}
