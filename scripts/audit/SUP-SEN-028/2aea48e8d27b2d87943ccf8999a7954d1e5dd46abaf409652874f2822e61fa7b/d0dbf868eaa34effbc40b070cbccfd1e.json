@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-028",
+  "fingerprint": "2aea48e8d27b2d87943ccf8999a7954d1e5dd46abaf409652874f2822e61fa7b",
+  "call_id": "d0dbf868eaa34effbc40b070cbccfd1e",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "7436a811e2388109428d1895acf84014f72277467df3e750749326bd2b2c5767",
+  "image_sha256": [],
+  "repair_round": 1,
+  "usage": {
+    "input": 56879,
+    "output": 10557,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 7777,
+    "totalTokens": 67436
+  },
+  "outcome": "completed",
+  "output_sha256": "33141f6ab30475176247f249d9fde28676a6fdbd9c6ade15f8c3afc0203422ce",
+  "completed_at": "2026-12-12T20:45:10.616393+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "正态分布与标准化",
+      "series": "高中 · 概率统计 · 学生笔记",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "把正态区间概率化为标准正态 Z 的概率，并说明 μ、σ 的作用。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "正态分布与标准化",
+          "eyebrow": "高中 · 概率 · 学生笔记",
+          "lead": "用一条曲线看懂 μ、σ 和标准化。",
+          "purpose": "hook",
+          "cue": "先抓参数",
+          "takeaway": "μ 定位置，σ 定宽窄；标准化后统一查表。"
+        },
+        {
+          "layout": "visual",
+          "title": "认识 μ 和 σ",
+          "lead": "X~N(μ,σ²) 时，μ 是中心，σ>0 是尺度。",
+          "figure": "normal-symmetric",
+          "caption": "示意：曲线关于 μ 对称，μ±σ 标出尺度。",
+          "purpose": "explain",
+          "cue": "先认参数",
+          "takeaway": "μ 定位置，σ 定宽窄；σ 越大曲线越宽、峰值越低。"
+        },
+        {
+          "layout": "derivation",
+          "title": "标准化：X 变成 Z",
+          "lead": "若 X~N(μ,σ²)，令 Z=(X−μ)/σ，则 Z~N(0,1)；原区间端点同减 μ、同除 σ。",
+          "formula": "<math display=\"block\"><mi>Z</mi><mo>=</mo><mfrac><mrow><mi>X</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac><mo>~</mo><mi>N</mi><mo>(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "区间同步",
+              "math": "<math display=\"block\"><mfrac><mrow><mi>a</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac><mo>≤</mo><mi>Z</mi><mo>≤</mo><mfrac><mrow><mi>b</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac></math>"
+            },
+            {
+              "title": "方向",
+              "text": "σ>0，所以同减 μ、同除 σ 不改变不等号方向。"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "同减同除",
+          "takeaway": "标准化只做平移和缩放，不改变区间对应的概率。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例题：X~N(10,2²)",
+          "lead": "已知 X~N(10,2²)，求 P(X≤13)。",
+          "blocks": [
+            {
+              "title": "标准化",
+              "math": "<math display=\"block\"><mi>z</mi><mo>=</mo><mfrac><mrow><mn>13</mn><mo>−</mo><mn>10</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>1.5</mn></math>"
+            },
+            {
+              "title": "等价概率",
+              "math": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>≤</mo><mn>13</mn><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>Z</mi><mo>≤</mo><mn>1.5</mn><mo>)</mo></math>"
+            },
+            {
+              "title": "结论",
+              "text": "查标准正态表可得约 0.9332；未给表时保留 P(Z≤1.5)。"
+            }
+          ],
+          "purpose": "example",
+          "cue": "先减再除",
+          "takeaway": "z=1.5 表示比均值高 1.5 个标准差。"
+        },
+        {
+          "layout": "concept",
+          "title": "练习：标准正态化",
+          "lead": "X~N(50,5²)。求 X=42 对应的 z 值，并写成 P(X≤42)=P(Z≤?)。",
+          "blocks": [
+            {
+              "title": "要求",
+              "text": "只做标准化，不查表；负号要保留。"
+            }
+          ],
+          "purpose": "practice",
+          "cue": "独立试做",
+          "takeaway": "先算 X−μ，再除以 σ；注意不等号方向。",
+          "question_id": "q1"
+        },
+        {
+          "layout": "concept",
+          "title": "答案：z=−1.6",
+          "lead": "由 X~N(50,5²)，令 Z=(X−50)/5。",
+          "blocks": [
+            {
+              "title": "代入",
+              "math": "<math display=\"block\"><mi>z</mi><mo>=</mo><mfrac><mrow><mn>42</mn><mo>−</mo><mn>50</mn></mrow><mn>5</mn></mfrac><mo>=</mo><mo>−</mo><mn>1.6</mn></math>"
+            },
+            {
+              "title": "改写",
+              "math": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>≤</mo><mn>42</mn><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>Z</mi><mo>≤</mo><mo>−</mo><mn>1.6</mn><mo>)</mo></math>"
+            },
+            {
+              "title": "解释",
+              "text": "负号说明 42 在均值左侧 1.6 个标准差处。"
+            }
+          ],
+          "purpose": "answer",
+          "cue": "对照检查",
+          "takeaway": "z 为负表示低于均值；概率仍用标准正态表示。",
+          "answer_to": "q1"
+        },
+        {
+          "layout": "summary",
+          "title": "记住这条链",
+          "lead": "正态概率比较，先标准化到 Z~N(0,1)。",
+          "blocks": [
+            {
+              "title": "参数",
+              "text": "μ 定位置，σ 定宽窄；σ>0。"
+            },
+            {
+              "title": "变换",
+              "math": "<math display=\"block\"><mi>Z</mi><mo>=</mo><mfrac><mrow><mi>X</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac></math>"
+            },
+            {
+              "title": "概率",
+              "text": "把 x 同减 μ、再同除 σ，得到标准正态概率。"
+            }
+          ],
+          "purpose": "recap",
+          "cue": "下次先问",
+          "takeaway": "先找 μ、σ，再算 z，最后回到标准正态概率。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Normal Distribution",
+      "series": "High school · Probability · Student notes",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Convert normal interval probabilities to standard normal Z probabilities and explain the roles of μ and σ.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Normal Distribution",
+          "eyebrow": "High school · Probability · Student notes",
+          "lead": "Use one curve to understand μ, σ and standardization.",
+          "purpose": "hook",
+          "cue": "Check parameters",
+          "takeaway": "μ sets location, σ sets spread; standardize before using a table."
+        },
+        {
+          "layout": "visual",
+          "title": "Meet μ and σ",
+          "lead": "When X~N(μ,σ²), μ is the center and σ>0 is the scale.",
+          "figure": "normal-symmetric",
+          "caption": "Schematic: curve is symmetric about μ; μ±σ marks the scale.",
+          "purpose": "explain",
+          "cue": "Read parameters",
+          "takeaway": "μ sets location, σ sets spread; larger σ gives a wider, lower curve."
+        },
+        {
+          "layout": "derivation",
+          "title": "Standardize: X to Z",
+          "lead": "If X~N(μ,σ²), let Z=(X−μ)/σ, then Z~N(0,1); subtract μ from both endpoints and divide by σ.",
+          "formula": "<math display=\"block\"><mi>Z</mi><mo>=</mo><mfrac><mrow><mi>X</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac><mo>~</mo><mi>N</mi><mo>(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "Map the interval",
+              "math": "<math display=\"block\"><mfrac><mrow><mi>a</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac><mo>≤</mo><mi>Z</mi><mo>≤</mo><mfrac><mrow><mi>b</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac></math>"
+            },
+            {
+              "title": "Direction",
+              "text": "Since σ>0, subtracting μ and dividing by σ keeps the inequality direction."
+            }
+          ],
+          "purpose": "explain",
+          "cue": "Shift and scale",
+          "takeaway": "Standardization only shifts and scales; interval probabilities stay the same."
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: X~N(10,2²)",
+          "lead": "Given X~N(10,2²), find P(X≤13).",
+          "blocks": [
+            {
+              "title": "Standardize",
+              "math": "<math display=\"block\"><mi>z</mi><mo>=</mo><mfrac><mrow><mn>13</mn><mo>−</mo><mn>10</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>1.5</mn></math>"
+            },
+            {
+              "title": "Equivalent probability",
+              "math": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>≤</mo><mn>13</mn><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>Z</mi><mo>≤</mo><mn>1.5</mn><mo>)</mo></math>"
+            },
+            {
+              "title": "Conclusion",
+              "text": "A standard normal table gives about 0.9332; without a table, keep P(Z≤1.5)."
+            }
+          ],
+          "purpose": "example",
+          "cue": "Subtract, divide",
+          "takeaway": "z=1.5 means 1.5 standard deviations above the mean."
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: standardize",
+          "lead": "X~N(50,5²). Find the z-value for X=42 and write P(X≤42)=P(Z≤?).",
+          "blocks": [
+            {
+              "title": "Requirement",
+              "text": "Standardize only; do not use a table; keep the negative sign."
+            }
+          ],
+          "purpose": "practice",
+          "cue": "Try it",
+          "takeaway": "First compute X−μ, then divide by σ; watch the inequality direction.",
+          "question_id": "q1"
+        },
+        {
+          "layout": "concept",
+          "title": "Answer: z=−1.6",
+          "lead": "From X~N(50,5²), let Z=(X−50)/5.",
+          "blocks": [
+            {
+              "title": "Substitute",
+              "math": "<math display=\"block\"><mi>z</mi><mo>=</mo><mfrac><mrow><mn>42</mn><mo>−</mo><mn>50</mn></mrow><mn>5</mn></mfrac><mo>=</mo><mo>−</mo><mn>1.6</mn></math>"
+            },
+            {
+              "title": "Rewrite",
+              "math": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>≤</mo><mn>42</mn><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>Z</mi><mo>≤</mo><mo>−</mo><mn>1.6</mn><mo>)</mo></math>"
+            },
+            {
+              "title": "Interpret",
+              "text": "The negative sign means 42 is 1.6 standard deviations left of the mean."
+            }
+          ],
+          "purpose": "answer",
+          "cue": "Check",
+          "takeaway": "A negative z means below the mean; the probability is still read from the standard normal.",
+          "answer_to": "q1"
+        },
+        {
+          "layout": "summary",
+          "title": "Remember the chain",
+          "lead": "To compare normal probabilities, first standardize to Z~N(0,1).",
+          "blocks": [
+            {
+              "title": "Parameters",
+              "text": "μ sets location, σ sets spread; σ>0."
+            },
+            {
+              "title": "Transform",
+              "math": "<math display=\"block\"><mi>Z</mi><mo>=</mo><mfrac><mrow><mi>X</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac></math>"
+            },
+            {
+              "title": "Probability",
+              "text": "Subtract μ from x, then divide by σ, to get the standard normal probability."
+            }
+          ],
+          "purpose": "recap",
+          "cue": "Next time",
+          "takeaway": "Find μ and σ, compute z, then return to the standard normal probability."
+        }
+      ]
+    }
+  }
+}
