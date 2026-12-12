@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-078",
+  "fingerprint": "ae83ed18a543f2592073e27c307d4d4f9bba7f0b0eb80b30eab27abcd5fa8751",
+  "call_id": "e15f86574e864436967990c814afe227",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f64f8c400ffd755749d9a38ce2b83316b72b3ded796e463972e250bb9923c676",
+  "image_sha256": [],
+  "usage": {
+    "input": 50438,
+    "output": 11089,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10559,
+    "totalTokens": 61527
+  },
+  "outcome": "completed",
+  "output_sha256": "cc48db82e9556619b3fbff7b15d089af69040ee00d74239e51c0df48089edb37",
+  "completed_at": "2026-12-12T23:35:04.987181+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English prose is not mathematically precise: page 2 says 'multiply each segment by its own rate' rather than multiplying the quantity in each segment; pages 3, 5, and 6 say 'at 2 yuan'/'at 3 yuan' without 'per unit', which can read as a flat charge and conflicts with the displayed 10×2 and 8×3 formulas. Use '2 yuan per unit' and '3 yuan per unit' and 'multiply the number of units in each segment by that rate'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The independent practice repeats the same above-threshold structure as the example (18 units versus 14 units), so it does not test the stated goal's threshold change. Replace or add a boundary case such as 10 or 8 units with a paired answer, or revise the practice to cross the threshold."
+      }
+    ],
+    "evidence": [
+      "zh-CN and en page 3: 5 + 10×2 + 4×3 = 5+20+12 = 37; correct for 14 units under the stated rule.",
+      "zh-CN and en page 6: 5 + 10×2 + 8×3 = 5+20+24 = 49; correct for 18 units, with 18−10=8 extra units.",
+      "zh-CN and en page 4: 5 + 14×3 = 47 is arithmetically correct but correctly labeled wrong because only units beyond 10 may use 3 yuan; the correct segmented value is 37.",
+      "Threshold check: at 10 units the correct cost is 5+10×2=25; at 11 units it is 25+3=28. The deck explains the rate change but includes no below/at-threshold worked or practice case.",
+      "No figures or geometric diagrams are used, so there are no figure-geometry, scale, or label issues to check.",
+      "The deck is labeled as a primary editorial supplement with grade null and does not claim official grade-level or exam provenance; no fabricated source claim was found.",
+      "The Chinese and English page order, worked formulas, practice ID, and answer pairing align; the practice page does not expose the 49-yuan answer before page 6."
+    ]
+  }
+}
