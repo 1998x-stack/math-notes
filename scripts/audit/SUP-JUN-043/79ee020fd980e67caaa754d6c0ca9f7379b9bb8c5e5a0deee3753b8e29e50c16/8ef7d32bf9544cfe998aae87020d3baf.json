@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-043",
+  "fingerprint": "79ee020fd980e67caaa754d6c0ca9f7379b9bb8c5e5a0deee3753b8e29e50c16",
+  "call_id": "8ef7d32bf9544cfe998aae87020d3baf",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "1b26030cb42d64ad5918ba0f8f59ff24b720411e06dfd2ca01b64208c8092af2",
+  "image_sha256": [],
+  "usage": {
+    "input": 51262,
+    "output": 17256,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16494,
+    "totalTokens": 68518
+  },
+  "outcome": "completed",
+  "output_sha256": "437977b091611e04be23b4048ddfff06080fe29c2f983ccdbb445e1ddc00eb6f",
+  "completed_at": "2026-12-12T23:55:34.828760+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example skips the key elimination step: from x+y=4 and x−y=0 it jumps to x=2, y=2 without showing the addition (2x=4). It also says to check all three original equations but displays no check. Correction: show (x+y)+(x−y)=4+0 ⇒ 2x=4 ⇒ x=2, then y=2; explicitly verify 2+2+2=6, 2−2=0, 2=2."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The answer page says '检验' but checks only the first two original equations: 3+2+4=9 and 3−2=1. It omits the third equation z=4. Correction: add the check 4=4 so all original equations are verified, matching the task and topic description."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English page 2 loses two key ideas from the Chinese: the title 'Choose one variable' omits 'same unknown' (先选同一未知数), and the takeaway 'Eliminate z first, then x or y' is a fragment that omits 'then form a two-variable system in x and y' (再把 x、y 化成二元方程组). This can mislead students into thinking another variable is eliminated immediately. Correction: 'Choose the same variable to eliminate' and 'Eliminate z first, then form a two-variable system in x and y'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover eyebrow 'Lower secondary' omits the Chinese '选学拓展' (optional extension) scope marker. Because this topic is an editorial supplement with grade null, the English cover can overstate official curriculum coverage. Correction: use 'Lower secondary · Optional extension' or equivalent."
+      }
+    ],
+    "evidence": [
+      "Page 3: x+y+z=6, x−y=0, z=2. Substituting z=2 gives x+y=4; adding x−y=0 gives 2x=4, so x=2, y=2, z=2. Full check: 2+2+2=6, 2−2=0, 2=2. The final values are correct, but the deck omits the addition step and the displayed check.",
+      "Pages 4–5: x+y+z=9, x−y=1, z=4. Substituting z=4 gives x+y=5; adding x−y=1 gives 2x=6, so x=3, y=2, z=4. Full check: 3+2+4=9, 3−2=1, 4=4. The deck checks only the first two equations.",
+      "Page 2 translation comparison: zh-CN takeaway '先消去 z，再把 x、y 化成二元方程组' vs en 'Eliminate z first, then x or y'; the English loses the two-variable-system step and the 'same variable' title idea.",
+      "Page 1 scope comparison: zh-CN eyebrow '初中 · 选学拓展' vs en eyebrow 'Lower secondary'; the English omits the optional-extension marker. No figure/domain/endpoint issues: both systems are linear with unique solutions and no extraneous roots."
+    ]
+  }
+}
