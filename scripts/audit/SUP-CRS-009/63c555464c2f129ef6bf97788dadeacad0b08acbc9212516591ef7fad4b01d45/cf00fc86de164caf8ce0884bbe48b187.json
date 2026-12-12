@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-CRS-009",
+  "fingerprint": "63c555464c2f129ef6bf97788dadeacad0b08acbc9212516591ef7fad4b01d45",
+  "call_id": "cf00fc86de164caf8ce0884bbe48b187",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "4fbb90ca8475cab8ae5195e0d42e545e4e34c4ec186a154a8ca732abf2e967f8",
+  "image_sha256": [],
+  "usage": {
+    "input": 50850,
+    "output": 17931,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17530,
+    "totalTokens": 68781
+  },
+  "outcome": "completed",
+  "output_sha256": "cd1ac67fe880eeb5e31fc68df56616556631927678a1f26fce07f87cfa94bb3a",
+  "completed_at": "2026-12-12T22:28:16.127983+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Visible cover eyebrow says '高中数学' / 'High school', but SUP-CRS-009 is a cross-level supplement (stage=cross-level, grade=null) with an editorial syllabus-extension source. This forces an unsupported grade/curriculum mapping; change it to '跨学段 · 逻辑与论证' / 'Cross-level · Logic and proof' or omit the stage label."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Refute universal claim' is ungrammatical and does not carry the Chinese title's counterexample mechanism ('反例如何推翻全称命题'). Change to 'How a counterexample refutes a universal claim' or 'Refute a universal claim with a counterexample'."
+      }
+    ],
+    "evidence": [
+      "Page 3: x=1/2 is real; x²=1/4<1/2=x, so 'for all real x, x²≥x' is false. Both languages use the same counterexample.",
+      "Pages 4-5: n=40 is a positive integer; 40²+40+41=1600+40+41=1681=41², which is composite, so the universal primality claim is false. The practice does not leak n=40; the immediately following answer_to q-counter-1 does.",
+      "Pages 2 and 6: ¬∀x P(x) ⇔ ∃x ¬P(x) is the correct classical quantifier-negation equivalence; both languages render identical MathML.",
+      "No figures are present. Translation comparison found matching domains, values, conclusions, and feedback pairing; the only defects are the cover title/eyebrow issues above."
+    ]
+  }
+}
