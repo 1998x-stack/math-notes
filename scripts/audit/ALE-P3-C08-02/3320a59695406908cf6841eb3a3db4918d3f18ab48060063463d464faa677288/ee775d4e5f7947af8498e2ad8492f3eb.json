@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P3-C08-02",
+  "fingerprint": "3320a59695406908cf6841eb3a3db4918d3f18ab48060063463d464faa677288",
+  "call_id": "ee775d4e5f7947af8498e2ad8492f3eb",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "ab01d3188df1cd604e1ebb8b759c345dfe935d71b6d8e7e72a78d801eae15aa5",
+  "image_sha256": [],
+  "usage": {
+    "input": 51262,
+    "output": 17946,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17194,
+    "totalTokens": 69208
+  },
+  "outcome": "completed",
+  "output_sha256": "62468bdc27c7d5fc643657cb2d49ab6afbb7641cf5c39a448f5edf7924d78d95",
+  "completed_at": "2026-12-12T18:48:49.379176+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English deck title and cover title are 'Initial conditions', while the zh-CN title is '初值条件与特解' and the topic title_en is 'Initial conditions and particular solutions'. The English cover omits the particular-solution objective stated on the Chinese cover. Use 'Initial conditions and particular solutions' or otherwise make both objectives equally prominent."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Chinese interval block says '本页方程对一切实数有定义' (the equation is defined for all real numbers) rather than explicitly stating the solution interval. The English says 'Here: all real x.' Change to '本页方程的解对一切实数 x 有定义' or '解区间为全体实数' to match the taught domain."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English takeaway 'After finding the general solution, substitute the initial value for C' uses the wrong idiom: 'substitute A for B' means replace B with A. Change to 'substitute the initial value to find C' or 'use y(0)=8 to determine C'."
+      }
+    ],
+    "evidence": [
+      "Pages 2-4: For y'=ky, y=C e^{kx}; y(0)=C e^{k·0}=C, so y(0)=y₀ gives C=y₀. For y'=2y, y(0)=3: C=3 and y=3e^{2x}. The MathML formulas and constants match in zh-CN and en.",
+      "Pages 5-6: For dy/dx=-y/2, y(0)=8, separation gives y=C e^{-x/2}; y(0)=8 gives C=8, so y=8e^{-x/2}. Check: y(0)=8 and dy/dx=-4e^{-x/2}=-y/2. Domain is all real x. The answer follows the practice page via question_id q1 and answer_to q1.",
+      "Page 3: The generic substitution y(0)=C e^{k·0}=C is correct; with initial condition y(0)=y₀, C=y₀. For constant k, the solution y=y₀ e^{kx} is defined for all real x. No missing endpoint or equality condition was found.",
+      "Translation review: MathML formulas are identical across languages. The English cover title omission on page 1, the Chinese interval wording on page 3, and the English takeaway idiom on page 5 are the concrete non-equivalences found; the remaining instructional prose is mathematically consistent.",
+      "Figure review: No figure, figure_spec, or figure_scene is used, so there are no diagram coordinates, labels, endpoints, or answer-leakage checks to perform.",
+      "Source scope: The topic is an editorial_syllabus_extension, planned, from the 9709 syllabus reference. The decks label the content A-Level P3 but do not claim an official Cambridge paper or verified exam provenance; no fabricated source claim was detected."
+    ]
+  }
+}
