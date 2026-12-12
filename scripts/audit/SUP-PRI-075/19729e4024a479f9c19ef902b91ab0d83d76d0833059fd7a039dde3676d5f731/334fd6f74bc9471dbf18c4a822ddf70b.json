@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-075",
+  "fingerprint": "19729e4024a479f9c19ef902b91ab0d83d76d0833059fd7a039dde3676d5f731",
+  "call_id": "334fd6f74bc9471dbf18c4a822ddf70b",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "861bcac36d6208d184b06ff3fbc02f0416b8abf46e8e2c1e993916dca1f36216",
+  "image_sha256": [],
+  "usage": {
+    "input": 50889,
+    "output": 24319,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23917,
+    "totalTokens": 75208
+  },
+  "outcome": "completed",
+  "output_sha256": "56279e12f74138efcaca283ae095825f8a8dd2ac9d01643762d29db0be6ed6cd",
+  "completed_at": "2026-12-12T23:32:14.357941+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both languages: page 2 introduces formal variables S, O, N and the inequalities O>0, N≤O before any concrete measurement. For a primary deck this reverses the Skill's concrete→abstract sequence and raises the abstraction level unnecessarily. Move the 20 L→15 L worked example before the general formula, or add a concrete anchor (same basin, same amount) before the symbolic definition."
+      }
+    ],
+    "evidence": [
+      "Page 2: S=O−N and r=S/O are mathematically correct with O>0; N≤O makes S≥0 and r≥0. The condition is stated, but the first teaching card is abstract for primary.",
+      "Page 3: independently re-solved 20 L−15 L=5 L and 5/20=0.25=25%; units and arithmetic are correct under the stated same-basin/same-time example.",
+      "Page 4: 15 L over 3 days gives 5 L/day; 5 L/day×30 days=150 L. The constant-daily-saving assumption is explicitly stated, so the scaling is valid under that premise.",
+      "Pages 5–6: 30 L−24 L=6 L and 6/30=0.20=20%; the answer page immediately follows the practice and is arithmetically correct.",
+      "Page 7: checklist covers time, same task/conditions, original/new use, units, measurement method, and the scaling assumption; no unsupported source or grade claim.",
+      "English deck mirrors the Chinese formulas, variables, numbers, units and answers; no mathematical translation divergence found. No figures are used, so no figure geometry or answer-leakage checks apply."
+    ]
+  }
+}
