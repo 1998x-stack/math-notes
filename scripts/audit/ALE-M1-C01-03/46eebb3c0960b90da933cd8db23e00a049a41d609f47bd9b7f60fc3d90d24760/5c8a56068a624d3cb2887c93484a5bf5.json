@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-M1-C01-03",
+  "fingerprint": "46eebb3c0960b90da933cd8db23e00a049a41d609f47bd9b7f60fc3d90d24760",
+  "call_id": "5c8a56068a624d3cb2887c93484a5bf5",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b18150bbcdb0f385b1901b76ebaeb3a208302a5ae2db0cbdf4bbb41d26bfff9a",
+  "image_sha256": [],
+  "usage": {
+    "input": 50189,
+    "output": 24567,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23812,
+    "totalTokens": 74756
+  },
+  "outcome": "completed",
+  "output_sha256": "582a1e33fda4ae7fa397eba60b8348f491e2a87139f7e489b3a85f4725d03ec1",
+  "completed_at": "2026-12-12T16:43:17.392864+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The visible cover/series labels use 'M1' ('A-Level 力学 · M1' / 'A-Level Mechanics · M1'), but the topic source is Cambridge International 9709 §4.1, not Pearson Edexcel M1. This conflates exam-board module labels. Replace the visible 'M1' with '9709 Mechanics / 9709 力学' or 'A-Level Mechanics (editorial example for 9709 §4.1)', and keep the non-official-source note visible or clearly linked."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The takeaway '平衡不是每个力为零' / 'not zero individual forces' is logically imprecise: an all-zero force system is still equilibrium. Rewrite as '平衡不要求每个力都为零，而要求合力为零' / 'Equilibrium does not require every individual force to be zero; it requires zero resultant'."
+      },
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "The worked example states that a 20 N particle is suspended by two symmetric strings at 30° to the vertical but does not explicitly state that it is in equilibrium/at rest. The equation 2T cos30° = 20 is only valid under static equilibrium; without that condition T is not determined. Add '处于平衡/静止' and 'in equilibrium/at rest' to the problem statement."
+      },
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "The independent practice states that a 30 N particle is suspended by two symmetric strings at 45° to the vertical but does not explicitly state equilibrium/rest. The equation 2T cos45° = 30 requires static equilibrium; add '处于平衡/静止' and 'in equilibrium/at rest' to the problem statement."
+      }
+    ],
+    "evidence": [
+      "Page 3 zh/en: independent re-solve gives 2T cos30° = 20, so T = 20/(2 cos30°) = 20/√3 N ≈ 11.55 N; horizontal components T sin30° cancel. Formula and takeaway value match.",
+      "Pages 4-5 zh/en: independent re-solve gives 2T cos45° = 30, so T = 30/(2 cos45°) = 15√2 N ≈ 21.21 N; horizontal components T sin45° cancel. Practice and answer values match.",
+      "Page 2 zh/en: ΣFx = 0 and ΣFy = 0 are correct for a coplanar particle in equilibrium; the block correctly states point particle and coplanar forces.",
+      "Page-by-page bilingual comparison: the equations, angles, weights, question ids, answer values and instructional sequence (hook → condition → example → practice → answer) are equivalent in zh-CN and en.",
+      "Page 1 source check: the topic source is Cambridge International 9709 §4.1; the visible 'M1' labels are not the 9709 module name and are therefore a source-scope/provenance issue."
+    ]
+  }
+}
