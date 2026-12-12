@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P3-C09-03",
+  "fingerprint": "29e931630056327b7184eccd0a810d32ea09d5052a1538eac5f398d08d107e97",
+  "call_id": "f636e39ad9d34eb3a19e2145971c5f30",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "fc6018c2fd8b871e0e74ac188d1ce89c52e6865c5b58ed9bbbab57a785aeeff7",
+  "image_sha256": [],
+  "usage": {
+    "input": 51333,
+    "output": 12064,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11488,
+    "totalTokens": 63397
+  },
+  "outcome": "completed",
+  "output_sha256": "65527dcb57b33999f963909cf2e3c3de70fb461b671a28e41c9817db0b836a0f",
+  "completed_at": "2026-12-12T18:57:21.808826+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "Both language decks contain an incorrect/incomplete division derivation: replacing θ2 by −θ2 in z1z2=r1r2cis(θ1+θ2) leaves modulus r1r2, not the quotient modulus r1/r2. Correct step: 1/z2=(1/r2)(cos(−θ2)+i sin(−θ2)), then multiply to obtain (r1/r2)cis(θ1−θ2). Revise both cards."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The stated condition θ=arg z (mod 2π) is in radians, but every worked example and answer uses degrees. Use radians throughout or state degree measure and mod 360°; keep the convention explicit and identical in both languages."
+      }
+    ],
+    "evidence": [
+      "Page 4 example: z1z2=2·3 cis(30°+60°)=6 cis 90°=6i; independently recomputed and correct.",
+      "Pages 5–6 practice: z1z2=8(cos 55°+i sin 55°); z1/z2=2(cos(−15°)+i sin(−15°)); moduli 8 and 2 are positive, arguments correct.",
+      "Page 3: substituting only θ2→−θ2 gives r1r2cis(θ1−θ2), not (r1/r2)cis(θ1−θ2); the reciprocal factor 1/z2 must include modulus 1/r2.",
+      "Page 2: 2π radians equals 360°, so the stated modulo convention and the degree-based examples are in different unit systems; conversion examples: 30°=π/6, 60°=π/3, 90°=π/2, 20°=π/9, 35°=7π/36, 55°=11π/36, −15°=−π/12.",
+      "Pages 1–6 both languages otherwise align mathematically: same formulas, examples, practice, answer, and conditions; no diagrams are used, so no figure-geometry checks apply.",
+      "Source scope is consistent with A-Level P3 polar-form multiplication/division; the deck does not claim official Cambridge verification or past-paper provenance."
+    ]
+  }
+}
