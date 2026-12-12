@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-053",
+  "fingerprint": "a665fea49230d7af1c7dc044c73456d30624cf60b7e94e744bd665e2e17a20f8",
+  "call_id": "4e2bdc5848db47309111e48988d7ea70",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d492e8eb76397c53a4cd6d28f22ebe4c89158d62131a4bef46ace1cecd8b7a3b",
+  "image_sha256": [],
+  "usage": {
+    "input": 51050,
+    "output": 20509,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19851,
+    "totalTokens": 71559
+  },
+  "outcome": "completed",
+  "output_sha256": "0c2df9a0759d47210d5b4e561e973ba3c9b2295468fb43a3c472a5c8bacab8e9",
+  "completed_at": "2026-12-12T21:27:43.466319+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Cover lead '用 e=c/a 判断圆锥曲线类型' / 'Use e=c/a to classify conic types' is not true for a parabola, where e=1 by the focus-directrix definition rather than c/a. Change the cover to '用离心率 e 判断圆锥曲线类型' / 'Use eccentricity e to classify conic types', or explicitly separate the parabola case."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Cover takeaway '先确认类型，再用范围判断' / 'Confirm the type, then use the range' reverses the teaching sequence used on pages 3–5 (compute e first, then use the range to classify). Replace with '先算 e，再用范围判断类型' / 'Calculate e first, then use the range to classify'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Summary takeaway '先确认类型，再用 e 的范围检查' / 'Confirm the type, then check with the range of e' repeats the reversed sequence. Replace with '先算 e，再用范围判断类型' / 'Calculate e first, then use the range to classify'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The summary block '椭圆：0<e<1' / 'Ellipse: 0<e<1' omits the c>0/non-circular assumption stated on page 2, while the hyperbola line includes a>0. Make the summary self-contained by adding '非圆椭圆（c>0）' / 'non-circular ellipse (c>0)' or repeating the parameter conditions."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Feedback eyebrow says '答案与纠错' / 'Answer and fix', but the page only gives the calculation and classification; no common error or correction is shown. Add a typical error (for example, misreading e>1 as an ellipse) with its correction, or change the eyebrow to '答案与判断' / 'Answer and check'."
+      }
+    ],
+    "evidence": [
+      "Page 3: a=5, c=3 gives e=3/5=0.6; b^2=25-9=16, so the ellipse example is valid.",
+      "Page 4/5: a=3, c=5 gives e=5/3>1; b^2=25-9=16, so the hyperbola classification is valid.",
+      "Page 2: the lead correctly restricts e=c/a to ellipses and hyperbolas and states e=1 for a parabola by definition.",
+      "Pages 1 and 6 contradict pages 3–5 on the order of operations: type-first versus compute-e-first.",
+      "Page 5 lacks an explicit common-error correction despite its 'fix' label.",
+      "The English and Chinese decks are otherwise sentence-by-sentence equivalent in mathematical content; the listed defects occur in both languages."
+    ]
+  }
+}
