@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S1-C16-004",
+  "fingerprint": "a5ad9d5acad0310bbfea4b264631361c0c3e2aeb2eb8f91112a2e7ae1658e82b",
+  "call_id": "cd6786a3b0ed41e4ac73a76fb3b3d61b",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a9326583e115d8328deeaaeaf1b04ad264aad62214e7d3c2bf3818f614bb6c7c",
+  "image_sha256": [],
+  "usage": {
+    "input": 51847,
+    "output": 21441,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20636,
+    "totalTokens": 73288
+  },
+  "outcome": "completed",
+  "output_sha256": "eae2dcefe4ee7c81de7c6f42a080fc8f395618a434cdb53a9692d99389a28627",
+  "completed_at": "2026-12-12T15:34:23.313654+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "English practice condition 'the 3 girls must not be adjacent' is ambiguous and is not equivalent to the Chinese '3名女生互不相邻'. It can mean only that the three girls are not all consecutive, while the supplied answer 144 requires pairwise non-adjacency (no two girls adjacent). Replace it with 'no two of the 3 girls are adjacent' or 'the 3 girls are pairwise non-adjacent'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Both language method cards say to insert restricted items into gaps but do not state that mutually non-adjacent items must occupy distinct gaps. Inserting two girls into the same gap would make them adjacent and invalidate the method. Add 'distinct/different gaps' and one item per gap; in English use 'insert restricted items into distinct gaps'."
+      },
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "The circular-permutation formula (n−1)! appears only on the summary card. It was not explained earlier and is outside the stated learning goal, which mentions only deciding permutations/combinations and using bundling or gaps. This violates the summary-only-recap rule and introduces an untaught model. Remove the formula/block or add an explained card and update the goal."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The English deck translates '限制' as 'limits' in card 4 cue ('Check limits') and card 8 block ('Order and limits'). In a mathematics deck 'limits' denotes 极限 and is misleading here. Use 'restrictions' or 'constraints' consistently."
+      }
+    ],
+    "evidence": [
+      "Page 5 worked example: 4!×2! = 24×2 = 48. Correct: 3 boys plus one girl-block give 4 units, and the two distinct girls can be ordered inside the block in 2! ways.",
+      "Page 6/7 exercise: arranging 3 boys gives 3! = 6; 4 gaps including ends; choosing 3 distinct gaps gives C(4,3) = 4; assigning 3 distinct girls gives 3! = 6; total 6×4×6 = 144. Correct for pairwise non-adjacent girls.",
+      "Page 6 ambiguity check: if 'the 3 girls must not be adjacent' meant only 'not all three consecutive', the count would be 6! − 4!×3! = 720 − 144 = 576, not 144, so the English ambiguity is material.",
+      "Pages 2–3: A_n^k = n!/(n−k)! and C_n^k = n!/(k!(n−k)!) are correct in context, with k≤n supplied by 'take k of n distinct items'.",
+      "Page 8 circular formula: (n−1)! is correct for n distinct items around a circle when rotations are identified and reflections remain distinct, but the deck never teaches or practices this model before the summary.",
+      "Page 4/8 terminology: Chinese '看限制' and '顺序与限制' are rendered as 'Check limits' and 'Order and limits'; 'limits' is a different mathematical concept from combinatorial restrictions."
+    ]
+  }
+}
