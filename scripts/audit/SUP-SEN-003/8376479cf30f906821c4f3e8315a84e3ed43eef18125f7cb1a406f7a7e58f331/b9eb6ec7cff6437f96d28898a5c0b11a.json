@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-003",
+  "fingerprint": "8376479cf30f906821c4f3e8315a84e3ed43eef18125f7cb1a406f7a7e58f331",
+  "call_id": "b9eb6ec7cff6437f96d28898a5c0b11a",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "04b695347d650ced5c47b3f0dc51ccd2b01cfeb2b8a77911a5bf2979e2cdc521",
+  "image_sha256": [],
+  "usage": {
+    "input": 51802,
+    "output": 12437,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11902,
+    "totalTokens": 64239
+  },
+  "outcome": "completed",
+  "output_sha256": "3eab161c3eab375f1b3c719f05714a43f23e0dc9334e0b07f179ad7d98887f6e",
+  "completed_at": "2026-12-12T20:09:31.264592+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English caption says “Preset: ... secant 3, tangent 2.” This exposes renderer jargon and omits that 3 and 2 are slopes; the Chinese caption “割线 3，切线 2” is also ambiguous. Change to “Schematic: ... secant slope 3, tangent slope 2” and “示意图：...；割线斜率 3，切线斜率 2”."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English lead “For f at a, use f′(a) and (a, f(a)).” drops the Chinese condition “设 f 在 a 处可导”. Restore: “Suppose f is differentiable at a. Use the point (a, f(a)) and slope f′(a).”"
+      }
+    ],
+    "evidence": [
+      "Page 2: for y=x², P=(1,1), Q=(2,4), secant slope=(4−1)/(2−1)=3; tangent slope f′(1)=2; tangent is y−1=2(x−1)=2x−1. The general formula y−f(a)=f′(a)(x−a) is valid only when f′(a) exists; pages 2 and 7 state this condition.",
+      "Page 3: point-slope derivation m=f′(a), y−f(a)=m(x−a) is correct under differentiability, but the English lead omits that hypothesis.",
+      "Page 4: y=x² at (1,1): f′(x)=2x, f′(1)=2, y−1=2(x−1), so y=2x−1; P satisfies the equation and the slope is 2.",
+      "Page 5: practice y=x³ at (2,8) has no answer on the page; page 6 gives f′(x)=3x², f′(2)=12, y−8=12(x−2)=12x−16. Check: 12·2−16=8.",
+      "Page 7 recap repeats the formula and the finite-derivative condition; test and figure checks found no numerical inconsistency in the worked example or practice answer.",
+      "Deck metadata and visible text label this as a calculus supplement; no fabricated official curriculum or exam provenance was found."
+    ]
+  }
+}
