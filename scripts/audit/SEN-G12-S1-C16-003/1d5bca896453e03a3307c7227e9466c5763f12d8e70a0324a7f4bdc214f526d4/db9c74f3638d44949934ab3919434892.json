@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S1-C16-003",
+  "fingerprint": "1d5bca896453e03a3307c7227e9466c5763f12d8e70a0324a7f4bdc214f526d4",
+  "call_id": "db9c74f3638d44949934ab3919434892",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "5a37218f1982c9d8a5e8c14a8e6a77ed200876a70c2bb3b7fb27485ace135b94",
+  "image_sha256": [],
+  "repair_round": 1,
+  "usage": {
+    "input": 55735,
+    "output": 12828,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10302,
+    "totalTokens": 68563
+  },
+  "outcome": "completed",
+  "output_sha256": "3d5f964bdd63e6d67a32db7a00fdb8ce1431c7d6a5d8be7850bf32e5268d0a4c",
+  "completed_at": "2026-12-12T15:28:57.961044+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "组合",
+      "series": "高中数学 · 计数原理",
+      "theme": "academic",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "mode": "student-feed",
+      "goal": "给定 n 与 m，能判断是否用组合、写出 C(n,m) 并计算简单组合数。",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "组合：不计顺序",
+          "eyebrow": "高中 · 计数原理",
+          "lead": "用选人问题掌握组合数与三个性质。",
+          "purpose": "hook",
+          "cue": "先判断",
+          "takeaway": "顺序不重要，用组合。"
+        },
+        {
+          "layout": "concept",
+          "title": "组合数公式",
+          "lead": "n、m 为非负整数且 0≤m≤n；只看取到哪 m 个。",
+          "purpose": "explain",
+          "formula": "<math display=\"block\"><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>m</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mi>m</mi><mo>!</mo><mo>(</mo><mi>n</mi><mo>−</mo><mi>m</mi><mo>)</mo><mo>!</mo></mrow></mfrac></math>",
+          "blocks": [
+            {
+              "title": "读法",
+              "text": "C(n,m) 表示从 n 个不同元素中取 m 个的组合数。"
+            },
+            {
+              "title": "先排后除",
+              "text": "A(n,m) 先计顺序，再除以 m! 个内部顺序。"
+            }
+          ],
+          "cue": "口诀",
+          "takeaway": "顺序不重要时，先写组合数。"
+        },
+        {
+          "layout": "concept",
+          "title": "对称性",
+          "lead": "选出 m 个，等同于留下 n−m 个。",
+          "purpose": "explain",
+          "formula": "<math display=\"block\"><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>m</mi><mo>)</mo><mo>=</mo><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>n</mi><mo>−</mo><mi>m</mi><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "用途",
+              "text": "当 m 较大时，改算 C(n,n−m)，计算更短。"
+            },
+            {
+              "title": "边界",
+              "text": "C(n,0)=C(n,n)=1。"
+            }
+          ],
+          "cue": "先看对称",
+          "takeaway": "先看对称，再考虑递推。"
+        },
+        {
+          "layout": "concept",
+          "title": "递推公式",
+          "lead": "固定一个元素，把选法分成不含它和含它两类。",
+          "purpose": "explain",
+          "blocks": [
+            {
+              "title": "两类",
+              "text": "不含固定元素：C(n−1,m) 种；含它：C(n−1,m−1) 种。"
+            },
+            {
+              "title": "合并",
+              "text": "C(n,m)=C(n−1,m)+C(n−1,m−1)，其中 1≤m≤n−1。"
+            }
+          ],
+          "cue": "分类相加",
+          "takeaway": "先分类，再相加。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例：5 人选 2 人",
+          "lead": "5 名同学中选 2 人参加座谈，顺序不计。",
+          "purpose": "example",
+          "formula": "<math display=\"block\"><mi>C</mi><mo>(</mo><mn>5</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>=</mo><mfrac><mrow><mn>5</mn><mo>!</mo></mrow><mrow><mn>2</mn><mo>!</mo><mn>3</mn><mo>!</mo></mrow></mfrac><mo>=</mo><mn>10</mn></math>",
+          "blocks": [
+            {
+              "title": "多算了什么",
+              "text": "同一组被排成 2! 种内部顺序。"
+            },
+            {
+              "title": "校正",
+              "text": "A(5,2)=20，除以 2!，得到 10。"
+            }
+          ],
+          "cue": "先除序",
+          "takeaway": "答案：10 种选法。"
+        },
+        {
+          "layout": "concept",
+          "title": "自测：8 人选 3 人",
+          "lead": "8 人中选 3 人组成小组，不计顺序。求选法数。",
+          "purpose": "practice",
+          "formula": "<math display=\"block\"><mi>C</mi><mo>(</mo><mn>8</mn><mo>,</mo><mn>3</mn><mo>)</mo><mo>=</mo><mo>?</mo></math>",
+          "blocks": [
+            {
+              "title": "提示",
+              "text": "先排 8×7×6，再除以 3!。"
+            }
+          ],
+          "cue": "独立试做",
+          "takeaway": "写出组合式，再计算。",
+          "question_id": "choose3"
+        },
+        {
+          "layout": "summary",
+          "title": "答案与回顾",
+          "lead": "先除内部顺序，再核对组合数。",
+          "purpose": "answer",
+          "formula": "<math display=\"block\"><mi>C</mi><mo>(</mo><mn>8</mn><mo>,</mo><mn>3</mn><mo>)</mo><mo>=</mo><mfrac><mrow><mn>8</mn><mo>!</mo></mrow><mrow><mn>3</mn><mo>!</mo><mn>5</mn><mo>!</mo></mrow></mfrac><mo>=</mo><mn>56</mn></math>",
+          "blocks": [
+            {
+              "title": "计算",
+              "text": "8×7×6=336，336÷3!=56。"
+            },
+            {
+              "title": "回顾",
+              "text": "顺序不重要用组合；对称性和递推可化简；所有组合数之和为 2 的 n 次方。"
+            }
+          ],
+          "cue": "核对",
+          "takeaway": "答案：56 种。",
+          "answer_to": "choose3"
+        }
+      ]
+    },
+    "en": {
+      "title": "Combinations",
+      "series": "High-school Maths · Counting",
+      "theme": "academic",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "mode": "student-feed",
+      "goal": "Given n and m, identify when order is irrelevant, write C(n,m), and evaluate simple combinations.",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Combinations: no order",
+          "eyebrow": "High school · Counting",
+          "lead": "Use selection problems to learn C(n,m) and three properties.",
+          "purpose": "hook",
+          "cue": "First check",
+          "takeaway": "No order: use combinations."
+        },
+        {
+          "layout": "concept",
+          "title": "Combination formula",
+          "lead": "n and m are nonnegative integers with 0≤m≤n; only the chosen m matter.",
+          "purpose": "explain",
+          "formula": "<math display=\"block\"><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>m</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mi>m</mi><mo>!</mo><mo>(</mo><mi>n</mi><mo>−</mo><mi>m</mi><mo>)</mo><mo>!</mo></mrow></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Reading",
+              "text": "C(n,m) counts selections of m objects from n distinct objects."
+            },
+            {
+              "title": "Permute then divide",
+              "text": "A(n,m) counts orders; divide by m! internal orders."
+            }
+          ],
+          "cue": "Rule",
+          "takeaway": "When order is irrelevant, write a combination."
+        },
+        {
+          "layout": "concept",
+          "title": "Symmetry",
+          "lead": "Choosing m objects is the same as leaving n−m objects.",
+          "purpose": "explain",
+          "formula": "<math display=\"block\"><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>m</mi><mo>)</mo><mo>=</mo><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>n</mi><mo>−</mo><mi>m</mi><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "Use",
+              "text": "If m is large, compute C(n,n−m) instead; the numbers are smaller."
+            },
+            {
+              "title": "Boundary",
+              "text": "C(n,0)=C(n,n)=1."
+            }
+          ],
+          "cue": "Check symmetry",
+          "takeaway": "Check symmetry first, then recurrence."
+        },
+        {
+          "layout": "concept",
+          "title": "Recurrence",
+          "lead": "Fix one element and split selections into those excluding it and those including it.",
+          "purpose": "explain",
+          "blocks": [
+            {
+              "title": "Two cases",
+              "text": "Excluding it: C(n−1,m); including it: C(n−1,m−1)."
+            },
+            {
+              "title": "Combine",
+              "text": "C(n,m)=C(n−1,m)+C(n−1,m−1), where 1≤m≤n−1."
+            }
+          ],
+          "cue": "Add cases",
+          "takeaway": "Classify first, then add."
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: 5 people, choose 2",
+          "lead": "From 5 students, choose 2 for a discussion; order is ignored.",
+          "purpose": "example",
+          "formula": "<math display=\"block\"><mi>C</mi><mo>(</mo><mn>5</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>=</mo><mfrac><mrow><mn>5</mn><mo>!</mo></mrow><mrow><mn>2</mn><mo>!</mo><mn>3</mn><mo>!</mo></mrow></mfrac><mo>=</mo><mn>10</mn></math>",
+          "blocks": [
+            {
+              "title": "Overcount",
+              "text": "Each group is counted 2! times internally."
+            },
+            {
+              "title": "Correct",
+              "text": "A(5,2)=20; divide by 2! to get 10."
+            }
+          ],
+          "cue": "Divide by order",
+          "takeaway": "Answer: 10 selections."
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: 8 people, choose 3",
+          "lead": "From 8 people, choose 3 for a group; order does not matter. Find the number of selections.",
+          "purpose": "practice",
+          "formula": "<math display=\"block\"><mi>C</mi><mo>(</mo><mn>8</mn><mo>,</mo><mn>3</mn><mo>)</mo><mo>=</mo><mo>?</mo></math>",
+          "blocks": [
+            {
+              "title": "Hint",
+              "text": "First arrange 8×7×6, then divide by 3!."
+            }
+          ],
+          "cue": "Try it",
+          "takeaway": "Write the combination, then calculate.",
+          "question_id": "choose3"
+        },
+        {
+          "layout": "summary",
+          "title": "Answer and recap",
+          "lead": "Divide out internal order, then check the combination.",
+          "purpose": "answer",
+          "formula": "<math display=\"block\"><mi>C</mi><mo>(</mo><mn>8</mn><mo>,</mo><mn>3</mn><mo>)</mo><mo>=</mo><mfrac><mrow><mn>8</mn><mo>!</mo></mrow><mrow><mn>3</mn><mo>!</mo><mn>5</mn><mo>!</mo></mrow></mfrac><mo>=</mo><mn>56</mn></math>",
+          "blocks": [
+            {
+              "title": "Calculation",
+              "text": "8×7×6=336, and 336÷3!=56."
+            },
+            {
+              "title": "Recap",
+              "text": "Order ignored: use combinations. Symmetry and recurrence simplify; all combination numbers sum to 2 to the n."
+            }
+          ],
+          "cue": "Check",
+          "takeaway": "Answer: 56 selections.",
+          "answer_to": "choose3"
+        }
+      ]
+    }
+  }
+}
