@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P2-C02-04",
+  "fingerprint": "274c33749714b3f76cefe1ce0062c81f65bcce2b1306fbc984596f6468ac5120",
+  "call_id": "6e44091823d04d4597ae719103d9bfdd",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b1ebe9af2e3bcd34fc008e07f2597b1219f12f39a76fb58be7ea261fb9ec38b0",
+  "image_sha256": [],
+  "repair_round": 0,
+  "usage": {
+    "input": 49523,
+    "output": 20282,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18109,
+    "totalTokens": 69805
+  },
+  "outcome": "completed",
+  "output_sha256": "f99a929a137055306b2d9540c78b769d531a0733c21bf1090c90969f72981858",
+  "completed_at": "2026-12-12T17:35:41.992480+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "对数线性化",
+      "series": "A-Level 数学 · 对数与指数函数",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "给定 x,k,y>0 的幂律数据，能取对数并用斜率、截距求 n 和 k。",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "幂律变直线",
+          "purpose": "hook",
+          "eyebrow": "A-Level · 对数线性化",
+          "lead": "用 ln y 对 ln x 作图，求 y=kxⁿ 中的 n 与 k。",
+          "blocks": [
+            {
+              "title": "适用条件",
+              "text": "x>0，k>0，y>0。"
+            }
+          ],
+          "cue": "先看条件",
+          "takeaway": "取对数后，幂律变成直线。"
+        },
+        {
+          "layout": "concept",
+          "title": "两边取对数",
+          "purpose": "explain",
+          "lead": "从幂律 y=kxⁿ 出发。",
+          "formula": "<math><mi>ln</mi><mo>⁡</mo><mi>y</mi><mo>=</mo><mi>ln</mi><mo>⁡</mo><mi>k</mi><mo>+</mo><mi>n</mi><mi>ln</mi><mo>⁡</mo><mi>x</mi></math>",
+          "blocks": [
+            {
+              "title": "斜率",
+              "text": "以 ln x 为横轴、ln y 为纵轴，斜率是 n。"
+            },
+            {
+              "title": "截距",
+              "text": "纵轴截距是 ln k；再取指数得 k。"
+            }
+          ],
+          "cue": "看斜率",
+          "takeaway": "斜率给 n，截距给 ln k。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例：由数据求 n",
+          "purpose": "example",
+          "lead": "已知 y=kxⁿ，且 x,k,y>0。数据：(2,8)，(4,32)。",
+          "formula": "<math><mi>n</mi><mo>=</mo><mfrac><mrow><mi>ln</mi><mo>⁡</mo><mn>32</mn><mo>−</mo><mi>ln</mi><mo>⁡</mo><mn>8</mn></mrow><mrow><mi>ln</mi><mo>⁡</mo><mn>4</mn><mo>−</mo><mi>ln</mi><mo>⁡</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mn>2</mn></math>",
+          "blocks": [
+            {
+              "title": "相减消去 ln k",
+              "text": "ln 32 − ln 8 = n(ln 4 − ln 2)，所以 n=2。"
+            },
+            {
+              "title": "回代求 k",
+              "text": "ln k = ln 8 − 2 ln 2 = ln 2，所以 k=2。"
+            }
+          ],
+          "cue": "先减后回代",
+          "takeaway": "先由斜率求 n，再用截距求 k。"
+        },
+        {
+          "layout": "concept",
+          "title": "练习：求参数",
+          "purpose": "practice",
+          "lead": "已知 y=kxⁿ，且 x,k,y>0。数据：(2,16)，(4,128)。求 n 和 k。",
+          "formula": "<math><mi>y</mi><mo>=</mo><mi>k</mi><msup><mi>x</mi><mi>n</mi></msup></math>",
+          "blocks": [
+            {
+              "title": "提示",
+              "text": "先对两组数据取 ln，再相减。"
+            }
+          ],
+          "question_id": "q1",
+          "cue": "独立完成",
+          "takeaway": "写出 n 和 k 的值。"
+        },
+        {
+          "layout": "derivation",
+          "title": "答案：n=3, k=2",
+          "purpose": "answer",
+          "lead": "由数据相减求 n，再回代求 k。",
+          "formula": "<math><mi>n</mi><mo>=</mo><mn>3</mn><mo>,</mo><mi>k</mi><mo>=</mo><mn>2</mn></math>",
+          "blocks": [
+            {
+              "title": "斜率",
+              "text": "ln 128 − ln 16 = ln 8 = 3 ln 2，ln 4 − ln 2 = ln 2，所以 n=3。"
+            },
+            {
+              "title": "截距",
+              "text": "ln k = ln 16 − 3 ln 2 = 4 ln 2 − 3 ln 2 = ln 2，所以 k=2。"
+            }
+          ],
+          "answer_to": "q1",
+          "cue": "核对条件",
+          "takeaway": "y=2x³ 同时吻合两组数据。"
+        },
+        {
+          "layout": "summary",
+          "title": "方法清单",
+          "purpose": "recap",
+          "lead": "幂律线性化的固定步骤。",
+          "blocks": [
+            {
+              "title": "条件",
+              "text": "先确认 x>0，k>0，y>0。"
+            },
+            {
+              "title": "线性化",
+              "text": "取对数：ln y=ln k+n ln x。"
+            },
+            {
+              "title": "读参数",
+              "text": "斜率是 n；截距是 ln k，再取指数得 k。"
+            }
+          ],
+          "cue": "速查",
+          "takeaway": "先条件，后斜率与截距。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Logarithmic linearisation",
+      "series": "A-Level Mathematics · Logarithmic and exponential functions",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "Given power-law data with x,k,y>0, take logarithms and use gradient and intercept to find n and k.",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Linearise a power law",
+          "purpose": "hook",
+          "eyebrow": "A-Level · Log linearisation",
+          "lead": "Plot ln y vs ln x; find n and k in y=kxⁿ.",
+          "blocks": [
+            {
+              "title": "Conditions",
+              "text": "x>0, k>0, y>0."
+            }
+          ],
+          "cue": "Check conditions",
+          "takeaway": "Logs turn a power law into a line."
+        },
+        {
+          "layout": "concept",
+          "title": "Take logarithms",
+          "purpose": "explain",
+          "lead": "Start from the power law y=kxⁿ.",
+          "formula": "<math><mi>ln</mi><mo>⁡</mo><mi>y</mi><mo>=</mo><mi>ln</mi><mo>⁡</mo><mi>k</mi><mo>+</mo><mi>n</mi><mi>ln</mi><mo>⁡</mo><mi>x</mi></math>",
+          "blocks": [
+            {
+              "title": "Gradient",
+              "text": "With ln x horizontal and ln y vertical, the gradient is n."
+            },
+            {
+              "title": "Intercept",
+              "text": "Vertical intercept is ln k; exponentiate to get k."
+            }
+          ],
+          "cue": "Read gradient",
+          "takeaway": "Gradient gives n; intercept gives ln k."
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: find n",
+          "purpose": "example",
+          "lead": "Given y=kxⁿ with x,k,y>0. Data: (2,8), (4,32).",
+          "formula": "<math><mi>n</mi><mo>=</mo><mfrac><mrow><mi>ln</mi><mo>⁡</mo><mn>32</mn><mo>−</mo><mi>ln</mi><mo>⁡</mo><mn>8</mn></mrow><mrow><mi>ln</mi><mo>⁡</mo><mn>4</mn><mo>−</mo><mi>ln</mi><mo>⁡</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mn>2</mn></math>",
+          "blocks": [
+            {
+              "title": "Subtract to remove ln k",
+              "text": "ln 32 − ln 8 = n(ln 4 − ln 2), so n=2."
+            },
+            {
+              "title": "Substitute back for k",
+              "text": "ln k = ln 8 − 2 ln 2 = ln 2, so k=2."
+            }
+          ],
+          "cue": "Subtract first",
+          "takeaway": "Find n from the gradient, then k from the intercept."
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: find the parameters",
+          "purpose": "practice",
+          "lead": "Given y=kxⁿ with x,k,y>0. Data: (2,16), (4,128). Find n and k.",
+          "formula": "<math><mi>y</mi><mo>=</mo><mi>k</mi><msup><mi>x</mi><mi>n</mi></msup></math>",
+          "blocks": [
+            {
+              "title": "Hint",
+              "text": "Take logs of both data points, then subtract."
+            }
+          ],
+          "question_id": "q1",
+          "cue": "Try independently",
+          "takeaway": "State the values of n and k."
+        },
+        {
+          "layout": "derivation",
+          "title": "Answer: n=3, k=2",
+          "purpose": "answer",
+          "lead": "Subtract to find n, then substitute for k.",
+          "formula": "<math><mi>n</mi><mo>=</mo><mn>3</mn><mo>,</mo><mi>k</mi><mo>=</mo><mn>2</mn></math>",
+          "blocks": [
+            {
+              "title": "Gradient",
+              "text": "ln 128 − ln 16 = ln 8 = 3 ln 2, ln 4 − ln 2 = ln 2, so n=3."
+            },
+            {
+              "title": "Intercept",
+              "text": "ln k = ln 16 − 3 ln 2 = 4 ln 2 − 3 ln 2 = ln 2, so k=2."
+            }
+          ],
+          "answer_to": "q1",
+          "cue": "Check conditions",
+          "takeaway": "y=2x³ fits both data points."
+        },
+        {
+          "layout": "summary",
+          "title": "Method checklist",
+          "purpose": "recap",
+          "lead": "A fixed routine for linearising a power law.",
+          "blocks": [
+            {
+              "title": "Conditions",
+              "text": "Check x>0, k>0, y>0 first."
+            },
+            {
+              "title": "Linearise",
+              "text": "Take logs: ln y=ln k+n ln x."
+            },
+            {
+              "title": "Read parameters",
+              "text": "Gradient is n; intercept is ln k, then exponentiate to get k."
+            }
+          ],
+          "cue": "Quick check",
+          "takeaway": "Conditions first, then gradient and intercept."
+        }
+      ]
+    }
+  }
+}
