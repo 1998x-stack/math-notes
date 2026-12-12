@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S1-C16-005",
+  "fingerprint": "14680c1d7adcd54e2ec936beeb5575795130d1b2277c6ac7bb6f18f40c47018f",
+  "call_id": "c3e0c39a60084790bb5fc982ce605575",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "64929c00783a9a02f449d43d15e4e17eb8a515bdfe54f4459dec216afd7de5e3",
+  "image_sha256": [],
+  "repair_round": 0,
+  "usage": {
+    "input": 49876,
+    "output": 25122,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21816,
+    "totalTokens": 74998
+  },
+  "outcome": "completed",
+  "output_sha256": "76ca17451f357e3659f98deec8f199d72ff05bdc748697cdd0a3769a8a6eebc0",
+  "completed_at": "2026-12-12T15:32:55.287893+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "二项式定理",
+      "series": "高中 · 组合数学 · 通项定位",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "给定二项式，能用通项定位指定项并求系数。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "二项式定理：通项",
+          "eyebrow": "高中 · 组合数学",
+          "lead": "先找规律，再定位指定项。",
+          "purpose": "hook",
+          "cue": "先抓主线",
+          "takeaway": "用通项定位每一项。"
+        },
+        {
+          "layout": "concept",
+          "title": "展开式的结构",
+          "eyebrow": "概念",
+          "lead": "把 (a+b)ⁿ 按 b 的次数分组。",
+          "formula": "<math display=\"block\"><msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow><mi>n</mi></msup><mo>=</mo><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mn>0</mn><mo>)</mo><msup><mi>a</mi><mi>n</mi></msup><mo>+</mo><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mn>1</mn><mo>)</mo><msup><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>b</mi><mo>+</mo><mo>⋯</mo><mo>+</mo><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>n</mi><mo>)</mo><msup><mi>b</mi><mi>n</mi></msup></math>",
+          "purpose": "explain",
+          "blocks": [
+            {
+              "title": "项数",
+              "text": "展开共有 n+1 项。"
+            },
+            {
+              "title": "系数",
+              "text": "第 k+1 项含 b 的 k 次方。"
+            }
+          ],
+          "cue": "看指数",
+          "takeaway": "每项 b 的次数从 0 增到 n。"
+        },
+        {
+          "layout": "concept",
+          "title": "杨辉三角看系数",
+          "eyebrow": "直观",
+          "lead": "用熟悉的三次展开检查系数。",
+          "formula": "<math display=\"block\"><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo>)</mo></mrow><mn>3</mn></msup><mo>=</mo><mn>1</mn><mo>+</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>x</mi><mn>3</mn></msup></math>",
+          "purpose": "explain",
+          "blocks": [
+            {
+              "title": "系数行",
+              "text": "系数 1, 3, 3, 1 对称。"
+            },
+            {
+              "title": "生成规则",
+              "text": "相邻两数相加得下一行。"
+            }
+          ],
+          "cue": "看对称",
+          "takeaway": "二项式系数对称，可由杨辉三角生成。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例题：x⁴ 的系数",
+          "eyebrow": "示范",
+          "lead": "先写通项，再代入指数。",
+          "formula": "<math display=\"block\"><msub><mi>T</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>C</mi><mo>(</mo><mn>6</mn><mo>,</mo><mi>k</mi><mo>)</mo><msup><mn>2</mn><mrow><mn>6</mn><mo>−</mo><mi>k</mi></mrow></msup><msup><mi>x</mi><mi>k</mi></msup></math>",
+          "purpose": "example",
+          "blocks": [
+            {
+              "title": "题设",
+              "text": "在 (2+x)^6 中求 x^4 项。"
+            },
+            {
+              "title": "代入",
+              "text": "令 k=4。"
+            },
+            {
+              "title": "计算",
+              "text": "系数 = C(6,4)·2² = 15·4 = 60。"
+            }
+          ],
+          "cue": "先通项",
+          "takeaway": "求指定项系数：先锁定 k，再代值计算。"
+        },
+        {
+          "layout": "concept",
+          "title": "练习：常数项",
+          "eyebrow": "自测",
+          "lead": "求展开式中的常数项。",
+          "formula": "<math display=\"block\"><msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mfrac><mn>2</mn><mi>x</mi></mfrac><mo>)</mo></mrow><mn>6</mn></msup></math>",
+          "purpose": "practice",
+          "blocks": [
+            {
+              "title": "提示",
+              "text": "先写通项，令 x 的指数为 0。"
+            }
+          ],
+          "cue": "独立试做",
+          "takeaway": "先设指数条件，再求系数。",
+          "question_id": "practice-constant-term"
+        },
+        {
+          "layout": "derivation",
+          "title": "答案：常数项为 160",
+          "eyebrow": "反馈",
+          "lead": "令 6−2k=0，得 k=3。",
+          "formula": "<math display=\"block\"><msub><mi>T</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>C</mi><mo>(</mo><mn>6</mn><mo>,</mo><mi>k</mi><mo>)</mo><msup><mi>x</mi><mrow><mn>6</mn><mo>−</mo><mi>k</mi></mrow></msup><msup><mrow><mo>(</mo><mfrac><mn>2</mn><mi>x</mi></mfrac><mo>)</mo></mrow><mi>k</mi></msup><mo>=</mo><mi>C</mi><mo>(</mo><mn>6</mn><mo>,</mo><mi>k</mi><mo>)</mo><msup><mn>2</mn><mi>k</mi></msup><msup><mi>x</mi><mrow><mn>6</mn><mo>−</mo><mn>2</mn><mi>k</mi></mrow></msup></math>",
+          "purpose": "answer",
+          "blocks": [
+            {
+              "title": "定 k",
+              "text": "由 6−2k=0 得 k=3。"
+            },
+            {
+              "title": "求值",
+              "text": "C(6,3)·2³ = 20·8 = 160。"
+            }
+          ],
+          "cue": "核对条件",
+          "takeaway": "指数为 0 时，项与 x 无关。",
+          "answer_to": "practice-constant-term"
+        },
+        {
+          "layout": "summary",
+          "title": "通项定位法",
+          "eyebrow": "小结",
+          "lead": "把指定项转化为 k 的方程。",
+          "purpose": "recap",
+          "blocks": [
+            {
+              "title": "通项",
+              "text": "第 k+1 项：C(n,k)a^(n−k)b^k。"
+            },
+            {
+              "title": "定位",
+              "text": "按指定项的指数列方程，解出 k。"
+            },
+            {
+              "title": "检查",
+              "text": "把 k 代回通项，核对系数与符号。"
+            }
+          ],
+          "cue": "带走方法",
+          "takeaway": "先写通项，再让指数或系数满足条件。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Binomial theorem",
+      "series": "Upper secondary · Combinatorics · General terms",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Given a binomial, locate a specified term with the general term and find its coefficient.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Binomial theorem terms",
+          "eyebrow": "Upper secondary · Combinatorics",
+          "lead": "Find the pattern, then locate a term.",
+          "purpose": "hook",
+          "cue": "Start with structure",
+          "takeaway": "Use the general term to locate terms."
+        },
+        {
+          "layout": "concept",
+          "title": "Structure of the expansion",
+          "eyebrow": "Concept",
+          "lead": "Group (a+b)^n by the power of b.",
+          "formula": "<math display=\"block\"><msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow><mi>n</mi></msup><mo>=</mo><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mn>0</mn><mo>)</mo><msup><mi>a</mi><mi>n</mi></msup><mo>+</mo><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mn>1</mn><mo>)</mo><msup><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>b</mi><mo>+</mo><mo>⋯</mo><mo>+</mo><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>n</mi><mo>)</mo><msup><mi>b</mi><mi>n</mi></msup></math>",
+          "purpose": "explain",
+          "blocks": [
+            {
+              "title": "Number of terms",
+              "text": "The expansion has n+1 terms."
+            },
+            {
+              "title": "Coefficients",
+              "text": "The (k+1)-th term contains b to the power k."
+            }
+          ],
+          "cue": "Look at powers",
+          "takeaway": "The power of b runs from 0 up to n."
+        },
+        {
+          "layout": "concept",
+          "title": "Pascal triangle coefficients",
+          "eyebrow": "Intuition",
+          "lead": "Use a familiar cubic expansion to check coefficients.",
+          "formula": "<math display=\"block\"><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo>)</mo></mrow><mn>3</mn></msup><mo>=</mo><mn>1</mn><mo>+</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>x</mi><mn>3</mn></msup></math>",
+          "purpose": "explain",
+          "blocks": [
+            {
+              "title": "Coefficient row",
+              "text": "Coefficients 1, 3, 3, 1 are symmetric."
+            },
+            {
+              "title": "Generation rule",
+              "text": "Add adjacent entries to get the next row."
+            }
+          ],
+          "cue": "Check symmetry",
+          "takeaway": "Binomial coefficients are symmetric and generated by Pascal's triangle."
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: coefficient of x^4",
+          "eyebrow": "Model",
+          "lead": "Write the general term, then substitute the exponent.",
+          "formula": "<math display=\"block\"><msub><mi>T</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>C</mi><mo>(</mo><mn>6</mn><mo>,</mo><mi>k</mi><mo>)</mo><msup><mn>2</mn><mrow><mn>6</mn><mo>−</mo><mi>k</mi></mrow></msup><msup><mi>x</mi><mi>k</mi></msup></math>",
+          "purpose": "example",
+          "blocks": [
+            {
+              "title": "Given",
+              "text": "In (2+x)^6, find the x^4 term."
+            },
+            {
+              "title": "Substitute",
+              "text": "Set k=4."
+            },
+            {
+              "title": "Evaluate",
+              "text": "Coefficient = C(6,4)·2² = 15·4 = 60."
+            }
+          ],
+          "cue": "General term first",
+          "takeaway": "For a specified term, lock k first, then evaluate."
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: constant term",
+          "eyebrow": "Self-check",
+          "lead": "Find the constant term in the expansion.",
+          "formula": "<math display=\"block\"><msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mfrac><mn>2</mn><mi>x</mi></mfrac><mo>)</mo></mrow><mn>6</mn></msup></math>",
+          "purpose": "practice",
+          "blocks": [
+            {
+              "title": "Hint",
+              "text": "Write the general term and set the exponent of x to 0."
+            }
+          ],
+          "cue": "Try it yourself",
+          "takeaway": "Set the exponent condition, then find the coefficient.",
+          "question_id": "practice-constant-term"
+        },
+        {
+          "layout": "derivation",
+          "title": "Answer: constant term is 160",
+          "eyebrow": "Feedback",
+          "lead": "Set 6−2k=0, so k=3.",
+          "formula": "<math display=\"block\"><msub><mi>T</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>C</mi><mo>(</mo><mn>6</mn><mo>,</mo><mi>k</mi><mo>)</mo><msup><mi>x</mi><mrow><mn>6</mn><mo>−</mo><mi>k</mi></mrow></msup><msup><mrow><mo>(</mo><mfrac><mn>2</mn><mi>x</mi></mfrac><mo>)</mo></mrow><mi>k</mi></msup><mo>=</mo><mi>C</mi><mo>(</mo><mn>6</mn><mo>,</mo><mi>k</mi><mo>)</mo><msup><mn>2</mn><mi>k</mi></msup><msup><mi>x</mi><mrow><mn>6</mn><mo>−</mo><mn>2</mn><mi>k</mi></mrow></msup></math>",
+          "purpose": "answer",
+          "blocks": [
+            {
+              "title": "Find k",
+              "text": "From 6−2k=0, k=3."
+            },
+            {
+              "title": "Evaluate",
+              "text": "C(6,3)·2³ = 20·8 = 160."
+            }
+          ],
+          "cue": "Check condition",
+          "takeaway": "When the exponent is 0, the term is independent of x.",
+          "answer_to": "practice-constant-term"
+        },
+        {
+          "layout": "summary",
+          "title": "General-term method",
+          "eyebrow": "Recap",
+          "lead": "Turn a specified term into an equation in k.",
+          "purpose": "recap",
+          "blocks": [
+            {
+              "title": "General term",
+              "text": "The (k+1)-th term: C(n,k)a^(n−k)b^k."
+            },
+            {
+              "title": "Locate",
+              "text": "Use the required exponent to form an equation in k."
+            },
+            {
+              "title": "Check",
+              "text": "Substitute k back into the general term and check the coefficient and sign."
+            }
+          ],
+          "cue": "Method to keep",
+          "takeaway": "Write the general term, then impose the condition on the exponent or coefficient."
+        }
+      ]
+    }
+  }
+}
