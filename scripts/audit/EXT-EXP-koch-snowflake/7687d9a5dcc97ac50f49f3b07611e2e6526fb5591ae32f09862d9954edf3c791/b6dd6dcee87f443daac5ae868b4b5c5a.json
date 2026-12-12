@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "topic_id": "EXT-EXP-koch-snowflake",
+  "fingerprint": "7687d9a5dcc97ac50f49f3b07611e2e6526fb5591ae32f09862d9954edf3c791",
+  "call_id": "b6dd6dcee87f443daac5ae868b4b5c5a",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "c764d002d742b6df90c8ff49afefca878dde62ded9d8ed3cfc477c14a90214b7",
+  "image_sha256": [],
+  "repair_round": 0,
+  "usage": {
+    "input": 49628,
+    "output": 19073,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15716,
+    "totalTokens": 68701
+  },
+  "outcome": "completed",
+  "output_sha256": "d8a5ee697221a20dbc1c96706c273fd5f7bea2f53a3e90ea36e832a87e8e220d",
+  "completed_at": "2026-12-12T19:59:16.415757+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "科赫雪花：无限周长，有限面积",
+      "series": "高中数学 · 极限拓展",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "能计算科赫雪花的 P_n 与 A_n，并解释周长发散、面积收敛。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "无限周长，有限面积？",
+          "eyebrow": "高中 · 极限",
+          "lead": "从第 0 代起，算 P_n 与 A_n。",
+          "blocks": [
+            {
+              "title": "目标",
+              "text": "看发散与收敛。"
+            }
+          ],
+          "cue": "先看悖论",
+          "takeaway": "边更多更短，周长可无限，面积仍有限。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "构造规则",
+          "lead": "从边长 s>0 的等边三角形开始；把每条边 3 等分，中间段向外换成 2 条边。",
+          "formula": "<math display=\"block\"><msub><mi>N</mi><mi>n</mi></msub><mo>=</mo><mn>3</mn><mo>·</mo><msup><mn>4</mn><mi>n</mi></msup></math>",
+          "blocks": [
+            {
+              "title": "边数",
+              "text": "旧边变成 4 条新边。"
+            },
+            {
+              "title": "长度",
+              "text": "每条新边长为 s/3^n。"
+            }
+          ],
+          "cue": "看倍数",
+          "takeaway": "边长缩为 1/3，边数每代乘 4。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "周长为何发散",
+          "lead": "第 n 代每条边长为 s/3^n，共有 3·4^n 条边。",
+          "formula": "<math display=\"block\"><msub><mi>P</mi><mi>n</mi></msub><mo>=</mo><mn>3</mn><mi>s</mi><msup><mrow><mo>(</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mo>)</mo></mrow><mi>n</mi></msup></math>",
+          "blocks": [
+            {
+              "title": "代入",
+              "text": "边数 × 边长。"
+            },
+            {
+              "title": "极限",
+              "text": "因 4/3>1，P_n→∞。"
+            }
+          ],
+          "cue": "抓公比",
+          "takeaway": "4/3>1，所以 P_n 无上界。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "新增面积",
+          "lead": "第 n 代新增 3·4^{n−1} 个小三角形，每个面积为 A_0/9^n。",
+          "formula": "<math display=\"block\"><mi>Δ</mi><msub><mi>A</mi><mi>n</mi></msub><mo>=</mo><mfrac><msub><mi>A</mi><mn>0</mn></msub><mn>3</mn></mfrac><msup><mrow><mo>(</mo><mfrac><mn>4</mn><mn>9</mn></mfrac><mo>)</mo></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>,</mo><mi>n</mi><mo>≥</mo><mn>1</mn></math>",
+          "blocks": [
+            {
+              "title": "第 1 代",
+              "text": "新增 3 个三角形，边长 s/3。"
+            },
+            {
+              "title": "公比",
+              "text": "新增面积按 4/9 缩小。"
+            }
+          ],
+          "cue": "数新增",
+          "takeaway": "新增面积可写成几何级数。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "有限面积",
+          "lead": "把新增面积相加，公比为 4/9<1。",
+          "formula": "<math display=\"block\"><msub><mi>A</mi><mi>∞</mi></msub><mo>=</mo><msub><mi>A</mi><mn>0</mn></msub><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><mfrac><mn>1</mn><mn>3</mn></mfrac><mrow><mn>1</mn><mo>−</mo><mfrac><mn>4</mn><mn>9</mn></mfrac></mrow></mfrac><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>8</mn><msub><mi>A</mi><mn>0</mn></msub></mrow><mn>5</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "求和",
+              "text": "几何级数收敛。"
+            },
+            {
+              "title": "结论",
+              "text": "A∞=8A_0/5，面积有限。"
+            }
+          ],
+          "cue": "取极限",
+          "takeaway": "P_n 发散，而 A_n 收敛。"
+        },
+        {
+          "layout": "methods",
+          "purpose": "example",
+          "title": "例：s=1",
+          "lead": "边长为 1 时，先算 P_1，再算 A_1。",
+          "formula": "<math display=\"block\"><msub><mi>P</mi><mn>1</mn></msub><mo>=</mo><mn>4</mn><mo>,</mo><msub><mi>A</mi><mn>1</mn></msub><mo>=</mo><msub><mi>A</mi><mn>0</mn></msub><mo>+</mo><mfrac><msub><mi>A</mi><mn>0</mn></msub><mn>3</mn></mfrac><mo>=</mo><mfrac><msqrt><mn>3</mn></msqrt><mn>3</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "第 0 代",
+              "text": "P_0=3，A_0=√3/4。"
+            },
+            {
+              "title": "第 1 代",
+              "text": "P_1=4，A_1=√3/3。"
+            }
+          ],
+          "cue": "跟算一代",
+          "takeaway": "每代周长乘 4/3，新增面积为 A_0/3。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "独立练习",
+          "lead": "边长取 2，求 P_2 与 A_2 的精确值。",
+          "blocks": [
+            {
+              "title": "任务",
+              "text": "用 P_n 公式；面积加上前 2 代的新增项。"
+            }
+          ],
+          "cue": "先自己算",
+          "takeaway": "分开算周长与面积；面积别漏代。",
+          "question_id": "koch-s2-p2-a2"
+        },
+        {
+          "layout": "summary",
+          "purpose": "answer",
+          "title": "答案与反馈",
+          "lead": "P_2=32/3，A_2=40√3/27。",
+          "formula": "<math display=\"block\"><msub><mi>P</mi><mn>2</mn></msub><mo>=</mo><mfrac><mn>32</mn><mn>3</mn></mfrac><mo>,</mo><msub><mi>A</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mn>40</mn><msqrt><mn>3</mn></msqrt></mrow><mn>27</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "周长",
+              "text": "P_2=3·2·(4/3)^2=32/3。"
+            },
+            {
+              "title": "面积",
+              "text": "A_2=√3(1+1/3+4/27)=40√3/27。"
+            },
+            {
+              "title": "易错点",
+              "text": "只算第 1 代的新增项。"
+            }
+          ],
+          "cue": "对照反馈",
+          "takeaway": "第 2 代要加上 12 个新增三角形。",
+          "answer_to": "koch-s2-p2-a2"
+        }
+      ]
+    },
+    "en": {
+      "title": "Koch snowflake: infinite perimeter, finite area",
+      "series": "High school · Limits extension",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Compute P_n and A_n for the Koch snowflake, and explain why perimeter diverges while area converges.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "Koch: infinite edge",
+          "eyebrow": "High school · Limits",
+          "lead": "From generation 0, compute P_n and A_n.",
+          "blocks": [
+            {
+              "title": "Goal",
+              "text": "See divergence and convergence."
+            }
+          ],
+          "cue": "Start with paradox",
+          "takeaway": "Infinite perimeter can coexist with finite area."
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "Construction rule",
+          "lead": "Start with an equilateral triangle of side s>0; split each edge into 3 equal parts and replace the middle part by 2 outward sides.",
+          "formula": "<math display=\"block\"><msub><mi>N</mi><mi>n</mi></msub><mo>=</mo><mn>3</mn><mo>·</mo><msup><mn>4</mn><mi>n</mi></msup></math>",
+          "blocks": [
+            {
+              "title": "Edge count",
+              "text": "Each old edge becomes 4 new edges."
+            },
+            {
+              "title": "Length",
+              "text": "Each new edge has length s/3^n."
+            }
+          ],
+          "cue": "Use multiples",
+          "takeaway": "Length shrinks by 1/3; edge count multiplies by 4 each generation."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "Why perimeter diverges",
+          "lead": "At generation n, each edge has length s/3^n and there are 3·4^n edges.",
+          "formula": "<math display=\"block\"><msub><mi>P</mi><mi>n</mi></msub><mo>=</mo><mn>3</mn><mi>s</mi><msup><mrow><mo>(</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mo>)</mo></mrow><mi>n</mi></msup></math>",
+          "blocks": [
+            {
+              "title": "Substitute",
+              "text": "Edge count × edge length."
+            },
+            {
+              "title": "Limit",
+              "text": "Since 4/3>1, P_n→∞."
+            }
+          ],
+          "cue": "Use ratio",
+          "takeaway": "4/3>1, so P_n has no upper bound."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "Added area",
+          "lead": "Generation n adds 3·4^{n−1} small triangles, each with area A_0/9^n.",
+          "formula": "<math display=\"block\"><mi>Δ</mi><msub><mi>A</mi><mi>n</mi></msub><mo>=</mo><mfrac><msub><mi>A</mi><mn>0</mn></msub><mn>3</mn></mfrac><msup><mrow><mo>(</mo><mfrac><mn>4</mn><mn>9</mn></mfrac><mo>)</mo></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>,</mo><mi>n</mi><mo>≥</mo><mn>1</mn></math>",
+          "blocks": [
+            {
+              "title": "Generation 1",
+              "text": "3 new triangles, each side s/3."
+            },
+            {
+              "title": "Ratio",
+              "text": "Added area scales by 4/9."
+            }
+          ],
+          "cue": "Count additions",
+          "takeaway": "The added areas form a geometric series."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "Finite area",
+          "lead": "Sum the added areas; the ratio is 4/9<1.",
+          "formula": "<math display=\"block\"><msub><mi>A</mi><mi>∞</mi></msub><mo>=</mo><msub><mi>A</mi><mn>0</mn></msub><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><mfrac><mn>1</mn><mn>3</mn></mfrac><mrow><mn>1</mn><mo>−</mo><mfrac><mn>4</mn><mn>9</mn></mfrac></mrow></mfrac><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>8</mn><msub><mi>A</mi><mn>0</mn></msub></mrow><mn>5</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Sum",
+              "text": "The geometric series converges."
+            },
+            {
+              "title": "Conclusion",
+              "text": "A_∞=8A_0/5, so the area is finite."
+            }
+          ],
+          "cue": "Take the limit",
+          "takeaway": "P_n diverges while A_n converges."
+        },
+        {
+          "layout": "methods",
+          "purpose": "example",
+          "title": "Example: s=1",
+          "lead": "With side 1, compute P_1 first, then A_1.",
+          "formula": "<math display=\"block\"><msub><mi>P</mi><mn>1</mn></msub><mo>=</mo><mn>4</mn><mo>,</mo><msub><mi>A</mi><mn>1</mn></msub><mo>=</mo><msub><mi>A</mi><mn>0</mn></msub><mo>+</mo><mfrac><msub><mi>A</mi><mn>0</mn></msub><mn>3</mn></mfrac><mo>=</mo><mfrac><msqrt><mn>3</mn></msqrt><mn>3</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Generation 0",
+              "text": "P_0=3, A_0=√3/4."
+            },
+            {
+              "title": "Generation 1",
+              "text": "P_1=4, A_1=√3/3."
+            }
+          ],
+          "cue": "Follow one step",
+          "takeaway": "Perimeter multiplies by 4/3 each step; added area is A_0/3."
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "Independent practice",
+          "lead": "Take side 2 and find the exact values of P_2 and A_2.",
+          "blocks": [
+            {
+              "title": "Task",
+              "text": "Use the P_n formula; add the area increments for the first 2 generations."
+            }
+          ],
+          "cue": "Try it first",
+          "takeaway": "Compute perimeter and area separately; do not miss a generation.",
+          "question_id": "koch-s2-p2-a2"
+        },
+        {
+          "layout": "summary",
+          "purpose": "answer",
+          "title": "Answer and feedback",
+          "lead": "P_2=32/3, A_2=40√3/27.",
+          "formula": "<math display=\"block\"><msub><mi>P</mi><mn>2</mn></msub><mo>=</mo><mfrac><mn>32</mn><mn>3</mn></mfrac><mo>,</mo><msub><mi>A</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mn>40</mn><msqrt><mn>3</mn></msqrt></mrow><mn>27</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Perimeter",
+              "text": "P_2=3·2·(4/3)^2=32/3."
+            },
+            {
+              "title": "Area",
+              "text": "A_2=√3(1+1/3+4/27)=40√3/27."
+            },
+            {
+              "title": "Common slip",
+              "text": "Only using the generation 1 increment."
+            }
+          ],
+          "cue": "Check feedback",
+          "takeaway": "Generation 2 adds 12 new triangles.",
+          "answer_to": "koch-s2-p2-a2"
+        }
+      ]
+    }
+  }
+}
