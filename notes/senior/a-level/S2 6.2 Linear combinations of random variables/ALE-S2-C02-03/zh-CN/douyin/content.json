@@ -1,0 +1,150 @@
+{
+  "title": "正态与泊松变量的组合",
+  "series": "A-Level S2 · 随机变量",
+  "theme": "textbook",
+  "mode": "student-feed",
+  "goal": "能判断独立正态变量线性组合与独立泊松变量之和的分布参数。",
+  "platform": "douyin",
+  "stage": "a-level",
+  "language": "zh-CN",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "title": "正态与泊松变量组合",
+      "purpose": "hook",
+      "eyebrow": "A-Level S2 · 随机变量",
+      "lead": "独立正态：均值按系数相加，方差用系数平方；泊松和：参数相加。",
+      "cue": "先看规则",
+      "takeaway": "先检查独立性。"
+    },
+    {
+      "layout": "concept",
+      "title": "正态组合：先定均值",
+      "purpose": "explain",
+      "lead": "若 X、Y 独立且均为正态，则 aX+bY 仍为正态。",
+      "formula": "<math display=\"block\"><mi>a</mi><mi>X</mi><mo>+</mo><mi>b</mi><mi>Y</mi><mo>∼</mo><mi>N</mi><mo>(</mo><mi>μ</mi><mo>,</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>)</mo></math>",
+      "blocks": [
+        {
+          "title": "均值",
+          "math": "<math display=\"block\"><mi>μ</mi><mo>=</mo><mi>a</mi><msub><mi>μ</mi><mi>X</mi></msub><mo>+</mo><mi>b</mi><msub><mi>μ</mi><mi>Y</mi></msub></math>",
+          "tone": "neutral"
+        }
+      ],
+      "cue": "先做均值",
+      "takeaway": "均值直接按系数缩放后相加。"
+    },
+    {
+      "layout": "concept",
+      "title": "正态组合：方差用平方",
+      "purpose": "explain",
+      "lead": "独立时没有协方差项；系数要平方。",
+      "formula": "<math display=\"block\"><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><msubsup><mi>σ</mi><mi>X</mi><mn>2</mn></msubsup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><msubsup><mi>σ</mi><mi>Y</mi><mn>2</mn></msubsup></math>",
+      "blocks": [
+        {
+          "title": "关键",
+          "text": "N 的第二个参数是方差，不是标准差。",
+          "tone": "accent"
+        }
+      ],
+      "cue": "抓住平方",
+      "takeaway": "方差用系数的平方相加。"
+    },
+    {
+      "layout": "concept",
+      "title": "独立泊松：只加参数",
+      "purpose": "explain",
+      "lead": "若 X~Po(λ)、Y~Po(μ) 独立，则 X+Y 仍为泊松。",
+      "formula": "<math display=\"block\"><mi>X</mi><mo>+</mo><mi>Y</mi><mo>∼</mo><mi>Po</mi><mo>(</mo><mi>λ</mi><mo>+</mo><mi>μ</mi><mo>)</mo></math>",
+      "blocks": [
+        {
+          "title": "只适用于相加",
+          "text": "只适用于独立变量之和；不要推广到 aX+bY。",
+          "tone": "secondary"
+        }
+      ],
+      "cue": "检查条件",
+      "takeaway": "独立泊松相加：参数相加。"
+    },
+    {
+      "layout": "derivation",
+      "title": "例题：2X−Y 的分布",
+      "purpose": "example",
+      "lead": "设 X~N(10,3²)、Y~N(4,2²) 且独立，求 2X−Y 的分布。",
+      "formula": "<math display=\"block\"><mn>2</mn><mi>X</mi><mo>−</mo><mi>Y</mi><mo>∼</mo><mi>N</mi><mo>(</mo><mn>16</mn><mo>,</mo><mn>40</mn><mo>)</mo></math>",
+      "blocks": [
+        {
+          "title": "均值",
+          "text": "E(2X−Y)=2×10−4=16。",
+          "tone": "neutral"
+        },
+        {
+          "title": "方差",
+          "text": "Var(2X−Y)=2²×3²+(−1)²×2²=36+4=40。",
+          "tone": "accent"
+        }
+      ],
+      "cue": "逐步核对",
+      "takeaway": "均值照算；方差加平方系数乘方差。"
+    },
+    {
+      "layout": "concept",
+      "title": "练习：3X+Y 的参数",
+      "purpose": "practice",
+      "lead": "已知 X~N(5,2²)、Y~N(1,1²) 独立，求 3X+Y 的均值和方差。",
+      "formula": "<math display=\"block\"><mn>3</mn><mi>X</mi><mo>+</mo><mi>Y</mi></math>",
+      "blocks": [
+        {
+          "title": "先写两个参数",
+          "text": "只写均值和方差，先不展开。",
+          "tone": "neutral"
+        }
+      ],
+      "cue": "独立完成",
+      "takeaway": "先算均值，再平方系数算方差。",
+      "question_id": "normal-practice-1"
+    },
+    {
+      "layout": "derivation",
+      "title": "反馈：3X+Y 的参数",
+      "purpose": "answer",
+      "lead": "核对均值与方差；N 的第二个参数是方差。",
+      "formula": "<math display=\"block\"><mn>3</mn><mi>X</mi><mo>+</mo><mi>Y</mi><mo>∼</mo><mi>N</mi><mo>(</mo><mn>16</mn><mo>,</mo><mn>37</mn><mo>)</mo></math>",
+      "blocks": [
+        {
+          "title": "均值",
+          "text": "E(3X+Y)=3×5+1=16。",
+          "tone": "neutral"
+        },
+        {
+          "title": "方差",
+          "text": "Var(3X+Y)=3²×2²+1²×1²=36+1=37。",
+          "tone": "accent"
+        }
+      ],
+      "cue": "核对条件",
+      "takeaway": "答案：均值 16，方差 37。",
+      "answer_to": "normal-practice-1"
+    },
+    {
+      "layout": "summary",
+      "title": "两类组合，一页分清",
+      "purpose": "recap",
+      "lead": "正态看线性组合；泊松只处理独立变量之和。",
+      "blocks": [
+        {
+          "title": "独立正态",
+          "text": "均值按系数相加；方差用系数平方相加。",
+          "tone": "accent"
+        },
+        {
+          "title": "独立泊松",
+          "text": "只把参数相加：X+Y~Po(λ+μ)；不要推广到 aX+bY。",
+          "tone": "secondary"
+        }
+      ],
+      "cue": "最后检查",
+      "takeaway": "先判断独立性和分布类型，再选规则。"
+    }
+  ]
+}
