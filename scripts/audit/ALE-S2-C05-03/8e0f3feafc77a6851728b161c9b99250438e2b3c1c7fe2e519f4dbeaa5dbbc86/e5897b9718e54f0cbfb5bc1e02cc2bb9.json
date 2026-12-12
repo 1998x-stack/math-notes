@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S2-C05-03",
+  "fingerprint": "8e0f3feafc77a6851728b161c9b99250438e2b3c1c7fe2e519f4dbeaa5dbbc86",
+  "call_id": "e5897b9718e54f0cbfb5bc1e02cc2bb9",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "091a4822dc6e08c14a820a84e32f0b46ea26d1c5d07db37243000ea6ff73371d",
+  "image_sha256": [],
+  "usage": {
+    "input": 51498,
+    "output": 23297,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 22728,
+    "totalTokens": 74795
+  },
+  "outcome": "completed",
+  "output_sha256": "ea6681716c6a52cb0c9e0ba32e96930e961f3375f5aaa5bac2d628976fe29854",
+  "completed_at": "2026-12-12T19:56:03.603369+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover block says 'large sample: use s' but the Chinese says '大样本用 s 近似'; the approximation qualifier is missing. Change the English to 'large sample: use s as an approximation' so the cover does not imply an exact test."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The conditions state a normal population and known/unknown sigma but omit that the sample must be random with independent observations. Without this, Var(xbar)=sigma^2/n and the large-sample z approximation are not justified. Add 'random sample/independent observations' to the conditions and to both worked examples."
+      }
+    ],
+    "evidence": [
+      "Page 4 zh/en: z=(52.3-50)/(5/sqrt(25))=2.3; one-tailed alpha=0.05 critical value 1.645; 2.3>1.645, so reject H0 and support H1: mu>50. Both languages agree.",
+      "Pages 6-7 zh/en: z=(51.2-50)/(6/sqrt(36))=1.2; two-tailed alpha=0.05 critical values +/-1.96; -1.96<1.2<1.96, so do not reject H0. Both languages agree.",
+      "Page 2 zh/en: H0: mu=mu0 vs H1: mu>mu0 is a valid one-sided setup; the text correctly notes the alternative may be one- or two-sided, and page 6 gives the two-sided version.",
+      "Page 3 zh/en: z=(xbar-mu0)/(sigma/sqrt(n)) and the standard-error explanation are consistent; pages 3 and 5 correctly describe the unknown-sigma large-sample substitution by s as approximate.",
+      "Pages 1-7 translation check: the hypotheses, calculations, decisions, and the 'do not reject is not proof of H0' wording are mathematically equivalent in zh-CN and en, apart from the page-1 missing 'approximate' qualifier.",
+      "No figures are present, so no figure-coordinate check applies; source scope is consistent with 9709 S2 hypothesis testing of means, and the deck does not claim an official past-paper source."
+    ]
+  }
+}
