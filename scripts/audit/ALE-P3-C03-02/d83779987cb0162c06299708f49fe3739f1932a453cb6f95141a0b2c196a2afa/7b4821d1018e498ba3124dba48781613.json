@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P3-C03-02",
+  "fingerprint": "d83779987cb0162c06299708f49fe3739f1932a453cb6f95141a0b2c196a2afa",
+  "call_id": "7b4821d1018e498ba3124dba48781613",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "87d3d61b3c5defd15a2b7d7eecfa66e7261acae38049e01e0f64b7a31f2749e5",
+  "image_sha256": [],
+  "usage": {
+    "input": 51936,
+    "output": 15776,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15009,
+    "totalTokens": 67712
+  },
+  "outcome": "completed",
+  "output_sha256": "1b0134d19accb540af274a5235d0e4b067bc20ee42c4626ffee186d4b38e1135",
+  "completed_at": "2026-12-12T18:21:10.597458+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck's goal/cover and source description promise sum/difference, proof and reciprocal identities, but the sequence only states the sine difference and double-angle identities and simplifies twice; it omits the sum formula, a proof example and reciprocal identities (sec/csc/cot). Either add these pages with domains or narrow the title/goal/summary to the covered scope."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The main formula card displays only sin(A−B); the expansion sinAcosB−cosAsinB is in a separate block with no equality sign, so the difference identity is never written as a complete identity. Display the full equation sin(A−B)=sinAcosB−cosAsinB or explicitly label LHS/RHS."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The lead says to set the two angles equal in the sum formula, but the deck has only the difference formula and never introduces sin(A+B). Show the sum identity before setting A=B, or rewrite the lead to avoid referencing an unstated formula."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The block labelled '倒数 / Reciprocal' says 'before using tangent, check cosine is nonzero'. This is a quotient/tangent domain condition, not a reciprocal identity. Rename it to tangent/quotient and state tanθ=sinθ/cosθ, cosθ≠0, or replace it with actual reciprocal identities secθ=1/cosθ, cscθ=1/sinθ, cotθ=cosθ/sinθ with domains."
+      }
+    ],
+    "evidence": [
+      "Page 4 zh/en: sin2x/(1+cos2x) = (2 sinx cosx)/(2 cos^2 x) = tanx; the denominator is nonzero exactly when cosx≠0, so the stated condition is correct.",
+      "Pages 5-6 zh/en: given sin2θ≠0, (1−cos2θ)/sin2θ = (2 sin^2θ)/(2 sinθ cosθ) = tanθ; sin2θ≠0 implies sinθ≠0 and cosθ≠0, so the cancellation and tanθ answer are valid.",
+      "Pages 2-3 formulas: sin(A−B)=sinAcosB−cosAsinB, sin2A=2sinAcosA, and cos2A=cos^2 A−sin^2 A=1−2sin^2 A=2cos^2 A−1 are mathematically correct as identities on the reals.",
+      "Translation check: pages 1-6 have equivalent variables, operations, conditions and answers across zh-CN and en; page 7 '倒数/Reciprocal' is a literal equivalent, but both versions mislabel a tangent-domain condition as a reciprocal identity.",
+      "Scope check: the cover/goal mention sum/difference, proof and reciprocal identities, while the cards actually teach only the sine difference identity and double-angle simplifications; page 3 refers to an unshown sum formula, and no reciprocal function or proof example appears."
+    ]
+  }
+}
