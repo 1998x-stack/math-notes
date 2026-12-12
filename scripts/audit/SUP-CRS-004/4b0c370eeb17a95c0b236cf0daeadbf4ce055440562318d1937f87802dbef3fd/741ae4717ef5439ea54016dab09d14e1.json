@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-CRS-004",
+  "fingerprint": "4b0c370eeb17a95c0b236cf0daeadbf4ce055440562318d1937f87802dbef3fd",
+  "call_id": "741ae4717ef5439ea54016dab09d14e1",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "85a4509b36c8e7b141851baaab44dcbf1f00e4e3f7b6a6436750418a48cc16da",
+  "image_sha256": [],
+  "usage": {
+    "input": 50890,
+    "output": 19585,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18779,
+    "totalTokens": 70475
+  },
+  "outcome": "completed",
+  "output_sha256": "c84e1a8487fe80a3f6a544f1727e34a755ccfe23def9e0c97e600cccaeb790af",
+  "completed_at": "2026-12-12T22:12:24.332151+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The cover checklist and '缺一项就降级' / 'Missing item weakens the claim' treat measure, unit, time, sample and scale as universally mandatory. Time is not applicable to every cross-sectional chart, and sample/scale may be irrelevant for an illustrative diagram. Make the checklist conditional: identify which metadata are applicable and whether the title states them; otherwise the deck teaches an overgeneralised rule and its own practice chart is 'downgraded' for missing time/scale."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The part-whole percentage statement gives only N>0. Since a is defined as 'the part' of total N, the domain should also state 0≤a≤N (with N>0 for division). Without this, a>N yields >100% and contradicts the part-whole definition. Either add the bound or explicitly define the quantity as a rate that may exceed 100%."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The 'correct' alternative 'keep 0 or draw and label the break' is insufficient for bar charts. A labelled break still makes bar lengths non-proportional: with baseline 19, 20 and 25 are drawn as 1 and 6 units, a 6:1 visual ratio against the true 25:20=1.25:1. Require a zero baseline for bar-length encoding; if a break is unavoidable, label it and state that lengths are not proportional, and prefer a dot/line chart for truncated scales."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The feedback says 30% '只代表有效样本…不是全部市民' / 'Valid sample: 30% met it; not all residents.' The arithmetic is correct, but the wording can teach that sample data never support population estimates. A representative sample can estimate a population proportion with uncertainty. Correct to: '30% of the 800 respondents; whether/how this generalises to all residents depends on the sampling design and margin of error; the title's exact 40% claim is unsupported.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Translation inequivalence: Chinese Step 2 says '18÷40=0.45=45%，与图题一致'; English Step 2 omits 'matches the chart title' and gives only the calculation. Add the consistency check to English so both versions make the same pedagogical point."
+      }
+    ],
+    "evidence": [
+      "Page 4: 18/40 = 0.45 = 45%; the example is arithmetically correct and the denominator 40 is positive.",
+      "Pages 5-6: 240/800 = 0.30 = 30%; page 5 does not leak 30%, and q1 on page 5 is answered by answer_to q1 on page 6.",
+      "Page 3: baseline 19 makes 20 and 25 appear as 1 and 6 units (6:1), while the true ratio is 25:20 = 1.25:1; this supports the axis-break issue.",
+      "Page 2: a/N×100% is valid for N>0, but the prose 'a is the part' requires 0≤a≤N for a part-whole share.",
+      "Both languages preserve the same percentage formulas and numerical answers; page order and practice/answer pairing match. Page 4 has the noted omitted consistency phrase in English.",
+      "The deck has six student-feed cards: hook, explain, comparison, worked example, practice, answer/recap; the example-practice-feedback sequence is present."
+    ]
+  }
+}
