@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-070",
+  "fingerprint": "91aea5ed1d68d2cfdd76e0ee15a54a8d75f02619e54556d6dfa6b1b899d4ec7a",
+  "call_id": "6321804d23fc45608837218856a5af07",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "47c77930ad437eab9e1a4d8887163796a44aad210400a283c637eeba8d5f7281",
+  "image_sha256": [],
+  "usage": {
+    "input": 50867,
+    "output": 19510,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18923,
+    "totalTokens": 70377
+  },
+  "outcome": "completed",
+  "output_sha256": "61c01b8b26f0e7f5349c8e862909084bf51750d71db9750e88e43472ae3cd626",
+  "completed_at": "2026-12-12T23:17:44.500452+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English lead reduces '甲组4人，平均80；乙组2人，平均92' to 'A: 4 at 80; B: 2 at 92'. It drops the explicit group-size and mean labels and can be read as four individual scores of 80 rather than a group mean; change it to 'A: 4 people, mean 80; B: 2 people, mean 92.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English wrong-method block says 'Direct mean: 86.' The value 86 is the average of the two group means, not the mean of all six scores (which is 84). Change it to 'Averaging the two means gives 86.' to preserve the Chinese meaning and avoid mislabeling the wrong method."
+      }
+    ],
+    "evidence": [
+      "Page 3 zh-CN and en worked example re-solved: 4×80=320; 2×92=184; 320+184=504; 4+2=6; 504/6=84. The naive average of group means is (80+92)/2=86, so the numerical worked example is correct.",
+      "Pages 4-5 zh-CN and en exercise re-solved: 3×70=210; 2×85=170; 210+170=380; 3+2=5; 380/5=76. The practice card has question_id 'q_combined_practice' and the next card has answer_to 'q_combined_practice'; answer 76 is correct.",
+      "Page 2 formula is the weighted combined mean (n1×m1+n2×m2)/(n1+n2). The deck states group sizes are positive and requires a consistent recording standard, so the stated domain assumptions are preserved.",
+      "Pages 1-6 have no figure, figure_spec, or figure_scene fields; there are no diagram geometry or label claims to verify. No P0 mathematical error or answer leak was found; the issue is English mathematical wording on page 3.",
+      "Translation comparison found the Chinese and English decks match in page order, numerical data, formula structure, practice/answer pairing, and summary; the only non-equivalent wording is the page 3 English lead and wrong-method label noted above."
+    ]
+  }
+}
