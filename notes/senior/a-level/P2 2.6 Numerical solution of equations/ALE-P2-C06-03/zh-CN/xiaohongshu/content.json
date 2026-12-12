@@ -1,0 +1,155 @@
+{
+  "title": "数值解的精度与验证",
+  "series": "A-Level P2 · 数值方法",
+  "theme": "textbook",
+  "platform": "xiaohongshu",
+  "stage": "a-level",
+  "language": "zh-CN",
+  "content_type": "notes",
+  "mode": "student-feed",
+  "goal": "能按指定小数位报告近似根，代回检查舍入区间，并说明迭代不收敛的风险。",
+  "cards": [
+    {
+      "layout": "cover",
+      "purpose": "hook",
+      "title": "数值根的精度",
+      "eyebrow": "A-Level P2 · 数值方法",
+      "lead": "按指定小数位报告近似根，并用代回检查。",
+      "cue": "先定精度",
+      "takeaway": "根、误差和收敛性分别检查。"
+    },
+    {
+      "layout": "concept",
+      "purpose": "explain",
+      "title": "误差还是残差",
+      "lead": "绝对误差量近似根到真实根的距离；残差量代回方程后的偏差。",
+      "formula": "<math display=\"block\"><mrow><mo>|</mo><msub><mi>x</mi><mi>n</mi></msub><mo>−</mo><mi>α</mi><mo>|</mo></mrow></math>",
+      "blocks": [
+        {
+          "title": "绝对误差",
+          "text": "|x_n−α| 需要真实根 α，题目精度针对的是它。",
+          "tone": "accent"
+        },
+        {
+          "title": "残差",
+          "text": "|f(x_n)| 可用于代回检验，但一般不等于绝对误差。",
+          "tone": "neutral"
+        }
+      ],
+      "cue": "分清对象",
+      "takeaway": "小数位要求看根误差；残差小只是辅助证据。"
+    },
+    {
+      "layout": "derivation",
+      "purpose": "example",
+      "title": "例题：迭代到 4 位小数",
+      "lead": "解 x^2−2=0，取初值 1，用右侧迭代。",
+      "formula": "<math display=\"block\"><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mrow><msub><mi>x</mi><mi>n</mi></msub><mo>+</mo><mn>1</mn></mrow></mfrac></mrow></math>",
+      "blocks": [
+        {
+          "title": "迭代值",
+          "text": "x1=1.5，x2=1.4，x6≈1.4142。",
+          "tone": "accent"
+        },
+        {
+          "title": "区间核验",
+          "text": "f(1.41415)<0<f(1.41425)，根在区间内，保留 4 位小数为 1.4142。",
+          "tone": "accent"
+        }
+      ],
+      "cue": "看区间",
+      "takeaway": "4 位小数由舍入区间决定，不由最后一步差值单独决定。"
+    },
+    {
+      "layout": "comparison",
+      "purpose": "explain",
+      "title": "有不动点还不够",
+      "lead": "有不动点只给候选；还要检查 g 在根附近是否稳定。",
+      "formula": "<math display=\"block\"><mrow><mo>|</mo><msup><mi>g</mi><mo>′</mo></msup><mo>(</mo><mi>α</mi><mo>)</mo><mo>|</mo><mo>&lt;</mo><mn>1</mn></mrow></math>",
+      "blocks": [
+        {
+          "title": "有不动点即可",
+          "text": "g(α)=α 就保证收敛。",
+          "role": "wrong",
+          "tone": "neutral"
+        },
+        {
+          "title": "反例",
+          "text": "g(x)=2/x 从 1 起：1,2,1,2,…；α=√2，|g′(√2)|=1，不收敛。",
+          "role": "correct",
+          "tone": "accent"
+        }
+      ],
+      "cue": "查稳定性",
+      "takeaway": "先验证 |g′(α)|<1；仅有不动点或迭代值接近都不够。"
+    },
+    {
+      "layout": "concept",
+      "purpose": "practice",
+      "title": "独立练习：3 位小数",
+      "lead": "先独立完成，再翻下一页核对。",
+      "formula": "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mi>x</mi><mo>−</mo><mn>1</mn></mrow></math>",
+      "blocks": [
+        {
+          "title": "题面",
+          "text": "f(1.3245)<0<f(1.3255)。求根到 3 位小数。",
+          "tone": "neutral"
+        },
+        {
+          "title": "追问",
+          "text": "若最后两步迭代值很接近，能否直接断定收敛？",
+          "tone": "accent"
+        }
+      ],
+      "cue": "先做再翻",
+      "takeaway": "写出舍入区间，并说明收敛依据。",
+      "question_id": "ALE-P2-C06-03-practice-1"
+    },
+    {
+      "layout": "summary",
+      "purpose": "answer",
+      "title": "反馈：根为 1.325",
+      "lead": "用给定区间完成舍入；收敛性要另证。",
+      "blocks": [
+        {
+          "title": "舍入",
+          "text": "f(1.3245)<0<f(1.3255)，根在区间内，所以 3 位小数为 1.325。",
+          "tone": "accent"
+        },
+        {
+          "title": "收敛",
+          "text": "最后两步接近只是线索；需检查 |g'(α)|<1 或稳定区间。",
+          "tone": "neutral"
+        }
+      ],
+      "cue": "对答案",
+      "takeaway": "答案 1.325；收敛声明必须有额外依据。",
+      "answer_to": "ALE-P2-C06-03-practice-1"
+    },
+    {
+      "layout": "summary",
+      "purpose": "recap",
+      "title": "三步交付",
+      "lead": "先定位根，再按精度舍入，最后验证收敛与残差。",
+      "blocks": [
+        {
+          "title": "定位",
+          "text": "用符号变化或图像锁定根所在区间。",
+          "tone": "neutral"
+        },
+        {
+          "title": "舍入",
+          "text": "按题目小数位报告，并用舍入区间核对。",
+          "tone": "accent"
+        },
+        {
+          "title": "验证",
+          "text": "代回看残差；收敛性看迭代函数，不只看差值。",
+          "tone": "neutral"
+        }
+      ],
+      "cue": "交付前",
+      "takeaway": "根、舍入区间、收敛依据三者齐全再交付。"
+    }
+  ]
+}

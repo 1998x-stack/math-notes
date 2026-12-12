@@ -1,0 +1,155 @@
+{
+  "title": "Numerical accuracy and verification",
+  "series": "A-Level P2 · Numerical methods",
+  "theme": "textbook",
+  "platform": "xiaohongshu",
+  "stage": "a-level",
+  "language": "en",
+  "content_type": "notes",
+  "mode": "student-feed",
+  "goal": "Report a root to the required decimal places, verify its rounding interval, and explain non-convergence risk.",
+  "cards": [
+    {
+      "layout": "cover",
+      "purpose": "hook",
+      "title": "Root accuracy",
+      "eyebrow": "A-Level P2 · Numerical",
+      "lead": "Report the root to the required decimal places; check by substitution.",
+      "cue": "Fix precision",
+      "takeaway": "Check root, error, convergence."
+    },
+    {
+      "layout": "concept",
+      "purpose": "explain",
+      "title": "Error or residual?",
+      "lead": "Absolute error measures root distance; residual checks substitution.",
+      "formula": "<math display=\"block\"><mrow><mo>|</mo><msub><mi>x</mi><mi>n</mi></msub><mo>−</mo><mi>α</mi><mo>|</mo></mrow></math>",
+      "blocks": [
+        {
+          "title": "Absolute error",
+          "text": "|x_n−α| uses true root α; d.p. refer to it.",
+          "tone": "accent"
+        },
+        {
+          "title": "Residual",
+          "text": "|f(x_n)| tests substitution, not usually the absolute error.",
+          "tone": "neutral"
+        }
+      ],
+      "cue": "Name the object",
+      "takeaway": "Use root error for decimal places; a small residual is only evidence."
+    },
+    {
+      "layout": "derivation",
+      "purpose": "example",
+      "title": "Worked example: 4 d.p.",
+      "lead": "Solve x^2−2=0 from 1 using the iteration.",
+      "formula": "<math display=\"block\"><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mrow><msub><mi>x</mi><mi>n</mi></msub><mo>+</mo><mn>1</mn></mrow></mfrac></mrow></math>",
+      "blocks": [
+        {
+          "title": "Iterates",
+          "text": "x1=1.5, x2=1.4, x6≈1.4142.",
+          "tone": "accent"
+        },
+        {
+          "title": "Interval check",
+          "text": "f(1.41415)<0<f(1.41425), so root lies inside; 4 d.p. gives 1.4142.",
+          "tone": "accent"
+        }
+      ],
+      "cue": "Use an interval",
+      "takeaway": "The 4 d.p. answer follows from the rounding interval, not the last step alone."
+    },
+    {
+      "layout": "comparison",
+      "purpose": "explain",
+      "title": "Fixed point is not enough",
+      "lead": "A fixed point is only a candidate; check stability.",
+      "formula": "<math display=\"block\"><mrow><mo>|</mo><msup><mi>g</mi><mo>′</mo></msup><mo>(</mo><mi>α</mi><mo>)</mo><mo>|</mo><mo>&lt;</mo><mn>1</mn></mrow></math>",
+      "blocks": [
+        {
+          "title": "Fixed point suffices",
+          "text": "g(α)=α guarantees convergence.",
+          "role": "wrong",
+          "tone": "neutral"
+        },
+        {
+          "title": "Counterexample",
+          "text": "g(x)=2/x from 1: 1,2,1,2,…; α=√2, |g′(√2)|=1, not convergent.",
+          "role": "correct",
+          "tone": "accent"
+        }
+      ],
+      "cue": "Check stability",
+      "takeaway": "Verify |g′(α)|<1; a fixed point alone is not enough."
+    },
+    {
+      "layout": "concept",
+      "purpose": "practice",
+      "title": "Practice: 3 d.p.",
+      "lead": "Work independently, then check the next card.",
+      "formula": "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mi>x</mi><mo>−</mo><mn>1</mn></mrow></math>",
+      "blocks": [
+        {
+          "title": "Problem",
+          "text": "f(1.3245)<0<f(1.3255). Find the root to 3 d.p.",
+          "tone": "neutral"
+        },
+        {
+          "title": "Follow-up",
+          "text": "If the last two iterates are very close, can you conclude convergence?",
+          "tone": "accent"
+        }
+      ],
+      "cue": "Try first",
+      "takeaway": "Give the rounding interval and a convergence check.",
+      "question_id": "ALE-P2-C06-03-practice-1"
+    },
+    {
+      "layout": "summary",
+      "purpose": "answer",
+      "title": "Feedback: root 1.325",
+      "lead": "Use the given interval for rounding; convergence needs a separate check.",
+      "blocks": [
+        {
+          "title": "Rounding",
+          "text": "f(1.3245)<0<f(1.3255), so the root lies in the interval; to 3 d.p. it is 1.325.",
+          "tone": "accent"
+        },
+        {
+          "title": "Convergence",
+          "text": "Close final iterates are only a clue; check |g'(α)|<1 or a stable interval.",
+          "tone": "neutral"
+        }
+      ],
+      "cue": "Check answer",
+      "takeaway": "Answer: 1.325; a convergence claim needs extra evidence.",
+      "answer_to": "ALE-P2-C06-03-practice-1"
+    },
+    {
+      "layout": "summary",
+      "purpose": "recap",
+      "title": "Three-step delivery",
+      "lead": "Locate, round, then verify convergence and residual.",
+      "blocks": [
+        {
+          "title": "Locate",
+          "text": "Bracket by a sign change.",
+          "tone": "neutral"
+        },
+        {
+          "title": "Round",
+          "text": "Round to requested d.p.; check the interval.",
+          "tone": "accent"
+        },
+        {
+          "title": "Verify",
+          "text": "Substitute; check g, not just differences.",
+          "tone": "neutral"
+        }
+      ],
+      "cue": "Before delivery",
+      "takeaway": "Deliver root, rounding interval and convergence evidence together."
+    }
+  ]
+}
