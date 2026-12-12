@@ -1,0 +1,61 @@
+# Automated bilingual bundle review (human approval NOT_RUN)
+
+Topic: SUP-SEN-036
+
+Edition: douyin-zh-cn
+
+Fingerprint: c405c0812872c666940353a80affcec50eeaef6e26aae6e0702d641d255bb043
+
+Bilingual bundle hash: 13bbe23e254b103f6052aebc345aa8710337791489f1084653fd60248120542e
+
+## Independent math agent (both languages)
+
+{
+  "verdict": "pass",
+  "checked_languages": [
+    "zh-CN",
+    "en"
+  ],
+  "checked_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "issues": [],
+  "evidence": [
+    "Page 1: The cover rule (swap the quantifier; negate the predicate) is consistent with the formal rules on pages 2–3; zh-CN and en express the same rule.",
+    "Page 2: Both decks give ¬(∀x∈D,P(x)) ⇔ ∃x∈D,¬P(x). This is the correct classical negation: ∀ becomes ∃ and P is negated. The MathML is structurally identical across languages.",
+    "Page 3: Both decks give ¬(∃x∈D,P(x)) ⇔ ∀x∈D,¬P(x). This is the correct existential negation: ∃ becomes ∀ and P is negated. The MathML is structurally identical across languages.",
+    "Page 4: D=ℝ, P(x): x²≥0. Independently: ∀x∈ℝ x²≥0 is true; its negation ∃x∈ℝ x²<0 is false. Both language versions state exactly this and agree.",
+    "Page 5: D=ℤ, P(n): n²≥n. Independently: ∃n∈ℤ n²≥n is true (e.g. n=0 or n=1); the requested negation is ∀n∈ℤ n²<n. Both decks define the same D and P and pose the same task.",
+    "Page 6: The stated negation ∀n∈ℤ n²<n is false because for n=0, 0²=0 and 0<0 is false; n=0 is therefore a counterexample to the universal negation. Both decks give the same inequality and the same n=0 check.",
+    "Translation check: Page-by-page Chinese and English formulas, domains, inequalities, quantifiers, and truth judgments match; no mathematical condition or answer changes between languages. The material is presented as a high-school supplement without claiming official examination-board provenance."
+  ]
+}
+
+## Visual review (this edition)
+
+{
+  "verdict": "pending",
+  "issues": [],
+  "evidence": [
+    "NOT_RUN: visual review explicitly skipped for production"
+  ]
+}
+
+## Cross-edition comparison (first edition reviewer)
+
+{
+  "verdict": "pending",
+  "issues": [],
+  "evidence": [
+    "NOT_RUN: visual review explicitly skipped for production"
+  ]
+}
+
+## Limits
+
+Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
