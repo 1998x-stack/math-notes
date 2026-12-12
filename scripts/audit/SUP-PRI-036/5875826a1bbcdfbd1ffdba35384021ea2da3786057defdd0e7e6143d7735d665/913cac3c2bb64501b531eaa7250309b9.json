@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-036",
+  "fingerprint": "5875826a1bbcdfbd1ffdba35384021ea2da3786057defdd0e7e6143d7735d665",
+  "call_id": "913cac3c2bb64501b531eaa7250309b9",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6c57b0b114005da0658c5ac8cc1da58a65d6073c06e5968314b9cc63bb523884",
+  "image_sha256": [],
+  "usage": {
+    "input": 50836,
+    "output": 14287,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13778,
+    "totalTokens": 65123
+  },
+  "outcome": "completed",
+  "output_sha256": "2913a5db3a10dad75240011cfb270a78f1e18c4ee2774a34074f4e0e30a06b84",
+  "completed_at": "2026-12-12T22:24:03.722713+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English takeaway “Read ‘fill’ or ‘at least’.” is ungrammatical and is not equivalent to the Chinese instruction to check whether the question asks for full groups or the least needed; replace it with a complete instruction such as “Check whether the question asks for full groups or the least needed.”"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Chinese takeaway “问‘装满几盒’，余数不算满盒，但要另写。” overgeneralizes: a remainder should be reported only when the question also asks for leftovers. The English version correctly says “report it if asked”; revise the Chinese to “若还问剩余，另写余数” or equivalent."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English cue “Take away” is ambiguous in a primary arithmetic deck because it commonly means subtraction; replace it with “Key idea” or “Remember”."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English summary “Least vehicles: count the rest.” does not clearly state the round-up rule and is not equivalent to the Chinese “剩余部分也算一份”; replace it with “For the least number of vehicles, any remainder needs one more vehicle.”"
+      }
+    ],
+    "evidence": [
+      "Page 2–3: 38 students at 6 seats per vehicle gives 38 = 6×6 + 2, with 2 < 6; the least number of vehicles is 6 + 1 = 7, and 7×6 = 42 ≥ 38. The numerical reasoning is correct in both languages.",
+      "Page 4–5: 45 biscuits at 6 per box gives 45 = 6×7 + 3, with 3 < 6; there are 7 full boxes and 3 left, and 6×7 + 3 = 45. The answer and check are correct in both languages.",
+      "Page 6 correctly distinguishes using the quotient for full boxes from adding one more group for “least needed” vehicles; no unsupported exam-board provenance or specific grade claim is visible.",
+      "Translation review found the P1 wording defects listed above; no P0 mathematical error was found in the worked example or practice."
+    ]
+  }
+}
