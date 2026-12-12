@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-001",
+  "fingerprint": "b1a81bd3beaf5c53229c1c75d4f5c57ab6db9b89d8ef1137b2aa03c28b6d15e0",
+  "call_id": "0686a1d2d7d9491588b1ed3187c3e26c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "47dbe4174ea46011e94c41d02c5e050c097ff17f1545ec010a1d0edbd920267c",
+  "image_sha256": [],
+  "usage": {
+    "input": 51623,
+    "output": 10525,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9921,
+    "totalTokens": 62148
+  },
+  "outcome": "completed",
+  "output_sha256": "b8aa0a143d0de6b9de30158a590c54a99907fc4a1170075d0be3cccba32585a7",
+  "completed_at": "2026-12-12T20:09:47.071770+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover is not equivalent to the Chinese: 'Average, instant rates' is nonstandard for 平均变化率与瞬时变化率; 'High school · Calculus' broadens 导数入门; and 'explain rates as limits' incorrectly implies average rates are limits. Use 'Average and instantaneous rates', 'High school · Introduction to derivatives', and 'Compute average rates; explain the instantaneous rate as a finite difference-quotient limit.'"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English card title 'Difference quotient and limits' drops the Chinese requirement '有限极限'. Use 'Difference quotient and finite limit' (or '...and the finite limit') so the derivative condition is not broadened."
+      },
+      {
+        "page": 9,
+        "severity": "P1",
+        "message": "Both language versions title the feedback '答案与纠错'/'Answers and repair' but the card only presents correct calculations; no typical error or correction is shown. Add a concrete common mistake (e.g. stopping at 6+h, or using the average rate for the instantaneous rate) and its correction, or retitle to '答案与核对'/'Answers and checks'."
+      }
+    ],
+    "evidence": [
+      "Re-solved f(x)=x²: average rate on [1,2]=(4−1)/(2−1)=3; derivative at x=2 is lim_{h→0}[(2+h)^2−4]/h=lim(4+h)=4; practice average on [2,3]=(9−4)/(3−2)=5; instantaneous at x=3 is lim_{h→0}[(3+h)^2−9]/h=lim(6+h)=6.",
+      "Checked conditions in both decks: a≠b and f(a),f(b) defined for average rate; h≠0 and finite limit for instantaneous rate; the derivative existence condition is stated.",
+      "Checked figure 'derivative': P=(1,1), Q=(2,4), secant slope (4−1)/(2−1)=3, tangent to y=x² at P has slope 2, consistent with the preset and the limiting-secant narrative.",
+      "Checked zh-CN and en page by page: core calculations and practice/answer pairing agree, and no exam-board provenance is claimed; the listed P1 localization and feedback defects remain."
+    ]
+  }
+}
