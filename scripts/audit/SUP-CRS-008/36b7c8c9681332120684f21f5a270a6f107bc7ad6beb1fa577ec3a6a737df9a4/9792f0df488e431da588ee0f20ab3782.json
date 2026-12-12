@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-CRS-008",
+  "fingerprint": "36b7c8c9681332120684f21f5a270a6f107bc7ad6beb1fa577ec3a6a737df9a4",
+  "call_id": "9792f0df488e431da588ee0f20ab3782",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d95c26c8f5a6eb250a90cbd248aba4a8cb6b271c89206c4b47d2235a015690c5",
+  "image_sha256": [],
+  "usage": {
+    "input": 50469,
+    "output": 10044,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9671,
+    "totalTokens": 60513
+  },
+  "outcome": "completed",
+  "output_sha256": "78ebf1f9a43641925f525f9b84b87107e38399b08aec9e304feae837cbed15b7",
+  "completed_at": "2026-12-12T22:24:01.546097+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English answer card mistranslates the Chinese wrong-move block. 'Using x=12 as reliable is unjustified' is a correct caution, not a concrete wrong method, and it omits the Chinese action 'substitute x=12 and treat the predicted value as a reliable conclusion.' This makes the wrong/correct visual roles pedagogically inconsistent across languages. Replace it with a concrete wrong action, e.g. 'Substitute x=12 and treat the predicted value as a reliable conclusion.'"
+      }
+    ],
+    "evidence": [
+      "zh-CN page 3: for points (0,1),(1,3),(2,5), the model p=2x+1 gives residuals 1-1=0, 3-3=0, 5-5=0; at x=10, p=21, which is outside the observed interval [0,2].",
+      "Practice page 4 gives observed x in [1,5] and target x=12 outside that interval; answer page 5 correctly identifies the missing outside-interval evidence and the need to flag uncertainty.",
+      "Translation comparison: zh-CN page 5 wrong block is an action ('把 x=12 直接代入，并把预测值当成可靠结论'); en page 5 wrong block is a judgment ('Using x=12 as reliable is unjustified'), so the wrong/correct contrast is not equivalent.",
+      "All other formulas and arithmetic match across languages: r=y-p; y=2x+1; 2(10)+1=21. No figure geometry is present to verify."
+    ]
+  }
+}
