@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P3-C07-03",
+  "fingerprint": "bf4e0d3546075428daf6cc61c6aec7c76a0eec6685a1c9887cb79b8c9e752139",
+  "call_id": "defc7384f3214396ab91519b66774488",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "99b66e2312c7c26f06d18936a435b313e2edba50b811939a0e1c7463c6d43926",
+  "image_sha256": [],
+  "usage": {
+    "input": 52499,
+    "output": 16146,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15278,
+    "totalTokens": 68645
+  },
+  "outcome": "completed",
+  "output_sha256": "e3083acbad4c497315aa6486ab0f9a0b206a14d1ce7924bf123e4292f4886200",
+  "completed_at": "2026-12-12T18:42:07.425708+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "Both languages state on page 6 that t can be eliminated only when l,m,n are all nonzero ('只有 l,m,n 都不为零时，才能消去 t。' / 'Eliminate t only when l,m,n are all nonzero.'). This is false: if one direction component is zero but another is nonzero, t can still be eliminated. Example a=(1,0,3), d=(0,1,2): x=1, y=t, z=3+2t, so t=y and z=3+2y. The body correctly limits the condition to the three-term continued ratio, but the title/takeaway overstate it. Correct the takeaway to distinguish the three-term symmetric ratio from eliminating t; for zero components, fix that coordinate and eliminate t using a nonzero component, or keep the parametric form."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The page-3 formula r(t)=a+td omits the stated d≠0 condition (and t∈R) while asserting that different t values give different points. If d=0, r(t)=a for every t, so the claim is false. Add d≠0/t∈R to this card or qualify the distinctness claim."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The definition is worded imprecisely in both languages: '过定点 A 且平行于非零方向向量 d 的点' / 'The points through A parallel to a nonzero direction vector d' says points are parallel to a vector. Rewrite as '过点 A 且方向向量为 d 的直线由 A 和 d 唯一确定' / 'A line is uniquely determined by a point A and a nonzero direction vector d'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover lead 'Use a point and direction vector to write a line.' omits the Chinese cover scope '写出整条直线，并做参数转换' ('write the whole line and perform parameter conversion'). Add the omitted scope so the bilingual covers are pedagogically equivalent."
+      }
+    ],
+    "evidence": [
+      "Page 1/2: the core formula r=a+td, t∈R, d≠0 is correct; page 2 defines the line through A with direction d (wording issue noted).",
+      "Page 3: r(t)=a+td; if d=0 then all t give the same point a, so d≠0 is necessary for distinct t.",
+      "Page 4: A(1,2,−1), B(3,−2,2); d=B−A=(2,−4,3). At t=1, r=(3,−2,2)=B; the equation is correct.",
+      "Page 5: coordinate equations x=a1+tl, y=a2+tm, z=a3+tn are exactly the component form of r=a+td.",
+      "Page 6 counterexample: a=(1,0,3), d=(0,1,2) gives x=1, y=t, z=3+2t; eliminating t gives x=1, z=3+2y despite l=0.",
+      "Pages 7–8: A(−1,0,2), d=(3,1,−2), Q(5,2,−2). x: −1+3t=5 gives t=2; y: 0+2·1=2; z: 2+2·(−2)=−2. Hence Q lies on L; answer and feedback are correct.",
+      "Page 8 arithmetic checks: 0+2=2 and 2−2·2=−2 match Q after t=2.",
+      "Both languages have matching page order, purposes, question_id/answer_to, and formulas; no figure inputs are present, so no figure/answer leakage was found."
+    ]
+  }
+}
