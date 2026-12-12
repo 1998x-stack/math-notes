@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-053",
+  "fingerprint": "4ba027d8cd96145dc2e75fe48e50db396e185d431d7549ffb2ecef8a47cf2ba9",
+  "call_id": "40287afa4062418abeee124e5c5a43f6",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "65731b8c678f81b24ffb59b81b59ccd553b520348c974dfa48a25f08bc0cc857",
+  "image_sha256": [],
+  "usage": {
+    "input": 50690,
+    "output": 24781,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 24048,
+    "totalTokens": 75471
+  },
+  "outcome": "completed",
+  "output_sha256": "57abbac48bfbe3dadde42871e0eb82dc7a569a59f28bd6c07e35cb26895b38db",
+  "completed_at": "2026-12-12T22:51:29.051196+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English cutting problem says 'into equal lengths', which can mean each ribbon is subdivided equally but not necessarily with one common length across both. Rewrite to 'Cut both ribbons into pieces of the same length, with no waste' so the GCF condition is explicit."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The cutting answer is only GCF(24,36)=12; the question asks for a length. State '12 cm' and verify 24 cm ÷ 12 cm = 2 pieces and 36 cm ÷ 12 cm = 3 pieces in both languages."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English 'each group has the same pencil count and eraser count' can be read as pencil count = eraser count within each group, which is impossible for 24 pencils and 36 erasers. Rewrite as 'every group has the same number of pencils and the same number of erasers' (as every other group)."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English practice 'same apple count and orange count' has the same ambiguity and can make the problem unsolvable. Rewrite as 'every group has the same number of apples and the same number of oranges' (as every other group)."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Chinese goal requires solving and explaining the reason; English goal only says decide when to use the GCF and omits solving/explaining. Add 'solve and explain the reason' to the English goal."
+      }
+    ],
+    "evidence": [
+      "Page 2: common factors of 24 and 36 are 1,2,3,4,6,12; max 12; 24/12=2, 36/12=3.",
+      "Page 3: gcd calculation is correct, but the answer omits cm; the English statement should explicitly require one common piece length for both ribbons.",
+      "Page 4: gcd(24,36)=12; 12 groups gives 2 pencils and 3 erasers each (12*2=24, 12*3=36); Chinese condition is standard, English wording is ambiguous.",
+      "Page 5: gcd(18,30)=6; 6 groups gives 3 apples and 5 oranges each (6*3=18, 6*5=30); English practice wording repeats the ambiguity.",
+      "Page 6: common factors of 18 and 30 are 1,2,3,6; max 6; 18/6=3, 30/6=5; feedback is correct.",
+      "Page 7: recap conditions are correct; no figure fields are present, so there are no SVG geometry claims to check.",
+      "Page 0: Chinese goal includes '求解并说明理由'; English goal omits solving and explaining."
+    ]
+  }
+}
