@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P2-C06-02",
+  "fingerprint": "e3c877bb8271f2baec8ffcdc507029efaa9388ccce817e786b77a919e1d727a7",
+  "call_id": "1b96ea886ec74bb7b23805bd4ee3225c",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "dd16e0eb3f765b99f87f1aaaf413d844da05a61f5c602a587942841bb95b6574",
+  "image_sha256": [],
+  "repair_round": 2,
+  "usage": {
+    "input": 56035,
+    "output": 4456,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 1469,
+    "totalTokens": 60491
+  },
+  "outcome": "completed",
+  "output_sha256": "3acf6f93ae5cc25294c02c36eab6a652e1526a3f68fc14a87a055cb6d5c0d5c8",
+  "completed_at": "2026-12-12T18:01:09.291053+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "迭代序列与不动点",
+      "series": "A-Level 数学 · 数值方法",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "能从初值迭代，并判断极限是否为不动点。",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "迭代序列与不动点",
+          "eyebrow": "A-Level · 数值方法",
+          "lead": "从初值出发，先算几步，再判断是否停在不动点。",
+          "blocks": [
+            {
+              "title": "核心问题",
+              "text": "重复代入会逼近什么？"
+            }
+          ],
+          "takeaway": "先算迭代，再判断收敛与不动点。",
+          "cue": "本节目标",
+          "purpose": "hook"
+        },
+        {
+          "layout": "concept",
+          "title": "迭代在做什么",
+          "lead": "从 x0 出发，反复使用同一个规则 F。",
+          "formula": "<math display=\"block\"><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>F</mi><mo>(</mo><msub><mi>x</mi><mi>n</mi></msub><mo>)</mo><mo>;</mo><mi>x</mi><mo>=</mo><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "序列",
+              "text": "逐项代入得到 x0, x1, x2, …。"
+            },
+            {
+              "title": "不动点",
+              "text": "若极限存在且 F 连续，则极限满足下面的方程。",
+              "math": "<math display=\"block\"><mrow><mi>L</mi><mo>=</mo><mi>F</mi><mo>(</mo><mi>L</mi><mo>)</mo></mrow></math>"
+            }
+          ],
+          "takeaway": "极限要回到方程 x=F(x) 上验证。",
+          "cue": "关键条件",
+          "purpose": "explain"
+        },
+        {
+          "layout": "derivation",
+          "title": "例：先算四步",
+          "lead": "取下面的函数与初值。",
+          "formula": "<math display=\"block\"><mrow><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msqrt><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></msqrt><mo>,</mo><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "逐步代入",
+              "text": "x1=√3≈1.732；x2≈1.932；x3≈1.983；x4≈1.996。"
+            },
+            {
+              "title": "找不动点",
+              "text": "舍去负根。",
+              "math": "<math display=\"block\"><mrow><mi>x</mi><mo>=</mo><msqrt><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></msqrt><mo>,</mo><mi>x</mi><mo>≥</mo><mn>0</mn><mo>⇒</mo><mi>x</mi><mo>=</mo><mn>2</mn></mrow></math>"
+            }
+          ],
+          "takeaway": "序列看起来收敛到 2。",
+          "cue": "观察趋势",
+          "purpose": "example"
+        },
+        {
+          "layout": "concept",
+          "title": "独立练习：再迭代",
+          "lead": "用同一方法，先算三项再判断。",
+          "formula": "<math display=\"block\"><mrow><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>x</mi><mo>+</mo><mn>3</mn></mrow><mn>2</mn></mfrac><mo>,</mo><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "任务",
+              "text": "求 x1、x2、x3，并预测序列极限。"
+            }
+          ],
+          "takeaway": "先代入，再比较相邻项。",
+          "cue": "独立试做",
+          "question_id": "iteration-practice-1",
+          "purpose": "practice"
+        },
+        {
+          "layout": "derivation",
+          "title": "答案与理由",
+          "lead": "把初值连续代入下面的规则。",
+          "answer_to": "iteration-practice-1",
+          "formula": "<math display=\"block\"><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mfrac><mn>5</mn><mn>2</mn></mfrac><mo>,</mo><msub><mi>x</mi><mn>3</mn></msub><mo>=</mo><mfrac><mn>11</mn><mn>4</mn></mfrac></mrow></math>",
+          "blocks": [
+            {
+              "title": "极限判断",
+              "text": "相邻差每次减半，所以极限为 3。",
+              "math": "<math display=\"block\"><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><mn>3</mn><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>(</mo><msub><mi>x</mi><mi>n</mi></msub><mo>−</mo><mn>3</mn><mo>)</mo></mrow></math>"
+            }
+          ],
+          "takeaway": "先算三项，再用差值结构确认极限。",
+          "cue": "核对答案",
+          "purpose": "answer"
+        },
+        {
+          "layout": "summary",
+          "title": "能停在哪一步？",
+          "lead": "数值接近只是线索，还要验证不动点。",
+          "formula": "<math display=\"block\"><mrow><mrow><mo>|</mo><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>x</mi><mi>n</mi></msub><mo>|</mo></mrow><mo>&lt;</mo><mi>ε</mi><mo>,</mo><mi>L</mi><mo>=</mo><mi>F</mi><mo>(</mo><mi>L</mi><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "收敛条件",
+              "text": "若序列收敛到 L 且 F 连续，则极限满足不动点方程。"
+            },
+            {
+              "title": "停止检查",
+              "text": "相邻项很接近时，仍要回代检查残差。"
+            }
+          ],
+          "takeaway": "先确认收敛，再验证不动点；接近不等于证明。",
+          "cue": "检查条件",
+          "purpose": "recap"
+        }
+      ]
+    },
+    "en": {
+      "title": "Iterative sequences and fixed points",
+      "series": "A-Level Maths · Numerical methods",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "Iterate from a starting value and decide whether the limit is a fixed point.",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Fixed-point iteration",
+          "eyebrow": "A-Level · Numerical methods",
+          "lead": "Compute a few terms, then test the limit.",
+          "blocks": [
+            {
+              "title": "Core question",
+              "text": "What does repeated substitution approach?"
+            }
+          ],
+          "takeaway": "Iterate, then test convergence.",
+          "cue": "Goal",
+          "purpose": "hook"
+        },
+        {
+          "layout": "concept",
+          "title": "What iteration does",
+          "lead": "Start at x0 and apply the same rule F repeatedly.",
+          "formula": "<math display=\"block\"><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>F</mi><mo>(</mo><msub><mi>x</mi><mi>n</mi></msub><mo>)</mo><mo>;</mo><mi>x</mi><mo>=</mo><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "Sequence",
+              "text": "Repeated substitution gives x0, x1, x2, …."
+            },
+            {
+              "title": "Fixed point",
+              "text": "If the limit exists and F is continuous, it satisfies the equation below.",
+              "math": "<math display=\"block\"><mrow><mi>L</mi><mo>=</mo><mi>F</mi><mo>(</mo><mi>L</mi><mo>)</mo></mrow></math>"
+            }
+          ],
+          "takeaway": "The limit must satisfy x=F(x).",
+          "cue": "Key condition",
+          "purpose": "explain"
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: four steps",
+          "lead": "Use the function and starting value below.",
+          "formula": "<math display=\"block\"><mrow><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msqrt><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></msqrt><mo>,</mo><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "Substitute",
+              "text": "x1=√3≈1.732; x2≈1.932; x3≈1.983; x4≈1.996."
+            },
+            {
+              "title": "Fixed point",
+              "text": "Reject the negative root.",
+              "math": "<math display=\"block\"><mrow><mi>x</mi><mo>=</mo><msqrt><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></msqrt><mo>,</mo><mi>x</mi><mo>≥</mo><mn>0</mn><mo>⇒</mo><mi>x</mi><mo>=</mo><mn>2</mn></mrow></math>"
+            }
+          ],
+          "takeaway": "The sequence appears to converge to 2.",
+          "cue": "Trend",
+          "purpose": "example"
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: iterate again",
+          "lead": "Use the same method: compute three terms, then predict.",
+          "formula": "<math display=\"block\"><mrow><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>x</mi><mo>+</mo><mn>3</mn></mrow><mn>2</mn></mfrac><mo>,</mo><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "Task",
+              "text": "Find x1, x2, x3 and predict the limit."
+            }
+          ],
+          "takeaway": "Substitute first, then compare consecutive terms.",
+          "cue": "Try it",
+          "question_id": "iteration-practice-1",
+          "purpose": "practice"
+        },
+        {
+          "layout": "derivation",
+          "title": "Answer and reason",
+          "lead": "Substitute the starting value repeatedly into the rule below.",
+          "answer_to": "iteration-practice-1",
+          "formula": "<math display=\"block\"><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mfrac><mn>5</mn><mn>2</mn></mfrac><mo>,</mo><msub><mi>x</mi><mn>3</mn></msub><mo>=</mo><mfrac><mn>11</mn><mn>4</mn></mfrac></mrow></math>",
+          "blocks": [
+            {
+              "title": "Limit check",
+              "text": "The gap halves each time, so the limit is 3.",
+              "math": "<math display=\"block\"><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><mn>3</mn><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>(</mo><msub><mi>x</mi><mi>n</mi></msub><mo>−</mo><mn>3</mn><mo>)</mo></mrow></math>"
+            }
+          ],
+          "takeaway": "Compute three terms, then use the gap structure.",
+          "cue": "Check answer",
+          "purpose": "answer"
+        },
+        {
+          "layout": "summary",
+          "title": "Where can we stop?",
+          "lead": "Numerical closeness is a clue; verify the fixed point.",
+          "formula": "<math display=\"block\"><mrow><mrow><mo>|</mo><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>x</mi><mi>n</mi></msub><mo>|</mo></mrow><mo>&lt;</mo><mi>ε</mi><mo>,</mo><mi>L</mi><mo>=</mo><mi>F</mi><mo>(</mo><mi>L</mi><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "Convergence condition",
+              "text": "If the sequence tends to L and F is continuous, the limit satisfies the fixed-point equation."
+            },
+            {
+              "title": "Stopping check",
+              "text": "If consecutive terms are close, substitute back to check the residual."
+            }
+          ],
+          "takeaway": "Confirm convergence, then verify the fixed point; close is not proof.",
+          "cue": "Check",
+          "purpose": "recap"
+        }
+      ]
+    }
+  }
+}
