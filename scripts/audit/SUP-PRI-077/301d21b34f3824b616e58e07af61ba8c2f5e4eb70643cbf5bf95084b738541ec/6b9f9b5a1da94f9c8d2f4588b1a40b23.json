@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-077",
+  "fingerprint": "301d21b34f3824b616e58e07af61ba8c2f5e4eb70643cbf5bf95084b738541ec",
+  "call_id": "6b9f9b5a1da94f9c8d2f4588b1a40b23",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "cf20320d150da55d9f9baff63c4c75f5c6b7f491211efb5fbc25ec4b020a09f2",
+  "image_sha256": [],
+  "usage": {
+    "input": 50700,
+    "output": 10346,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9935,
+    "totalTokens": 61046
+  },
+  "outcome": "completed",
+  "output_sha256": "865f7bb2c0e785a5d2ff9fa682ba14c445fdf291348d9a9de7093a8150874e7e",
+  "completed_at": "2026-12-12T23:33:42.297952+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English sample-limit block says 'This group describes only itself, not the school.' The Chinese says the group's data describes only this group and cannot be used to infer the whole school. Change to 'Data from this group describes only this group, not the whole school.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English sample-limit block says 'These 5 people describe only this group, not the whole school.' People represent a sample; data describe a group. Change to 'These 5 students represent only this group, not the whole school' or 'Data from these 5 students describes only this group, not the whole school.'"
+      }
+    ],
+    "evidence": [
+      "Page 4: heights 128,130,132,134; range 134−128=6 cm; sum 524; mean 524/4=131 cm. Correct in both languages.",
+      "Page 5: heights 125,129,130,131,135; range 135−125=10 cm; sum 650; mean 650/5=130 cm; practice page does not reveal the answer.",
+      "Page 6: displayed range 10 cm and mean 130 cm correctly match page 5; count=5>0 condition is satisfied.",
+      "Pages 2–3 correctly define range as maximum minus minimum and mean as sum divided by count, with count>0 stated; units are cm throughout.",
+      "Both decks have the same page order, practice question_id 'height-q1' and answer_to 'height-q1', and matching symbolic MathML structure with only localized mtext.",
+      "Translation review found the sample-limitation subject/scope wording on pages 2 and 6 does not match the Chinese and should be corrected."
+    ]
+  }
+}
