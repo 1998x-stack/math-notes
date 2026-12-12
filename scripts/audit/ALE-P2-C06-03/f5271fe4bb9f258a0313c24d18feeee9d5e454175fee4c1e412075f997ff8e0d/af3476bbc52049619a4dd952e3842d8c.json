@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P2-C06-03",
+  "fingerprint": "f5271fe4bb9f258a0313c24d18feeee9d5e454175fee4c1e412075f997ff8e0d",
+  "call_id": "af3476bbc52049619a4dd952e3842d8c",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "543a8f1634b958ee5ed6725efbb515c680b61ac8f24a4ae378edcfe11b1c0cfc",
+  "image_sha256": [],
+  "repair_round": 1,
+  "usage": {
+    "input": 54027,
+    "output": 12118,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9493,
+    "totalTokens": 66145
+  },
+  "outcome": "completed",
+  "output_sha256": "6a2fc8b4937fc88741e5d3b85de177cf0b274d7635eeb83b9bcd85c07223170d",
+  "completed_at": "2026-12-12T18:02:58.037199+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "数值解的精度与验证",
+      "series": "A-Level P2 · 数值方法",
+      "theme": "textbook",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "mode": "student-feed",
+      "goal": "能按指定小数位报告近似根，代回检查舍入区间，并说明迭代不收敛的风险。",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "数值根的精度",
+          "eyebrow": "A-Level P2 · 数值方法",
+          "lead": "按指定小数位报告近似根，并用代回检查。",
+          "cue": "先定精度",
+          "takeaway": "根、误差和收敛性分别检查。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "误差还是残差",
+          "lead": "绝对误差量近似根到真实根的距离；残差量代回方程后的偏差。",
+          "formula": "<math display=\"block\"><mrow><mo>|</mo><msub><mi>x</mi><mi>n</mi></msub><mo>−</mo><mi>α</mi><mo>|</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "绝对误差",
+              "text": "|x_n−α| 需要真实根 α，题目精度针对的是它。",
+              "tone": "accent"
+            },
+            {
+              "title": "残差",
+              "text": "|f(x_n)| 可用于代回检验，但一般不等于绝对误差。",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "分清对象",
+          "takeaway": "小数位要求看根误差；残差小只是辅助证据。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "例题：迭代到 4 位小数",
+          "lead": "解 x^2−2=0，取初值 1，用右侧迭代。",
+          "formula": "<math display=\"block\"><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mrow><msub><mi>x</mi><mi>n</mi></msub><mo>+</mo><mn>1</mn></mrow></mfrac></mrow></math>",
+          "blocks": [
+            {
+              "title": "迭代值",
+              "text": "x1=1.5，x2=1.4，x6≈1.4142。",
+              "tone": "accent"
+            },
+            {
+              "title": "区间核验",
+              "text": "f(1.41415)<0<f(1.41425)，根在区间内，保留 4 位小数为 1.4142。",
+              "tone": "accent"
+            }
+          ],
+          "cue": "看区间",
+          "takeaway": "4 位小数由舍入区间决定，不由最后一步差值单独决定。"
+        },
+        {
+          "layout": "comparison",
+          "purpose": "explain",
+          "title": "小差异不等于收敛",
+          "lead": "相邻迭代值接近只是线索；还要检查迭代函数在根附近的行为。",
+          "formula": "<math display=\"block\"><mrow><mo>|</mo><msup><mi>g</mi><mo>′</mo></msup><mo>(</mo><mi>α</mi><mo>)</mo><mo>|</mo><mo>&lt;</mo><mn>1</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "只看差值",
+              "text": "相邻迭代值接近，就断定收敛。",
+              "role": "wrong",
+              "tone": "neutral"
+            },
+            {
+              "title": "反例",
+              "text": "g(x)=2/x 从 1 出发得 1,2,1,2,…，不收敛。",
+              "role": "correct",
+              "tone": "accent"
+            }
+          ],
+          "cue": "防假收敛",
+          "takeaway": "先确认迭代稳定，再谈精度；否则差值再小也不能交付。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "独立练习：3 位小数",
+          "lead": "先独立完成，再翻下一页核对。",
+          "formula": "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mi>x</mi><mo>−</mo><mn>1</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "题面",
+              "text": "f(1.3245)<0<f(1.3255)。求根到 3 位小数。",
+              "tone": "neutral"
+            },
+            {
+              "title": "追问",
+              "text": "若最后两步迭代值很接近，能否直接断定收敛？",
+              "tone": "accent"
+            }
+          ],
+          "cue": "先做再翻",
+          "takeaway": "写出舍入区间，并说明收敛依据。",
+          "question_id": "ALE-P2-C06-03-practice-1"
+        },
+        {
+          "layout": "summary",
+          "purpose": "answer",
+          "title": "反馈：根为 1.325",
+          "lead": "用给定区间完成舍入；收敛性要另证。",
+          "blocks": [
+            {
+              "title": "舍入",
+              "text": "f(1.3245)<0<f(1.3255)，根在区间内，所以 3 位小数为 1.325。",
+              "tone": "accent"
+            },
+            {
+              "title": "收敛",
+              "text": "最后两步接近只是线索；需检查 |g'(α)|<1 或稳定区间。",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "对答案",
+          "takeaway": "答案 1.325；收敛声明必须有额外依据。",
+          "answer_to": "ALE-P2-C06-03-practice-1"
+        },
+        {
+          "layout": "summary",
+          "purpose": "recap",
+          "title": "三步交付",
+          "lead": "先定位根，再按精度舍入，最后验证收敛与残差。",
+          "blocks": [
+            {
+              "title": "定位",
+              "text": "用符号变化或图像锁定根所在区间。",
+              "tone": "neutral"
+            },
+            {
+              "title": "舍入",
+              "text": "按题目小数位报告，并用舍入区间核对。",
+              "tone": "accent"
+            },
+            {
+              "title": "验证",
+              "text": "代回看残差；收敛性看迭代函数，不只看差值。",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "交付前",
+          "takeaway": "根、舍入区间、收敛依据三者齐全再交付。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Numerical accuracy and verification",
+      "series": "A-Level P2 · Numerical methods",
+      "theme": "textbook",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "en",
+      "content_type": "notes",
+      "mode": "student-feed",
+      "goal": "Report a root to the required decimal places, verify its rounding interval, and explain non-convergence risk.",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "Root accuracy",
+          "eyebrow": "A-Level P2 · Numerical",
+          "lead": "Report the root to the required decimal places; check by substitution.",
+          "cue": "Fix precision",
+          "takeaway": "Check root, error, convergence."
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "Error or residual?",
+          "lead": "Absolute error measures root distance; residual checks substitution.",
+          "formula": "<math display=\"block\"><mrow><mo>|</mo><msub><mi>x</mi><mi>n</mi></msub><mo>−</mo><mi>α</mi><mo>|</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "Absolute error",
+              "text": "|x_n−α| uses true root α; d.p. refer to it.",
+              "tone": "accent"
+            },
+            {
+              "title": "Residual",
+              "text": "|f(x_n)| tests substitution, not usually the absolute error.",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "Name the object",
+          "takeaway": "Use root error for decimal places; a small residual is only evidence."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "Worked example: 4 d.p.",
+          "lead": "Solve x^2−2=0 from 1 using the iteration.",
+          "formula": "<math display=\"block\"><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mrow><msub><mi>x</mi><mi>n</mi></msub><mo>+</mo><mn>1</mn></mrow></mfrac></mrow></math>",
+          "blocks": [
+            {
+              "title": "Iterates",
+              "text": "x1=1.5, x2=1.4, x6≈1.4142.",
+              "tone": "accent"
+            },
+            {
+              "title": "Interval check",
+              "text": "f(1.41415)<0<f(1.41425), so root lies inside; 4 d.p. gives 1.4142.",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Use an interval",
+          "takeaway": "The 4 d.p. answer follows from the rounding interval, not the last step alone."
+        },
+        {
+          "layout": "comparison",
+          "purpose": "explain",
+          "title": "Closeness is not convergence",
+          "lead": "Close iterates are only a clue; check g near the root.",
+          "formula": "<math display=\"block\"><mrow><mo>|</mo><msup><mi>g</mi><mo>′</mo></msup><mo>(</mo><mi>α</mi><mo>)</mo><mo>|</mo><mo>&lt;</mo><mn>1</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "Differences only",
+              "text": "Close iterates prove convergence.",
+              "role": "wrong",
+              "tone": "neutral"
+            },
+            {
+              "title": "Counterexample",
+              "text": "g(x)=2/x from 1 gives 1,2,1,2,…; not convergent.",
+              "role": "correct",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Check stability",
+          "takeaway": "Confirm stability before precision; small differences alone are not enough."
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "Practice: 3 d.p.",
+          "lead": "Work independently, then check the next card.",
+          "formula": "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mi>x</mi><mo>−</mo><mn>1</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "Problem",
+              "text": "f(1.3245)<0<f(1.3255). Find the root to 3 d.p.",
+              "tone": "neutral"
+            },
+            {
+              "title": "Follow-up",
+              "text": "If the last two iterates are very close, can you conclude convergence?",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Try first",
+          "takeaway": "Give the rounding interval and a convergence check.",
+          "question_id": "ALE-P2-C06-03-practice-1"
+        },
+        {
+          "layout": "summary",
+          "purpose": "answer",
+          "title": "Feedback: root 1.325",
+          "lead": "Use the given interval for rounding; convergence needs a separate check.",
+          "blocks": [
+            {
+              "title": "Rounding",
+              "text": "f(1.3245)<0<f(1.3255), so the root lies in the interval; to 3 d.p. it is 1.325.",
+              "tone": "accent"
+            },
+            {
+              "title": "Convergence",
+              "text": "Close final iterates are only a clue; check |g'(α)|<1 or a stable interval.",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "Check answer",
+          "takeaway": "Answer: 1.325; a convergence claim needs extra evidence.",
+          "answer_to": "ALE-P2-C06-03-practice-1"
+        },
+        {
+          "layout": "summary",
+          "purpose": "recap",
+          "title": "Three-step delivery",
+          "lead": "Locate, round, then verify convergence and residual.",
+          "blocks": [
+            {
+              "title": "Locate",
+              "text": "Bracket by a sign change.",
+              "tone": "neutral"
+            },
+            {
+              "title": "Round",
+              "text": "Round to requested d.p.; check the interval.",
+              "tone": "accent"
+            },
+            {
+              "title": "Verify",
+              "text": "Substitute; check g, not just differences.",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "Before delivery",
+          "takeaway": "Deliver root, rounding interval and convergence evidence together."
+        }
+      ]
+    }
+  }
+}
