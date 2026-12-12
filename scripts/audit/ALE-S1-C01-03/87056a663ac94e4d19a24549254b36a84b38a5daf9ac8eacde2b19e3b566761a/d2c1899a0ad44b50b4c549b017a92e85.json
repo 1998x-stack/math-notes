@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S1-C01-03",
+  "fingerprint": "87056a663ac94e4d19a24549254b36a84b38a5daf9ac8eacde2b19e3b566761a",
+  "call_id": "d2c1899a0ad44b50b4c549b017a92e85",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "794ffb071fc50626f3994d9ea2c969e4d591d2e4cc702b19f93d0cbea95f0a21",
+  "image_sha256": [],
+  "usage": {
+    "input": 50993,
+    "output": 17872,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16980,
+    "totalTokens": 68865
+  },
+  "outcome": "completed",
+  "output_sha256": "4d2421ce0389296a4d890da50181a739f1b7a664cd09f6ca8ed710933084a81d",
+  "completed_at": "2026-12-12T19:09:35.485998+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English deck uses 'density' instead of the defined A-Level term 'frequency density' on pages 1–3 and 7 (e.g. 'Let f denote density'; 'Density × width = frequency'). The Chinese correctly says 频数密度. This is a terminology/translation inequivalence and can be confused with probability density; use 'frequency density' consistently and define f as frequency density."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Takeaway 'Equalise widths before comparing heights' (and the ambiguous Chinese '先统一组距，再比较高度') describes a wrong operation. With unequal class widths you do not equalise widths; you compute frequency density and compare densities/areas. Replace with 'Compare frequency density, not frequency' / '比较频数密度，而不是频数'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "For n=62 the text says '第31个值' / 'Rank 31' as if the median is that order statistic. For grouped continuous data, n/2 is the cumulative-frequency position used for the estimate; for even n the sample median would average two middle values. Reword as 'median position n/2=31' and state that linear interpolation assumes values are evenly spread within the median class. The same wording issue recurs on page 6 with n=40 and position 20."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English practice says 'Find densities and median', but the Chinese asks '估计中位数' and the deck goal is an estimate from cumulative frequency. Grouped data cannot give an exact median. Change to 'Estimate the median' and 'frequency densities'; page 6 should say 'estimated median 15' rather than 'Median 15'."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "Title '速查：两张图' / 'Recap: two plots' is not fulfilled: there are no figure, figure_spec or figure_scene fields and no histogram or cumulative-frequency plot is shown. Add exact plots or retitle to 'two representations' and avoid claiming plots that are absent."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Source description includes estimating percentiles via cumulative frequency, but the deck only works the median; the recap mentions percentiles with no general rank formula or non-median example. Add one percentile example/formula or explicitly narrow the note scope to the median."
+      }
+    ],
+    "evidence": [
+      "Page 3: 1.2×10=12, 2.0×10=20, 1.5×20=30; total 12+20+30=62.",
+      "Page 4: cumulative 12,32,62; median position n/2=31; 10+(31−12)/(32−12)×10=19.5. The numerical estimate is correct, but the wording '第31个值' and missing uniform-within-class assumption are imprecise.",
+      "Pages 5–6: densities 10/10=1, 20/10=2, 10/20=0.5; total 40; cumulative 10,30,40; n/2=20; 10+(20−10)/(30−10)×10=15. The numerical estimate is correct; English wording omits 'estimate'.",
+      "Translation check: zh page 2 defines f as 频数密度; en page 2 defines f as 'density' and uses 'density' on pages 1,2,3,7. This is not equivalent A-Level terminology.",
+      "Page 5 zh says 估计中位数; en says 'Find ... median'. Page 6 en says 'Median 15' not 'estimated median'.",
+      "Page 7 says 'two plots' but no figure fields exist; no histogram or cumulative-frequency curve is rendered.",
+      "Source says percentiles; deck gives only median and a vague recap '百分位数 按次序插值' without a non-median percentile calculation."
+    ]
+  }
+}
