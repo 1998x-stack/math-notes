@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-CRS-003",
+  "fingerprint": "c7478d7be8ef5b96b41ab2fbce5b3b31ba95c6c51e9af2b8464c2fa0f10bcc08",
+  "call_id": "be36260df436437e89882f8917da1d45",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a20265a2dea5510ea418a1e7933736b8202b4d12e22e43d37969e1dfc2f222dd",
+  "image_sha256": [],
+  "repair_round": 5,
+  "usage": {
+    "input": 55703,
+    "output": 7198,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 5143,
+    "totalTokens": 62901
+  },
+  "outcome": "completed",
+  "output_sha256": "6b412a0e296abe8e4b4f01b1fa9e70b7803a0e030a5413fffc60e0ffcbb53bdf",
+  "completed_at": "2026-12-12T22:10:55.721061+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "数据清理与缺失值处理",
+      "series": "跨学段 · 数据分析实践",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "按规则处理重复、缺失和不合理值，并比较清理前后的结论。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "数据清理先定规则",
+          "eyebrow": "跨学段 · 数据分析",
+          "lead": "处理重复、缺失和不合理记录。",
+          "purpose": "hook",
+          "cue": "先定规则",
+          "takeaway": "每步留痕，结果可复核。"
+        },
+        {
+          "layout": "concept",
+          "title": "问题记录",
+          "lead": "先查重复、缺失和不合理记录。",
+          "purpose": "explain",
+          "cue": "逐项核对",
+          "takeaway": "规则先写清，结果才可复算。",
+          "blocks": [
+            {
+              "title": "重复",
+              "text": "同一对象只计一次。"
+            },
+            {
+              "title": "缺失",
+              "text": "关键字段为空，规则要写明。"
+            },
+            {
+              "title": "不合理",
+              "text": "超范围或矛盾，先核对来源。"
+            }
+          ]
+        },
+        {
+          "layout": "concept",
+          "title": "有效样本数",
+          "lead": "先确定无效记录，再算有效样本数。",
+          "formula": "<math display=\"block\"><mi>n</mi><mo>=</mo><mi>N</mi><mo>−</mo><mi>r</mi></math>",
+          "purpose": "explain",
+          "cue": "先减后算",
+          "takeaway": "无效记录不得重复扣减。",
+          "blocks": [
+            {
+              "title": "N 原记录",
+              "text": "原始表条数。"
+            },
+            {
+              "title": "r 无效记录",
+              "text": "按规则确认，不重复扣减。"
+            }
+          ]
+        },
+        {
+          "layout": "derivation",
+          "title": "例题：清理前后",
+          "lead": "40、45、45、空、50、300、55、60；N=8；范围 0–180；重复、缺失、越界各 1 条；未缺失的 7 条原始记录，其均值 595/7=85。",
+          "formula": "<math display=\"block\"><mfrac><mn>595</mn><mn>7</mn></mfrac><mo>=</mo><mn>85</mn><mo>;</mo><mfrac><mn>250</mn><mn>5</mn></mfrac><mo>=</mo><mn>50</mn></math>",
+          "purpose": "example",
+          "cue": "逐步核对",
+          "takeaway": "原始非缺失均值 85，清理后均值 50；结论是否改变需按事先标准判断。",
+          "blocks": [
+            {
+              "title": "无效记录",
+              "text": "r=3（每类 1 条）。"
+            },
+            {
+              "title": "有效样本",
+              "text": "n=8−3=5。"
+            }
+          ]
+        },
+        {
+          "layout": "concept",
+          "title": "练习：自己清一次",
+          "lead": "6 条：30、35、35（重复）、空、40、200；范围 0–120。",
+          "purpose": "practice",
+          "cue": "独立完成",
+          "takeaway": "先写规则，再计算。",
+          "question_id": "clean-1",
+          "blocks": [
+            {
+              "title": "规则",
+              "text": "重复留一；剔除空值和超范围值。"
+            },
+            {
+              "title": "要求",
+              "text": "求 n 与清理后均值。"
+            }
+          ]
+        },
+        {
+          "layout": "derivation",
+          "title": "答案：n=3，均值 35",
+          "lead": "无效：重复 1 条、缺失 1 条、超范围 1 条。",
+          "purpose": "answer",
+          "cue": "核对理由",
+          "takeaway": "删除 3 条后，30、35、40 的均值为 35。",
+          "answer_to": "clean-1",
+          "blocks": [
+            {
+              "title": "无效",
+              "math": "<math><mi>r</mi><mo>=</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>3</mn></math>"
+            },
+            {
+              "title": "有效",
+              "math": "<math><mi>n</mi><mo>=</mo><mn>6</mn><mo>−</mo><mn>3</mn><mo>=</mo><mn>3</mn></math>"
+            },
+            {
+              "title": "均值",
+              "math": "<math><mfrac><mrow><mn>30</mn><mo>+</mo><mn>35</mn><mo>+</mo><mn>40</mn></mrow><mn>3</mn></mfrac><mo>=</mo><mn>35</mn></math>"
+            }
+          ]
+        },
+        {
+          "layout": "summary",
+          "title": "清理记录清单",
+          "lead": "保留原始数据、规则和结果。",
+          "purpose": "recap",
+          "cue": "可追溯",
+          "takeaway": "保留删除清单，说明清理改变了什么。",
+          "blocks": [
+            {
+              "title": "先",
+              "text": "定重复、缺失、不合理规则。"
+            },
+            {
+              "title": "再",
+              "text": "算 n，比较前后结论。"
+            }
+          ]
+        }
+      ]
+    },
+    "en": {
+      "title": "Data cleaning and missing values",
+      "series": "Cross-level · Data practice",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Apply rules to duplicates, missing and implausible values, then compare conclusions.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Clean data with rules",
+          "eyebrow": "Cross-level · Data analysis",
+          "lead": "Handle duplicate, missing and implausible records.",
+          "purpose": "hook",
+          "cue": "Set rules first",
+          "takeaway": "Keep every step traceable."
+        },
+        {
+          "layout": "concept",
+          "title": "Record problems",
+          "lead": "Check duplicates, gaps and implausible values.",
+          "purpose": "explain",
+          "cue": "Check each",
+          "takeaway": "Rules first; results can be recomputed.",
+          "blocks": [
+            {
+              "title": "Duplicate",
+              "text": "Count once."
+            },
+            {
+              "title": "Missing",
+              "text": "State the rule."
+            },
+            {
+              "title": "Implausible",
+              "text": "Out of range or contradictory; verify the source."
+            }
+          ]
+        },
+        {
+          "layout": "concept",
+          "title": "Valid sample size",
+          "lead": "Find invalid records, then compute n.",
+          "formula": "<math display=\"block\"><mi>n</mi><mo>=</mo><mi>N</mi><mo>−</mo><mi>r</mi></math>",
+          "purpose": "explain",
+          "cue": "Subtract first",
+          "takeaway": "Subtract each invalid record once.",
+          "blocks": [
+            {
+              "title": "N raw",
+              "text": "Raw rows."
+            },
+            {
+              "title": "r invalid",
+              "text": "Confirmed; subtract once."
+            }
+          ]
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: cleaning",
+          "lead": "40, 45, 45, blank, 50, 300, 55, 60; N=8; range 0–180; duplicate, missing, out-of-range: 1 each; 7 non-missing raw values, mean 595/7=85.",
+          "formula": "<math display=\"block\"><mfrac><mn>595</mn><mn>7</mn></mfrac><mo>=</mo><mn>85</mn><mo>;</mo><mfrac><mn>250</mn><mn>5</mn></mfrac><mo>=</mo><mn>50</mn></math>",
+          "purpose": "example",
+          "cue": "Check",
+          "takeaway": "Raw non-missing mean 85; cleaned mean 50; whether conclusions change needs a pre-set criterion.",
+          "blocks": [
+            {
+              "title": "Invalid records",
+              "text": "r=3 (1 of each type)."
+            },
+            {
+              "title": "Valid sample",
+              "text": "n=8−3=5."
+            }
+          ]
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: clean data",
+          "lead": "6 rows: 30, 35, 35 (dup), blank, 40, 200; range 0–120.",
+          "purpose": "practice",
+          "cue": "Try it",
+          "takeaway": "Rules first, then compute.",
+          "question_id": "clean-1",
+          "blocks": [
+            {
+              "title": "Rules",
+              "text": "Keep one duplicate; drop blanks and out-of-range values."
+            },
+            {
+              "title": "Task",
+              "text": "Find n and cleaned mean."
+            }
+          ]
+        },
+        {
+          "layout": "derivation",
+          "title": "Answer: n=3, mean 35",
+          "lead": "Invalid: 1 duplicate, 1 missing, 1 out of range.",
+          "purpose": "answer",
+          "cue": "Check reasons",
+          "takeaway": "After removing 3 rows, 30, 35, 40 mean 35.",
+          "answer_to": "clean-1",
+          "blocks": [
+            {
+              "title": "Invalid",
+              "math": "<math><mi>r</mi><mo>=</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>3</mn></math>"
+            },
+            {
+              "title": "Valid",
+              "math": "<math><mi>n</mi><mo>=</mo><mn>6</mn><mo>−</mo><mn>3</mn><mo>=</mo><mn>3</mn></math>"
+            },
+            {
+              "title": "Mean",
+              "math": "<math><mfrac><mrow><mn>30</mn><mo>+</mo><mn>35</mn><mo>+</mo><mn>40</mn></mrow><mn>3</mn></mfrac><mo>=</mo><mn>35</mn></math>"
+            }
+          ]
+        },
+        {
+          "layout": "summary",
+          "title": "Cleaning checklist",
+          "lead": "Keep raw data, rules and results.",
+          "purpose": "recap",
+          "cue": "Traceable",
+          "takeaway": "Keep deletion log; explain what changed.",
+          "blocks": [
+            {
+              "title": "First",
+              "text": "Set rules for duplicates, missing values and implausible values."
+            },
+            {
+              "title": "Then",
+              "text": "Compute n; compare results."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
