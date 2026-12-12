@@ -1,0 +1,63 @@
+# Automated bilingual bundle review (human approval NOT_RUN)
+
+Topic: ALE-P3-C07-01
+
+Edition: wechat-zh-cn
+
+Fingerprint: 24ba13d248d4e9050d9adf424c1c298cd9867129e16c9f38ab1262e593a74e59
+
+Bilingual bundle hash: c1c8ca66e04523257d4d7c453b376d3d9fb1a4bbfe76226da16b2ae54161f70c
+
+## Independent math agent (both languages)
+
+{
+  "verdict": "pass",
+  "checked_languages": [
+    "zh-CN",
+    "en"
+  ],
+  "checked_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "issues": [],
+  "evidence": [
+    "Page 1: cover goal in both languages matches the topic scope: coordinate representation, addition, scalar multiple, and modulus; no unsupported exam-board or official-coverage claim is made.",
+    "Page 2: a=(a1,a2,a3); the position vector of A(x,y,z) has components (x,y,z); displacement A→B is componentwise B−A. Definitions are consistent in Chinese and English.",
+    "Page 3: componentwise addition and scalar multiplication formulas are correct for a real scalar λ; Chinese and English formulas and prose agree.",
+    "Page 4: |a|=sqrt(a1^2+a2^2+a3^2) is the correct 3D modulus; the nonnegative statement and principal-square-root interpretation are correct in both languages.",
+    "Page 5: B−A=(4−1,6−2,3−0)=(3,4,3); |B−A|=sqrt(3^2+4^2+3^2)=sqrt(34). Both language versions show the same exact result and method.",
+    "Page 6: practice gives P(2,−1,3), Q(5,3,3) and does not disclose the answer. Expected Q−P=(3,4,0).",
+    "Page 7: answer Q−P=(3,4,0) and |Q−P|=sqrt(3^2+4^2+0^2)=5; the error note about the zero third component and bracketing −1 when subtracting is correct. question_id pq-vector-length and answer_to pq-vector-length match.",
+    "No figure, figure_spec, or figure_scene is used, so there are no diagram geometry claims to validate. Chinese and English prose and formulas were compared sentence by sentence; formulas are identical, and the pedagogical sequence and immediate answer/feedback adjacency are preserved."
+  ]
+}
+
+## Visual review (this edition)
+
+{
+  "verdict": "pending",
+  "issues": [],
+  "evidence": [
+    "NOT_RUN: visual review explicitly skipped for production"
+  ]
+}
+
+## Cross-edition comparison (first edition reviewer)
+
+{
+  "verdict": "pending",
+  "issues": [],
+  "evidence": [
+    "NOT_RUN: visual review explicitly skipped for production"
+  ]
+}
+
+## Limits
+
+Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
