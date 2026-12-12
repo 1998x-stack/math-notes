@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P2-C05-01",
+  "fingerprint": "b9b3c112fe852097da38ee1f1f5b1a606a25b165f478acdc3e26a7da83f950e8",
+  "call_id": "7860048ae2c644e59dd5e038a1a442d0",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "aa3df6ad53fc4be4dc03ba596e003439b2ab3418c644b7070525b033950b5dd9",
+  "image_sha256": [],
+  "usage": {
+    "input": 53200,
+    "output": 21719,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21275,
+    "totalTokens": 74919
+  },
+  "outcome": "completed",
+  "output_sha256": "f9c6bebf613906c9c6e524c4435343c76e9f83aada364cf9ee063ab1728d7297",
+  "completed_at": "2026-12-12T17:59:04.458398+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The page 4 takeaway in both languages says only 'sin integrates to −cos; cos integrates to sin.' For u=ax+b this omits the required factor 1/a and is false for general a≠1. Revise to: sin(ax+b) integrates to −cos(ax+b)/a; cos(ax+b) integrates to sin(ax+b)/a, with a≠0."
+      }
+    ],
+    "evidence": [
+      "Page 2: differentiating e^(ax+b)/a returns e^(ax+b); a≠0 is stated.",
+      "Page 3: differentiating ln|ax+b|/a returns 1/(ax+b) on ax+b≠0; the deck states ax+b≠0.",
+      "Page 4: the displayed formulas for sin and cos correctly include /a, but the takeaway omits this necessary factor in both languages.",
+      "Page 5: differentiating tan(ax+b)/a returns sec²(ax+b); cos(ax+b)≠0 is stated.",
+      "Pages 6–8: checked ∫e^(2x+1)dx=1/2 e^(2x+1)+C and ∫cos(3x)dx=1/3 sin(3x)+C; checked ∫(e^(3x−2)−sin(2x+1))dx=1/3 e^(3x−2)+1/2 cos(2x+1)+C, whose derivative returns the integrand; domain all real is correct.",
+      "Page 9: the generic formula ∫f(ax+b)dx=F(ax+b)/a+C with F′=f and the stated domain exclusions is correct; the card text covers the five forms named in the topic description and does not claim official Cambridge/9709 provenance.",
+      "English and Chinese formulas, conditions, examples, practice, answer and recap otherwise match for mathematical content."
+    ]
+  }
+}
