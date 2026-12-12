@@ -1,0 +1,156 @@
+{
+  "title": "Combinations",
+  "series": "High-school Maths · Counting",
+  "theme": "academic",
+  "platform": "douyin",
+  "stage": "high-school",
+  "language": "en",
+  "content_type": "notes",
+  "mode": "student-feed",
+  "goal": "Given n and m, identify when to use combinations and correctly evaluate simple cases.",
+  "cards": [
+    {
+      "layout": "cover",
+      "title": "Combinations: no order",
+      "eyebrow": "High school · Counting",
+      "lead": "Use selection problems to learn combinations and key properties.",
+      "purpose": "hook",
+      "cue": "First check",
+      "takeaway": "No order: use combinations."
+    },
+    {
+      "layout": "concept",
+      "title": "Combination formula",
+      "lead": "n and m are nonnegative integers with 0≤m≤n; choose m from n distinct objects, order ignored.",
+      "purpose": "explain",
+      "formula": "<math display=\"block\"><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>m</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mi>m</mi><mo>!</mo><mo>(</mo><mi>n</mi><mo>−</mo><mi>m</mi><mo>)</mo><mo>!</mo></mrow></mfrac></math>",
+      "blocks": [
+        {
+          "title": "Meaning",
+          "text": "C(n,m): m-subsets of an n-set."
+        },
+        {
+          "title": "Permute then divide",
+          "text": "A(n,m) divided by m! internal orders."
+        }
+      ],
+      "cue": "Rule",
+      "takeaway": "When order is irrelevant, write a combination."
+    },
+    {
+      "layout": "concept",
+      "title": "Symmetry",
+      "lead": "Choosing m objects is the same as leaving n−m objects.",
+      "purpose": "explain",
+      "formula": "<math display=\"block\"><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>m</mi><mo>)</mo><mo>=</mo><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>n</mi><mo>−</mo><mi>m</mi><mo>)</mo></math>",
+      "blocks": [
+        {
+          "title": "Use",
+          "text": "For large m, use C(n,n−m)."
+        },
+        {
+          "title": "Boundary",
+          "math": "<math display=\"block\"><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mn>0</mn><mo>)</mo><mo>=</mo><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>n</mi><mo>)</mo><mo>=</mo><mn>1</mn></math>"
+        }
+      ],
+      "cue": "Check symmetry",
+      "takeaway": "Check symmetry first, then recurrence."
+    },
+    {
+      "layout": "concept",
+      "title": "Recurrence",
+      "lead": "Fix one element; for 1≤m≤n−1, split into excluding and including it.",
+      "purpose": "explain",
+      "blocks": [
+        {
+          "title": "Excluding",
+          "math": "<math display=\"block\"><mi>C</mi><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>m</mi><mo>)</mo></math>"
+        },
+        {
+          "title": "Including",
+          "math": "<math display=\"block\"><mi>C</mi><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo>)</mo></math>"
+        },
+        {
+          "title": "Add",
+          "text": "The cases are disjoint; add them to get C(n,m)."
+        }
+      ],
+      "cue": "Add cases",
+      "takeaway": "Classify first, then add."
+    },
+    {
+      "layout": "concept",
+      "title": "Sum of all combinations",
+      "lead": "Classify by k=0 to n; n≥0.",
+      "purpose": "explain",
+      "formula": "<math display=\"block\"><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>k</mi><mo>)</mo><mo>=</mo><msup><mn>2</mn><mi>n</mi></msup></math>",
+      "blocks": [
+        {
+          "title": "Check",
+          "text": "n=3: 1+3+3+1=8=2³."
+        },
+        {
+          "title": "Reason",
+          "text": "Each element: chosen or not; total 2ⁿ."
+        }
+      ],
+      "cue": "Sum by cases",
+      "takeaway": "Classify by number chosen; total is 2ⁿ."
+    },
+    {
+      "layout": "derivation",
+      "title": "Example: 5 people, choose 2",
+      "lead": "From 5 students, choose 2 for a discussion; order is ignored.",
+      "purpose": "example",
+      "formula": "<math display=\"block\"><mi>C</mi><mo>(</mo><mn>5</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>=</mo><mfrac><mrow><mn>5</mn><mo>!</mo></mrow><mrow><mn>2</mn><mo>!</mo><mn>3</mn><mo>!</mo></mrow></mfrac><mo>=</mo><mn>10</mn></math>",
+      "blocks": [
+        {
+          "title": "Overcount",
+          "text": "Each group has 2! internal orders."
+        },
+        {
+          "title": "Correct",
+          "text": "A(5,2)=20; divide by 2! to get 10."
+        }
+      ],
+      "cue": "Divide by order",
+      "takeaway": "Answer: 10 selections."
+    },
+    {
+      "layout": "concept",
+      "title": "Practice: 8 people, choose 3",
+      "lead": "From 8 people, choose 3 for a group; order does not matter. Find the number of selections.",
+      "purpose": "practice",
+      "formula": "<math display=\"block\"><mi>C</mi><mo>(</mo><mn>8</mn><mo>,</mo><mn>3</mn><mo>)</mo><mo>=</mo><mo>?</mo></math>",
+      "blocks": [
+        {
+          "title": "Hint",
+          "text": "First compute 8×7×6, then divide by 3!."
+        }
+      ],
+      "cue": "Try it",
+      "takeaway": "Write the combination, then calculate.",
+      "question_id": "choose3"
+    },
+    {
+      "layout": "summary",
+      "title": "Answer and recap",
+      "lead": "Divide out internal order, then check the combination.",
+      "purpose": "answer",
+      "formula": "<math display=\"block\"><mi>C</mi><mo>(</mo><mn>8</mn><mo>,</mo><mn>3</mn><mo>)</mo><mo>=</mo><mfrac><mrow><mn>8</mn><mo>!</mo></mrow><mrow><mn>3</mn><mo>!</mo><mn>5</mn><mo>!</mo></mrow></mfrac><mo>=</mo><mn>56</mn></math>",
+      "blocks": [
+        {
+          "title": "Calculation",
+          "text": "8×7×6=336; 336÷3!=56."
+        },
+        {
+          "title": "Recap",
+          "text": "No order: combinations; symmetry and recurrence simplify."
+        }
+      ],
+      "cue": "Check",
+      "takeaway": "Answer: 56 selections.",
+      "answer_to": "choose3"
+    }
+  ]
+}
