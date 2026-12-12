@@ -1,0 +1,157 @@
+{
+  "title": "Statistical case studies: chi-square test for independence",
+  "series": "High school · Basic statistical methods",
+  "theme": "academic",
+  "mode": "student-feed",
+  "goal": "Check conditions, compute the statistic from a contingency table, and state a bounded conclusion.",
+  "platform": "xiaohongshu",
+  "stage": "high-school",
+  "language": "en",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "title": "Chi-square association",
+      "purpose": "hook",
+      "eyebrow": "High school · Statistics",
+      "lead": "Use a contingency table to test independence.",
+      "cue": "Goal",
+      "takeaway": "Conditions first; failure to reject the null ≠ proof of independence."
+    },
+    {
+      "layout": "concept",
+      "title": "Check conditions first",
+      "purpose": "explain",
+      "cue": "Conditions",
+      "blocks": [
+        {
+          "title": "Sample",
+          "text": "Each individual in one cell; sample should be random (or independently sampled); observations independent, no repeated measures."
+        },
+        {
+          "title": "Expected counts",
+          "text": "All E_ij≥5 is a common rule; do not force 3.841 or 6.635 on small samples."
+        }
+      ],
+      "takeaway": "If conditions fail, critical-value comparisons are unreliable."
+    },
+    {
+      "layout": "derivation",
+      "title": "Expected counts first",
+      "purpose": "explain",
+      "cue": "Step one",
+      "formula": "<math display=\"block\"><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>×</mo><msub><mi>C</mi><mi>j</mi></msub></mrow><mi>n</mi></mfrac></math>",
+      "blocks": [
+        {
+          "title": "Margins",
+          "text": "Four cells a,b,c,d; row/column totals and n must be positive."
+        },
+        {
+          "title": "Purpose",
+          "text": "E predicts counts under independence; compare O−E."
+        }
+      ],
+      "takeaway": "List margins, then compute expected counts."
+    },
+    {
+      "layout": "derivation",
+      "title": "Then compute χ²",
+      "purpose": "explain",
+      "cue": "Step two",
+      "formula": "<math display=\"block\"><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mi>n</mi><msup><mrow><mo>(</mo><mi>a</mi><mi>d</mi><mo>−</mo><mi>b</mi><mi>c</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow><mi>D</mi></mfrac></math>",
+      "blocks": [
+        {
+          "title": "Where",
+          "math": "<math display=\"block\"><mi>D</mi><mo>=</mo><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo><mo>(</mo><mi>c</mi><mo>+</mo><mi>d</mi><mo>)</mo><mo>(</mo><mi>a</mi><mo>+</mo><mi>c</mi><mo>)</mo><mo>(</mo><mi>b</mi><mo>+</mo><mi>d</mi><mo>)</mo></math>"
+        },
+        {
+          "title": "Critical values",
+          "text": "df=1; at α=0.05 use 3.841, at α=0.01 use 6.635."
+        }
+      ],
+      "takeaway": "Compute D, then substitute into χ²."
+    },
+    {
+      "layout": "methods",
+      "title": "Example: 200 people",
+      "purpose": "example",
+      "cue": "Conclusion",
+      "blocks": [
+        {
+          "title": "Data",
+          "text": "A: 60,40; B: 30,70; n=200; E: 45,55,45,55."
+        },
+        {
+          "title": "Result",
+          "math": "<math display=\"block\"><msup><mi>χ</mi><mn>2</mn></msup><mo>≈</mo><mn>18.18</mn></math>"
+        },
+        {
+          "title": "Decision",
+          "text": "Assuming random sampling and independent observations, df=1: 18.18>6.635, reject at α=0.01; E adequate."
+        }
+      ],
+      "takeaway": "Rejection is evidence of association, not causation."
+    },
+    {
+      "layout": "concept",
+      "title": "Practice: α=0.05",
+      "purpose": "practice",
+      "cue": "Try it",
+      "question_id": "q1",
+      "blocks": [
+        {
+          "title": "2×2 counts",
+          "text": "A: 18, 12; B: 10, 20; n=60."
+        },
+        {
+          "title": "Task",
+          "text": "Carry out the test, state the α=0.05 conclusion, and check expected counts."
+        }
+      ],
+      "takeaway": "List margins, then substitute into the formula."
+    },
+    {
+      "layout": "methods",
+      "title": "Practice feedback",
+      "purpose": "answer",
+      "answer_to": "q1",
+      "cue": "Check answer",
+      "blocks": [
+        {
+          "title": "Expected counts",
+          "text": "E are 14, 16, 14, 16, all ≥5; condition usable."
+        },
+        {
+          "title": "Result",
+          "math": "<math display=\"block\"><msup><mi>χ</mi><mn>2</mn></msup><mo>≈</mo><mn>4.286</mn></math>"
+        },
+        {
+          "title": "Conclusion",
+          "text": "df=1; 4.286>3.841: reject at α=0.05; 4.286<6.635: do not reject at α=0.01."
+        }
+      ],
+      "takeaway": "Significance is evidence of association; check design and sample too."
+    },
+    {
+      "layout": "summary",
+      "title": "How to state conclusions",
+      "purpose": "recap",
+      "cue": "Recap",
+      "blocks": [
+        {
+          "title": "Reject H0",
+          "text": "Evidence of association, not causation."
+        },
+        {
+          "title": "Do not reject H0",
+          "text": "Insufficient evidence is not proof of independence."
+        },
+        {
+          "title": "Small samples",
+          "text": "With tiny expected counts, do not force critical values."
+        }
+      ],
+      "takeaway": "Conditions, calculation, then a bounded conclusion."
+    }
+  ]
+}

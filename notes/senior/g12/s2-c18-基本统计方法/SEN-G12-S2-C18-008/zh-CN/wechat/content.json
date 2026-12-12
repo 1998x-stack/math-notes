@@ -1,0 +1,157 @@
+{
+  "title": "统计案例分析：卡方独立性检验",
+  "series": "高中 · 基本统计方法",
+  "theme": "academic",
+  "mode": "student-feed",
+  "goal": "能检查独立性检验条件，用列联表计算统计量并作出有边界的结论。",
+  "platform": "wechat",
+  "stage": "high-school",
+  "language": "zh-CN",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "title": "卡方独立性检验",
+      "purpose": "hook",
+      "eyebrow": "高中 · 统计案例",
+      "lead": "用列联表完成检验并读懂结论。",
+      "cue": "学习目标",
+      "takeaway": "先看条件；不拒绝≠独立。"
+    },
+    {
+      "layout": "concept",
+      "title": "先检查检验条件",
+      "purpose": "explain",
+      "cue": "先决条件",
+      "blocks": [
+        {
+          "title": "样本与分类",
+          "text": "每个个体只落入一个格；样本应来自随机抽样（或独立抽样），观测相互独立，不能是同一对象的重复测量。"
+        },
+        {
+          "title": "期望频数",
+          "text": "常用要求所有 E_ij≥5；小样本不要直接套3.841或6.635。"
+        }
+      ],
+      "takeaway": "条件不满足，临界值比较不可靠。"
+    },
+    {
+      "layout": "derivation",
+      "title": "先算期望频数",
+      "purpose": "explain",
+      "cue": "第一步",
+      "formula": "<math display=\"block\"><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>×</mo><msub><mi>C</mi><mi>j</mi></msub></mrow><mi>n</mi></mfrac></math>",
+      "blocks": [
+        {
+          "title": "边际合计",
+          "text": "记四格为 a,b,c,d；行合计、列合计与 n 都要为正。"
+        },
+        {
+          "title": "用途",
+          "text": "期望频数是独立模型的预测值；用 O−E 比较观测频数与期望频数。"
+        }
+      ],
+      "takeaway": "先列边际和，再算期望频数。"
+    },
+    {
+      "layout": "derivation",
+      "title": "再算χ²",
+      "purpose": "explain",
+      "cue": "第二步",
+      "formula": "<math display=\"block\"><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mi>n</mi><msup><mrow><mo>(</mo><mi>a</mi><mi>d</mi><mo>−</mo><mi>b</mi><mi>c</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow><mi>D</mi></mfrac></math>",
+      "blocks": [
+        {
+          "title": "其中",
+          "math": "<math display=\"block\"><mi>D</mi><mo>=</mo><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo><mo>(</mo><mi>c</mi><mo>+</mo><mi>d</mi><mo>)</mo><mo>(</mo><mi>a</mi><mo>+</mo><mi>c</mi><mo>)</mo><mo>(</mo><mi>b</mi><mo>+</mo><mi>d</mi><mo>)</mo></math>"
+        },
+        {
+          "title": "临界值",
+          "text": "df=1；α=0.05时3.841，α=0.01时6.635。"
+        }
+      ],
+      "takeaway": "先算D，再代入χ²。"
+    },
+    {
+      "layout": "methods",
+      "title": "例：200人样本",
+      "purpose": "example",
+      "cue": "例中结论",
+      "blocks": [
+        {
+          "title": "数据",
+          "text": "A：60,40；B：30,70；n=200；E：45,55,45,55。"
+        },
+        {
+          "title": "结果",
+          "math": "<math display=\"block\"><msup><mi>χ</mi><mn>2</mn></msup><mo>≈</mo><mn>18.18</mn></math>"
+        },
+        {
+          "title": "判定",
+          "text": "在随机抽样且观测独立的假设下，df=1；18.18>6.635，α=0.01时拒绝；期望频数条件满足。"
+        }
+      ],
+      "takeaway": "拒绝只说明有关联证据；不代表因果。"
+    },
+    {
+      "layout": "concept",
+      "title": "独立练习：α=0.05",
+      "purpose": "practice",
+      "cue": "独立试做",
+      "question_id": "q1",
+      "blocks": [
+        {
+          "title": "2×2计数",
+          "text": "A：18,12；B：10,20；n=60。"
+        },
+        {
+          "title": "任务",
+          "text": "完成独立性检验，写出α=0.05下的结论；并检查期望频数。"
+        }
+      ],
+      "takeaway": "先列边际合计，再代入公式。"
+    },
+    {
+      "layout": "methods",
+      "title": "练习反馈",
+      "purpose": "answer",
+      "answer_to": "q1",
+      "cue": "对照答案",
+      "blocks": [
+        {
+          "title": "期望频数",
+          "text": "E为14,16,14,16，均≥5，条件可用。"
+        },
+        {
+          "title": "结果",
+          "math": "<math display=\"block\"><msup><mi>χ</mi><mn>2</mn></msup><mo>≈</mo><mn>4.286</mn></math>"
+        },
+        {
+          "title": "结论",
+          "text": "df=1；4.286>3.841，α=0.05拒绝；4.286<6.635，α=0.01不拒绝。"
+        }
+      ],
+      "takeaway": "显著只是关联证据；还要看设计与样本。"
+    },
+    {
+      "layout": "summary",
+      "title": "结论怎么写",
+      "purpose": "recap",
+      "cue": "复盘",
+      "blocks": [
+        {
+          "title": "拒绝 H0",
+          "text": "有关联证据，不证明因果。"
+        },
+        {
+          "title": "不拒绝 H0",
+          "text": "证据不足，不等于证明独立。"
+        },
+        {
+          "title": "小样本",
+          "text": "期望频数过小，别硬套临界值。"
+        }
+      ],
+      "takeaway": "先条件，后计算，再限定结论。"
+    }
+  ]
+}
