@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-042",
+  "fingerprint": "2a94eba8e711959ade1d8c5a0fb53967511c83ff0d81de8d78880863683055b0",
+  "call_id": "e5a7737f82a64e668b1f86369ea0e84b",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "725822a4b0132703d46ef56045dc9464f57a888fb778350a9b8dd9050b3828ca",
+  "image_sha256": [],
+  "usage": {
+    "input": 50928,
+    "output": 19999,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19529,
+    "totalTokens": 70927
+  },
+  "outcome": "completed",
+  "output_sha256": "4c818282a460bfedece3921bf644d7ca03d87ba73e553e8e3870b9a41a6369ee",
+  "completed_at": "2026-12-12T23:55:01.591319+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "Both decks' card 2 states a false necessary condition: '需 a、b 为有理数' / 'Need a and b rational'. The difference-of-squares identity and the conjugate equality 1/(√a+√b)=(√a−√b)/(a−b) require only a,b≥0 and a≠b for the equality; rationality is not required for the identity. Rational radicands may be a deliberate lesson scope to make a−b rational, but the deck must phrase that as a scope restriction, not as a necessary condition. The English deck-level goal also adds 'radicands are rational' while the Chinese goal does not, so align the scope wording across languages."
+      }
+    ],
+    "evidence": [
+      "Card 3: (√5+√2)(√5−√2)=5−2=3, so 1/(√5+√2)=(√5−√2)/3; √5−√2≠0 because 5≠2. Correct.",
+      "Cards 5–6: (√7+√3)(√7−√3)=7−3=4, so 1/(√7+√3)=(√7−√3)/4; √7−√3≠0. Correct.",
+      "Card 4: if a=b>0, 1/(2√a)=√a/(2a) by multiplying by √a/√a; if a=b=0 the original expression is undefined. Correct.",
+      "Card 2 condition check: the algebraic identity holds, for example, with a=√2, b=1, where a≥0, b≥0, a≠b, but a is irrational. Thus rationality of a and b is not a necessary condition for the identity; it is only a sufficient scope condition for making a−b rational.",
+      "Page 3 and page 6 both check the conjugate is nonzero before rationalising, consistent with the source formula's a≠b condition; the remaining issue is the extra rationality restriction."
+    ]
+  }
+}
