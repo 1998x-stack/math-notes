@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P3-C03-02",
+  "fingerprint": "d83779987cb0162c06299708f49fe3739f1932a453cb6f95141a0b2c196a2afa",
+  "call_id": "5704df580ff742bb85445d892c250ba5",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3f7b548bc093541e5ea3950de22a66458e86e50ee4c176b50762b2f672702971",
+  "image_sha256": [],
+  "usage": {
+    "input": 52617,
+    "output": 13689,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12962,
+    "totalTokens": 66306
+  },
+  "outcome": "completed",
+  "output_sha256": "3821109142d2759e7c02cee5ab76fa46c2015ddc198215f8ff568b53980095aa",
+  "completed_at": "2026-12-12T18:24:41.608576+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck-level goal/cover promises proof of sum/difference, double-angle and reciprocal identities, but the decks only state the formulas (sin2A is derived from sin(A+B)); no proof of the compound-angle or reciprocal identities is provided. Either revise the goal to 'use/simplify with' or add a valid A-Level proof/derivation."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The 'Sum and difference' card displays only sin(A+B) and says 'difference uses minus'; it never writes the source formula sin(A−B)=sinA cosB−cosA sinB, and the takeaway 'Plus for sum, minus for difference' is false if generalized to cosine. Label the card as sine sum/difference, display the full difference formula, or include cosine (and tangent) formulas with correct signs."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The text says setting A=B in 'the sum formula' gives the double-angle formulae, but only sin(A+B) was introduced. The cosine double-angle formulas are not derived from a stated cos(A+B) identity, and the form cos2A=2cos²A−1 needed later on page 5 is absent. Add the missing derivation/form or soften the claim."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The lead requires both cosθ≠0 and sinθ≠0 before using sec, csc, cot. The correct individual domains are: sec requires cosθ≠0; csc and cot require sinθ≠0. The conjunction is only the common domain for using all three together; list the per-identity conditions explicitly."
+      }
+    ],
+    "evidence": [
+      "Page 5 rechecked: (sin2x)/(1+cos2x) = (2sinx cosx)/(2cos²x)=tanx for cosx≠0; denominator 1+cos2x=2cos²x, so cosx≠0 is exactly the needed restriction.",
+      "Page 6/7 rechecked: with sin2θ≠0, (1−cos2θ)/sin2θ = (2sin²θ)/(2sinθ cosθ)=tanθ; sin2θ≠0 indeed implies sinθ≠0 and cosθ≠0, so the cancellation and answer are valid.",
+      "Page 4 formulas rechecked: secθ=1/cosθ, cscθ=1/sinθ, cotθ=cosθ/sinθ; the individual denominator conditions are cosθ≠0 for sec, and sinθ≠0 for csc and cot. At θ=0, sec0=1 is defined despite sin0=0; at θ=π/2, cot(π/2)=0 is defined despite cos(π/2)=0.",
+      "Chinese and English decks were compared page by page: pages 1–8 have matching mathematical intent and formulas, with equivalent wording except for the noted domain/scope precision issues.",
+      "Page 2/3 scope checked against the topic title 'Compound and double angle identities': only sine compound-angle expansion is displayed; cosine and tangent compound-angle expansions are not presented.",
+      "No figure elements or numerical counterexamples are present; all mathematical claims are algebraic identities or simplifications."
+    ]
+  }
+}
