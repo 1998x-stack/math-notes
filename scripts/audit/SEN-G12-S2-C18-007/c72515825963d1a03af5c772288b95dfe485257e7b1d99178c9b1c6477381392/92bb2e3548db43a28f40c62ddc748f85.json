@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S2-C18-007",
+  "fingerprint": "c72515825963d1a03af5c772288b95dfe485257e7b1d99178c9b1c6477381392",
+  "call_id": "92bb2e3548db43a28f40c62ddc748f85",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "ae83a87ab847b2fb5f9e929ae4d51d63ac1e9839ac212b3f1121f921077df53e",
+  "image_sha256": [],
+  "repair_round": 8,
+  "usage": {
+    "input": 56389,
+    "output": 5786,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 2744,
+    "totalTokens": 62175
+  },
+  "outcome": "completed",
+  "output_sha256": "f6bf107f7c76af4dec832ab4391ed287256acdc3c29eb71a4d17bb81a7e2ccda",
+  "completed_at": "2026-12-12T16:01:06.711143+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "线性回归",
+      "series": "高中统计 · 最小二乘",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "能说明回归直线的条件，求出斜率与截距，并用 r 谨慎解释线性相关。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "title": "线性回归",
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "高中统计 · 线性回归",
+          "lead": "从散点到回归直线：会算系数，也会看条件。",
+          "cue": "先看条件",
+          "takeaway": "系数之外，先确认 x 有变化。"
+        },
+        {
+          "title": "回归直线的条件",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "最小二乘直线用 a+bx 估计平均 y。",
+          "formula": "<math display=\"block\"><mrow><mi>ŷ</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>x</mi></mrow></math>",
+          "blocks": [
+            {
+              "title": "条件",
+              "text": "解释变量 x 不能恒定，且 Σ(x_i−x̄)^2>0。"
+            },
+            {
+              "title": "用法",
+              "text": "给定 x 时，用直线估计平均 y，不保证每个点都落在线上。"
+            }
+          ],
+          "cue": "检查条件",
+          "takeaway": "x 必须有变化，否则斜率无定义。"
+        },
+        {
+          "title": "斜率与截距",
+          "layout": "derivation",
+          "purpose": "explain",
+          "lead": "最小二乘让残差平方和最小，由此得到：",
+          "formula": "<math display=\"block\"><mrow><mi>b</mi><mo>=</mo><mfrac><mrow><mi>Σ</mi><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>x̄</mi><mo>)</mo><mo>(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mi>ȳ</mi><mo>)</mo></mrow><mrow><mi>Σ</mi><msup><mrow><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>x̄</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac></mrow></math>",
+          "blocks": [
+            {
+              "title": "条件与截距",
+              "text": "要求 Σ(x_i−x̄)^2>0；再由 a=ȳ−bx̄ 得截距。"
+            }
+          ],
+          "cue": "看分母",
+          "takeaway": "斜率表示 x 每增加一个单位时 y 的平均变化。"
+        },
+        {
+          "title": "例：散点与拟合线",
+          "layout": "visual",
+          "purpose": "example",
+          "lead": "数据：(1,2)、(2,3)、(3,5)、(4,6)。",
+          "figure_scene": {
+            "bounds": [
+              0,
+              5,
+              0,
+              7
+            ],
+            "axes": true,
+            "objects": [
+              {
+                "kind": "scatter",
+                "id": "S",
+                "points": [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    5
+                  ],
+                  [
+                    4,
+                    6
+                  ]
+                ],
+                "role": "given",
+                "style": "accent"
+              },
+              {
+                "kind": "function",
+                "id": "L",
+                "family": "linear",
+                "a": 1.4,
+                "b": 0.5,
+                "c": 0,
+                "domain": [
+                  0.5,
+                  4.5
+                ],
+                "role": "given",
+                "style": "secondary"
+              }
+            ]
+          },
+          "caption": "散点与最小二乘直线 ŷ=0.5+1.4x。",
+          "cue": "先画散点",
+          "takeaway": "直线未必穿过每点；最小二乘使竖直残差平方和最小。"
+        },
+        {
+          "title": "例：算出系数",
+          "layout": "methods",
+          "purpose": "example",
+          "lead": "用上页数据算系数。",
+          "blocks": [
+            {
+              "title": "斜率",
+              "text": "x̄=2.5，ȳ=4，Σ(x_i−x̄)^2=5，Σ(x_i−x̄)(y_i−ȳ)=7，所以 b=7/5=1.4。"
+            },
+            {
+              "title": "截距",
+              "text": "a=4−1.4×2.5=0.5，故 ŷ=0.5+1.4x。"
+            }
+          ],
+          "cue": "用偏差",
+          "takeaway": "先算均值，再算偏差和。"
+        },
+        {
+          "title": "相关系数 r",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "x、y 均须有变化；−1≤r≤1，|r| 越接近 1，线性关系越强。",
+          "formula": "<math display=\"block\"><mrow><mi>r</mi><mo>=</mo><mfrac><mrow><mi>Σ</mi><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>x̄</mi><mo>)</mo><mo>(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mi>ȳ</mi><mo>)</mo></mrow><msqrt><mrow><mi>Σ</mi><msup><mrow><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>x̄</mi><mo>)</mo></mrow><mn>2</mn></msup><mi>Σ</mi><msup><mrow><mo>(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mi>ȳ</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></msqrt></mfrac></mrow></math>",
+          "cue": "别过度解释",
+          "takeaway": "r 只描述线性相关；相关不意味着因果，外推要谨慎。"
+        },
+        {
+          "title": "练习：求回归直线",
+          "layout": "concept",
+          "purpose": "practice",
+          "lead": "数据：(1,2)、(2,4)、(3,5)、(4,7)。求 b、a 和回归直线。",
+          "blocks": [
+            {
+              "title": "提示",
+              "text": "先算 x̄、ȳ，再算偏差和。"
+            }
+          ],
+          "cue": "独立试做",
+          "takeaway": "先算均值，再求偏差和。",
+          "question_id": "practice-regression-1"
+        },
+        {
+          "title": "练习答案",
+          "layout": "summary",
+          "purpose": "answer",
+          "lead": "b=1.6，a=0.5，回归直线为 ŷ=0.5+1.6x。",
+          "blocks": [
+            {
+              "title": "计算",
+              "text": "x̄=2.5，ȳ=4.5，Σ(x_i−x̄)^2=5，Σ(x_i−x̄)(y_i−ȳ)=8，所以 b=8/5=1.6。"
+            },
+            {
+              "title": "检查",
+              "text": "a=4.5−1.6×2.5=0.5；回归直线过 (x̄,ȳ)。"
+            }
+          ],
+          "cue": "核对均值",
+          "takeaway": "回归直线必过样本均值点 (x̄,ȳ)。",
+          "answer_to": "practice-regression-1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Linear regression",
+      "series": "Upper secondary statistics · Least squares",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Check conditions, compute regression coefficients and interpret r cautiously.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "title": "Linear regression",
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "Upper secondary statistics · Linear regression",
+          "lead": "From scatter to regression line: compute coefficients and check conditions.",
+          "cue": "Check first",
+          "takeaway": "Beyond coefficients, first confirm x varies."
+        },
+        {
+          "title": "Conditions for the line",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "The least-squares line uses a+bx to estimate the mean y.",
+          "formula": "<math display=\"block\"><mrow><mi>ŷ</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>x</mi></mrow></math>",
+          "blocks": [
+            {
+              "title": "Condition",
+              "text": "The explanatory variable x must not be constant, so Σ(x_i−x̄)^2>0."
+            },
+            {
+              "title": "Use",
+              "text": "For a given x, the line estimates the mean y; it does not force every point onto the line."
+            }
+          ],
+          "cue": "Check conditions",
+          "takeaway": "x must vary, or the slope is undefined."
+        },
+        {
+          "title": "Slope and intercept",
+          "layout": "derivation",
+          "purpose": "explain",
+          "lead": "Least squares minimises the residual sum of squares, giving:",
+          "formula": "<math display=\"block\"><mrow><mi>b</mi><mo>=</mo><mfrac><mrow><mi>Σ</mi><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>x̄</mi><mo>)</mo><mo>(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mi>ȳ</mi><mo>)</mo></mrow><mrow><mi>Σ</mi><msup><mrow><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>x̄</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac></mrow></math>",
+          "blocks": [
+            {
+              "title": "Condition and intercept",
+              "text": "Require Σ(x_i−x̄)^2>0; then a=ȳ−bx̄."
+            }
+          ],
+          "cue": "Watch denominator",
+          "takeaway": "The slope is the average change in y when x increases by one unit."
+        },
+        {
+          "title": "Example: scatter and fit",
+          "layout": "visual",
+          "purpose": "example",
+          "lead": "Data: (1,2), (2,3), (3,5), (4,6).",
+          "figure_scene": {
+            "bounds": [
+              0,
+              5,
+              0,
+              7
+            ],
+            "axes": true,
+            "objects": [
+              {
+                "kind": "scatter",
+                "id": "S",
+                "points": [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    5
+                  ],
+                  [
+                    4,
+                    6
+                  ]
+                ],
+                "role": "given",
+                "style": "accent"
+              },
+              {
+                "kind": "function",
+                "id": "L",
+                "family": "linear",
+                "a": 1.4,
+                "b": 0.5,
+                "c": 0,
+                "domain": [
+                  0.5,
+                  4.5
+                ],
+                "role": "given",
+                "style": "secondary"
+              }
+            ]
+          },
+          "caption": "Scatter and least-squares line ŷ=0.5+1.4x.",
+          "cue": "Plot points first",
+          "takeaway": "The line need not pass through every point; least squares minimises squared vertical residuals."
+        },
+        {
+          "title": "Example: compute coefficients",
+          "layout": "methods",
+          "purpose": "example",
+          "lead": "Use the data above to compute coefficients.",
+          "blocks": [
+            {
+              "title": "Slope",
+              "text": "x̄=2.5, ȳ=4, Σ(x_i−x̄)^2=5, Σ(x_i−x̄)(y_i−ȳ)=7, so b=7/5=1.4."
+            },
+            {
+              "title": "Intercept",
+              "text": "a=4−1.4×2.5=0.5, so ŷ=0.5+1.4x."
+            }
+          ],
+          "cue": "Use deviations",
+          "takeaway": "Compute means first, then deviation sums."
+        },
+        {
+          "title": "Correlation coefficient r",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "Both x and y must vary; −1≤r≤1, and |r| nearer 1 means a stronger linear relation.",
+          "formula": "<math display=\"block\"><mrow><mi>r</mi><mo>=</mo><mfrac><mrow><mi>Σ</mi><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>x̄</mi><mo>)</mo><mo>(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mi>ȳ</mi><mo>)</mo></mrow><msqrt><mrow><mi>Σ</mi><msup><mrow><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>x̄</mi><mo>)</mo></mrow><mn>2</mn></msup><mi>Σ</mi><msup><mrow><mo>(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mi>ȳ</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></msqrt></mfrac></mrow></math>",
+          "cue": "Do not overclaim",
+          "takeaway": "r measures linear association only; correlation is not causation, so extrapolate cautiously."
+        },
+        {
+          "title": "Practice: find the line",
+          "layout": "concept",
+          "purpose": "practice",
+          "lead": "Data: (1,2), (2,4), (3,5), (4,7). Find b, a and the regression line.",
+          "blocks": [
+            {
+              "title": "Hint",
+              "text": "First compute x̄ and ȳ, then the deviation sums."
+            }
+          ],
+          "cue": "Try independently",
+          "takeaway": "Compute means, then deviation sums.",
+          "question_id": "practice-regression-1"
+        },
+        {
+          "title": "Practice answer",
+          "layout": "summary",
+          "purpose": "answer",
+          "lead": "b=1.6, a=0.5, so the line is ŷ=0.5+1.6x.",
+          "blocks": [
+            {
+              "title": "Calculation",
+              "text": "x̄=2.5, ȳ=4.5, Σ(x_i−x̄)^2=5, Σ(x_i−x̄)(y_i−ȳ)=8, so b=8/5=1.6."
+            },
+            {
+              "title": "Check",
+              "text": "a=4.5−1.6×2.5=0.5; the line passes through (x̄,ȳ)."
+            }
+          ],
+          "cue": "Check the means",
+          "takeaway": "The regression line passes through the sample mean point (x̄,ȳ).",
+          "answer_to": "practice-regression-1"
+        }
+      ]
+    }
+  }
+}
