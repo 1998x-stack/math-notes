@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-052",
+  "fingerprint": "df758ec938039ee239c2851b078dcb1f5e74050457ea38daa050e748ae9d3a06",
+  "call_id": "1ab2584d4f74454bbc1e8aa44d3ba3a6",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "5dc94002e56b0d94162d6cfdcd01cb5398710b384a0b45aded2d57bdb89b849e",
+  "image_sha256": [],
+  "usage": {
+    "input": 50266,
+    "output": 22969,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 22182,
+    "totalTokens": 73235
+  },
+  "outcome": "completed",
+  "output_sha256": "944577abd034fc0dd0410df6fa2fd9d45e57e3830c1a70f5b130d60ed917b0ec",
+  "completed_at": "2026-12-12T22:57:07.737587+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English deck goal says 'handling a repeated square root correctly'; this is not equivalent to the Chinese '正确处理平方根的重复' in the factor-pair context. Use 'handling the repeated equal factor pair (6,6)' or 'recording the square-root pair once'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English p2 block1 says 'record it once' after '6 is the square root', while Chinese says '这一对只记一次'. The object to record once is the factor pair (6,6), not the single factor 6; clarify 'record the pair (6,6) once'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English p2 block2 says 'Test integer divisors from 1 through the square root', but Chinese says '试到不超过平方根的最大整数'. For a non-square such as 24, the integer cutoff is floor(sqrt(24))=4, not the square root itself; use the same floor-sqrt wording as p6."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The answer page's main formula is only 24=4×6, while the complete positive factor-pair answer is 24=1×24=2×12=3×8=4×6. The block lists all pairs, but the prominent formula is incomplete and can be mistaken for the full answer; show the full chain or label it as one pair."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The answer says '整数试到4就够' but does not show why 4 is the cutoff for 24. Add the square comparison 4²=16<24<25=5², or explain that any factor at least 5 would pair with an integer quotient at most 4 already tested."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English p6 block2 says 'Pair divisor and quotient' but omits the Chinese condition '能整除时' (when division is exact). Add 'When the division is exact, pair the divisor with its quotient' so non-divisors such as 5 for 36 are not paired."
+      }
+    ],
+    "evidence": [
+      "zh-CN/en p3: 36 has factor pairs (1,36), (2,18), (3,12), (4,9), (6,6); 36÷5=7.2 so 5 is correctly skipped; (6,6) is recorded once.",
+      "zh-CN/en p5: 24 has factor pairs (1,24), (2,12), (3,8), (4,6); sqrt(24)≈4.898, so the integer cutoff is 4; the block lists all four pairs correctly.",
+      "zh-CN p4 and p5: question_id 'factor-pairs-24' and answer_to 'factor-pairs-24' match; p4 does not reveal the answer, and p5 immediately follows with feedback.",
+      "English p2: 'through the square root' conflicts with p5/p6 use of the integer cutoff 4 for 24; the Chinese p2 wording is floor(sqrt(n)).",
+      "English p6: the omitted exact-division condition is necessary; for 36, 36÷5=7.2 is not exact, so 5 must not be paired.",
+      "Both languages: the core factor-pair mathematics for 36 and 24 is correct; the issues are translation/precision and answer-page presentation."
+    ]
+  }
+}
