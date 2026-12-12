@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-072",
+  "fingerprint": "eff2f23d45c7ec94ccc37ab4a990bdbebb993caa9df8a30784374345552d818e",
+  "call_id": "f163a395a89e44578b586666bd609f9c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "35090b252c1c242623e2da7bec73d18c3b333f4b0a25b12de843014dbb716ad1",
+  "image_sha256": [],
+  "usage": {
+    "input": 50232,
+    "output": 16943,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16336,
+    "totalTokens": 67175
+  },
+  "outcome": "completed",
+  "output_sha256": "3531ac325d33e785edc949b7d2170818966a048b49afe801c73f5cb5bc64d5a2",
+  "completed_at": "2026-12-12T23:20:48.104234+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English terminology collapses the Chinese distinction 频数 (count) vs 频率 (relative frequency): the deck uses 'frequency' for 频率 and 'occurrence count'/'count' for 频数. Standard English uses 'frequency' for the count and 'relative frequency' for count/total. This makes the page 4 question 'What is the frequency of red?' ambiguous (2 vs 2/8) and makes pages 2, 3, 5 and 6 imprecise. Use 'relative frequency' for 频率 and 'frequency'/'count' for 频数 throughout title, goal, formula, question, answer and summary."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "'Same trial, two groups' mistranslates 同一试验: each group performs 10 trials, so this is the same experiment/setup, not the same single trial. Change to 'Same experiment, two groups' or 'Same setup, two groups'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "'Finite trials fluctuate' makes the trials the subject; trials do not fluctuate, frequencies do. Change to 'Frequencies fluctuate in finite trials' or 'Finite-trial relative frequencies fluctuate'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "'theoretical probability' appears in both languages without definition in a primary student deck. Define it simply or replace it with a concrete phrase such as 'expected probability/likelihood' while preserving the correct statement that finite-trial frequencies are not guaranteed to match it."
+      }
+    ],
+    "evidence": [
+      "Page 2: 10 trials, 4 occurrences -> 4/10 = 0.4; the stated condition total trials > 0 covers the denominator.",
+      "Page 3: Group A 6/10 = 0.6; Group B 4/10 = 0.4; 0.6 != 0.4, so the displayed inequality is true.",
+      "Page 4: 8 spins, 2 red -> 2/8 = 1/4; page 5 correctly shows 2/8 = 1/4 and question_id q-spin-8 matches answer_to q-spin-8.",
+      "Page 6: the mathematical claim is valid for relative frequency: finite-trial relative frequencies can differ from theoretical probability; the English wording and undefined 'theoretical probability' need correction.",
+      "Both languages have the same six-page order, same fraction-circle 4/10 figure on page 2, and same practice/answer pairing; the Chinese 频数/频率 terminology is correct, while the English localization does not preserve that distinction."
+    ]
+  }
+}
