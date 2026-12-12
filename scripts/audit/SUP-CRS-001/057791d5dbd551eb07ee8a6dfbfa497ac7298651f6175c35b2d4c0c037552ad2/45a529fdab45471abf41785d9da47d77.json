@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-CRS-001",
+  "fingerprint": "057791d5dbd551eb07ee8a6dfbfa497ac7298651f6175c35b2d4c0c037552ad2",
+  "call_id": "45a529fdab45471abf41785d9da47d77",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "160fdbcd5079a6e329b2d61d124fe587b0607c87fc3f3e21c3e6f4400573a6d3",
+  "image_sha256": [],
+  "usage": {
+    "input": 50503,
+    "output": 14186,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13650,
+    "totalTokens": 64689
+  },
+  "outcome": "completed",
+  "output_sha256": "fa86f18aefd64a6dd3067582629585410ee512b98dd602626a417a294dd0a79f",
+  "completed_at": "2026-12-12T22:01:29.335050+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Problem to variable' is not equivalent to Chinese '从真实问题到变量': it is singular, omits 'real', and reads awkwardly; the eyebrow 'High school · Modelling' also omits '入门/Introductory'. Use 'From real problems to variables' (or 'From a real problem to variables') and 'High school · Introduction to modelling' to match the Chinese and deck title."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The model constrains q≥0 but does not state F≥0, p≥0, or the assumptions that the fixed fee is charged once and the unit price is constant (no discounts/tax). Since the deck teaches constraints, add these to the variable/constraint block. The example values satisfy them, so the arithmetic is unaffected."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The independent practice only asks for C when q=12 using the already-given formula C=20+3q. It does not assess the stated goal of turning a context into variables with units, constraints and a relation. Add a short real context asking learners to define variables/units/constraints and write the relation, or narrow the deck goal to substitution into a given model."
+      }
+    ],
+    "evidence": [
+      "Re-solved page 3: C=20+3×8=44 yuan; page 5: C=20+3×12=56 yuan. Both are correct; q=12 is a nonnegative integer and the units are consistent (yuan/item × items = yuan).",
+      "Page 2 defines q≥0 but leaves F and p unconstrained and does not state the linear-cost assumptions; this is incomplete for a note whose summary explicitly teaches writing allowed values and real-world limits.",
+      "Page 4 practice only substitutes q=12 into C=20+3q; it does not exercise variable naming, unit assignment, constraint writing, or relation building from a real context.",
+      "Chinese and English mathematical statements and answers on pages 2, 3, and 5 match after independent recalculation; no answer leakage, figure error, or P0 arithmetic error was found.",
+      "Page 1 English headline and eyebrow are shortened beyond the Chinese wording: 'Problem to variable' vs '从真实问题到变量' and 'Modelling' vs '建模入门'."
+    ]
+  }
+}
