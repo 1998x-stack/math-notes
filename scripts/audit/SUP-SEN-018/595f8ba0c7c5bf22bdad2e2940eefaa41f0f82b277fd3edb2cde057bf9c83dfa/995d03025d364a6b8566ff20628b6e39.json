@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-018",
+  "fingerprint": "595f8ba0c7c5bf22bdad2e2940eefaa41f0f82b277fd3edb2cde057bf9c83dfa",
+  "call_id": "995d03025d364a6b8566ff20628b6e39",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "2e36c0b40a3ea1d43a9872b6d5a5fceaeff4053dc822e6f68b225075ff554311",
+  "image_sha256": [],
+  "usage": {
+    "input": 51395,
+    "output": 11524,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10978,
+    "totalTokens": 62919
+  },
+  "outcome": "completed",
+  "output_sha256": "98d490d7860c2e3918a753c4713861c6ad806f03e5e42c91106dfbb949235a55",
+  "completed_at": "2026-12-12T20:31:23.635315+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English containment bullet 'If a point of l lies in Π, then l⊂Π' omits the card's d·n=0 condition and the Chinese '也'; read alone it is false (a line can meet a plane at one point). Add 'Given d·n=0' to the bullet."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English bullet 'd and n just need to be collinear' omits the Chinese teaching note '不必再算点积'; add 'you do not need to compute a dot product' to preserve pedagogical equivalence."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English check note 'Only the relation is required' omits the Chinese note '若求交点，再联立直线与平面方程'; restore the conditional intersection method to preserve translation equivalence."
+      }
+    ],
+    "evidence": [
+      "Page 5 zh/en: Π: 2x+y−3z=4, n=(2,1,−3); l through A(1,0,1), d=(1,1,1). d·n=2+1−3=0; 2(1)+0−3(1)=−1≠4, so A∉Π; therefore l∥Π. Correct in both languages.",
+      "Page 6 zh/en: Π: x−2y+z=3, n=(1,−2,1); m through B(1,1,2), e=(2,−4,2)=2n; e∥n, so m⊥Π. Correct in both languages; B's plane value 1−2+2=1≠3 is irrelevant to perpendicularity.",
+      "Pages 2–4 zh/en: d≠0 and n≠0; d·n=0 gives line direction parallel to plane; n=λd, λ≠0 gives line direction parallel to normal. These tests are mathematically correct for 3D line–plane relations.",
+      "Page 7 zh/en answer: e=2n, e∥n, so m⊥Π; correct. The defects found are translation/pedagogy omissions on pages 3, 4, and 7, not the core mathematics.",
+      "Page 0 source/scope: editorial supplement, no claimed textbook or exam provenance; examples are self-contained and not presented as real exam items."
+    ]
+  }
+}
