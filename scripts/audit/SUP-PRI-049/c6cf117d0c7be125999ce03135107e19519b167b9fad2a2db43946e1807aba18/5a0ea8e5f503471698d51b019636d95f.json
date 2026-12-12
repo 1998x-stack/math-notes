@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-049",
+  "fingerprint": "c6cf117d0c7be125999ce03135107e19519b167b9fad2a2db43946e1807aba18",
+  "call_id": "5a0ea8e5f503471698d51b019636d95f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b237d2eef90b4d4b6a9a1bf24531db5f0d1dcc4fe1bf5775879458e19086861c",
+  "image_sha256": [],
+  "usage": {
+    "input": 50852,
+    "output": 22165,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21343,
+    "totalTokens": 73017
+  },
+  "outcome": "completed",
+  "output_sha256": "5b0c3840d6cc87d6027673f6d3fa8a87ab2e9643859e23fd2f3f8009c2ea3319",
+  "completed_at": "2026-12-12T22:43:51.972160+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The Chinese cover promises '三种百分率怎么算' (how to calculate three rates), but the deck only works through 合格率 and 出勤率; 成活率 appears only in text. The English cover 'How rates work' and lead 'Find one total, then the matching part' also drop the Chinese instruction to calculate a percentage, so the covers are not equivalent. Add a survival-rate example/practice or retitle both covers to a general percentage-rate lesson, and align the English lead to 'find one total, then calculate what percentage the matching part is of it.'"
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The Chinese takeaway '合格、出勤、成活都用同一个总体' can be read as all three rates sharing one total, which is false: pass rate uses checked items, attendance rate uses the class, and survival rate uses seedlings. English 'Use one same total' is ungrammatical and equally ambiguous. Replace with a statement that each rate compares a part with its own matching total and that numerator and denominator must come from the same group."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The wrong-method note '36÷60 mixes two totals' is imprecise: 36 is a part from batch A, while 60 is the checked total from batch B. The error is mixing two batches/groups. State that the numerator and denominator must come from the same batch and keep the correct pooled calculation (36+48)/(40+60)=84/100=84%."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The '易错/Common slip' block gives correct advice ('分母要用全班40人' / 'Use the class of 40 as denominator') instead of describing the actual mistake; the English text does not tell the reader what the slip is. Replace it with a concrete error such as using 40÷38 or another class total as denominator, then correct it to 38/40×100%=95%."
+      }
+    ],
+    "evidence": [
+      "Page 2 formula and examples checked in both languages: part/total×100%, total>0; the examples satisfy part≤total (46≤50, 36≤40, 48≤60, 38≤40). No figures are present, so no figure geometry to check.",
+      "Page 3: 46/50×100%=92%; the worked example is arithmetically correct in both languages.",
+      "Page 4: A=36/40=90%, B=48/60=80%, pooled=(36+48)/(40+60)=84/100=84%; 36/60=60% is not the pooled rate and mixes A's part with B's total.",
+      "Pages 5–6: 38/40×100%=95% and 38÷40=0.95; practice question_id 'attendance-40-38' matches answer_to 'attendance-40-38', and the answer appears on the next page without leakage in the practice card.",
+      "Translation comparison found page-1 cover/takeaway mismatches and the page-6 'common slip' mismatch; page-4 English wording 'mixes two totals' is mathematically imprecise because 36 is not a total.",
+      "No external or human verification is claimed; these are independent arithmetic and bilingual text checks."
+    ]
+  }
+}
