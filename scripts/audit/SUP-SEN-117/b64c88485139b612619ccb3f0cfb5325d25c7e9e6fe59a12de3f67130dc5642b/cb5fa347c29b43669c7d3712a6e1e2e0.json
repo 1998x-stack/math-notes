@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-117",
+  "fingerprint": "b64c88485139b612619ccb3f0cfb5325d25c7e9e6fe59a12de3f67130dc5642b",
+  "call_id": "cb5fa347c29b43669c7d3712a6e1e2e0",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "486b7abded4304fa8a4c7e934d5f6050778cb236c3dcd86848e9221cbe0e5643",
+  "image_sha256": [],
+  "repair_round": 8,
+  "usage": {
+    "input": 56438,
+    "output": 13073,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9862,
+    "totalTokens": 69511
+  },
+  "outcome": "completed",
+  "output_sha256": "a94e6b8779847861f597aa32ec2740442d6a6f19c05ff13512191ba130224e45",
+  "completed_at": "2026-12-13T03:31:06.928211+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "最小二乘回归的残差平方和",
+      "series": "高中统计 · 补充专题",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "mode": "student-feed",
+      "theme": "academic",
+      "goal": "能写出残差平方和，并用公式求最小二乘直线的斜率与截距。",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "最小二乘回归",
+          "purpose": "hook",
+          "eyebrow": "高中统计 · 补充专题",
+          "lead": "用残差平方和比较直线拟合，完成一组最小二乘手算。",
+          "cue": "先看目标",
+          "takeaway": "直线是否合适，要看残差平方和。"
+        },
+        {
+          "layout": "concept",
+          "title": "残差与残差平方和",
+          "purpose": "explain",
+          "lead": "对每个样本，残差是观测值与拟合值之差。",
+          "formula": "<math display=\"block\"><msub><mi>e</mi><mi>i</mi></msub><mo>=</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "残差平方和",
+              "text": "每个残差先平方，再求和。",
+              "math": "<math><mi>S</mi><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>=</mo><mo>∑</mo><msup><mrow><msub><mi>e</mi><mi>i</mi></msub></mrow><mn>2</mn></msup></math>",
+              "tone": "accent"
+            }
+          ],
+          "cue": "记住符号",
+          "takeaway": "残差有正负，平方后都变成非负数。"
+        },
+        {
+          "layout": "derivation",
+          "title": "最小二乘解",
+          "purpose": "explain",
+          "lead": "选择 a,b，使 S(a,b) 最小。",
+          "formula": "<math display=\"block\"><mi>b</mi><mo>=</mo><mfrac><msub><mi>S</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></mfrac><mo>,</mo><mi>a</mi><mo>=</mo><mfrac><mrow><mo>∑</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mi>b</mi><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub></mrow><mi>n</mi></mfrac></math>",
+          "blocks": [
+            {
+              "title": "定义 Sxx",
+              "text": "x 的中心化平方和；n 为样本数。",
+              "math": "<math><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>=</mo><mo>∑</mo><msup><mrow><msub><mi>x</mi><mi>i</mi></msub></mrow><mn>2</mn></msup><mo>−</mo><mfrac><msup><mrow><mo>(</mo><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo></mrow><mn>2</mn></msup><mi>n</mi></mfrac></math>"
+            }
+          ],
+          "cue": "看记法",
+          "takeaway": "斜率由 Sxy 除以 Sxx 得到。"
+        },
+        {
+          "layout": "concept",
+          "title": "中心化乘积和与条件",
+          "purpose": "explain",
+          "lead": "Sxy 度量 x 与 y 的共同变化。",
+          "formula": "<math display=\"block\"><msub><mi>S</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>=</mo><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mfrac><mrow><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub><mo>∑</mo><msub><mi>y</mi><mi>i</mi></msub></mrow><mi>n</mi></mfrac></math>",
+          "blocks": [
+            {
+              "title": "定义 Sxy",
+              "text": "x、y 的中心化乘积和。"
+            },
+            {
+              "title": "条件与含义",
+              "text": "至少 2 个不同 x，Sxx>0，解唯一；b 为斜率，a 为截距。"
+            }
+          ],
+          "cue": "看条件",
+          "takeaway": "x 全相同时，Sxx=0，不能由公式定斜率。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例：手算拟合",
+          "purpose": "example",
+          "lead": "取 x=1,2,3；y=2,4,5，求最小二乘直线与 S。",
+          "formula": "<math display=\"block\"><mi>b</mi><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>,</mo><mi>a</mi><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "计算系数",
+              "text": "Sxx=2，Sxy=3；所以 b=3/2，a=2/3。"
+            },
+            {
+              "title": "残差与 S",
+              "text": "残差为 −1/6，1/3，−1/6；S=1/6。"
+            }
+          ],
+          "cue": "跟算一遍",
+          "takeaway": "直线为 y=2/3+(3/2)x；先定系数，再平方残差求和。"
+        },
+        {
+          "layout": "concept",
+          "title": "练习：求 b 与 S",
+          "purpose": "practice",
+          "lead": "取 x=1,2,3；y=1,3,2，设拟合直线为 y=a+bx。",
+          "blocks": [
+            {
+              "title": "任务",
+              "text": "求斜率 b、截距 a 和残差平方和 S，保留分数。"
+            }
+          ],
+          "cue": "独立试做",
+          "takeaway": "先求 Sxx 与 Sxy，再代入公式。",
+          "question_id": "q1"
+        },
+        {
+          "layout": "concept",
+          "title": "练习答案",
+          "purpose": "answer",
+          "answer_to": "q1",
+          "lead": "先算 Sxx=2，Sxy=1，再代入最小二乘公式。",
+          "formula": "<math display=\"block\"><mi>b</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>,</mo><mi>a</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>S</mi><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "核对残差",
+              "text": "残差为 −1/2，1，−1/2。"
+            },
+            {
+              "title": "结论",
+              "text": "直线为 y=1+(1/2)x，S=3/2。"
+            }
+          ],
+          "cue": "核对答案",
+          "takeaway": "至少 2 个不同 x 时解唯一；S 越小拟合越好。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Least squares and residual sum of squares",
+      "series": "High-school statistics · supplement",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "mode": "student-feed",
+      "theme": "academic",
+      "goal": "Write the residual sum of squares and use the formulas to find the slope and intercept of a least-squares line.",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Least squares",
+          "purpose": "hook",
+          "eyebrow": "High-school statistics · supplement",
+          "lead": "Compare fits by residual sum of squares; complete a worked least-squares calculation.",
+          "cue": "Goal",
+          "takeaway": "Judge fits by residual sum of squares."
+        },
+        {
+          "layout": "concept",
+          "title": "Residuals and RSS",
+          "purpose": "explain",
+          "lead": "For each point, the residual is observed value minus fitted value.",
+          "formula": "<math display=\"block\"><msub><mi>e</mi><mi>i</mi></msub><mo>=</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "Residual sum of squares (RSS)",
+              "text": "Square each residual, then add.",
+              "math": "<math><mi>S</mi><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>=</mo><mo>∑</mo><msup><mrow><msub><mi>e</mi><mi>i</mi></msub></mrow><mn>2</mn></msup></math>",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Remember signs",
+          "takeaway": "Residuals can be negative; their squares are nonnegative."
+        },
+        {
+          "layout": "derivation",
+          "title": "Least-squares solution",
+          "purpose": "explain",
+          "lead": "Choose a and b to minimise S(a,b).",
+          "formula": "<math display=\"block\"><mi>b</mi><mo>=</mo><mfrac><msub><mi>S</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></mfrac><mo>,</mo><mi>a</mi><mo>=</mo><mfrac><mrow><mo>∑</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mi>b</mi><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub></mrow><mi>n</mi></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Define Sxx",
+              "text": "Centred sum of squared x-deviations; n is the sample size.",
+              "math": "<math><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>=</mo><mo>∑</mo><msup><mrow><msub><mi>x</mi><mi>i</mi></msub></mrow><mn>2</mn></msup><mo>−</mo><mfrac><msup><mrow><mo>(</mo><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo></mrow><mn>2</mn></msup><mi>n</mi></mfrac></math>"
+            }
+          ],
+          "cue": "Notation",
+          "takeaway": "The slope is Sxy divided by Sxx."
+        },
+        {
+          "layout": "concept",
+          "title": "Centred product sum",
+          "purpose": "explain",
+          "lead": "Sxy measures how x and y vary together.",
+          "formula": "<math display=\"block\"><msub><mi>S</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>=</mo><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mfrac><mrow><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub><mo>∑</mo><msub><mi>y</mi><mi>i</mi></msub></mrow><mi>n</mi></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Define Sxy",
+              "text": "Centred sum of products of x and y."
+            },
+            {
+              "title": "Condition and meaning",
+              "text": "At least 2 distinct x, Sxx>0, unique solution; b is slope, a is intercept."
+            }
+          ],
+          "cue": "Check condition",
+          "takeaway": "If all x are equal, Sxx=0; the slope formula cannot determine a unique slope."
+        },
+        {
+          "layout": "derivation",
+          "title": "Worked example",
+          "purpose": "example",
+          "lead": "Take x=1,2,3; y=2,4,5. Find the least-squares line and S.",
+          "formula": "<math display=\"block\"><mi>b</mi><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>,</mo><mi>a</mi><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Calculate coefficients",
+              "text": "Sxx=2, Sxy=3; hence b=3/2, a=2/3."
+            },
+            {
+              "title": "Residuals and S",
+              "text": "Residuals: −1/6, 1/3, −1/6; S=1/6."
+            }
+          ],
+          "cue": "Follow the steps",
+          "takeaway": "Line: y=2/3+(3/2)x. Find coefficients first, then square and sum residuals."
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: find b and S",
+          "purpose": "practice",
+          "lead": "Take x=1,2,3; y=1,3,2. Let the fitted line be y=a+bx.",
+          "blocks": [
+            {
+              "title": "Task",
+              "text": "Find slope b, intercept a and residual sum of squares S; keep exact fractions."
+            }
+          ],
+          "cue": "Try it first",
+          "takeaway": "Compute Sxx and Sxy, then substitute.",
+          "question_id": "q1"
+        },
+        {
+          "layout": "concept",
+          "title": "Practice answer",
+          "purpose": "answer",
+          "answer_to": "q1",
+          "lead": "First compute Sxx=2, Sxy=1, then substitute.",
+          "formula": "<math display=\"block\"><mi>b</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>,</mo><mi>a</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>S</mi><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Check residuals",
+              "text": "Residuals: −1/2, 1, −1/2."
+            },
+            {
+              "title": "Conclusion",
+              "text": "Line: y=1+(1/2)x, S=3/2."
+            }
+          ],
+          "cue": "Check your work",
+          "takeaway": "With at least 2 distinct x-values the fit is unique; smaller S means a better fit."
+        }
+      ]
+    }
+  }
+}
