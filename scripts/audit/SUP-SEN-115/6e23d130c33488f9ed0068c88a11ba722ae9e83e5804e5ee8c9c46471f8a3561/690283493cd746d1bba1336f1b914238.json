@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-115",
+  "fingerprint": "6e23d130c33488f9ed0068c88a11ba722ae9e83e5804e5ee8c9c46471f8a3561",
+  "call_id": "690283493cd746d1bba1336f1b914238",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "7520cab0bc0c3a9cfe957122cfaa497f22020baea68f1a9e848167862c240411",
+  "image_sha256": [],
+  "repair_round": 1,
+  "usage": {
+    "input": 54766,
+    "output": 15213,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12811,
+    "totalTokens": 69979
+  },
+  "outcome": "completed",
+  "output_sha256": "1a1296d116d0f3262088b0e9082327850a5f9f168d9b2fab58d962da2e00fe6b",
+  "completed_at": "2026-12-13T03:20:09.603506+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "分层抽样与加权估计",
+      "series": "高中数学 · 统计描述与推断方法",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "在不等比例抽样下，用总体层权重估计总体均值，而不是样本权重。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "分层抽样与加权估计",
+          "eyebrow": "高中",
+          "lead": "不等比例抽样时，用总体层权重估计总体均值。",
+          "purpose": "hook",
+          "cue": "本节",
+          "takeaway": "权重看总体，不看样本。"
+        },
+        {
+          "layout": "concept",
+          "title": "为什么用总体权重？",
+          "lead": "分层估计的目标是总体均值，而不是样本均值。",
+          "formula": "<math display=\"block\"><mover><mi>μ</mi><mo>^</mo></mover><mo>=</mo><msub><mo>∑</mo><mi>h</mi></msub><mfrac><msub><mi>N</mi><mi>h</mi></msub><mi>N</mi></mfrac><msub><mover><mi>x</mi><mo>¯</mo></mover><mi>h</mi></msub></math>",
+          "blocks": [
+            {
+              "title": "总体层权重",
+              "text": "第 h 层的权重是 N_h/N，不是 n_h/n。"
+            },
+            {
+              "title": "使用条件",
+              "text": "各层总体人数已知；层内样本均值可计算。"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "核心",
+          "takeaway": "先乘总体比例，再对层求和。"
+        },
+        {
+          "layout": "methods",
+          "title": "例：不等比例抽样",
+          "lead": "2层：总体 600、400；样本量 30、70；样本均值 78、86。",
+          "formula": "<math display=\"block\"><mover><mi>μ</mi><mo>^</mo></mover><mo>=</mo><mfrac><mrow><mn>600</mn><mo>×</mo><mn>78</mn><mo>+</mo><mn>400</mn><mo>×</mo><mn>86</mn></mrow><mn>1000</mn></mfrac><mo>=</mo><mn>81.2</mn></math>",
+          "blocks": [
+            {
+              "title": "权重",
+              "text": "总体权重 600/1000、400/1000。"
+            },
+            {
+              "title": "结果",
+              "text": "总体权重得 81.2；样本权重得 83.6。"
+            }
+          ],
+          "purpose": "example",
+          "cue": "易错点",
+          "takeaway": "不等比例时，样本比例会把估计拉偏。"
+        },
+        {
+          "layout": "concept",
+          "title": "独立练习：3层估计",
+          "lead": "3层总体人数为 500、300、200；样本量为 20、50、30；样本均值为 70、80、90。按总体层权重估计总体均值。",
+          "formula": "<math display=\"block\"><mover><mi>μ</mi><mo>^</mo></mover><mo>=</mo><msub><mo>∑</mo><mi>h</mi></msub><mfrac><msub><mi>N</mi><mi>h</mi></msub><mi>N</mi></mfrac><msub><mover><mi>x</mi><mo>¯</mo></mover><mi>h</mi></msub></math>",
+          "blocks": [
+            {
+              "title": "写法",
+              "text": "每层权重用 N_h/N，不用 n_h/n。"
+            }
+          ],
+          "purpose": "practice",
+          "cue": "先试做",
+          "takeaway": "先列总体比例，再乘层均值。",
+          "question_id": "strat-mean-1"
+        },
+        {
+          "layout": "comparison",
+          "title": "答案：加权估计",
+          "lead": "用总体人数作权重；样本权重会得 81。",
+          "formula": "<math display=\"block\"><mover><mi>μ</mi><mo>^</mo></mover><mo>=</mo><mfrac><mrow><mn>35000</mn><mo>+</mo><mn>24000</mn><mo>+</mo><mn>18000</mn></mrow><mn>1000</mn></mfrac><mo>=</mo><mn>77</mn></math>",
+          "blocks": [
+            {
+              "title": "分子来源",
+              "text": "500×70、300×80、200×90 相加得 77000。"
+            },
+            {
+              "title": "对照：样本权重",
+              "math": "<math display=\"block\"><mfrac><mn>20</mn><mn>100</mn></mfrac><mo>×</mo><mn>70</mn><mo>+</mo><mfrac><mn>50</mn><mn>100</mn></mfrac><mo>×</mo><mn>80</mn><mo>+</mo><mfrac><mn>30</mn><mn>100</mn></mfrac><mo>×</mo><mn>90</mn><mo>=</mo><mn>81</mn></math>"
+            },
+            {
+              "title": "纠错",
+              "text": "样本比例不一定等于总体比例。"
+            }
+          ],
+          "purpose": "answer",
+          "cue": "纠错线索",
+          "takeaway": "先按总体人数加权，再相加。",
+          "answer_to": "strat-mean-1"
+        },
+        {
+          "layout": "summary",
+          "title": "带走核心规则",
+          "lead": "分层均值估计的顺序：总体权重 → 层均值 → 相加。",
+          "blocks": [
+            {
+              "title": "适用条件",
+              "text": "各层总体人数已知；每层样本可代表该层。"
+            },
+            {
+              "title": "常见错误",
+              "text": "用样本量比例替代总体比例。"
+            }
+          ],
+          "purpose": "recap",
+          "cue": "复习",
+          "takeaway": "权重看总体，不看样本。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Stratified weighting",
+      "series": "High-school mathematics · statistical description and inference",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Use population stratum weights to estimate a mean under unequal sampling, not sample weights.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Stratified weighting",
+          "eyebrow": "High school",
+          "lead": "Use population weights for an unequal-sampling mean.",
+          "purpose": "hook",
+          "cue": "Focus",
+          "takeaway": "Population weights, not sample weights."
+        },
+        {
+          "layout": "concept",
+          "title": "Why population weights?",
+          "lead": "The target is a population mean, not a sample mean.",
+          "formula": "<math display=\"block\"><mover><mi>μ</mi><mo>^</mo></mover><mo>=</mo><msub><mo>∑</mo><mi>h</mi></msub><mfrac><msub><mi>N</mi><mi>h</mi></msub><mi>N</mi></mfrac><msub><mover><mi>x</mi><mo>¯</mo></mover><mi>h</mi></msub></math>",
+          "blocks": [
+            {
+              "title": "Population stratum weights",
+              "text": "Stratum h has weight N_h/N, not n_h/n."
+            },
+            {
+              "title": "Conditions",
+              "text": "Known stratum sizes; sample means available."
+            }
+          ],
+          "purpose": "explain",
+          "cue": "Core",
+          "takeaway": "Multiply by population shares, then add over strata."
+        },
+        {
+          "layout": "methods",
+          "title": "Example: unequal sampling",
+          "lead": "2 strata: populations 600, 400; samples 30, 70; means 78, 86.",
+          "formula": "<math display=\"block\"><mover><mi>μ</mi><mo>^</mo></mover><mo>=</mo><mfrac><mrow><mn>600</mn><mo>×</mo><mn>78</mn><mo>+</mo><mn>400</mn><mo>×</mo><mn>86</mn></mrow><mn>1000</mn></mfrac><mo>=</mo><mn>81.2</mn></math>",
+          "blocks": [
+            {
+              "title": "Weights",
+              "text": "Population 600/1000, 400/1000."
+            },
+            {
+              "title": "Result",
+              "text": "Population 81.2; sample 83.6."
+            }
+          ],
+          "purpose": "example",
+          "cue": "Pitfall",
+          "takeaway": "Unequal sampling makes sample proportions misleading."
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: 3 strata",
+          "lead": "3 strata: populations 500, 300, 200; samples 20, 50, 30; means 70, 80, 90. Estimate the population mean with population weights.",
+          "formula": "<math display=\"block\"><mover><mi>μ</mi><mo>^</mo></mover><mo>=</mo><msub><mo>∑</mo><mi>h</mi></msub><mfrac><msub><mi>N</mi><mi>h</mi></msub><mi>N</mi></mfrac><msub><mover><mi>x</mi><mo>¯</mo></mover><mi>h</mi></msub></math>",
+          "blocks": [
+            {
+              "title": "Notation",
+              "text": "Use N_h/N, not n_h/n."
+            }
+          ],
+          "purpose": "practice",
+          "cue": "Try first",
+          "takeaway": "List population shares first, then multiply by stratum means.",
+          "question_id": "strat-mean-1"
+        },
+        {
+          "layout": "comparison",
+          "title": "Answer: weighted estimate",
+          "lead": "Use population sizes as weights; sample weights give 81.",
+          "formula": "<math display=\"block\"><mover><mi>μ</mi><mo>^</mo></mover><mo>=</mo><mfrac><mrow><mn>35000</mn><mo>+</mo><mn>24000</mn><mo>+</mo><mn>18000</mn></mrow><mn>1000</mn></mfrac><mo>=</mo><mn>77</mn></math>",
+          "blocks": [
+            {
+              "title": "Numerators",
+              "text": "500×70, 300×80, 200×90 sum to 77000."
+            },
+            {
+              "title": "Contrast: sample weights",
+              "math": "<math display=\"block\"><mfrac><mn>20</mn><mn>100</mn></mfrac><mo>×</mo><mn>70</mn><mo>+</mo><mfrac><mn>50</mn><mn>100</mn></mfrac><mo>×</mo><mn>80</mn><mo>+</mo><mfrac><mn>30</mn><mn>100</mn></mfrac><mo>×</mo><mn>90</mn><mo>=</mo><mn>81</mn></math>"
+            },
+            {
+              "title": "Correction",
+              "text": "Sample shares need not equal population shares."
+            }
+          ],
+          "purpose": "answer",
+          "cue": "Error cue",
+          "takeaway": "Weight by population size, then add.",
+          "answer_to": "strat-mean-1"
+        },
+        {
+          "layout": "summary",
+          "title": "Take away the core rule",
+          "lead": "Order: population weights → stratum means → add.",
+          "blocks": [
+            {
+              "title": "Conditions",
+              "text": "Known stratum sizes; each sample represents its stratum."
+            },
+            {
+              "title": "Common error",
+              "text": "Using sample-size shares instead of population shares."
+            }
+          ],
+          "purpose": "recap",
+          "cue": "Review",
+          "takeaway": "Weights come from the population, not the sample."
+        }
+      ]
+    }
+  }
+}
