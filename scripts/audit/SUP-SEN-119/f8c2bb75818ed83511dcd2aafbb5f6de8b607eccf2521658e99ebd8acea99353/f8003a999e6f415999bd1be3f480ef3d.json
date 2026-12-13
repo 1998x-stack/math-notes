@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-119",
+  "fingerprint": "f8c2bb75818ed83511dcd2aafbb5f6de8b607eccf2521658e99ebd8acea99353",
+  "call_id": "f8003a999e6f415999bd1be3f480ef3d",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "8d4a8b71eb726ce6b7766da9a9ccd51cfee87c5a544e384cba7714a613017435",
+  "image_sha256": [],
+  "usage": {
+    "input": 51270,
+    "output": 31723,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 30823,
+    "totalTokens": 82993
+  },
+  "outcome": "completed",
+  "output_sha256": "ef63d73ec4faad6ac1842857932d93251ba5fd9fea419e8dbffc79726b3580f8",
+  "completed_at": "2026-12-13T03:31:49.447523+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The summary conversion rule '每期 r = 年利率 ÷ 每年计息次数' / 'r = yearly rate ÷ compounds per year' is stated without the nominal-rate condition. The worked examples use a nominal annual rate, so their answers are correct; however, the summary should say '年名义利率' / 'nominal annual rate' and 'compounding periods per year' (or add the effective-rate alternative) to avoid misapplication."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The English example lead '1000 yuan; nominal yearly rate 6%; quarterly; 2 years' omits the principal and does not explicitly say the interest is compounded quarterly. Rewrite as 'Principal 1000 yuan; nominal annual rate 6%, compounded quarterly; 2 years' to match the Chinese '本金...每季度计息' and preserve the model assumptions."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The English practice lead '2000 yuan; nominal yearly 8%; half-yearly; 3 years' is telegraphic: it omits 'principal', omits 'rate' after '8%', and does not say 'compounded half-yearly'. Rewrite as 'Principal 2000 yuan; nominal annual rate 8%, compounded half-yearly; 3 years. Find the amount at the end of 3 years, to the nearest 0.01 yuan (fen).' Also replace 'nearest cent' because the subunit of yuan is fen, not cent."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The 'Variables' block exactly repeats the lead 'A₀ initial amount; r per-period rate; n periods' in both languages, so the concept card does not explain the multiplicative model. Replace the duplicate block with the recurrence A_{k+1}=A_k(1+r), hence A_n=A₀(1+r)^n, and keep the condition/unit blocks."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The English condition block has the fragment 'n a nonnegative integer' and the vague phrase 'same period'. Correct it to 'n is a nonnegative integer; r and n use the same compounding period' to match the Chinese predicate and the model's period condition."
+      }
+    ],
+    "evidence": [
+      "Page 3 re-solved: nominal annual rate 6% compounded quarterly gives r=0.06/4=0.015 and n=4*2=8. A8=1000(1.015)^8=1126.492586..., so 1126.49 yuan to two decimals. Formula and answer match.",
+      "Page 5 re-solved: nominal annual rate 8% compounded half-yearly gives r=0.08/2=0.04 and n=2*3=6. A6=2000(1.04)^6=2530.638036992..., so 2530.64 yuan to two decimals. Formula and answer match.",
+      "Page 2: A_n=A0(1+r)^n with r>-1 and n a nonnegative integer is the correct discrete compound-growth model; n=0 gives A0 and r>-1 keeps the base positive. The issue is the missing nominal-rate wording in the page 6 conversion rule, not the worked examples.",
+      "No figure is used, so there is no SVG geometry, label, endpoint, or answer-leakage issue to check. The practice answer is correctly withheld on page 4 and placed on page 5 with matching question_id/answer_to q1.",
+      "Translation check: formulas and numerical answers are identical across languages, but English pages 3-4 do not fully state the principal and compounding assumptions present in Chinese, and page 4 uses the wrong yuan subunit 'cent'.",
+      "Source scope: SUP-SEN-119 is an editorial supplement (grade null, source.kind=editorial_syllabus_extension, planned/not_reviewed). The deck labels it high-school modelling and does not claim official curriculum verification, exam provenance, or complete syllabus coverage."
+    ]
+  }
+}
