@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-115",
+  "fingerprint": "6e23d130c33488f9ed0068c88a11ba722ae9e83e5804e5ee8c9c46471f8a3561",
+  "call_id": "22c1bdfce42b4341b3c81c46a1b6df40",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f5a99d2dabc7445cd772f5fea484805c098810d2f037bc6b842c64b75297361d",
+  "image_sha256": [],
+  "usage": {
+    "input": 50807,
+    "output": 23315,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 22649,
+    "totalTokens": 74122
+  },
+  "outcome": "completed",
+  "output_sha256": "47c35c9f04f106a02e55b4f87944324a8dc5f74cfb9c3da6678363a6f6b051f4",
+  "completed_at": "2026-12-13T03:25:29.684396+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The condition 'probability samples' is too broad: unweighted x̄_h need not estimate the stratum mean unless each stratum uses simple random sampling or x̄_h is a design-unbiased/weighted stratum estimate. Replace with 'simple random samples within each stratum' or state the unbiased-stratum-mean condition; update the page 6 summary accordingly."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English lead says 'samples 30, 70' for Chinese '样本量 30、70'. Use 'sample sizes 30, 70' to avoid confusing sample values with sample sizes."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English lead says 'samples 20, 50, 30' for Chinese '样本量 20、50、30'. Use 'sample sizes 20, 50, 30'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English heading 'Take away the core rule' reads as an instruction to remove the rule. Use 'Core rule to remember' or 'Key takeaway' to match '带走核心规则'."
+      }
+    ],
+    "evidence": [
+      "Page 2 formula checked: μhat = Σ(N_h/N)x̄_h; total N=1000 in both examples and weights sum to 1. Arithmetic is correct, but the within-stratum unbiasedness assumption is not precisely stated.",
+      "Page 3 example: 600/1000=0.6, 400/1000=0.4; 0.6×78+0.4×86=46.8+34.4=81.2. Sample allocation 30/100=0.3, 70/100=0.7; 0.3×78+0.7×86=23.4+60.2=83.6.",
+      "Page 4-5 practice: 500/1000=0.5, 300/1000=0.3, 200/1000=0.2; 0.5×70+0.3×80+0.2×90=35+24+18=77. Sample allocation 20/100=0.2, 50/100=0.5, 30/100=0.3; 0.2×70+0.5×80+0.3×90=14+40+27=81.",
+      "Page 6 summary is mathematically consistent with page 5, but its English heading is not translation-equivalent and the formal condition on page 2 should be made precise."
+    ]
+  }
+}
