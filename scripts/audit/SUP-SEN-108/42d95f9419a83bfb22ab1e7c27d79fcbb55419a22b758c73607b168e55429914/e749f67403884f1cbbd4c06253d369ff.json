@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-108",
+  "fingerprint": "42d95f9419a83bfb22ab1e7c27d79fcbb55419a22b758c73607b168e55429914",
+  "call_id": "e749f67403884f1cbbd4c06253d369ff",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "c251a057b9bee57e2e68ce53049765ffba632640a66fe36cfdcc2ebeac9fc7d5",
+  "image_sha256": [],
+  "usage": {
+    "input": 52124,
+    "output": 9927,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9439,
+    "totalTokens": 62051
+  },
+  "outcome": "completed",
+  "output_sha256": "f9a9d49c0f0db0de9bd85aba8d1ac920af15645e2711f78df100d0512627d281",
+  "completed_at": "2026-12-13T03:11:39.802407+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "Both languages state the constant-term condition as “a 的指数为 0” / “The exponent of a must be 0”. This is false for the general term T_{k+1}=C(n,k)a^{n-k}b^k when b also contains the variable. In the deck’s own example a=x, b=2/x, setting the exponent of a to 0 gives k=6 and T_7=64/x^6, not a constant. Replace it with: combine a^{n-k}b^k, set the total exponent of the variable to 0 (for example 6-2k=0), then check 0≤k≤n; or state explicitly that the shortcut applies only when b is constant."
+      }
+    ],
+    "evidence": [
+      "Page 2 formula T_{k+1}=C(n,k)a^{n-k}b^k is correct, but the accompanying constant-term rule is the defect; it is duplicated in English.",
+      "Pages 3–5: For (x+2/x)^6 with x≠0, T_{k+1}=C(6,k)2^k x^{6-2k}; setting 6-2k=0 gives k=3; T_4=C(6,3)2^3=20·8=160. This is correct and contradicts page 2’s “exponent of a = 0” rule, which would give k=6 and 64/x^6.",
+      "Pages 6–7: For (2x+1)^5, T_{k+1}=C(5,k)(2x)^{5-k}; 5-k=3 gives k=2; coefficient C(5,2)2^3=10·8=80. Correct in both languages.",
+      "Page 8: The final check 0≤k≤n is correct; k=3 and k=2 are valid integers for the two worked examples.",
+      "English formulas and numerical answers match the Chinese deck on pages 3–7; the page 2 constant-term error is duplicated in English."
+    ]
+  }
+}
