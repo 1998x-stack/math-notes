@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-048",
+  "fingerprint": "378045dadabe53808b03681d4dab0812e308b62da23a3e5c30797c0779719be2",
+  "call_id": "f67f97cd567a4148acb3290fd7cb460e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "eafd3c4ca7328eeb80c522f9ef898543a1527a471466c2a5de954c3a17788c71",
+  "image_sha256": [],
+  "usage": {
+    "input": 51423,
+    "output": 24001,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23483,
+    "totalTokens": 75424
+  },
+  "outcome": "completed",
+  "output_sha256": "fe97ccd94c9e9bfdcc510228ca4f506378208af3694c10cf84d2482f46d10214",
+  "completed_at": "2026-12-13T00:03:38.307088+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Chinese lead lists 速度、时间、距离 but units m、min、m/min; read in order this pairs speed with m and distance with m/min. Reorder to 距离、时间、速度 → m、min、m/min or pair explicitly (速度→m/min, 时间→min, 距离→m)."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The general formulas d=(v1+v2)t and d=(v1−v2)t are presented without explicitly stating that both objects start at the same time. The examples use 同时出发/start together, but the formula card should state 同时出发 / start at the same time (and retain the constant-speed assumption) to avoid applying the formulas to delayed-start problems."
+      }
+    ],
+    "evidence": [
+      "Page 2: d=(v1+v2)t and d=(v1−v2)t with v1>v2 and faster behind are algebraically correct under simultaneous constant-speed motion; the defects are the Chinese unit-order wording and the missing explicit simultaneous-start condition on the formula card.",
+      "Page 3: t=300/(60+40)=3 min; 3(60+40)=180+120=300 m. Correct in both languages.",
+      "Page 4: t=300/(60−40)=15 min; 15(60−40)=900−600=300 m. Correct in both languages.",
+      "Pages 5–6: t=480/(50+30)=6 min and 6(50+30)=300+180=480 m; t=480/(50−30)=24 min and 24(50−30)=1200−720=480 m. Correct in both languages.",
+      "Page 7: units/direction/check summary is consistent with the worked examples. No figures are used, so no figure-geometry check applies. Source scope is an editorial supplement, grade null, middle-school stage; the deck does not claim official exam or textbook provenance."
+    ]
+  }
+}
