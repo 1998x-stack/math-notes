@@ -1,0 +1,139 @@
+{
+  "title": "二项分布尾概率",
+  "series": "A-Level S1 · 5.4 离散型随机变量",
+  "theme": "textbook",
+  "mode": "student-feed",
+  "goal": "给定 X~B(n,p)，能把尾事件翻译成整数不等式，并用求和或补事件算概率。",
+  "platform": "wechat",
+  "stage": "a-level",
+  "language": "zh-CN",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "title": "二项分布尾概率",
+      "eyebrow": "A-Level S1",
+      "lead": "把“至少/至多”变成尾概率。",
+      "purpose": "hook",
+      "cue": "先翻译",
+      "takeaway": "先翻译，再计算。",
+      "blocks": [
+        {
+          "title": "目标",
+          "text": "把词换成不等式。",
+          "tone": "accent"
+        }
+      ]
+    },
+    {
+      "layout": "methods",
+      "title": "先翻译事件",
+      "eyebrow": "边界词",
+      "lead": "X~B(n,p) 取整数 0,1,...,n；k 为整数。严格不等号先去端点：",
+      "purpose": "explain",
+      "cue": "写不等式",
+      "takeaway": "先写对不等式，再决定直接求和还是补事件。",
+      "blocks": [
+        {
+          "title": "超过 k",
+          "math": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>></mo><mi>k</mi><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>X</mi><mo>≥</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></math>",
+          "tone": "accent"
+        },
+        {
+          "title": "少于 k",
+          "math": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>&lt;</mo><mi>k</mi><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>X</mi><mo>≤</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo>)</mo></math>",
+          "tone": "secondary"
+        }
+      ]
+    },
+    {
+      "layout": "concept",
+      "title": "单点概率",
+      "eyebrow": "二项分布",
+      "lead": "X~B(n,p)，0<p<1，r=0,1,...,n；尾概率是若干单点概率之和。",
+      "purpose": "explain",
+      "cue": "算单点",
+      "takeaway": "先算单点，再把尾事件各项相加；项多时考虑补事件。",
+      "blocks": [
+        {
+          "title": "公式",
+          "math": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mi>r</mi><mo>)</mo><mo>=</mo><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>r</mi><mo>)</mo><msup><mi>p</mi><mi>r</mi></msup><msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo></mrow><mrow><mi>n</mi><mo>−</mo><mi>r</mi></mrow></msup></math>",
+          "tone": "accent"
+        }
+      ]
+    },
+    {
+      "layout": "derivation",
+      "title": "例题：至少 3 次",
+      "eyebrow": "带解析例题",
+      "lead": "X~B(4,0.5)。事件 X≥3 即 X=3 或 4，求 P(X≥3)。",
+      "formula": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>≥</mo><mn>3</mn><mo>)</mo><mo>=</mo><mfrac><mn>5</mn><mn>16</mn></mfrac></math>",
+      "purpose": "example",
+      "cue": "核对端点",
+      "takeaway": "至少 3 次包含 X=3,4；补事件：1−11/16=5/16。",
+      "blocks": [
+        {
+          "title": "代入",
+          "math": "<math><mfrac><mn>4</mn><mn>16</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>16</mn></mfrac><mo>=</mo><mfrac><mn>5</mn><mn>16</mn></mfrac></math>"
+        }
+      ]
+    },
+    {
+      "layout": "concept",
+      "title": "练习：至少 4 次",
+      "eyebrow": "先做再翻页",
+      "lead": "设 X~B(5,0.5)，求 P(X≥4)。",
+      "purpose": "practice",
+      "cue": "遮住下一页",
+      "takeaway": "至少 4 即 X=4 或 X=5。",
+      "question_id": "ALE-S1-C04-05-practice-1",
+      "blocks": [
+        {
+          "title": "提示",
+          "text": "至少 4 即 X=4 或 X=5。",
+          "tone": "accent"
+        }
+      ]
+    },
+    {
+      "layout": "derivation",
+      "title": "答案：3/16",
+      "eyebrow": "练习答案",
+      "lead": "X~B(5,0.5)，X=4 或 5。",
+      "formula": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>≥</mo><mn>4</mn><mo>)</mo><mo>=</mo><mfrac><mn>3</mn><mn>16</mn></mfrac></math>",
+      "purpose": "answer",
+      "answer_to": "ALE-S1-C04-05-practice-1",
+      "cue": "核对理由",
+      "takeaway": "补事件：1−13/16=3/16；漏 X=5 会少 1/32。",
+      "blocks": [
+        {
+          "title": "代入并化简",
+          "math": "<math><mfrac><mn>5</mn><mn>32</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>32</mn></mfrac><mo>=</mo><mfrac><mn>6</mn><mn>32</mn></mfrac><mo>=</mo><mfrac><mn>3</mn><mn>16</mn></mfrac></math>"
+        }
+      ]
+    },
+    {
+      "layout": "summary",
+      "title": "尾概率检查表",
+      "eyebrow": "总结",
+      "lead": "k 为整数：把边界词翻成不等式，再检查端点。",
+      "purpose": "recap",
+      "cue": "先写边界",
+      "takeaway": "端点决定是否多算一项。",
+      "blocks": [
+        {
+          "title": "至少 k",
+          "math": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>≥</mo><mi>k</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>P</mi><mo>(</mo><mi>X</mi><mo>≤</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo>)</mo></math>"
+        },
+        {
+          "title": "超过 k",
+          "math": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>></mo><mi>k</mi><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>X</mi><mo>≥</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></math>"
+        },
+        {
+          "title": "至多 k",
+          "math": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>≤</mo><mi>k</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>P</mi><mo>(</mo><mi>X</mi><mo>≥</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></math>"
+        }
+      ]
+    }
+  ]
+}
