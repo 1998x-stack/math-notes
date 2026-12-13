@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S1-C01-07",
+  "fingerprint": "60cbb8028a735af9a2d875b73a2ac0bcaf44cb4354379fd3439b0c0dba2ece2a",
+  "call_id": "e45cd7059f044f1095f7e10a6e5c4e59",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6cf531195e2001c20f54cdbfd1830849ae5bd0d1d53e5fae6ccc3dafc1390c66",
+  "image_sha256": [],
+  "usage": {
+    "input": 51150,
+    "output": 20351,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19502,
+    "totalTokens": 71501
+  },
+  "outcome": "completed",
+  "output_sha256": "33e6b5fb0e034289be6991bfebbc319150429796ec2fa0888c46f3c9c86776b1",
+  "completed_at": "2026-12-13T01:43:59.569591+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Both languages: the caption lists 0,10,20,30,40,50 as upper bounds but gives only five class frequencies 6,8,12,8,6. 0 is a lower boundary; the five classes are [0,10), [10,20), [20,30), [30,40), [40,50). This misstates the grouped table and the cumulative-frequency plotting points. Correction: say class boundaries 0,10,20,30,40,50 with class frequencies 6,8,12,8,6; or list upper boundaries 10,20,30,40,50 with cumulative frequencies 6,14,26,34,40."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Both languages: the independent practice n=36 yields exactly the same quartile answers as the worked example n=40: Q1=15, Q2=25, Q3=35. Students can copy page 4 instead of reading the new graph, so the practice is not independent near transfer. Correction: change the practice frequencies or class boundaries so Q1,Q2,Q3 differ, then recompute page 6."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Both languages: in the worked example the lower class boundary and the cumulative-frequency position coincide for every quartile, 10 with 10, 20 with 20, 30 with 30, because n=40 and the class width is 10. The displayed formulas 10+(10−6)/8×10 etc. do not visibly distinguish L from n/4 and can make the interpolation formula look like subtracting CF from the class boundary. Correction: use a worked example where L and the position differ, or state L+(position−CF_prev)/f×w before substituting."
+      }
+    ],
+    "evidence": [
+      "Example n=40: frequencies 6+8+12+8+6=40; CF at 10,20,30,40 are 6,14,26,34; Q1=10+(10−6)/8×10=15, Q2=20+(20−14)/12×10=25, Q3=30+(30−26)/8×10=35.",
+      "Practice n=36: frequencies 5+8+10+8+5=36; CF at 10,20,30,40 are 5,13,23,31; positions 9,18,27 give Q1=10+(9−5)/8×10=15, Q2=20+(18−13)/10×10=25, Q3=30+(27−23)/8×10=35.",
+      "The practice answers are numerically identical to the worked-example answers, so the practice does not test a changed result.",
+      "zh-CN and en decks have the same 7-card order, same figure_scene parameters, same formulas, same question_id cf-quartiles-36 and answer_to cf-quartiles-36; page-by-page prose is equivalent and does not alter the mathematics.",
+      "Page 3 caption check: six listed boundaries with only five frequencies; the five intervals are [0,10), [10,20), [20,30), [30,40), [40,50).",
+      "Source scope check: ALE-S1-C01-07 source is editorial_syllabus_extension, state planned, commit null; the deck labels A-Level S1 but does not claim official exam provenance."
+    ]
+  }
+}
