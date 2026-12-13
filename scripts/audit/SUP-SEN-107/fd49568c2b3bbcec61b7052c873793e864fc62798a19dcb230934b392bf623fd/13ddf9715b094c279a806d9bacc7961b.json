@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-107",
+  "fingerprint": "fd49568c2b3bbcec61b7052c873793e864fc62798a19dcb230934b392bf623fd",
+  "call_id": "13ddf9715b094c279a806d9bacc7961b",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "280a1ab97fda61d7b84b70e95a9b19a302806c42e579e3f782a449a92631499a",
+  "image_sha256": [],
+  "repair_round": 5,
+  "usage": {
+    "input": 55983,
+    "output": 5001,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 2376,
+    "totalTokens": 60984
+  },
+  "outcome": "completed",
+  "output_sha256": "6e8f2cd2dc526618bf85b24b713a68f3be2e66f547e73a9a7d4ae6044e8c251f",
+  "completed_at": "2026-12-13T03:11:51.558187+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "相邻与不相邻计数",
+      "series": "高中数学 · 计数原理专题",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "能用捆绑法和插空法解决相邻与不相邻排列问题。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "title": "相邻与不相邻计数",
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "高中计数 · 排列组合",
+          "lead": "用捆绑与插空解决两类排列。",
+          "blocks": [
+            {
+              "title": "目标",
+              "text": "写出两类排列式。"
+            }
+          ],
+          "cue": "先看关系",
+          "takeaway": "相邻捆绑，不相邻插空。"
+        },
+        {
+          "title": "相邻：先捆绑",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "设 n 个对象互不相同，指定的 k 个必须相邻（1≤k≤n）。",
+          "formula": "<math display=\"block\"><mrow><mo>(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>!</mo><mi>k</mi><mo>!</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "合并单位",
+              "text": "捆绑的 k 个对象视为一个单位，共 n−k+1 个单位。"
+            },
+            {
+              "title": "内部排列",
+              "text": "k 个对象内部有 k! 种顺序。"
+            }
+          ],
+          "cue": "先合并单位",
+          "takeaway": "总数为 (n−k+1)!k!；仅适用于 n 个对象互不相同。"
+        },
+        {
+          "title": "不相邻：插空",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "设 n 个对象互不相同，指定的 r 个两两不相邻（1≤r≤n−r+1）。",
+          "formula": "<math display=\"block\"><mrow><mo>(</mo><mi>n</mi><mo>−</mo><mi>r</mi><mo>)</mo><mo>!</mo><mo>·</mo><mi>C</mi><mo>(</mo><mi>n</mi><mo>−</mo><mi>r</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>r</mi><mo>)</mo><mo>·</mo><mi>r</mi><mo>!</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "先排其余",
+              "text": "其余 n−r 个先排，形成 n−r+1 个空位。"
+            },
+            {
+              "title": "选择空位",
+              "text": "从空位中选 r 个，指定对象内部有 r! 种顺序。"
+            }
+          ],
+          "cue": "先排后插",
+          "takeaway": "总数为 (n−r)!C(n−r+1,r)r!；仅适用于 n 个对象互不相同。"
+        },
+        {
+          "title": "例：必须相邻",
+          "layout": "derivation",
+          "purpose": "example",
+          "lead": "5 人互不相同，甲、乙必须相邻，有多少种排法？",
+          "formula": "<math display=\"block\"><mrow><mn>4</mn><mo>!</mo><mo>·</mo><mn>2</mn><mo>!</mo><mo>=</mo><mn>48</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "捆绑",
+              "text": "甲、乙合并成一个单位，与其余 3 人共 4 个单位。"
+            },
+            {
+              "title": "内部",
+              "text": "甲、乙可以交换，内部有 2! 种顺序。"
+            }
+          ],
+          "cue": "先捆后排",
+          "takeaway": "4!·2!=48 种；5 人互不相同，满足公式条件。"
+        },
+        {
+          "title": "例：不能相邻",
+          "layout": "derivation",
+          "purpose": "example",
+          "lead": "5 人互不相同，甲、乙不能相邻，有多少种排法？",
+          "formula": "<math display=\"block\"><mrow><mn>3</mn><mo>!</mo><mo>·</mo><mi>C</mi><mo>(</mo><mn>4</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>·</mo><mn>2</mn><mo>!</mo><mo>=</mo><mn>72</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "先排其余",
+              "text": "其余 3 人排好：3! 种，形成 4 个空位。"
+            },
+            {
+              "title": "插入甲乙",
+              "text": "从 4 个空位选 2 个：C(4,2)·2!。"
+            }
+          ],
+          "cue": "先排后插",
+          "takeaway": "3!·C(4,2)·2!=72 种；插空法对应公式。"
+        },
+        {
+          "title": "练习：两人不相邻",
+          "layout": "concept",
+          "purpose": "practice",
+          "lead": "6 人互不相同，甲、乙不能相邻，有多少种排法？",
+          "blocks": [
+            {
+              "title": "提示",
+              "text": "先排其余 4 人，再在 5 个空位中选 2 个。"
+            }
+          ],
+          "cue": "独立试做",
+          "takeaway": "写出先排人数、空位数与内部顺序。",
+          "question_id": "separated-pair-6"
+        },
+        {
+          "title": "答案：插入 2 个空位",
+          "layout": "summary",
+          "purpose": "answer",
+          "lead": "其余 4 人先排，形成 5 个空位。",
+          "formula": "<math display=\"block\"><mrow><mn>4</mn><mo>!</mo><mo>·</mo><mi>C</mi><mo>(</mo><mn>5</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>·</mo><mn>2</mn><mo>!</mo><mo>=</mo><mn>480</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "答案",
+              "text": "共有 4!·C(5,2)·2!=480 种排法。"
+            },
+            {
+              "title": "复盘",
+              "text": "相邻用捆绑；不相邻先排其余再插空。"
+            }
+          ],
+          "cue": "对答案",
+          "takeaway": "先判断相邻关系，再选捆绑或插空。",
+          "answer_to": "separated-pair-6"
+        }
+      ]
+    },
+    "en": {
+      "title": "Adjacent and separated arrangements",
+      "series": "High school mathematics · Counting principles",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Use bundling and gap insertion to solve adjacent and separated arrangement problems.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "title": "Adjacent vs separated",
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "High school counting",
+          "lead": "Use bundling and gaps for two cases.",
+          "blocks": [
+            {
+              "title": "Goal",
+              "text": "Write both formulas."
+            }
+          ],
+          "cue": "Check relation",
+          "takeaway": "Bundle adjacent; insert gaps for separated."
+        },
+        {
+          "title": "Adjacent: bundle first",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "For n distinct objects, k specified objects must be adjacent (1≤k≤n).",
+          "formula": "<math display=\"block\"><mrow><mo>(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>!</mo><mi>k</mi><mo>!</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "Count units",
+              "text": "The bundled k objects count as one unit, giving n−k+1 units."
+            },
+            {
+              "title": "Inner order",
+              "text": "The k objects have k! internal orders."
+            }
+          ],
+          "cue": "Combine first",
+          "takeaway": "Total (n−k+1)!k!; only for n distinct objects."
+        },
+        {
+          "title": "Separated: insert gaps",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "For n distinct objects, r specified objects must be pairwise non-adjacent (1≤r≤n−r+1).",
+          "formula": "<math display=\"block\"><mrow><mo>(</mo><mi>n</mi><mo>−</mo><mi>r</mi><mo>)</mo><mo>!</mo><mo>·</mo><mi>C</mi><mo>(</mo><mi>n</mi><mo>−</mo><mi>r</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>r</mi><mo>)</mo><mo>·</mo><mi>r</mi><mo>!</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "Arrange rest",
+              "text": "Arrange n−r others, creating n−r+1 gaps."
+            },
+            {
+              "title": "Insert gaps",
+              "text": "Choose r gaps; specified objects have r! orders."
+            }
+          ],
+          "cue": "Arrange first",
+          "takeaway": "Total (n−r)!C(n−r+1,r)r!; only for n distinct objects."
+        },
+        {
+          "title": "Example: adjacent pair",
+          "layout": "derivation",
+          "purpose": "example",
+          "lead": "5 distinct people; A and B must be adjacent. How many arrangements?",
+          "formula": "<math display=\"block\"><mrow><mn>4</mn><mo>!</mo><mo>·</mo><mn>2</mn><mo>!</mo><mo>=</mo><mn>48</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "Bundle",
+              "text": "A and B form one unit; with the other 3 people, 4 units."
+            },
+            {
+              "title": "Inner order",
+              "text": "A and B can swap; 2! internal orders."
+            }
+          ],
+          "cue": "Bundle then arrange",
+          "takeaway": "4!·2!=48 arrangements; the 5 people are distinct, so the formula applies."
+        },
+        {
+          "title": "Example: separated pair",
+          "layout": "derivation",
+          "purpose": "example",
+          "lead": "5 distinct people; A and B are not adjacent. Count arrangements.",
+          "formula": "<math display=\"block\"><mrow><mn>3</mn><mo>!</mo><mo>·</mo><mi>C</mi><mo>(</mo><mn>4</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>·</mo><mn>2</mn><mo>!</mo><mo>=</mo><mn>72</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "Arrange rest",
+              "text": "Arrange the other 3: 3! ways, making 4 gaps."
+            },
+            {
+              "title": "Insert A and B",
+              "text": "From 4 gaps choose 2: C(4,2)·2!."
+            }
+          ],
+          "cue": "Arrange first",
+          "takeaway": "3!·C(4,2)·2!=72 arrangements; this is gap insertion."
+        },
+        {
+          "title": "Practice: separated pair",
+          "layout": "concept",
+          "purpose": "practice",
+          "lead": "6 distinct people; A and B must not be adjacent. How many arrangements?",
+          "blocks": [
+            {
+              "title": "Hint",
+              "text": "Arrange the other 4 people first; from the 5 gaps choose 2."
+            }
+          ],
+          "cue": "Try independently",
+          "takeaway": "Write the number arranged first, the gaps, and the inner order.",
+          "question_id": "separated-pair-6"
+        },
+        {
+          "title": "Answer: insert 2 gaps",
+          "layout": "summary",
+          "purpose": "answer",
+          "lead": "Arrange the other 4 people first, forming 5 gaps.",
+          "formula": "<math display=\"block\"><mrow><mn>4</mn><mo>!</mo><mo>·</mo><mi>C</mi><mo>(</mo><mn>5</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>·</mo><mn>2</mn><mo>!</mo><mo>=</mo><mn>480</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "Answer",
+              "text": "There are 4!·C(5,2)·2!=480 arrangements."
+            },
+            {
+              "title": "Review",
+              "text": "Adjacent: bundle; separated: arrange the rest, then insert gaps."
+            }
+          ],
+          "cue": "Check answer",
+          "takeaway": "Check adjacency first, then bundle or insert gaps.",
+          "answer_to": "separated-pair-6"
+        }
+      ]
+    }
+  }
+}
