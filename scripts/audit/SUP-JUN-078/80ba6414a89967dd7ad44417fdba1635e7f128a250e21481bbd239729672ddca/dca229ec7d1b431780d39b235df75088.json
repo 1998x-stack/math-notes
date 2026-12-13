@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-078",
+  "fingerprint": "80ba6414a89967dd7ad44417fdba1635e7f128a250e21481bbd239729672ddca",
+  "call_id": "dca229ec7d1b431780d39b235df75088",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e305246c5b2300668af62a7e2b1e34a081048adb391b2e1fb83a5c211a38f680",
+  "image_sha256": [],
+  "usage": {
+    "input": 50599,
+    "output": 14144,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13552,
+    "totalTokens": 64743
+  },
+  "outcome": "completed",
+  "output_sha256": "935054a80506687daae14b7b7d4b955da9d17b789ce87a8fc31aaf696623c225",
+  "completed_at": "2026-12-13T01:00:35.802074+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The exponent-selection rule is stated as '大数/小数' and 'Large/small' without defining the threshold. In Chinese, '小数' normally means a decimal, so the rule can be misread as saying every decimal has a negative exponent (e.g. 3.05 or 1.5). State explicitly: if |N|≥1, move the decimal point left; if 0<|N|<1, move it right; a carries the sign of N and n is determined by |N|."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English 'Move right 4' omits 'the decimal point ... places'; it is not equivalent to the Chinese '右移 4 位' and is ambiguous. Use 'Move the decimal point 4 places to the right'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English 'Move left 6' has the same omission; use 'Move the decimal point 6 places to the left'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The practice and answer only use positive coefficients and unitless values. The deck's stated domain is nonzero real numbers and the topic description includes unifying units before comparing orders; add a negative-coefficient item and a comparison with different units, or narrow the stated goal."
+      }
+    ],
+    "evidence": [
+      "Page 3: 3.05×10^-4 = 0.000305; 1≤3.05<10; exponent -4 follows from moving the decimal point 4 places right.",
+      "Page 4: 5.7×10^6 = 5,700,000; 1≤5.7<10; exponent 6 follows from moving the decimal point 6 places left.",
+      "Page 6: 4.2×10^-5 = 0.000042 and 3.6×10^3 = 3,600; both coefficients satisfy 1≤|a|<10; 3 > -5, so 3,600 has the larger order of magnitude by absolute value.",
+      "Page 2 formula N=a×10^n with 1≤|a|<10, n∈ℤ is valid and unique for every nonzero real N; the formula and condition itself are mathematically correct.",
+      "No figure, figure_spec, or figure_scene fields are present, so there is no diagram geometry to audit; Chinese and English numeric examples and answers match.",
+      "Translation comparison found formulas and numeric answers equivalent; defects are in the exponent-rule wording, English decimal-point instructions, and practice coverage."
+    ]
+  }
+}
