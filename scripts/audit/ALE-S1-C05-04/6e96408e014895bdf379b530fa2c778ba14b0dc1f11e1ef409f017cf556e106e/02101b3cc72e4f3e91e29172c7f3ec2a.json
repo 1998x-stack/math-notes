@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S1-C05-04",
+  "fingerprint": "6e96408e014895bdf379b530fa2c778ba14b0dc1f11e1ef409f017cf556e106e",
+  "call_id": "02101b3cc72e4f3e91e29172c7f3ec2a",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f1ddfdbbee83963236152a3781d195cf14e2785fba9fec8d0db38b040675a2d3",
+  "image_sha256": [],
+  "repair_round": 2,
+  "usage": {
+    "input": 57708,
+    "output": 11633,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 8072,
+    "totalTokens": 69341
+  },
+  "outcome": "completed",
+  "output_sha256": "8185eecea1ca36765e400f1ede1805e5c4a854db8afe1bfa25581b716f0f304c",
+  "completed_at": "2026-12-13T01:46:38.994725+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "连续性修正",
+      "series": "A-Level S1 · 正态分布",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "为整数型随机变量的严格或非严格端点写出连续性修正后的正态概率。",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "连续性修正",
+          "eyebrow": "A-Level S1",
+          "lead": "把整数事件端点平移 0.5，再化为连续正态概率。",
+          "cue": "端点提示",
+          "takeaway": "先判断端点，再平移 0.5。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "取等号：向外扩",
+          "lead": "整数型 X 用连续 Y 近似时，先定位事件端点。",
+          "cue": "看等号",
+          "takeaway": "非严格端点都向外扩，修正量是 0.5。",
+          "blocks": [
+            {
+              "title": "上端点",
+              "math": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>≤</mo><mi>k</mi><mo>)</mo><mo>≈</mo><mi>P</mi><mo>(</mo><mi>Y</mi><mo>&lt;</mo><mi>k</mi><mo>+</mo><mn>0.5</mn><mo>)</mo></math>"
+            },
+            {
+              "title": "下端点",
+              "math": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>≥</mo><mi>k</mi><mo>)</mo><mo>≈</mo><mi>P</mi><mo>(</mo><mi>Y</mi><mo>&gt;</mo><mi>k</mi><mo>−</mo><mn>0.5</mn><mo>)</mo></math>"
+            }
+          ]
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "严格小于：先换整数",
+          "lead": "严格端点不属于事件，先换成相邻整数。",
+          "cue": "先换整数",
+          "takeaway": "严格小于先退 1，再减 0.5。",
+          "blocks": [
+            {
+              "title": "先换整数",
+              "math": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>&lt;</mo><mi>k</mi><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>X</mi><mo>≤</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo>)</mo></math>"
+            },
+            {
+              "title": "再作修正",
+              "math": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>≤</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>≈</mo><mi>P</mi><mo>(</mo><mi>Y</mi><mo>&lt;</mo><mi>k</mi><mo>−</mo><mn>0.5</mn><mo>)</mo></math>"
+            }
+          ]
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "严格大于：先换整数",
+          "lead": "严格端点不属于事件，先换成相邻整数。",
+          "cue": "先换整数",
+          "takeaway": "严格大于先进 1，再加 0.5。",
+          "blocks": [
+            {
+              "title": "先换整数",
+              "math": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>&gt;</mo><mi>k</mi><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>X</mi><mo>≥</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></math>"
+            },
+            {
+              "title": "再作修正",
+              "math": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>≥</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>≈</mo><mi>P</mi><mo>(</mo><mi>Y</mi><mo>&gt;</mo><mi>k</mi><mo>+</mo><mn>0.5</mn><mo>)</mo></math>"
+            }
+          ]
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "例题：上端点",
+          "lead": "整数型 X；用连续模型近似 P(X≤24)。",
+          "cue": "例题",
+          "takeaway": "z=0.9，查表得 Φ(0.9)≈0.8159。",
+          "formula": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>≤</mo><mn>24</mn><mo>)</mo><mo>≈</mo><mi>P</mi><mo>(</mo><mi>Y</mi><mo>&lt;</mo><mn>24.5</mn><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "模型",
+              "math": "<math><mi>Y</mi><mo>∼</mo><mi>N</mi><mo>(</mo><mn>20</mn><mo>,</mo><msup><mn>5</mn><mn>2</mn></msup><mo>)</mo></math>"
+            },
+            {
+              "title": "标准化",
+              "math": "<math><mi>z</mi><mo>=</mo><mfrac><mrow><mn>24.5</mn><mo>−</mo><mn>20</mn></mrow><mn>5</mn></mfrac><mo>=</mo><mn>0.9</mn></math>"
+            }
+          ]
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "练习：严格小于",
+          "lead": "整数型 X 由连续模型近似；写出连续事件与 z 值。",
+          "cue": "先改写",
+          "takeaway": "先处理严格不等号，再作半单位修正。",
+          "question_id": "strict-lt-24",
+          "formula": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>&lt;</mo><mn>24</mn><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "模型",
+              "math": "<math><mi>Y</mi><mo>∼</mo><mi>N</mi><mo>(</mo><mn>20</mn><mo>,</mo><msup><mn>5</mn><mn>2</mn></msup><mo>)</mo></math>"
+            }
+          ]
+        },
+        {
+          "layout": "derivation",
+          "purpose": "answer",
+          "title": "答案：严格小于",
+          "answer_to": "strict-lt-24",
+          "cue": "对照答案",
+          "takeaway": "严格小于先退 1，再减 0.5。",
+          "formula": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>&lt;</mo><mn>24</mn><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>X</mi><mo>≤</mo><mn>23</mn><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "连续性修正",
+              "math": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>≤</mo><mn>23</mn><mo>)</mo><mo>≈</mo><mi>P</mi><mo>(</mo><mi>Y</mi><mo>&lt;</mo><mn>23.5</mn><mo>)</mo></math>"
+            },
+            {
+              "title": "标准化",
+              "math": "<math><mi>z</mi><mo>=</mo><mfrac><mrow><mn>23.5</mn><mo>−</mo><mn>20</mn></mrow><mn>5</mn></mfrac><mo>=</mo><mn>0.7</mn></math>"
+            },
+            {
+              "title": "查表",
+              "math": "<math><mi>Φ</mi><mo>(</mo><mn>0.7</mn><mo>)</mo><mo>≈</mo><mn>0.7580</mn></math>"
+            }
+          ]
+        }
+      ]
+    },
+    "en": {
+      "title": "Continuity correction",
+      "series": "A-Level S1 · Normal distribution",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "Write continuity-corrected normal probabilities for strict and non-strict integer endpoints.",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "Continuity correction",
+          "eyebrow": "A-Level S1",
+          "lead": "Shift integer endpoints by 0.5, then use a continuous normal probability.",
+          "cue": "Endpoint check",
+          "takeaway": "Check the endpoint, then shift by 0.5."
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "With equality: extend outward",
+          "lead": "Integer X uses continuous Y; locate the endpoint first.",
+          "cue": "Check equality",
+          "takeaway": "Non-strict endpoints extend outward; shift by 0.5.",
+          "blocks": [
+            {
+              "title": "Upper endpoint",
+              "math": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>≤</mo><mi>k</mi><mo>)</mo><mo>≈</mo><mi>P</mi><mo>(</mo><mi>Y</mi><mo>&lt;</mo><mi>k</mi><mo>+</mo><mn>0.5</mn><mo>)</mo></math>"
+            },
+            {
+              "title": "Lower endpoint",
+              "math": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>≥</mo><mi>k</mi><mo>)</mo><mo>≈</mo><mi>P</mi><mo>(</mo><mi>Y</mi><mo>&gt;</mo><mi>k</mi><mo>−</mo><mn>0.5</mn><mo>)</mo></math>"
+            }
+          ]
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "Strict less: move integer",
+          "lead": "The excluded endpoint becomes the adjacent integer event.",
+          "cue": "Change integer",
+          "takeaway": "Strict less: move back 1, then subtract 0.5.",
+          "blocks": [
+            {
+              "title": "Change integer",
+              "math": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>&lt;</mo><mi>k</mi><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>X</mi><mo>≤</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo>)</mo></math>"
+            },
+            {
+              "title": "Then correct",
+              "math": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>≤</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>≈</mo><mi>P</mi><mo>(</mo><mi>Y</mi><mo>&lt;</mo><mi>k</mi><mo>−</mo><mn>0.5</mn><mo>)</mo></math>"
+            }
+          ]
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "Strict greater: move integer",
+          "lead": "The excluded endpoint becomes the adjacent integer event.",
+          "cue": "Change integer",
+          "takeaway": "Strict greater: move forward 1, then add 0.5.",
+          "blocks": [
+            {
+              "title": "Change integer",
+              "math": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>&gt;</mo><mi>k</mi><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>X</mi><mo>≥</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></math>"
+            },
+            {
+              "title": "Then correct",
+              "math": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>≥</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>≈</mo><mi>P</mi><mo>(</mo><mi>Y</mi><mo>&gt;</mo><mi>k</mi><mo>+</mo><mn>0.5</mn><mo>)</mo></math>"
+            }
+          ]
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "Example: upper endpoint",
+          "lead": "Integer X; approximate P(X≤24) with the continuous model.",
+          "cue": "Worked step",
+          "takeaway": "z=0.9, so Φ(0.9)≈0.8159.",
+          "formula": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>≤</mo><mn>24</mn><mo>)</mo><mo>≈</mo><mi>P</mi><mo>(</mo><mi>Y</mi><mo>&lt;</mo><mn>24.5</mn><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "Model",
+              "math": "<math><mi>Y</mi><mo>∼</mo><mi>N</mi><mo>(</mo><mn>20</mn><mo>,</mo><msup><mn>5</mn><mn>2</mn></msup><mo>)</mo></math>"
+            },
+            {
+              "title": "Standardise",
+              "math": "<math><mi>z</mi><mo>=</mo><mfrac><mrow><mn>24.5</mn><mo>−</mo><mn>20</mn></mrow><mn>5</mn></mfrac><mo>=</mo><mn>0.9</mn></math>"
+            }
+          ]
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "Practice: strict inequality",
+          "lead": "Integer X uses the continuous model; write the continuous event and z-score.",
+          "cue": "Rewrite first",
+          "takeaway": "Handle the strict inequality first, then apply the half-unit correction.",
+          "question_id": "strict-lt-24",
+          "formula": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>&lt;</mo><mn>24</mn><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "Model",
+              "math": "<math><mi>Y</mi><mo>∼</mo><mi>N</mi><mo>(</mo><mn>20</mn><mo>,</mo><msup><mn>5</mn><mn>2</mn></msup><mo>)</mo></math>"
+            }
+          ]
+        },
+        {
+          "layout": "derivation",
+          "purpose": "answer",
+          "title": "Answer: strict inequality",
+          "answer_to": "strict-lt-24",
+          "cue": "Check answer",
+          "takeaway": "For strict less than, move back 1, then subtract 0.5.",
+          "formula": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>&lt;</mo><mn>24</mn><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>X</mi><mo>≤</mo><mn>23</mn><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "Continuity correction",
+              "math": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>≤</mo><mn>23</mn><mo>)</mo><mo>≈</mo><mi>P</mi><mo>(</mo><mi>Y</mi><mo>&lt;</mo><mn>23.5</mn><mo>)</mo></math>"
+            },
+            {
+              "title": "Standardise",
+              "math": "<math><mi>z</mi><mo>=</mo><mfrac><mrow><mn>23.5</mn><mo>−</mo><mn>20</mn></mrow><mn>5</mn></mfrac><mo>=</mo><mn>0.7</mn></math>"
+            },
+            {
+              "title": "From tables",
+              "math": "<math><mi>Φ</mi><mo>(</mo><mn>0.7</mn><mo>)</mo><mo>≈</mo><mn>0.7580</mn></math>"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
