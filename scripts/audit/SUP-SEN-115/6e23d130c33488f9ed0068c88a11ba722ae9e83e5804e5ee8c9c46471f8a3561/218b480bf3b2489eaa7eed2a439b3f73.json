@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-115",
+  "fingerprint": "6e23d130c33488f9ed0068c88a11ba722ae9e83e5804e5ee8c9c46471f8a3561",
+  "call_id": "218b480bf3b2489eaa7eed2a439b3f73",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "983d8f5840f3524c8ece7a6b988901e73bbdfa2ba2ceb2afadb119a24b130821",
+  "image_sha256": [],
+  "usage": {
+    "input": 50843,
+    "output": 19823,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19196,
+    "totalTokens": 70666
+  },
+  "outcome": "completed",
+  "output_sha256": "ae62fa217e1e246e68c63c909684d2f03036a815900a9aba1816155295849699",
+  "completed_at": "2026-12-13T03:27:55.913414+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English deck-level goal says 'estimate a mean' rather than 'estimate the population mean'; the Chinese goal specifies 总体均值. Change to 'estimate the population mean' to preserve the target quantity."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead says 'estimate a mean' rather than 'estimate the population mean'; the Chinese cover says 估计总体均值. Change to 'estimate the population mean'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English card 2 lists 'simple random sample per stratum; x̄_h unbiased for stratum mean' as conjunctive conditions, losing the Chinese '或' (or). The unbiasedness alternative is sufficient; change to 'simple random sample per stratum, or x̄_h unbiased for the stratum mean' to match the Chinese and card 6."
+      }
+    ],
+    "evidence": [
+      "Page 1: zh-CN says 用总体层权重估计总体均值; en says 'estimate a mean'. Page 2 correctly says 'Target the population mean', so the cover/goal wording is weaker than the Chinese.",
+      "Page 2: zh-CN condition is '简单随机抽样（或 x̄_h ... 无偏估计）'; en uses a semicolon list without 'or', making both conditions required. The estimator remains unbiased when either SRS or unbiased stratum means hold.",
+      "Page 3: 600/1000=0.6 and 400/1000=0.4; 0.6×78+0.4×86=81.2. Sample allocation weights 30/100=0.3 and 70/100=0.7 give 0.3×78+0.7×86=83.6. Both calculations are correct.",
+      "Pages 4-5: N=500+300+200=1000; population weights 0.5,0.3,0.2; 0.5×70+0.3×80+0.2×90=77. Sample allocation weights 20/100=0.2, 50/100=0.5, 30/100=0.3 give 0.2×70+0.5×80+0.3×90=81. The answer and error comparison are correct.",
+      "Page 6: The summary conditions and common error are correct; the English summary preserves the 'or' alternative, confirming the page-2 English wording is inconsistent."
+    ]
+  }
+}
