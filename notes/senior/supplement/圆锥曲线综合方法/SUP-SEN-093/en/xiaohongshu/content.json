@@ -1,0 +1,182 @@
+{
+  "title": "Area optimization for conics",
+  "series": "Upper secondary · Conic sections",
+  "theme": "academic",
+  "mode": "student-feed",
+  "goal": "Write a triangle area as chord length times point-line distance, then minimize.",
+  "platform": "xiaohongshu",
+  "stage": "high-school",
+  "language": "en",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "purpose": "hook",
+      "title": "Area: split and bound",
+      "eyebrow": "Upper secondary · Conic sections",
+      "lead": "A moving line through a fixed point; minimize the triangle area with the origin.",
+      "cue": "Method first",
+      "takeaway": "Split area into chord length and distance."
+    },
+    {
+      "layout": "concept",
+      "purpose": "explain",
+      "title": "Use the area formula",
+      "lead": "Let P=O; line y=kx+n meets the curve at A and B.",
+      "formula": "<math display=\"block\"><mi>S</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>|</mo><mi>A</mi><mi>B</mi><mo>|</mo><mo>·</mo><mi>d</mi><mo>(</mo><mi>P</mi><mo>,</mo><mi>A</mi><mi>B</mi><mo>)</mo></math>",
+      "blocks": [
+        {
+          "title": "Key",
+          "text": "Multiply √(1+k²)|x₁−x₂| by |n|/√(1+k²); the area becomes |n||x₁−x₂|/2."
+        }
+      ],
+      "cue": "Method",
+      "takeaway": "Find the root gap, then multiply by |n|/2."
+    },
+    {
+      "layout": "visual",
+      "purpose": "example",
+      "title": "Example: line through (0,1)",
+      "lead": "Parabola y=x²; line y=kx+1 meets it at A and B. Find the minimum area of △OAB.",
+      "figure_scene": {
+        "bounds": [
+          -2,
+          2,
+          -0.5,
+          2.4
+        ],
+        "axes": true,
+        "objects": [
+          {
+            "kind": "function",
+            "id": "P",
+            "family": "quadratic",
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "domain": [
+              -1.4,
+              1.4
+            ]
+          },
+          {
+            "kind": "function",
+            "id": "L",
+            "family": "linear",
+            "a": 0,
+            "b": 1,
+            "c": 0,
+            "domain": [
+              -1.6,
+              1.6
+            ],
+            "style": "guide"
+          },
+          {
+            "kind": "point",
+            "id": "O",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "kind": "point",
+            "id": "A",
+            "x": -1,
+            "y": 1
+          },
+          {
+            "kind": "point",
+            "id": "B",
+            "x": 1,
+            "y": 1
+          },
+          {
+            "kind": "segment",
+            "id": "OA",
+            "points": [
+              "O",
+              "A"
+            ],
+            "style": "secondary"
+          },
+          {
+            "kind": "segment",
+            "id": "OB",
+            "points": [
+              "O",
+              "B"
+            ],
+            "style": "secondary"
+          },
+          {
+            "kind": "segment",
+            "id": "AB",
+            "points": [
+              "A",
+              "B"
+            ],
+            "style": "accent"
+          }
+        ]
+      },
+      "caption": "Shown for k=0: A(−1,1), B(1,1), O(0,0).",
+      "cue": "Set parameter",
+      "takeaway": "Intersections come from a quadratic."
+    },
+    {
+      "layout": "derivation",
+      "purpose": "example",
+      "title": "Area as a function of k",
+      "lead": "The x-coordinates satisfy x²−kx−1=0.",
+      "formula": "<math display=\"block\"><mi>S</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msqrt><mrow><msup><mi>k</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn></mrow></msqrt></math>",
+      "blocks": [
+        {
+          "title": "Root gap",
+          "text": "|x₁−x₂|=√(k²+4)."
+        },
+        {
+          "title": "Minimum",
+          "text": "Since k²≥0, S≥1; equality at k=0."
+        }
+      ],
+      "cue": "Watch cancellation",
+      "takeaway": "Minimum 1 at k=0."
+    },
+    {
+      "layout": "concept",
+      "purpose": "practice",
+      "title": "Practice: line through (0,2)",
+      "lead": "Same parabola y=x²; line y=kx+2 meets it at A and B. Find the minimum area of △OAB.",
+      "formula": "<math display=\"block\"><mi>y</mi><mo>=</mo><mi>k</mi><mi>x</mi><mo>+</mo><mn>2</mn></math>",
+      "blocks": [
+        {
+          "title": "Task",
+          "text": "Write the intersection equation first, then find S(k) and the equality condition."
+        }
+      ],
+      "cue": "Try it",
+      "takeaway": "Write the intersection equation first, then find the area.",
+      "question_id": "q1"
+    },
+    {
+      "layout": "summary",
+      "purpose": "answer",
+      "title": "Answer: minimum area 2√2",
+      "lead": "The x-coordinates satisfy x²−kx−2=0.",
+      "formula": "<math display=\"block\"><mi>S</mi><mo>=</mo><msqrt><mrow><msup><mi>k</mi><mn>2</mn></msup><mo>+</mo><mn>8</mn></mrow></msqrt></math>",
+      "blocks": [
+        {
+          "title": "Root gap",
+          "text": "|x₁−x₂|=√(k²+8)."
+        },
+        {
+          "title": "Equality",
+          "text": "At k=0, S=√8=2√2."
+        }
+      ],
+      "cue": "Check",
+      "takeaway": "Minimum 2√2 at k=0.",
+      "answer_to": "q1"
+    }
+  ]
+}

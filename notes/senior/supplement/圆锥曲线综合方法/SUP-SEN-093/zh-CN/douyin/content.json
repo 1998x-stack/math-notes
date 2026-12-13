@@ -1,0 +1,182 @@
+{
+  "title": "圆锥曲线面积最值",
+  "series": "高中数学 · 圆锥曲线综合",
+  "theme": "academic",
+  "mode": "student-feed",
+  "goal": "能先把三角形面积化为弦长与点线距离的乘积，再求最小值。",
+  "platform": "douyin",
+  "stage": "high-school",
+  "language": "zh-CN",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "purpose": "hook",
+      "title": "面积最值：先拆再算",
+      "eyebrow": "高中 · 圆锥曲线",
+      "lead": "动直线过定点，求它与抛物线和原点围成的三角形最小面积。",
+      "cue": "先看方法",
+      "takeaway": "面积最值先拆成弦长和距离。"
+    },
+    {
+      "layout": "concept",
+      "purpose": "explain",
+      "title": "面积公式怎么用",
+      "lead": "设 P=O，直线 y=kx+n 与曲线交于 A、B。",
+      "formula": "<math display=\"block\"><mi>S</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>|</mo><mi>A</mi><mi>B</mi><mo>|</mo><mo>·</mo><mi>d</mi><mo>(</mo><mi>P</mi><mo>,</mo><mi>A</mi><mi>B</mi><mo>)</mo></math>",
+      "blocks": [
+        {
+          "title": "关键",
+          "text": "弦长 √(1+k²)|x₁−x₂| 与距离 |n|/√(1+k²) 相乘后，面积化为 |n||x₁−x₂|/2。"
+        }
+      ],
+      "cue": "方法",
+      "takeaway": "先算交点差，再乘 |n|/2。"
+    },
+    {
+      "layout": "visual",
+      "purpose": "example",
+      "title": "例：动直线过(0,1)",
+      "lead": "抛物线 y=x²，直线 y=kx+1 与它交于 A、B；求 △OAB 的最小面积。",
+      "figure_scene": {
+        "bounds": [
+          -2,
+          2,
+          -0.5,
+          2.4
+        ],
+        "axes": true,
+        "objects": [
+          {
+            "kind": "function",
+            "id": "P",
+            "family": "quadratic",
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "domain": [
+              -1.4,
+              1.4
+            ]
+          },
+          {
+            "kind": "function",
+            "id": "L",
+            "family": "linear",
+            "a": 0,
+            "b": 1,
+            "c": 0,
+            "domain": [
+              -1.6,
+              1.6
+            ],
+            "style": "guide"
+          },
+          {
+            "kind": "point",
+            "id": "O",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "kind": "point",
+            "id": "A",
+            "x": -1,
+            "y": 1
+          },
+          {
+            "kind": "point",
+            "id": "B",
+            "x": 1,
+            "y": 1
+          },
+          {
+            "kind": "segment",
+            "id": "OA",
+            "points": [
+              "O",
+              "A"
+            ],
+            "style": "secondary"
+          },
+          {
+            "kind": "segment",
+            "id": "OB",
+            "points": [
+              "O",
+              "B"
+            ],
+            "style": "secondary"
+          },
+          {
+            "kind": "segment",
+            "id": "AB",
+            "points": [
+              "A",
+              "B"
+            ],
+            "style": "accent"
+          }
+        ]
+      },
+      "caption": "图中取 k=0：A(−1,1)，B(1,1)，O(0,0)。",
+      "cue": "先设参数",
+      "takeaway": "交点由二次方程给出。"
+    },
+    {
+      "layout": "derivation",
+      "purpose": "example",
+      "title": "把面积写成 k 的函数",
+      "lead": "交点横坐标满足 x²−kx−1=0。",
+      "formula": "<math display=\"block\"><mi>S</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msqrt><mrow><msup><mi>k</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn></mrow></msqrt></math>",
+      "blocks": [
+        {
+          "title": "交点差",
+          "text": "|x₁−x₂|=√(k²+4)。"
+        },
+        {
+          "title": "最值",
+          "text": "k²≥0，所以 S≥1；k=0 时取等号。"
+        }
+      ],
+      "cue": "看相消",
+      "takeaway": "最小值 1，在 k=0 取得。"
+    },
+    {
+      "layout": "concept",
+      "purpose": "practice",
+      "title": "练习：过(0,2)的动直线",
+      "lead": "同一抛物线 y=x²，直线 y=kx+2 交于 A、B。求 △OAB 的最小面积。",
+      "formula": "<math display=\"block\"><mi>y</mi><mo>=</mo><mi>k</mi><mi>x</mi><mo>+</mo><mn>2</mn></math>",
+      "blocks": [
+        {
+          "title": "要求",
+          "text": "先写出交点方程，再求 S(k) 与等号条件。"
+        }
+      ],
+      "cue": "独立试做",
+      "takeaway": "先写交点方程，再求面积。",
+      "question_id": "q1"
+    },
+    {
+      "layout": "summary",
+      "purpose": "answer",
+      "title": "答案：最小面积 2√2",
+      "lead": "交点横坐标满足 x²−kx−2=0。",
+      "formula": "<math display=\"block\"><mi>S</mi><mo>=</mo><msqrt><mrow><msup><mi>k</mi><mn>2</mn></msup><mo>+</mo><mn>8</mn></mrow></msqrt></math>",
+      "blocks": [
+        {
+          "title": "交点差",
+          "text": "|x₁−x₂|=√(k²+8)。"
+        },
+        {
+          "title": "等号",
+          "text": "k=0 时 S=√8=2√2。"
+        }
+      ],
+      "cue": "核对",
+      "takeaway": "最小值 2√2，在 k=0 取得。",
+      "answer_to": "q1"
+    }
+  ]
+}
