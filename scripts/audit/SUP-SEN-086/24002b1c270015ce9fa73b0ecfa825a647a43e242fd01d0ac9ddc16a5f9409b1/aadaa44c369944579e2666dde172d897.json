@@ -1,0 +1,419 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-086",
+  "fingerprint": "24002b1c270015ce9fa73b0ecfa825a647a43e242fd01d0ac9ddc16a5f9409b1",
+  "call_id": "aadaa44c369944579e2666dde172d897",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "81726a65a1e966ff8e4195f111d0f32bda02363bbe5d89bc280c87a143f66fac",
+  "image_sha256": [],
+  "repair_round": 8,
+  "usage": {
+    "input": 55742,
+    "output": 10753,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 7858,
+    "totalTokens": 66495
+  },
+  "outcome": "completed",
+  "output_sha256": "55659c4471d4fa23c16be5562fa2bad80057354269c3e8ff39bcbc7493df187f",
+  "completed_at": "2026-12-13T02:44:40.857222+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "圆的弦长与弦心距",
+      "series": "高中补充 · 解析几何",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "给定半径与圆心到直线 l（或弦）的距离，判断交点个数并求弦长 L。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "弦长先找弦心距",
+          "eyebrow": "高中 · 解析几何补充",
+          "lead": "用直角三角形把半径 r、圆心到直线 l 的距离 d 与弦长 L 连起来。",
+          "cue": "本课目标",
+          "takeaway": "会判断交点并求弦长 L。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "弦心距决定弦长",
+          "lead": "作 OH⊥AB，H 为垂足；OA=r，OH=d（圆心到弦的垂距）。",
+          "formula": "<math display=\"block\"><mi>L</mi><mo>=</mo><mn>2</mn><msqrt><msup><mi>r</mi><mn>2</mn></msup><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup></msqrt><mo>,</mo><mn>0</mn><mo>≤</mo><mi>d</mi><mo>&lt;</mo><mi>r</mi></math>",
+          "figure_scene": {
+            "bounds": [
+              -6,
+              6,
+              -6,
+              6
+            ],
+            "objects": [
+              {
+                "kind": "point",
+                "id": "O",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "kind": "point",
+                "id": "A",
+                "x": -4,
+                "y": 3
+              },
+              {
+                "kind": "point",
+                "id": "B",
+                "x": 4,
+                "y": 3
+              },
+              {
+                "kind": "circle",
+                "id": "C",
+                "center": "O",
+                "radius": 5
+              },
+              {
+                "kind": "foot",
+                "id": "H",
+                "point": "O",
+                "line": [
+                  "A",
+                  "B"
+                ]
+              },
+              {
+                "kind": "segment",
+                "id": "AB",
+                "points": [
+                  "A",
+                  "B"
+                ]
+              },
+              {
+                "kind": "segment",
+                "id": "OH",
+                "points": [
+                  "O",
+                  "H"
+                ]
+              },
+              {
+                "kind": "segment",
+                "id": "OA",
+                "points": [
+                  "O",
+                  "A"
+                ]
+              },
+              {
+                "kind": "right-angle",
+                "id": "R",
+                "points": [
+                  "O",
+                  "H",
+                  "A"
+                ]
+              }
+            ],
+            "constraints": [
+              {
+                "kind": "on_circle",
+                "point": "A",
+                "circle": "C"
+              },
+              {
+                "kind": "on_circle",
+                "point": "B",
+                "circle": "C"
+              }
+            ]
+          },
+          "caption": "示意：OA=r，OH=d，AH 为半弦长。",
+          "takeaway": "作 OH⊥AB；半弦 AH=√(r²−d²)，所以弦长 L=2AH。",
+          "cue": "关键步骤"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "位置关系分类",
+          "lead": "比较圆心到直线 l 的距离 d 与半径 r。",
+          "blocks": [
+            {
+              "title": "d < r",
+              "text": "两个交点，可求弦长。",
+              "tone": "accent"
+            },
+            {
+              "title": "d = r",
+              "text": "相切，只有一个公共点；没有非退化弦。"
+            },
+            {
+              "title": "d > r",
+              "text": "无实交点，不能套用弦长公式。"
+            }
+          ],
+          "takeaway": "先比较 d 与 r；仅当 d<r 时求弦长。",
+          "cue": "判断顺序"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "例题：r=5，d=3",
+          "lead": "先验证 d<r，再求半弦长。",
+          "formula": "<math display=\"block\"><mi>L</mi><mo>=</mo><mn>2</mn><msqrt><msup><mn>5</mn><mn>2</mn></msup><mo>−</mo><msup><mn>3</mn><mn>2</mn></msup></msqrt><mo>=</mo><mn>8</mn></math>",
+          "blocks": [
+            {
+              "title": "判断交点",
+              "text": "d=3<r=5，所以有两个交点。"
+            },
+            {
+              "title": "半弦",
+              "math": "<math display=\"block\"><mi>A</mi><mi>H</mi><mo>=</mo><msqrt><msup><mn>5</mn><mn>2</mn></msup><mo>−</mo><msup><mn>3</mn><mn>2</mn></msup></msqrt><mo>=</mo><mn>4</mn></math>"
+            }
+          ],
+          "takeaway": "弦长为 8。",
+          "cue": "完整步骤"
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "练习：r=10，d=6",
+          "lead": "圆半径 r=10，圆心到直线 l 的距离 d=6。",
+          "formula": "<math display=\"block\"><mi>L</mi><mo>=</mo><mn>2</mn><msqrt><msup><mi>r</mi><mn>2</mn></msup><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup></msqrt><mo>,</mo><mn>0</mn><mo>≤</mo><mi>d</mi><mo>&lt;</mo><mi>r</mi></math>",
+          "blocks": [
+            {
+              "title": "问题",
+              "text": "直线 l 与圆有几个交点？弦长是多少？"
+            }
+          ],
+          "takeaway": "先写出 d 与 r 的比较。",
+          "cue": "独立试做",
+          "question_id": "SUP-SEN-086-practice-1"
+        },
+        {
+          "layout": "summary",
+          "purpose": "answer",
+          "title": "反馈：r=10，d=6",
+          "formula": "<math display=\"block\"><mi>L</mi><mo>=</mo><mn>2</mn><msqrt><msup><mn>10</mn><mn>2</mn></msup><mo>−</mo><msup><mn>6</mn><mn>2</mn></msup></msqrt><mo>=</mo><mn>16</mn></math>",
+          "blocks": [
+            {
+              "title": "交点个数",
+              "text": "d=6<r=10，所以有两个交点。"
+            },
+            {
+              "title": "半弦",
+              "math": "<math display=\"block\"><mi>A</mi><mi>H</mi><mo>=</mo><msqrt><msup><mn>10</mn><mn>2</mn></msup><mo>−</mo><msup><mn>6</mn><mn>2</mn></msup></msqrt><mo>=</mo><mn>8</mn></math>"
+            }
+          ],
+          "takeaway": "由 AH=8 得弦长 L=16。",
+          "cue": "对答案",
+          "answer_to": "SUP-SEN-086-practice-1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Circle chord length and centre-to-chord distance",
+      "series": "High-school supplement · Analytic geometry",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Use r and the distance d to decide intersections and find chord length L.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "Chord length via d",
+          "eyebrow": "High school · Analytic geometry supplement",
+          "lead": "Link r, the centre-to-line distance d, and chord length L by a right triangle.",
+          "cue": "Lesson goal",
+          "takeaway": "Decide intersections; find chord length L."
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "Centre-to-chord d sets chord L",
+          "lead": "Draw OH⊥AB, foot H; OA = r, and OH = d, the centre-to-chord distance.",
+          "formula": "<math display=\"block\"><mi>L</mi><mo>=</mo><mn>2</mn><msqrt><msup><mi>r</mi><mn>2</mn></msup><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup></msqrt><mo>,</mo><mn>0</mn><mo>≤</mo><mi>d</mi><mo>&lt;</mo><mi>r</mi></math>",
+          "figure_scene": {
+            "bounds": [
+              -6,
+              6,
+              -6,
+              6
+            ],
+            "objects": [
+              {
+                "kind": "point",
+                "id": "O",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "kind": "point",
+                "id": "A",
+                "x": -4,
+                "y": 3
+              },
+              {
+                "kind": "point",
+                "id": "B",
+                "x": 4,
+                "y": 3
+              },
+              {
+                "kind": "circle",
+                "id": "C",
+                "center": "O",
+                "radius": 5
+              },
+              {
+                "kind": "foot",
+                "id": "H",
+                "point": "O",
+                "line": [
+                  "A",
+                  "B"
+                ]
+              },
+              {
+                "kind": "segment",
+                "id": "AB",
+                "points": [
+                  "A",
+                  "B"
+                ]
+              },
+              {
+                "kind": "segment",
+                "id": "OH",
+                "points": [
+                  "O",
+                  "H"
+                ]
+              },
+              {
+                "kind": "segment",
+                "id": "OA",
+                "points": [
+                  "O",
+                  "A"
+                ]
+              },
+              {
+                "kind": "right-angle",
+                "id": "R",
+                "points": [
+                  "O",
+                  "H",
+                  "A"
+                ]
+              }
+            ],
+            "constraints": [
+              {
+                "kind": "on_circle",
+                "point": "A",
+                "circle": "C"
+              },
+              {
+                "kind": "on_circle",
+                "point": "B",
+                "circle": "C"
+              }
+            ]
+          },
+          "caption": "Schematic: OA = r, OH = d, and AH is half the chord length.",
+          "takeaway": "Draw OH⊥AB; half-chord AH=√(r²−d²), so chord length L=2AH.",
+          "cue": "Key step"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "Position cases",
+          "lead": "Compare the distance d from the centre to line l with the radius r.",
+          "blocks": [
+            {
+              "title": "d < r",
+              "text": "Two intersections; chord formula applies.",
+              "tone": "accent"
+            },
+            {
+              "title": "d = r",
+              "text": "Tangent; one point only; no non-degenerate chord."
+            },
+            {
+              "title": "d > r",
+              "text": "No real intersections; no chord."
+            }
+          ],
+          "takeaway": "Compare d and r first; find a chord only when d<r.",
+          "cue": "Check order"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "Worked example: r = 5, d = 3",
+          "lead": "Check d<r, then find half the chord.",
+          "formula": "<math display=\"block\"><mi>L</mi><mo>=</mo><mn>2</mn><msqrt><msup><mn>5</mn><mn>2</mn></msup><mo>−</mo><msup><mn>3</mn><mn>2</mn></msup></msqrt><mo>=</mo><mn>8</mn></math>",
+          "blocks": [
+            {
+              "title": "Intersections",
+              "text": "d=3<r=5, so two intersections."
+            },
+            {
+              "title": "Half chord",
+              "math": "<math display=\"block\"><mi>A</mi><mi>H</mi><mo>=</mo><msqrt><msup><mn>5</mn><mn>2</mn></msup><mo>−</mo><msup><mn>3</mn><mn>2</mn></msup></msqrt><mo>=</mo><mn>4</mn></math>"
+            }
+          ],
+          "takeaway": "Chord length is 8.",
+          "cue": "Full method"
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "Practice: r = 10, d = 6",
+          "lead": "The circle has radius r = 10 and the distance from its centre to line l is d = 6.",
+          "formula": "<math display=\"block\"><mi>L</mi><mo>=</mo><mn>2</mn><msqrt><msup><mi>r</mi><mn>2</mn></msup><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup></msqrt><mo>,</mo><mn>0</mn><mo>≤</mo><mi>d</mi><mo>&lt;</mo><mi>r</mi></math>",
+          "blocks": [
+            {
+              "title": "Question",
+              "text": "How many intersection points do line l and the circle have? What is the chord length?"
+            }
+          ],
+          "takeaway": "State the comparison between d and r first.",
+          "cue": "Try it yourself",
+          "question_id": "SUP-SEN-086-practice-1"
+        },
+        {
+          "layout": "summary",
+          "purpose": "answer",
+          "title": "Feedback: r = 10, d = 6",
+          "formula": "<math display=\"block\"><mi>L</mi><mo>=</mo><mn>2</mn><msqrt><msup><mn>10</mn><mn>2</mn></msup><mo>−</mo><msup><mn>6</mn><mn>2</mn></msup></msqrt><mo>=</mo><mn>16</mn></math>",
+          "blocks": [
+            {
+              "title": "Intersections",
+              "text": "d=6<r=10, so there are two intersections."
+            },
+            {
+              "title": "Half chord",
+              "math": "<math display=\"block\"><mi>A</mi><mi>H</mi><mo>=</mo><msqrt><msup><mn>10</mn><mn>2</mn></msup><mo>−</mo><msup><mn>6</mn><mn>2</mn></msup></msqrt><mo>=</mo><mn>8</mn></math>"
+            }
+          ],
+          "takeaway": "Since AH=8, the chord length is L=16.",
+          "cue": "Check answer",
+          "answer_to": "SUP-SEN-086-practice-1"
+        }
+      ]
+    }
+  }
+}
