@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-053",
+  "fingerprint": "0e6c27aeac0531b8c11f2fbeb339a8b28d6f0f4004dd871913547cf8c8604e68",
+  "call_id": "80e098324ccb4828a5de282968402c47",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "369d7196eb24e5052fea0c8b89b667dd4e0e96b03a416ca024d2c87aad392942",
+  "image_sha256": [],
+  "usage": {
+    "input": 50944,
+    "output": 22898,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 22022,
+    "totalTokens": 73842
+  },
+  "outcome": "completed",
+  "output_sha256": "f0162f8043e22a34b7e51a91e9b7a1c4943df6978406eae95e8deeea7e2e108e",
+  "completed_at": "2026-12-13T00:11:35.029844+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "Both language decks state that the average rate is positive when the endpoint is above the start and negative when below, but omit the condition x2 > x1. The formula allows x2 ≠ x1, so x1=2, y1=8, x2=0, y2=2 gives (2−8)/(0−2)=3, positive although the endpoint is below the start. Add the condition x2 > x1 or restrict to left-to-right intervals."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Both language decks compute (8−2)/(2−0)=3 but do not state the unit 3 cm/week, and the week-5 value 17 cm is presented without explicitly stating the linear-continuation assumption. Add the unit and show 2+3×5=17 cm only if the same linear trend continues."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English deck: 'Set horizontal to 0 for y; vertical to 0 for x' is ambiguous and does not say x=0, y=0 or 'intercept'. Replace with 'Set x=0 to find the y-intercept; set y=0 to find the x-intercept.'"
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English deck title and cover do not preserve the Chinese scope: '函数图像的读图与变化趋势' and '读图四查' become 'Reading function graphs' and 'Read graphs', omitting 'trends' and the four-check framing. Use an equivalent title and cover that preserve both."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English deck uses 'average rate' where the Chinese term is '平均变化率' (average rate of change). Use the standard term 'average rate of change' consistently in the goal, card titles, prompts, answers and takeaways."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English deck uses 'guess/guesses' for '推测' in the cover and takeaway while card 5 uses 'Prediction'. This weakens the distinction between measured data and model-based extrapolation. Use 'prediction' or 'extrapolation' consistently."
+      }
+    ],
+    "evidence": [
+      "Card 3 (zh-CN and en): y=2x−1 gives y(0)=−1 and 0=2x−1 ⇒ x=1/2; the caption values −1 and 0.5 are correct.",
+      "Card 4 (zh-CN and en): the formula (y2−y1)/(x2−x1) is correct for x2≠x1, but the verbal sign rule is not universal; x1=2,y1=8,x2=0,y2=2 gives 3, a counterexample when x2<x1.",
+      "Card 5 (zh-CN and en): (8−2)/(2−0)=3; linear continuation gives 2+3×5=17 cm or 8+3×3=17 cm; the rate unit 3 cm/week is missing.",
+      "Card 6/7 (zh-CN and en): y=−2x+4 gives y(0)=4 and 0=−2x+4 ⇒ x=2; average rate on [0,2] is (0−4)/(2−0)=−2; the answer values and decreasing trend are correct.",
+      "English card 3: the intercept instruction does not explicitly state x=0 or y=0 and is ambiguous; the Chinese source is explicit.",
+      "English deck title/cover: 'Reading function graphs' and 'Read graphs' omit '变化趋势' and '四查' from the Chinese title/cover.",
+      "English terminology: 'average rate' is used for '平均变化率'; 'guess/guesses' is used for '推测' on the cover and in the takeaway, while card 5 uses 'Prediction'."
+    ]
+  }
+}
