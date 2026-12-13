@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-113",
+  "fingerprint": "8be48752de4ea79ec7566a069d9bae97ae2997d7a2140b1b725d09bf9fca315b",
+  "call_id": "526cbcd94d3846a0ac3b91c7bad26713",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "2b32415a470fff23f44a1fb184800ab8f589676fe9a0a7e67141a19ede1dc281",
+  "image_sha256": [],
+  "repair_round": 0,
+  "usage": {
+    "input": 49502,
+    "output": 16600,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14055,
+    "totalTokens": 66102
+  },
+  "outcome": "completed",
+  "output_sha256": "254b1f364cd33cc9f056f77b626811d86d72e5ef16e425c277f8a039461ed0a6",
+  "completed_at": "2026-12-13T03:14:32.244316+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "二项与超几何模型辨析",
+      "series": "高中数学 · 随机变量与分布",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "根据抽样描述选择二项或超几何模型，并求期望。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "二项还是超几何？",
+          "purpose": "hook",
+          "eyebrow": "高中数学 · 随机变量",
+          "lead": "先判断放回与不放回，再选对期望公式。",
+          "cue": "判断入口",
+          "takeaway": "先看抽样是否独立同分布。"
+        },
+        {
+          "layout": "comparison",
+          "title": "两种模型的边界",
+          "purpose": "explain",
+          "blocks": [
+            {
+              "title": "二项模型",
+              "text": "独立重复 n 次，每次只有成功或失败，成功率 p 相同；X 为成功次数。",
+              "tone": "accent"
+            },
+            {
+              "title": "超几何模型",
+              "text": "有限总体 N 个中有 K 个指定类，不放回抽 n 个；X 为指定类个数。",
+              "tone": "secondary"
+            }
+          ],
+          "cue": "看抽样",
+          "takeaway": "独立同分布用二项；有限总体不放回用超几何。"
+        },
+        {
+          "layout": "concept",
+          "title": "二项期望：独立重复",
+          "purpose": "example",
+          "formula": "<math display=\"block\"><mi>X</mi><mo>∼</mo><mi>Bin</mi><mo>(</mo><mn>4</mn><mo>,</mo><mn>0.3</mn><mo>)</mo><mo>,</mo><mi>E</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mi>n</mi><mi>p</mi><mo>=</mo><mn>4</mn><mo>×</mo><mn>0.3</mn><mo>=</mo><mn>1.2</mn></math>",
+          "blocks": [
+            {
+              "title": "适用条件",
+              "text": "4 次独立重复试验，每次成功概率 0.3；X 为成功次数。"
+            },
+            {
+              "title": "期望计算",
+              "text": "4 乘 0.3 得 1.2；不是 4 加 0.3。",
+              "tone": "accent"
+            }
+          ],
+          "cue": "乘起来",
+          "takeaway": "二项模型先确认独立同分布，再用 np 求期望。"
+        },
+        {
+          "layout": "concept",
+          "title": "超几何期望：不放回",
+          "purpose": "example",
+          "formula": "<math display=\"block\"><mi>X</mi><mo>∼</mo><mi>Hypergeom</mi><mo>(</mo><mn>10</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>,</mo><mi>E</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mi>K</mi></mrow><mi>N</mi></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mo>×</mo><mn>3</mn></mrow><mn>10</mn></mfrac><mo>=</mo><mn>0.6</mn></math>",
+          "blocks": [
+            {
+              "title": "适用条件",
+              "text": "10 件产品中 3 件次品，不放回抽 2 件；X 为次品数。"
+            },
+            {
+              "title": "期望计算",
+              "text": "2 乘 3 除以 10，得 0.6。",
+              "tone": "accent"
+            }
+          ],
+          "cue": "先判断",
+          "takeaway": "不放回时，后续抽取受已抽结果影响。"
+        },
+        {
+          "layout": "concept",
+          "title": "独立练习：选模型求期望",
+          "purpose": "practice",
+          "question_id": "hypergeom-practice-1",
+          "blocks": [
+            {
+              "title": "题面",
+              "text": "盒中有 8 个球，3 个红球。不放回抽 2 个，X 为红球数。求期望。"
+            },
+            {
+              "title": "先判断",
+              "text": "总体是否有限？抽样后是否放回？",
+              "tone": "secondary"
+            }
+          ],
+          "cue": "独立试做",
+          "takeaway": "先写模型，再代期望公式。"
+        },
+        {
+          "layout": "summary",
+          "title": "练习反馈：不放回",
+          "purpose": "answer",
+          "answer_to": "hypergeom-practice-1",
+          "formula": "<math display=\"block\"><mi>X</mi><mo>∼</mo><mi>Hypergeom</mi><mo>(</mo><mn>8</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>,</mo><mi>E</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>2</mn><mo>×</mo><mn>3</mn></mrow><mn>8</mn></mfrac><mo>=</mo><mn>0.75</mn></math>",
+          "blocks": [
+            {
+              "title": "模型依据",
+              "text": "有限总体，不放回抽 2 个，故用超几何模型。"
+            },
+            {
+              "title": "计算与纠错",
+              "text": "期望为 0.75；不能套二项公式，因为各次不独立。",
+              "tone": "accent"
+            }
+          ],
+          "cue": "对照答案",
+          "takeaway": "不放回时用超几何期望公式。"
+        },
+        {
+          "layout": "summary",
+          "title": "一张表选模型",
+          "purpose": "recap",
+          "blocks": [
+            {
+              "title": "二项模型",
+              "text": "独立重复；参数 n、p；期望为 n 与 p 的乘积。",
+              "tone": "accent"
+            },
+            {
+              "title": "超几何模型",
+              "text": "有限总体不放回；参数 N、K、n；期望为 n、K 的乘积除以 N。",
+              "tone": "secondary"
+            }
+          ],
+          "cue": "最后检查",
+          "takeaway": "先看放回，再看独立性。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Binomial versus hypergeometric models",
+      "series": "High school · Random variables and distributions",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Choose the binomial or hypergeometric model from a sampling description, then compute the expectation.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Binomial or hypergeom?",
+          "purpose": "hook",
+          "eyebrow": "High school · Random variables",
+          "lead": "Decide with or without replacement, then choose the right expectation.",
+          "cue": "Entry point",
+          "takeaway": "Check whether trials are independent and identical."
+        },
+        {
+          "layout": "comparison",
+          "title": "Where the models differ",
+          "purpose": "explain",
+          "blocks": [
+            {
+              "title": "Binomial model",
+              "text": "n independent trials, each success or failure, with the same success probability p; X counts successes.",
+              "tone": "accent"
+            },
+            {
+              "title": "Hypergeometric model",
+              "text": "A finite population of N has K special items; draw n without replacement; X counts special items.",
+              "tone": "secondary"
+            }
+          ],
+          "cue": "Check sampling",
+          "takeaway": "Independent identical trials → binomial; finite population without replacement → hypergeometric."
+        },
+        {
+          "layout": "concept",
+          "title": "Binomial expectation",
+          "purpose": "example",
+          "formula": "<math display=\"block\"><mi>X</mi><mo>∼</mo><mi>Bin</mi><mo>(</mo><mn>4</mn><mo>,</mo><mn>0.3</mn><mo>)</mo><mo>,</mo><mi>E</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mi>n</mi><mi>p</mi><mo>=</mo><mn>4</mn><mo>×</mo><mn>0.3</mn><mo>=</mo><mn>1.2</mn></math>",
+          "blocks": [
+            {
+              "title": "Conditions",
+              "text": "4 independent trials, each with success probability 0.3; X counts successes."
+            },
+            {
+              "title": "Expectation",
+              "text": "4 times 0.3 gives 1.2; not 4 plus 0.3.",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Multiply",
+          "takeaway": "For binomial, confirm independent identical trials, then use np for the expectation."
+        },
+        {
+          "layout": "concept",
+          "title": "Hypergeometric expectation",
+          "purpose": "example",
+          "formula": "<math display=\"block\"><mi>X</mi><mo>∼</mo><mi>Hypergeom</mi><mo>(</mo><mn>10</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>,</mo><mi>E</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mi>K</mi></mrow><mi>N</mi></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mo>×</mo><mn>3</mn></mrow><mn>10</mn></mfrac><mo>=</mo><mn>0.6</mn></math>",
+          "blocks": [
+            {
+              "title": "Conditions",
+              "text": "10 items include 3 defectives; draw 2 without replacement; X counts defectives."
+            },
+            {
+              "title": "Expectation",
+              "text": "2 times 3 divided by 10 gives 0.6.",
+              "tone": "accent"
+            }
+          ],
+          "cue": "First check",
+          "takeaway": "Without replacement, later draws depend on earlier results."
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: choose and compute",
+          "purpose": "practice",
+          "question_id": "hypergeom-practice-1",
+          "blocks": [
+            {
+              "title": "Problem",
+              "text": "A box has 8 balls, 3 red. Draw 2 without replacement; X counts red balls. Find the expectation."
+            },
+            {
+              "title": "Check first",
+              "text": "Is the population finite? Is each draw replaced?",
+              "tone": "secondary"
+            }
+          ],
+          "cue": "Try it",
+          "takeaway": "Name the model before using its expectation."
+        },
+        {
+          "layout": "summary",
+          "title": "Feedback: without replacement",
+          "purpose": "answer",
+          "answer_to": "hypergeom-practice-1",
+          "formula": "<math display=\"block\"><mi>X</mi><mo>∼</mo><mi>Hypergeom</mi><mo>(</mo><mn>8</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>,</mo><mi>E</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>2</mn><mo>×</mo><mn>3</mn></mrow><mn>8</mn></mfrac><mo>=</mo><mn>0.75</mn></math>",
+          "blocks": [
+            {
+              "title": "Model reason",
+              "text": "Finite population and 2 draws without replacement, so use the hypergeometric model."
+            },
+            {
+              "title": "Calculation and check",
+              "text": "The expectation is 0.75; do not use the binomial formula because draws are not independent.",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Compare",
+          "takeaway": "Without replacement, use the hypergeometric expectation."
+        },
+        {
+          "layout": "summary",
+          "title": "Model-choice recap",
+          "purpose": "recap",
+          "blocks": [
+            {
+              "title": "Binomial model",
+              "text": "Independent identical trials; parameters n, p; the expectation is the product of n and p.",
+              "tone": "accent"
+            },
+            {
+              "title": "Hypergeometric model",
+              "text": "Finite population without replacement; parameters N, K, n; the expectation is n times K divided by N.",
+              "tone": "secondary"
+            }
+          ],
+          "cue": "Final check",
+          "takeaway": "Check replacement, then independence."
+        }
+      ]
+    }
+  }
+}
