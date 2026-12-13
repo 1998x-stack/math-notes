@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-CRS-014",
+  "fingerprint": "7acf8c6548e132ba70e2b14fb8fb1d0be50434d4b910e991f09fbc2922a3bf44",
+  "call_id": "c6324a97656a467991b4bf569d196679",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "df3001aa64333b8f31eab2ec91d0f3b0d8c2807ebe3e17f5566f1b9c547db5da",
+  "image_sha256": [],
+  "usage": {
+    "input": 50924,
+    "output": 24864,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 24068,
+    "totalTokens": 75788
+  },
+  "outcome": "completed",
+  "output_sha256": "ad0556e1a5f1b64b8459d203c33d5f60089429df721731e7b72f2a03843b598c",
+  "completed_at": "2026-12-13T03:50:15.524177+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck goal says 'state whether to round, adjust or report no solution' / '说明取整、调整或无解', but the lesson says 'do not merely round' and requires rechecking after rounding. Reword to 'state whether rounding is valid after rechecking, or adjust/report no feasible solution' so rounding alone is not implied."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Card 2 formula introduces S but neither the lead nor blocks define S; the 'Domain' block also lists capacity/time, which are constraints, not domain conditions. Define S as the feasible set, or write D∩C, and separate D from C."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Chinese title '先列约束，再求解' says 'then solve', but the card only defines constraints/feasible set and the English title 'Write constraints first' omits 'then solve'. Align both titles to the card's actual task, or move 'then solve' to the next card."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Counterfactual check writes '总价 62' / 'For 62' without the unit and without a full conclusion. State '总价 62 元' / 'For a total of 62 yuan'; since x=3.5 is not an integer, state that there is no integer solution and that the budget/quantity must be adjusted or infeasibility reported."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Checklist's 'Domain' item includes 'time allowed', but time is a constraint and is also checked under 'Substitute'. Move time to the constraint/substitution item and keep domain to nonnegative/allowed range/integer restrictions."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Summary takeaway says 'If infeasible, state why and propose an adjustment', omitting the option to report no feasible solution when no adjustment is possible; the goal and topic description include reporting no solution. Add that option to the recap."
+      }
+    ],
+    "evidence": [
+      "Page 3: 12x+8(6−x)=64 => 4x+48=64 => x=4; B=2; 12×4+8×2=64. For total 62, 4x+48=62 => x=3.5, not integer; x=3 gives 60 and x=4 gives 64, so no integer solution.",
+      "Pages 4–5: 7x+5(4−x)=25 => 2x+20=25 => x=2.5; x=2 gives 14+10=24; x=3 gives 21+5=26; no integer solution.",
+      "Page 2: S is not defined in the lead or blocks; D is called domain while the block also lists capacity/time, which belong to C.",
+      "Page 2 titles: zh '先列约束，再求解' vs en 'Write constraints first'; the card content is constraints/feasible set, not solving.",
+      "Page 6: time is listed under both 'Domain' and 'Substitute'; it is a constraint, not a domain condition.",
+      "Page 0: goal lists rounding as an option, while pages 3 and 5 say not to merely round and to recheck after rounding.",
+      "Translation check: main equations and answer conclusions match; no figure fields/diagrams are used. Source is editorial syllabus extension with grade null and no official coverage or exam provenance claim is made."
+    ]
+  }
+}
