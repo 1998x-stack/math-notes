@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-076",
+  "fingerprint": "ad5b6ca89270360c9f80fc22298d21a1065b49294e9ae014a3f3394e37fc76df",
+  "call_id": "47e9d0ebffe94baaa639c0ebf3e7a239",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f485e18f13870a497bc77acc5e1d1ccbaafb2d0794f4ba3ad7026e718cd5981a",
+  "image_sha256": [],
+  "usage": {
+    "input": 51281,
+    "output": 18518,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17937,
+    "totalTokens": 69799
+  },
+  "outcome": "completed",
+  "output_sha256": "e3338125e58149e0372ff001705b9f11e2e1f84a919f1e85ff59a5de170d90da",
+  "completed_at": "2026-12-13T01:04:40.992903+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Both language versions use C2(q+) and state 'C is continuous' on a middle-school student-feed card. q+ is right-hand-limit notation and formal continuity is above the stated stage. Replace with accessible wording such as: at x=q the first piece gives p1q, and substituting x=q into the second formula also gives p1q, so the two pieces meet without a jump. Avoid q+ unless limits are explicitly being taught."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The English summary says 'compare T', but the Chinese says '同一用量比较 T' (compare T at the same usage). Comparing plan totals at different usages is mathematically meaningless. Add the same-usage condition to the English block: 'compare T at the same usage'."
+      }
+    ],
+    "evidence": [
+      "Page 2-3 formulas checked: C1(x)=p1x for 0≤x≤q; C2(x)=p1q+p2(x−q) for x>q; at x=q both branches give p1q; fixed fee is modeled separately as T=F+C. The mathematics is correct, but page 3 notation/difficulty is above middle-school level.",
+      "Page 4 example re-solved in both languages: A at 8 kWh = 3+0.6×8 = 7.8 yuan; B at 8 kWh = 0.8×8 = 6.4 yuan; B saves 1.4 yuan. Correct.",
+      "Page 5-6 exercise re-solved in both languages: A at 12 kWh = 3+0.6×8+1.0×4 = 11.8 yuan; B at 12 kWh = 0.8×8+0.9×4 = 10.0 yuan; B saves 1.8 yuan. Correct. The practice page has question_id q-plan-12 and does not leak the answer; page 6 correctly uses answer_to q-plan-12.",
+      "Page 7 translation check found the Chinese condition '同一用量' omitted in English; this is a substantive comparison condition, not just stylistic shortening.",
+      "No figures are used, so no figure geometry or label checks apply. The source is an editorial syllabus extension with grade=null; the deck says '初中数学' broadly and does not claim a specific grade, exam board, or official curriculum excerpt.",
+      "All seven pages and both languages were checked; no P0 mathematical error, answer leakage, or source-provenance false claim was found."
+    ]
+  }
+}
