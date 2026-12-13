@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-116",
+  "fingerprint": "1eccd7cebe32b393d89eb151f6d92cf7b97d6812a5f1ca165f5f74a152f8e140",
+  "call_id": "6eae3e2378994d838f305b8b3c9ff248",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "c93ff7b6d7b5263c5cc20522242cf9b8f1ae379cca3b1c358487dddda48971fb",
+  "image_sha256": [],
+  "usage": {
+    "input": 50709,
+    "output": 11872,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11176,
+    "totalTokens": 62581
+  },
+  "outcome": "completed",
+  "output_sha256": "8b670d745c4c7274a789ee1e743ff876cc6ae0f2cb0367d8d721186028d5e468",
+  "completed_at": "2026-12-13T03:24:16.299686+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P0",
+        "message": "Chinese cover takeaway “先乘回组距，再比较柱高” is conceptually wrong: multiplying height by class width gives area/relative frequency, so the comparison must be of areas (or frequencies), not bar heights. The English cover “Multiply height by width before comparing” is also under-specified. Replace with “先乘回组距得到面积，再比较面积（频率）” / “Multiply height by width to get area; compare areas/frequencies.”"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English definition block “Height: frequency per unit width; total 1.” drops “relative.” In this deck f is relative frequency; otherwise total area would be total frequency, not 1. Reword to “Height is relative frequency per unit width (frequency density); total relative frequency is 1.”"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English example lead says “Frequencies 0.15, 0.35, 0.50” while Chinese says “相对频率,” and the areas are intended as relative frequencies. Use “Relative frequencies” to avoid ambiguity with raw counts."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English practice task “Find the three densities and the largest area” does not ask which class has the largest area, unlike Chinese “指出哪组面积最大.” It can be answered with just 0.50. Reword to “Find the three densities and state which class has the largest area.”"
+      }
+    ],
+    "evidence": [
+      "Pages 2–6 use area = width × height = relative frequency. Arithmetic checks: 0.15/10 = 0.015, 0.35/10 = 0.035, 0.50/20 = 0.025; 0.20/10 = 0.020, 0.30/10 = 0.030, 0.50/20 = 0.025; both sets of areas sum to 1.",
+      "Page 3: areas 0.15, 0.35, 0.50; largest area is 0.50 (third/widest class), tallest bar is 0.035 (second class). Page 5: areas 0.20, 0.30, 0.50; largest area is 0.50 (third/widest class), tallest bar is 0.030 (second class). The answer pages state these correctly.",
+      "Page 1 core statement “area, not bar height” is mathematically correct, but the Chinese takeaway contradicts it by instructing comparison of bar heights after multiplying by class width; flagged as P0.",
+      "English pages 2–4 are not fully sentence-equivalent to Chinese: “frequency” vs “relative frequency,” and “largest area” vs “which class has the largest area.” These are terminology/task precision defects, not arithmetic errors.",
+      "No figures are present, so no figure geometry, endpoints, or answer-leakage diagram checks apply. The source is an editorial supplement with grade null and no asserted exam provenance."
+    ]
+  }
+}
