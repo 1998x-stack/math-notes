@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-CRS-012",
+  "fingerprint": "603510a7fbf31f73094d5e748d62e13c38068d919f612ec67ce43cbe9309ad54",
+  "call_id": "5a859086288f4e29af8e9a56540d36d0",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "1c714f86b5e554462feb71062ce5554fec36a5a95663889d356897a7736b5d49",
+  "image_sha256": [],
+  "usage": {
+    "input": 50543,
+    "output": 18371,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17973,
+    "totalTokens": 68914
+  },
+  "outcome": "completed",
+  "output_sha256": "9f089e02f8d2ef04ab4440a78ef66a50ed6a15b304002519ead33674019dc228",
+  "completed_at": "2026-12-13T03:46:53.949331+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The takeaway lists '相关方向' / 'Direction' as a causal criterion. The sign of a correlation (positive/negative) does not support causation; replace it with '关联' / 'association' (as page 6 correctly does) while keeping temporal order and ruling out confounders."
+      }
+    ],
+    "evidence": [
+      "Page 1: The ice-cream/drowning scenario is explicitly illustrative and makes no data or source claim; it correctly frames a confounded association.",
+      "Page 2: For Pearson r with both variances nonzero, −1≤r≤1 is correct; r near 0 correctly leaves open a possible nonlinear relation, and the sign interpretation is correct.",
+      "Page 3: The three alternatives are valid: common cause, reverse causation, and selection bias.",
+      "Page 4: Re-solving the illustrative example gives r>0 for ice cream sales and drowning, while summer heat is a common cause/confounder; therefore r>0 alone does not establish causation. The takeaway's '相关方向/Direction' is the defect noted above.",
+      "Page 5: The practice asks whether positive correlation between daily practice time and maths scores proves causation; it does not. A confounder such as prior attainment can affect both practice time and scores.",
+      "Page 6: The answer's prior attainment → more practice and prior attainment → higher scores gives the required confounder and two paths; the conclusion that correlation alone cannot prove causation is correct. The English compressed arrow preserves the same two-path confounder structure.",
+      "No figure, figure_spec, or figure_scene is used; the only mathematical formula is the Pearson range, which is correct under the stated nonzero-variance condition."
+    ]
+  }
+}
