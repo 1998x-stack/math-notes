@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-106",
+  "fingerprint": "4eb167c6f9b96517ccabac59db592324cedebf760149d014f77c61cf3f04cd41",
+  "call_id": "f46f06e1a9cd48c5afa9fa5bbb08aff2",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "74dec251f4ab61bb5625a7faf9182b6489b82eb174c28f3782c87ffef17dbfa3",
+  "image_sha256": [],
+  "repair_round": 1,
+  "usage": {
+    "input": 53758,
+    "output": 7096,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 4997,
+    "totalTokens": 60854
+  },
+  "outcome": "completed",
+  "output_sha256": "581cc4e17717766ce939c84908e280451feae2162ee668dee1ea7f0c531437c3",
+  "completed_at": "2026-12-13T03:04:17.523654+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "分类计数的互斥完备性",
+      "series": "高中数学 · 计数方法",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "给定两个有交集的集合，能用互斥完备与容斥原理求并集计数。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "不重不漏地计数",
+          "eyebrow": "高中计数",
+          "lead": "用互斥、完备与容斥统计并集。",
+          "purpose": "hook",
+          "cue": "规则",
+          "takeaway": "先查重叠，再计数。"
+        },
+        {
+          "layout": "concept",
+          "title": "先判互斥，再查完备",
+          "eyebrow": "分类计数规则",
+          "lead": "各类两两不交且覆盖全集时，总数等于各类数量之和。",
+          "formula": "<math display=\"block\"><mo>|</mo><msub><mi>A</mi><mn>1</mn></msub><mo>|</mo><mo>+</mo><mo>⋯</mo><mo>+</mo><mo>|</mo><msub><mi>A</mi><mi>n</mi></msub><mo>|</mo><mo>=</mo><mo>|</mo><mi>U</mi><mo>|</mo></math>",
+          "blocks": [
+            {
+              "title": "互斥",
+              "text": "任意两类交集为空。"
+            },
+            {
+              "title": "完备",
+              "text": "所有类合起来覆盖全集。"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "判据",
+          "takeaway": "先验证不重不漏，再相加。"
+        },
+        {
+          "layout": "concept",
+          "title": "有交叠时减去重复",
+          "eyebrow": "容斥原理",
+          "lead": "两集合有交集时，直接相加会把交集算两次。",
+          "blocks": [
+            {
+              "title": "容斥公式",
+              "math": "<math display=\"block\"><mo>|</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo>|</mo><mo>=</mo><mo>|</mo><mi>A</mi><mo>|</mo><mo>+</mo><mo>|</mo><mi>B</mi><mo>|</mo><mo>−</mo><mo>|</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>|</mo></math>"
+            },
+            {
+              "title": "检查元素",
+              "text": "同时属于两类的元素只保留一次。"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "去重",
+          "takeaway": "相加后只减去一次交集。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例：2 或 3 的倍数",
+          "eyebrow": "例题",
+          "lead": "在 1 到 30 中，统计能被 2 或 3 整除的整数个数。",
+          "formula": "<math display=\"block\"><mn>15</mn><mo>+</mo><mn>10</mn><mo>−</mo><mn>5</mn><mo>=</mo><mn>20</mn></math>",
+          "blocks": [
+            {
+              "title": "记集合",
+              "text": "U={1,…,30}，A={2 的倍数}，B={3 的倍数}。"
+            },
+            {
+              "title": "计数",
+              "text": "|A|=15，|B|=10；A∩B={6 的倍数}，共 5 个。"
+            }
+          ],
+          "purpose": "example",
+          "cue": "代入",
+          "takeaway": "15+10−5=20，重复的 5 个只算一次。"
+        },
+        {
+          "layout": "concept",
+          "title": "试做：2 或 5 的倍数",
+          "eyebrow": "独立练习",
+          "lead": "在 1 到 40 中，统计能被 2 或 5 整除的整数个数。",
+          "blocks": [
+            {
+              "title": "先做什么",
+              "text": "分别写出 A、B 与 A∩B 的元素个数。"
+            }
+          ],
+          "purpose": "practice",
+          "cue": "独立试做",
+          "takeaway": "先算三个计数，再代入容斥公式。",
+          "question_id": "q1"
+        },
+        {
+          "layout": "summary",
+          "title": "反馈：2 或 5 的倍数",
+          "eyebrow": "答案与理由",
+          "lead": "在 1 到 40 中，A 有 20 个，B 有 8 个，交集有 4 个。",
+          "formula": "<math display=\"block\"><mn>20</mn><mo>+</mo><mn>8</mn><mo>−</mo><mn>4</mn><mo>=</mo><mn>24</mn></math>",
+          "blocks": [
+            {
+              "title": "交集",
+              "text": "A∩B 是 10 的倍数，共 4 个。"
+            },
+            {
+              "title": "结论",
+              "text": "所以能被 2 或 5 整除的整数有 24 个。"
+            }
+          ],
+          "purpose": "answer",
+          "cue": "对答案",
+          "takeaway": "交集只减一次，答案 24。",
+          "answer_to": "q1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Disjoint and exhaustive counting",
+      "series": "High-school mathematics · Counting methods",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Given two overlapping sets, count the union using disjointness, completeness and inclusion–exclusion.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Count without overlap",
+          "eyebrow": "High school",
+          "lead": "Use disjointness and inclusion–exclusion.",
+          "purpose": "hook",
+          "cue": "Rule",
+          "takeaway": "Check overlap first."
+        },
+        {
+          "layout": "concept",
+          "title": "Disjoint and exhaustive",
+          "eyebrow": "Classification rule",
+          "lead": "If the classes are pairwise disjoint and cover the whole set, their sizes add.",
+          "formula": "<math display=\"block\"><mo>|</mo><msub><mi>A</mi><mn>1</mn></msub><mo>|</mo><mo>+</mo><mo>⋯</mo><mo>+</mo><mo>|</mo><msub><mi>A</mi><mi>n</mi></msub><mo>|</mo><mo>=</mo><mo>|</mo><mi>U</mi><mo>|</mo></math>",
+          "blocks": [
+            {
+              "title": "Disjoint",
+              "text": "Any two classes have empty intersection."
+            },
+            {
+              "title": "Exhaustive",
+              "text": "Together the classes cover the whole set."
+            }
+          ],
+          "purpose": "explain",
+          "cue": "Test",
+          "takeaway": "Check no gaps or overlaps before adding."
+        },
+        {
+          "layout": "concept",
+          "title": "Overlap: subtract once",
+          "eyebrow": "Inclusion–exclusion",
+          "lead": "When two sets overlap, adding their sizes counts the intersection twice.",
+          "blocks": [
+            {
+              "title": "Inclusion–exclusion formula",
+              "math": "<math display=\"block\"><mo>|</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo>|</mo><mo>=</mo><mo>|</mo><mi>A</mi><mo>|</mo><mo>+</mo><mo>|</mo><mi>B</mi><mo>|</mo><mo>−</mo><mo>|</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>|</mo></math>"
+            },
+            {
+              "title": "Check elements",
+              "text": "Keep an element in both classes only once."
+            }
+          ],
+          "purpose": "explain",
+          "cue": "Deduplicate",
+          "takeaway": "Add, then subtract the intersection exactly once."
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: 2 or 3",
+          "eyebrow": "Worked example",
+          "lead": "In 1 to 30, count integers divisible by 2 or 3.",
+          "formula": "<math display=\"block\"><mn>15</mn><mo>+</mo><mn>10</mn><mo>−</mo><mn>5</mn><mo>=</mo><mn>20</mn></math>",
+          "blocks": [
+            {
+              "title": "Define sets",
+              "text": "U = {1, …, 30}, A = multiples of 2, B = multiples of 3."
+            },
+            {
+              "title": "Count",
+              "text": "|A| = 15, |B| = 10; A∩B = multiples of 6, so 5 elements."
+            }
+          ],
+          "purpose": "example",
+          "cue": "Substitute",
+          "takeaway": "15 + 10 − 5 = 20; the 5 repeated elements are counted once."
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: 2 or 5",
+          "eyebrow": "Independent practice",
+          "lead": "In 1 to 40, count integers divisible by 2 or 5.",
+          "blocks": [
+            {
+              "title": "First step",
+              "text": "Write down the sizes of A, B and A∩B."
+            }
+          ],
+          "purpose": "practice",
+          "cue": "Try it",
+          "takeaway": "Find the three counts, then use inclusion–exclusion.",
+          "question_id": "q1"
+        },
+        {
+          "layout": "summary",
+          "title": "Feedback: 2 or 5",
+          "eyebrow": "Answer and reason",
+          "lead": "In 1 to 40, A has 20 elements, B has 8, and the intersection has 4.",
+          "formula": "<math display=\"block\"><mn>20</mn><mo>+</mo><mn>8</mn><mo>−</mo><mn>4</mn><mo>=</mo><mn>24</mn></math>",
+          "blocks": [
+            {
+              "title": "Intersection",
+              "text": "A∩B are the multiples of 10; there are 4."
+            },
+            {
+              "title": "Conclusion",
+              "text": "So integers divisible by 2 or 5 number 24."
+            }
+          ],
+          "purpose": "answer",
+          "cue": "Check",
+          "takeaway": "Subtract the intersection once; the answer is 24.",
+          "answer_to": "q1"
+        }
+      ]
+    }
+  }
+}
