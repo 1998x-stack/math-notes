@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-087",
+  "fingerprint": "2d745e5e96d185c2885cf6f82b23e1d9c51b369c413af76bd2c8edaf3ed63571",
+  "call_id": "4ac0568a6377454c97bdeb4a7b05f306",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "0a0acec5d5b7a3369e93e1506953a1022aef3b9fe4b3ff96d44eef8a2c846814",
+  "image_sha256": [],
+  "usage": {
+    "input": 51755,
+    "output": 15426,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14696,
+    "totalTokens": 67181
+  },
+  "outcome": "completed",
+  "output_sha256": "a32bcf8c6f292002fd74c5bf16e09adeb7a333ee1ac7fe35cd30a6853d4af813",
+  "completed_at": "2026-12-13T02:41:57.273401+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "The English card omits the Chinese assumption of two distinct circles. Without it, “Equality gives tangency” is false for identical circles: r₁=r₂=5 and d=0 satisfies d=|r₁−r₂|, but the circles coincide rather than being tangent. Add “For two distinct circles” and qualify equality cases: d=r₁+r₂ for external tangency; d=|r₁−r₂| for internal tangency, with identical circles excluded."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover lead drops the Chinese clause “when intersecting, subtract to find the common chord.” Restore it so the cover promises the same method: “Compare d with the radius sum and difference; when the circles intersect, subtract the equations to find the common chord.”"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English “other cases need separate checks” loses the specific Chinese cases “相离、内含或同心” (separate, contained, or concentric). Name those cases in English to preserve pedagogical equivalence."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The English summary/takeaway omits the non-concentric qualifier and the common-chord link. Restore: for non-concentric circles, rewrite both equations in general form and subtract to get the radical axis; if the circles intersect, that line is the common-chord line. Otherwise the takeaway can suggest subtraction always yields a radical axis, which fails for distinct concentric circles."
+      }
+    ],
+    "evidence": [
+      "Page 3 example: C₁: x²+y²=25, C₂: (x−6)²+y²=25; centres (0,0),(6,0), radii 5,5, d=6; |5−5|=0<6<10, so two intersections; subtracting gives −12x+36=0, so x=3; substitution gives y=±4, chord length 8.",
+      "Page 5–6 practice: C₁ centre (−1,2), r₁=5; C₂ centre (2,2), r₂=4; d=3 and |5−4|=1<3<9, so two intersections; expanding and subtracting gives 6x−12=0, so x=2; substitution gives y=6 or −2; chord length 8. Answer x=2 is correct.",
+      "Page 2 condition is correct for two distinct circles: |r₁−r₂|<d<r₁+r₂ gives exactly two intersections. Equality d=r₁+r₂ is external tangency; d=|r₁−r₂| is internal tangency when the circles are distinct; identical circles are the counterexample to the English wording.",
+      "Page 7 radical-axis condition: subtracting two circle equations in general form yields a line only for non-concentric circles; distinct concentric circles produce inconsistent constant equations, while identical circles are a degenerate infinite case. The English takeaway should retain the non-concentric restriction.",
+      "No figure was supplied; all stated intersection points (3,±4) and (2,6),(2,−2) lie on both circles in their respective examples. No exam-board provenance is claimed; the deck is an editorial high-school supplement."
+    ]
+  }
+}
