@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P3-C01-06",
+  "fingerprint": "fcaf053ae665ba03ca69620da7bd9b6913e99da9bc2cf66e69de7a214a15d51f",
+  "call_id": "f5133a4dd5434c79a1576f4a6c3e6673",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "ae2288a5e6e4e3eb4c4efb6ab0e476628398401829474f0ccfc74e8d6c0da5c9",
+  "image_sha256": [],
+  "usage": {
+    "input": 52494,
+    "output": 17705,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17072,
+    "totalTokens": 70199
+  },
+  "outcome": "completed",
+  "output_sha256": "5abcf172790ac1157272090bc7765e77608d80ba85afa9de23420f9bc9aee83e",
+  "completed_at": "2026-12-13T01:36:11.278589+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "English deck: the setup line reads 'Set A/(x−1), (Bx+C)/(x²+1); clear.' It omits the '+' and the equality to the original fraction, and 'clear' lacks its object. Replace with 'Set the original fraction equal to A/(x−1)+(Bx+C)/(x²+1), then clear denominators.'"
+      },
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "English deck: the setup line reads 'Set A/(x+2), (Bx+C)/(x²+1); clear.' It omits the '+' and the equality to the original fraction, and 'clear' lacks its object. Replace with 'Set the original fraction equal to A/(x+2)+(Bx+C)/(x²+1), then clear denominators.'"
+      }
+    ],
+    "evidence": [
+      "Page 1-2 checks: Chinese and English both state proper fraction P(x)/((x-a)(x^2+b^2)), b≠0, irreducible quadratic, and A/(x-a)+(Bx+C)/(x^2+b^2); MathML formulas match.",
+      "Page 3: (3x^2+4x+5)/((x-1)(x^2+1)) = A/(x-1)+(Bx+C)/(x^2+1) gives (A+B)x^2+(C-B)x+(A-C); A+B=3, C-B=4, A-C=5 gives A=6, B=-3, C=1; substitution restores 3x^2+4x+5.",
+      "Page 4: A=6, B=-3, C=1 matches page 3 and gives 6/(x-1)+(-3x+1)/(x^2+1); check numerator 6(x^2+1)+(-3x+1)(x-1)=3x^2+4x+5.",
+      "Page 5-6: (2x^2+5x+7)/((x+2)(x^2+1)) = A/(x+2)+(Bx+C)/(x^2+1) gives (A+B)x^2+(2B+C)x+(A+2C); A+B=2, 2B+C=5, A+2C=7 gives A=1, B=1, C=3; check numerator (x^2+1)+(x+3)(x+2)=2x^2+5x+7.",
+      "Page 7: conditions proper fraction, deg P<3, irreducible quadratic; the linear numerator Bx+C is the correct local rule. The only substantive bilingual mismatch found is the missing '+'/equality in the English setup lines on pages 3 and 6."
+    ]
+  }
+}
