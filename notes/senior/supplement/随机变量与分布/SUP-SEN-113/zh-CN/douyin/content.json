@@ -1,0 +1,137 @@
+{
+  "title": "二项与超几何模型辨析",
+  "series": "高中数学 · 随机变量与分布",
+  "theme": "academic",
+  "mode": "student-feed",
+  "goal": "根据抽样描述选择二项或超几何模型，并求期望。",
+  "platform": "douyin",
+  "stage": "high-school",
+  "language": "zh-CN",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "title": "二项还是超几何？",
+      "purpose": "hook",
+      "eyebrow": "高中数学 · 随机变量",
+      "lead": "先判断放回与不放回，再选对期望公式。",
+      "cue": "判断入口",
+      "takeaway": "先看抽样是否独立同分布。"
+    },
+    {
+      "layout": "comparison",
+      "title": "两种模型的边界",
+      "purpose": "explain",
+      "blocks": [
+        {
+          "title": "二项模型",
+          "text": "独立重复 n 次，每次只有成功或失败，成功率 p 相同；X 为成功次数。",
+          "tone": "accent"
+        },
+        {
+          "title": "超几何模型",
+          "text": "有限总体 N 个中有 K 个指定类，不放回抽 n 个；X 为指定类个数。",
+          "tone": "secondary"
+        }
+      ],
+      "cue": "看抽样",
+      "takeaway": "独立同分布用二项；有限总体不放回用超几何。"
+    },
+    {
+      "layout": "concept",
+      "title": "二项期望：独立重复",
+      "purpose": "example",
+      "formula": "<math display=\"block\"><mi>E</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mi>n</mi><mi>p</mi><mo>=</mo><mn>1.2</mn></math>",
+      "blocks": [
+        {
+          "title": "适用条件",
+          "text": "4 次独立重复试验，每次成功概率 0.3；X 为成功次数。"
+        },
+        {
+          "title": "期望计算",
+          "text": "np=4×0.3=1.2；不是 4 加 0.3。",
+          "tone": "accent"
+        }
+      ],
+      "cue": "乘起来",
+      "takeaway": "先确认独立同分布，再用 np 求期望。"
+    },
+    {
+      "layout": "concept",
+      "title": "超几何期望：不放回",
+      "purpose": "example",
+      "formula": "<math display=\"block\"><mi>E</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mi>K</mi></mrow><mi>N</mi></mfrac><mo>=</mo><mn>0.6</mn></math>",
+      "blocks": [
+        {
+          "title": "适用条件",
+          "text": "N=10，K=3，n=2；不放回抽 2 件，X 为次品数。"
+        },
+        {
+          "title": "期望计算",
+          "text": "nK/N=2×3/10=0.6。",
+          "tone": "accent"
+        }
+      ],
+      "cue": "先判断",
+      "takeaway": "不放回时，后续抽取受已抽结果影响。"
+    },
+    {
+      "layout": "concept",
+      "title": "独立练习：选模型求期望",
+      "purpose": "practice",
+      "question_id": "hypergeom-practice-1",
+      "blocks": [
+        {
+          "title": "题面",
+          "text": "盒中有 8 个球，3 个红球。不放回抽 2 个，X 为红球数。求期望。"
+        },
+        {
+          "title": "先判断",
+          "text": "总体是否有限？抽样后是否放回？",
+          "tone": "secondary"
+        }
+      ],
+      "cue": "独立试做",
+      "takeaway": "先写模型，再代期望公式。"
+    },
+    {
+      "layout": "summary",
+      "title": "练习反馈：不放回",
+      "purpose": "answer",
+      "answer_to": "hypergeom-practice-1",
+      "formula": "<math display=\"block\"><mi>E</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mi>K</mi></mrow><mi>N</mi></mfrac><mo>=</mo><mn>0.75</mn></math>",
+      "blocks": [
+        {
+          "title": "模型依据",
+          "text": "N=8，K=3，n=2，故用超几何模型。"
+        },
+        {
+          "title": "计算与纠错",
+          "text": "E(X)=2×3/8=0.75；应拒绝二项分布模型，因为各次抽取不独立。",
+          "tone": "accent"
+        }
+      ],
+      "cue": "对照答案",
+      "takeaway": "不放回时用超几何期望公式。"
+    },
+    {
+      "layout": "summary",
+      "title": "一张表选模型",
+      "purpose": "recap",
+      "blocks": [
+        {
+          "title": "二项模型",
+          "text": "独立重复；参数 n、p；期望为 n 与 p 的乘积。",
+          "tone": "accent"
+        },
+        {
+          "title": "超几何模型",
+          "text": "有限总体不放回；参数 N、K、n；期望为 n、K 的乘积除以 N。",
+          "tone": "secondary"
+        }
+      ],
+      "cue": "最后检查",
+      "takeaway": "先看放回，再看独立性。"
+    }
+  ]
+}
