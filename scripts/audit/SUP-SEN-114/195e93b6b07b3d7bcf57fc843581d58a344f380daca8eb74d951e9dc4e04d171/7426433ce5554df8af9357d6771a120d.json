@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-114",
+  "fingerprint": "195e93b6b07b3d7bcf57fc843581d58a344f380daca8eb74d951e9dc4e04d171",
+  "call_id": "7426433ce5554df8af9357d6771a120d",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "15bf9685763fa1c7a14911868ef0ea6d1f6bc6019cf8e746beb633b883c642fd",
+  "image_sha256": [],
+  "repair_round": 3,
+  "usage": {
+    "input": 54763,
+    "output": 5714,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 2943,
+    "totalTokens": 60477
+  },
+  "outcome": "completed",
+  "output_sha256": "2f777fbf61f143e03c66aed4285094780ed705ee7b21080f8f51e2ce91f20f13",
+  "completed_at": "2026-12-13T03:17:16.704676+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "百分位数与分位数定义",
+      "series": "高中数学 · 统计描述与推断方法",
+      "theme": "morandi",
+      "mode": "student-feed",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "goal": "能按最近秩法计算给定 p 的分位数，并说明所用规则。",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "分位数怎么取？",
+          "eyebrow": "高中统计 · 学生速览",
+          "lead": "用最近秩法算 Q_p，避开不同软件规则的混淆。",
+          "cue": "先看规则",
+          "takeaway": "分位数取排序后的第 ceil(np) 个值。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "分位数看位置",
+          "lead": "先把数据升序排列；p 是目标比例。",
+          "formula": "<math display=\"block\"><msub><mi>x</mi><mn>1</mn></msub><mo>≤</mo><msub><mi>x</mi><mn>2</mn></msub><mo>≤</mo><mo>…</mo><mo>≤</mo><msub><mi>x</mi><mi>n</mi></msub><mo>,</mo><mn>0</mn><mo>&lt;</mo><mi>p</mi><mo>≤</mo><mn>1</mn></math>",
+          "blocks": [
+            {
+              "title": "p 的含义",
+              "text": "p 越大，位置越靠后。",
+              "tone": "neutral"
+            },
+            {
+              "title": "规则提醒",
+              "text": "不同规则可能给出不同分位数；本课只用最近秩法。",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "先排序",
+          "takeaway": "没有升序，秩号就没有确定含义。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "最近秩法",
+          "lead": "本课统一采用最近秩法；数据必须升序。",
+          "formula": "<math display=\"block\"><msub><mi>Q</mi><mi>p</mi></msub><mo>=</mo><msub><mi>x</mi><mrow><mi>ceil</mi><mo>(</mo><mi>n</mi><mi>p</mi><mo>)</mo></mrow></msub></math>",
+          "blocks": [
+            {
+              "title": "适用范围",
+              "text": "0<p≤1；n 为数据个数；数据须升序。",
+              "tone": "neutral"
+            },
+            {
+              "title": "整数情形",
+              "text": "np 为整数时，仍取第 np 个值，不求平均。",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "记规则",
+          "takeaway": "先算 np，再取第 ceil(np) 个观测值。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "例题：n=8",
+          "lead": "数据：2,4,4,6,7,9,10,12（升序）。求 Q_0.25 与 Q_0.6。",
+          "formula": "<math display=\"block\"><msub><mi>Q</mi><mn>0.25</mn></msub><mo>=</mo><msub><mi>x</mi><mrow><mi>ceil</mi><mo>(</mo><mn>8</mn><mo>×</mo><mn>0.25</mn><mo>)</mo></mrow></msub><mo>=</mo><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mn>4</mn></math>",
+          "blocks": [
+            {
+              "title": "Q_0.25",
+              "text": "8×0.25=2，取第2个值4。",
+              "tone": "neutral"
+            },
+            {
+              "title": "Q_0.6",
+              "text": "8×0.6=4.8，ceil(4.8)=5，取第5个值7。",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "跟算一遍",
+          "takeaway": "秩号向上取整，答案仍是原始数据点。"
+        },
+        {
+          "layout": "comparison",
+          "purpose": "explain",
+          "title": "别混用规则",
+          "lead": "同一组数据在不同规则下可能得到不同分位数。",
+          "blocks": [
+            {
+              "title": "错误：取中点",
+              "text": "取第2、3个值的平均，属于另一种规则。",
+              "role": "wrong",
+              "tone": "neutral"
+            },
+            {
+              "title": "正确：最近秩",
+              "text": "ceil(8×0.25)=2，取第2个值4。",
+              "role": "correct",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "看规则",
+          "takeaway": "先看题目指定规则；规则不同，答案可能不同。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "独立练习",
+          "lead": "数据：1,3,5,7,9,11（升序）。按最近秩法求 Q_0.4。",
+          "formula": "<math display=\"block\"><msub><mi>Q</mi><mi>p</mi></msub><mo>=</mo><msub><mi>x</mi><mrow><mi>ceil</mi><mo>(</mo><mi>n</mi><mi>p</mi><mo>)</mo></mrow></msub></math>",
+          "blocks": [
+            {
+              "title": "要求",
+              "text": "先写 np，再写秩号 ceil(np)，最后写出观测值。",
+              "tone": "neutral"
+            }
+          ],
+          "question_id": "q1",
+          "cue": "独立试做",
+          "takeaway": "先排序，再算 np；答案在下一页。"
+        },
+        {
+          "layout": "summary",
+          "purpose": "answer",
+          "answer_to": "q1",
+          "title": "答案与核对",
+          "lead": "Q_0.4 的计算如下。",
+          "formula": "<math display=\"block\"><msub><mi>Q</mi><mn>0.4</mn></msub><mo>=</mo><msub><mi>x</mi><mrow><mi>ceil</mi><mo>(</mo><mn>6</mn><mo>×</mo><mn>0.4</mn><mo>)</mo></mrow></msub><mo>=</mo><msub><mi>x</mi><mn>3</mn></msub><mo>=</mo><mn>5</mn></math>",
+          "blocks": [
+            {
+              "title": "步骤",
+              "text": "np=6×0.4=2.4，ceil(2.4)=3。",
+              "tone": "neutral"
+            },
+            {
+              "title": "取值",
+              "text": "第3个升序值为5，所以 Q_0.4=5。",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "核对",
+          "takeaway": "最近秩法先向上取整，再取对应观测值。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Percentiles and quantiles",
+      "series": "High-school mathematics · Statistical description and inference",
+      "theme": "morandi",
+      "mode": "student-feed",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "goal": "Compute the p-quantile by the nearest-rank rule and state the rule used.",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "How percentiles work",
+          "eyebrow": "High-school stats · student guide",
+          "lead": "Use nearest-rank to compute Q_p without mixing software conventions.",
+          "cue": "Rule first",
+          "takeaway": "Take the ceil(np)-th ordered value."
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "Quantiles mark position",
+          "lead": "Sort the data ascending; p is the target proportion.",
+          "formula": "<math display=\"block\"><msub><mi>x</mi><mn>1</mn></msub><mo>≤</mo><msub><mi>x</mi><mn>2</mn></msub><mo>≤</mo><mo>…</mo><mo>≤</mo><msub><mi>x</mi><mi>n</mi></msub><mo>,</mo><mn>0</mn><mo>&lt;</mo><mi>p</mi><mo>≤</mo><mn>1</mn></math>",
+          "blocks": [
+            {
+              "title": "Meaning of p",
+              "text": "Larger p means a later position.",
+              "tone": "neutral"
+            },
+            {
+              "title": "Rule reminder",
+              "text": "Different rules may give different quantiles; this lesson uses only nearest-rank.",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "Sort first",
+          "takeaway": "Without ascending order, the rank has no fixed meaning."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "Nearest-rank rule",
+          "lead": "Nearest-rank throughout; data must be ascending.",
+          "formula": "<math display=\"block\"><msub><mi>Q</mi><mi>p</mi></msub><mo>=</mo><msub><mi>x</mi><mrow><mi>ceil</mi><mo>(</mo><mi>n</mi><mi>p</mi><mo>)</mo></mrow></msub></math>",
+          "blocks": [
+            {
+              "title": "Scope",
+              "text": "0<p≤1; n is the sample size; data ascending.",
+              "tone": "neutral"
+            },
+            {
+              "title": "Integer case",
+              "text": "If np is an integer, take the np-th value; no averaging.",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "Remember the rule",
+          "takeaway": "Compute np, then take the ceil(np)-th observation."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "Worked example: n=8",
+          "lead": "Data: 2,4,4,6,7,9,10,12 (ascending). Find Q_0.25 and Q_0.6.",
+          "formula": "<math display=\"block\"><msub><mi>Q</mi><mn>0.25</mn></msub><mo>=</mo><msub><mi>x</mi><mrow><mi>ceil</mi><mo>(</mo><mn>8</mn><mo>×</mo><mn>0.25</mn><mo>)</mo></mrow></msub><mo>=</mo><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mn>4</mn></math>",
+          "blocks": [
+            {
+              "title": "Q_0.25",
+              "text": "8×0.25=2, take the 2nd value 4.",
+              "tone": "neutral"
+            },
+            {
+              "title": "Q_0.6",
+              "text": "8×0.6=4.8, ceil(4.8)=5, take the 5th value 7.",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "Follow once",
+          "takeaway": "Round the rank up; the answer is still an observed data point."
+        },
+        {
+          "layout": "comparison",
+          "purpose": "explain",
+          "title": "Don't mix rules",
+          "lead": "The same data may give different quantiles under different rules.",
+          "blocks": [
+            {
+              "title": "Wrong: midpoint",
+              "text": "Averaging the 2nd and 3rd values is another rule.",
+              "role": "wrong",
+              "tone": "neutral"
+            },
+            {
+              "title": "Correct: nearest-rank",
+              "text": "ceil(8×0.25)=2, take the 2nd value 4.",
+              "role": "correct",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "Check rule",
+          "takeaway": "Check the given rule first; different rules can give different answers."
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "Independent practice",
+          "lead": "Data: 1,3,5,7,9,11 (ascending). Use nearest-rank to find Q_0.4.",
+          "formula": "<math display=\"block\"><msub><mi>Q</mi><mi>p</mi></msub><mo>=</mo><msub><mi>x</mi><mrow><mi>ceil</mi><mo>(</mo><mi>n</mi><mi>p</mi><mo>)</mo></mrow></msub></math>",
+          "blocks": [
+            {
+              "title": "Task",
+              "text": "Write np, then the rank ceil(np), then the observation.",
+              "tone": "neutral"
+            }
+          ],
+          "question_id": "q1",
+          "cue": "Try it",
+          "takeaway": "Sort, compute np; the answer is on the next card."
+        },
+        {
+          "layout": "summary",
+          "purpose": "answer",
+          "answer_to": "q1",
+          "title": "Answer and check",
+          "lead": "The calculation for Q_0.4 is below.",
+          "formula": "<math display=\"block\"><msub><mi>Q</mi><mn>0.4</mn></msub><mo>=</mo><msub><mi>x</mi><mrow><mi>ceil</mi><mo>(</mo><mn>6</mn><mo>×</mo><mn>0.4</mn><mo>)</mo></mrow></msub><mo>=</mo><msub><mi>x</mi><mn>3</mn></msub><mo>=</mo><mn>5</mn></math>",
+          "blocks": [
+            {
+              "title": "Steps",
+              "text": "np=6×0.4=2.4, ceil(2.4)=3.",
+              "tone": "neutral"
+            },
+            {
+              "title": "Value",
+              "text": "The 3rd ordered value is 5, so Q_0.4=5.",
+              "tone": "neutral"
+            }
+          ],
+          "cue": "Check",
+          "takeaway": "Nearest-rank rounds the rank up, then takes the corresponding observation."
+        }
+      ]
+    }
+  }
+}
