@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-M1-C03-03",
+  "fingerprint": "a841ba8e182298e411bb6c5969cf10beefe5714b7239fc8f125e7ac40d6345d1",
+  "call_id": "1304817dcc2e48a0ba022c4073c3346a",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "ccb0f3a7674cc9d46a54cffd29f718d028ea0c18e8766aee58583b76211303ab",
+  "image_sha256": [],
+  "usage": {
+    "input": 50894,
+    "output": 20216,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19670,
+    "totalTokens": 71110
+  },
+  "outcome": "completed",
+  "output_sha256": "06ff4eddd86934d69c2b3a222723372488fcde7389e02671947fa59e8bf7f81f",
+  "completed_at": "2026-12-13T01:19:44.700984+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English concept card's condition says 'Impulse negligible; masses positive.' The Chinese equivalent specifies '碰撞期间外冲量可忽略' (external impulse negligible during the collision). The English condition omits the crucial 'external' qualifier and the collision time window, so it can be misread as saying the collision impulse itself is negligible, which would contradict coalescence. Change to 'External impulse during the collision is negligible; both masses are positive.'"
+      }
+    ],
+    "evidence": [
+      "zh-CN p3: 2×3 + 1×(−1) = 5 kg m/s; 5 = (2+1)v ⇒ v = 5/3 ≈ 1.67 m/s, positive/rightward; en p3 has the same calculation and result.",
+      "zh-CN p4–p5: 3×4 + 1×(−4) = 8 kg m/s; 8 = (3+1)v ⇒ v = 2 m/s, positive/rightward; en p4–p5 has the same practice and answer, with answer page correctly linked by question_id/answer_to.",
+      "Independent kinetic-energy check: p3 initial KE = 0.5·2·3² + 0.5·1·(−1)² = 9.5 J; final KE = 0.5·3·(5/3)² = 25/6 J. p4 initial KE = 0.5·3·4² + 0.5·1·(−4)² = 32 J; final KE = 0.5·4·2² = 8 J. Both confirm the deck's statement that kinetic energy is not conserved.",
+      "Formula conditions checked: m1, m2 > 0 (2,1 and 3,1), total masses 3 and 4 are nonzero, and signed velocities use one positive direction; the numerical answers are correct in both languages.",
+      "Translation comparison found the English p2 condition is not sentence-equivalent to the Chinese p2 condition: the Chinese explicitly requires negligible external impulse during the collision; the English block only says 'Impulse negligible'.",
+      "Source scope: the topic is an editorial 9709 syllabus extension and the deck labels A-Level M1; the deck does not claim a past-paper or official exam source. No figure exists to validate."
+    ]
+  }
+}
