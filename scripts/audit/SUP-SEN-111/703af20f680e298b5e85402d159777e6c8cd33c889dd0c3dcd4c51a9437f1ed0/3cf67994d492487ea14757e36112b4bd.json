@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-111",
+  "fingerprint": "703af20f680e298b5e85402d159777e6c8cd33c889dd0c3dcd4c51a9437f1ed0",
+  "call_id": "3cf67994d492487ea14757e36112b4bd",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "4600561c2c0bbe411d8eb1f1046809b67bccf31cc4d936d6ae05950d0169ea4d",
+  "image_sha256": [],
+  "repair_round": 5,
+  "usage": {
+    "input": 54771,
+    "output": 4967,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 2997,
+    "totalTokens": 59738
+  },
+  "outcome": "completed",
+  "output_sha256": "8f51ad9d9bf443e7c55c4cf7e5e15cbe14a2cd6f6ba5520534fcc758afab7360",
+  "completed_at": "2026-12-13T03:16:42.687652+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "概率树与条件路径",
+      "series": "高中补充 · 概率",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "能用概率树列出路径，沿路径相乘，并把互斥路径的概率相加。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "概率树：先分路径",
+          "eyebrow": "高中 · 条件概率",
+          "lead": "先分路径，再处理条件概率。",
+          "blocks": [
+            {
+              "title": "读法",
+              "text": "同一路径相乘，不同路径相加。"
+            }
+          ],
+          "purpose": "hook",
+          "cue": "读图顺序",
+          "takeaway": "路径相乘，分支相加。"
+        },
+        {
+          "layout": "concept",
+          "title": "乘法公式与零分支",
+          "lead": "当 P(A)>0 时，沿同一路径先乘条件概率。",
+          "formula": "<math display=\"block\"><mrow><mi>P</mi><mo>(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>A</mi><mo>)</mo><mi>P</mi><mo>(</mo><mi>B</mi><mo>∣</mo><mi>A</mi><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "条件概率",
+              "text": "先发生 A，再在 A 内看 B。"
+            },
+            {
+              "title": "零概率分支",
+              "text": "若 P(A)=0，则 P(B|A) 无定义；该路径不再提供后续条件概率。"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "先乘后加",
+          "takeaway": "同一路径相乘，互斥分支相加。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例：第二次蓝球",
+          "lead": "3 红 2 蓝，不放回抽两次；求第二次蓝球的概率。",
+          "formula": "<math display=\"block\"><mrow><mi>P</mi><mo>(</mo><msub><mi>B</mi><mn>2</mn></msub><mo>)</mo><mo>=</mo><mfrac><mn>2</mn><mn>5</mn></mfrac></mrow></math>",
+          "blocks": [
+            {
+              "title": "红→蓝",
+              "text": "红后蓝：3/5 × 2/4 = 3/10"
+            },
+            {
+              "title": "蓝→蓝，再相加",
+              "text": "蓝后蓝：2/5 × 1/4 = 1/10；合并：3/10 + 1/10 = 2/5"
+            }
+          ],
+          "purpose": "example",
+          "cue": "路径相加",
+          "takeaway": "3/10 + 1/10 = 2/5。"
+        },
+        {
+          "layout": "concept",
+          "title": "练习：第二次黑球",
+          "lead": "先判断每条路径，再合并。",
+          "blocks": [
+            {
+              "title": "题面",
+              "text": "袋中 4 白 1 黑，不放回抽两次。求第二次抽到黑球的概率。"
+            }
+          ],
+          "purpose": "practice",
+          "cue": "独立试做",
+          "takeaway": "先列两条路径，再分别相乘。",
+          "question_id": "q-second-black"
+        },
+        {
+          "layout": "derivation",
+          "title": "答案：第二次黑球",
+          "lead": "记黑球为 K，第二次抽到黑球记为 K_2，再合并两条路径。",
+          "formula": "<math display=\"block\"><mrow><mi>P</mi><mo>(</mo><msub><mi>K</mi><mn>2</mn></msub><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>5</mn></mfrac></mrow></math>",
+          "blocks": [
+            {
+              "title": "白→K",
+              "text": "先白后黑：4/5 × 1/4 = 1/5"
+            },
+            {
+              "title": "K→K，再相加",
+              "text": "先黑后黑：1/5 × 0 = 0；1/5 + 0 = 1/5"
+            }
+          ],
+          "purpose": "answer",
+          "cue": "核对路径",
+          "takeaway": "1/5 + 0 = 1/5。",
+          "answer_to": "q-second-black"
+        },
+        {
+          "layout": "summary",
+          "title": "带走：先乘后加",
+          "blocks": [
+            {
+              "title": "路径",
+              "text": "同一路径相乘。"
+            },
+            {
+              "title": "分支",
+              "text": "互斥路径相加。"
+            },
+            {
+              "title": "条件",
+              "text": "P(A)>0 才可写 P(B|A)。"
+            }
+          ],
+          "purpose": "recap",
+          "cue": "复习",
+          "takeaway": "零概率处不写条件概率；互斥路径才相加。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Probability trees and conditional paths",
+      "series": "High-school supplement · Probability",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Use a probability tree to list paths, multiply along each path, and add the probabilities of mutually exclusive paths.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Probability trees",
+          "eyebrow": "High school · Conditional probability",
+          "lead": "Split into paths, then handle conditional probability.",
+          "blocks": [
+            {
+              "title": "How to read",
+              "text": "Multiply along a path; add across paths."
+            }
+          ],
+          "purpose": "hook",
+          "cue": "Reading order",
+          "takeaway": "Multiply paths; add branches."
+        },
+        {
+          "layout": "concept",
+          "title": "Multiplication rule",
+          "lead": "When P(A)>0, multiply along the same path.",
+          "formula": "<math display=\"block\"><mrow><mi>P</mi><mo>(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>A</mi><mo>)</mo><mi>P</mi><mo>(</mo><mi>B</mi><mo>∣</mo><mi>A</mi><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "Conditional probability",
+              "text": "First A occurs, then look at B inside A."
+            },
+            {
+              "title": "Zero-probability branch",
+              "text": "If P(A)=0, then P(B|A) is undefined; that path gives no later conditional probability."
+            }
+          ],
+          "purpose": "explain",
+          "cue": "Multiply then add",
+          "takeaway": "Multiply within a path; add across branches."
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: second blue",
+          "lead": "3 red, 2 blue; draw twice without replacement. Find P(second is blue).",
+          "formula": "<math display=\"block\"><mrow><mi>P</mi><mo>(</mo><msub><mi>B</mi><mn>2</mn></msub><mo>)</mo><mo>=</mo><mfrac><mn>2</mn><mn>5</mn></mfrac></mrow></math>",
+          "blocks": [
+            {
+              "title": "R→B",
+              "text": "R→B: 3/5 × 2/4 = 3/10"
+            },
+            {
+              "title": "B→B; add",
+              "text": "B→B: 2/5 × 1/4 = 1/10; total: 3/10 + 1/10 = 2/5"
+            }
+          ],
+          "purpose": "example",
+          "cue": "Add paths",
+          "takeaway": "3/10 + 1/10 = 2/5."
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: second black",
+          "lead": "Decide each path before combining.",
+          "blocks": [
+            {
+              "title": "Problem",
+              "text": "A bag has 4 white and 1 black ball. Draw twice without replacement. Find the probability that the second ball is black."
+            }
+          ],
+          "purpose": "practice",
+          "cue": "Try it",
+          "takeaway": "List both paths, then multiply each.",
+          "question_id": "q-second-black"
+        },
+        {
+          "layout": "derivation",
+          "title": "Answer: second black",
+          "lead": "Let K denote black; write K_2 for black on the second draw, then add the two paths.",
+          "formula": "<math display=\"block\"><mrow><mi>P</mi><mo>(</mo><msub><mi>K</mi><mn>2</mn></msub><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>5</mn></mfrac></mrow></math>",
+          "blocks": [
+            {
+              "title": "W→K",
+              "text": "White then black: 4/5 × 1/4 = 1/5"
+            },
+            {
+              "title": "K→K and sum",
+              "text": "Black then black: 1/5 × 0 = 0; 1/5 + 0 = 1/5"
+            }
+          ],
+          "purpose": "answer",
+          "cue": "Check paths",
+          "takeaway": "1/5 + 0 = 1/5.",
+          "answer_to": "q-second-black"
+        },
+        {
+          "layout": "summary",
+          "title": "Takeaway: multiply then add",
+          "blocks": [
+            {
+              "title": "Path",
+              "text": "Multiply within one path."
+            },
+            {
+              "title": "Branches",
+              "text": "Add mutually exclusive paths."
+            },
+            {
+              "title": "Condition",
+              "text": "Only when P(A)>0 may you write P(B|A)."
+            }
+          ],
+          "purpose": "recap",
+          "cue": "Review",
+          "takeaway": "Do not write a conditional probability from a zero-probability start; add only mutually exclusive paths."
+        }
+      ]
+    }
+  }
+}
