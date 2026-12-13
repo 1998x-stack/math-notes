@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-120",
+  "fingerprint": "3cd5f2692726bf14e694a7fbc81631523e8598332cd5eb64775fd69a785db36f",
+  "call_id": "04786bd7259f48748d913f02eacd36d0",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "187476f2c41e275ab22ed5b906457c17a07e9d2c823491f2ba93fe83e7ae6c86",
+  "image_sha256": [],
+  "repair_round": 0,
+  "usage": {
+    "input": 49490,
+    "output": 19105,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16207,
+    "totalTokens": 68595
+  },
+  "outcome": "completed",
+  "output_sha256": "35072e51a34b545412f34fab0db4031e78a202cbd2be0ead7f97e0f743bc3583",
+  "completed_at": "2026-12-13T03:30:01.136909+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "周期现象的正弦模型",
+      "series": "高中数学 · 建模专题",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "给定极值与周期，能写出正弦模型并用观测点估计相位。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "高中建模 · 观测数据",
+          "title": "正弦模型｜从数据定相位",
+          "lead": "从振幅、中线、周期出发，再用观测点估计相位。",
+          "blocks": [
+            {
+              "title": "建模路径",
+              "text": "定 B、A、T → 选观测点 → 解 φ → 回代核对。"
+            }
+          ],
+          "cue": "先看路径",
+          "takeaway": "参数定形状，观测点定相位。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "eyebrow": "模型结构",
+          "title": "正弦模型的参数",
+          "lead": "A>0 是振幅，B 是中线，T>0 是周期，φ 是相位。",
+          "formula": "<math display=\"block\"><mi>y</mi><mo>=</mo><mi>B</mi><mo>+</mo><mi>A</mi><mi>sin</mi><mrow><mo>(</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>t</mi></mrow><mi>T</mi></mfrac><mo>+</mo><mi>φ</mi><mo>)</mo></mrow><mo>,</mo><mi>T</mi><mo>&gt;</mo><mn>0</mn></math>",
+          "blocks": [
+            {
+              "title": "读参数",
+              "text": "A=(最大值−最小值)/2，B=(最大值+最小值)/2。"
+            },
+            {
+              "title": "定相位",
+              "text": "先由周期得到 2π/T，再代入观测点解 φ；解可相差 2π。"
+            }
+          ],
+          "cue": "记条件",
+          "takeaway": "A>0、T>0；相位不唯一，按周期等价理解。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "eyebrow": "工作示例",
+          "title": "例题：温度模型",
+          "lead": "某日温度最小值 10 °C 在 t=6 h，最大值 18 °C 在 t=18 h；相邻极值相隔 12 h。",
+          "formula": "<math display=\"block\"><mi>y</mi><mo>=</mo><mn>14</mn><mo>+</mo><mn>4</mn><mi>sin</mi><mrow><mo>(</mo><mfrac><mrow><mi>π</mi><mi>t</mi></mrow><mn>12</mn></mfrac><mo>+</mo><mi>π</mi><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "读参数",
+              "text": "A=(18−10)/2=4，B=(18+10)/2=14，T=2·12=24。"
+            },
+            {
+              "title": "定相位",
+              "math": "<math display=\"block\"><mfrac><mi>π</mi><mn>2</mn></mfrac><mo>+</mo><mi>φ</mi><mo>=</mo><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mn>2</mn></mfrac><mo>+</mo><mn>2</mn><mi>k</mi><mi>π</mi><mo>⇒</mo><mi>φ</mi><mo>=</mo><mi>π</mi><mo>+</mo><mn>2</mn><mi>k</mi><mi>π</mi></math>"
+            },
+            {
+              "title": "核对",
+              "text": "t=6 得 y=10；t=18 得 y=18，与极值一致。"
+            }
+          ],
+          "cue": "看相位",
+          "takeaway": "极值点的相位差决定 φ；π 与 −π 等价。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "eyebrow": "独立试做",
+          "title": "练习：估计相位",
+          "lead": "先读极值与周期，再定相位。",
+          "blocks": [
+            {
+              "title": "已知",
+              "text": "最小值 6 在 t=3；最大值 14 在 t=15；周期 T=24。"
+            },
+            {
+              "title": "任务",
+              "text": "求 A、B、T，写出可用的 φ，再写出 y=B+A sin(2πt/T+φ)。"
+            }
+          ],
+          "cue": "先试后看",
+          "takeaway": "先用极值求 A、B，再用极值点定 φ。",
+          "question_id": "sin-phase-practice-1"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "answer",
+          "eyebrow": "答案与依据",
+          "title": "反馈：相位与模型",
+          "lead": "由最小值和最大值先读参数，再代入 t=3。",
+          "formula": "<math display=\"block\"><mi>y</mi><mo>=</mo><mn>10</mn><mo>+</mo><mn>4</mn><mi>sin</mi><mrow><mo>(</mo><mfrac><mrow><mi>π</mi><mi>t</mi></mrow><mn>12</mn></mfrac><mo>+</mo><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mn>4</mn></mfrac><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "读参数",
+              "text": "A=(14−6)/2=4，B=(14+6)/2=10，T=24。"
+            },
+            {
+              "title": "定相位",
+              "math": "<math display=\"block\"><mfrac><mi>π</mi><mn>4</mn></mfrac><mo>+</mo><mi>φ</mi><mo>=</mo><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mn>2</mn></mfrac><mo>+</mo><mn>2</mn><mi>k</mi><mi>π</mi><mo>⇒</mo><mi>φ</mi><mo>=</mo><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mn>4</mn></mfrac><mo>+</mo><mn>2</mn><mi>k</mi><mi>π</mi></math>"
+            },
+            {
+              "title": "核对",
+              "text": "t=15：π·15/12+5π/4=5π/2，sin=1，y=14。"
+            }
+          ],
+          "cue": "核对极值",
+          "takeaway": "φ=5π/4 或 −3π/4 相差 2π，模型相同。",
+          "answer_to": "sin-phase-practice-1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Sinusoidal modelling",
+      "series": "High-school mathematics · Modelling",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Given extrema and a period, write a sinusoidal model and estimate the phase from an observation.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "High-school modelling · observed data",
+          "title": "Sinusoidal modelling",
+          "lead": "Start from amplitude, midline and period, then use an observation to estimate phase.",
+          "blocks": [
+            {
+              "title": "Modelling path",
+              "text": "Fix B, A, T → choose an observation → solve φ → check by substitution."
+            }
+          ],
+          "cue": "See the path",
+          "takeaway": "Parameters set the shape; an observation sets the phase."
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "eyebrow": "Model structure",
+          "title": "Parameters of the model",
+          "lead": "A>0 is the amplitude, B the midline, T>0 the period, and φ the phase.",
+          "formula": "<math display=\"block\"><mi>y</mi><mo>=</mo><mi>B</mi><mo>+</mo><mi>A</mi><mi>sin</mi><mrow><mo>(</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>t</mi></mrow><mi>T</mi></mfrac><mo>+</mo><mi>φ</mi><mo>)</mo></mrow><mo>,</mo><mi>T</mi><mo>&gt;</mo><mn>0</mn></math>",
+          "blocks": [
+            {
+              "title": "Read parameters",
+              "text": "A=(maximum−minimum)/2, B=(maximum+minimum)/2."
+            },
+            {
+              "title": "Find phase",
+              "text": "Use the period to get 2π/T, then substitute an observation to solve φ; solutions may differ by 2π."
+            }
+          ],
+          "cue": "Remember",
+          "takeaway": "A>0, T>0; phase is not unique—identify solutions modulo the period."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "eyebrow": "Worked example",
+          "title": "Example: temperature model",
+          "lead": "A daily temperature has minimum 10 °C at t=6 h and maximum 18 °C at t=18 h; adjacent extrema are 12 h apart.",
+          "formula": "<math display=\"block\"><mi>y</mi><mo>=</mo><mn>14</mn><mo>+</mo><mn>4</mn><mi>sin</mi><mrow><mo>(</mo><mfrac><mrow><mi>π</mi><mi>t</mi></mrow><mn>12</mn></mfrac><mo>+</mo><mi>π</mi><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "Read parameters",
+              "text": "A=(18−10)/2=4, B=(18+10)/2=14, T=2·12=24."
+            },
+            {
+              "title": "Find phase",
+              "math": "<math display=\"block\"><mfrac><mi>π</mi><mn>2</mn></mfrac><mo>+</mo><mi>φ</mi><mo>=</mo><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mn>2</mn></mfrac><mo>+</mo><mn>2</mn><mi>k</mi><mi>π</mi><mo>⇒</mo><mi>φ</mi><mo>=</mo><mi>π</mi><mo>+</mo><mn>2</mn><mi>k</mi><mi>π</mi></math>"
+            },
+            {
+              "title": "Check",
+              "text": "t=6 gives y=10; t=18 gives y=18, matching the extrema."
+            }
+          ],
+          "cue": "Phase check",
+          "takeaway": "The phase offset at an extremum determines φ; π and −π are equivalent."
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "eyebrow": "Independent attempt",
+          "title": "Practice: estimate phase",
+          "lead": "Read the extrema and period first, then determine the phase.",
+          "blocks": [
+            {
+              "title": "Given",
+              "text": "Minimum 6 at t=3; maximum 14 at t=15; period T=24."
+            },
+            {
+              "title": "Task",
+              "text": "Find A, B, T, give a usable φ, then write y=B+A sin(2πt/T+φ)."
+            }
+          ],
+          "cue": "Try first",
+          "takeaway": "Use the extrema for A and B, then an extremum point for φ.",
+          "question_id": "sin-phase-practice-1"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "answer",
+          "eyebrow": "Answer and reason",
+          "title": "Feedback: phase and model",
+          "lead": "Read the parameters from the minimum and maximum, then substitute t=3.",
+          "formula": "<math display=\"block\"><mi>y</mi><mo>=</mo><mn>10</mn><mo>+</mo><mn>4</mn><mi>sin</mi><mrow><mo>(</mo><mfrac><mrow><mi>π</mi><mi>t</mi></mrow><mn>12</mn></mfrac><mo>+</mo><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mn>4</mn></mfrac><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "Read parameters",
+              "text": "A=(14−6)/2=4, B=(14+6)/2=10, T=24."
+            },
+            {
+              "title": "Find phase",
+              "math": "<math display=\"block\"><mfrac><mi>π</mi><mn>4</mn></mfrac><mo>+</mo><mi>φ</mi><mo>=</mo><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mn>2</mn></mfrac><mo>+</mo><mn>2</mn><mi>k</mi><mi>π</mi><mo>⇒</mo><mi>φ</mi><mo>=</mo><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mn>4</mn></mfrac><mo>+</mo><mn>2</mn><mi>k</mi><mi>π</mi></math>"
+            },
+            {
+              "title": "Check",
+              "text": "t=15: π·15/12+5π/4=5π/2, sin=1, y=14."
+            }
+          ],
+          "cue": "Check extrema",
+          "takeaway": "φ=5π/4 or −3π/4 differ by 2π; same model.",
+          "answer_to": "sin-phase-practice-1"
+        }
+      ]
+    }
+  }
+}
