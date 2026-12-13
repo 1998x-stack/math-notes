@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S2-C04-06",
+  "fingerprint": "30022f16f2e5087e9c2af505b069df09397889bff99df02dbba5ffbf6884a6c1",
+  "call_id": "48b6abef5f044be49d4e9011a35b6764",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d94457d3b18dd48fdca09bbbcbaa2eead06fd9952635053bbcb57f6174cdfce2",
+  "image_sha256": [],
+  "usage": {
+    "input": 51314,
+    "output": 10488,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9982,
+    "totalTokens": 61802
+  },
+  "outcome": "completed",
+  "output_sha256": "b1fb8f7e42278de945a8237402a7ea31c53d59b301ec4c24b298305c0c53982f",
+  "completed_at": "2026-12-13T01:56:39.730967+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English title 'Two standard deviations' normally means 2σ in statistics, not 'two kinds of standard deviation'. Rename to 'Two kinds of standard deviation' or 'Population SD vs standard error'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both languages introduce s/√n when σ is unknown but do not define s as the sample standard deviation or explicitly say that s/√n is an estimate of SE. Add 'where s is the sample standard deviation; this estimates SE'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English lead says only 'Independent observations', while Chinese says '独立同分布' (iid). The formula Var(X̄)=σ²/n requires common variance/identical distribution in addition to independence. Restore 'independent and identically distributed' or 'random sample from the same population'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English interpretation 'Mean typically varies about 2 units' omits the Chinese references to repeated sampling, the sample mean, and the population mean. Replace with 'In repeated samples, the sample mean typically varies about 2 units around the population mean'."
+      }
+    ],
+    "evidence": [
+      "Page 4: σ=12, n=36 gives SE=12/√36=12/6=2; verified in zh-CN and en.",
+      "Pages 5-6: σ=20, n=25 gives SE=20/√25=20/5=4; the answer card correctly gives 4, and 20/25=0.8 is not SE.",
+      "Page 3: Var(X̄)=σ²/n under iid, so SE=σ/√n; the formula is correct, but the English lead weakens the assumption to independence only.",
+      "Page 2: s/√n is an estimate when σ is unknown, not the exact SE; s is not defined anywhere in the packet.",
+      "No figures are used in either deck, so there are no diagram geometry or answer-leak checks via figures. The practice card has no visible answer, and the next card has matching answer_to 'ale-s2-c04-06-q1'."
+    ]
+  }
+}
