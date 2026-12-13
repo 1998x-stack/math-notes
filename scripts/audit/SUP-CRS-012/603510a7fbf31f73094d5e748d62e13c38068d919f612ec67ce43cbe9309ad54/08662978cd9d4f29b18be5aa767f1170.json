@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-CRS-012",
+  "fingerprint": "603510a7fbf31f73094d5e748d62e13c38068d919f612ec67ce43cbe9309ad54",
+  "call_id": "08662978cd9d4f29b18be5aa767f1170",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "bb830922f2deebb5f47ce41150556abb24eef13fb1dcb2f17bab61d49d67de62",
+  "image_sha256": [],
+  "usage": {
+    "input": 50523,
+    "output": 12249,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11666,
+    "totalTokens": 62772
+  },
+  "outcome": "completed",
+  "output_sha256": "5d6bc5f88af9815ac364c18557caffa3e6c23c9ea37819127536ebcb738fefef",
+  "completed_at": "2026-12-13T03:44:34.562371+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "Card 4 presents r=0.82 for the ice-cream/drowning example without a data source or an explicit “hypothetical/illustrative” label. This is an unverified precise statistic; label the scenario and value as illustrative, or remove the numeric r and state only that a positive association is observed."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English card 3 renders “可能是 Y 先变，再影响 X” as “Y may change first, then X.” This omits “affect” and can be read as mere temporal sequence, weakening the reverse-causation definition. Use “Y may change first and then affect X” or “Y may drive X.”"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English card 5 says “A survey links daily practice time with maths scores,” dropping both “某校调查发现” and, critically, “正相关” (positive correlation). Restore that the survey found a positive correlation so the English setup is mathematically equivalent to the Chinese."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The answer card does not explicitly state the two impact paths requested on page 5. In both languages it only says prior attainment may affect both; add “prior attainment → more practice” and “prior attainment → higher scores” (or equivalent) so the feedback completes the task."
+      }
+    ],
+    "evidence": [
+      "Page 1: The ice-cream/drowning prompt is framed as a question; no causal claim is asserted.",
+      "Page 2: Pearson r bound −1≤r≤1 and the nonzero-variance condition are correct; “r near 0” correctly means weak linear association, not no relation.",
+      "Page 3: Common cause, reverse causation, and selection bias are valid alternative explanations; the Chinese reverse-cause sentence is correct, but the English translation is incomplete.",
+      "Page 4: Heat is a valid common cause for ice-cream sales and drowning; r=0.82 would be positive and consistent with the illustration, but it is not backed by data/source.",
+      "Page 5: Prior attainment is a valid confounder: it can increase practice time and scores; the requested two paths are prior attainment → practice and prior attainment → score. The English setup omits “positive correlation.”",
+      "Page 6: The conclusion that correlation alone cannot prove causation is correct; the answer is mathematically valid but does not explicitly lay out both paths.",
+      "Both languages use the same MathML for the r bounds and r=0.82; no symbolic discrepancy found."
+    ]
+  }
+}
