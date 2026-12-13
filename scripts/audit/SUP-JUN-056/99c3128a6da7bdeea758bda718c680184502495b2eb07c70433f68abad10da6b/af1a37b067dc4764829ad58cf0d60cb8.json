@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-056",
+  "fingerprint": "99c3128a6da7bdeea758bda718c680184502495b2eb07c70433f68abad10da6b",
+  "call_id": "af1a37b067dc4764829ad58cf0d60cb8",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "4a81d28d779ab11c8a2ba2656a8cbb9876446eb392a1229c9caaf3d4739179e6",
+  "image_sha256": [],
+  "usage": {
+    "input": 51609,
+    "output": 10854,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10367,
+    "totalTokens": 62463
+  },
+  "outcome": "completed",
+  "output_sha256": "1f313cdb41d7738ff14d85d03567da9b0029461f1236d0e35eb79918cf84ab19",
+  "completed_at": "2026-12-13T00:14:55.055871+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Max/min on an interval' omits 'closed'; the endpoint-comparison method is specifically for closed intervals. Change to 'Max/min on a closed interval' or 'Quadratic extrema on a closed interval'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English lead says only 'Coefficient nonzero' and does not state the leading coefficient assumption a≠0 for f(x)=ax²+bx+c, while the Chinese says 二次项系数不为零. Add the standard form and 'a≠0' explicitly."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English lead/takeaway says 'recheck open or discrete cases' but omits the Chinese condition '能否取到' (whether the extremum is attainable). Add 'check separately whether each extremum is attained'."
+      }
+    ],
+    "evidence": [
+      "Pages 3–4: x²−4x+3=(x−2)²−1; f(0)=3, f(2)=−1, f(3)=0; vertex 2∈[0,3]; min −1 at x=2 and max 3 at x=0 are correct.",
+      "Pages 5–7: x²−6x+5=(x−3)²−4; f(1)=0, f(3)=−4, f(4)=−3; vertex 3∈[1,4]; min −4 at x=3 and max 0 at x=1 are correct.",
+      "Page 5 contains no answer leakage; page 6 immediately follows with answer_to q-closed-interval-1, and pages 6–7 give consistent candidate values.",
+      "No figures are used, so there is no diagram-geometry or answer-masking issue. No external exam/source provenance is claimed; the deck is presented as an editorial middle-school supplement.",
+      "Chinese and English page order, formulas, question_id/answer_to, and numerical answers match; the flagged English wording issues are condition/translation precision problems, not calculation errors."
+    ]
+  }
+}
