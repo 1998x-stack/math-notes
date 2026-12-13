@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-074",
+  "fingerprint": "70b80409764d4b220bba800c3c6f94ff96e9b5461507dd74da3dafa6af7d9d72",
+  "call_id": "43ce6a988ce14ea7a620fe79469025a5",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "cb4c764cb8237504057d04f24cb930460ae94c797739b6040209914f87e7f5be",
+  "image_sha256": [],
+  "usage": {
+    "input": 50391,
+    "output": 11418,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10669,
+    "totalTokens": 61809
+  },
+  "outcome": "completed",
+  "output_sha256": "1e7c4e8664ca1614c10785362458a3aeabdc822ac3da0a953a7926809d196a52",
+  "completed_at": "2026-12-13T00:52:23.530142+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "Both languages state that the conclusion is limited to the sample ('结论只限本样本' / 'Keep claims to this sample'). This contradicts the deck goal of estimating a population proportion and page 2's statement that a representative sample supports wider conclusions. Correction: '32/50=0.64=64% is the sample proportion; if the sample was random from the defined target population, it estimates that population proportion, but not exactly; report the sampling method/uncertainty and do not claim causation.'"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The practice asks for a conclusion boundary but does not define the target population or sampling frame ('randomly sample 50 students' from what?). Without this, the random sample and any population estimate are undefined. Correction: specify the target population (e.g. all students at the school, with grade/time scope) and how the 50 were randomly selected from a complete list."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The random-sample explanation says only that each person 'has a chance' ('让每人有机会' / 'all have a chance'). A biased design can give everyone a nonzero but unequal chance. Correction: say each student has an equal chance / the same probability of selection from a complete list."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The target population is not precise. Chinese '全体学生' lacks school/grade/time scope, and English 'all students studied' can be read as the sample rather than the population. Correction: define the exact target population, e.g. 'all 1,200 students enrolled at the school in May 2026'."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck title claims a 'complete data flow' (完整数据流程), but the cards cover only population/sample, sampling bias and sample proportion. The topic description also requires questionnaire design, data organization, reporting error/improvement, and the caution that correlational data do not establish causation. Correction: either narrow the title/goal to sampling and estimation, or add cards for questionnaire design, data organization, error/uncertainty, improvement, and causal caution."
+      }
+    ],
+    "evidence": [
+      "Page 4: 56/80 = 0.70 = 70%; n=80>0, arithmetic and p̂ definition are correct.",
+      "Page 5/6: 32/50 = 0.64 = 64%; arithmetic is correct, but the stated conclusion boundary is statistically wrong for a random sample from a defined population.",
+      "Page 6 contradicts page 2 ('样本要能代表总体，结论才可外推' / 'A representative sample supports wider conclusions') and the deck goal of estimating a population proportion.",
+      "Page 3: 'has a chance' is weaker than 'equal chance'; a design giving unequal selection probabilities can still give every student a chance, so it does not justify the 'random sample' correction as stated.",
+      "Page 2: English 'all students studied' is ambiguous and can refer to the sampled students; the target population needs explicit school/grade/time scope in both languages.",
+      "Page 0: The topic description includes questionnaire design, data organization, error/improvement reporting and no-causation caution; the six-card deck does not address these, so the 'complete data flow' scope is not met."
+    ]
+  }
+}
