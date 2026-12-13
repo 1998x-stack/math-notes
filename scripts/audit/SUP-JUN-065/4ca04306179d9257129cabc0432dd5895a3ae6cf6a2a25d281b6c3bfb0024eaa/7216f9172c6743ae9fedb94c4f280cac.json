@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-065",
+  "fingerprint": "4ca04306179d9257129cabc0432dd5895a3ae6cf6a2a25d281b6c3bfb0024eaa",
+  "call_id": "7216f9172c6743ae9fedb94c4f280cac",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f99a5cbb38318742bd82fab63c0c82cea40d0e69081b25db06910b133d53e405",
+  "image_sha256": [],
+  "usage": {
+    "input": 51330,
+    "output": 16552,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16107,
+    "totalTokens": 67882
+  },
+  "outcome": "completed",
+  "output_sha256": "882d33d7f807b7075a261da40b41b907cdffb7ec05b6923ab3367626ea2b0589",
+  "completed_at": "2026-12-13T00:39:24.213369+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The answer-card takeaway overgeneralizes the specific example: it states that for all k<0, CP′ = 2 · CP. The correct general relation is CP′ = |k| · CP; the factor 2 applies only because this example has k = −2. Reword in both zh-CN and en to say that for this example CP′ = 2 · CP, or write CP′ = |k| · CP = 2 · CP."
+      }
+    ],
+    "evidence": [
+      "Page 3: C=(1,2), P=(3,4), k=2 gives P′=(1+2(3−1), 2+2(4−2))=(5,6); CP′=(4,4)=2(2,2)=2CP, so the worked example is correct.",
+      "Pages 4–5: C=(−1,1), P=(2,3), k=−2 gives differences (3,2), so P′=(−1,1)+(−2)(3,2)=(−7,−3); CP′=(−6,−4)=−2(3,2), opposite ray, and |k|CP=2CP. The practice answer is correct and page 4 does not reveal it.",
+      "Page 6 correctly states the general distance rule: distance is multiplied by |k|. The page 5 takeaway should use that general form or make clear that the factor 2 is specific to k=−2.",
+      "The zh-CN and en decks have matching givens, formulas, answers, conditions, practice/answer IDs, and the same page-5 wording issue; no unsupported source or exam provenance is claimed."
+    ]
+  }
+}
