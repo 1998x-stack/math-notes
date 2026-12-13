@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-074",
+  "fingerprint": "5461d9855e2449e44f5dcd7ea028870f8435236ca3d1c797a0ead4e4b9a7933e",
+  "call_id": "93df465e730940c1adebabf811491647",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "71da667af1a590d3278695557f527afc1656ef3d6506931f47de97e6fdc1a5d6",
+  "image_sha256": [],
+  "usage": {
+    "input": 52266,
+    "output": 19098,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18443,
+    "totalTokens": 71364
+  },
+  "outcome": "completed",
+  "output_sha256": "02f34ec212e11451675f214039ca6a606b170dbdba386655057ba4a86ff9b47d",
+  "completed_at": "2026-12-13T02:22:38.790322+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover does not match the Chinese scope/goal: zh title '三角形面积怎么选公式' and eyebrow '高中补充 · 解三角形' versus en 'Triangle area' and 'High School · Triangle Solving'. This drops the formula-selection promise and the supplement label. Use an English title such as 'Triangle area: choosing a formula' and mark the supplement consistently, e.g. 'High School Supplement · Solving Triangles'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The Chinese cue says '看图想高' ('look at the figure and think of the height'), but no figure/figure_spec/figure_scene is present on page 3 or elsewhere; the English cue 'Use the height' does not match. Add an exact diagram showing base b, side a, included angle C and altitude h, or remove the figure reference and align both cues (e.g. '作高试试' / 'Think of the height')."
+      },
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "Heron's formula is introduced on page 7, but the only independent practice on page 8 uses the side-angle formula and the answer never applies Heron. The stated goal of choosing among area formulas is not assessed for the three-side case. Add a short Heron worked example or a paired three-side practice item with next-page answer, or replace this practice with a three-side case that still asks for S and R."
+      }
+    ],
+    "evidence": [
+      "Page 2: S=1/2 ab sin C is correct for a nondegenerate triangle with included angle C; the condition that C is between a and b is stated.",
+      "Page 4: S=1/2*5*8*sin60°=20*(√3/2)=10√3, correct.",
+      "Page 5: c²=5²+8²−2*5*8*cos60°=25+64−40=49, so c=7, correct.",
+      "Page 6: R=abc/(4S)=5*8*7/(4*10√3)=280/(40√3)=7√3/3, correct.",
+      "Page 7: Heron formula S=√(s(s−a)(s−b)(s−c)) with s=(a+b+c)/2 is correct; nondegenerate triangle context is retained.",
+      "Page 8/9: S=1/2*5*12*sin90°=30; c²=5²+12²=169 so c=13; R=5*12*13/(4*30)=6.5, correct; the answer follows the practice and uses matching question_id/answer_to.",
+      "Pages 1-9: Chinese and English mathematical formulas and numerical answers align; no practice answer appears on the practice page; no official exam provenance is claimed."
+    ]
+  }
+}
