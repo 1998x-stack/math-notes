@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-113",
+  "fingerprint": "8be48752de4ea79ec7566a069d9bae97ae2997d7a2140b1b725d09bf9fca315b",
+  "call_id": "35f557f70ab74f42887eb92510822b39",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "4362bf5110f8a90090a94cdada6a420ccc97a17a6ea1ee3501946d4633867c86",
+  "image_sha256": [],
+  "usage": {
+    "input": 50985,
+    "output": 24606,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23946,
+    "totalTokens": 75591
+  },
+  "outcome": "completed",
+  "output_sha256": "1851b296592f13f891d8ca5188c043a5f8441d48055ea3845f70de9935012c21",
+  "completed_at": "2026-12-13T03:17:06.012933+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title uses 'hypergeom', a nonstandard abbreviation for the hypergeometric model and inconsistent with 'Hypergeometric model' on page 2. Replace it with 'hypergeometric' (e.g. 'Binomial or hypergeometric?')."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The English feedback page drops the explicit error correction present in Chinese. Chinese: block title '计算与纠错' and text '不能套二项公式，因为各次不独立'; English: block title 'Calculation' and text only 'draws are not independent'. Restore an explicit statement such as 'Do not use the binomial formula because draws are not independent' and a title such as 'Calculation and error check'."
+      }
+    ],
+    "evidence": [
+      "Deck-level: topic SUP-SEN-113 is a senior high-school supplement with grade null; both decks label only 'high school' and do not claim a specific grade, exam board, or official curriculum alignment.",
+      "Pages 2 and 7: definitions and recap correctly distinguish binomial (fixed n, independent binary trials, constant p) from hypergeometric (finite population N, K special items, n draws without replacement); no figure elements are present.",
+      "Page 3: 4 independent Bernoulli trials with p=0.3 give E(X)=np=4×0.3=1.2; the stated non-answer 4+0.3 is correctly rejected.",
+      "Page 4: N=10, K=3, n=2 without replacement gives E(X)=nK/N=2×3/10=0.6; the hypergeometric expectation formula is correctly applied.",
+      "Pages 5-6: practice N=8, K=3, n=2 without replacement gives E(X)=2×3/8=0.75; no answer is shown on the practice page, and the answer page immediately follows with the linked question_id/answer_to 'hypergeom-practice-1'.",
+      "Pages 3, 4, and 6: Chinese and English MathML structures are identical for E(X)=1.2, E(X)=0.6, and E(X)=0.75; no symbolic translation mismatch was found in the formulas.",
+      "Page 6 translation check: Chinese explicitly warns against the binomial formula and labels the block as calculation plus error correction; English omits that explicit warning and the error-correction title, so the pedagogical feedback is not fully equivalent.",
+      "Page 1 translation check: English cover abbreviates 'hypergeometric' to 'hypergeom', while the term is written in full on pages 2 and 4."
+    ]
+  }
+}
