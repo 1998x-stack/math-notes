@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-064",
+  "fingerprint": "939cf47c477e540fd11f46ac20d42f22f2138f062b07f4aea579fd977e3b288f",
+  "call_id": "01032d5aab694f56931ece127beef699",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a614a84dbeceed48315a95438924efaf82f9731538a6ca3bfdc3875f8ea67566",
+  "image_sha256": [],
+  "usage": {
+    "input": 51613,
+    "output": 15990,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15304,
+    "totalTokens": 67603
+  },
+  "outcome": "completed",
+  "output_sha256": "3d89846badd9c4e9a61cc282c0d7648270f6275c366762b7fc224e238c2d0c43",
+  "completed_at": "2026-12-13T00:34:57.202712+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover/series says 'Lower secondary · Geometry'; Chinese says '初中补充 · 图形与几何'. This drops the supplement scope. Correction: label the English deck as a lower-secondary supplement, e.g. 'Lower secondary supplement · Geometry', without claiming official grade/curriculum."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English lead says 'corresponding segments are parallel'; Chinese says '对应线段同向或反向'. This omits the sign-dependent direction. Correction: state that corresponding directed segments are parallel and have the same direction for k>0 or opposite direction for k<0."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English block 'Nonzero area ratio: k²' does not faithfully translate '面积非零时，对应图形的面积比是 k²'. It omits the condition that the original corresponding figures have nonzero area. Correction: 'For corresponding figures with nonzero area, the area ratio is k².'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The formula S′/S = k² uses S and S′ without defining them as areas; this is ambiguous, especially in English where A/A′ is more standard. Correction: define S and S′ as the areas of corresponding figures or use A/A′."
+      }
+    ],
+    "evidence": [
+      "Page 4: O=(0,0), A=(2,1), k=3 gives A′=(6,3); |OA′|=sqrt45=3sqrt5=3|OA| and A′=3A, so A′ and A are on the same side of O. The example is correct.",
+      "Pages 5-6: O=(0,0), P=(1,−2), k=−3 gives P′=(−3,6); P′=−3P, so O lies between P and P′ and |OP′|=3|OP|. The answer and direction check are correct.",
+      "Page 2: k≠0; for k>0 the image lies on the same ray from O, and for k<0 it lies on the opposite ray. The sign rule is correct.",
+      "Page 3: S′/S=k² is correct for corresponding figures with nonzero area, but the English text omits the nonzero-area condition and the formula does not define S and S′.",
+      "Page 1: Chinese series '初中补充' is not preserved in English 'Lower secondary · Geometry'; this is a source-scope translation defect.",
+      "Page 3: Chinese '对应线段同向或反向' is more precise than English 'corresponding segments are parallel'; the English omits the direction determined by the sign of k."
+    ]
+  }
+}
