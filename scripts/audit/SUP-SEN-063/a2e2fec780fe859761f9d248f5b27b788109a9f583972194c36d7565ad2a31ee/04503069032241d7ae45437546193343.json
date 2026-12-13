@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-063",
+  "fingerprint": "a2e2fec780fe859761f9d248f5b27b788109a9f583972194c36d7565ad2a31ee",
+  "call_id": "04503069032241d7ae45437546193343",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "0bbb0269da88e5dd151ca86f3a0b1678b7c059388f04a1a7097c11dfedad7a92",
+  "image_sha256": [],
+  "usage": {
+    "input": 50746,
+    "output": 10786,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10219,
+    "totalTokens": 61532
+  },
+  "outcome": "completed",
+  "output_sha256": "829afc81945ce271bfcb74ac9ef4e20f039c1d35a5f7505800190ab2c69d3a2c",
+  "completed_at": "2026-12-13T02:06:39.480546+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both languages frame unequal sampling proportions as the reason equal averaging of stratum means fails. This is mathematically imprecise: the target weights are population shares N_h/N. If N_A=N_B=1000 but n_A=100 and n_B=10, sampling proportions differ yet the correct population-weighted estimator still gives equal weight 1/2 to each stratum mean. Conversely, unequal N_h requires weighting even if sampling fractions are equal. Correct the cover/concept lead to say: weight by N_h/N because the target is the overall population mean; sampling fractions affect precision, not the target weights."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The stated conditions (nonempty samples, N=sum N_h) are insufficient for μ̂ to estimate the population mean. The deck must state the within-stratum sampling condition: each stratum needs a random/representative sample (or another justified design) so that x̄_h estimates the stratum mean; nonresponse/coverage assumptions should be acknowledged. Add this to the concept and summary cards in both languages."
+      }
+    ],
+    "evidence": [
+      "zh-CN/English example (page 3): N_A=600, N_B=400, weights 0.6 and 0.4; 0.6×82+0.4×90=49.2+36=85.2. Equal average is 86; sample-size weighted average is (30×82+10×90)/40=84.0, so sample-size weighting is a distinct error.",
+      "zh-CN/English practice (pages 4-5): N_A=1200, N_B=800, N=2000, weights 0.6 and 0.4; 0.6×76+0.4×84=45.6+33.6=79.2. Sample-size weighted average is (50×76+20×84)/70=5480/70≈78.29; equal average is 80.",
+      "Counterexample to the page-2 causal claim: if N_A=N_B=1000, n_A=100, n_B=10, the sampling fractions 10% and 1% differ, but N_A/N=N_B/N=0.5, so the population-weighted estimator is the equal average of stratum means.",
+      "The formulas and numeric answers are identical in zh-CN and en; no arithmetic or translation mismatch found. The remaining defects are conceptual/assumption gaps, not calculation errors."
+    ]
+  }
+}
