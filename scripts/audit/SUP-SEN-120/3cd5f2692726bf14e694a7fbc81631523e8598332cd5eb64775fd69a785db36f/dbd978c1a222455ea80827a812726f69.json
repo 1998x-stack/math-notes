@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-120",
+  "fingerprint": "3cd5f2692726bf14e694a7fbc81631523e8598332cd5eb64775fd69a785db36f",
+  "call_id": "dbd978c1a222455ea80827a812726f69",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "57955fd7c503520cea54633afb9c0ce0e1436c0aefd3752263536d79b72037a7",
+  "image_sha256": [],
+  "usage": {
+    "input": 50811,
+    "output": 31384,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 30769,
+    "totalTokens": 82195
+  },
+  "outcome": "completed",
+  "output_sha256": "601bf07d2768e7443e7f3b7f0d2eb400d1cf198c2b1e861cf9e5fa9a6707e27f",
+  "completed_at": "2026-12-13T03:33:46.144710+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English card 1 plan omits the Chinese step '选点' (choose an observation point) and reduces '回代' to 'check'; add 'choose an observation point → solve φ → substitute back/check' so the method sequence is pedagogically equivalent."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Card 2 uses M and m in A=(M−m)/2 and B=(M+m)/2 without defining them as the maximum and minimum values. Add 'where M is the maximum and m is the minimum' in both languages."
+      },
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "Card 3 infers T=24 from a minimum at t=6 and maximum at t=18 without stating the extrema are adjacent. A sinusoid can have a min and max separated by any odd multiple of T/2; e.g. T=8 also fits. State 'adjacent extrema are 12 h apart, so T/2=12, T=24' or supply T=24."
+      }
+    ],
+    "evidence": [
+      "Page 3: A=(18−10)/2=4, B=(18+10)/2=14. With T=24, y=14+4 sin(πt/12+π): t=6 gives sin(3π/2)=−1 -> 10; t=18 gives sin(5π/2)=1 -> 18. But T=8, y=14+4 sin(πt/4): t=6 gives sin(3π/2)=−1 -> 10; t=18 gives sin(9π/2)=1 -> 18, so T=24 is not forced without the adjacent-extrema assumption.",
+      "Pages 4–5: Given min 6 at t=3, max 14 at t=15, T=24. A=(14−6)/2=4, B=10, ω=π/12. At t=3, π/4+φ=3π/2+2kπ -> φ=5π/4+2kπ. At t=15, 5π/4+5π/4=5π/2 -> y=14. The answer card matches.",
+      "Page 1 zh/en: zh plan is 定 B、A、T → 选点 → 解 φ → 回代; en plan is Fix B, A, T → solve φ → check, omitting the choose-point step.",
+      "Page 2 zh/en: M and m appear in A=(M−m)/2 and B=(M+m)/2 but are not defined as maximum/minimum on the card in either language."
+    ]
+  }
+}
