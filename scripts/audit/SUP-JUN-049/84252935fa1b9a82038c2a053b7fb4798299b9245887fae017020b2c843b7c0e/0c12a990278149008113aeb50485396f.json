@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-049",
+  "fingerprint": "84252935fa1b9a82038c2a053b7fb4798299b9245887fae017020b2c843b7c0e",
+  "call_id": "0c12a990278149008113aeb50485396f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "2692183cc19c3149175fb00ca86a745324bd379cc241c04ea6c2b8262df722a1",
+  "image_sha256": [],
+  "usage": {
+    "input": 51582,
+    "output": 15865,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15289,
+    "totalTokens": 67447
+  },
+  "outcome": "completed",
+  "output_sha256": "12824bdd70696fd9894083874c64331e332af8d59e49ec1d78d35841691e1845",
+  "completed_at": "2026-12-13T00:01:50.913807+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The lead says “各段工作量相加为1” but the formula is W_A+W_B=1, which in the established A/B notation means per-person work, not per-stage work. The strict “not simultaneous” wording also conflicts with the page-5 practice, which is staged but includes a simultaneous final stage. The English “add each stage's work to 1” is not equivalent to “各段工作量相加为1”; it should be “the work done in the stages sums to 1.” Correction: define stage work as W_1+W_2=1 (or explicitly define W_A, W_B as total per-person work), state that staged problems may contain a joint stage, and apply the same clarification to the page-7 summary."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The check 1/2+3/6=1 is arithmetically correct, but it uses stage work while page 4 displays W_A+W_B=1; the note does not connect the two decompositions. Correction: label the terms, e.g. 5/10 + 3(1/10+1/15)=1, or add the per-person check 8/10+3/15=1 to show the relationship."
+      }
+    ],
+    "evidence": [
+      "Page 2: 1=(1/a+1/b)t with a,b>0 gives t=ab/(a+b)>0; the simultaneous-work formula is correct.",
+      "Page 3: (1/6+1/12)t=1 gives (1/4)t=1, so t=4 days. Correct.",
+      "Pages 5-6: A rate=1/10, B rate=1/15; A works 5 days so work done=5/10=1/2; remaining=1/2; joint rate=1/10+1/15=1/6; t=(1/2)/(1/6)=3 days. Correct.",
+      "Page 6 check: 1/2+3/6=1/2+1/2=1 is correct as stage work (3/6 = 3×(1/6)). Per-person check: A total (5+3)/10=4/5, B 3/15=1/5, sum=1.",
+      "Both zh-CN and en decks use the same equations and numbers; the page-4 notation/dichotomy issue appears in both languages. No figures are present to verify."
+    ]
+  }
+}
