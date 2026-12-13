@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-068",
+  "fingerprint": "7345a350223528ef35eb11be21f7aee0809937975c84fd9093e698c65555fa3a",
+  "call_id": "c923dbacff0544fdb2258cb3b15774ab",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "38af77cf2f0cd51275038f7ddd553dd034aa019f7729b1814bce8fa816efaf48",
+  "image_sha256": [],
+  "usage": {
+    "input": 51031,
+    "output": 17366,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16665,
+    "totalTokens": 68397
+  },
+  "outcome": "completed",
+  "output_sha256": "046869bc9bf889bf3e54a711a0394b5da55dabe8189230a5557104245d9e5375",
+  "completed_at": "2026-12-13T00:45:22.867949+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover translates 分布 as “spread”. A histogram is chosen to show a distribution; “spread” means dispersion and changes the task. Replace with “distribution” and make the four items parallel, e.g. “comparison, trend, composition, distribution”."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English takeaway “Bars compare, lines trend, pies compose” is not equivalent to “条形比数量，折线看趋势，扇形看构成”. “Pies compose” is ambiguous and “lines trend” is elliptical. Use “Bars compare counts, lines show trends, pie charts show composition”."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Chinese title/lead explicitly restrict histograms to continuous data, but English “Task 4: histogram” and “Group data...” omit “continuous”. The takeaway also weakens “柱高与频数成比例” to “heights follow frequencies” and loses the specific horizontal bin-width/vertical-scale check. Restore “continuous data”, “proportional to frequencies”, and “check bin width and vertical scale”."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English says “Angle = share × 360°”, while Chinese specifies 圆心角 (central angle). Use “central angle = share × 360°” to preserve the definition."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English practice omits the Chinese pedagogical cue “不要先看颜色” (“do not choose by colour first”). Restore it in the takeaway so the English and Chinese teaching instructions match."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English says “each participant is in 1 club”; Chinese “只属1个社团” means exactly one club. Replace with “exactly one club” to avoid an at-least-one reading. Also change “Compare, then compose” to “Compare, then show composition”."
+      }
+    ],
+    "evidence": [
+      "Page 4: 20%×360°=72°, 30%×360°=108°, 10%×360°=36°, 40%×360°=144°; shares sum to 100% and angles sum to 360°.",
+      "Page 3: bin width 5; heights 10/5=2, 20/5=4, 25/5=5, 15/5=3; all fit y=0–6 and match the caption's counts.",
+      "Pages 6–7: bar chart correctly compares four club counts; a pie chart is valid only for mutually exclusive and exhaustive categories; otherwise a percentage bar chart is correct. The mathematical answer is sound; the English exact-one condition needs clarification.",
+      "Translation checks found 分布→“spread” (p1), 连续数据 omitted (p3), 圆心角→“Angle” (p4), and 只属1个→“is in 1” (p7).",
+      "No false exam provenance found; the school scenario is presented as an example and the topic is an editorial supplement."
+    ]
+  }
+}
