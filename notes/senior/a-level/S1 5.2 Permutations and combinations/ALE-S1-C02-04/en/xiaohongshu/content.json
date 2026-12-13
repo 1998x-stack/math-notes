@@ -1,0 +1,110 @@
+{
+  "title": "Non-adjacent arrangements by complement",
+  "series": "A-Level S1 · Permutations and combinations",
+  "theme": "textbook",
+  "mode": "student-feed",
+  "goal": "For n≥2, compute non-adjacent arrangements by subtracting adjacent cases; verify the specified pair is distinct.",
+  "platform": "xiaohongshu",
+  "stage": "a-level",
+  "language": "en",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "purpose": "hook",
+      "title": "Count non-adjacent",
+      "eyebrow": "A-Level S1 · complement counting",
+      "lead": "For n distinct objects in a row, count arrangements where a chosen pair is not adjacent.",
+      "blocks": [
+        {
+          "title": "Core idea",
+          "text": "Total − adjacent"
+        }
+      ],
+      "cue": "Core idea",
+      "takeaway": "Use the complement to avoid direct casework."
+    },
+    {
+      "layout": "concept",
+      "purpose": "explain",
+      "title": "Why use the complement",
+      "lead": "Assume n≥2 and the specified pair is distinct. Subtract the cases where they are adjacent from the total.",
+      "formula": "<math display=\"block\"><mi>n</mi><mo>!</mo><mo>−</mo><mn>2</mn><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>!</mo></math>",
+      "blocks": [
+        {
+          "title": "Total",
+          "text": "Arrange n distinct objects in a line: n! ways."
+        },
+        {
+          "title": "Adjacent",
+          "text": "Treat the specified pair as one block; it has 2 internal orders, so 2(n−1)! ways."
+        }
+      ],
+      "cue": "Spot the complement",
+      "takeaway": "Non-adjacent = total − adjacent."
+    },
+    {
+      "layout": "derivation",
+      "purpose": "example",
+      "title": "Example: 5 in a row",
+      "lead": "A, B, C, D, E are distinct and A is not adjacent to B. Find the number of arrangements.",
+      "formula": "<math display=\"block\"><mn>5</mn><mo>!</mo><mo>−</mo><mn>2</mn><mo>·</mo><mn>4</mn><mo>!</mo><mo>=</mo><mn>120</mn><mo>−</mo><mn>48</mn><mo>=</mo><mn>72</mn></math>",
+      "blocks": [
+        {
+          "title": "Adjacent block",
+          "text": "AB or BA is one block, giving 4 objects with C, D, E: 2·4! = 48 ways."
+        },
+        {
+          "title": "Result",
+          "text": "5! = 120, so non-adjacent arrangements are 120 − 48 = 72."
+        }
+      ],
+      "cue": "Follow",
+      "takeaway": "Multiply adjacent cases by 2; then subtract."
+    },
+    {
+      "layout": "concept",
+      "purpose": "practice",
+      "title": "Practice: 6 books in a row",
+      "lead": "6 distinct books are arranged in a row; a specified pair must not be adjacent. Find the number of arrangements.",
+      "question_id": "q1",
+      "cue": "Try independently",
+      "takeaway": "Total first, then subtract."
+    },
+    {
+      "layout": "concept",
+      "purpose": "answer",
+      "title": "Feedback: 6 books",
+      "lead": "When adjacent, treat the specified pair as one block with 2 internal orders.",
+      "formula": "<math display=\"block\"><mn>6</mn><mo>!</mo><mo>−</mo><mn>2</mn><mo>·</mo><mn>5</mn><mo>!</mo><mo>=</mo><mn>720</mn><mo>−</mo><mn>240</mn><mo>=</mo><mn>480</mn></math>",
+      "blocks": [
+        {
+          "title": "Adjacent",
+          "text": "2·5! = 240 ways."
+        },
+        {
+          "title": "Non-adjacent",
+          "text": "6! − 240 = 720 − 240 = 480 ways."
+        }
+      ],
+      "answer_to": "q1",
+      "cue": "Check the reason",
+      "takeaway": "Answer 480; the adjacent block must be multiplied by 2."
+    },
+    {
+      "layout": "summary",
+      "purpose": "recap",
+      "title": "Recap: non-adjacent",
+      "lead": "For n distinct objects, with a specified pair non-adjacent, n≥2.",
+      "formula": "<math display=\"block\"><mi>n</mi><mo>!</mo><mo>−</mo><mn>2</mn><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>!</mo></math>",
+      "blocks": [
+        {
+          "title": "Checkpoint",
+          "text": "The adjacent block has 2 internal orders; do not omit the factor 2."
+        }
+      ],
+      "cue": "Take the formula",
+      "takeaway": "Start with n!, then subtract 2(n−1)!."
+    }
+  ]
+}
