@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-065",
+  "fingerprint": "00a74cd2dbf81c2870755209f8909f3557caf6e4875bb91eaed38d6f8e68c894",
+  "call_id": "e519bbea4e3842f5a7eb5d5c373ed4e6",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "740f9ab1b5aacca8a033dff03a9c6d2326c3198a1c5ca1ccf3d2e33e03c502e4",
+  "image_sha256": [],
+  "usage": {
+    "input": 51212,
+    "output": 18826,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18204,
+    "totalTokens": 70038
+  },
+  "outcome": "completed",
+  "output_sha256": "11109473207c5cc21b8406ae32609eddb99548a2fc557de40a7719898692a1eb",
+  "completed_at": "2026-12-13T02:10:01.440423+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "The claim 'A=0 gives the horizontal line y=k' (zh-CN: 'A=0 时退化为水平线 y=k') omits the domain of g. For a restricted Dom(f), g is constant k only on D_g={x | B(x-h)∈Dom(f)}, so the graph can be a horizontal ray, segment or subset, not the whole line. Add the domain qualifier or state Dom(f)=R explicitly."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The takeaway 'Solve u from the input first, then compute output' (zh-CN: '先由输入解出 u，再算输出') reverses the worked direction. The example starts with known f-point input u=1 and solves for the g-input x=3 via x=1+2u, then computes y=2v+3. Reword to 'undo the inner map to get x=h+u/B, then apply y=Av+k'; if evaluating g at a given x, then u=B(x-h) is the correct first step."
+      }
+    ],
+    "evidence": [
+      "Page 2: from B(x−h)=u, B≠0 gives x=h+u/B and y=Av+k; the coordinate mapping is correct. The defect found is the A=0 domain omission.",
+      "Page 3: f(x)=x², g(x)=2f((x−1)/2)+3 has A=2, B=1/2, h=1, k=3; (u,v)=(1,1) maps to (1+2·1, 2·1+3)=(3,5), and g(3)=2f(1)+3=5.",
+      "Pages 4-5: g(x)=3f(2(x+1))−1 has A=3, B=2, h=−1, k=−1; (2,4) maps to (−1+2/2, 3·4−1)=(0,11), and g(0)=3f(2)−1=11; B=2 is horizontal compression by factor 1/2.",
+      "Page 6: B≠0 is retained; A<0 reverses vertical order and B<0 reverses horizontal order, consistent with y=Av+k and x=h+u/B.",
+      "Both languages contain the same equations, numerical answers and page order; the two issues above are mirrored in zh-CN and en, not translation-only defects."
+    ]
+  }
+}
