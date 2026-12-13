@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P3-C01-07",
+  "fingerprint": "e00e0a32aad3a8acbab273a22fb4403bd2c7cb6ed8f02265bf3eb0dc4d62afb0",
+  "call_id": "6e68e8bef7e34f94a6c788077e60050e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "1f2ce6824c7f975340b1a297445abe6cd7baf8e0896564715e28d2e0514c8ec6",
+  "image_sha256": [],
+  "usage": {
+    "input": 51598,
+    "output": 26287,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 25445,
+    "totalTokens": 77885
+  },
+  "outcome": "completed",
+  "output_sha256": "9b56b6a47cdc221c24c63a9b2963d64247d7c1b06b32404b964d4000c3ee7ad2",
+  "completed_at": "2026-12-13T01:32:18.281064+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P0",
+        "message": "The cover takeaway says a non-terminating binomial expansion converges only when |u|<1. This is false at endpoints: for (1+u)^(1/2) the binomial series converges at u=1 and u=-1, while for (1+u)^(-1) it diverges at both endpoints. The correct teaching statement is that |u|<1 is the standard open interval of validity; endpoint convergence depends on n and must be checked separately."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The recap takeaway says every expansion must be followed by its interval of validity. This overgeneralizes to terminating expansions such as (1+x)^2=1+2x+x^2, which are valid for all x. Qualify the statement to non-terminating generalized binomial expansions."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The English title 'One-step check' contradicts its own block 'Three-step check' and mistranslates the Chinese '一句话检查' (one-sentence/quick check). Use 'Quick check' or 'One-sentence check'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The general rewriting a+bx=a(1+(b/a)x) states only a≠0. For a real non-integer power, the expansion of (a+bx)^n also needs a real-domain condition, typically a>0 so a+bx>0 near x=0, unless a branch or special exponent is intended. The worked examples use a=2 and a=4, so they are unaffected, but the general method should state the assumption."
+      }
+    ],
+    "evidence": [
+      "Page 3: (2+3x)^(-1)=1/2(1+3x/2)^(-1)=1/2[1-3x/2+(3x/2)^2-...]=1/2-3x/4+9x^2/8-...; the interval condition |3x/2|<1 gives |x|<2/3. At x=2/3, u=1 and 1-1+1-... diverges; at x=-2/3 the original denominator is zero. The page-3 statement is correct for this n=-1 example.",
+      "Page 4/5: (4+x)^(-1)=1/4(1+x/4)^(-1)=1/4-x/16+x^2/64-...; the coefficient of x^2 is 1/64 and |x/4|<1 gives |x|<4. The practice answer is correct and the answer_to q-coeff correctly follows the practice question.",
+      "Page 2: the formula (1+u)^n=1+nu+... and the substitution u=(b/a)x are algebraically correct for the displayed examples; the unstated real-power domain condition for negative a is the assumption gap found on that card.",
+      "Endpoint counterexample to page 1: for n=1/2, the series term C(1/2,k) is asymptotically of order k^(-3/2), so the series converges absolutely at u=1 and u=-1; therefore 'converges only when |u|<1' is not a correct universal statement.",
+      "Bilingual comparison: the MathML formulas on pages 2, 3, 4, 5 and 6 are identical across zh-CN and en, and the example and practice answers match. The clear sentence-level mismatch is page 6 English 'One-step check' versus Chinese '一句话检查' and the block 'Three-step check'.",
+      "Source scope: the deck is labelled A-Level P3 Algebra and uses an editorial syllabus-extension source with planned status; I found no claim of official exam provenance or a fabricated board question."
+    ]
+  }
+}
