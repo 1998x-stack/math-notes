@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-067",
+  "fingerprint": "6fed874a8ed3a6900a45e490ee9367c959fc640031c5b4763384155eaf5b596f",
+  "call_id": "292d62430a124da18714027a45330a8c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "5e944e2a679a92c326d42963dbd4d4d11f861f55d6cab33ab7408c9ea032513f",
+  "image_sha256": [],
+  "usage": {
+    "input": 50780,
+    "output": 24109,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23186,
+    "totalTokens": 74889
+  },
+  "outcome": "completed",
+  "output_sha256": "4ebae2430490378b400fb45295a72a9e01566d736490144cb37bc3b2fb7f8444",
+  "completed_at": "2026-12-13T00:41:14.673997+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English title and card 2 title drop the converse framing: deck title 'Inscribed-Angle Rule' and card 2 title 'Right angle, diameter' do not match the Chinese '圆周角定理的逆向应用' / '逆定理：直角对直径' or the topic title_en 'Converse inscribed-angle theorem'. Rename to 'Converse Inscribed-Angle Theorem' and 'Converse: right angle implies diameter' (or equivalent) so the English deck cannot be read as the forward theorem."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Difficulty/source-scope mismatch: this middle-school junior supplement uses the slope-product -1 test and the circle equation x²+y²=16, but the deck lists no prerequisites and the topic description asks only for synthetic concyclicity criteria. Either add coordinate-geometry prerequisites and teach the circle equation, or replace the coordinate examples with synthetic geometry. The current practice assumes a high-school analytic-geometry fact not introduced in the deck."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The same-side equal-angle converse is asserted without proof, and the block '分居两侧时等角对应不同弧' / 'otherwise equal angles correspond to different arcs' is imprecise: on one circle through A and B, opposite-side inscribed angles are supplementary, not equal except at 90°. Clarify that same-side equal angles put C and D on the same arc, and state the supplementary-angle or right-angle alternative for opposite sides. Add a short justification or worked check."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The only practice/answer uses the right-angle criterion; the same-side equal-angle criterion taught on page 3 is never applied. The stated goal includes both criteria, so add a same-side equal-angle example/practice with immediate feedback or narrow the goal and title to the right-angle converse only."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The example gives ∠APB=90° as a hypothesis and then 'verifies' it with slopes, which is redundant and may obscure what is given versus what is proved. Remove the given angle if the slope check is intended as part of the problem, or remove the slope verification and use the hypothesis directly."
+      }
+    ],
+    "evidence": [
+      "Page 2: A,B,P distinct with ∠APB=90; O midpoint AB; median-to-hypotenuse gives OP=OA=OB, so P is on the circle with diameter AB. Correct.",
+      "Page 4: A(-3,0), B(3,0), P(0,3); slopes PA=1, PB=-1, product -1; O(0,0), OP=OA=OB=3. Correct, but the right angle was already supplied as a hypothesis.",
+      "Page 5: A(-4,0), B(4,0), P(3,√7); (A-P)·(B-P)=(-7,-√7)·(1,-√7)=0; circle with diameter AB is x²+y²=16; P satisfies 9+7=16. Correct.",
+      "Page 6: x²+y²=16 is the correct circle with diameter AB and the point check is correct; however, the deck never introduces the circle equation or lists it as a prerequisite.",
+      "Page 3: the same-side equal-angle statement is mathematically true, but the opposite-side explanation is not precise; for a fixed circle, opposite-side angles on chord AB are supplementary, not equal unless the common angle is 90°.",
+      "Deck-level: Chinese title/card titles explicitly say 逆向应用 / 逆定理, while the English title/card 2 title omit 'converse'; this is not mathematically equivalent framing."
+    ]
+  }
+}
