@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S2-C04-06",
+  "fingerprint": "30022f16f2e5087e9c2af505b069df09397889bff99df02dbba5ffbf6884a6c1",
+  "call_id": "7b9d7b11bfec468789cb7702577624e8",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "1b21d3ada20d15548553d5f508f9dee87977276d7550684aab0bbdc67ed2d80d",
+  "image_sha256": [],
+  "usage": {
+    "input": 51330,
+    "output": 7547,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 7084,
+    "totalTokens": 58877
+  },
+  "outcome": "completed",
+  "output_sha256": "91d342517cb8a4e917209b62a9fb6a2a3892c5986d68721c58f5bf042484ff4d",
+  "completed_at": "2026-12-13T02:00:30.170517+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English card 2 says 'Standard error: Mean's spread; use s/√n if σ is unknown' but omits 'sample' and the definition of s. It should read 'spread of the sample mean; if σ is unknown use s/√n, where s is the sample standard deviation.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English card 4 lead drops the sampling condition: 'Population σ=12, sample n=36' omits that the sample is independent/identically distributed and that SE is for the sample mean. Add the IID/random-sample condition and 'standard error of the sample mean'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Both versions interpret SE as 'usually vary by about 2 units'; SE is a standard deviation, not a typical interval or mean absolute deviation. Replace with 'in repeated sampling, sample means vary around the population mean with standard deviation 2 units' (and equivalent Chinese)."
+      }
+    ],
+    "evidence": [
+      "Page 3: under IID, Var(X̄)=σ²/n and sqrt gives σ/√n; the derivation is mathematically correct.",
+      "Page 4: SE=12/√36=12/6=2; correct.",
+      "Page 5: SE=20/√25=20/5=4; correct.",
+      "Page 6: 20/25=0.8 is not 4; the error block correctly rejects it and gives SE=4.",
+      "Page 2 zh defines s as sample standard deviation; English translation omits this definition and weakens 'sample mean' to 'mean'.",
+      "Page 4 zh says '独立样本' while English omits independence/identical distribution; this matters for the variance formula.",
+      "No figure, figure_spec, or figure_scene fields appear, so there are no diagram geometry or label checks.",
+      "Visible content does not claim a real exam question; source metadata is an editorial syllabus extension."
+    ]
+  }
+}
