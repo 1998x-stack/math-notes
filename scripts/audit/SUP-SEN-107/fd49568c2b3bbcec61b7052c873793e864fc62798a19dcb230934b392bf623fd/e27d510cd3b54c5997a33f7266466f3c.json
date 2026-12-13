@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-107",
+  "fingerprint": "fd49568c2b3bbcec61b7052c873793e864fc62798a19dcb230934b392bf623fd",
+  "call_id": "e27d510cd3b54c5997a33f7266466f3c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "28c7223e44c67b90dc14a0aab7888dbcdcae16bc2dbb5d2c4fb555ac3325c7c8",
+  "image_sha256": [],
+  "usage": {
+    "input": 50912,
+    "output": 16916,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16094,
+    "totalTokens": 67828
+  },
+  "outcome": "completed",
+  "output_sha256": "22a8ca15b97025d7cc724286a0ba209d02a55ad290c10918d0a7a171686fbb00",
+  "completed_at": "2026-12-13T03:09:50.834522+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "The adjacent formula (n−k+1)!k! is stated without the necessary hypothesis that all n objects are distinct. Chinese only says the specified k objects are different; English says 'k adjacent specified objects' and omits both 'must' and 'different'. Counterexample: n=4 with A,B required adjacent and C,C identical; treating the C's as distinct gives (4−2+1)!2!=12, but the actual distinct arrangements are 6. Correction: state 'For n distinct objects, k specified objects must be adjacent' and translate 'must'/'distinct', or add a precise repeated-object correction."
+      },
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "The non-adjacent formula is also stated without the hypothesis that all n objects are distinct. Chinese says only the specified r objects are different; English omits 'different' entirely. Counterexample: n=5, A,B specified non-adjacent, C,C,C identical; the formula gives 3!·C(4,2)·2=72, but the actual distinct arrangements are 12. The trailing '重复对象再除重复数' / 'divide repeats' is not a sufficient correction: dividing 72 by 3 gives 24, while dividing by 3! gives the correct 12. Correction: state the distinct-object hypothesis and, if repeats are allowed, divide after treating objects as distinct by the factorial of each multiplicity, or remove the repeat clause."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The deck goal promises both bundling and gap insertion, but the only worked example (page 4) and the only independent practice with feedback (pages 5–6) are adjacent-case problems. The gap-insertion method is never applied in a checked exercise. Correction: add a non-adjacent worked example or practice with immediate feedback, or narrow the stated goal."
+      }
+    ],
+    "evidence": [
+      "Page 2: for n distinct objects, the adjacent derivation is correct: block plus n−k other units gives n−k+1 units, (n−k+1)! arrangements, times k! internal orders. This derivation requires distinctness.",
+      "Page 2 counterexample: n=4, A,B adjacent, C,C identical. The displayed formula gives 3!·2!=12; actual distinct arrangements are 6 because the C's are identical.",
+      "Page 3: for n distinct objects, the non-adjacent derivation is correct: (n−r)!·C(n−r+1,r)·r!, with r≤n−r+1.",
+      "Page 3 counterexample: n=5, A,B non-adjacent, C,C,C identical. The displayed formula gives 3!·C(4,2)·2=72; actual distinct arrangements are 12 (20 total minus 8 with A,B adjacent), and 72/3!=12, not 72/3.",
+      "Page 4: 5 people with A,B adjacent gives 4!·2!=48, correct. Pages 5–6: 6 distinct books with 3 specified adjacent gives 4!·3!=144, correct.",
+      "Translation check: Chinese page 2 has 'k 个不同对象必须相邻'; English page 2 has 'k adjacent specified objects' and omits 'must' and 'different'. Chinese page 3 has 'r 个不同对象'; English page 3 has 'r specified objects' and omits 'different'.",
+      "Source scope: the source is an editorial syllabus extension for high-school counting; the deck does not claim exact exam-board provenance or a verified grade. No figure inputs are present, so no figure-accuracy check applies."
+    ]
+  }
+}
