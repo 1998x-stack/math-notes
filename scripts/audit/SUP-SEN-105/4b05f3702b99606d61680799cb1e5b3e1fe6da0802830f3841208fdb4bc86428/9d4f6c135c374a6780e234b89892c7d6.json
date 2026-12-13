@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-105",
+  "fingerprint": "4b05f3702b99606d61680799cb1e5b3e1fe6da0802830f3841208fdb4bc86428",
+  "call_id": "9d4f6c135c374a6780e234b89892c7d6",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "c931f74e16aca64e49b293a0366e37bbca39fa18d78ce9b308c1e893766471ef",
+  "image_sha256": [],
+  "usage": {
+    "input": 51203,
+    "output": 18588,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18044,
+    "totalTokens": 69791
+  },
+  "outcome": "completed",
+  "output_sha256": "566ae8f9687cd265bc7191a3368c38ff9edb33869d032b46f95bf391fdef13af",
+  "completed_at": "2026-12-13T03:05:41.571796+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead says 'the perpendicular part is the distance'; a component vector is not a scalar distance. The Chinese correctly says '垂直分量的模就是距离'. Change to 'the norm (length) of the perpendicular component is the distance'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English lead is ungrammatical: 'u≠0 a direction vector' should be 'u≠0 be a direction vector' or 'u a nonzero direction vector'. This affects translation clarity, though the mathematics is unchanged."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English block says 'perpendicular (0,0,2)' while Chinese says '垂直分量 (0,0,2)'. Add 'component': 'perpendicular component (0,0,2)' to avoid ambiguity and match page 5."
+      }
+    ],
+    "evidence": [
+      "Page 3 worked example re-solved: P=(0,0,0), u=(1,1,0), A=(1,1,2); w=(1,1,2), w·u=2, |u|²=2, |w|²=6, d²=6−2²/2=4, d=2; foot=(1,1,0) and perpendicular component=(0,0,2). Correct.",
+      "Pages 4-5 practice and answer re-solved: P=(1,0,0), u=(0,1,0), A=(1,2,3); w=(0,2,3), w·u=2, |u|²=1, |w|²=13, d²=13−2²=9, d=3; foot=(1,2,0) and perpendicular component=(0,0,3). Correct; practice page does not reveal d=3.",
+      "Pages 2 and 6 formula d²=|w|²−(w·u)²/|u|² with u≠0 and P on the line is the correct squared distance via orthogonal decomposition; the condition u≠0 is stated.",
+      "Both decks use the same formula, examples, practice and answers; no figure inputs are present, so there are no figure-coordinate or answer-leakage checks to fail. The substantive differences are English wording/precision issues on pages 1, 2 and 3."
+    ]
+  }
+}
