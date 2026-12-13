@@ -1,0 +1,106 @@
+{
+  "title": "泊松事件率与区间缩放",
+  "series": "A-Level S2 · 泊松分布",
+  "theme": "textbook",
+  "mode": "student-feed",
+  "goal": "给定平均发生率与区间长度，能求 λ、计算泊松概率，并说明模型条件。",
+  "platform": "wechat",
+  "stage": "a-level",
+  "language": "zh-CN",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "purpose": "hook",
+      "eyebrow": "A-Level S2 · 泊松分布",
+      "title": "泊松分布：区间缩放",
+      "lead": "用 r 和 t 求 λ，再计算泊松概率。",
+      "cue": "学习目标",
+      "takeaway": "会按区间缩放，并检查模型条件。"
+    },
+    {
+      "layout": "concept",
+      "purpose": "explain",
+      "title": "区间缩放：λ=rt",
+      "formula": "<math display='block'><mi>λ</mi><mo>=</mo><mi>r</mi><mi>t</mi></math>",
+      "cue": "核心关系",
+      "takeaway": "先按区间长度缩放，再代入泊松概率公式。",
+      "blocks": [
+        {
+          "title": "模型条件",
+          "text": "事件独立、单个发生；平均发生率 r 恒定，且 t 为正。"
+        },
+        {
+          "title": "用法",
+          "text": "区间长度为 t 时，先求缩放后的平均数；不要始终使用每小时的平均数。"
+        }
+      ]
+    },
+    {
+      "layout": "derivation",
+      "purpose": "example",
+      "title": "例：半小时来电",
+      "lead": "某中心平均每小时接到 6 次来电。设 X 为半小时内来电数，X~Po(3)，求 P(X=2)。",
+      "formula": "<math display='block'><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mn>2</mn><mo>)</mo><mo>=</mo><mfrac><mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>3</mn></mrow></msup><msup><mn>3</mn><mn>2</mn></msup></mrow><mrow><mn>2</mn><mo>!</mo></mrow></mfrac><mo>≈</mo><mn>0.224</mn></math>",
+      "cue": "例题",
+      "takeaway": "先把时间单位统一为小时，再缩放平均发生率。",
+      "blocks": [
+        {
+          "title": "关键一步",
+          "text": "平均率为 6，时长 0.5 小时，所以平均数为 3；再代入泊松公式。"
+        }
+      ]
+    },
+    {
+      "layout": "concept",
+      "purpose": "practice",
+      "title": "练习：20 分钟空档",
+      "lead": "邮件按泊松过程到达，平均每小时 3 封。求 20 分钟内没有邮件的概率。",
+      "cue": "独立试做",
+      "takeaway": "先缩放区间，再算 P(X=0)。",
+      "question_id": "poisson-q1",
+      "blocks": [
+        {
+          "title": "提示",
+          "text": "先把 20 分钟换成小时，再求 λ。"
+        }
+      ]
+    },
+    {
+      "layout": "derivation",
+      "purpose": "answer",
+      "title": "答案：20 分钟空档",
+      "formula": "<math display='block'><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mn>0</mn><mo>)</mo><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>≈</mo><mn>0.368</mn></math>",
+      "cue": "反馈",
+      "takeaway": "区间缩放后，用 k=0 的泊松公式。",
+      "answer_to": "poisson-q1",
+      "blocks": [
+        {
+          "title": "换算",
+          "text": "20 分钟是 1/3 小时，平均数为 1。"
+        },
+        {
+          "title": "计算",
+          "text": "代入 k=0，得到约 0.368。"
+        }
+      ]
+    },
+    {
+      "layout": "summary",
+      "purpose": "recap",
+      "title": "检查清单：泊松模型",
+      "cue": "复习",
+      "takeaway": "先缩放率，再算概率，最后核对模型条件。",
+      "blocks": [
+        {
+          "title": "先缩放",
+          "text": "用区间长度 t 缩放平均率；单位必须一致。"
+        },
+        {
+          "title": "再检查",
+          "text": "独立、单个发生、平均发生率恒定；否则泊松模型可能不适用。"
+        }
+      ]
+    }
+  ]
+}
