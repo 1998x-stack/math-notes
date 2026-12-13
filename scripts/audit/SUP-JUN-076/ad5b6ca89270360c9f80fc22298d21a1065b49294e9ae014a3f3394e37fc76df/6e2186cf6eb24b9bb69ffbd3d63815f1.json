@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-076",
+  "fingerprint": "ad5b6ca89270360c9f80fc22298d21a1065b49294e9ae014a3f3394e37fc76df",
+  "call_id": "6e2186cf6eb24b9bb69ffbd3d63815f1",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "138fd8809b15daa60c191b16fe8031401d6e31a21cd5d51bda8d95b199a51aae",
+  "image_sha256": [],
+  "repair_round": 7,
+  "usage": {
+    "input": 54635,
+    "output": 31050,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 28675,
+    "totalTokens": 85685
+  },
+  "outcome": "completed",
+  "output_sha256": "dbcdfd2cab01debeae39574de4787a52e2f0d6c89ba09671e0b8ba65613f19a2",
+  "completed_at": "2026-12-13T01:03:30.163057+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "水电计费与分段决策",
+      "series": "初中数学 · 项目建模 · 分段计费",
+      "theme": "morandi",
+      "mode": "student-feed",
+      "goal": "给定阶梯单价与固定费，能写出分段费用函数，并比较两个方案的总费用。",
+      "platform": "xiaohongshu",
+      "stage": "middle-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "阶梯水电费：分段建模",
+          "eyebrow": "初中数学 · 项目建模",
+          "lead": "用分段函数算清阶梯费用，并检查分界点与固定费。",
+          "cue": "先看问题",
+          "takeaway": "先分清基础额度与超出部分。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "基础额度内",
+          "lead": "月用量 x≥0，基础额度 q>0；C(x) 只是用量费（不含固定费 F）。0≤x≤q 时单价 p1。",
+          "formula": "<math><mrow><msub><mi>C</mi><mn>1</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msub><mi>p</mi><mn>1</mn></msub><mi>x</mi></mrow></math>",
+          "blocks": [
+            {
+              "title": "含义",
+              "text": "C 是用量费；总额 T=F+C。"
+            }
+          ],
+          "cue": "先定第一段",
+          "takeaway": "额度内费用与用量成正比。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "超出基础额度",
+          "lead": "x>q 时，前 q 单位按 p1，超出按 p2；C(x) 不含 F。",
+          "formula": "<math><mrow><msub><mi>C</mi><mn>2</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msub><mi>p</mi><mn>1</mn></msub><mi>q</mi><mo>+</mo><msub><mi>p</mi><mn>2</mn></msub><mo>(</mo><mi>x</mi><mo>−</mo><mi>q</mi><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "读法",
+              "text": "p1q+p2(x−q)；总额再加 F。"
+            },
+            {
+              "title": "分界点",
+              "text": "x=q 时，C1(q)=C2(q⁺)=p1q，故 C 连续；如 q=8、p1=0.6，C=4.8 元。"
+            }
+          ],
+          "cue": "再定第二段",
+          "takeaway": "超出部分从 x 中减去 q。"
+        },
+        {
+          "layout": "methods",
+          "purpose": "example",
+          "title": "例题：8 千瓦时",
+          "lead": "先列 A、B 参数，再比较 8 千瓦时。",
+          "blocks": [
+            {
+              "title": "参数",
+              "text": "单价单位：元/千瓦时。A：q=8，p1=0.6，p2=1.0，F_A=3 元；B：前 8 按 0.8，超出 0.9，F_B=0。"
+            },
+            {
+              "title": "计算",
+              "text": "A：T_A(8)=3+0.6×8=3+4.8=7.8 元；B：0.8×8=6.4 元；B 少 1.4 元。"
+            }
+          ],
+          "cue": "看步骤",
+          "takeaway": "固定费先加，再分段计超出量。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "练习：12 千瓦时",
+          "lead": "用同一组 A、B 参数，在 12 千瓦时处比较。",
+          "question_id": "q-plan-12",
+          "blocks": [
+            {
+              "title": "参数",
+              "text": "单价单位：元/千瓦时。A：q=8，p1=0.6，p2=1.0，F_A=3 元；B：前 8 按 0.8，超出 0.9，F_B=0。"
+            },
+            {
+              "title": "任务",
+              "text": "写出 T_A(x)，求 T_A(12)，再比较。"
+            }
+          ],
+          "cue": "独立完成",
+          "takeaway": "先写分段函数，再比较总费用。"
+        },
+        {
+          "layout": "comparison",
+          "purpose": "answer",
+          "title": "答案：B 省 1.8 元",
+          "answer_to": "q-plan-12",
+          "blocks": [
+            {
+              "title": "A 的分段函数",
+              "text": "0≤x≤8 时，T_A(x)=3+0.6x；x>8 时，T_A(x)=3+0.6×8+1.0(x−8)。"
+            },
+            {
+              "title": "比较",
+              "text": "T_A(12)=3+4.8+4=11.8 元；B：0.8×8+0.9×4=10.0 元；11.8−10.0=1.8 元，B 更便宜。"
+            }
+          ],
+          "cue": "核对",
+          "takeaway": "固定费和超出量都要计入。"
+        },
+        {
+          "layout": "summary",
+          "purpose": "recap",
+          "title": "建模流程",
+          "blocks": [
+            {
+              "title": "写分段式",
+              "text": "0≤x≤q 时 C(x)=p1x；x>q 时 C(x)=p1q+p2(x−q)。"
+            },
+            {
+              "title": "比较",
+              "text": "总费用 T=F+C；同一用量比较 T，检查分界点连续性与固定费 F。"
+            }
+          ],
+          "cue": "带走方法",
+          "takeaway": "先写完整分段式，再比较，并检查固定费。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Tiered utility pricing",
+      "series": "Lower secondary maths · Project modelling · Tiered bills",
+      "theme": "morandi",
+      "mode": "student-feed",
+      "goal": "Given tiered rates and a fixed fee, write a piecewise cost function and compare two plans' total costs.",
+      "platform": "xiaohongshu",
+      "stage": "middle-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "Tiered utility bills",
+          "eyebrow": "Lower secondary · Project modelling",
+          "lead": "Model tiered costs with a piecewise function and check the boundary and fixed fee.",
+          "cue": "Start here",
+          "takeaway": "Separate the base allowance from extra use."
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "Within the allowance",
+          "lead": "Monthly use x≥0, base allowance q>0; C(x) is the usage charge only (excluding fixed fee F). For 0≤x≤q, the rate is p1.",
+          "formula": "<math><mrow><msub><mi>C</mi><mn>1</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msub><mi>p</mi><mn>1</mn></msub><mi>x</mi></mrow></math>",
+          "blocks": [
+            {
+              "title": "Meaning",
+              "text": "C is the usage charge; total T=F+C."
+            }
+          ],
+          "cue": "First piece",
+          "takeaway": "Within the allowance, cost is proportional to use."
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "Beyond the allowance",
+          "lead": "For x>q: first q units at p1, extra at p2; C(x) excludes F.",
+          "formula": "<math><mrow><msub><mi>C</mi><mn>2</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msub><mi>p</mi><mn>1</mn></msub><mi>q</mi><mo>+</mo><msub><mi>p</mi><mn>2</mn></msub><mo>(</mo><mi>x</mi><mo>−</mo><mi>q</mi><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "Reading",
+              "text": "p1q + p2(x−q); add F for total."
+            },
+            {
+              "title": "Boundary",
+              "text": "At x=q, C1(q)=C2(q⁺)=p1q, so C is continuous; e.g. q=8, p1=0.6 gives C=4.8 yuan."
+            }
+          ],
+          "cue": "Second piece",
+          "takeaway": "Subtract q before pricing extra use."
+        },
+        {
+          "layout": "methods",
+          "purpose": "example",
+          "title": "Worked example: 8 kWh",
+          "lead": "List A/B parameters; compare at 8 kWh.",
+          "blocks": [
+            {
+              "title": "Parameters",
+              "text": "Rates yuan/kWh. A: q=8, p1=0.6, p2=1.0, F_A=3 yuan; B: first 8 at 0.8, extra 0.9, F_B=0."
+            },
+            {
+              "title": "Calculate",
+              "text": "A: T_A(8)=3+0.6×8=3+4.8=7.8 yuan; B: 0.8×8=6.4 yuan; B saves 1.4 yuan."
+            }
+          ],
+          "cue": "Follow steps",
+          "takeaway": "Add fixed fee, then price extra use."
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "Practice at 12 kWh",
+          "lead": "Use the same A/B parameters; compare at 12 kWh.",
+          "question_id": "q-plan-12",
+          "blocks": [
+            {
+              "title": "Parameters",
+              "text": "Rates yuan/kWh. A: q=8, p1=0.6, p2=1.0, F_A=3 yuan; B: first 8 at 0.8, extra 0.9, F_B=0."
+            },
+            {
+              "title": "Task",
+              "text": "Write T_A(x), find T_A(12), then compare."
+            }
+          ],
+          "cue": "Try it",
+          "takeaway": "Write the function, then compare totals."
+        },
+        {
+          "layout": "comparison",
+          "purpose": "answer",
+          "title": "Answer: Plan B saves 1.8 yuan",
+          "answer_to": "q-plan-12",
+          "blocks": [
+            {
+              "title": "Plan A",
+              "text": "For 0≤x≤8, T_A(x)=3+0.6x; for x>8, T_A(x)=3+0.6×8+1.0(x−8)."
+            },
+            {
+              "title": "Compare",
+              "text": "T_A(12)=3+4.8+4=11.8 yuan; B: 0.8×8+0.9×4=10.0 yuan; 11.8−10.0=1.8 yuan, so B is cheaper."
+            }
+          ],
+          "cue": "Check",
+          "takeaway": "Include fixed fee and extra use."
+        },
+        {
+          "layout": "summary",
+          "purpose": "recap",
+          "title": "Modelling flow",
+          "blocks": [
+            {
+              "title": "Write pieces",
+              "text": "For 0≤x≤q, C(x)=p1x; for x>q, C(x)=p1q+p2(x−q)."
+            },
+            {
+              "title": "Compare",
+              "text": "Total T=F+C; compare T; check boundary continuity and fixed fee F."
+            }
+          ],
+          "cue": "Keep method",
+          "takeaway": "Write pieces, compare, then check fixed fee."
+        }
+      ]
+    }
+  }
+}
