@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-CRS-012",
+  "fingerprint": "603510a7fbf31f73094d5e748d62e13c38068d919f612ec67ce43cbe9309ad54",
+  "call_id": "6fb9fb6d7be249b5af47a6b4feef8726",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d8f3c51b159ba4a2f37630beb93ede49972bf53db465063c2838591eef42d132",
+  "image_sha256": [],
+  "usage": {
+    "input": 50537,
+    "output": 19410,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18613,
+    "totalTokens": 69947
+  },
+  "outcome": "completed",
+  "output_sha256": "4b6619a986a1edab3d01868b414a685a942e3222cb962e86180beed84c1b3d43",
+  "completed_at": "2026-12-13T03:50:32.916799+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English title/takeaway drop the restrictive 'only' from the Chinese ('r 只描述线性关系'; 'r 只度量线性关联'). 'r describes linear links' and 'r measures linear association, not causation' do not explicitly state that Pearson r captures only linear association, weakening the key limitation that r can be near zero despite a strong nonlinear relation. Correct to 'r measures only linear association' / 'r describes linear association only, not causation.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English page 4 changes the causal-inference instruction. Chinese takeaway: '关联、时间顺序、排除混杂，才更支持因果。' English: 'Check association, time order, and confounders.' 'Check' is weaker than 'rule out' and the English omits that these criteria make causal evidence stronger. The lead 'A summer association with a shared cause' also pre-announces the confounder instead of '用一个夏季例子拆解正相关'. Correct the takeaway to 'Association, time order, and ruling out confounders make causal evidence stronger' and align the lead with the Chinese instructional step."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English page 5 is not a clear equivalent of the Chinese. 'Problem practice and scores' is ambiguous (can read as 'practice problems and scores'), and 'daily problem-practice time' is not standard English for '每天刷题时间'. The block 'Can problem practice be said to raise scores?' is awkward and 'both paths' is unclear because no paths have been introduced. Use 'Practice: time spent on problems and scores', 'time spent practising problems each day', 'Does this show that practice raises scores?', and 'Name one confounder and the two paths from it.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English page 6 overstates and compresses the Chinese answer. Chinese: '学习基础可能同时影响两者：基础→更多刷题；基础→更高成绩。' This presents a possible confounder with two separate paths. English: 'Prior attainment → more problem practice and higher scores' drops '可能' (may) and collapses the two arrows into one compound outcome. The lead 'One valid confounder' is also stronger than '一个合理混杂因素' (a plausible/reasonable confounder). Correct to 'Prior attainment may affect both: prior attainment → more practice; prior attainment → higher scores' and 'One plausible confounder can undermine the causal conclusion.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: −1≤r≤1 is correctly stated, and the nonzero-variance condition is present; the only precision defect is the English omission of 'only' in the title/takeaway.",
+      "Page 4: r>0 is correctly interpreted as association, not causation; heat is a valid common-cause illustration. The English takeaway weakens '排除混杂' to 'check confounders' and omits the causal-evidence conclusion.",
+      "Page 5: The survey is explicitly hypothetical ('假设'); practice q1 asks for a confounder and two paths, and the answer is not shown on the practice page. The English title/lead wording is ambiguous.",
+      "Page 6: The Chinese answer gives prior attainment as a possible confounder with two paths to practice and scores; English collapses those paths and drops 'may'. The q1/answer_to pairing is structurally correct.",
+      "Deck-level: six cards in each language, same order; no arithmetic or formula errors found; no answer leakage; no real-exam or external-data provenance claims found."
+    ]
+  }
+}
