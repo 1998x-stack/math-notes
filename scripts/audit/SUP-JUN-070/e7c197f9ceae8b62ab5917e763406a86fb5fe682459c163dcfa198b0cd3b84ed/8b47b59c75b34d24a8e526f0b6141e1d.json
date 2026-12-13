@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-070",
+  "fingerprint": "e7c197f9ceae8b62ab5917e763406a86fb5fe682459c163dcfa198b0cd3b84ed",
+  "call_id": "8b47b59c75b34d24a8e526f0b6141e1d",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "c4e9e7ef4cc37300a74a73e4fef28d4251e03a90101826a277a7a0fbf881dac2",
+  "image_sha256": [],
+  "usage": {
+    "input": 51777,
+    "output": 22803,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21611,
+    "totalTokens": 74580
+  },
+  "outcome": "completed",
+  "output_sha256": "057dcfbcc963b13728c8792a755ce3afced6daaea702447a3cc8a90e60d54867",
+  "completed_at": "2026-12-13T00:49:13.109381+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English series 'Lower Secondary Statistics · Summary Measures' omits the '补充' (supplement) present in the Chinese series. For an editorial syllabus extension, keep the supplement status visible: use 'Lower Secondary Statistics Supplement · Summary Measures' or equivalent."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The variance convention is not explicit. The numeric examples use the divisor n (population-style variance), but the text only says '初中常用定义' / 'common school definition'. State s_x^2 = (1/n)Σ(x_i−x̄)^2 (or equivalent) so the worked values 2, 8, 5 and 45 are unambiguous, especially in English."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The title '均值平移，方差平方缩放' / 'Means shift, variance scales' is mathematically incomplete: ybar = a xbar + b means the mean is scaled by a and then shifted by b, not merely shifted; the English title also omits that variance scales by a^2. Retitle to '均值按 a 缩放再加 b；方差乘 a²' / 'Mean scales by a then shifts; variance scales by a²'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The title '先求原值，再套公式' / 'Find the original values first' does not match the worked example: the original data and the original mean/variance are already given, and the card only computes the new mean and variance. Retitle to '用原均值和方差套公式' / 'Use the given original mean and variance', or actually show the original variance computation."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The recap is titled '三步求新方差' / 'New variance in steps', but its three blocks include '平移 (只改均值)' and '新均值 a×原均值+b', neither of which is a step for finding the new variance. The order shift-then-scale can also suggest the wrong operation order for y=ax+b. Retitle to '新均值和方差' / 'New mean and variance' and order the actual operations: new mean = a×old mean+b; new variance = a²×old variance; b does not affect variance."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English uses the undefined abbreviation 'SD' in 'SD ×|a|'; the Chinese spells out '标准差'. For lower-secondary learners, write 'standard deviation' or define 'SD' explicitly."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English takeaway 'Do not drop the negative sign; after squaring it is gone' is ambiguous: it does not say that the negative sign must be kept in the mean but is removed by squaring in the variance. Rewrite as 'Keep the negative sign in the mean; squaring removes it in the variance, so the variance is positive'."
+      }
+    ],
+    "evidence": [
+      "Page 4: x=1,2,3,4,5 has mean 3 and squared deviations 4+1+0+1+4=10; 10/5=2. y=2x−1 gives 1,3,5,7,9 with mean 5 and squared deviations 16+4+0+4+16=40; 40/5=8. The arithmetic is correct under the n-divisor convention.",
+      "Page 5: x=2,4,6,8 has mean 5 and squared deviations 9+1+1+9=20; 20/4=5. y=−3x+2 gives −4,−10,−16,−22 with mean −13 and squared deviations 81+9+9+81=180; 180/4=45. The practice and answer are mathematically correct under the same convention.",
+      "Page 3: y_i−ybar = (a x_i+b)−(a xbar+b)=a(x_i−xbar). Squaring and averaging gives s_y²=a²s_x², so the derivation formula is correct.",
+      "Page 6: new mean = −3·5+2=−13; new variance = (−3)²·5=45. The negative sign is correctly retained in the mean and removed by squaring in the variance.",
+      "Page 0: the Chinese series contains '补充'; the English series does not, so the editorial supplement scope is not preserved in translation.",
+      "Page 2: the English title 'Means shift, variance scales' omits both the affine scaling of the mean and the square in the variance, although the displayed formula is correct.",
+      "Page 7: the three recap blocks are '平移/只改均值', '伸缩/方差×a²', and '新均值/a×原均值+b'; the first and third are not steps for computing the new variance."
+    ]
+  }
+}
