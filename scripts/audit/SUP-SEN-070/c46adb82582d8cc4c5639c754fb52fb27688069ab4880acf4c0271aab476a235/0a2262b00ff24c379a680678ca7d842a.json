@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-070",
+  "fingerprint": "c46adb82582d8cc4c5639c754fb52fb27688069ab4880acf4c0271aab476a235",
+  "call_id": "0a2262b00ff24c379a680678ca7d842a",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6a9fc67bb8309824a26890e723eda88b152b73046718b778d8e90d59e1a25266",
+  "image_sha256": [],
+  "usage": {
+    "input": 51603,
+    "output": 23884,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23331,
+    "totalTokens": 75487
+  },
+  "outcome": "completed",
+  "output_sha256": "c0befc8517b12afbd688309229c9ec6f3ef72ba7db9c296b7ccca0a6eb5ae296",
+  "completed_at": "2026-12-13T02:18:51.992720+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The unit-circle figure_spec only contains degrees=210, but the caption and formula compare 210° with 30°. The specified diagram therefore does not show the 30° reference point needed to see the origin symmetry or the sign flip. Use a figure_scene with both 30° and 210° points, or remove the two-point comparison from the caption."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The unit-circle figure_spec only contains degrees=150, but the caption compares 150° with 30° as a y-axis reflection. The specified diagram does not show the 30° reference point, so the symmetry is asserted rather than visually demonstrated. Use a two-point figure_scene or revise the caption."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English lead 'Cosine reads x' is ambiguous because x is already the angle variable in the same sentence. The Chinese says 横坐标. Change it to 'Cosine reads the x-coordinate' (and use 'sine reads the y-coordinate' on page 2 for parallelism)."
+      }
+    ],
+    "evidence": [
+      "Page 2: 210° = π+π/6, and sin(210°)=sin(7π/6)=-1/2=-sin(π/6); the identity and numerical value are correct.",
+      "Page 3: 150° = π−π/6, and cos(150°)=cos(5π/6)=-√3/2=-cos(π/6); the identity and numerical value are correct.",
+      "Pages 4–5: examples correctly evaluate sin(7π/6)=-1/2 and cos(5π/6)=-√3/2; QIII sine negative and QII cosine negative are correct.",
+      "Page 7: π+π/9=10π/9 is in QIII, so sin(π+π/9)<0; π−π/9=8π/9 is in QII, so cos(π−π/9)<0. Both answers are correct.",
+      "Page 8: sin(π+x)=-sin x and cos(π−x)=-cos x are valid for all real x; the Chinese and English formulas match.",
+      "Translation check: all mathematical formulas and answers match across languages; the only required translation fix is the ambiguous 'Cosine reads x' wording on page 3."
+    ]
+  }
+}
