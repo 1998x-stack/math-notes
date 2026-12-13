@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-068",
+  "fingerprint": "7345a350223528ef35eb11be21f7aee0809937975c84fd9093e698c65555fa3a",
+  "call_id": "d8be7c477ce64fa39e3ed6376e4d4fc2",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "4276f662d73b924a3e3c46478512c84fcd5ddee25e47ea490cf9db0dee6625a6",
+  "image_sha256": [],
+  "usage": {
+    "input": 50721,
+    "output": 22389,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21581,
+    "totalTokens": 73110
+  },
+  "outcome": "completed",
+  "output_sha256": "9f7a0f3ddae88cbddc76f178166aba74a9d2eb7b96e5f979dc7e68424555259a",
+  "completed_at": "2026-12-13T00:42:06.586435+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Title says '4 tasks, 4 charts' / '4类任务，4种图' but page 2 lists only three (bar, line, pie); the histogram/distribution task is deferred to page 3. Add the fourth block or retitle page 2 to three tasks and make page 3 explicitly the fourth."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "zh-CN lead '先看数据类型' conflicts with the deck goal and page 2's task-based rule '先问要回答什么'; en says 'Match the task', so the pair is not equivalent. Use one consistent principle: task + data type, then axes/totals."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The key pie-chart condition is stated as '互斥且穷尽' / 'exclusive and exhaustive' without a student-friendly definition, and is repeated on page 7. For middle-school student-feed, define it as 'categories do not overlap and together make the whole' before using the formal terms."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The answer's check '百分比合计100%' / 'Shares total 100%' is unconditional after the 'otherwise bars' branch. If categories overlap or do not exhaust the whole, percentages need not sum to 100. Qualify the check to the pie-chart branch; for bars showing shares, state the denominator and allow overlapping shares. en also drops '总人数' as 'total'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The histogram caption uses frequency density ('柱高=频数÷组距' / 'height = frequency ÷ bin width') without defining it; the figure heights are 2,4,5,3 while the counts 10,20,25,15 are not shown, so middle-school students cannot verify it. Either explain frequency density and show counts, or use a frequency-height histogram appropriate to the stage."
+      }
+    ],
+    "evidence": [
+      "Page 4: 20%×360°=72°, 30%×360°=108°, 10%×360°=36°, 40%×360°=144°; sum=360°, shares sum=100%, so the worked example is correct.",
+      "Page 3: bin width=5; counts 10,20,25,15 give heights 2,4,5,3 and areas 10,20,25,15; max height 5 fits y-bound 6. The geometry is consistent, but the density convention is not defined for the stage.",
+      "Page 6-7: 4 clubs is categorical comparison; a bar chart is correct. A pie chart is valid only if each participant belongs to one club and the four clubs cover all participants; otherwise a percentage bar chart is appropriate. The conditional branch is present, but the final check is not conditional.",
+      "Pages 2 and 7: The deck uses '互斥且穷尽'/'exclusive and exhaustive' as an unexplained prerequisite for pie charts; this is the central condition for the answer, so the omission is pedagogical, not cosmetic.",
+      "Source scope: topic is an editorial supplement with grade=null and source.kind=editorial_syllabus_extension; the decks say '初中'/'Lower secondary' but do not claim an exact grade or official syllabus coverage, so no source overclaim found.",
+      "Translations: page 1 leads differ in principle (data type vs task); page 7 en 'state source and total' omits the Chinese '总人数'; these are non-equivalent even though the numerical examples match."
+    ]
+  }
+}
