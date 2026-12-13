@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-065",
+  "fingerprint": "4ca04306179d9257129cabc0432dd5895a3ae6cf6a2a25d281b6c3bfb0024eaa",
+  "call_id": "418545a439cd4ebdbba7940dd012fc2c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e8dd4b651e016679a5387a23a37855ba1d7fe4d323ebbcc10434d63ed3910154",
+  "image_sha256": [],
+  "usage": {
+    "input": 51269,
+    "output": 18377,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17930,
+    "totalTokens": 69646
+  },
+  "outcome": "completed",
+  "output_sha256": "0c5435539ea5fd78c381f784135b7ac210e6cf835e252e06addc39b21193bf08",
+  "completed_at": "2026-12-13T00:37:07.779832+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The direction summary on page 6 (echoed on pages 3 and 5) omits the condition P≠C. If P=C, the formula gives P'=C, so 'same/opposite side of C' is undefined; for k=1, P'=P also makes 'side' wording imprecise. Add 'for P≠C' and state that the centre is fixed."
+      }
+    ],
+    "evidence": [
+      "Page 3: C=(1,2), P=(3,4), k=2 gives x'=1+2(3−1)=5 and y'=2+2(4−2)=6; CP'=(4,4)=2(2,2)=2CP, so P'=(5,6) is correct.",
+      "Pages 4–5: C=(−1,1), P=(2,3), k=−2 gives x'=−1+(−2)(3)=−7 and y'=1+(−2)(2)=−3; CP'=(−6,−4)=−2(3,2), so P'=(−7,−3) and the length ratio 2 are correct; the answer appears only on page 5 after the practice page.",
+      "Page 2: x'=u+k(x−u), y'=v+k(y−v) with k≠0 is the correct centre-homothety formula; no figure, endpoint or domain issue.",
+      "ZH/EN comparison: card order, givens, formulas, practice/answer pairing and summary statements match; no mathematical divergence found.",
+      "Edge case: with C=(0,0), P=C, k=−2, the formula gives P'=C, so the 'same/opposite side of C' statements on pages 3/5/6 are undefined; this requires the P≠C qualification."
+    ]
+  }
+}
