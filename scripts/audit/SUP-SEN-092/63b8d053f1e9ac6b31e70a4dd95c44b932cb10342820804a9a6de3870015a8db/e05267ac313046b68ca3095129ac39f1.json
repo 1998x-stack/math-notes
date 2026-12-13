@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-092",
+  "fingerprint": "63b8d053f1e9ac6b31e70a4dd95c44b932cb10342820804a9a6de3870015a8db",
+  "call_id": "e05267ac313046b68ca3095129ac39f1",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "c007a6eb11e8d1e46ce4c27067694a0e077ced879b7a5a062ef1f591133c63db",
+  "image_sha256": [],
+  "usage": {
+    "input": 51414,
+    "output": 14012,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13272,
+    "totalTokens": 65426
+  },
+  "outcome": "completed",
+  "output_sha256": "c0cdb1a2e4340a3d7fa3c15bbf676c2eda5246a387e74d3b569f3fe47b081c7b",
+  "completed_at": "2026-12-13T02:55:10.648917+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The concept card uses l_t ('把候选 (x,y) 代入 l_t' / 'Substitute a candidate (x,y) into l_t') before defining l_t; neither language states that l_t is u(t)x+v(t)y+w(t)=0. Correction: define l_t explicitly before the substitution."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The zero-polynomial test omits necessary hypotheses: 'P(t)=0 for all allowed t implies P is the zero polynomial with all coefficients 0' requires P (hence u,v,w) to be polynomial and the allowed t-set to be infinite; also '只验有限个 t 不够' is overbroad unless no degree bound is known. Correction: state these assumptions and qualify the finite-sample warning."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The focal-chord proof uses t1,t2 without restating their definition on this card: it jumps from 'chord meets at A and B' to x_A x_B=t1²t2² and '代入 F(1,0)'. Correction: restate A(t1²,2t1), B(t2²,2t2), t1≠t2, and show the chord equation before substituting F(1,0)."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover is not pedagogically equivalent to the Chinese: zh title '消参找定点与定值' and lead '再证焦点弦端点的坐标乘积为定值' become 'Fixed point and value' and 'prove a constant product', losing the eliminate-parameter method cue and the object x_A x_B. Correction: restore 'eliminate the parameter' and specify the product x_A x_B of the focal chord endpoints."
+      }
+    ],
+    "evidence": [
+      "Page 3: substituting A(t1²,2t1) into (t1+t2)y=2x+2t1t2 gives LHS=2t1(t1+t2) and RHS=2t1²+2t1t2, so the chord equation is correct; with t1t2=2 it becomes (t1+t2)y=2x+4, and (-2,0) satisfies 0=2(-2)+4.",
+      "Pages 4-5: with t1t2=-2 the chord equation is (t1+t2)y=2x-4; (2,0) satisfies 0=2(2)-4, so the practice answer is correct.",
+      "Page 6: substituting F(1,0) into (t1+t2)y=2x+2t1t2 gives 0=2+2t1t2, hence t1t2=-1 and x_A x_B=t1²t2²=1, provided the parameterization is restated.",
+      "Page 2: as written the general zero-polynomial claim lacks the polynomial and infinite-domain hypotheses; for example, P(t)=sin(πt) on integer t vanishes on infinitely many allowed t without being the zero polynomial.",
+      "Pages 1 and 6: English/Chinese comparison shows the worked mathematics matches except for the cover information loss and the missing t1,t2 parameterization on page 6."
+    ]
+  }
+}
