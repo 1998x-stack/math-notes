@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-099",
+  "fingerprint": "a7ebc4262b82751145bae9f1b7ffe720304123ad8a9777f1fd24b52b0197fb10",
+  "call_id": "e54d66eb5fe1414c832ea08f51c4a77b",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "eb5a9ecc34901aff74c9f8bea5c56d91c6a92495c788fec00e8855ae300cffcb",
+  "image_sha256": [],
+  "usage": {
+    "input": 51826,
+    "output": 10825,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10319,
+    "totalTokens": 62651
+  },
+  "outcome": "completed",
+  "output_sha256": "15e151e131ef51d90f17c86798643417c0d3d7fe69cc7eb47e422f5209091d6f",
+  "completed_at": "2026-12-13T02:55:21.113044+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover takeaway says 'check minima', but the log inequality is proved by finding the maximum of g(x)=ln x−x+1 at x=1. Replace with 'check extrema' or 'check the minimum/maximum' so the method matches the proof and the Chinese '看最值'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The zh-CN takeaway contains the English fragment 'At x=0' in an otherwise Chinese sentence. Replace with '当 x=0 时，f 取最小值 0……' to keep the deck monolingual and equivalent to the English version."
+      }
+    ],
+    "evidence": [
+      "Page 2: slope of y=e^x at (0,1) is e^0=1, so tangent is y=1+x; e^x−(1+x) has minimum 0 at x=0, giving equality only at x=0.",
+      "Page 3: f(x)=e^x−1−x, f'(x)=e^x−1; f'<0 for x<0 and f'>0 for x>0; f(0)=0, so f≥0 for all real x.",
+      "Page 4: h(x)=e^x−x, h'(x)=e^x−1; h(0)=1; the sign change from negative to positive makes this the global minimum 1, hence e^x−x≥1.",
+      "Pages 5-6: g(x)=ln x−x+1 on x>0, g'(x)=1/x−1; g'>0 on (0,1), g'<0 on (1,∞), g(1)=0; thus g has maximum 0 and ln x≤x−1 with equality at x=1.",
+      "Page 7: domains and equality cases are correct: e^x≥1+x for x∈R with equality at 0; ln x≤x−1 for x>0 with equality at 1.",
+      "No figures are used, so there is no SVG geometry or label alignment to verify; the mathematical issue is the page 1 method wording, not the core inequalities."
+    ]
+  }
+}
