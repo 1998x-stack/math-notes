@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-077",
+  "fingerprint": "42488a81272fc871f3ae094109cf303b7d83bf210148e6dcb9e46f57c6e3d5b5",
+  "call_id": "71f62c8f421a4f2ab0816c07eabd7bd8",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "29a537bf1889202fb4e21db81a2a48b7a458dd37dd8ef0b17a725a7f2c7f8ee6",
+  "image_sha256": [],
+  "usage": {
+    "input": 50560,
+    "output": 10635,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10120,
+    "totalTokens": 61195
+  },
+  "outcome": "completed",
+  "output_sha256": "0624d124ac4eb9a21db908ba5747133c52b3b1dd26e5a95b2bab7486e2804aff",
+  "completed_at": "2026-12-13T00:54:51.093680+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English takeaway says 'scale denominator (the lower number of the scale ratio)'. For 1:2000 the second term is 2000, not a 'lower number'; this conflicts with the correct divisor and with the Chinese '比例尺后项'. Replace it with 'the second term n in 1:n' or 'divide by 2000', keeping the same-unit condition."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level goal/cover promises choosing a scale, drawing a campus plan and recording measurement error, but the sequence only converts given lengths and checks one area ratio. There is no campus measurement/paper constraint, no scale-selection or drawing task, and no worked error calculation. Add such a task/card or narrow the title and goal."
+      }
+    ],
+    "evidence": [
+      "Page 3: 60 m = 6000 cm; 6000/2000 = 3 cm; reverse check 3*2000 = 6000 cm = 60 m.",
+      "Page 4: 60 m x 40 m under 1:2000 gives 3 cm x 2 cm; map area 6 cm^2; 6*2000^2 = 24,000,000 cm^2 = 2400 m^2, matching actual area 2400 m^2.",
+      "Pages 5-6: 36 m = 3600 cm, 3600/1200 = 3 cm; 24 m = 2400 cm, 2400/1200 = 2 cm; map area 6 cm^2; 6*1200^2 = 8,640,000 cm^2 = 864 m^2, matching 36*24 m^2.",
+      "Page 2 Chinese '比例尺后项' correctly denotes the second term 2000; English 'lower number' is not an equivalent description of 1:2000 and could suggest dividing by 1.",
+      "Pages 1 and 7 claim a campus drawing/measurement-error project, but no card supplies campus measurements, paper limits, a drawing step or an error-propagation calculation; page 2 only states the scale-selection rule."
+    ]
+  }
+}
