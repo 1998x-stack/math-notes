@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-049",
+  "fingerprint": "84252935fa1b9a82038c2a053b7fb4798299b9245887fae017020b2c843b7c0e",
+  "call_id": "3dda2c727b6a423f8af83736496d7fd2",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "95cce6ba099d2fe9a542524adbecfeb7ffe961a2c9f664786a3081595d230608",
+  "image_sha256": [],
+  "usage": {
+    "input": 51382,
+    "output": 8399,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 7952,
+    "totalTokens": 59781
+  },
+  "outcome": "completed",
+  "output_sha256": "f40606cec8dc11ce95c9de5e4a623f0c2fee7ff2ecd9a2e5d6b30d4cb0b04344",
+  "completed_at": "2026-12-13T00:04:41.567823+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English translation omits a mathematical instruction present in Chinese: Chinese says “该段用合作效率乘该段用时” (multiply the combined rate by that stage’s time), while English only says “Use the combined rate for that stage.” Add the multiplication by stage time so the English deck gives the complete work calculation and preserves pedagogical equivalence."
+      }
+    ],
+    "evidence": [
+      "Page 3 example: (1/6 + 1/12)t = 1 gives (1/4)t = 1, so t = 4 days; check A does 4/6 and B does 4/12, and 4/6 + 4/12 = 2/3 + 1/3 = 1.",
+      "Pages 5–6 practice: A works 5 days, so 5/10 = 1/2 is done; remaining work is 1/2. Combined rate is 1/10 + 1/15 = 3/30 + 2/30 = 1/6. Thus t = (1/2)/(1/6) = 3 more days. Check A total 8 days and B 3 days: 8/10 + 3/15 = 0.8 + 0.2 = 1.",
+      "Page 2: formula 1 = (1/a + 1/b)t with a,b > 0 is correct for constant, additive work rates; the deck explicitly states this condition.",
+      "Page 4 Chinese: W1 + W2 = 1 and joint-stage work uses combined rate multiplied by stage time. English preserves W1 + W2 = 1 but omits the multiplication-by-time instruction.",
+      "Pages 1 and 7 correctly distinguish shared work (add rates) from staged work (add work done). No figure or answer-leak issue found; practice answer follows only after the practice page."
+    ]
+  }
+}
