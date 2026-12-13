@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-118",
+  "fingerprint": "449911ee7d5053bbf0c79326c1ae40cbd5a1d21df805d8ccbcf951fa5343b262",
+  "call_id": "98578b1138b24273bfa504fa73aa877f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "80e323acdfbd91fb3c907d2ed5a9d511868e54550e586035f18748523dabe5e5",
+  "image_sha256": [],
+  "usage": {
+    "input": 52083,
+    "output": 19120,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18485,
+    "totalTokens": 71203
+  },
+  "outcome": "completed",
+  "output_sha256": "cde51d9c863831675abc6dab4ad0dd9b8b7aae59bcccdeddf123c8b1122d0bed",
+  "completed_at": "2026-12-13T03:30:04.177682+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English card 7 is not fully equivalent to the Chinese on the key interpretation page. The title 'Rejection ≠ causation' omits 'of independence'; the lead drops 'only' and 'data ... independence model'; the wrong inference drops 'necessarily'; the correct statement's '(statistical)' is ambiguous instead of 'this is a statistical judgement'; the 'Also check' list omits 'variable definitions'; and the takeaway says 'is not causation' instead of 'is not proof of causation' (Chinese '不是因果证明'). Restore the precise non-causation wording and the full checklist."
+      }
+    ],
+    "evidence": [
+      "Deck-level: both languages use the same 9-card teaching sequence and the same H0/H1, χ² formula, 2×2 example and paired practice/answer structure; no figure claims or external provenance are present.",
+      "Example (pages 4-6), both languages: row totals 40,40; column totals 50,30; n=80; expected counts 25,15,25,15; χ²=(30−25)²/25+(10−15)²/15+(20−25)²/25+(20−15)²/15=16/3≈5.333; df=1; α=0.05 critical value 3.841; 5.333>3.841, so reject independence, with explicit non-causation warning.",
+      "Practice (pages 8-9), both languages: success/failure totals 40/40, row totals 40/40, n=80; all four expected counts are 20; χ²=4×(4²/20)=3.2; df=1; 3.2<3.841, so fail to reject H0 (independence); feedback correctly says this is insufficient evidence, not proof of independence or causation.",
+      "Definitions/conditions: H0 independence vs H1 not independent, Eij=Ri×Cj/n, Eij>0, df=(r−1)(c−1), and the Eij<5 warning are correctly stated; the example and practice both satisfy the expected-count condition in the worked context.",
+      "Translation comparison: pages 1-6 and 8-9 are mathematically and pedagogically equivalent in Chinese and English; page 7 has the specific omissions listed in the issue.",
+      "Source/scope: the material is presented as a high-school statistics supplement, not as an official exam item or verified curriculum mapping; no fabricated source or causal claim is made."
+    ]
+  }
+}
