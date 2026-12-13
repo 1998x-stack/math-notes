@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-CRS-012",
+  "fingerprint": "603510a7fbf31f73094d5e748d62e13c38068d919f612ec67ce43cbe9309ad54",
+  "call_id": "abf9647308c54e168e52cbe32eab8174",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "aabce0e9843db3e74bd90262bb34e19427b0656f1d1b8c9a148826de54da14d2",
+  "image_sha256": [],
+  "usage": {
+    "input": 50542,
+    "output": 10566,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9898,
+    "totalTokens": 61108
+  },
+  "outcome": "completed",
+  "output_sha256": "55a706145e8c92633407eb01a0a2778f348ce10382d236905b00df8796cccc90",
+  "completed_at": "2026-12-13T03:48:08.794472+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Correlation ≠ cause' is not equivalent to Chinese '相关≠因果' or the standard concept 'correlation is not causation'. Replace with 'Correlation ≠ causation' (or 'Correlation is not causation')."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English card drops the direction and 'alone' qualifier: zh lead says '夏季正相关' but en says 'summer association'; zh says 'r>0 只表明正相关，不能单独证明因果' but en says 'r>0 shows association, not causation.' Revise to 'positive association/positive correlation' and 'cannot by itself prove causation' so the worked example matches the Chinese and the r>0 formula."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English practice title 'Practice: practice and scores' is redundant and 'daily practice time' is ambiguous; '刷题' means problem practice/drilling, not generic practice. Use e.g. 'Practice: problem practice and maths scores' and 'daily problem-practice time'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Both languages present '某校调查发现' / 'A school survey found' as an empirical finding without a source or hypothetical marker. Reframe as 'Suppose a school survey found...' / '假设某校调查发现...' or explicitly label the scenario hypothetical to avoid a fabricated survey/source claim."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level series/eyebrow label the cross-level, grade-null supplement as '高中数学' / 'High school mathematics' while the source is the 2022 compulsory-education curriculum standard. Use a cross-level/neutral stage label or clearly distinguish audience from curriculum mapping; do not imply high-school curriculum alignment."
+      }
+    ],
+    "evidence": [
+      "Page 2: checked Pearson bound −1≤r≤1 with nonzero variances; r near 0 correctly described as weak linear association rather than no relation; formula and condition are mathematically valid.",
+      "Pages 3–4: checked the common-cause, reverse-causality, and selection-bias alternatives; the ice-cream/drowning scenario correctly uses summer heat as a common cause and only claims r>0, not causation. No P0 math error found.",
+      "Page 5: independently solved the practice: prior attainment is a valid confounder; paths prior attainment→more problem practice and prior attainment→higher scores explain the positive association; the stated answer correctly says correlation alone cannot prove causation. Answer is on page 6 and matches q1; no answer leakage on page 5.",
+      "Page 6: feedback is correctly paired with q1 and gives a valid confounder-based rebuttal; the causal conclusion is properly withheld.",
+      "Translation check found the listed P1 omissions/terminology issues on pages 1, 4, and 5; these are not P0 mathematical errors but prevent a clean pass under sentence-by-sentence equivalence."
+    ]
+  }
+}
