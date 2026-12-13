@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S2-C05-06",
+  "fingerprint": "5aeadc5098eba58d358b6575fde54da5ac3b341dc154795dbca5636c88ffe6a0",
+  "call_id": "c77d542628574e15a3ccb4a7b6b459c0",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "1b88e27990b8cae6150083ab776ad210f32b0004cd5338a0a7e5cce40664dbe0",
+  "image_sha256": [],
+  "repair_round": 0,
+  "usage": {
+    "input": 49567,
+    "output": 18893,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16374,
+    "totalTokens": 68460
+  },
+  "outcome": "completed",
+  "output_sha256": "79a76d61264b1893fe87536bc9cf4a3c38457f06d31b57d0cc60002ef69e1351",
+  "completed_at": "2026-12-13T01:54:49.460058+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "离散检验：临界域与实际显著性",
+      "series": "A-Level S2 · 假设检验",
+      "theme": "textbook",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "mode": "student-feed",
+      "goal": "为单尾二项检验选择整数拒绝域，并计算实际显著性。",
+      "cards": [
+        {
+          "title": "离散临界域",
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "A-Level S2 · 单尾检验",
+          "lead": "为离散检验选整数边界，并重算实际显著性。",
+          "blocks": [
+            {
+              "title": "目标",
+              "text": "不把名义 α 当作实际尾概率。"
+            }
+          ],
+          "cue": "先看边界",
+          "takeaway": "临界域是整数集合，实际 α 要重算。"
+        },
+        {
+          "title": "名义 α 与实际 α",
+          "layout": "concept",
+          "purpose": "explain",
+          "eyebrow": "核心区别",
+          "lead": "离散分布只有整数取值，因此临界域要试边界。",
+          "formula": "<math display='block'><msub><mi>α</mi><mtext>实际</mtext></msub><mo>=</mo><msub><mi>P</mi><mn>0</mn></msub><mo>(</mo><mi>X</mi><mo>∈</mo><mi>C</mi><mo>)</mo><mo>≤</mo><mi>α</mi></math>",
+          "blocks": [
+            {
+              "title": "拒绝域",
+              "text": "C 是整数集合；不同 c 给出不同尾概率。"
+            },
+            {
+              "title": "实际水平",
+              "text": "α_actual 由 H0 分布直接计算。"
+            }
+          ],
+          "cue": "区分两者",
+          "takeaway": "先定整数域，再用 H0 算尾概率。"
+        },
+        {
+          "title": "例：右尾 α=0.05",
+          "layout": "derivation",
+          "purpose": "example",
+          "eyebrow": "二项检验",
+          "lead": "H0 的 p=0.3，n=20，右尾检验。",
+          "formula": "<math display='block'><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>p</mi><mo>=</mo><mn>0.3</mn><mo>,</mo><msub><mi>H</mi><mn>1</mn></msub><mo>:</mo><mi>p</mi><mo>&gt;</mo><mn>0.3</mn><mo>,</mo><mi>n</mi><mo>=</mo><mn>20</mn><mo>,</mo><mi>α</mi><mo>=</mo><mn>0.05</mn></math>",
+          "blocks": [
+            {
+              "title": "试 c=9",
+              "text": "P₀(X≥9)≈0.113>0.05，不可作拒绝域。"
+            },
+            {
+              "title": "试 c=10",
+              "text": "P₀(X≥10)≈0.0480≤0.05，最小整数边界是 10。"
+            }
+          ],
+          "cue": "从边界试起",
+          "takeaway": "X≥10 时，实际显著性 ≈0.0480≤0.05。"
+        },
+        {
+          "title": "练习：左尾 c",
+          "layout": "concept",
+          "purpose": "practice",
+          "eyebrow": "独立试做",
+          "lead": "H0 的 p=0.4，n=15，左尾检验。",
+          "formula": "<math display='block'><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>p</mi><mo>=</mo><mn>0.4</mn><mo>,</mo><msub><mi>H</mi><mn>1</mn></msub><mo>:</mo><mi>p</mi><mo>&lt;</mo><mn>0.4</mn><mo>,</mo><mi>n</mi><mo>=</mo><mn>15</mn><mo>,</mo><mi>α</mi><mo>=</mo><mn>0.05</mn></math>",
+          "blocks": [
+            {
+              "title": "任务",
+              "text": "求最大整数 c，使 X≤c 且 P₀(X≤c)≤0.05。"
+            }
+          ],
+          "question_id": "practice-1",
+          "cue": "先试整数",
+          "takeaway": "把候选 c 的尾概率与原假设水平比较。"
+        },
+        {
+          "title": "答案：X≤2",
+          "layout": "comparison",
+          "purpose": "answer",
+          "answer_to": "practice-1",
+          "eyebrow": "反馈",
+          "lead": "检查 c=2 与 c=3 的尾概率。",
+          "formula": "<math display='block'><msub><mi>P</mi><mn>0</mn></msub><mo>(</mo><mi>X</mi><mo>≤</mo><mn>2</mn><mo>)</mo><mo>≈</mo><mn>0.0271</mn><mo>≤</mo><mn>0.05</mn></math>",
+          "blocks": [
+            {
+              "title": "c=2",
+              "text": "P₀(X≤2)≈0.0271≤0.05，保留。"
+            },
+            {
+              "title": "c=3",
+              "text": "P₀(X≤3)≈0.0905>0.05，不保留。"
+            }
+          ],
+          "cue": "核对实际 α",
+          "takeaway": "临界域 X≤2；实际显著性 ≈0.0271。"
+        },
+        {
+          "title": "检查流程",
+          "layout": "summary",
+          "purpose": "recap",
+          "eyebrow": "复习",
+          "lead": "每一步都回到原假设分布。",
+          "blocks": [
+            {
+              "title": "定尾侧",
+              "text": "由 H1 的方向决定右尾或左尾。"
+            },
+            {
+              "title": "试整数",
+              "text": "离散变量只能取整数，边界 c 要逐个核对。"
+            },
+            {
+              "title": "算实际",
+              "text": "在原假设下计算 P₀(X∈C)≤α。"
+            }
+          ],
+          "cue": "按序检查",
+          "takeaway": "拒绝域是整数集合，实际显著性必须重算。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Discrete tests: critical regions and actual significance",
+      "series": "A-Level S2 · Hypothesis tests",
+      "theme": "textbook",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "en",
+      "content_type": "notes",
+      "mode": "student-feed",
+      "goal": "Choose an integer rejection region for a one-tailed binomial test and compute its actual significance.",
+      "cards": [
+        {
+          "title": "Critical regions",
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "A-Level S2 · One-tailed tests",
+          "lead": "Choose integer boundaries for discrete tests and recompute actual significance.",
+          "blocks": [
+            {
+              "title": "Goal",
+              "text": "Do not treat nominal α as the actual tail probability."
+            }
+          ],
+          "cue": "Boundaries first",
+          "takeaway": "A critical region is an integer set; actual α is recomputed."
+        },
+        {
+          "title": "Nominal and actual α",
+          "layout": "concept",
+          "purpose": "explain",
+          "eyebrow": "Key distinction",
+          "lead": "Discrete distributions take integer values, so test boundaries.",
+          "formula": "<math display='block'><msub><mi>α</mi><mtext>actual</mtext></msub><mo>=</mo><msub><mi>P</mi><mn>0</mn></msub><mo>(</mo><mi>X</mi><mo>∈</mo><mi>C</mi><mo>)</mo><mo>≤</mo><mi>α</mi></math>",
+          "blocks": [
+            {
+              "title": "Rejection region",
+              "text": "C is an integer set; different c give different tail probabilities."
+            },
+            {
+              "title": "Actual level",
+              "text": "Compute α_actual from the H0 distribution."
+            }
+          ],
+          "cue": "Distinguish",
+          "takeaway": "Set the integer region first, then compute the tail probability under H0."
+        },
+        {
+          "title": "Example: upper tail, α=0.05",
+          "layout": "derivation",
+          "purpose": "example",
+          "eyebrow": "Binomial test",
+          "lead": "Under H0, p=0.3, n=20; upper-tail test.",
+          "formula": "<math display='block'><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>p</mi><mo>=</mo><mn>0.3</mn><mo>,</mo><msub><mi>H</mi><mn>1</mn></msub><mo>:</mo><mi>p</mi><mo>&gt;</mo><mn>0.3</mn><mo>,</mo><mi>n</mi><mo>=</mo><mn>20</mn><mo>,</mo><mi>α</mi><mo>=</mo><mn>0.05</mn></math>",
+          "blocks": [
+            {
+              "title": "Try c=9",
+              "text": "P₀(X≥9)≈0.113>0.05, not allowed."
+            },
+            {
+              "title": "Try c=10",
+              "text": "P₀(X≥10)≈0.0480≤0.05; the smallest integer boundary is 10."
+            }
+          ],
+          "cue": "Test boundaries",
+          "takeaway": "For X≥10, actual significance ≈0.0480≤0.05."
+        },
+        {
+          "title": "Practice: lower tail c",
+          "layout": "concept",
+          "purpose": "practice",
+          "eyebrow": "Try independently",
+          "lead": "Under H0, p=0.4, n=15; lower-tail test.",
+          "formula": "<math display='block'><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>p</mi><mo>=</mo><mn>0.4</mn><mo>,</mo><msub><mi>H</mi><mn>1</mn></msub><mo>:</mo><mi>p</mi><mo>&lt;</mo><mn>0.4</mn><mo>,</mo><mi>n</mi><mo>=</mo><mn>15</mn><mo>,</mo><mi>α</mi><mo>=</mo><mn>0.05</mn></math>",
+          "blocks": [
+            {
+              "title": "Task",
+              "text": "Find the largest integer c such that X≤c and P₀(X≤c)≤0.05."
+            }
+          ],
+          "question_id": "practice-1",
+          "cue": "Try integers",
+          "takeaway": "Compare the candidate c's tail probability with the null level."
+        },
+        {
+          "title": "Answer: X≤2",
+          "layout": "comparison",
+          "purpose": "answer",
+          "answer_to": "practice-1",
+          "eyebrow": "Feedback",
+          "lead": "Check tail probabilities for c=2 and c=3.",
+          "formula": "<math display='block'><msub><mi>P</mi><mn>0</mn></msub><mo>(</mo><mi>X</mi><mo>≤</mo><mn>2</mn><mo>)</mo><mo>≈</mo><mn>0.0271</mn><mo>≤</mo><mn>0.05</mn></math>",
+          "blocks": [
+            {
+              "title": "c=2",
+              "text": "P₀(X≤2)≈0.0271≤0.05; retain."
+            },
+            {
+              "title": "c=3",
+              "text": "P₀(X≤3)≈0.0905>0.05; do not retain."
+            }
+          ],
+          "cue": "Check actual α",
+          "takeaway": "Critical region X≤2; actual significance ≈0.0271."
+        },
+        {
+          "title": "Checklist",
+          "layout": "summary",
+          "purpose": "recap",
+          "eyebrow": "Recap",
+          "lead": "Each step returns to the null distribution.",
+          "blocks": [
+            {
+              "title": "Choose tail",
+              "text": "Use the direction of H1 to choose upper or lower tail."
+            },
+            {
+              "title": "Test integers",
+              "text": "A discrete variable takes integers, so check boundary c."
+            },
+            {
+              "title": "Actual level",
+              "text": "Under the null, compute P₀(X∈C)≤α."
+            }
+          ],
+          "cue": "Review order",
+          "takeaway": "A rejection region is an integer set; actual significance must be recomputed."
+        }
+      ]
+    }
+  }
+}
