@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-077",
+  "fingerprint": "42488a81272fc871f3ae094109cf303b7d83bf210148e6dcb9e46f57c6e3d5b5",
+  "call_id": "0f083aeb486d449aa72140a44b47e1dc",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "8fac071f8a5b34a2dab6be57a1f74ba7f6b74a62cb040e756ec6efb631e8d02c",
+  "image_sha256": [],
+  "usage": {
+    "input": 50498,
+    "output": 24457,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23209,
+    "totalTokens": 74955
+  },
+  "outcome": "completed",
+  "output_sha256": "b2e0e8e67f2a5075e912ee1488f64026b184996415e359fe74950a7eaa2201c7",
+  "completed_at": "2026-12-13T00:53:17.765463+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English page 6 'Area' block ends with a Chinese full stop: '3×2=6 cm²。'. Replace it with an English period and use consistent English punctuation in the English deck."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English page 2 takeaway says 'Map length = actual ÷ scale number.' 'Scale number' is ambiguous: it could mean the scale factor 1/2000 or the denominator 2000. Replace with 'scale denominator (the second number in a 1:n scale)' or state the operation explicitly."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English page 2 block says 'Choose a scale that fits; convert to cm.' The Chinese specifies converting lengths ('长度化成 cm'). Change to 'Choose a scale that fits the paper; convert lengths to cm' so the object of 'convert' is not misread as the scale."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Both languages write '60×40 m' and '3×2 cm' with the unit attached only to the second factor. This is ambiguous; write '60 m × 40 m' and '3 cm × 2 cm' (English: 'Actual 60 m × 40 m; map 3 cm × 2 cm')."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English page 5 asks 'Find map length, width and area.' In English, 'map' naturally modifies only 'length'; specify 'Find the map length, map width and map area' (and consider parallel Chinese wording such as '图上长、图上宽和图上面积')."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "Both languages say 'record measurement error, e.g. 1 cm' without specifying whether the error is in the actual measurement or on the drawing. At 1:2000, a 1 cm map error is 20 m actual, while a 1 cm actual error is much smaller. State the reference and units, e.g. 'record actual measurement error (e.g. ±1 cm) and convert to map length if needed'."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck goal says '并用面积比和误差记录核查' / 'check area ratio and measurement error', but no page demonstrates using an error record to check anything; page 7 only says to record error. Either add an error-check step or revise the goal to 'check area ratio and record measurement error'."
+      }
+    ],
+    "evidence": [
+      "Page 2: 1:2000 means 1 cm map = 2000 cm actual; the formula and lead are correct.",
+      "Page 3: 60 m = 6000 cm; 6000 ÷ 2000 = 3 cm; check 3 × 2000 = 6000 cm = 60 m.",
+      "Page 4: 60 m × 40 m = 2400 m²; at 1:2000 the map is 3 cm × 2 cm = 6 cm²; 6 × 2000² = 24,000,000 cm² = 2400 m²; k² = (1/2000)² = 1/4,000,000.",
+      "Pages 5-6: 36 m = 3600 cm; 3600 ÷ 1200 = 3 cm; 24 m = 2400 cm; 2400 ÷ 1200 = 2 cm; map area = 3 × 2 = 6 cm²; actual area = 36 × 24 = 864 m²; 6 cm² / 864 m² = 6 / 8,640,000 = 1/1,440,000 = (1/1200)².",
+      "Page 6 English localization: the string '3×2=6 cm²。' contains U+3002 IDEOGRAPHIC FULL STOP, which is not English punctuation.",
+      "Page 2 English terminology: Chinese '比例尺后项' is the denominator 2000; English 'scale number' does not identify that role unambiguously.",
+      "Page 4 unit notation: '60×40 m' can be misread as 60 × (40 m) rather than 60 m × 40 m; the block calculation itself is numerically correct (6 cm² × 2000² = 24,000,000 cm² = 2400 m²).",
+      "Page 7 error interpretation: at scale 1:2000, 1 cm on the map corresponds to 20 m actual; the deck does not state whether '1 cm' refers to map error or actual measurement error.",
+      "No figures or figure_spec/figure_scene are used, so there are no diagram geometry, label, or answer-leakage checks to perform.",
+      "Both languages have the same page order and the same numerical values; all example and practice calculations independently check out.",
+      "Source scope: the topic is an editorial supplement with grade null; the deck uses broad middle-school labels and does not claim exact grade or exam provenance."
+    ]
+  }
+}
