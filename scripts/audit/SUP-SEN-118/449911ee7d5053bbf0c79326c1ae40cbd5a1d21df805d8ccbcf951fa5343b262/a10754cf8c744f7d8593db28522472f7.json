@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-118",
+  "fingerprint": "449911ee7d5053bbf0c79326c1ae40cbd5a1d21df805d8ccbcf951fa5343b262",
+  "call_id": "a10754cf8c744f7d8593db28522472f7",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3aa884714047e95af52e7481807c31578f088784b878ef3b7dea1145704fed13",
+  "image_sha256": [],
+  "repair_round": 8,
+  "usage": {
+    "input": 56614,
+    "output": 6270,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 3284,
+    "totalTokens": 62884
+  },
+  "outcome": "completed",
+  "output_sha256": "52370f00aa2aca1c47011235af762c7a8b5d8af3f929a9f338f23b528e074746",
+  "completed_at": "2026-12-13T03:32:53.569887+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "独立性检验的统计解释",
+      "series": "高中统计补充 · 独立性检验",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "能计算2×2表的期望频数与χ²，并在给定α下解释拒绝或不拒绝，且不把拒绝独立性说成因果。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "独立性检验",
+          "purpose": "hook",
+          "eyebrow": "高中统计 · 学生版",
+          "lead": "用χ²和期望频数读懂：拒绝独立不等于因果。",
+          "cue": "核心提醒",
+          "takeaway": "拒绝独立不是因果证明。"
+        },
+        {
+          "layout": "concept",
+          "title": "χ²在检验什么？",
+          "purpose": "explain",
+          "eyebrow": "概念",
+          "lead": "H0：独立；H1：不独立。",
+          "formula": "<math display=\"block\"><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><mo>∑</mo><mfrac><msup><mrow><mo>(</mo><msub><mi>O</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>−</mo><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>)</mo></mrow><mn>2</mn></msup><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mfrac></math>",
+          "blocks": [
+            {
+              "title": "期望与判断",
+              "text": "Eij=行合计×列合计/n，Eij>0；χ²超过临界值或p<α时拒绝H0。"
+            }
+          ],
+          "cue": "检查顺序",
+          "takeaway": "先算期望频数；期望频数过小会使近似不可靠。"
+        },
+        {
+          "layout": "derivation",
+          "title": "从合计到期望频数",
+          "purpose": "explain",
+          "eyebrow": "推导",
+          "lead": "由边际合计推出期望频数。",
+          "formula": "<math display=\"block\"><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>×</mo><msub><mi>C</mi><mi>j</mi></msub></mrow><mi>n</mi></mfrac></math>",
+          "blocks": [
+            {
+              "title": "自由度与条件",
+              "text": "2×2表：df=1；r×c表：df=(r−1)(c−1)。Eij<5时近似不可靠，可合并或用精确检验。"
+            }
+          ],
+          "cue": "检查条件",
+          "takeaway": "期望频数由边际合计推出，不是观察值；df由表结构决定。"
+        },
+        {
+          "layout": "concept",
+          "title": "2×2例题：期望频数",
+          "purpose": "example",
+          "eyebrow": "例题",
+          "lead": "A、B两组各40人；比较成功与失败。",
+          "blocks": [
+            {
+              "title": "观察与合计",
+              "text": "A：30成功、10失败；B：20成功、20失败。行合计40、40；列合计50、30；n=80。"
+            },
+            {
+              "title": "期望",
+              "text": "A：25、15；B：25、15；均>5。"
+            }
+          ],
+          "cue": "先算期望",
+          "takeaway": "期望由边际合计得出；本例各格均>5。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例题：算χ²",
+          "purpose": "example",
+          "eyebrow": "例题",
+          "lead": "四格代入χ²公式。",
+          "formula": "<math display=\"block\"><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>16</mn><mn>3</mn></mfrac><mo>≈</mo><mn>5.333</mn></math>",
+          "blocks": [
+            {
+              "title": "代入",
+              "text": "(30−25)²/25 + (10−15)²/15 + (20−25)²/25 + (20−15)²/15 = 16/3。"
+            }
+          ],
+          "cue": "先算偏差",
+          "takeaway": "四个偏差平方项分别除以对应期望频数，再相加。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例题：判断",
+          "purpose": "example",
+          "eyebrow": "例题",
+          "lead": "df=1，α=0.05，临界值3.841。",
+          "formula": "<math display=\"block\"><mn>5.333</mn><mo>&gt;</mo><mn>3.841</mn></math>",
+          "blocks": [
+            {
+              "title": "结论",
+              "text": "5.333>3.841，拒绝独立性；这只是统计判断。"
+            }
+          ],
+          "cue": "核对临界值",
+          "takeaway": "χ²≈5.333>3.841，拒绝独立性；不是因果证明。"
+        },
+        {
+          "layout": "comparison",
+          "title": "拒绝独立≠因果",
+          "purpose": "explain",
+          "eyebrow": "辨析",
+          "lead": "显著只说明数据与独立模型不相容；还要检查抽样、变量定义、混杂因素与差异大小。",
+          "blocks": [
+            {
+              "title": "错误推断",
+              "text": "χ²显著，所以方法必然导致成功。",
+              "role": "wrong"
+            },
+            {
+              "title": "正确表述",
+              "text": "在α=0.05下拒绝独立；这是统计判断，不是因果证明。",
+              "role": "correct"
+            }
+          ],
+          "cue": "纠错线索",
+          "takeaway": "拒绝独立不是因果证明；报告写清α、df和条件。"
+        },
+        {
+          "layout": "concept",
+          "title": "独立练习",
+          "purpose": "practice",
+          "eyebrow": "练习",
+          "lead": "先算期望频数，再算χ²；不要看下一页。",
+          "blocks": [
+            {
+              "title": "数据",
+              "text": "A：24成功、16失败；B：16成功、24失败；各40人。"
+            },
+            {
+              "title": "任务",
+              "text": "求4个期望频数、χ²；α=0.05，df=1时判断。"
+            }
+          ],
+          "cue": "独立试做",
+          "takeaway": "写出期望频数和代入过程，再比较临界值。",
+          "question_id": "q1"
+        },
+        {
+          "layout": "summary",
+          "title": "练习反馈",
+          "purpose": "answer",
+          "eyebrow": "答案",
+          "lead": "4个期望频数都是20；χ²=3.2。",
+          "blocks": [
+            {
+              "title": "计算",
+              "text": "(24−20)²/20+(16−20)²/20+(16−20)²/20+(24−20)²/20=3.2。"
+            },
+            {
+              "title": "判断",
+              "text": "df=1，α=0.05，临界值3.841；3.2<3.841，不能拒绝独立性。"
+            }
+          ],
+          "cue": "反馈",
+          "takeaway": "不拒绝H0只表示证据不足，不等于证明独立或因果。",
+          "answer_to": "q1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Interpreting independence tests",
+      "series": "High-school statistics supplement | Independence tests",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "For a 2×2 table, compute expected counts and χ²; interpret reject or fail to reject at α, without claiming causation.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Independence tests",
+          "purpose": "hook",
+          "eyebrow": "High-school statistics, student edition",
+          "lead": "Use χ² and expected counts to see why rejection is not causation.",
+          "cue": "Core reminder",
+          "takeaway": "Rejection is not proof of causation."
+        },
+        {
+          "layout": "concept",
+          "title": "What does χ² test?",
+          "purpose": "explain",
+          "eyebrow": "Concept",
+          "lead": "H0: independence; H1: not independent.",
+          "formula": "<math display=\"block\"><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><mo>∑</mo><mfrac><msup><mrow><mo>(</mo><msub><mi>O</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>−</mo><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>)</mo></mrow><mn>2</mn></msup><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Expected and decision",
+              "text": "Eij=row total×column total/n, Eij>0; if χ² exceeds the critical value or p<α, reject H0."
+            }
+          ],
+          "cue": "Order of checks",
+          "takeaway": "Compute expected counts first; small expected counts weaken the approximation."
+        },
+        {
+          "layout": "derivation",
+          "title": "Expected counts",
+          "purpose": "explain",
+          "eyebrow": "Derivation",
+          "lead": "Expected counts from marginal totals.",
+          "formula": "<math display=\"block\"><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>×</mo><msub><mi>C</mi><mi>j</mi></msub></mrow><mi>n</mi></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Degrees of freedom and conditions",
+              "text": "2×2 table: df=1; r×c table: df=(r−1)(c−1). Eij<5 weakens the approximation; merge or use an exact test."
+            }
+          ],
+          "cue": "Check conditions",
+          "takeaway": "Expected counts come from marginal totals, not observations; df is set by table structure."
+        },
+        {
+          "layout": "concept",
+          "title": "2×2 example: expected counts",
+          "purpose": "example",
+          "eyebrow": "Example",
+          "lead": "A, B: 40 each; success (S) vs failure (F).",
+          "blocks": [
+            {
+              "title": "Observed and totals",
+              "text": "A: 30 S, 10 F; B: 20 S, 20 F. Rows 40, 40; cols 50, 30; n=80."
+            },
+            {
+              "title": "Expected",
+              "text": "A: 25, 15; B: 25, 15; all >5."
+            }
+          ],
+          "cue": "Expected first",
+          "takeaway": "Marginal totals give expected counts; all >5 here."
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: finding χ²",
+          "purpose": "example",
+          "eyebrow": "Example",
+          "lead": "Substitute all four cells into the χ² formula.",
+          "formula": "<math display=\"block\"><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>16</mn><mn>3</mn></mfrac><mo>≈</mo><mn>5.333</mn></math>",
+          "blocks": [
+            {
+              "title": "Substitute",
+              "text": "(30−25)²/25 + (10−15)²/15 + (20−25)²/25 + (20−15)²/15 = 16/3."
+            }
+          ],
+          "cue": "Deviation first",
+          "takeaway": "Divide each squared deviation by its expected count, then add."
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: decision",
+          "purpose": "example",
+          "eyebrow": "Example",
+          "lead": "df=1, α=0.05, critical value 3.841.",
+          "formula": "<math display=\"block\"><mn>5.333</mn><mo>&gt;</mo><mn>3.841</mn></math>",
+          "blocks": [
+            {
+              "title": "Conclusion",
+              "text": "5.333>3.841, so reject independence; statistical judgement only."
+            }
+          ],
+          "cue": "Check critical value",
+          "takeaway": "χ²≈5.333>3.841: reject independence; not proof of causation."
+        },
+        {
+          "layout": "comparison",
+          "title": "Rejection ≠ causation",
+          "purpose": "explain",
+          "eyebrow": "Interpretation",
+          "lead": "Significance only means the data conflict with independence; also check sampling, definitions, confounders and effect size.",
+          "blocks": [
+            {
+              "title": "Wrong inference",
+              "text": "χ² significant, so the method causes success.",
+              "role": "wrong"
+            },
+            {
+              "title": "Correct statement",
+              "text": "At α=0.05, reject independence—a statistical judgement, not proof of causation.",
+              "role": "correct"
+            }
+          ],
+          "cue": "Error clue",
+          "takeaway": "Rejection is not causation; report α, df and conditions."
+        },
+        {
+          "layout": "concept",
+          "title": "Independent practice",
+          "purpose": "practice",
+          "eyebrow": "Practice",
+          "lead": "Find expected counts, then χ²; do not peek.",
+          "blocks": [
+            {
+              "title": "Data",
+              "text": "A: 24 success, 16 failure; B: 16 success, 24 failure; 40 each."
+            },
+            {
+              "title": "Task",
+              "text": "Find 4 expected counts and χ²; decide at α=0.05, df=1."
+            }
+          ],
+          "cue": "Try independently",
+          "takeaway": "Write expected counts and substitution, then compare with the critical value.",
+          "question_id": "q1"
+        },
+        {
+          "layout": "summary",
+          "title": "Practice feedback",
+          "purpose": "answer",
+          "eyebrow": "Answer",
+          "lead": "All 4 expected counts are 20; χ²=3.2.",
+          "blocks": [
+            {
+              "title": "Calculation",
+              "text": "(24−20)²/20+(16−20)²/20+(16−20)²/20+(24−20)²/20=3.2."
+            },
+            {
+              "title": "Decision",
+              "text": "df=1, α=0.05, critical value 3.841; 3.2<3.841, fail to reject independence."
+            }
+          ],
+          "cue": "Feedback",
+          "takeaway": "Failing to reject H0 means insufficient evidence; it does not prove independence or causation.",
+          "answer_to": "q1"
+        }
+      ]
+    }
+  }
+}
