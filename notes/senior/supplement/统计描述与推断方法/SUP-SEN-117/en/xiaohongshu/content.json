@@ -1,0 +1,128 @@
+{
+  "title": "Least squares and residual sum of squares",
+  "series": "High-school statistics · supplement",
+  "platform": "xiaohongshu",
+  "stage": "high-school",
+  "language": "en",
+  "content_type": "notes",
+  "mode": "student-feed",
+  "theme": "academic",
+  "goal": "Write the residual sum of squares and use the formulas to find the slope and intercept of a least-squares line.",
+  "cards": [
+    {
+      "layout": "cover",
+      "title": "Least squares",
+      "purpose": "hook",
+      "eyebrow": "High-school statistics · supplement",
+      "lead": "Compare fits by residual sum of squares; complete a worked least-squares calculation.",
+      "cue": "Goal",
+      "takeaway": "Judge fits by residual sum of squares."
+    },
+    {
+      "layout": "concept",
+      "title": "Residuals and RSS",
+      "purpose": "explain",
+      "lead": "For each point, the residual is observed value minus fitted value.",
+      "formula": "<math display=\"block\"><msub><mi>e</mi><mi>i</mi></msub><mo>=</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo></math>",
+      "blocks": [
+        {
+          "title": "Residual sum of squares (RSS)",
+          "text": "Square each residual, then add.",
+          "math": "<math><mi>S</mi><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>=</mo><mo>∑</mo><msup><mrow><msub><mi>e</mi><mi>i</mi></msub></mrow><mn>2</mn></msup></math>",
+          "tone": "accent"
+        }
+      ],
+      "cue": "Remember signs",
+      "takeaway": "Residuals can be negative; their squares are nonnegative."
+    },
+    {
+      "layout": "derivation",
+      "title": "Least-squares solution",
+      "purpose": "explain",
+      "lead": "Choose a and b to minimise S(a,b).",
+      "formula": "<math display=\"block\"><mi>b</mi><mo>=</mo><mfrac><msub><mi>S</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></mfrac><mo>,</mo><mi>a</mi><mo>=</mo><mfrac><mrow><mo>∑</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mi>b</mi><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub></mrow><mi>n</mi></mfrac></math>",
+      "blocks": [
+        {
+          "title": "Define Sxx",
+          "text": "Centred sum of squared x-deviations; n is the sample size.",
+          "math": "<math><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>=</mo><mo>∑</mo><msup><mrow><msub><mi>x</mi><mi>i</mi></msub></mrow><mn>2</mn></msup><mo>−</mo><mfrac><msup><mrow><mo>(</mo><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo></mrow><mn>2</mn></msup><mi>n</mi></mfrac></math>"
+        }
+      ],
+      "cue": "Notation",
+      "takeaway": "The slope is Sxy divided by Sxx."
+    },
+    {
+      "layout": "concept",
+      "title": "Centred product sum",
+      "purpose": "explain",
+      "lead": "Sxy measures how x and y vary together.",
+      "formula": "<math display=\"block\"><msub><mi>S</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>=</mo><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mfrac><mrow><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub><mo>∑</mo><msub><mi>y</mi><mi>i</mi></msub></mrow><mi>n</mi></mfrac></math>",
+      "blocks": [
+        {
+          "title": "Define Sxy",
+          "text": "Centred sum of products of x and y."
+        },
+        {
+          "title": "Condition and meaning",
+          "text": "At least 2 distinct x, Sxx>0, unique solution; b is slope, a is intercept."
+        }
+      ],
+      "cue": "Check condition",
+      "takeaway": "If all x are equal, Sxx=0; the slope formula cannot determine a unique slope."
+    },
+    {
+      "layout": "derivation",
+      "title": "Worked example",
+      "purpose": "example",
+      "lead": "Take x=1,2,3; y=2,4,5. Find the least-squares line and S.",
+      "formula": "<math display=\"block\"><mi>b</mi><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>,</mo><mi>a</mi><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac></math>",
+      "blocks": [
+        {
+          "title": "Calculate coefficients",
+          "text": "Sxx=2, Sxy=3; hence b=3/2, a=2/3."
+        },
+        {
+          "title": "Residuals and S",
+          "text": "Residuals: −1/6, 1/3, −1/6; S=1/6."
+        }
+      ],
+      "cue": "Follow the steps",
+      "takeaway": "Line: y=2/3+(3/2)x. Find coefficients first, then square and sum residuals."
+    },
+    {
+      "layout": "concept",
+      "title": "Practice: find b and S",
+      "purpose": "practice",
+      "lead": "Take x=1,2,3; y=1,3,2. Let the fitted line be y=a+bx.",
+      "blocks": [
+        {
+          "title": "Task",
+          "text": "Find slope b, intercept a and residual sum of squares S; keep exact fractions."
+        }
+      ],
+      "cue": "Try it first",
+      "takeaway": "Compute Sxx and Sxy, then substitute.",
+      "question_id": "q1"
+    },
+    {
+      "layout": "concept",
+      "title": "Practice answer",
+      "purpose": "answer",
+      "answer_to": "q1",
+      "lead": "First compute Sxx=2, Sxy=1, then substitute.",
+      "formula": "<math display=\"block\"><mi>b</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>,</mo><mi>a</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>S</mi><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac></math>",
+      "blocks": [
+        {
+          "title": "Check residuals",
+          "text": "Residuals: −1/2, 1, −1/2."
+        },
+        {
+          "title": "Conclusion",
+          "text": "Line: y=1+(1/2)x, S=3/2."
+        }
+      ],
+      "cue": "Check your work",
+      "takeaway": "With at least 2 distinct x-values the fit is unique; smaller S means a better fit."
+    }
+  ]
+}
