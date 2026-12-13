@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-CRS-014",
+  "fingerprint": "7acf8c6548e132ba70e2b14fb8fb1d0be50434d4b910e991f09fbc2922a3bf44",
+  "call_id": "3128781df4cb4caeb1abe9629bddfa8d",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "4b536e069c518ed0776deadd378f75d91d5c9f3b1a6981b1cb7859dafeafa1b5",
+  "image_sha256": [],
+  "usage": {
+    "input": 50902,
+    "output": 19508,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18708,
+    "totalTokens": 70410
+  },
+  "outcome": "completed",
+  "output_sha256": "61a1bc3d2fd531c3285e5bd83b9c6070f97aa675450ec9128353239b3e656b38",
+  "completed_at": "2026-12-13T03:46:51.438211+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level pedagogy/scope: the goal asks learners to decide whether to round, adjust or report no solution, but both the worked example and practice end with non-integer algebraic solutions and no feasible integer result (3.5 tickets; 2.5 bottles). No page demonstrates an accepted feasible integer or a legitimate rounding/recheck, so the lesson only exercises the no-solution/adjust branch. Add a contrasting feasible case (e.g. ticket total 64 gives x=4) or narrow the goal."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Practice context says '4 件零食：果汁...' / '4 snacks: juice...' but juice is a beverage, not a snack; the equation assumes four items split into juice bottles and biscuits. Change to '4 件商品/4 份食品与饮料' and English '4 items (juice bottles and biscuits)' so the context matches the variable model."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English conclusion omits the Chinese warning '不能只取整' ('do not merely round'). Chinese: '无整数可行解；应调整预算或商品数量，不能只取整。' English: 'No integer solution; adjust the budget or quantities.' Add 'do not merely round' to preserve the pedagogical instruction."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead omits '把结果代回' from the Chinese lead; it says only 'Check nonnegative...' rather than 'Substitute the result back and check...' This weakens the method instruction. Restore the substitution action."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English block 'Constraint set C' says 'Only x in both D and C can be interpreted' while Chinese says '才能代回解释' (can be substituted back to interpret). The English omits the substitution step. Add 'substituted back for interpretation' or equivalent."
+      }
+    ],
+    "evidence": [
+      "Ticket example independently re-solved: 12x+8(6−x)=62 gives 4x+48=62, x=3.5. x=3 gives 36+24=60; x=4 gives 48+16=64; 3.5 is not in the stated integer domain {0,1,2,3,4,5,6}.",
+      "Practice independently re-solved: 7x+5(4−x)=25 gives 2x+20=25, x=2.5. x=2 gives 14+10=24; x=3 gives 21+5=26; 2.5 is not an integer in 0≤x≤4.",
+      "Both decks use the same formulas and answers; the arithmetic and domain conclusions are correct. No figures are present, so no figure-geometry checks apply.",
+      "Translation comparison found the listed omissions on pages 1, 2 and 5; the page 4 context error is present in both languages.",
+      "Source scope is an editorial cross-level supplement; the deck does not claim official exam provenance. The main issues are pedagogical/contextual and translation equivalence, not arithmetic errors."
+    ]
+  }
+}
