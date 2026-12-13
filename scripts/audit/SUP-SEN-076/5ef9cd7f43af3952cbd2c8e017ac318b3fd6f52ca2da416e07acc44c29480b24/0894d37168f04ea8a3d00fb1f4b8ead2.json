@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-076",
+  "fingerprint": "5ef9cd7f43af3952cbd2c8e017ac318b3fd6f52ca2da416e07acc44c29480b24",
+  "call_id": "0894d37168f04ea8a3d00fb1f4b8ead2",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "0e4bce6aeea1ce55e2eb4ef18bfb13c0a6b7fcafba75daa56685c0a9a2bbfd4c",
+  "image_sha256": [],
+  "usage": {
+    "input": 52437,
+    "output": 12359,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11732,
+    "totalTokens": 64796
+  },
+  "outcome": "completed",
+  "output_sha256": "2e30fedf62a9f7866e751c958577b956d60c55182636aa5bbceb8cc216b96a69",
+  "completed_at": "2026-12-13T02:24:27.274365+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead/takeaway say 'Turn length conditions into dot products' and 'Expansion converts lengths to dot products'; this is not equivalent to the Chinese '长度条件变成数量积条件' and can imply a length equals a dot product. Change to 'Turn length conditions into dot-product relations' and 'Expansion turns length conditions into dot-product relations.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The trigger 'Length sum, difference or norm square: expand first' is ambiguous and can mean the sum/difference of lengths, which is not covered by the formula. Specify the norm of a vector sum/difference and use 'squared norm': 'For the norm of a vector sum or difference, or a squared norm, expand first.' Adjust the Chinese to '遇到向量和、差的模或模平方，先展开。'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English 'Check both sides and the u·v term' weakens the Chinese '核对两边及 u·v 的系数'. Say 'Check both sides and the coefficient of u·v' so the factor 2 is explicitly checked."
+      }
+    ],
+    "evidence": [
+      "Page 2: (u+v)·(u+v)=u·u+u·v+v·u+v·v=|u|²+2u·v+|v|² using symmetry of the dot product; the identity holds for all plane vectors, including zero vectors.",
+      "Page 3: u=(3,0), v=(1,2); u+v=(4,2), |u+v|²=4²+2²=20; RHS |u|²+2u·v+|v|²=9+2(3)+5=20, and u·v=3.",
+      "Page 4: u=(2,1), v=(1,3); |u|²=5, |v|²=10, u·v=5; the practice page does not display the answer and uses question_id q-norm-square.",
+      "Page 5: expanded value 5+2(5)+10=25; direct check u+v=(3,4), |(3,4)|²=9+16=25; answer_to matches q-norm-square.",
+      "Page 6: the displayed identity is correct, but the summary trigger should refer to the norm of a vector sum/difference, not the sum/difference of lengths.",
+      "Both languages use the same examples, values, page order, question_id q-norm-square and answer_to q-norm-square; no unverified source or exam provenance is asserted.",
+      "No figure, figure_spec or figure_scene fields are present in either deck; diagram geometry and label checks are not applicable."
+    ]
+  }
+}
