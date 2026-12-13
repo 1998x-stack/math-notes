@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-063",
+  "fingerprint": "a2e2fec780fe859761f9d248f5b27b788109a9f583972194c36d7565ad2a31ee",
+  "call_id": "35a180c23e324bde8be204ea0aef7c62",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "2af8edc2bcbab19dbae607152ace6a75eba94768dbbd1527a251a1c716d52e51",
+  "image_sha256": [],
+  "repair_round": 7,
+  "usage": {
+    "input": 54584,
+    "output": 8936,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 6955,
+    "totalTokens": 63520
+  },
+  "outcome": "completed",
+  "output_sha256": "e6461702e937414a8ad4b0b03d667af6c6b63fc40ec3785fd828c75d76a3535e",
+  "completed_at": "2026-12-13T02:07:26.351672+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "分层样本与总体均值的加权估计",
+      "series": "高中统计 · 分层抽样",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "能按总体层占比加权，并用可代表各层的样本估计总体均值。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "分层抽样\n加权估计",
+          "eyebrow": "高中统计 · 分层抽样",
+          "lead": "按总体层占比加权估计总体均值；抽样比例只影响精度。",
+          "purpose": "hook",
+          "cue": "先看占比",
+          "takeaway": "目标权重是总体层占比。"
+        },
+        {
+          "layout": "concept",
+          "title": "总体占比定权重",
+          "lead": "估计总体均值时，按总体层占比加权；各层需有可代表该层的随机样本。",
+          "formula": "<math display=\"block\"><mi>μ̂</mi><mo>=</mo><msub><mo>∑</mo><mi>h</mi></msub><mfrac><msub><mi>N</mi><mi>h</mi></msub><mi>N</mi></mfrac><msub><mi>x̄</mi><mi>h</mi></msub></math>",
+          "purpose": "explain",
+          "cue": "先定权重",
+          "takeaway": "权重来自总体规模，不是样本量。",
+          "blocks": [
+            {
+              "title": "目标权重",
+              "text": "用总体层占比加权后相加；抽样比例只影响精度。",
+              "tone": "accent"
+            },
+            {
+              "title": "抽样条件",
+              "text": "N 为各层人数之和；各层样本非空，且为随机或可代表该层的样本。",
+              "tone": "secondary"
+            }
+          ]
+        },
+        {
+          "layout": "derivation",
+          "title": "加权示例",
+          "lead": "甲层 600 人、乙层 400 人，分别抽 30 名与 10 名；样本均值 82 与 90。",
+          "formula": "<math display=\"block\"><mi>μ̂</mi><mo>=</mo><mn>0.6</mn><mo>×</mo><mn>82</mn><mo>+</mo><mn>0.4</mn><mo>×</mo><mn>90</mn><mo>=</mo><mn>85.2</mn></math>",
+          "purpose": "example",
+          "cue": "看权重来源",
+          "takeaway": "估计总体均值，必须按总体占比加权。",
+          "blocks": [
+            {
+              "title": "直接平均（不采用）",
+              "text": "82 与 90 直接平均得 86。",
+              "role": "wrong"
+            },
+            {
+              "title": "按总体加权",
+              "text": "按 600:400 加权得 85.2。",
+              "role": "correct",
+              "tone": "accent"
+            }
+          ]
+        },
+        {
+          "layout": "concept",
+          "title": "独立练习：区级估计",
+          "lead": "某区有甲层 1200 人、乙层 800 人；分别抽 50 人与 20 人，样本均值 76 与 84。按总体占比加权，求 μ̂。",
+          "purpose": "practice",
+          "cue": "独立试做",
+          "takeaway": "先写总体占比，再加权。",
+          "question_id": "q1",
+          "blocks": [
+            {
+              "title": "条件检查",
+              "text": "总人数 2000；各层样本非空，且为随机或可代表本层的样本。",
+              "tone": "secondary"
+            }
+          ]
+        },
+        {
+          "layout": "derivation",
+          "title": "练习反馈",
+          "lead": "权重来自总体人数，不是样本量 50 与 20。",
+          "formula": "<math display=\"block\"><mi>μ̂</mi><mo>=</mo><mn>0.6</mn><mo>×</mo><mn>76</mn><mo>+</mo><mn>0.4</mn><mo>×</mo><mn>84</mn><mo>=</mo><mn>79.2</mn></math>",
+          "purpose": "answer",
+          "answer_to": "q1",
+          "cue": "核对权重",
+          "takeaway": "权重用总体规模，不用样本量。",
+          "blocks": [
+            {
+              "title": "常见错因",
+              "text": "不要用样本量占比代替总体人数占比。",
+              "tone": "secondary"
+            }
+          ]
+        },
+        {
+          "layout": "summary",
+          "title": "总结",
+          "lead": "分层加权的关键是：先看总体占比，再看层内样本均值。",
+          "purpose": "recap",
+          "cue": "复习线索",
+          "takeaway": "权重跟总体走，不跟样本量走。",
+          "blocks": [
+            {
+              "title": "条件",
+              "text": "各层样本非空且为随机或可代表该层；N 为各层人数之和；说明无应答与覆盖假设。",
+              "tone": "secondary"
+            },
+            {
+              "title": "易错",
+              "text": "把各层样本均值等权平均，或用样本量占比代替总体占比。",
+              "role": "wrong"
+            }
+          ]
+        }
+      ]
+    },
+    "en": {
+      "title": "Weighted estimation from stratified samples",
+      "series": "High-school statistics · Stratified sampling",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Estimate a population mean by population-share weighting with representative stratum samples.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Stratified\nWeighting",
+          "eyebrow": "High-school statistics",
+          "lead": "Estimate the overall mean by population shares; sampling fractions affect precision.",
+          "purpose": "hook",
+          "cue": "Check shares",
+          "takeaway": "Target weights are population shares."
+        },
+        {
+          "layout": "concept",
+          "title": "Population shares set weights",
+          "lead": "Weight by each stratum's population share; each stratum needs a random or representative sample.",
+          "formula": "<math display=\"block\"><mi>μ̂</mi><mo>=</mo><msub><mo>∑</mo><mi>h</mi></msub><mfrac><msub><mi>N</mi><mi>h</mi></msub><mi>N</mi></mfrac><msub><mi>x̄</mi><mi>h</mi></msub></math>",
+          "purpose": "explain",
+          "cue": "Set weights first",
+          "takeaway": "Weights come from population sizes, not sample sizes.",
+          "blocks": [
+            {
+              "title": "Target weights",
+              "text": "Use population shares, not sampling fractions; then add.",
+              "tone": "accent"
+            },
+            {
+              "title": "Sampling conditions",
+              "text": "N is the sum of stratum sizes; each sample is nonempty and random/representative.",
+              "tone": "secondary"
+            }
+          ]
+        },
+        {
+          "layout": "derivation",
+          "title": "Weighted example",
+          "lead": "Stratum A has 600 people and B has 400; samples of 30 and 10 give means 82 and 90.",
+          "formula": "<math display=\"block\"><mi>μ̂</mi><mo>=</mo><mn>0.6</mn><mo>×</mo><mn>82</mn><mo>+</mo><mn>0.4</mn><mo>×</mo><mn>90</mn><mo>=</mo><mn>85.2</mn></math>",
+          "purpose": "example",
+          "cue": "Check the source",
+          "takeaway": "Weight by population shares to estimate the overall mean.",
+          "blocks": [
+            {
+              "title": "Direct average",
+              "text": "Equal average of 82 and 90 gives 86.",
+              "role": "wrong"
+            },
+            {
+              "title": "Correct weighting",
+              "text": "Weight by 600:400 gives 85.2.",
+              "role": "correct",
+              "tone": "accent"
+            }
+          ]
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: district estimate",
+          "lead": "A district has stratum A with 1200 people and stratum B with 800; samples of 50 and 20 give means 76 and 84. Weight by population shares to find μ̂.",
+          "purpose": "practice",
+          "cue": "Try independently",
+          "takeaway": "Write population shares first, then weight.",
+          "question_id": "q1",
+          "blocks": [
+            {
+              "title": "Condition check",
+              "text": "Total 2000; each sample is nonempty and random/representative.",
+              "tone": "secondary"
+            }
+          ]
+        },
+        {
+          "layout": "derivation",
+          "title": "Practice feedback",
+          "lead": "Weights use population sizes, not sample sizes 50 and 20.",
+          "formula": "<math display=\"block\"><mi>μ̂</mi><mo>=</mo><mn>0.6</mn><mo>×</mo><mn>76</mn><mo>+</mo><mn>0.4</mn><mo>×</mo><mn>84</mn><mo>=</mo><mn>79.2</mn></math>",
+          "purpose": "answer",
+          "answer_to": "q1",
+          "cue": "Check the weights",
+          "takeaway": "Use population sizes, not sample sizes, for weights.",
+          "blocks": [
+            {
+              "title": "Common error",
+              "text": "Use population shares, not sample-size shares.",
+              "tone": "secondary"
+            }
+          ]
+        },
+        {
+          "layout": "summary",
+          "title": "Recap",
+          "lead": "Read population shares, use stratum means, and state sampling conditions.",
+          "purpose": "recap",
+          "cue": "Review cue",
+          "takeaway": "Weights follow the population, not the sample size.",
+          "blocks": [
+            {
+              "title": "Conditions",
+              "text": "Each sample nonempty and random/representative; N is the sum of stratum sizes; state nonresponse and coverage assumptions.",
+              "tone": "secondary"
+            },
+            {
+              "title": "Common error",
+              "text": "Equal averaging, or using sample-size weights.",
+              "role": "wrong"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
