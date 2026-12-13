@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-CRS-014",
+  "fingerprint": "7acf8c6548e132ba70e2b14fb8fb1d0be50434d4b910e991f09fbc2922a3bf44",
+  "call_id": "3c570de90c084fbe9ab2c971b4732b09",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "980096bbbf8452532f7b1be2df9b4495d5c5e7254d8621a2bf9adf926a65ec64",
+  "image_sha256": [],
+  "repair_round": 2,
+  "usage": {
+    "input": 54962,
+    "output": 12000,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9336,
+    "totalTokens": 66962
+  },
+  "outcome": "completed",
+  "output_sha256": "5b91256b3f475d0a45d5b216442db9e06f18b37a898d188ce799598020c214a2",
+  "completed_at": "2026-12-13T03:47:38.822215+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "模型结果的情境可行性检验",
+      "series": "跨学段数学建模 · 高中",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "给定一个代数结果，能代回情境检查约束，并说明取整、调整或无解。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "算出的解，未必可行",
+          "eyebrow": "建模 · 高中",
+          "lead": "把结果代回，检查非负、整数、容量与时间限制。",
+          "purpose": "hook",
+          "cue": "先问可行",
+          "takeaway": "代数解必须通过情境约束。"
+        },
+        {
+          "layout": "concept",
+          "title": "先列约束，再求解",
+          "lead": "设变量 x 属于定义域 D，C 为满足全部约束的点集。",
+          "formula": "<math display=\"block\"><mi>S</mi><mo>=</mo><mo>{</mo><mi>x</mi><mo>∈</mo><mi>D</mi><mo>∣</mo><mi>x</mi><mo>∈</mo><mi>C</mi><mo>}</mo></math>",
+          "blocks": [
+            {
+              "title": "定义域",
+              "text": "非负、整数、容量、时间等条件先写成约束。"
+            },
+            {
+              "title": "约束集 C",
+              "text": "只有同时属于 D 与 C 的 x 才能代回解释。"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "先查定义域",
+          "takeaway": "可行解必须同时满足定义域与全部约束。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例题：先算再验",
+          "lead": "6 张票：甲 12 元、乙 8 元；先算总价 64 元。",
+          "formula": "<math display=\"block\"><mn>12</mn><mi>x</mi><mo>+</mo><mn>8</mn><mo>(</mo><mn>6</mn><mo>−</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>64</mn><mo>,</mo><mi>x</mi><mo>=</mo><mn>4</mn></math>",
+          "blocks": [
+            {
+              "title": "列式",
+              "text": "设甲票 x 张，乙票 6−x 张，x∈{0,1,2,3,4,5,6}。"
+            },
+            {
+              "title": "检验与对照",
+              "text": "x=4 为整数且在域内；总价 12×4+8×2=64。若总价 62，则 x=3.5，不能只取整。"
+            }
+          ],
+          "purpose": "example",
+          "cue": "代回原题",
+          "takeaway": "可行要验整数域；不可行不能硬取整。"
+        },
+        {
+          "layout": "concept",
+          "title": "练习：果汁与饼干",
+          "lead": "4 件商品（果汁与饼干）：果汁 7 元、饼干 5 元，总价 25 元。设果汁 x 瓶。",
+          "formula": "<math display=\"block\"><mn>7</mn><mi>x</mi><mo>+</mo><mn>5</mn><mo>(</mo><mn>4</mn><mo>−</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>25</mn></math>",
+          "blocks": [
+            {
+              "title": "任务",
+              "text": "求 x，并检查 0≤x≤4 与整数约束。"
+            },
+            {
+              "title": "若不可行",
+              "text": "说明无解原因或要调整什么。"
+            }
+          ],
+          "purpose": "practice",
+          "cue": "独立判断",
+          "takeaway": "先解方程，再查情境约束。",
+          "question_id": "q1"
+        },
+        {
+          "layout": "derivation",
+          "title": "答案：2.5 瓶不可行",
+          "lead": "解方程得 x=2.5，但瓶数必须是整数。",
+          "formula": "<math display=\"block\"><mi>x</mi><mo>=</mo><mn>2.5</mn></math>",
+          "blocks": [
+            {
+              "title": "代回",
+              "text": "x=2 总价 24；x=3 总价 26，均不等于 25。"
+            },
+            {
+              "title": "结论",
+              "text": "无整数可行解；应调整预算或商品数量，不能只取整。"
+            }
+          ],
+          "purpose": "answer",
+          "cue": "核对整数",
+          "takeaway": "取整后必须重新验算。",
+          "answer_to": "q1"
+        },
+        {
+          "layout": "summary",
+          "title": "检验清单",
+          "lead": "每次得到代数结果，都按顺序问一遍。",
+          "blocks": [
+            {
+              "title": "定义域",
+              "text": "非负、范围、时间是否允许？"
+            },
+            {
+              "title": "离散约束",
+              "text": "人数、件数是否必须为整数？"
+            },
+            {
+              "title": "代回",
+              "text": "把值放回原式，验证容量、预算与总时间。"
+            }
+          ],
+          "purpose": "recap",
+          "cue": "最后一步",
+          "takeaway": "不可行就报告原因，并说明调整方案。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Checking contextual feasibility of model outputs",
+      "series": "Cross-level modelling · High school",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Given an algebraic result, check it against the context and state whether to round, adjust or report no solution.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Result may still fail",
+          "eyebrow": "Modelling · High school",
+          "lead": "Substitute the result back and check nonnegative, integer, capacity and time limits.",
+          "purpose": "hook",
+          "cue": "Feasible?",
+          "takeaway": "A result must pass contextual checks."
+        },
+        {
+          "layout": "concept",
+          "title": "Write constraints first",
+          "lead": "Let x lie in domain D; let C be the set satisfying all constraints.",
+          "formula": "<math display=\"block\"><mi>S</mi><mo>=</mo><mo>{</mo><mi>x</mi><mo>∈</mo><mi>D</mi><mo>∣</mo><mi>x</mi><mo>∈</mo><mi>C</mi><mo>}</mo></math>",
+          "blocks": [
+            {
+              "title": "Domain",
+              "text": "Write nonnegativity, integer, capacity and time conditions as constraints."
+            },
+            {
+              "title": "Constraint set C",
+              "text": "Only x in both D and C can be substituted back for interpretation."
+            }
+          ],
+          "purpose": "explain",
+          "cue": "Check domain",
+          "takeaway": "A feasible solution satisfies the domain and every constraint."
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: solve and check",
+          "lead": "6 tickets: A 12 yuan, B 8 yuan; total 64 yuan.",
+          "formula": "<math display=\"block\"><mn>12</mn><mi>x</mi><mo>+</mo><mn>8</mn><mo>(</mo><mn>6</mn><mo>−</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>64</mn><mo>,</mo><mi>x</mi><mo>=</mo><mn>4</mn></math>",
+          "blocks": [
+            {
+              "title": "Set up",
+              "text": "Let x be A-tickets; B is 6−x, x∈{0,1,2,3,4,5,6}."
+            },
+            {
+              "title": "Check and compare",
+              "text": "x=4 works: 12×4+8×2=64. For 62, x=3.5; do not merely round."
+            }
+          ],
+          "purpose": "example",
+          "cue": "Substitute back",
+          "takeaway": "Check integers; do not force rounding."
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: juice and biscuits",
+          "lead": "4 items (juice bottles and biscuits): juice 7 yuan, biscuits 5 yuan; total 25 yuan. Let x be juice bottles.",
+          "formula": "<math display=\"block\"><mn>7</mn><mi>x</mi><mo>+</mo><mn>5</mn><mo>(</mo><mn>4</mn><mo>−</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>25</mn></math>",
+          "blocks": [
+            {
+              "title": "Task",
+              "text": "Solve for x, then check 0≤x≤4 and whole bottles."
+            },
+            {
+              "title": "If infeasible",
+              "text": "State why there is no solution or what to adjust."
+            }
+          ],
+          "purpose": "practice",
+          "cue": "Decide independently",
+          "takeaway": "Solve first, then check the context.",
+          "question_id": "q1"
+        },
+        {
+          "layout": "derivation",
+          "title": "Answer: 2.5 bottles fail",
+          "lead": "Solving gives x=2.5, but bottles must be whole.",
+          "formula": "<math display=\"block\"><mi>x</mi><mo>=</mo><mn>2.5</mn></math>",
+          "blocks": [
+            {
+              "title": "Substitute",
+              "text": "x=2 gives 24; x=3 gives 26; neither is 25."
+            },
+            {
+              "title": "Conclusion",
+              "text": "No integer feasible solution; adjust the budget or item quantities, and do not merely round."
+            }
+          ],
+          "purpose": "answer",
+          "cue": "Check integers",
+          "takeaway": "Recheck after rounding.",
+          "answer_to": "q1"
+        },
+        {
+          "layout": "summary",
+          "title": "Feasibility checklist",
+          "lead": "After every algebraic result, ask these in order.",
+          "blocks": [
+            {
+              "title": "Domain",
+              "text": "Nonnegative, range and time allowed?"
+            },
+            {
+              "title": "Discrete constraints",
+              "text": "Must people or items be integers?"
+            },
+            {
+              "title": "Substitute",
+              "text": "Put the value back to verify capacity, budget and total time."
+            }
+          ],
+          "purpose": "recap",
+          "cue": "Final step",
+          "takeaway": "If infeasible, state why and propose an adjustment."
+        }
+      ]
+    }
+  }
+}
