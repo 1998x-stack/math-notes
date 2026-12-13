@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-092",
+  "fingerprint": "63b8d053f1e9ac6b31e70a4dd95c44b932cb10342820804a9a6de3870015a8db",
+  "call_id": "de0caa9b1a3843e4a119eb359b12f28b",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "dfee54cc179fceb4022d12266140f107d4f12a4c1c9f35de11f9af2a5e530fc0",
+  "image_sha256": [],
+  "usage": {
+    "input": 50811,
+    "output": 19856,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19155,
+    "totalTokens": 70667
+  },
+  "outcome": "completed",
+  "output_sha256": "612f7ce148f863a59e64f920950a3fff05dc2777303620f925879c703bfe8eab",
+  "completed_at": "2026-12-13T02:50:36.883615+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level scope mismatch: the title says '圆锥曲线定点与定值' / 'Fixed points and invariants' and the topic is '定点与定值的证明', but all six cards only find fixed points of a chord family. No card proves a fixed value (a constant expression) or demonstrates using Vieta/elimination to discover an invariant from a conic condition. Add a fixed-value proof card, or narrow the title/goal to fixed points only."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The concept instruction 'u、v、w 为 t 的多项式时，令各系数为零' / 'set all coefficients to zero' is ambiguous because it does not name the polynomial whose coefficients are set. It must be the polynomial P(t)=u(t)x+v(t)y+w(t) after substituting the candidate (x,y), and the identity must hold on an infinite allowed set. Rewrite explicitly: 'Substitute (x,y); for a common point P(t) must vanish for all allowed t, so P is the zero polynomial; set every coefficient of P(t) to zero. Finitely many t values are insufficient.'"
+      }
+    ],
+    "evidence": [
+      "p3: For t1=1, t2=2 on y^2=4x, A=(1,2), B=(4,4), chord 3y=2x+4; (-2,0) satisfies 0=0. Another allowed pair t1=2+sqrt(2), t2=2-sqrt(2) gives 4y=2x+4; its intersection with 3y=2x+4 is y=0, x=-2, so the fixed point is unique in the displayed family.",
+      "p4/p5: For t1=1, t2=-2, A=(1,2), B=(4,-4), chord y=-2x+4; (2,0) satisfies. The allowed pair t1=sqrt(2), t2=-sqrt(2) gives vertical chord x=2, which also contains (2,0); answer (2,0) is correct.",
+      "p3/p5: The chord formula (t1+t2)y=2x+2t1t2 is verified at both A and B by direct substitution; t1!=t2 excludes the tangent case. No mathematical error found in the solved fixed-point examples.",
+      "p0: Cards 1-6 contain only fixed-point questions; no constant-expression/fixed-value proof appears, so the title's '定值' is not delivered.",
+      "p2: If P(t)=u(t)x+v(t)y+w(t), the correct condition is P(t) identically zero. The block says 'set all coefficients' without naming P(t); a student could wrongly set coefficients of u, v, w individually to zero."
+    ]
+  }
+}
