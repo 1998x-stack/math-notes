@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-114",
+  "fingerprint": "195e93b6b07b3d7bcf57fc843581d58a344f380daca8eb74d951e9dc4e04d171",
+  "call_id": "411b3ecb22624b08a6344e57ab4c4e70",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "2303ea47e8b7a5364361bab4bd987ede1c4cc51518491e5b53b428122a7191a6",
+  "image_sha256": [],
+  "usage": {
+    "input": 51846,
+    "output": 15191,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14592,
+    "totalTokens": 67037
+  },
+  "outcome": "completed",
+  "output_sha256": "89fe045ef19c25639d781af7acdaa7d69091fed4dcf5b7053555da453bb1fd82",
+  "completed_at": "2026-12-13T03:23:33.053894+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover uses “percentiles” for the Q_p rule with p∈(0,1], while the Chinese cover uses “分位数” and the body uses quantiles; the cover takeaway also states the ceiling rule without the nearest-rank qualifier. This can confuse the percentile scale (0–100) with the quantile scale (0–1) or make the rule sound universal. Change the cover to “Quantiles by nearest-rank” and qualify the takeaway as “Under nearest-rank, take…”, or explicitly state that Q_0.25 is the 25th percentile."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The English text says “average positions 2 and 3”, which mathematically reads as (2+3)/2, not the intended average of the 2nd and 3rd values. Rewrite as “average the 2nd and 3rd values: (4+6)/2=5” to match the Chinese and avoid rank/value confusion."
+      }
+    ],
+    "evidence": [
+      "Page 3 states 0<p≤1, ascending data, and Q_p=x_{ceil(np)}; p=1 gives x_n, and integer np uses x_{np} without averaging.",
+      "Page 4: sorted data 2,4,4,6,7,9,10,12 with n=8; Q_0.25 has index ceil(8×0.25)=2, so x_2=4; Q_0.6 has index ceil(8×0.6)=ceil(4.8)=5, so x_5=7. Both language decks agree.",
+      "Page 5: nearest-rank on 2,4,6,8,10,12,14,16 with p=0.25 gives ceil(8×0.25)=2, so x_2=4; the alternative midpoint (x_2+x_3)/2=(4+6)/2=5 is distinct and correctly marked as not this question’s rule.",
+      "Pages 6–7: n=6, Q_0.4 has index ceil(6×0.4)=ceil(2.4)=3, so x_3=5. The practice page does not leak the answer; the answer card immediately follows.",
+      "No figures are used, so figure-coordinate and label checks are not applicable. The deck makes no exam-board or official-curriculum provenance claim.",
+      "Pages 2,3,4,6,7 are mathematically and pedagogically equivalent across languages; page 1 terminology and page 5 rank/value wording need correction."
+    ]
+  }
+}
