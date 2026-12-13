@@ -1,0 +1,139 @@
+{
+  "title": "Adjacent and separated arrangements",
+  "series": "High school mathematics · Counting principles",
+  "theme": "academic",
+  "mode": "student-feed",
+  "goal": "Use bundling and gap insertion to solve adjacent and separated arrangement problems.",
+  "platform": "douyin",
+  "stage": "high-school",
+  "language": "en",
+  "content_type": "notes",
+  "cards": [
+    {
+      "title": "Adjacent vs separated",
+      "layout": "cover",
+      "purpose": "hook",
+      "eyebrow": "High school counting",
+      "lead": "Use bundling and gaps for two cases.",
+      "blocks": [
+        {
+          "title": "Goal",
+          "text": "Write both formulas."
+        }
+      ],
+      "cue": "Check relation",
+      "takeaway": "Bundle adjacent; insert gaps for separated."
+    },
+    {
+      "title": "Adjacent: bundle first",
+      "layout": "concept",
+      "purpose": "explain",
+      "lead": "For n distinct objects, k specified objects must be adjacent (1≤k≤n).",
+      "formula": "<math display=\"block\"><mrow><mo>(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>!</mo><mi>k</mi><mo>!</mo></mrow></math>",
+      "blocks": [
+        {
+          "title": "Count units",
+          "text": "The bundled k objects count as one unit, giving n−k+1 units."
+        },
+        {
+          "title": "Inner order",
+          "text": "The k objects have k! internal orders."
+        }
+      ],
+      "cue": "Combine first",
+      "takeaway": "Total (n−k+1)!k!; only for n distinct objects."
+    },
+    {
+      "title": "Separated: insert gaps",
+      "layout": "concept",
+      "purpose": "explain",
+      "lead": "For n distinct objects, r specified objects must be pairwise non-adjacent (1≤r≤n−r+1).",
+      "formula": "<math display=\"block\"><mrow><mo>(</mo><mi>n</mi><mo>−</mo><mi>r</mi><mo>)</mo><mo>!</mo><mo>·</mo><mi>C</mi><mo>(</mo><mi>n</mi><mo>−</mo><mi>r</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>r</mi><mo>)</mo><mo>·</mo><mi>r</mi><mo>!</mo></mrow></math>",
+      "blocks": [
+        {
+          "title": "Arrange rest",
+          "text": "Arrange n−r others, creating n−r+1 gaps."
+        },
+        {
+          "title": "Insert gaps",
+          "text": "Choose r gaps; specified objects have r! orders."
+        }
+      ],
+      "cue": "Arrange first",
+      "takeaway": "Total (n−r)!C(n−r+1,r)r!; only for n distinct objects."
+    },
+    {
+      "title": "Example: adjacent pair",
+      "layout": "derivation",
+      "purpose": "example",
+      "lead": "5 distinct people; A and B must be adjacent. How many arrangements?",
+      "formula": "<math display=\"block\"><mrow><mn>4</mn><mo>!</mo><mo>·</mo><mn>2</mn><mo>!</mo><mo>=</mo><mn>48</mn></mrow></math>",
+      "blocks": [
+        {
+          "title": "Bundle",
+          "text": "A and B form one unit; with the other 3 people, 4 units."
+        },
+        {
+          "title": "Inner order",
+          "text": "A and B can swap; 2! internal orders."
+        }
+      ],
+      "cue": "Bundle then arrange",
+      "takeaway": "4!·2!=48 arrangements; the 5 people are distinct, so the formula applies."
+    },
+    {
+      "title": "Example: separated pair",
+      "layout": "derivation",
+      "purpose": "example",
+      "lead": "5 distinct people; A and B not adjacent. Count arrangements.",
+      "formula": "<math display=\"block\"><mrow><mn>3</mn><mo>!</mo><mo>·</mo><mi>C</mi><mo>(</mo><mn>4</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>·</mo><mn>2</mn><mo>!</mo><mo>=</mo><mn>72</mn></mrow></math>",
+      "blocks": [
+        {
+          "title": "Arrange rest",
+          "text": "Other 3: 3! ways; 4 gaps."
+        },
+        {
+          "title": "Insert A and B",
+          "text": "4 gaps → choose 2: C(4,2)·2!."
+        }
+      ],
+      "cue": "Arrange first",
+      "takeaway": "3!·C(4,2)·2!=72 arrangements."
+    },
+    {
+      "title": "Practice: separated pair",
+      "layout": "concept",
+      "purpose": "practice",
+      "lead": "6 distinct people; A and B must not be adjacent. How many arrangements?",
+      "blocks": [
+        {
+          "title": "Hint",
+          "text": "Arrange the other 4 people first; from the 5 gaps choose 2."
+        }
+      ],
+      "cue": "Try independently",
+      "takeaway": "Write the number arranged first, the gaps, and the inner order.",
+      "question_id": "separated-pair-6"
+    },
+    {
+      "title": "Answer: insert 2 gaps",
+      "layout": "summary",
+      "purpose": "answer",
+      "lead": "Arrange the other 4 people first, forming 5 gaps.",
+      "formula": "<math display=\"block\"><mrow><mn>4</mn><mo>!</mo><mo>·</mo><mi>C</mi><mo>(</mo><mn>5</mn><mo>,</mo><mn>2</mn><mo>)</mo><mo>·</mo><mn>2</mn><mo>!</mo><mo>=</mo><mn>480</mn></mrow></math>",
+      "blocks": [
+        {
+          "title": "Answer",
+          "text": "There are 4!·C(5,2)·2!=480 arrangements."
+        },
+        {
+          "title": "Review",
+          "text": "Adjacent: bundle; separated: arrange the rest, then insert gaps."
+        }
+      ],
+      "cue": "Check answer",
+      "takeaway": "Check adjacency first, then bundle or insert gaps.",
+      "answer_to": "separated-pair-6"
+    }
+  ]
+}
