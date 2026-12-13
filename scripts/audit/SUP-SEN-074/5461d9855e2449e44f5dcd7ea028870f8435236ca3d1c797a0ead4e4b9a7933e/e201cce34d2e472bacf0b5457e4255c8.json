@@ -1,0 +1,367 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-074",
+  "fingerprint": "5461d9855e2449e44f5dcd7ea028870f8435236ca3d1c797a0ead4e4b9a7933e",
+  "call_id": "e201cce34d2e472bacf0b5457e4255c8",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "91f4dd85dfb413a9ef3b84f4953488b02d913ff45f809ee762412c077ce90e30",
+  "image_sha256": [],
+  "repair_round": 2,
+  "usage": {
+    "input": 56793,
+    "output": 4828,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 1668,
+    "totalTokens": 61621
+  },
+  "outcome": "completed",
+  "output_sha256": "5bafbd9d2f30039560ca29372f9a82d95e6bee9ff9d49d557b5e8a8dad966cde",
+  "completed_at": "2026-12-13T02:20:49.029809+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "三角形面积与边角转换",
+      "series": "高中数学 · 三角形求解",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "能根据已知边角选择面积公式并求面积；需要时再求外接圆半径。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "高中补充 · 解三角形",
+          "title": "三角形面积怎么选公式",
+          "lead": "两边夹一角，先算面积。",
+          "cue": "先看条件",
+          "takeaway": "边角式或三边式，按条件选。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "边角面积式",
+          "lead": "设 a、b 为两边，C 为夹角。",
+          "formula": "<math display=\"block\"><mi>S</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>a</mi><mi>b</mi><mi>sin</mi><mo>(</mo><mi>C</mi><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "条件",
+              "text": "三角形非退化，C 夹在 a、b 之间。"
+            },
+            {
+              "title": "用途",
+              "text": "已知两边及夹角，直接求面积。"
+            }
+          ],
+          "cue": "先查条件",
+          "takeaway": "角必须夹在两边之间。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "从高推出面积",
+          "lead": "以 b 为底，作高 h。",
+          "formula": "<math display=\"block\"><mi>S</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>b</mi><mi>h</mi></math>",
+          "blocks": [
+            {
+              "title": "高",
+              "math": "<math display=\"block\"><mi>h</mi><mo>=</mo><mi>a</mi><mi>sin</mi><mo>(</mo><mi>C</mi><mo>)</mo></math>"
+            },
+            {
+              "title": "代入",
+              "text": "用 S=1/2 b(a sin C)=1/2 ab sin C。"
+            }
+          ],
+          "cue": "看图想高",
+          "takeaway": "高把边 a 与夹角 C 连起来。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "例题：5、8、60°",
+          "lead": "a=5，b=8，C=60°，先求面积。",
+          "formula": "<math display=\"block\"><mi>S</mi><mo>=</mo><mn>20</mn><mi>sin</mi><mo>(</mo><mn>60</mn><mo>°</mo><mo>)</mo><mo>=</mo><mn>10</mn><msqrt><mn>3</mn></msqrt></math>",
+          "blocks": [
+            {
+              "title": "计算",
+              "text": "用 S=1/2×5×8×sin60°。"
+            }
+          ],
+          "cue": "先算面积",
+          "takeaway": "代入两边和夹角，得到 10√3。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "例题：求第三边",
+          "lead": "用余弦定理求 c。",
+          "formula": "<math display=\"block\"><msup><mi>c</mi><mn>2</mn></msup><mo>=</mo><mn>25</mn><mo>+</mo><mn>64</mn><mo>−</mo><mn>40</mn><mo>=</mo><mn>49</mn></math>",
+          "blocks": [
+            {
+              "title": "余弦定理",
+              "text": "c²=5²+8²−2×5×8×cos60°。"
+            },
+            {
+              "title": "结果",
+              "math": "<math display=\"block\"><mi>c</mi><mo>=</mo><mn>7</mn></math>"
+            }
+          ],
+          "cue": "先平方",
+          "takeaway": "第三边为 7，再用于外接圆。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "例题：外接圆半径",
+          "lead": "由面积公式求 R。",
+          "formula": "<math display=\"block\"><mi>R</mi><mo>=</mo><mfrac><mrow><mi>a</mi><mi>b</mi><mi>c</mi></mrow><mrow><mn>4</mn><mi>S</mi></mrow></mfrac></math>",
+          "blocks": [
+            {
+              "title": "代入",
+              "text": "a=5，b=8，c=7，S=10√3。"
+            },
+            {
+              "title": "结果",
+              "math": "<math display=\"block\"><mi>R</mi><mo>=</mo><mfrac><mrow><mn>7</mn><msqrt><mn>3</mn></msqrt></mrow><mn>3</mn></mfrac></math>"
+            }
+          ],
+          "cue": "面积连半径",
+          "takeaway": "R=abc/(4S)，代入面积与三边。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "三边用海伦公式",
+          "lead": "先求半周长 s。",
+          "formula": "<math display=\"block\"><mi>S</mi><mo>=</mo><msqrt><mi>s</mi><mo>(</mo><mi>s</mi><mo>−</mo><mi>a</mi><mo>)</mo><mo>(</mo><mi>s</mi><mo>−</mo><mi>b</mi><mo>)</mo><mo>(</mo><mi>s</mi><mo>−</mo><mi>c</mi><mo>)</mo></msqrt></math>",
+          "blocks": [
+            {
+              "title": "半周长",
+              "math": "<math display=\"block\"><mi>s</mi><mo>=</mo><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>c</mi></mrow><mn>2</mn></mfrac></math>"
+            },
+            {
+              "title": "适用",
+              "text": "三边满足三角形不等式时，直接求面积。"
+            }
+          ],
+          "cue": "不找夹角",
+          "takeaway": "海伦公式只需三边长度。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "练习：5、12、90°",
+          "lead": "a=5，b=12，C=90°，求 S 与 R。",
+          "blocks": [
+            {
+              "title": "要求",
+              "text": "先求面积，再求外接圆半径。"
+            }
+          ],
+          "cue": "独立试做",
+          "takeaway": "先确认 C 是 a、b 的夹角。",
+          "question_id": "area-practice-1"
+        },
+        {
+          "layout": "summary",
+          "purpose": "answer",
+          "title": "答案与反馈",
+          "lead": "S=1/2×5×12×sin90°=30。",
+          "formula": "<math display=\"block\"><mi>S</mi><mo>=</mo><mn>30</mn></math>",
+          "blocks": [
+            {
+              "title": "第三边",
+              "text": "由勾股定理，c=13。"
+            },
+            {
+              "title": "外接圆",
+              "math": "<math display=\"block\"><mi>R</mi><mo>=</mo><mn>6.5</mn></math>"
+            },
+            {
+              "title": "提醒",
+              "text": "90° 必须夹在 5 与 12 之间。"
+            }
+          ],
+          "cue": "对答案",
+          "takeaway": "面积、第三边、外接圆半径互相校验。",
+          "answer_to": "area-practice-1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Triangle area relations",
+      "series": "High School · Solving Triangles",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Choose and use an area formula from sides and angles; when needed, find the circumradius.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "High School · Triangle Solving",
+          "title": "Triangle area",
+          "lead": "Find area from two sides and included angle.",
+          "cue": "Check givens",
+          "takeaway": "Pick the form from the givens."
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "Side-angle area",
+          "lead": "Let a, b be sides with included angle C.",
+          "formula": "<math display=\"block\"><mi>S</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>a</mi><mi>b</mi><mi>sin</mi><mo>(</mo><mi>C</mi><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "Condition",
+              "text": "Nondegenerate; C is between a and b."
+            },
+            {
+              "title": "Use",
+              "text": "Two sides and included angle give area."
+            }
+          ],
+          "cue": "Condition check",
+          "takeaway": "The angle must be included."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "Derive from height",
+          "lead": "Take base b and draw height h.",
+          "formula": "<math display=\"block\"><mi>S</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>b</mi><mi>h</mi></math>",
+          "blocks": [
+            {
+              "title": "Height",
+              "math": "<math display=\"block\"><mi>h</mi><mo>=</mo><mi>a</mi><mi>sin</mi><mo>(</mo><mi>C</mi><mo>)</mo></math>"
+            },
+            {
+              "title": "Substitute",
+              "text": "Use S=1/2 b(a sin C)=1/2 ab sin C."
+            }
+          ],
+          "cue": "Use the height",
+          "takeaway": "Height links side a to angle C."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "Example: 5, 8, 60°",
+          "lead": "a=5, b=8, C=60°; find area first.",
+          "formula": "<math display=\"block\"><mi>S</mi><mo>=</mo><mn>20</mn><mi>sin</mi><mo>(</mo><mn>60</mn><mo>°</mo><mo>)</mo><mo>=</mo><mn>10</mn><msqrt><mn>3</mn></msqrt></math>",
+          "blocks": [
+            {
+              "title": "Calculate",
+              "text": "Use S=1/2×5×8×sin60°."
+            }
+          ],
+          "cue": "Area first",
+          "takeaway": "Substitute two sides and included angle to get 10√3."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "Example: third side",
+          "lead": "Use the cosine rule to find c.",
+          "formula": "<math display=\"block\"><msup><mi>c</mi><mn>2</mn></msup><mo>=</mo><mn>25</mn><mo>+</mo><mn>64</mn><mo>−</mo><mn>40</mn><mo>=</mo><mn>49</mn></math>",
+          "blocks": [
+            {
+              "title": "Cosine rule",
+              "text": "c²=5²+8²−2×5×8×cos60°."
+            },
+            {
+              "title": "Result",
+              "math": "<math display=\"block\"><mi>c</mi><mo>=</mo><mn>7</mn></math>"
+            }
+          ],
+          "cue": "Square first",
+          "takeaway": "The third side is 7; use it for R."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "Example: circumradius",
+          "lead": "Find R from the area formula.",
+          "formula": "<math display=\"block\"><mi>R</mi><mo>=</mo><mfrac><mrow><mi>a</mi><mi>b</mi><mi>c</mi></mrow><mrow><mn>4</mn><mi>S</mi></mrow></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Substitute",
+              "text": "a=5, b=8, c=7, S=10√3."
+            },
+            {
+              "title": "Result",
+              "math": "<math display=\"block\"><mi>R</mi><mo>=</mo><mfrac><mrow><mn>7</mn><msqrt><mn>3</mn></msqrt></mrow><mn>3</mn></mfrac></math>"
+            }
+          ],
+          "cue": "Area to radius",
+          "takeaway": "R=abc/(4S); substitute area and sides."
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "Three sides: Heron",
+          "lead": "First find the semiperimeter s.",
+          "formula": "<math display=\"block\"><mi>S</mi><mo>=</mo><msqrt><mi>s</mi><mo>(</mo><mi>s</mi><mo>−</mo><mi>a</mi><mo>)</mo><mo>(</mo><mi>s</mi><mo>−</mo><mi>b</mi><mo>)</mo><mo>(</mo><mi>s</mi><mo>−</mo><mi>c</mi><mo>)</mo></msqrt></math>",
+          "blocks": [
+            {
+              "title": "Semiperimeter",
+              "math": "<math display=\"block\"><mi>s</mi><mo>=</mo><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>c</mi></mrow><mn>2</mn></mfrac></math>"
+            },
+            {
+              "title": "Use",
+              "text": "Use directly when three sides satisfy the triangle inequality."
+            }
+          ],
+          "cue": "No angle needed",
+          "takeaway": "Heron needs only the three side lengths."
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "Practice: 5, 12, 90°",
+          "lead": "a=5, b=12, C=90°; find S and R.",
+          "blocks": [
+            {
+              "title": "Task",
+              "text": "Find the area first, then the circumradius."
+            }
+          ],
+          "cue": "Try it",
+          "takeaway": "Check that C is between a and b.",
+          "question_id": "area-practice-1"
+        },
+        {
+          "layout": "summary",
+          "purpose": "answer",
+          "title": "Answer and feedback",
+          "lead": "S=1/2×5×12×sin90°=30.",
+          "formula": "<math display=\"block\"><mi>S</mi><mo>=</mo><mn>30</mn></math>",
+          "blocks": [
+            {
+              "title": "Third side",
+              "text": "By Pythagoras, c=13."
+            },
+            {
+              "title": "Circumradius",
+              "math": "<math display=\"block\"><mi>R</mi><mo>=</mo><mn>6.5</mn></math>"
+            },
+            {
+              "title": "Reminder",
+              "text": "90° must be between 5 and 12."
+            }
+          ],
+          "cue": "Check answer",
+          "takeaway": "Area, third side and circumradius check each other.",
+          "answer_to": "area-practice-1"
+        }
+      ]
+    }
+  }
+}
