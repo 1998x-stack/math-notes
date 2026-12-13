@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-059",
+  "fingerprint": "89840bfafc314077d621522217cb92c481ecf44d6d4b906988fd4f1c19d7388f",
+  "call_id": "d4c1d240b8974f2bad752e0203e1fedc",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "abe70ea7b01be858e572ec88812a05cb1658b51636852de9f6295cf54b947765",
+  "image_sha256": [],
+  "usage": {
+    "input": 52126,
+    "output": 22944,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 22534,
+    "totalTokens": 75070
+  },
+  "outcome": "completed",
+  "output_sha256": "3a21d49d223055dc10059e2b677c3eac8aa5baf63bba59b6f877a16155433d0b",
+  "completed_at": "2026-12-13T00:24:32.110252+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P0",
+        "message": "English cover block 'Any two sides exceed the third' omits the required sum and, read literally, says each of any two sides is longer than the third; this is not the triangle inequality. Correct it to 'The sum of any two sides is greater than the third side' (or 'Any two sides together exceed the third')."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English summary lead 'Fix the base, then draw two compass arcs' drops the Chinese instruction that the two arcs respectively use the other two known side lengths as radii. Add the radii assignment, e.g. 'then draw two arcs with radii equal to the other two given sides', so the recap is mathematically and pedagogically equivalent."
+      }
+    ],
+    "evidence": [
+      "Page 2 formula |a-b|<c<a+b with a,b,c>0 is the strict triangle inequality; pages 5-6 use AB=6, AC=5, BC=4 and check 4+5>6, 4+6>5, 5+6>4.",
+      "Page 3: A(-3,0), B(3,0), C(0,4) gives AB=6 and AC=BC=5; C lies on both radius-5 circles.",
+      "Page 6: C=(3.75, 5√7/4) gives AC=5 and BC=4 with AB=6; it is one of the two circle intersections.",
+      "Page 1 Chinese text '任意两边之和大于第三边' is correct; the English block is the defective translation.",
+      "Page 7 Chinese lead requires the two compass arcs to realize the two known side lengths; the English lead omits this key construction data."
+    ]
+  }
+}
