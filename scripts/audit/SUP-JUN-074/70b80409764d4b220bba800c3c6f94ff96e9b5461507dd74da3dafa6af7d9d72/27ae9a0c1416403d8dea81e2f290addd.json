@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-074",
+  "fingerprint": "70b80409764d4b220bba800c3c6f94ff96e9b5461507dd74da3dafa6af7d9d72",
+  "call_id": "27ae9a0c1416403d8dea81e2f290addd",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "709ab0386001a90e370ddabe62d6b0bfbed8a8e6c605c655b14015f6d4532a71",
+  "image_sha256": [],
+  "usage": {
+    "input": 51062,
+    "output": 9074,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 8469,
+    "totalTokens": 60136
+  },
+  "outcome": "completed",
+  "output_sha256": "03844a886a4a6838204c2b7b8ed4de001a04e37a1909753dcf0b76c7b2aea750",
+  "completed_at": "2026-12-13T00:57:11.707889+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Chinese takeaway '等概率随机才有代表性' states a necessity/guarantee that is not supported and is stronger than English 'Equal chance supports representation.' Equal-probability sampling helps representativeness but does not guarantee a representative realized sample because non-response, coverage and wording can still bias it. Change Chinese to '等概率随机有助于代表性，但仍需报告无应答和抽样波动' and align English to 'Equal chance helps representativeness; still report non-response and sampling variation.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English '56 bring a bottle' is not equivalent to Chinese '56 人说会自带水杯'; it drops 'their own water bottle' and changes the survey item/behavior. Change to '56 said they would bring their own water bottle.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English answer says '64% estimates the May 2026 walking proportion' but omits the Chinese inference population '本校2026年五月在读学生'. This leaves the target of inference ambiguous. Change to '64% estimates the walking proportion among students enrolled at the school in May 2026.'"
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English 'no causation' is not equivalent to '不可仅凭调查断言因果'; it can be read as denying that causation exists rather than forbidding causal claims from survey data. Change to 'do not infer causation from the survey alone' and align page 6's 'not causation' similarly."
+      }
+    ],
+    "evidence": [
+      "Page 4: n=80, m=56; 56/80=0.70=70%; n>0; formula and text agree.",
+      "Pages 5-6: practice asks for p-hat from m=32,n=50 without showing answer; next page computes 32/50=0.64=64%, correct and immediately follows.",
+      "Page 2: target population includes time, place and people; questionnaire instruction requires mutually exclusive and exhaustive options.",
+      "Page 3: complete-list equal-probability sampling and records are described, but the takeaway overstates representativeness as shown in issue.",
+      "Page 7: lists sampling variation, non-response, wording and recording error; recommends larger random samples, follow-up and piloting; causal boundary wording needs correction.",
+      "Page 8: checklist matches the sequence question -> population -> questionnaire -> random sample -> p-hat -> report method, uncertainty, improvements and causal limits.",
+      "No figure or graph assets are present in the supplied bundles, so there is no diagram geometry to recompute; both languages were compared card by card for mathematical and pedagogical equivalence."
+    ]
+  }
+}
