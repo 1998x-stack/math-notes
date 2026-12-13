@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S1-C01-06",
+  "fingerprint": "d0b556bf893f337db4fdea2b2df42c9a8f4a103eb9ac04774d7151a1d9bafd2a",
+  "call_id": "59672bdfcb664579a60161307bc30bba",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3b85d809afe078980a7f6cc2199e390d6c6a385b06f66d54bca6a0e7b25387d0",
+  "image_sha256": [],
+  "repair_round": 2,
+  "usage": {
+    "input": 56459,
+    "output": 17288,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14565,
+    "totalTokens": 73747
+  },
+  "outcome": "completed",
+  "output_sha256": "2d4d47edf910a5f1844f2e044490962200a511f0550d76eaf0d59b5fac887d50",
+  "completed_at": "2026-12-13T01:42:47.973810+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "编码与合并数据汇总量",
+      "series": "A-Level S1 · 数据的表示",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "能从编码后的 n、Σy、Σy² 恢复原数据的均值与方差，并合并 2 组汇总量。",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "编码与合并数据",
+          "purpose": "hook",
+          "eyebrow": "A-Level S1 · 学生笔记",
+          "lead": "用移位编码恢复均值与方差，并合并 2 组数据。",
+          "blocks": [
+            {
+              "title": "路线",
+              "text": "先恢复均值，再合并总和。"
+            }
+          ],
+          "cue": "先看",
+          "takeaway": "移位不改变方差。"
+        },
+        {
+          "layout": "concept",
+          "title": "移位编码：均值平移",
+          "purpose": "explain",
+          "lead": "设 y=x−a。先看总和、平方总和与均值的变化。",
+          "formula": "<math display=\"block\"><mi>y</mi><mo>=</mo><mi>x</mi><mo>−</mo><mi>a</mi></math>",
+          "blocks": [
+            {
+              "title": "均值",
+              "math": "<math display=\"block\"><mi>x̄</mi><mo>=</mo><mi>ȳ</mi><mo>+</mo><mi>a</mi></math>"
+            },
+            {
+              "title": "方差",
+              "math": "<math display=\"block\"><mtext>Var</mtext><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mtext>Var</mtext><mo>(</mo><mi>y</mi><mo>)</mo></math>"
+            },
+            {
+              "title": "平方总和",
+              "text": "用 (y+a)² 展开；逐项加回。"
+            }
+          ],
+          "cue": "先看条件",
+          "takeaway": "编码只平移均值，不改方差。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例题：恢复编码均值",
+          "purpose": "example",
+          "lead": "取 a=20，编码 y=x−20。5 个数据满足 Σy=10。",
+          "formula": "<math display=\"block\"><mi>x̄</mi><mo>=</mo><mfrac><mn>10</mn><mn>5</mn></mfrac><mo>+</mo><mn>20</mn><mo>=</mo><mn>22</mn></math>",
+          "blocks": [
+            {
+              "title": "编码均值",
+              "text": "10÷5=2。"
+            },
+            {
+              "title": "加回 a",
+              "text": "2+20=22。"
+            },
+            {
+              "title": "注意",
+              "text": "这是 x 的均值，不是 y 的均值。"
+            }
+          ],
+          "cue": "跟做一步",
+          "takeaway": "先求编码均值，再加 a。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例题：方差不变",
+          "purpose": "example",
+          "lead": "同一组 5 个数据还满足 Σy²=30。",
+          "formula": "<math display=\"block\"><mtext>Var</mtext><mo>(</mo><mi>y</mi><mo>)</mo><mo>=</mo><mfrac><mn>30</mn><mn>5</mn></mfrac><mo>−</mo><msup><mn>2</mn><mn>2</mn></msup><mo>=</mo><mn>2</mn></math>",
+          "blocks": [
+            {
+              "title": "平方均值",
+              "text": "30÷5=6。"
+            },
+            {
+              "title": "减去均值平方",
+              "text": "6−2²=2。"
+            },
+            {
+              "title": "回到 x",
+              "text": "Var(x)=Var(y)，所以方差仍为 2。"
+            }
+          ],
+          "cue": "核对",
+          "takeaway": "平移不改变方差。"
+        },
+        {
+          "layout": "concept",
+          "title": "练习：合并编码数据",
+          "purpose": "practice",
+          "lead": "同一编码 y=x−10。A 组：n=3，Σy=6，Σy²=26；B 组：n=2，Σy=4，Σy²=12。",
+          "blocks": [
+            {
+              "title": "要求",
+              "text": "求合并后 x 的均值与方差。"
+            },
+            {
+              "title": "提示",
+              "text": "先转成 Σx 与 Σx²，再相加。"
+            },
+            {
+              "title": "注意",
+              "text": "合并方差用原始平方总和。"
+            }
+          ],
+          "cue": "先做后看",
+          "takeaway": "合并前分别加 n、Σx、Σx²。",
+          "question_id": "q1"
+        },
+        {
+          "layout": "derivation",
+          "title": "答案：合并均值与方差",
+          "purpose": "answer",
+          "lead": "先化回原始总和，再合并。",
+          "formula": "<math display=\"block\"><mi>x̄</mi><mo>=</mo><mfrac><mn>60</mn><mn>5</mn></mfrac><mo>=</mo><mn>12</mn></math>",
+          "blocks": [
+            {
+              "title": "合并总和",
+              "text": "n=5，Σx=60，Σx²=738。"
+            },
+            {
+              "title": "方差",
+              "math": "<math display=\"block\"><mtext>Var</mtext><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mn>738</mn><mn>5</mn></mfrac><mo>−</mo><msup><mn>12</mn><mn>2</mn></msup><mo>=</mo><mn>3.6</mn></math>"
+            },
+            {
+              "title": "核对",
+              "text": "60÷5=12；738÷5−12²=3.6。"
+            }
+          ],
+          "cue": "核对",
+          "takeaway": "均值 12，方差 3.6。",
+          "answer_to": "q1"
+        },
+        {
+          "layout": "summary",
+          "title": "小结：编码与合并",
+          "purpose": "recap",
+          "lead": "遇到移位编码 y=x−a；遇到合并，先列 n、Σx、Σx²。",
+          "blocks": [
+            {
+              "title": "编码",
+              "text": "y=x−a：均值加 a，方差不变；平方总和按 (y+a)² 展开。"
+            },
+            {
+              "title": "合并",
+              "text": "n=n1+n2，Σx=Σ1x+Σ2x，Σx²=Σ1x²+Σ2x²。"
+            },
+            {
+              "title": "易错",
+              "text": "不要把编码均值当原均值；合并时不要漏加平方总和。"
+            }
+          ],
+          "cue": "带走",
+          "takeaway": "移位只改均值；合并先加 n 与总和。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Coded and combined data summaries",
+      "series": "A-Level S1 · Representation of data",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "Recover mean and variance from coded n, Σy and Σy², then combine 2 sets of totals.",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Coded and pooled data",
+          "purpose": "hook",
+          "eyebrow": "A-Level S1 · Student notes",
+          "lead": "Recover mean and variance from shifted codes, then combine 2 data sets.",
+          "blocks": [
+            {
+              "title": "Route",
+              "text": "Recover the mean first, then pool totals."
+            }
+          ],
+          "cue": "Read",
+          "takeaway": "A shift does not change variance."
+        },
+        {
+          "layout": "concept",
+          "title": "Shift coding: mean moves",
+          "purpose": "explain",
+          "lead": "Let y=x−a. Track totals, squared totals and the mean.",
+          "formula": "<math display=\"block\"><mi>y</mi><mo>=</mo><mi>x</mi><mo>−</mo><mi>a</mi></math>",
+          "blocks": [
+            {
+              "title": "Mean",
+              "math": "<math display=\"block\"><mi>x̄</mi><mo>=</mo><mi>ȳ</mi><mo>+</mo><mi>a</mi></math>"
+            },
+            {
+              "title": "Variance",
+              "math": "<math display=\"block\"><mtext>Var</mtext><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mtext>Var</mtext><mo>(</mo><mi>y</mi><mo>)</mo></math>"
+            },
+            {
+              "title": "Squared total",
+              "text": "Expand (y+a)² term by term."
+            }
+          ],
+          "cue": "Read conditions",
+          "takeaway": "A shift changes the mean only, not variance."
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: recover the mean",
+          "purpose": "example",
+          "lead": "Take a=20 and code y=x−20. For 5 values, Σy=10.",
+          "formula": "<math display=\"block\"><mi>x̄</mi><mo>=</mo><mfrac><mn>10</mn><mn>5</mn></mfrac><mo>+</mo><mn>20</mn><mo>=</mo><mn>22</mn></math>",
+          "blocks": [
+            {
+              "title": "Coded mean",
+              "text": "10÷5=2."
+            },
+            {
+              "title": "Add a back",
+              "text": "2+20=22."
+            },
+            {
+              "title": "Check",
+              "text": "This is the mean of x, not y."
+            }
+          ],
+          "cue": "Follow one step",
+          "takeaway": "Find the coded mean, then add a."
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: variance unchanged",
+          "purpose": "example",
+          "lead": "The same 5 values also have Σy²=30.",
+          "formula": "<math display=\"block\"><mtext>Var</mtext><mo>(</mo><mi>y</mi><mo>)</mo><mo>=</mo><mfrac><mn>30</mn><mn>5</mn></mfrac><mo>−</mo><msup><mn>2</mn><mn>2</mn></msup><mo>=</mo><mn>2</mn></math>",
+          "blocks": [
+            {
+              "title": "Mean square",
+              "text": "30÷5=6."
+            },
+            {
+              "title": "Subtract mean squared",
+              "text": "6−2²=2."
+            },
+            {
+              "title": "Back to x",
+              "text": "Var(x)=Var(y), so variance stays 2."
+            }
+          ],
+          "cue": "Check",
+          "takeaway": "Shifting does not change variance."
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: combine coded sets",
+          "purpose": "practice",
+          "lead": "Same code y=x−10. Set A: n=3, Σy=6, Σy²=26; Set B: n=2, Σy=4, Σy²=12.",
+          "blocks": [
+            {
+              "title": "Task",
+              "text": "Find the mean and variance of the combined x-values."
+            },
+            {
+              "title": "Hint",
+              "text": "Convert to Σx and Σx² first, then add."
+            },
+            {
+              "title": "Care",
+              "text": "Use the combined raw squared total for variance."
+            }
+          ],
+          "cue": "Try first",
+          "takeaway": "Before pooling, add n, Σx and Σx² separately.",
+          "question_id": "q1"
+        },
+        {
+          "layout": "derivation",
+          "title": "Answer: pooled mean, variance",
+          "purpose": "answer",
+          "lead": "Convert back to raw totals, then pool.",
+          "formula": "<math display=\"block\"><mi>x̄</mi><mo>=</mo><mfrac><mn>60</mn><mn>5</mn></mfrac><mo>=</mo><mn>12</mn></math>",
+          "blocks": [
+            {
+              "title": "Pooled totals",
+              "text": "n=5, Σx=60, Σx²=738."
+            },
+            {
+              "title": "Variance",
+              "math": "<math display=\"block\"><mtext>Var</mtext><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mn>738</mn><mn>5</mn></mfrac><mo>−</mo><msup><mn>12</mn><mn>2</mn></msup><mo>=</mo><mn>3.6</mn></math>"
+            },
+            {
+              "title": "Check",
+              "text": "60÷5=12; 738÷5−12²=3.6."
+            }
+          ],
+          "cue": "Check",
+          "takeaway": "Mean 12, variance 3.6.",
+          "answer_to": "q1"
+        },
+        {
+          "layout": "summary",
+          "title": "Recap: coding and pooling",
+          "purpose": "recap",
+          "lead": "For shift coding y=x−a; for pooling, list n, Σx, Σx² first.",
+          "blocks": [
+            {
+              "title": "Coding",
+              "text": "y=x−a: mean adds a; variance is unchanged; expand (y+a)² for squared totals."
+            },
+            {
+              "title": "Pooling",
+              "text": "n=n1+n2, Σx=Σ1x+Σ2x, Σx²=Σ1x²+Σ2x²."
+            },
+            {
+              "title": "Pitfall",
+              "text": "Do not treat coded means as original means; do not omit squared totals when pooling."
+            }
+          ],
+          "cue": "Keep",
+          "takeaway": "A shift changes only the mean; pooling adds n and totals first."
+        }
+      ]
+    }
+  }
+}
