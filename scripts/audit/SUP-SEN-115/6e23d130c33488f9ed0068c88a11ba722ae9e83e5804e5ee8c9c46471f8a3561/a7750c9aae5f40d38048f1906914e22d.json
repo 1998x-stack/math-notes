@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-115",
+  "fingerprint": "6e23d130c33488f9ed0068c88a11ba722ae9e83e5804e5ee8c9c46471f8a3561",
+  "call_id": "a7750c9aae5f40d38048f1906914e22d",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "5ba6d3a8fa0d6f0ad345c514dcd347b4df25a2d2884708af3b7f8f6f38c6b45b",
+  "image_sha256": [],
+  "usage": {
+    "input": 50738,
+    "output": 15874,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15352,
+    "totalTokens": 66612
+  },
+  "outcome": "completed",
+  "output_sha256": "8fdef6c29a560a93d75ac6cf0f05b2b15ae1f28a09fc4f446630101217e620ca",
+  "completed_at": "2026-12-13T03:22:56.327045+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Card 2's condition text says '需已知各层 N_h 与层均值' / 'need known N_h and stratum means'. If this means known population stratum means, estimation is unnecessary; if it means sample means, it must say so. Also state N=ΣN_h and that strata partition the population. Correction: 'N=ΣN_h; N_h known; x̄_h are sample stratum means from probability samples within strata.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Cards 3 and 5 call n_h/n 'sample weights'. In survey sampling, sample/design weights are normally inverse inclusion probabilities N_h/n_h, and normalized design weights reproduce the correct population-weighted estimate. Rename n_h/n as sample allocation proportions/shares and reserve 'weights' for N_h/N; this avoids contradicting standard terminology while keeping the arithmetic."
+      }
+    ],
+    "evidence": [
+      "Page 2 formula μ̂=Σ(N_h/N)x̄_h is the standard stratified estimator when N_h are known population stratum sizes and x̄_h are sample stratum means; the deck's examples use these quantities correctly.",
+      "Page 3: 600/1000=0.6 and 400/1000=0.4; 0.6×78+0.4×86=46.8+34.4=81.2. Using sample-size shares gives 0.3×78+0.7×86=23.4+60.2=83.6, matching the stated contrast.",
+      "Pages 4-5: total population 500+300+200=1000; weights are 0.5,0.3,0.2. 0.5×70+0.3×80+0.2×90=35+24+18=77. Sample-size shares 20/100,50/100,30/100 give 0.2×70+0.5×80+0.3×90=14+40+27=81, matching the answer page.",
+      "Pages 1-6 use the same two numerical examples and the same population-vs-sample weighting contrast in Chinese and English; the practice/answer IDs pair correctly and no figure or endpoint issue applies."
+    ]
+  }
+}
