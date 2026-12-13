@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P3-C01-06",
+  "fingerprint": "fcaf053ae665ba03ca69620da7bd9b6913e99da9bc2cf66e69de7a214a15d51f",
+  "call_id": "67e3a25151804c4fb9e16f0abc5b2c84",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "012d470cc250ac0725f9052fac55678fbf3985b8b27440e7211516b396007a17",
+  "image_sha256": [],
+  "usage": {
+    "input": 52578,
+    "output": 21070,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20400,
+    "totalTokens": 73648
+  },
+  "outcome": "completed",
+  "output_sha256": "316eea4e0e12f9a0d76b2b79185c539a85363437c9d0f22c70e64ea07efe0903",
+  "completed_at": "2026-12-13T01:32:56.067766+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P0",
+        "message": "The cover title/lead/takeaway in both languages omit the necessary condition 'irreducible': '二次因子对应一次分子' / 'a quadratic factor gets/takes a linear numerator' is false for reducible quadratic factors such as x²−1, which must be split into linear denominators. Add '不可约' / 'irreducible' to the cover title, lead and takeaway (e.g. 'Irreducible quadratic partial fractions')."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The practice problem already supplies the correct decomposition A/(x+2)+(Bx+C)/(x²+1), while the deck goal includes setting it up and the cue says '先设式'/'Set up first'. Thus the exercise only tests solving for A,B,C; the answer page's 'typical error' of using a constant numerator cannot be elicited. Ask students to express the fraction in partial fractions without giving the form, or narrow the goal/takeaway and remove the setup cue."
+      }
+    ],
+    "evidence": [
+      "Page 2: for b≠0, x²+b² has discriminant −4b²<0, so it is irreducible over R; the form A/(x−a)+(Bx+C)/(x²+b²) is the correct partial-fraction setup.",
+      "Pages 3–4: A(x²+1)+(Bx+C)(x−1)=(A+B)x²+(C−B)x+(A−C), giving A+B=3, C−B=4, A−C=5; solving gives A=6, B=−3, C=1; substitution gives 6(x²+1)+(−3x+1)(x−1)=3x²+4x+5.",
+      "Pages 5–6: A(x²+1)+(Bx+C)(x+2)=(A+B)x²+(2B+C)x+(A+2C), giving A+B=2, 2B+C=5, A+2C=7; solving gives A=1, B=1, C=3; check 1(x²+1)+(x+3)(x+2)=2x²+5x+7.",
+      "Page 1 counterexample: x²−1 is quadratic but reducible, so the cover rule without 'irreducible' would wrongly suggest (Bx+C)/(x²−1) instead of A/(x−1)+B/(x+1).",
+      "Both languages were compared sentence by sentence; the mathematical formulas and page order match, and no figure inputs are present. The substantive defects are the missing irreducibility condition on page 1 and the scaffolded setup on page 5.",
+      "Source scope: visible cards say A-Level Pure Mathematics 3 and do not claim Cambridge 9709 or official exam provenance; no fabricated source or marks. This is consistent with the editorial-syllabus-extension metadata, though the deck remains an editorial note."
+    ]
+  }
+}
