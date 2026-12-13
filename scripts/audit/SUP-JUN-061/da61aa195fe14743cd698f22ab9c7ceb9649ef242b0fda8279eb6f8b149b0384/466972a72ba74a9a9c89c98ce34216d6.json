@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-061",
+  "fingerprint": "da61aa195fe14743cd698f22ab9c7ceb9649ef242b0fda8279eb6f8b149b0384",
+  "call_id": "466972a72ba74a9a9c89c98ce34216d6",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "bfc0cc60dea948a7d014bdca216442bb7b91be4ca99477ffdff8f377f75d2288",
+  "image_sha256": [],
+  "usage": {
+    "input": 52241,
+    "output": 30906,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 30222,
+    "totalTokens": 83147
+  },
+  "outcome": "completed",
+  "output_sha256": "afca7ccdad11f3887fa1f0ca67cca724081d4759f43b4609765831867d609adf",
+  "completed_at": "2026-12-13T00:36:49.313187+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'SSA generally fails' omits the Chinese claim 'SSA 一般不能判定全等' (SSA generally cannot prove congruence). The title is vague as a standalone hook; change to 'SSA generally fails for congruence' or 'SSA generally cannot prove congruence'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English takeaway 'AC is opposite ∠B; the circle gives two C's.' omits the Chinese clause '∠B 夹在 BA、BC 之间' (∠B is between BA and BC). Add this clause so the non-included angle is explicitly identified, e.g. '∠B is between BA and BC; AC is opposite ∠B; the circle gives two C's.'"
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English HL block says 'two right triangles with equal hypotenuse and one leg are congruent' but omits the Chinese '对应相等' (corresponding equal). Add 'corresponding', e.g. 'HL: two right triangles with equal hypotenuses and a pair of corresponding equal legs are congruent.'"
+      }
+    ],
+    "evidence": [
+      "Page 1: Chinese and English both set the topic as SSA not being a general congruence criterion; the lead correctly says 'Build two non-congruent triangles from the same angle and two sides.'",
+      "Page 2: A=(16,12), B=(0,0), C1=(11,0), C2=(21,0); AB=sqrt(16^2+12^2)=20, AC1=AC2=sqrt(5^2+12^2)=13; both C1 and C2 satisfy (x-16)^2+12^2=13^2 and lie on the positive x-axis, so both are on the ray from B.",
+      "Page 3: (x-16)^2+12^2=13^2 gives (x-16)^2=25, x=11 or 21; triangles (AB,AC,BC)=(20,13,11) and (20,13,21) are both valid and have cos B=0.8, so they share the same SSA data but are not congruent.",
+      "Pages 5-6: practice equation (x-16)^2+12^2=15^2 gives (x-16)^2=81, x=7 or 25; both are positive, so BC=7 or 25; both triangles are valid and have cos B=0.8.",
+      "Page 7: Chinese and English SSA block both state two sides and a non-included angle do not generally guarantee congruence; HL is correctly restricted to right triangles, but the English wording needs 'corresponding' for exact equivalence.",
+      "All pages: MathML and figure_scene parameters are identical between zh-CN and en; question_id 'ssa-practice-1' is on page 5 and answer_to 'ssa-practice-1' is on page 6, preserving immediate feedback."
+    ]
+  }
+}
