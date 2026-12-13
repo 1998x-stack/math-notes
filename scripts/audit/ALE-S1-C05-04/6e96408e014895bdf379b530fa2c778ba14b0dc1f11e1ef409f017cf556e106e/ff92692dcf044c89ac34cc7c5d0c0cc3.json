@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S1-C05-04",
+  "fingerprint": "6e96408e014895bdf379b530fa2c778ba14b0dc1f11e1ef409f017cf556e106e",
+  "call_id": "ff92692dcf044c89ac34cc7c5d0c0cc3",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "4c6dbb696b195f05f4b0c0e70773eb4c5f24a030bce1d33535a967081d9938ad",
+  "image_sha256": [],
+  "usage": {
+    "input": 52592,
+    "output": 31892,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 31172,
+    "totalTokens": 84484
+  },
+  "outcome": "completed",
+  "output_sha256": "eee3683b57efd4c3118d42c9dee12700874736926b8fd286072534ac796b0ddf",
+  "completed_at": "2026-12-13T01:50:51.326636+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck never states that the normal approximation must be appropriate (e.g. binomial conditions such as n large enough and p not extreme). Add 'when the normal approximation is valid' to the cover or card 2, or explicitly cite prerequisite ALE-S1-C05-03."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The general endpoint formulas P(X≤k), P(X≥k) and the strict variants on pages 3–4 require integer k. The deck only says X is integer-valued; it never states k∈Z. Add 'for integer k' to the endpoint rules."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English lead 'Integer X uses continuous Y' (and page 6 'Integer X uses the continuous model') is not equivalent to '整数型 X 用连续 Y 近似时' / '由连续模型近似'. Rewrite as 'When integer-valued X is approximated by continuous Y...' and 'Integer-valued X is approximated by the continuous model...'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English lead 'The excluded endpoint becomes the adjacent integer event' (also page 4) is imprecise. The strict endpoint is not part of the event; replace the strict inequality by the adjacent integer event. Rewrite to match the Chinese explanation."
+      }
+    ],
+    "evidence": [
+      "Page 2: P(X≤k)≈P(Y<k+0.5) and P(X≥k)≈P(Y>k−0.5) are the standard corrections for integer k; the formulas themselves are correct, but the integer-k condition is not stated.",
+      "Page 3: For integer X and integer k, P(X<k)=P(X≤k−1); applying P(X≤m)≈P(Y<m+0.5) with m=k−1 gives P(Y<k−0.5). Correct.",
+      "Page 4: For integer X and integer k, P(X>k)=P(X≥k+1); applying P(X≥m)≈P(Y>m−0.5) with m=k+1 gives P(Y>k+0.5). Correct.",
+      "Page 5: (24.5−20)/5=0.9; Φ(0.9)=0.815939...≈0.8159. The worked z-score and table value are correct.",
+      "Page 7: P(X<24)=P(X≤23) for integer X; (23.5−20)/5=0.7; Φ(0.7)=0.758036...≈0.7580. The answer and paired question_id/answer_to are correct.",
+      "Pages 2 and 6: zh '用连续 Y 近似' / '由连续模型近似' vs en 'uses continuous Y' / 'uses the continuous model' is not a faithful translation; it changes the approximation relation.",
+      "No figures are present, so there is no figure geometry to audit. The source is an editorial syllabus extension and the deck does not claim official exam provenance.",
+      "All seven pages were checked in both languages; the practice answer follows immediately and does not leak on the practice page."
+    ]
+  }
+}
