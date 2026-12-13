@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-082",
+  "fingerprint": "9c981a1ca67c17a463b664c69ff7d9225d9ad7fa75e5af4a6a7ba3b142bfeb28",
+  "call_id": "00466cd487724e70973a289b3ca11e6c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "ad6352537d781da2fc7643c2c868d29904fc0343cdab88a6c47c9aa55aa4056d",
+  "image_sha256": [],
+  "usage": {
+    "input": 51267,
+    "output": 6715,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 6351,
+    "totalTokens": 57982
+  },
+  "outcome": "completed",
+  "output_sha256": "1ec0b4aaab68ea3a6dd6dece0c9f57ba7a6c840f5d07b6405023d1956b50a862",
+  "completed_at": "2026-12-13T02:33:20.759754+00:00",
+  "result": {
+    "verdict": "pass",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [],
+    "evidence": [
+      "Page 2 (both languages): the formula states a1=S1 and an=Sn−S_{n−1} for n≥2; the domain condition is explicit and correct.",
+      "Page 3: For Sn=n^2+1, a1=S1=2; for n≥2, an=(n^2+1)−((n−1)^2+1)=2n−1. Evaluating the n≥2 expression at n=1 gives 1≠2, so the first term must remain separate; the card conclusion is correct.",
+      "Pages 4–5: For Sn=2^n+1, a1=S1=3; for n≥2, an=(2^n+1)−(2^{n−1}+1)=2^{n−1}. At n=1 the n≥2 expression gives 1≠3; the feedback correctly keeps a1=3 separate.",
+      "Reconstruction check: 2+Σ_{k=2}^n(2k−1)=n^2+1 and 3+Σ_{k=2}^n2^{k−1}=2^n+1, confirming both source partial sums and recovered terms.",
+      "Translation check: both decks use identical MathML formulas, page order, question_id/answer_to links, and equivalent mathematical conditions; all five pages correspond and page 4 does not leak the answer.",
+      "Scope and sequence: high-school student-feed notes include a worked example, independent practice, and immediately following feedback; no unsupported exam provenance or external claim is made."
+    ]
+  }
+}
