@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-123",
+  "fingerprint": "dd02383ccd2ca55e067e4bdb16332eecb36209319196bd8f70830d4942cc0fa7",
+  "call_id": "5061cb10f2764f738a5383d5a1e7814f",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "bb333c26fda287cd1348620db55375c7ed13ffb36181dd2972dc9d9f070c4e74",
+  "image_sha256": [],
+  "repair_round": 0,
+  "usage": {
+    "input": 49508,
+    "output": 19237,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16935,
+    "totalTokens": 68745
+  },
+  "outcome": "completed",
+  "output_sha256": "533f985fe5b02c6553e9a74546bff77353e99a238f2dc339a48e242a342e55a2",
+  "completed_at": "2026-12-13T03:35:15.069606+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "德摩根律与集合恒等式",
+      "series": "高中集合 · 严谨表述",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "能用元素归属证明德摩根律，并在具体集合中核对补集运算。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "source": "普通高中数学课程标准（2017年版2020年修订）；高中专项编辑补充（非逐条课标摘录）",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "德摩根律",
+          "purpose": "hook",
+          "eyebrow": "高中集合 · 严谨表述",
+          "lead": "用元素归属证明，再用文氏图核验。",
+          "cue": "先看目标",
+          "takeaway": "补集进入括号时，∪ 和 ∩ 互换。"
+        },
+        {
+          "layout": "concept",
+          "title": "补集与括号",
+          "purpose": "explain",
+          "lead": "固定全集 U，元素归属给出精确证明。",
+          "formula": "<math display=\"block\"><msup><mrow><mo>(</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo>)</mo></mrow><mi>c</mi></msup><mo>=</mo><msup><mi>A</mi><mi>c</mi></msup><mo>∩</mo><msup><mi>B</mi><mi>c</mi></msup></math>",
+          "blocks": [
+            {
+              "title": "并的补",
+              "math": "<math><mi>x</mi><mo>∈</mo><msup><mrow><mo>(</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo>)</mo></mrow><mi>c</mi></msup><mo>⇔</mo><mi>x</mi><mo>∉</mo><mi>A</mi><mo>∧</mo><mi>x</mi><mo>∉</mo><mi>B</mi></math>"
+            },
+            {
+              "title": "交的补",
+              "math": "<math><mi>x</mi><mo>∈</mo><msup><mrow><mo>(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>)</mo></mrow><mi>c</mi></msup><mo>⇔</mo><mi>x</mi><mo>∉</mo><mi>A</mi><mo>∨</mo><mi>x</mi><mo>∉</mo><mi>B</mi></math>"
+            },
+            {
+              "title": "结论",
+              "text": "所以并的补是补的交，交的补是补的并。"
+            }
+          ],
+          "cue": "看归属",
+          "takeaway": "把“且/或”互换，就是德摩根律。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例题：逐项核对",
+          "purpose": "example",
+          "lead": "取 U={1,2,3,4,5,6}, A={1,2,3}, B={3,4}。",
+          "blocks": [
+            {
+              "title": "左式",
+              "text": "A∪B={1,2,3,4}，其补集为 {5,6}。"
+            },
+            {
+              "title": "右式",
+              "text": "A^c={4,5,6}，B^c={1,2,5,6}，交集为 {5,6}。"
+            },
+            {
+              "title": "对照",
+              "text": "左式与右式都得 {5,6}，等式成立。"
+            }
+          ],
+          "cue": "逐项算",
+          "takeaway": "先算集合，再取补或交，最后比较结果。"
+        },
+        {
+          "layout": "concept",
+          "title": "练习：换一组数据",
+          "purpose": "practice",
+          "lead": "U={1,2,3,4,5,6,7}, A={1,2}, B={2,3,4}。",
+          "blocks": [
+            {
+              "title": "求",
+              "text": "先求 (A∪B)^c，再求 A^c∩B^c。它们相等吗？"
+            }
+          ],
+          "cue": "独立试做",
+          "takeaway": "先列元素，不要跳步。",
+          "question_id": "SUP-SEN-123-p1"
+        },
+        {
+          "layout": "derivation",
+          "title": "练习答案",
+          "purpose": "answer",
+          "lead": "对照你的每一步。",
+          "blocks": [
+            {
+              "title": "并集与补集",
+              "text": "A∪B={1,2,3,4}，所以 (A∪B)^c={5,6,7}。"
+            },
+            {
+              "title": "补集的交",
+              "text": "A^c={3,4,5,6,7}，B^c={1,5,6,7}，交集为 {5,6,7}。"
+            },
+            {
+              "title": "结论",
+              "text": "左式与右式都等于 {5,6,7}，德摩根律成立。"
+            }
+          ],
+          "cue": "核对",
+          "takeaway": "补集要相对于同一个全集 U。",
+          "answer_to": "SUP-SEN-123-p1"
+        },
+        {
+          "layout": "summary",
+          "title": "记住这组符号",
+          "purpose": "recap",
+          "lead": "先固定全集，再看元素归属。",
+          "blocks": [
+            {
+              "title": "并的补",
+              "text": "并集取补，变成补集的交。"
+            },
+            {
+              "title": "交的补",
+              "text": "交集取补，变成补集的并。"
+            },
+            {
+              "title": "核验",
+              "text": "文氏图中左右覆盖同一区域。"
+            }
+          ],
+          "cue": "收束",
+          "takeaway": "先取补，再让 ∩ 与 ∪ 互换。"
+        }
+      ]
+    },
+    "en": {
+      "title": "De Morgan laws and set identities",
+      "series": "High-school sets · precise language",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Prove De Morgan's laws by element membership and verify complement operations with concrete sets.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "source": "Senior high school mathematics curriculum standard (2017 edition, 2020 revision); editorial supplement, not a clause-by-clause excerpt",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "De Morgan's laws",
+          "purpose": "hook",
+          "eyebrow": "High-school sets · precise language",
+          "lead": "Prove by element membership, then check with a Venn diagram.",
+          "cue": "Goal",
+          "takeaway": "When a complement enters brackets, ∪ and ∩ swap."
+        },
+        {
+          "layout": "concept",
+          "title": "Complement and brackets",
+          "purpose": "explain",
+          "lead": "Fix the universal set U; element membership gives a precise proof.",
+          "formula": "<math display=\"block\"><msup><mrow><mo>(</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo>)</mo></mrow><mi>c</mi></msup><mo>=</mo><msup><mi>A</mi><mi>c</mi></msup><mo>∩</mo><msup><mi>B</mi><mi>c</mi></msup></math>",
+          "blocks": [
+            {
+              "title": "Complement of a union",
+              "math": "<math><mi>x</mi><mo>∈</mo><msup><mrow><mo>(</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo>)</mo></mrow><mi>c</mi></msup><mo>⇔</mo><mi>x</mi><mo>∉</mo><mi>A</mi><mo>∧</mo><mi>x</mi><mo>∉</mo><mi>B</mi></math>"
+            },
+            {
+              "title": "Complement of an intersection",
+              "math": "<math><mi>x</mi><mo>∈</mo><msup><mrow><mo>(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>)</mo></mrow><mi>c</mi></msup><mo>⇔</mo><mi>x</mi><mo>∉</mo><mi>A</mi><mo>∨</mo><mi>x</mi><mo>∉</mo><mi>B</mi></math>"
+            },
+            {
+              "title": "Conclusion",
+              "text": "So the complement of a union is the intersection of complements, and conversely."
+            }
+          ],
+          "cue": "Membership",
+          "takeaway": "Swap “and/or” to get De Morgan's laws."
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: check each side",
+          "purpose": "example",
+          "lead": "Take U={1,2,3,4,5,6}, A={1,2,3}, B={3,4}.",
+          "blocks": [
+            {
+              "title": "Left side",
+              "text": "A∪B={1,2,3,4}, so its complement is {5,6}."
+            },
+            {
+              "title": "Right side",
+              "text": "A^c={4,5,6}, B^c={1,2,5,6}; intersection {5,6}."
+            },
+            {
+              "title": "Compare",
+              "text": "Left and right sides both give {5,6}; the equality holds."
+            }
+          ],
+          "cue": "Step by step",
+          "takeaway": "Compute the sets first, then take complements or intersections, and compare."
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: new sets",
+          "purpose": "practice",
+          "lead": "U={1,2,3,4,5,6,7}, A={1,2}, B={2,3,4}.",
+          "blocks": [
+            {
+              "title": "Find",
+              "text": "First find (A∪B)^c, then find A^c∩B^c. Are they equal?"
+            }
+          ],
+          "cue": "Try it",
+          "takeaway": "List elements; do not skip steps.",
+          "question_id": "SUP-SEN-123-p1"
+        },
+        {
+          "layout": "derivation",
+          "title": "Practice answer",
+          "purpose": "answer",
+          "lead": "Check each step.",
+          "blocks": [
+            {
+              "title": "Union and complement",
+              "text": "A∪B={1,2,3,4}, so (A∪B)^c={5,6,7}."
+            },
+            {
+              "title": "Intersection of complements",
+              "text": "A^c={3,4,5,6,7}, B^c={1,5,6,7}; intersection {5,6,7}."
+            },
+            {
+              "title": "Conclusion",
+              "text": "Left and right sides both equal {5,6,7}, so De Morgan's law holds."
+            }
+          ],
+          "cue": "Check",
+          "takeaway": "Complements are relative to the same universal set U.",
+          "answer_to": "SUP-SEN-123-p1"
+        },
+        {
+          "layout": "summary",
+          "title": "Remember the symbols",
+          "purpose": "recap",
+          "lead": "Fix the universal set, then check membership.",
+          "blocks": [
+            {
+              "title": "Complement of a union",
+              "text": "The complement of a union is the intersection of complements."
+            },
+            {
+              "title": "Complement of an intersection",
+              "text": "The complement of an intersection is the union of complements."
+            },
+            {
+              "title": "Check",
+              "text": "In a Venn diagram, both sides cover the same region."
+            }
+          ],
+          "cue": "Recap",
+          "takeaway": "Take the complement first, then swap ∩ and ∪."
+        }
+      ]
+    }
+  }
+}
