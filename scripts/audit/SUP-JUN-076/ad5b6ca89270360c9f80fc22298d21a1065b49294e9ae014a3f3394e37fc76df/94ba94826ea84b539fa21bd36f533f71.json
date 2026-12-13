@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-076",
+  "fingerprint": "ad5b6ca89270360c9f80fc22298d21a1065b49294e9ae014a3f3394e37fc76df",
+  "call_id": "94ba94826ea84b539fa21bd36f533f71",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "5d0a30d4eb8ae5201a6918d7324792388656a693733390e5fc1227d4908d99bb",
+  "image_sha256": [],
+  "repair_round": 0,
+  "usage": {
+    "input": 49524,
+    "output": 16422,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12966,
+    "totalTokens": 65946
+  },
+  "outcome": "completed",
+  "output_sha256": "2f717fe04ee2656f8a696902cc21b0c381b0a4d862ccf3353cd6b9c63c5108d5",
+  "completed_at": "2026-12-13T00:51:12.240089+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "水电计费与分段决策",
+      "series": "初中数学 · 项目建模 · 分段计费",
+      "theme": "morandi",
+      "mode": "student-feed",
+      "goal": "给定阶梯单价与固定费，能写出分段费用函数，并比较两个方案在指定用量下的总费用。",
+      "platform": "xiaohongshu",
+      "stage": "middle-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "阶梯水电费：分段建模",
+          "eyebrow": "初中数学 · 项目建模",
+          "lead": "用一条分段函数算清阶梯费用，并检查分界点。",
+          "cue": "先看问题",
+          "takeaway": "先分清基础额度与超出部分。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "先分段，再计费",
+          "lead": "设月用量 x≥0，基础额度 q>0；两档单价为 p1、p2。",
+          "formula": "<math><mrow><mi>C</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msub><mi>p</mi><mn>1</mn></msub><mi>min</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>q</mi><mo>)</mo><mo>+</mo><msub><mi>p</mi><mn>2</mn></msub><mi>max</mi><mo>(</mo><mn>0</mn><mo>,</mo><mi>x</mi><mo>−</mo><mi>q</mi><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "读法",
+              "text": "前 q 个单位按 p1 计，超出部分按 p2 计；在 x=q 处两段拼接。"
+            }
+          ],
+          "cue": "先读条件",
+          "takeaway": "min 与 max 把用量切成两段。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "例：18 千瓦时",
+          "lead": "固定费 2 元；10 千瓦时内 0.5 元/千瓦时，超出部分 0.8 元/千瓦时。",
+          "formula": "<math><mrow><mi>T</mi><mo>(</mo><mn>18</mn><mo>)</mo><mo>=</mo><mn>2</mn><mo>+</mo><mn>0.5</mn><mo>×</mo><mn>10</mn><mo>+</mo><mn>0.8</mn><mo>×</mo><mo>(</mo><mn>18</mn><mo>−</mo><mn>10</mn><mo>)</mo><mo>=</mo><mn>13.4</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "先求超出量",
+              "text": "18−10=8（千瓦时）。"
+            },
+            {
+              "title": "再算总费用",
+              "text": "2+5+6.4=13.4（元）。"
+            }
+          ],
+          "cue": "跟着算",
+          "takeaway": "固定费先加，超出量再乘第二档单价。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "分界点要连续吗？",
+          "lead": "在 x=q 处，左右两段都给出 p1q，所以 C 连续；固定费 F 要单独检查起收点。",
+          "formula": "<math><mrow><mi>C</mi><mo>(</mo><mi>q</mi><mo>)</mo><mo>=</mo><msub><mi>p</mi><mn>1</mn></msub><mi>q</mi></mrow></math>",
+          "cue": "边界看左右",
+          "takeaway": "连续不等于没有固定费。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "练习：12 千瓦时选哪个",
+          "lead": "两种方案如下，月用量取 x=12。",
+          "question_id": "q-plan-12",
+          "blocks": [
+            {
+              "title": "方案 A",
+              "math": "<math><mrow><mi>A</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>3</mn><mo>+</mo><mn>0.6</mn><mi>min</mi><mo>(</mo><mi>x</mi><mo>,</mo><mn>8</mn><mo>)</mo><mo>+</mo><mn>1.0</mn><mi>max</mi><mo>(</mo><mn>0</mn><mo>,</mo><mi>x</mi><mo>−</mo><mn>8</mn><mo>)</mo></mrow></math>"
+            },
+            {
+              "title": "方案 B",
+              "math": "<math><mrow><mi>B</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>0.8</mn><mi>min</mi><mo>(</mo><mi>x</mi><mo>,</mo><mn>8</mn><mo>)</mo><mo>+</mo><mn>0.9</mn><mi>max</mi><mo>(</mo><mn>0</mn><mo>,</mo><mi>x</mi><mo>−</mo><mn>8</mn><mo>)</mo></mrow></math>"
+            },
+            {
+              "title": "问题",
+              "text": "哪个方案更便宜？便宜多少元？"
+            }
+          ],
+          "cue": "独立完成",
+          "takeaway": "分别算总价，再比较差值。"
+        },
+        {
+          "layout": "comparison",
+          "purpose": "answer",
+          "title": "答案：B 省 1.8 元",
+          "answer_to": "q-plan-12",
+          "blocks": [
+            {
+              "title": "方案 A",
+              "math": "<math><mrow><mi>A</mi><mo>(</mo><mn>12</mn><mo>)</mo><mo>=</mo><mn>3</mn><mo>+</mo><mn>0.6</mn><mo>×</mo><mn>8</mn><mo>+</mo><mn>1.0</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>11.8</mn></mrow></math>"
+            },
+            {
+              "title": "方案 B",
+              "math": "<math><mrow><mi>B</mi><mo>(</mo><mn>12</mn><mo>)</mo><mo>=</mo><mn>0.8</mn><mo>×</mo><mn>8</mn><mo>+</mo><mn>0.9</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>10.0</mn></mrow></math>"
+            },
+            {
+              "title": "比较",
+              "text": "11.8−10.0=1.8，方案 B 更便宜。"
+            }
+          ],
+          "cue": "核对答案",
+          "takeaway": "固定费和超出量都要计入。"
+        },
+        {
+          "layout": "summary",
+          "purpose": "recap",
+          "title": "三步建模",
+          "formula": "<math><mrow><mi>C</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msub><mi>p</mi><mn>1</mn></msub><mi>min</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>q</mi><mo>)</mo><mo>+</mo><msub><mi>p</mi><mn>2</mn></msub><mi>max</mi><mo>(</mo><mn>0</mn><mo>,</mo><mi>x</mi><mo>−</mo><mi>q</mi><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "定参数",
+              "text": "基础额度 q，两档单价 p1、p2。"
+            },
+            {
+              "title": "写函数",
+              "text": "先写 C(x)；若另收固定费 F，再加到总费用。"
+            },
+            {
+              "title": "做决策",
+              "text": "代同一用量算两个方案，比较总费用并写单位。"
+            }
+          ],
+          "cue": "带走方法",
+          "takeaway": "先分段，再比较，最后查边界与固定费。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Tiered utility pricing",
+      "series": "Lower secondary maths · Project modelling · Tiered bills",
+      "theme": "morandi",
+      "mode": "student-feed",
+      "goal": "Given tiered rates and a fixed fee, write a piecewise cost function and compare two plans at a stated usage.",
+      "platform": "xiaohongshu",
+      "stage": "middle-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "Tiered utility bills",
+          "eyebrow": "Lower secondary · Project modelling",
+          "lead": "Model tiered costs with one piecewise function and check the boundary.",
+          "cue": "Start with the task",
+          "takeaway": "Separate the base allowance from extra use."
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "Split the range first",
+          "lead": "Let monthly use be x≥0, base allowance q>0, and rates p1 and p2.",
+          "formula": "<math><mrow><mi>C</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msub><mi>p</mi><mn>1</mn></msub><mi>min</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>q</mi><mo>)</mo><mo>+</mo><msub><mi>p</mi><mn>2</mn></msub><mi>max</mi><mo>(</mo><mn>0</mn><mo>,</mo><mi>x</mi><mo>−</mo><mi>q</mi><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "Reading",
+              "text": "First q units use p1; extra units use p2; the pieces meet at x=q."
+            }
+          ],
+          "cue": "Read the conditions",
+          "takeaway": "min and max split the use into two parts."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "Example: 18 kWh",
+          "lead": "Fixed fee 2 yuan; first 10 kWh cost 0.5 yuan/kWh; extra use costs 0.8 yuan/kWh.",
+          "formula": "<math><mrow><mi>T</mi><mo>(</mo><mn>18</mn><mo>)</mo><mo>=</mo><mn>2</mn><mo>+</mo><mn>0.5</mn><mo>×</mo><mn>10</mn><mo>+</mo><mn>0.8</mn><mo>×</mo><mo>(</mo><mn>18</mn><mo>−</mo><mn>10</mn><mo>)</mo><mo>=</mo><mn>13.4</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "Find extra use",
+              "text": "18−10=8 (kWh)."
+            },
+            {
+              "title": "Add the parts",
+              "text": "2+5+6.4=13.4 (yuan)."
+            }
+          ],
+          "cue": "Follow the steps",
+          "takeaway": "Add the fixed fee first, then multiply extra use by the second rate."
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "Is the boundary continuous?",
+          "lead": "At x=q, both pieces give p1q, so C is continuous; check the starting point of any fixed fee F separately.",
+          "formula": "<math><mrow><mi>C</mi><mo>(</mo><mi>q</mi><mo>)</mo><mo>=</mo><msub><mi>p</mi><mn>1</mn></msub><mi>q</mi></mrow></math>",
+          "cue": "Check both sides",
+          "takeaway": "Continuity does not remove a fixed fee."
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "Practice: choose at 12 kWh",
+          "lead": "Two monthly plans are shown; use x=12.",
+          "question_id": "q-plan-12",
+          "blocks": [
+            {
+              "title": "Plan A",
+              "math": "<math><mrow><mi>A</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>3</mn><mo>+</mo><mn>0.6</mn><mi>min</mi><mo>(</mo><mi>x</mi><mo>,</mo><mn>8</mn><mo>)</mo><mo>+</mo><mn>1.0</mn><mi>max</mi><mo>(</mo><mn>0</mn><mo>,</mo><mi>x</mi><mo>−</mo><mn>8</mn><mo>)</mo></mrow></math>"
+            },
+            {
+              "title": "Plan B",
+              "math": "<math><mrow><mi>B</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>0.8</mn><mi>min</mi><mo>(</mo><mi>x</mi><mo>,</mo><mn>8</mn><mo>)</mo><mo>+</mo><mn>0.9</mn><mi>max</mi><mo>(</mo><mn>0</mn><mo>,</mo><mi>x</mi><mo>−</mo><mn>8</mn><mo>)</mo></mrow></math>"
+            },
+            {
+              "title": "Question",
+              "text": "Which plan is cheaper, and by how many yuan?"
+            }
+          ],
+          "cue": "Work independently",
+          "takeaway": "Calculate each total, then compare the difference."
+        },
+        {
+          "layout": "comparison",
+          "purpose": "answer",
+          "title": "Answer: Plan B saves 1.8 yuan",
+          "answer_to": "q-plan-12",
+          "blocks": [
+            {
+              "title": "Plan A",
+              "math": "<math><mrow><mi>A</mi><mo>(</mo><mn>12</mn><mo>)</mo><mo>=</mo><mn>3</mn><mo>+</mo><mn>0.6</mn><mo>×</mo><mn>8</mn><mo>+</mo><mn>1.0</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>11.8</mn></mrow></math>"
+            },
+            {
+              "title": "Plan B",
+              "math": "<math><mrow><mi>B</mi><mo>(</mo><mn>12</mn><mo>)</mo><mo>=</mo><mn>0.8</mn><mo>×</mo><mn>8</mn><mo>+</mo><mn>0.9</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>10.0</mn></mrow></math>"
+            },
+            {
+              "title": "Compare",
+              "text": "11.8−10.0=1.8, so Plan B is cheaper."
+            }
+          ],
+          "cue": "Check the answer",
+          "takeaway": "Include both the fixed fee and extra use."
+        },
+        {
+          "layout": "summary",
+          "purpose": "recap",
+          "title": "Three modelling steps",
+          "formula": "<math><mrow><mi>C</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msub><mi>p</mi><mn>1</mn></msub><mi>min</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>q</mi><mo>)</mo><mo>+</mo><msub><mi>p</mi><mn>2</mn></msub><mi>max</mi><mo>(</mo><mn>0</mn><mo>,</mo><mi>x</mi><mo>−</mo><mi>q</mi><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "Set parameters",
+              "text": "Base allowance q, rates p1 and p2."
+            },
+            {
+              "title": "Write the function",
+              "text": "Write C(x); if there is a fixed fee F, add it to the total."
+            },
+            {
+              "title": "Make the decision",
+              "text": "Substitute the same usage into both plans, compare totals, and give units."
+            }
+          ],
+          "cue": "Keep the method",
+          "takeaway": "Split, compare, then check the boundary and fixed fee."
+        }
+      ]
+    }
+  }
+}
