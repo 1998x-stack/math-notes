@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S1-C01-05",
+  "fingerprint": "fe860da7259576e710014641e598f45b4727e8a85df637c2bc79057abdc724e1",
+  "call_id": "a901601cb48245aebe2e0fd1129fcc65",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d5edf7d26d044695334f334746b7f5c412ec26e5522012ca16adb45c10e00eef",
+  "image_sha256": [],
+  "repair_round": 0,
+  "usage": {
+    "input": 49579,
+    "output": 17353,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15368,
+    "totalTokens": 66932
+  },
+  "outcome": "completed",
+  "output_sha256": "400dff8780514af55eb7b2e7deb37a1ebabb103f0bc2f4a374b73d57bb1b66ac",
+  "completed_at": "2026-12-13T01:38:21.919580+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "分组数据均值与标准差估计",
+      "series": "A-Level S1 · 分组数据",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "能从频数表用组中点估算均值与标准差，并说明近似来源。",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "A-Level S1 · 分组数据",
+          "title": "分组数据｜估均值与标准差",
+          "lead": "用组中点估均值与标准差，并说明误差来源。",
+          "blocks": [
+            {
+              "title": "目标",
+              "text": "先列组中点，再做加权求和。"
+            }
+          ],
+          "takeaway": "中点法把整组压成一个代表值。",
+          "cue": "估计路线"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "组中点代表整组",
+          "lead": "每个区间用中点 m 代表，频数 f 是该组的计数。",
+          "formula": "<math><mrow><mi>m</mi><mo>=</mo><mfrac><mrow><mi>L</mi><mo>+</mo><mi>U</mi></mrow><mn>2</mn></mfrac></mrow></math>",
+          "blocks": [
+            {
+              "title": "近似来源",
+              "text": "组内具体值未知；用中点把整组压成一个代表值。"
+            }
+          ],
+          "takeaway": "m 是区间代表值，不是组内真实均值。",
+          "cue": "条件"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "两个估计式",
+          "lead": "对每个组用 m 与 f 加权，再求平均。",
+          "formula": "<math><mrow><mi>x̄</mi><mo>≈</mo><mfrac><mrow><mo>∑</mo><mi>f</mi><mi>m</mi></mrow><mrow><mo>∑</mo><mi>f</mi></mrow></mfrac></mrow></math>",
+          "blocks": [
+            {
+              "title": "方差",
+              "math": "<math><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>≈</mo><mfrac><mrow><mo>∑</mo><mi>f</mi><msup><mi>m</mi><mn>2</mn></msup></mrow><mrow><mo>∑</mo><mi>f</mi></mrow></mfrac><mo>−</mo><msup><mi>x̄</mi><mn>2</mn></msup></mrow></math>"
+            },
+            {
+              "title": "步骤",
+              "text": "先求 Σfm 与 Σfm²，再代入；σ 取非负平方根。"
+            }
+          ],
+          "takeaway": "分母是总频数，估计值依赖组中点。",
+          "cue": "记结构"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "例题：求估计值",
+          "lead": "区间 0–10、10–20、20–30 的频数为 4、6、10。",
+          "blocks": [
+            {
+              "title": "组中点",
+              "text": "m=5、15、25；Σf=20。"
+            },
+            {
+              "title": "求和",
+              "text": "Σfm=360，Σfm²=7700。"
+            },
+            {
+              "title": "结果",
+              "text": "x̄=18，σ²=61，σ≈7.81。"
+            }
+          ],
+          "takeaway": "所有结果来自中点近似，而非原始数据。",
+          "cue": "跟着算"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "practice",
+          "title": "独立练习",
+          "lead": "区间 0–4、4–8、8–12 的频数为 2、5、3。估计均值和标准差。",
+          "blocks": [
+            {
+              "title": "先列",
+              "text": "m=2、6、10；Σf=10。"
+            },
+            {
+              "title": "要求",
+              "text": "求 x̄ 与 σ；下一页核对。"
+            }
+          ],
+          "takeaway": "先独立完成加权和，不提前看答案。",
+          "cue": "独立试做",
+          "question_id": "q1"
+        },
+        {
+          "layout": "summary",
+          "purpose": "answer",
+          "title": "答案与依据",
+          "lead": "同一组数据：m=2、6、10；f=2、5、3。",
+          "blocks": [
+            {
+              "title": "均值",
+              "text": "Σfm=4+30+30=64，x̄=6.4。"
+            },
+            {
+              "title": "平方和",
+              "text": "Σfm²=8+180+300=488。"
+            },
+            {
+              "title": "标准差",
+              "text": "σ²=488/10−6.4²=48.8−40.96=7.84，σ=2.8。"
+            }
+          ],
+          "takeaway": "先减均值平方；结果仍是中点近似。",
+          "cue": "核对",
+          "answer_to": "q1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Grouped mean and standard deviation",
+      "series": "A-Level S1 · Grouped data",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "Estimate a grouped mean and standard deviation from a frequency table using midpoints, and state the approximation.",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "A-Level S1 · Grouped data",
+          "title": "Grouped data estimates",
+          "lead": "Estimate mean and standard deviation from midpoints.",
+          "blocks": [
+            {
+              "title": "Goal",
+              "text": "Use midpoints and weighted sums."
+            }
+          ],
+          "takeaway": "Midpoints give approximations.",
+          "cue": "Route"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "Midpoints represent groups",
+          "lead": "Each interval is represented by its midpoint m; frequency f is the count.",
+          "formula": "<math><mrow><mi>m</mi><mo>=</mo><mfrac><mrow><mi>L</mi><mo>+</mo><mi>U</mi></mrow><mn>2</mn></mfrac></mrow></math>",
+          "blocks": [
+            {
+              "title": "Source of approximation",
+              "text": "Values inside a group are unknown; the midpoint replaces the whole group."
+            }
+          ],
+          "takeaway": "m is a group representative, not the true group mean.",
+          "cue": "Condition"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "explain",
+          "title": "Two estimating formulas",
+          "lead": "Weight each midpoint m by its frequency f, then average.",
+          "formula": "<math><mrow><mi>x̄</mi><mo>≈</mo><mfrac><mrow><mo>∑</mo><mi>f</mi><mi>m</mi></mrow><mrow><mo>∑</mo><mi>f</mi></mrow></mfrac></mrow></math>",
+          "blocks": [
+            {
+              "title": "Variance",
+              "math": "<math><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>≈</mo><mfrac><mrow><mo>∑</mo><mi>f</mi><msup><mi>m</mi><mn>2</mn></msup></mrow><mrow><mo>∑</mo><mi>f</mi></mrow></mfrac><mo>−</mo><msup><mi>x̄</mi><mn>2</mn></msup></mrow></math>"
+            },
+            {
+              "title": "Steps",
+              "text": "Find Σfm and Σfm², substitute, then take the non-negative square root for σ."
+            }
+          ],
+          "takeaway": "The denominator is total frequency; estimates depend on midpoints.",
+          "cue": "Structure"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "Worked example",
+          "lead": "Intervals 0–10, 10–20, 20–30 have frequencies 4, 6, 10.",
+          "blocks": [
+            {
+              "title": "Midpoints",
+              "text": "m=5, 15, 25; Σf=20."
+            },
+            {
+              "title": "Sums",
+              "text": "Σfm=360; Σfm²=7700."
+            },
+            {
+              "title": "Results",
+              "text": "x̄=18; σ²=61; σ≈7.81."
+            }
+          ],
+          "takeaway": "These values use midpoints, not the raw data.",
+          "cue": "Follow"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "practice",
+          "title": "Independent practice",
+          "lead": "Intervals 0–4, 4–8, 8–12 have frequencies 2, 5, 3. Estimate the mean and standard deviation.",
+          "blocks": [
+            {
+              "title": "Set up",
+              "text": "m=2, 6, 10; Σf=10."
+            },
+            {
+              "title": "Requirement",
+              "text": "Find x̄ and σ; check the next page."
+            }
+          ],
+          "takeaway": "Complete the weighted sums before checking.",
+          "cue": "Try it",
+          "question_id": "q1"
+        },
+        {
+          "layout": "summary",
+          "purpose": "answer",
+          "title": "Answer and reasoning",
+          "lead": "Same data: m=2, 6, 10; f=2, 5, 3.",
+          "blocks": [
+            {
+              "title": "Mean",
+              "text": "Σfm=4+30+30=64; x̄=6.4."
+            },
+            {
+              "title": "Sum of squares",
+              "text": "Σfm²=8+180+300=488."
+            },
+            {
+              "title": "Standard deviation",
+              "text": "σ²=488/10−6.4²=48.8−40.96=7.84; σ=2.8."
+            }
+          ],
+          "takeaway": "Subtract the squared mean; the result is still a midpoint estimate.",
+          "cue": "Check",
+          "answer_to": "q1"
+        }
+      ]
+    }
+  }
+}
