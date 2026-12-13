@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-061",
+  "fingerprint": "da61aa195fe14743cd698f22ab9c7ceb9649ef242b0fda8279eb6f8b149b0384",
+  "call_id": "0d12580dec9448efbaedb4cd570afaa5",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "1c0a512d0682c7ded475acdc38c819705960b1b10bbbb04ccd4fb7c035c66dc4",
+  "image_sha256": [],
+  "usage": {
+    "input": 52234,
+    "output": 30335,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 29590,
+    "totalTokens": 82569
+  },
+  "outcome": "completed",
+  "output_sha256": "11c403f08ab7539bad2593dd2868781623386af8f52ca51df781e2939ba02365",
+  "completed_at": "2026-12-13T00:28:25.204124+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover weakens the Chinese: title 'SSA is not enough' omits 'generally ... for congruence'; lead 'from one angle and two sides' omits 'the same'; takeaway 'determine one triangle' omits 'uniquely'. Correct to: 'SSA does not generally prove congruence'; 'Build two non-congruent triangles from the same angle and two sides'; 'Three conditions must determine the triangle uniquely.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "In both languages, the takeaway says '两个 BC 都满足 SSA' / 'Both BC values satisfy SSA'. A side length cannot satisfy a congruence criterion; the two triangles do. Correct to '两个三角形都满足 SSA，但不全等' / 'Both triangles satisfy SSA, but they are not congruent.'"
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The recap title 'SSA 不行' / 'SSA fails' is absolute, and the English lead 'SSA is not general' / block 'usually fail' is vague. SSA can determine a unique triangle in special cases, so state the general criterion precisely. Correct to 'SSA 一般不行' / 'SSA generally fails'; English lead 'SSA does not generally prove congruence; HL requires right triangles'; block 'SSA: two sides and a non-included angle do not generally guarantee congruence.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: B=(0,0), A=(16,12), C1=(11,0), C2=(21,0). AB=sqrt(16^2+12^2)=20; AC1=AC2=sqrt(5^2+12^2)=13; cos angle ABC1 = cos angle ABC2 = (16*11)/(20*11) = 0.8, so the same non-included angle; both C points lie on the positive x-ray and on the circle. Valid SSA counterexample.",
+      "Page 3: (x-16)^2+12^2=13^2 gives (x-16)^2=25, so x=11 or x=21. The two triangles have sides (20,13,11) and (20,13,21); both satisfy the same AB, AC and angle B, and are non-congruent.",
+      "Pages 5-6: (x-16)^2+12^2=15^2 gives (x-16)^2=81, so x=7 or x=25. Both are positive; triangle inequalities hold: 7+15>20 and 20+15>25. The practice page does not reveal the answer; the answer page immediately follows.",
+      "Page 7: The HL statement is correct: two right triangles with equal hypotenuse and one leg are congruent. The SSA block correctly says two sides and a non-included angle generally do not determine congruence, but the title/lead need the precision corrections above.",
+      "Page 1 translation check: Chinese says '一般不能判定全等', '同一个角', and '唯一确定'; English omits 'generally', 'the same', and 'uniquely'. Page 3 translation check: 'BC values satisfy SSA' is not equivalent to the intended 'triangles satisfy SSA'."
+    ]
+  }
+}
