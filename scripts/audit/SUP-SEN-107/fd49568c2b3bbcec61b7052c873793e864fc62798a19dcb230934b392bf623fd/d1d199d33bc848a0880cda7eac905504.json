@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-107",
+  "fingerprint": "fd49568c2b3bbcec61b7052c873793e864fc62798a19dcb230934b392bf623fd",
+  "call_id": "d1d199d33bc848a0880cda7eac905504",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "80d6d4ab08d7c692ef9903fe55d192c604c53ff7cbaac917d2f62e0cb26871f0",
+  "image_sha256": [],
+  "usage": {
+    "input": 51556,
+    "output": 15218,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14690,
+    "totalTokens": 66774
+  },
+  "outcome": "completed",
+  "output_sha256": "4fd823fb1345ddb74b627d013955fcf6ebdbfd4d433c0e4c2e5056674596ee1a",
+  "completed_at": "2026-12-13T03:13:27.246932+00:00",
+  "result": {
+    "verdict": "pass",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [],
+    "evidence": [
+      "Page 1: The cover claim 'adjacent → bundle, non-adjacent → gaps' matches the two methods used later; no numerical or provenance claim is made.",
+      "Page 2: For n distinct objects with k specified adjacent, bundling gives n−k+1 units and k! internal orders, so (n−k+1)!k! is correct. Edge cases k=1 and k=n both reduce correctly to n!.",
+      "Page 3: Arranging n−r other objects gives (n−r)! orders and n−r+1 gaps; choosing and ordering r gaps gives C(n−r+1,r)r!. The condition r≤n−r+1 is exactly the feasibility condition 2r≤n+1. Check n=5,r=2: 3!·C(4,2)·2!=6·6·2=72.",
+      "Page 4: Five distinct people with A,B adjacent: treat A,B as one block, giving 4 units; 4!·2!=24·2=48. Complement check: total 5!=120, non-adjacent count 72, and 48+72=120.",
+      "Page 5: Five distinct people with A,B non-adjacent: arrange the other three in 3! ways, choose two of four gaps, order A,B: 3!·C(4,2)·2!=6·6·2=72. Complement check: 5!−2·4!=120−48=72.",
+      "Page 6: The practice asks for six distinct people with A,B non-adjacent. The hint correctly uses the other four people and five gaps, and it does not expose the numeric answer.",
+      "Page 7: The answer is 4!·C(5,2)·2!=24·10·2=480. Complement check: 6!−2·5!=720−240=480.",
+      "Translation check: zh-CN and en have the same formulas, conditions, variable roles, examples, practice/answer pairing, page order, and final numerical answers. No math-changing mistranslation was found.",
+      "Source scope: The deck presents a high-school counting supplement for distinct objects and does not claim official exam provenance, repeated-object coverage, or circular-arrangement coverage."
+    ]
+  }
+}
