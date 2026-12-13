@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-081",
+  "fingerprint": "1ffc964c4337f4919021444b4cd98e6b438e496d7efe1eb6eab83863b9f2eb49",
+  "call_id": "54f0f1f484ea440f91debbf32236fc8a",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3e9f966af23e8d17832c7343c9c549fcc1ceebc73d3ab95a6ddfb555c234f794",
+  "image_sha256": [],
+  "usage": {
+    "input": 52593,
+    "output": 14516,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14039,
+    "totalTokens": 67109
+  },
+  "outcome": "completed",
+  "output_sha256": "ebd6fd66916ccdddf0980e4258c6424299b742db429b53394b5deb8f5307c7e8",
+  "completed_at": "2026-12-13T02:35:31.977966+00:00",
+  "result": {
+    "verdict": "pass",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [],
+    "evidence": [
+      "Page 1 (zh/en): cover states the ratio form requires a_k != 0; no unsupported mathematical claim.",
+      "Page 2: independently checked a_{k+1}=r_k a_k gives a_n=a_1 r_1...r_{n-1} for n>=2; the block correctly limits the nonzero-denominator warning to the ratio form.",
+      "Page 3: ratio product a_1*(a_2/a_1)*...*(a_n/a_{n-1}) telescopes to a_n precisely when a_1,...,a_{n-1} are nonzero; n>=2 condition is consistent.",
+      "Page 4: re-solved a_{n+1}=n/(n+1)a_n, a_1=2. Product gives a_n=2*(1/2)*(2/3)*...*((n-1)/n)=2/n for n>=2; n=1 check gives a_1=2=2/1. Correct.",
+      "Page 5: comparison correctly distinguishes invalid ratio writing without a_k != 0 from the safe direct-product formulation; no false counterexample.",
+      "Page 6: re-solved practice a_{n+1}=(n+1)/n a_n, a_1=3. Product gives a_n=3*(2/1)*(3/2)*...*(n/(n-1))=3n for n>=2; n=1 gives 3. Denominator n>=1 is nonzero. Correct.",
+      "Page 7: answer a_n=3n, n>=1 matches the practice; derivation and n=1, n=2 checks are correct and answer follows the practice page.",
+      "English deck: sentence-by-sentence comparison found equivalent mathematical statements, same formulas, same domains/endpoints (n>=1, n>=2), same practice-answer pairing, and no untranslated or altered math.",
+      "No figures are present. Source scope is an editorial high-school supplement/sequence method; the deck does not claim a specific grade, exam board, or verified curriculum alignment."
+    ]
+  }
+}
