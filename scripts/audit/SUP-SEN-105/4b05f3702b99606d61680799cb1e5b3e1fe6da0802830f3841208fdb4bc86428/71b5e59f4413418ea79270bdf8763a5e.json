@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-105",
+  "fingerprint": "4b05f3702b99606d61680799cb1e5b3e1fe6da0802830f3841208fdb4bc86428",
+  "call_id": "71b5e59f4413418ea79270bdf8763a5e",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "af3ec3378469197040e2377fa33a9f371a8878f736addae20f2661f5bda4ab9d",
+  "image_sha256": [],
+  "repair_round": 0,
+  "usage": {
+    "input": 49499,
+    "output": 13203,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10835,
+    "totalTokens": 62702
+  },
+  "outcome": "completed",
+  "output_sha256": "8cceb3bdaf1fa356ec69ccb37e58077c08ce6aa07a2c56a5f8f54f08b9ba8e00",
+  "completed_at": "2026-12-13T03:03:33.782883+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "点到空间直线的投影距离",
+      "series": "空间向量 · 投影距离",
+      "theme": "textbook",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "mode": "student-feed",
+      "goal": "给定空间直线及其非零方向向量，能把点到直线的位移分解为平行和垂直分量，并求距离。",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "点到直线的距离",
+          "purpose": "hook",
+          "eyebrow": "高中 · 空间向量",
+          "lead": "把位移向量拆成平行和垂直分量，垂直分量的模就是距离。",
+          "cue": "先看条件",
+          "takeaway": "方向向量 u 必须非零。"
+        },
+        {
+          "layout": "concept",
+          "title": "分解位移向量",
+          "purpose": "explain",
+          "lead": "设 P 在直线上，u≠0 是方向向量，w=A−P。把 w 分成沿 u 与垂直于 u 的两部分。",
+          "formula": "<math><msup><mi>d</mi><mn>2</mn></msup><mo>=</mo><msup><mrow><mo>|</mo><mi>w</mi><mo>|</mo></mrow><mn>2</mn></msup><mo>−</mo><mfrac><msup><mrow><mo>(</mo><mi>w</mi><mo>·</mo><mi>u</mi><mo>)</mo></mrow><mn>2</mn></msup><msup><mrow><mo>|</mo><mi>u</mi><mo>|</mo></mrow><mn>2</mn></msup></mfrac><mo>,</mo><mi>u</mi><mo>≠</mo><mn>0</mn></math>",
+          "blocks": [
+            {
+              "title": "平行分量",
+              "text": "沿 u 的分量长度为 |w·u|/|u|。"
+            },
+            {
+              "title": "勾股关系",
+              "text": "|w|² = |w∥|² + d²，所以 d² = |w|² − |w∥|²。"
+            }
+          ],
+          "cue": "关键条件",
+          "takeaway": "u 不能是零向量。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例题：算距离",
+          "purpose": "example",
+          "lead": "直线过 P(0,0,0)，方向 u=(1,1,0)；求 A(1,1,2) 到直线的距离。",
+          "blocks": [
+            {
+              "title": "位移与投影",
+              "text": "w=(1,1,2)，w·u=2，|u|²=2。"
+            },
+            {
+              "title": "代入公式",
+              "text": "|w|²=6，d²=6−2²/2=4，所以 d=2。"
+            },
+            {
+              "title": "垂足",
+              "text": "投影点 (1,1,0)，垂直分量 (0,0,2)。"
+            }
+          ],
+          "cue": "先分解",
+          "takeaway": "垂直分量的模就是距离 2。"
+        },
+        {
+          "layout": "concept",
+          "title": "练习：求距离",
+          "purpose": "practice",
+          "lead": "直线过 P(1,0,0)，方向 u=(0,1,0)；求 A(1,2,3) 到直线的距离。",
+          "blocks": [
+            {
+              "title": "要求",
+              "text": "写出 w=A−P，并求 d。不要先看下一页。"
+            }
+          ],
+          "cue": "独立试做",
+          "takeaway": "先算 w·u 与 |u|²。",
+          "question_id": "q1"
+        },
+        {
+          "layout": "derivation",
+          "title": "答案与检查",
+          "purpose": "answer",
+          "lead": "对 q1：P(1,0,0)，u=(0,1,0)，A(1,2,3)。",
+          "blocks": [
+            {
+              "title": "位移",
+              "text": "w=(0,2,3)，w·u=2，|u|²=1，|w|²=13。"
+            },
+            {
+              "title": "代入",
+              "text": "d²=13−2²=9，所以 d=3。"
+            },
+            {
+              "title": "垂足",
+              "text": "投影点 (1,2,0)，垂直分量 (0,0,3)。"
+            }
+          ],
+          "cue": "对照思路",
+          "takeaway": "距离 d=3，垂足为 (1,2,0)。",
+          "answer_to": "q1"
+        },
+        {
+          "layout": "summary",
+          "title": "方法卡",
+          "purpose": "recap",
+          "lead": "适用条件：P 在直线上，u≠0；w=A−P。",
+          "formula": "<math><msup><mi>d</mi><mn>2</mn></msup><mo>=</mo><msup><mrow><mo>|</mo><mi>w</mi><mo>|</mo></mrow><mn>2</mn></msup><mo>−</mo><mfrac><msup><mrow><mo>(</mo><mi>w</mi><mo>·</mo><mi>u</mi><mo>)</mo></mrow><mn>2</mn></msup><msup><mrow><mo>|</mo><mi>u</mi><mo>|</mo></mrow><mn>2</mn></msup></mfrac><mo>,</mo><mi>u</mi><mo>≠</mo><mn>0</mn></math>",
+          "blocks": [
+            {
+              "title": "先分解",
+              "text": "把 w 写成平行分量与垂直分量之和。"
+            },
+            {
+              "title": "再取模",
+              "text": "垂直分量的长度就是点到直线的距离。"
+            }
+          ],
+          "cue": "带走一句",
+          "takeaway": "先分解，再取垂直分量的模。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Point-to-line distance in space",
+      "series": "Space vectors · projection distance",
+      "theme": "textbook",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "mode": "student-feed",
+      "goal": "Given a spatial line and a nonzero direction vector, decompose a point-to-line displacement and find the distance.",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Distance to a line",
+          "purpose": "hook",
+          "eyebrow": "High school · Vectors",
+          "lead": "Split a displacement vector into parallel and perpendicular parts; the perpendicular part is the distance.",
+          "cue": "Check first",
+          "takeaway": "u must be nonzero."
+        },
+        {
+          "layout": "concept",
+          "title": "Split the displacement",
+          "purpose": "explain",
+          "lead": "Let P be on the line, u≠0 a direction vector, and w=A−P. Split w into parts parallel and perpendicular to u.",
+          "formula": "<math><msup><mi>d</mi><mn>2</mn></msup><mo>=</mo><msup><mrow><mo>|</mo><mi>w</mi><mo>|</mo></mrow><mn>2</mn></msup><mo>−</mo><mfrac><msup><mrow><mo>(</mo><mi>w</mi><mo>·</mo><mi>u</mi><mo>)</mo></mrow><mn>2</mn></msup><msup><mrow><mo>|</mo><mi>u</mi><mo>|</mo></mrow><mn>2</mn></msup></mfrac><mo>,</mo><mi>u</mi><mo>≠</mo><mn>0</mn></math>",
+          "blocks": [
+            {
+              "title": "Parallel part",
+              "text": "Its length along u is |w·u|/|u|."
+            },
+            {
+              "title": "Pythagorean relation",
+              "text": "|w|² = |w∥|² + d², so d² = |w|² − |w∥|²."
+            }
+          ],
+          "cue": "Key condition",
+          "takeaway": "u cannot be the zero vector."
+        },
+        {
+          "layout": "derivation",
+          "title": "Worked example",
+          "purpose": "example",
+          "lead": "The line passes through P(0,0,0) with direction u=(1,1,0); find the distance from A(1,1,2) to the line.",
+          "blocks": [
+            {
+              "title": "Displacement and projection",
+              "text": "w=(1,1,2), w·u=2, |u|²=2."
+            },
+            {
+              "title": "Substitute",
+              "text": "|w|²=6, d²=6−2²/2=4, so d=2."
+            },
+            {
+              "title": "Foot",
+              "text": "Projection point (1,1,0); perpendicular component (0,0,2)."
+            }
+          ],
+          "cue": "Decompose first",
+          "takeaway": "The norm of the perpendicular component is the distance, 2."
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: find the distance",
+          "purpose": "practice",
+          "lead": "The line passes through P(1,0,0) with direction u=(0,1,0); find the distance from A(1,2,3) to the line.",
+          "blocks": [
+            {
+              "title": "Requirement",
+              "text": "Write w=A−P and find d. Do not look ahead yet."
+            }
+          ],
+          "cue": "Try independently",
+          "takeaway": "First compute w·u and |u|².",
+          "question_id": "q1"
+        },
+        {
+          "layout": "derivation",
+          "title": "Answer and check",
+          "purpose": "answer",
+          "lead": "For q1: P(1,0,0), u=(0,1,0), A(1,2,3).",
+          "blocks": [
+            {
+              "title": "Displacement",
+              "text": "w=(0,2,3), w·u=2, |u|²=1, |w|²=13."
+            },
+            {
+              "title": "Substitute",
+              "text": "d²=13−2²=9, so d=3."
+            },
+            {
+              "title": "Foot",
+              "text": "Projection point (1,2,0); perpendicular component (0,0,3)."
+            }
+          ],
+          "cue": "Compare reasoning",
+          "takeaway": "The distance is d=3, with foot (1,2,0).",
+          "answer_to": "q1"
+        },
+        {
+          "layout": "summary",
+          "title": "Method card",
+          "purpose": "recap",
+          "lead": "Conditions: P is on the line, u≠0, and w=A−P.",
+          "formula": "<math><msup><mi>d</mi><mn>2</mn></msup><mo>=</mo><msup><mrow><mo>|</mo><mi>w</mi><mo>|</mo></mrow><mn>2</mn></msup><mo>−</mo><mfrac><msup><mrow><mo>(</mo><mi>w</mi><mo>·</mo><mi>u</mi><mo>)</mo></mrow><mn>2</mn></msup><msup><mrow><mo>|</mo><mi>u</mi><mo>|</mo></mrow><mn>2</mn></msup></mfrac><mo>,</mo><mi>u</mi><mo>≠</mo><mn>0</mn></math>",
+          "blocks": [
+            {
+              "title": "Decompose",
+              "text": "Write w as the sum of its parallel and perpendicular components."
+            },
+            {
+              "title": "Take the norm",
+              "text": "The length of the perpendicular component is the distance."
+            }
+          ],
+          "cue": "Take away",
+          "takeaway": "Decompose first, then take the norm of the perpendicular component."
+        }
+      ]
+    }
+  }
+}
