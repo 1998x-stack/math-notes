@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-117",
+  "fingerprint": "b64c88485139b612619ccb3f0cfb5325d25c7e9e6fe59a12de3f67130dc5642b",
+  "call_id": "cd9ee8397b13480cb82c9708430023cb",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "ebea4e363c2e1c190da4f630aeb7f1a6097c6c40950d09a8bc705533ee285183",
+  "image_sha256": [],
+  "usage": {
+    "input": 51320,
+    "output": 21572,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20820,
+    "totalTokens": 72892
+  },
+  "outcome": "completed",
+  "output_sha256": "ad4b1cfee94ae4d38c5a0d111e1ba381b65e47a0689cb55f9c08bb7bab64b35d",
+  "completed_at": "2026-12-13T03:28:19.359283+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P0",
+        "message": "English deck systematically translates 残差平方和 as 'residual sum' (page 2 block title, page 5 task, page 6 takeaway). Literal residual sum is Σe_i; for page 6 it is 0, while the displayed S is 3/2. Thus page 5 asks for a different quantity and page 6 states a false fit comparison. Use 'residual sum of squares (RSS)' consistently.",
+        "correction": "Replace 'residual sum' with 'residual sum of squares (RSS)' on EN pages 2, 5 and 6; ensure the practice task asks for RSS S."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Sxx and Sxy are defined only verbally ('centred x-squares/centred products'); no explicit sum formulas are given. English also omits 'sum' and the statement that b is the slope and a the intercept. Since page 5 asks students to compute Sxx/Sxy, the notation is not self-contained.",
+        "correction": "Add Sxx=Σ(x_i−x̄)^2 and Sxy=Σ(x_i−x̄)(y_i−ȳ), and restore the b/a meanings in English."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The worked example asserts S=1/6 but does not show the residuals or the sum of squares. The central RSS computation is therefore asserted rather than demonstrated.",
+        "correction": "Add residuals −1/6, 1/3, −1/6 and S=(1/6)^2+(1/3)^2+(1/6)^2=1/6, or split the page to show the calculation."
+      }
+    ],
+    "evidence": [
+      "Page 4 (both languages): points (1,2),(2,4),(3,5); x̄=2, ȳ=11/3, Sxx=2, Sxy=3, b=3/2, a=2/3; residuals are −1/6, 1/3, −1/6 and S=1/6. The printed values are correct.",
+      "Page 6 (both languages): points (1,1),(2,3),(3,2); x̄=2, ȳ=2, Sxx=2, Sxy=1, b=1/2, a=1; residuals are −1/2, 1, −1/2 and S=3/2. The printed answer is correct for the sum of squares, but the literal residual sum is 0.",
+      "Page 3 condition: with at least two distinct x-values, Sxx>0 and the least-squares a,b are unique; if all x are equal, Sxx=0 and the slope is not identifiable. Chinese states this correctly; English omits the b/a meanings.",
+      "Translation check: Chinese 残差平方和 is rendered as 'residual sum' on EN page 2 block title, page 5 task, and page 6 takeaway; this is not mathematically equivalent to residual sum of squares.",
+      "Page 5 practice has q1 and page 6 has answer_to q1 with no answer leakage; no figures are present, so no figure-geometry checks apply. The source is presented as an editorial supplement and no exam provenance is claimed."
+    ]
+  }
+}
