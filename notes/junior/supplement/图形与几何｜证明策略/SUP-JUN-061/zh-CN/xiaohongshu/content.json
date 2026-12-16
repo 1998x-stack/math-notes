@@ -1,0 +1,228 @@
+{
+  "title": "SSA 反例：全等判定",
+  "series": "初中几何 · 全等判定",
+  "theme": "morandi",
+  "mode": "student-feed",
+  "goal": "能说明SSA为何不能判定全等，并在给定两边和一角时识别两个不同三角形。",
+  "platform": "xiaohongshu",
+  "stage": "middle-school",
+  "language": "zh-CN",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "purpose": "hook",
+      "title": "SSA 一般不能判定全等",
+      "eyebrow": "初中几何 · 全等判定",
+      "lead": "用同一个角和两条边，构造两个不全等三角形。",
+      "cue": "先看反例",
+      "takeaway": "三组条件必须能唯一确定三角形。"
+    },
+    {
+      "layout": "visual",
+      "purpose": "explain",
+      "title": "固定∠B与AB",
+      "lead": "固定∠B，取 AB=20；以 A 为圆心、13 为半径作圆，交射线 BC 于两个点。",
+      "figure_scene": {
+        "bounds": [
+          -1,
+          30,
+          -2,
+          26
+        ],
+        "objects": [
+          {
+            "kind": "point",
+            "id": "A",
+            "x": 16,
+            "y": 12,
+            "style": "accent"
+          },
+          {
+            "kind": "point",
+            "id": "B",
+            "x": 0,
+            "y": 0,
+            "style": "accent"
+          },
+          {
+            "kind": "point",
+            "id": "C1",
+            "x": 11,
+            "y": 0,
+            "style": "secondary"
+          },
+          {
+            "kind": "point",
+            "id": "C2",
+            "x": 21,
+            "y": 0,
+            "style": "secondary"
+          },
+          {
+            "kind": "circle",
+            "id": "K",
+            "center": "A",
+            "radius": 13,
+            "style": "guide"
+          },
+          {
+            "kind": "segment",
+            "id": "AB",
+            "points": [
+              "A",
+              "B"
+            ],
+            "style": "accent"
+          },
+          {
+            "kind": "segment",
+            "id": "AC1",
+            "points": [
+              "A",
+              "C1"
+            ],
+            "style": "secondary"
+          },
+          {
+            "kind": "segment",
+            "id": "AC2",
+            "points": [
+              "A",
+              "C2"
+            ],
+            "style": "secondary"
+          },
+          {
+            "kind": "segment",
+            "id": "BC2",
+            "points": [
+              "B",
+              "C2"
+            ],
+            "style": "guide"
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "on_circle",
+            "point": "C1",
+            "circle": "K"
+          },
+          {
+            "kind": "on_circle",
+            "point": "C2",
+            "circle": "K"
+          },
+          {
+            "kind": "collinear",
+            "points": [
+              "B",
+              "C1",
+              "C2"
+            ]
+          }
+        ]
+      },
+      "caption": "B、C1、C2 共线；C1、C2 在圆上。",
+      "cue": "看图",
+      "takeaway": "∠B 夹在 BA、BC 之间；AC 是对边，圆给出两个 C。"
+    },
+    {
+      "layout": "derivation",
+      "purpose": "example",
+      "title": "两个 C，两个 BC",
+      "lead": "取 B=(0,0)，A=(16,12)，则 AB=20；令 C=(x,0) 在 x 轴正半轴，AC=13。",
+      "blocks": [
+        {
+          "title": "列方程",
+          "math": "<math display=\"block\"><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>16</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mn>12</mn><mn>2</mn></msup><mo>=</mo><msup><mn>13</mn><mn>2</mn></msup></math>",
+          "tone": "accent"
+        },
+        {
+          "title": "C1",
+          "math": "<math display=\"block\"><mi>x</mi><mo>=</mo><mn>11</mn></math>",
+          "tone": "neutral"
+        },
+        {
+          "title": "C2",
+          "math": "<math display=\"block\"><mi>x</mi><mo>=</mo><mn>21</mn></math>",
+          "tone": "neutral"
+        }
+      ],
+      "cue": "自己代一遍",
+      "takeaway": "两个三角形都满足 SSA，但不全等。"
+    },
+    {
+      "layout": "comparison",
+      "purpose": "explain",
+      "title": "同一个 SSA，两个三角形",
+      "lead": "两个三角形都满足 AB=20、AC=13 和同一个 ∠B。",
+      "blocks": [
+        {
+          "title": "三角形 1",
+          "text": "BC=11，∠B 固定。",
+          "tone": "neutral"
+        },
+        {
+          "title": "三角形 2",
+          "text": "BC=21，∠B 固定。",
+          "tone": "neutral"
+        }
+      ],
+      "cue": "并排看",
+      "takeaway": "SSA 条件相同，第三边却不同，所以不能推出全等。"
+    },
+    {
+      "layout": "concept",
+      "purpose": "practice",
+      "title": "独立试做：BC 能唯一吗？",
+      "lead": "在同样的 ∠B 下，已知 AB=20，AC=15。设 B 为原点，C 在 x 轴正半轴，A=(16,12)。求 BC 的可能值。",
+      "question_id": "ssa-practice-1",
+      "cue": "独立试做",
+      "takeaway": "先写 C=(x,0)，再列方程。"
+    },
+    {
+      "layout": "summary",
+      "purpose": "answer",
+      "title": "练习反馈：BC=7 或 25",
+      "lead": "由 AC=15 列式，得到 x=7 或 x=25。",
+      "formula": "<math display=\"block\"><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>16</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mn>12</mn><mn>2</mn></msup><mo>=</mo><msup><mn>15</mn><mn>2</mn></msup></math>",
+      "blocks": [
+        {
+          "title": "化简",
+          "math": "<math display=\"block\"><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>16</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>81</mn></math>",
+          "tone": "neutral"
+        },
+        {
+          "title": "所以",
+          "math": "<math display=\"block\"><mi>x</mi><mo>=</mo><mn>7</mn><mo>,</mo><mi>x</mi><mo>=</mo><mn>25</mn></math>",
+          "tone": "accent"
+        }
+      ],
+      "answer_to": "ssa-practice-1",
+      "cue": "核对",
+      "takeaway": "同一组 SSA 仍对应两个不全等三角形。"
+    },
+    {
+      "layout": "summary",
+      "purpose": "recap",
+      "title": "SSA 一般不行，HL 要直角",
+      "lead": "SSA 一般不能判定全等；HL 只适用于两个直角三角形。",
+      "blocks": [
+        {
+          "title": "SSA",
+          "text": "两边和其中一边的对角：一般不能判定全等。",
+          "tone": "neutral"
+        },
+        {
+          "title": "HL",
+          "text": "两个直角三角形，斜边和一条直角边对应相等，可以判定全等。",
+          "tone": "neutral"
+        }
+      ],
+      "cue": "记条件",
+      "takeaway": "先看有没有直角，再选判定方法。"
+    }
+  ]
+}
