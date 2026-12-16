@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M09-04",
+  "fingerprint": "d6c9592ea4391a54b6090963806ebff742b10086d1b9bc54da6198a20919d0fc",
+  "call_id": "5eda614e9c464759a60a9f76b8d1f5c2",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "ed090f864ee6009c1df456ee75035f548a70b4cd05ad31f3bdf716bc4a8453db",
+  "image_sha256": [],
+  "usage": {
+    "input": 50749,
+    "output": 22815,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 22182,
+    "totalTokens": 73564
+  },
+  "outcome": "completed",
+  "output_sha256": "bc97aa57bc220eab97f56f8c7bb4282b694896abaebf1db44dbb723a89abda34",
+  "completed_at": "2026-12-16T20:42:56.116900+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The practice card lists the three views but does not explicitly ask for the least and greatest possible total number of blocks; only the later answer page introduces the range 9≤blocks≤12. Add an explicit task such as “求最少和最多总块数” / “Find the least and greatest possible total number of blocks.”"
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The minimum explanation for the 2×3 case does not show a valid 9-block arrangement satisfying both row maxima. The only concrete arrangement on the page (“3个高2同在一行，另一行最高仅1”) is invalid for the given side view. Add a valid arrangement, e.g. row1 [2,2,1], row2 [1,1,2] (or equivalent), and state that the three height-2 cells must be split across both rows."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The side-view/top-view row-column mapping is not explicit. Card 2 says the side view gives row maxima, while Card 6 says the side view has 2 columns and Card 7 checks “另一行最高仅1.” Add a clarifying sentence: each side-view column corresponds to one top-view row, so side-view column maximum 2 means each top-view row has a height-2 cell."
+      }
+    ],
+    "evidence": [
+      "2×2 minimum: grid [[2,1],[1,2]] has row maxima (2,2) and column maxima (2,2), total 6; one height-2 cell cannot cover both rows and both columns, and with two height-2 cells the other two occupied cells are at least 1, so min=6.",
+      "2×2 maximum: all four cells height 2 gives row/column maxima 2 and total 8; any height >2 would make a view maximum >2, so max=8.",
+      "2×3 minimum: full 2×3 grid with column maxima (2,2,2) and row maxima (2,2). At least three height-2 cells are needed for the three columns; they can be split across both rows, with the other three cells at height 1, giving 3×2+3×1=9. Example: row1 [2,2,1], row2 [1,1,2] gives column maxima 2,2,2 and row maxima 2,2.",
+      "2×3 maximum: all six cells height 2 gives 6×2=12; no cell can exceed 2 because the front/side maxima are 2.",
+      "Bilingual comparison: formulas, conditions, question_id/answer_to, and numerical answers match between zh-CN and en; no mathematical condition is present in only one language."
+    ]
+  }
+}
