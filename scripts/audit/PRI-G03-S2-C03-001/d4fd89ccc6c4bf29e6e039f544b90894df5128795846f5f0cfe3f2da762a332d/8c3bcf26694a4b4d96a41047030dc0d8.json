@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G03-S2-C03-001",
+  "fingerprint": "d4fd89ccc6c4bf29e6e039f544b90894df5128795846f5f0cfe3f2da762a332d",
+  "call_id": "8c3bcf26694a4b4d96a41047030dc0d8",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b95c9279a4b7e3ac94fe58de137ac1ac8e0370ccb521c4faec35f4ea5f08ba2a",
+  "image_sha256": [],
+  "usage": {
+    "input": 54885,
+    "output": 14910,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14169,
+    "totalTokens": 69795
+  },
+  "outcome": "completed",
+  "output_sha256": "17977b3890e32dfdcbf1f6590b38646a20019273c89323bced4d9f49ac5ebc1b",
+  "completed_at": "2026-12-16T20:14:14.393248+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "Practice figure (both languages) has no visible category labels or in-figure key/scale: the caption names '跳绳/足球' but does not map the left/right clusters, and the figure spec contains only unlabeled points/polygons. A learner cannot tell from the chart alone which 4-person gap belongs to skipping; the answer is only recoverable from the next answer card. Add x-axis labels for each category, a visible legend, and a stated scale/unit without printing the answer."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The 'read the title and key' page shows no chart, title, or legend, and the example chart on page 3 also has no drawn legend; the lesson therefore teaches a visual feature it never displays. Add a sample chart with title, axes, unit, bars and a visible key, or revise the page to use text-only wording."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English example says 'Basketball 8/6; football 5/7' and 'A/B then subtract.' The slash is ambiguous, the unit 'people' is omitted, and A/B order would give 5−7=−2 for football; the Chinese says '8对6 ... 2人' and later requires larger minus smaller. Use 'A: 8, B: 6; difference 2 people' and 'read A and B, then subtract the smaller from the larger.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English practice lead 'Compare the data.' is not equivalent to the Chinese '看图比较跳绳和足球的数据。' It drops the named categories and the chart reference, making the already under-labeled practice less self-contained. Use 'Compare the skipping and football data in the chart.'"
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The topic description includes drawing a grouped bar chart (title, axes, items, unit scale, bars, legend), but the deck only teaches reading/comparison. Add a construction/legend page or explicitly narrow the note's title/goal to reading grouped bar charts."
+      }
+    ],
+    "evidence": [
+      "Page 3 example: first cluster A=8, B=6; second A=5, B=7. |8−6|=2 and |5−7|=2, so the stated 'both differ by 2' is arithmetically correct.",
+      "Pages 4-5 practice: first cluster A=9, B=5; second A=6, B=8. 9−5=4 and 8−6=2; largest gap is 4, so the numerical answer is correct.",
+      "The figure_scene objects for pages 3-4 define only coordinates, polygons, and style; no text objects exist for category names, axis values, or a legend. Captions are outside the chart and do not map clusters unambiguously.",
+      "English page 3's 'A/B then subtract' conflicts with the correct larger-minus-smaller calculation needed for A=5, B=7; Chinese page 3 and English summary later state the correct rule.",
+      "Topic description explicitly lists 绘制 steps: 定标题、横纵轴、项目、单位长度、画直条、标图例; no card in either deck covers these steps."
+    ]
+  }
+}
