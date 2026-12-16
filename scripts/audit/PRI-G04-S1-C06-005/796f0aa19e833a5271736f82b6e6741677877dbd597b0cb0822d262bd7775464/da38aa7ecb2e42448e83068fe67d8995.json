@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C06-005",
+  "fingerprint": "796f0aa19e833a5271736f82b6e6741677877dbd597b0cb0822d262bd7775464",
+  "call_id": "da38aa7ecb2e42448e83068fe67d8995",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6117637868b9632e4340f4fe8ddfb6a49ebc23e81b89331ac21ae908e655413c",
+  "image_sha256": [],
+  "usage": {
+    "input": 51857,
+    "output": 30768,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 30185,
+    "totalTokens": 82625
+  },
+  "outcome": "completed",
+  "output_sha256": "40141294e8e15bc80534aaaab872ad00560ddebd66336c9884eacf1bc4d7165c",
+  "completed_at": "2026-12-16T20:21:25.845541+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover weakens the Chinese objective: zh '用集合图整理这些图形的关系' / '说出谁包含谁' vs en 'Sort these shape classes' / 'Name the sets'. The English first-page promise drops the set-diagram method and the inclusion relation. Change the lead to 'Use a set diagram to organise the relationships among these shapes' and the goal block to 'State which set includes which'."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English deck mixes UK 'Primary maths' with US 'trapezoid'. Under the deck's exclusive definition ('exactly one pair of parallel sides'), UK English uses 'trapezium'; US English uses 'math' with 'trapezoid'. Choose one convention and update all occurrences (pages 2, 3, 6, 7)."
+      }
+    ],
+    "evidence": [
+      "Page 2 set diagram: Q radius 2.1; P center (-0.8,0), radius 1.15, distance 0.8 + 1.15 = 1.95 < 2.1 so P⊂Q; R center (-1.15,0), radius 0.65, distance 0.35 + 0.65 = 1.0 < 1.15 so R⊂P; S center (-1.35,0), radius 0.3, distance 0.2 + 0.3 = 0.5 < 0.65 so S⊂R; T center (1.35,0), radius 0.65, 1.35 + 0.65 = 2.0 < 2.1 so T⊂Q; P-T center distance 2.15 > 1.15 + 0.65 = 1.8, so disjoint.",
+      "Page 5 example: a square with side 5 cm has four right angles; a rectangle requires four right angles, so the conclusion 'square is a special rectangle' is correct.",
+      "Page 6 practice and page 7 answer: square → rectangle → parallelogram → quadrilateral is the correct special-to-general chain; trapezoid lies in quadrilateral and is disjoint from parallelogram under the deck's exclusive definition.",
+      "Page 3 definition 'only one pair of opposite sides parallel' matches the exclusive trapezoid convention used in the Chinese primary source; no mathematical contradiction.",
+      "Both decks preserve the same mathematical claims and page sequence; the flagged issues are translation/localisation and visible-objective equivalence, not a P0 math error."
+    ]
+  }
+}
