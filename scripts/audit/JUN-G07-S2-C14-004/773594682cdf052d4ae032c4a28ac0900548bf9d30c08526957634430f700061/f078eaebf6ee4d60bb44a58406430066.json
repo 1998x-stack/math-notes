@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S2-C14-004",
+  "fingerprint": "773594682cdf052d4ae032c4a28ac0900548bf9d30c08526957634430f700061",
+  "call_id": "f078eaebf6ee4d60bb44a58406430066",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "0790785ab23ac629b8c0ae4e8021fef227904ca51102dd3a0e7bc0c5a6627615",
+  "image_sha256": [],
+  "usage": {
+    "input": 52028,
+    "output": 28692,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 28143,
+    "totalTokens": 80720
+  },
+  "outcome": "completed",
+  "output_sha256": "c20c1955d90c3f0dad8dbc38f620cbd6020989fc20364448b146ba8a3c3ea57e",
+  "completed_at": "2026-12-16T21:15:53.539171+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English takeaway says only 'foot may be outside', while the Chinese says the foot may be on the side or on the extension. The figure shows the foot on the side, so the English text is incomplete. Change to 'foot may be on the side or its extension'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The practice states 'AH⊥BC' but never states H lies on line BC, yet page 6 calls AH the altitude. For an altitude, H must be the foot on the opposite side's line. Add 'H lies on BC' or say 'AH is the altitude to BC'."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English altitude-concurrence sentence 'Altitude lines meet at orthocentre; may lie outside' omits the Chinese condition 'in an obtuse triangle' and is ambiguous about what lies outside. Change to 'The three altitude lines meet at the orthocentre; in an obtuse triangle, the orthocentre lies outside the triangle'."
+      },
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "English summary drops the Chinese phrases 'opposite side midpoint' for the median and 'meets the opposite side' for the angle bisector. Restore these to keep the recap mathematically and pedagogically equivalent."
+      }
+    ],
+    "evidence": [
+      "Page 2 figure: A(0,0), B(13,0), C(70/13,168/13); M=(9.1923,6.4615) is the midpoint of BC. H=(25/13,60/13) lies on AC and (B-H)·(C-H)=0, so the right-angle marker is valid.",
+      "Page 3: angle-bisector definition and ∠BAF=∠FAC are correct.",
+      "Page 4: BC=8, AD median => BD=4; AF bisects ∠BAC=60° => ∠BAF=30°. Correct.",
+      "Page 5: M midpoint of BC=10 => BM=5; AK bisects ∠BAC=70° => ∠BAK=35°. Correct; the altitude condition is not needed for these answers.",
+      "Page 7: three medians concur at centroid, three altitude lines at orthocentre, three internal bisectors at incentre. Correct.",
+      "Page 8: Chinese summary matches the definitions and concurrence facts."
+    ]
+  }
+}
