@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G03-S2-C07-001",
+  "fingerprint": "540f37ce92d6790e96ba3ee8364bdfac9202bf9d45d33dc3eca79e73160d8a6e",
+  "call_id": "27f83bb2e4124f309e8839a05336bf34",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "cedc32f8f81ce8585ae11f70952a78187a8e430d61525ac194b2b2a7fd88e96b",
+  "image_sha256": [],
+  "usage": {
+    "input": 51087,
+    "output": 19448,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18884,
+    "totalTokens": 70535
+  },
+  "outcome": "completed",
+  "output_sha256": "daa773aa037873c33d84b07f2c5cb0f8f3ff7e0049e58515e4162d3c61eff720",
+  "completed_at": "2026-12-16T20:14:13.371863+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English card 2 omits the reading taught in Chinese: the Chinese takeaway says '0.3元读作零点三元，即3角', but English says only '0.3 yuan is 3 jiao.' Add '0.3 yuan is read as zero point three yuan, which is 3 jiao.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English caption '1 yuan into 10 equal parts; take 3.' is an ungrammatical fragment. Change to 'Divide 1 yuan into 10 equal parts and take 3.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English cue 'Point' is ambiguous and not equivalent to the Chinese cue '看小数点'. Change to 'Decimal point'."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The correct-role block is titled '检查'/'Check', which does not explicitly state 'correct' as required for role-based correct/incorrect contrast. Retitle to '正确'/'Correct' or '检查：正确'/'Check: correct'."
+      }
+    ],
+    "evidence": [
+      "Page 2: 0.3 = 3/10; with 1 yuan = 10 jiao, 0.3 yuan = 3 jiao; the fraction-circle figure uses numerator 3 and denominator 10, matching the text.",
+      "Page 3: 3.5 = 3 + 5/10 = 3 + 0.5; 0.5 yuan = 5 jiao; correct in both languages.",
+      "Page 4: 1.2 = 1 + 2/10 = 1 + 0.2; 0.2 m = 2 dm; correct in both languages.",
+      "Page 5: 0.5 < 0.7 < 1.2; integer parts 0,0,1 and tenths 5<7 confirm the ordering.",
+      "Page 6: 7 jiao = 7/10 yuan = 0.7 yuan; the practice prompt does not reveal the answer.",
+      "Page 7: answer 0.7 yuan follows from 7 jiao = 7/10 yuan; the check that it is not 7 yuan is correct.",
+      "All pages 1-7 have matching zh-CN/en mathematical values, figures, and answer linkage q1; only the listed English wording and role-title issues need correction."
+    ]
+  }
+}
