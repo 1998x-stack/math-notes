@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-120",
+  "fingerprint": "3cd5f2692726bf14e694a7fbc81631523e8598332cd5eb64775fd69a785db36f",
+  "call_id": "27acdab07a3b4e49950b1948a9d364b5",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a23836ef2e040a60412f1a91d78428a29a94c648506f7ffbb33edc1de06b5334",
+  "image_sha256": [],
+  "usage": {
+    "input": 50849,
+    "output": 30597,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 30007,
+    "totalTokens": 81446
+  },
+  "outcome": "completed",
+  "output_sha256": "753b2497b1ff08761c7a9ce722e5315075217fc133c1a519341a19c5afe9bb71",
+  "completed_at": "2026-12-16T23:54:33.593561+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "M and m are used in A=(M−m)/2 and B=(M+m)/2 without being defined as the maximum and minimum values. Define M=max, m=min explicitly in both decks; this is especially unclear in English."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English lead 'A>0: amplitude; B: midline; T>0: period; φ: phase' is ambiguous and can be read as saying A>0 is the amplitude. Rewrite to state A>0 is a condition and A is the amplitude (similarly T>0/T), and use 'initial phase' for φ consistently."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example states φ=π+2kπ without showing the substitution/solving step. Add 10=14+4 sin(π/2+φ) ⇒ sin(π/2+φ)=−1 ⇒ φ=π+2kπ so the key derivation is visible."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The feedback page states φ=5π/4+2kπ without showing the equation. Add 6=10+4 sin(π/4+φ) ⇒ sin(π/4+φ)=−1 ⇒ φ=5π/4+2kπ to make the answer reasoned rather than asserted."
+      }
+    ],
+    "evidence": [
+      "Page 3 example independently checked: A=(18−10)/2=4, B=(18+10)/2=14, T=24; at t=6, 14+4 sin(π/2+π)=10; at t=18, 14+4 sin(3π/2+π)=18. Formula is correct.",
+      "Pages 4–5 practice independently checked: A=(14−6)/2=4, B=(14+6)/2=10, T=24; at t=3, 10+4 sin(π/4+5π/4)=6; at t=15, 10+4 sin(5π/4+5π/4)=14. Formula is correct.",
+      "Phase equivalences checked: π and −π differ by 2π; 5π/4 and −3π/4 differ by 2π. Both are equivalent modulo 2π.",
+      "Both language decks use identical MathML formulas and identical numerical data on pages 2, 3, and 5; core mathematical content is equivalent.",
+      "No figures are present, so there is no diagram geometry or label alignment to verify."
+    ]
+  }
+}
