@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C05-003",
+  "fingerprint": "d1733ba4d621997d7120bd5eb4d504c535abfbb3b3e896ffc160c51652ee708b",
+  "call_id": "782fc6c2d5b6473783d7ff848e66a758",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3c10474ce48666f1c8d9c52b16a81f2ba0c506642a35e6aafec5caa6770f1490",
+  "image_sha256": [],
+  "usage": {
+    "input": 53588,
+    "output": 19887,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18978,
+    "totalTokens": 73475
+  },
+  "outcome": "completed",
+  "output_sha256": "a0da71525323b70f779a1468209e97603472c527d316c61c88b28a95e1f57f16",
+  "completed_at": "2026-12-16T20:21:48.760324+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The definition lead compresses angle-type names into a numeric inequality chain: '0°<锐角<直角=90°<钝角<180°' / '0° < acute angle < right angle = 90° < obtuse angle < 180°'. This is formally ambiguous because it compares categories with degree measures. Rewrite with a measure variable or separate clauses, e.g. '0°<α<90°; α=90°; 90°<α<180°; α=180°; α=360°', or 'An acute angle is between 0° and 90°; a right angle is 90°; an obtuse angle is between 90° and 180°; ...'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The card is titled '五类角' / 'Five angle types', but the figure and caption only show acute, right, and obtuse (60°, 90°, 120°); straight (180°) and full (360°) are never shown visually. Add accurate 180° and 360° diagrams or split the content so all five types are represented, and update the caption accordingly."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The independent practice asks about 150°, but the worked example on page 4 is 125°; both are obtuse. The learner can repeat the same classification outcome without testing a different type or a boundary. Replace or supplement with a different case such as 75°, 90°, 180°, or 360°, and provide the matched answer/feedback on the next page."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The deck goal includes drawing a 60° angle, but page 5 only presents a finished-angle demonstration; there is no independent drawing task or feedback. Add a drawing practice (for example, draw 120° with protractor steps and a next-page check) or revise the goal to 'understand the method' so the stated objective is actually assessed."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The feedback page gives the correct answer and inequality but omits a typical error/remediation, which the teaching contract expects for independent practice. Add a concise common error, e.g. 'Do not call 150° a straight angle just because it is close to 180°; compare strictly with 180°.'."
+      }
+    ],
+    "evidence": [
+      "Page-level source scope: topic PRI-G04-S1-C05-003 is grade 4 primary angle classification; the deck stays within acute/right/obtuse/straight/full and makes no exam-board claim.",
+      "Page 2 coordinate check: O1(0,0), A1(2,0), B1(1,√3) gives angle 60°; O2(4,0), A2(6,0), B2(4,2) gives 90°; O3(8,0), A3(10,0), B3(7,√3) gives 120°. The drawn angles are mathematically consistent.",
+      "Page 3 arithmetic: 360°=2×180°=4×90°, so 1 full turn=2 straight angles=4 right angles; correct in both languages.",
+      "Page 4 coordinate/classification check: B=(-1.1471528727,1.6383040886) has angle 125° from OA; 90°<125°<180°, so obtuse; correct in both languages.",
+      "Page 5 coordinate check: B=(1,√3) from O gives 60°; the demonstrated geometry is correct, but independent drawing practice is absent.",
+      "Page 6–7 check: 90°<150°<180°, so 150° is obtuse; answer and question_id/answer_to pairing are correct in both languages.",
+      "Translation check: all numeric values, angles, figure scene geometry, IDs, and classification outcomes match across zh-CN and en; no P0 mathematical mismatch found. This is a content review, not a human or external verification."
+    ]
+  }
+}
