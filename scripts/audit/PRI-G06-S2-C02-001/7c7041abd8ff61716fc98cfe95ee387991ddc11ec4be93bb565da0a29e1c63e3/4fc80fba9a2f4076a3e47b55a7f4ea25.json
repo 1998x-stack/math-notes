@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G06-S2-C02-001",
+  "fingerprint": "7c7041abd8ff61716fc98cfe95ee387991ddc11ec4be93bb565da0a29e1c63e3",
+  "call_id": "4fc80fba9a2f4076a3e47b55a7f4ea25",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3d543ccb3ca91bcf95f3f5be9d17185ba871ee60f45fda357dc81bc5f423a868",
+  "image_sha256": [],
+  "usage": {
+    "input": 50153,
+    "output": 17048,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16480,
+    "totalTokens": 67201
+  },
+  "outcome": "completed",
+  "output_sha256": "f4b0eb88db5cf575749fdbeae23645d75257cd80245607f54597c4d53767d271",
+  "completed_at": "2026-12-16T20:28:18.789560+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "The graph uses `linear-function` with m=2, b=0 and no domain restriction, so it renders the full line y=2x on both sides of the origin, while the page explicitly says x≥0. For x≥0 the graph must be the ray from the origin including (0,0); replace the figure with a domain-restricted function scene/ray or change the lesson to a full-line domain and explain that domain."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The cover says '比值一定就是正比例' / 'Constant ratio means direct proportion' without the condition x≠0 for y/x=k; page 2 includes x≥0, so the endpoint x=0 is in the domain. Add 'x≠0 时 y/x=k；x=0 时 y=0' or restrict the ratio test to positive x."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English practice says 'Another car travels at 80 km/h' but omits the Chinese condition '匀速' (constant speed). Without constant speed, s=80t and direct proportionality are not justified. Change to 'travels at a constant speed of 80 km/h'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover says 'Check the ratio with price or speed'; Chinese specifies '单价' (unit price), not total price. Use 'unit price' to preserve the mathematical meaning of y/x=unit price."
+      }
+    ],
+    "evidence": [
+      "Page 2: y=2x; for x≥0 the graph must be the ray from (0,0); the linear-function spec m=2,b=0 has no domain restriction and is a full line through the origin including x<0.",
+      "Page 3: s=60t; t=2 gives s=120 km; ratio s/t=60, so the example is correct.",
+      "Pages 4-5: s=80t; t=3 gives s=240 km; ratio s/t=80, so the practice answer is correct.",
+      "Pages 1-2: y/x=k is undefined at x=0; card 2 includes x=0 in x≥0, so the ratio condition needs x≠0 or y(0)=0 stated.",
+      "Page 4 English: Chinese has 匀速, English lacks 'constant'; the condition is necessary for s=80t.",
+      "Page 1 English: 单价 translates to unit price, not price."
+    ]
+  }
+}
