@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-058",
+  "fingerprint": "dce419115ecadb712248bea6758e03a28d18f59294a24d79b6d8316d27ef5265",
+  "call_id": "0246c9f688eb435ababfa5e83e8ec652",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "770aaf5ae1276193907ba473433d0d853aead25c13d27536faec8578d3647ed7",
+  "image_sha256": [],
+  "usage": {
+    "input": 51739,
+    "output": 21593,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20995,
+    "totalTokens": 73332
+  },
+  "outcome": "completed",
+  "output_sha256": "04741d0afbe8c40f498ac2f6f257631579e912649d6ff2e6cad41fb3ddc1cebd",
+  "completed_at": "2026-12-16T23:17:18.726535+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Both decks use '普通年份'/'Ordinary years' for non-century years while '平年' is the standard term for a non-leap year. This can be read as saying common years are leap when divisible by 4. Use '非整百年份'/'non-century years' (or 'years not ending in 00') consistently on pages 2, 3 and 9; keep '平年'/common year only for non-leap results."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The page title '数清经过天数'/'Count elapsed days' names only one of the two quantities taught; the blocks and formula also teach the count including both ends. Retitle to '经过天数与含首尾天数'/'Elapsed days vs days including both ends' and state both in the lead."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead 'Use 2000, 1900 and 2008 to tell leap years from day counts' is ambiguous and not equivalent to the intended two learning strands; it can suggest day counts determine leap years. Replace with 'Use 2000, 1900 and 2008 to distinguish leap-year checks from day-count methods'; align Chinese to '分清闰年判断与天数计算'."
+      }
+    ],
+    "evidence": [
+      "Page 2: 2024 is not a century year; 2024÷4=506 exactly, so leap. Page 3: 2000÷400=5 exactly, leap; 1900=400×4+300, remainder 300, not leap.",
+      "Pages 4–5: 2008 is not a century year; 2008÷4=502 exactly, so leap; practice answer follows immediately.",
+      "Page 6: 5−1=4 elapsed days and 4+1=5 including both ends; correct under the stated definitions.",
+      "Pages 7–8: 6−2=4 elapsed days and 4+1=5 including both ends; practice answer follows immediately.",
+      "Page 9: summary reproduces the correct leap-year conditions and both day-count formulas.",
+      "Both languages use identical MathML and card order; all practice cards have matching answer_to/question_id and no answer leakage was found."
+    ]
+  }
+}
