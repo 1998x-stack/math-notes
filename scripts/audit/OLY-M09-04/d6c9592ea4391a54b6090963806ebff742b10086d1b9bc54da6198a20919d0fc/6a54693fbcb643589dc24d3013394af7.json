@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M09-04",
+  "fingerprint": "d6c9592ea4391a54b6090963806ebff742b10086d1b9bc54da6198a20919d0fc",
+  "call_id": "6a54693fbcb643589dc24d3013394af7",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "54b433ad8767387ce39e84b30d8a080abc5bf672eba6bb58fe7bbdf869cd41ca",
+  "image_sha256": [],
+  "repair_round": 5,
+  "usage": {
+    "input": 56254,
+    "output": 13215,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11345,
+    "totalTokens": 69469
+  },
+  "outcome": "completed",
+  "output_sha256": "088a7a216831747f2a674202ce5d21a00d134661b05963128869016a5e9c92ed",
+  "completed_at": "2026-12-16T20:43:51.240226+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "三视图与堆积木",
+      "series": "小学奥数 · 立体几何",
+      "theme": "matcha",
+      "mode": "student-feed",
+      "goal": "能由三视图重建方块堆积，并说明数量为何可能不唯一。",
+      "platform": "xiaohongshu",
+      "stage": "primary",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "三视图与积木",
+          "purpose": "hook",
+          "eyebrow": "小学奥数",
+          "lead": "用三视图判断积木最少和最多块数。",
+          "blocks": [
+            {
+              "title": "观察顺序",
+              "text": "先定占用格，再定高度。"
+            }
+          ],
+          "cue": "先看俯视图",
+          "takeaway": "俯视图定占地，正、侧视图定最高。"
+        },
+        {
+          "layout": "concept",
+          "title": "三视图规则",
+          "purpose": "explain",
+          "blocks": [
+            {
+              "title": "模型约定",
+              "text": "同样大小的单位方块，不悬空；每个占用格只有一竖列，高度为整数。"
+            },
+            {
+              "title": "读图规则",
+              "text": "俯视图定占用格；正视图给每列最高；侧视图每列对应俯视图一行，列最高2即该行有高2格。"
+            }
+          ],
+          "cue": "先约定",
+          "takeaway": "先定占地，再定高度。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例：2×2最少",
+          "purpose": "example",
+          "formula": "<math display=\"block\"><mn>2</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>6</mn></math>",
+          "blocks": [
+            {
+              "title": "最少排法",
+              "text": "4格中每列、每行都要有高2。可排高度2,1 / 1,2，共2+1+1+2=6。"
+            }
+          ],
+          "cue": "找最少",
+          "takeaway": "最少不是随便少放，要覆盖每列每行。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例：2×2最多",
+          "purpose": "example",
+          "formula": "<math display=\"block\"><mn>4</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>8</mn></math>",
+          "blocks": [
+            {
+              "title": "最多排法",
+              "text": "4格全高2，总数4×2=8；两列最高都为2。"
+            }
+          ],
+          "cue": "找最多",
+          "takeaway": "最多在每格都放满。"
+        },
+        {
+          "layout": "concept",
+          "title": "为什么不唯一",
+          "purpose": "explain",
+          "blocks": [
+            {
+              "title": "原因",
+              "text": "只要每列、每行都有最高格，其他格可更低。"
+            },
+            {
+              "title": "结论",
+              "text": "所以同一组视图可对应多种总数。"
+            }
+          ],
+          "cue": "看遮挡",
+          "takeaway": "轮廓相同，堆积可不同。"
+        },
+        {
+          "layout": "concept",
+          "title": "独立试做：2×3满格",
+          "purpose": "practice",
+          "lead": "俯视图2行×3列全占用；正视图3列、每列最高2；侧视图2列、每列最高2。求最少和最多总块数。",
+          "figure_spec": {
+            "kind": "area-grid",
+            "rows": 2,
+            "columns": 3,
+            "question": true
+          },
+          "caption": "俯视图：2×3全占用。",
+          "cue": "先定最高",
+          "takeaway": "每列、每行都要有高2的格。",
+          "question_id": "stack-minmax-1"
+        },
+        {
+          "layout": "summary",
+          "title": "反馈：2×3满格",
+          "purpose": "answer",
+          "answer_to": "stack-minmax-1",
+          "formula": "<math display=\"block\"><mn>9</mn><mo>≤</mo><mtext>总块数</mtext><mo>≤</mo><mn>12</mn></math>",
+          "blocks": [
+            {
+              "title": "正确",
+              "role": "correct",
+              "text": "最少：3列各需高2，且两行都要有高2格，如[2,2,1]/[1,1,2]，故3×2+3×1=9；最多6×2=12。"
+            },
+            {
+              "title": "错误",
+              "role": "wrong",
+              "text": "若3个高2同在一行，另一行最高仅1，不满足侧视图。"
+            }
+          ],
+          "cue": "核对",
+          "takeaway": "先看占地，再看高度。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Orthographic views and blocks",
+      "series": "Primary Olympiad · Solid geometry",
+      "theme": "matcha",
+      "mode": "student-feed",
+      "goal": "Rebuild a block stack from three views and explain why the count may not be unique.",
+      "platform": "xiaohongshu",
+      "stage": "primary",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Views and blocks",
+          "purpose": "hook",
+          "eyebrow": "Primary Olympiad",
+          "lead": "Use three views to find the least and greatest block counts.",
+          "blocks": [
+            {
+              "title": "Read order",
+              "text": "Fix cells first, then heights."
+            }
+          ],
+          "cue": "Top view first",
+          "takeaway": "Top view sets the footprint; front and side views set the maximum heights."
+        },
+        {
+          "layout": "concept",
+          "title": "View rules",
+          "purpose": "explain",
+          "blocks": [
+            {
+              "title": "Model rules",
+              "text": "Equal unit cubes, no overhang; one integer-height stack per occupied cell."
+            },
+            {
+              "title": "View rules",
+              "text": "Top: occupied cells. Front: column maxima. Side: each side column matches one top row; max height 2 means that row has a height 2 cell."
+            }
+          ],
+          "cue": "Model first",
+          "takeaway": "Fix footprint, then heights."
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: least for 2×2",
+          "purpose": "example",
+          "formula": "<math display=\"block\"><mn>2</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>6</mn></math>",
+          "blocks": [
+            {
+              "title": "Least arrangement",
+              "text": "Each column and row among the 4 cells needs height 2. Heights 2,1 / 1,2 give 2+1+1+2=6."
+            }
+          ],
+          "cue": "Find least",
+          "takeaway": "The minimum must cover every column and row."
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: greatest for 2×2",
+          "purpose": "example",
+          "formula": "<math display=\"block\"><mn>4</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>8</mn></math>",
+          "blocks": [
+            {
+              "title": "Greatest arrangement",
+              "text": "All 4 cells have height 2, so 4×2=8; both columns have maximum height 2."
+            }
+          ],
+          "cue": "Find greatest",
+          "takeaway": "The maximum fills every cell to the top."
+        },
+        {
+          "layout": "concept",
+          "title": "Why not unique",
+          "purpose": "explain",
+          "blocks": [
+            {
+              "title": "Why",
+              "text": "As long as each column and row has a maximum cell, other cells may be lower."
+            },
+            {
+              "title": "Conclusion",
+              "text": "So one set of views can fit several totals."
+            }
+          ],
+          "cue": "Check occlusion",
+          "takeaway": "Same outlines, different stacks."
+        },
+        {
+          "layout": "concept",
+          "title": "Try it: full 2×3",
+          "purpose": "practice",
+          "lead": "Top view: 2 rows × 3 columns, all occupied. Front: 3 columns, max height 2. Side: 2 columns, max height 2. Find least and greatest totals.",
+          "figure_spec": {
+            "kind": "area-grid",
+            "rows": 2,
+            "columns": 3,
+            "question": true
+          },
+          "caption": "Top view: full 2×3.",
+          "cue": "Use maxima",
+          "takeaway": "Each column and row needs a cell of height 2.",
+          "question_id": "stack-minmax-1"
+        },
+        {
+          "layout": "summary",
+          "title": "Answer: full 2×3",
+          "purpose": "answer",
+          "answer_to": "stack-minmax-1",
+          "formula": "<math display=\"block\"><mn>9</mn><mo>≤</mo><mtext>blocks</mtext><mo>≤</mo><mn>12</mn></math>",
+          "blocks": [
+            {
+              "title": "Correct",
+              "role": "correct",
+              "text": "Least: 3 columns each need height 2; both rows need a height 2 cell, e.g. [2,2,1]/[1,1,2]; 3×2+3×1=9. Greatest: 6×2=12."
+            },
+            {
+              "title": "Error",
+              "role": "wrong",
+              "text": "If all 3 height 2 cells lie in one row, the other row is at most 1, so the side view fails."
+            }
+          ],
+          "cue": "Check",
+          "takeaway": "Footprint first, then heights."
+        }
+      ]
+    }
+  }
+}
