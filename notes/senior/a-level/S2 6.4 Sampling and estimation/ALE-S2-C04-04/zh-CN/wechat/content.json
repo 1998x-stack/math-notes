@@ -1,0 +1,128 @@
+{
+  "title": "总体均值的置信区间",
+  "series": "A-Level S2 · 抽样与估计",
+  "theme": "textbook",
+  "mode": "student-feed",
+  "goal": "能根据 σ 是否已知和样本大小，构造并解释总体均值的置信区间。",
+  "platform": "wechat",
+  "stage": "a-level",
+  "language": "zh-CN",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "title": "均值的置信区间",
+      "purpose": "hook",
+      "eyebrow": "A-Level S2 · 统计推断",
+      "lead": "用样本均值估计总体均值，并给出可解释的区间。",
+      "cue": "先看条件",
+      "takeaway": "置信区间把估计与不确定性一起写出。"
+    },
+    {
+      "layout": "concept",
+      "title": "已知 σ：标准误",
+      "purpose": "explain",
+      "lead": "独立随机样本；已知 σ。95% 时 α=0.05；总体正态时精确，否则用大样本近似。",
+      "formula": "<math display=\"block\"><mrow><mi>x̄</mi><mo>±</mo><msub><mi>z</mi><mrow><mn>1</mn><mo>−</mo><mfrac><mi>α</mi><mn>2</mn></mfrac></mrow></msub><mo>·</mo><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac></mrow></math>",
+      "blocks": [
+        {
+          "title": "标准误",
+          "text": "x̄ 的标准误 = σ/√n。",
+          "tone": "accent"
+        },
+        {
+          "title": "95% 区间",
+          "text": "1.96 对应 95%；分位数由置信水平决定。",
+          "tone": "neutral"
+        }
+      ],
+      "cue": "抓住 z 与 SE",
+      "takeaway": "先算标准误，再乘正态分位数。"
+    },
+    {
+      "layout": "derivation",
+      "title": "例：已知 σ",
+      "purpose": "example",
+      "lead": "总体正态，独立随机样本，n=25，x̄=52.0，σ=6.0；95%：SE=1.2，边际=2.352。",
+      "formula": "<math display=\"block\"><mrow><mn>52.0</mn><mo>±</mo><mn>2.352</mn></mrow></math>",
+      "blocks": [
+        {
+          "title": "区间",
+          "text": "(49.648, 54.352)；约 (49.65, 54.35)。",
+          "tone": "accent"
+        }
+      ],
+      "cue": "按三步算",
+      "takeaway": "区间中心是 x̄，半宽是 z×SE。"
+    },
+    {
+      "layout": "concept",
+      "title": "独立练习",
+      "purpose": "practice",
+      "lead": "独立随机样本；大样本，n=100，x̄=18.4，s=5.0；求 SE、边际误差和 95% 区间。",
+      "formula": "<math display=\"block\"><mrow><mi>x̄</mi><mo>±</mo><msub><mi>z</mi><mrow><mn>1</mn><mo>−</mo><mfrac><mi>α</mi><mn>2</mn></mfrac></mrow></msub><mo>·</mo><mfrac><mi>s</mi><msqrt><mi>n</mi></msqrt></mfrac></mrow></math>",
+      "blocks": [
+        {
+          "title": "已知",
+          "text": "大样本；σ 未知，用 s 估计 σ。",
+          "tone": "neutral"
+        }
+      ],
+      "question_id": "ci-mean-practice-1",
+      "cue": "先算 SE",
+      "takeaway": "独立完成后再看下一页。"
+    },
+    {
+      "layout": "derivation",
+      "title": "练习反馈",
+      "purpose": "answer",
+      "answer_to": "ci-mean-practice-1",
+      "lead": "大样本近似：用 s=5.0 代替 σ。",
+      "formula": "<math display=\"block\"><mrow><mn>18.4</mn><mo>±</mo><mn>0.98</mn></mrow></math>",
+      "blocks": [
+        {
+          "title": "计算",
+          "text": "SE=5.0/√100=0.5；边际误差=1.96×0.5=0.98。",
+          "tone": "neutral"
+        },
+        {
+          "title": "结果",
+          "text": "(17.42, 19.38)。常见错因：把 s 当成 σ 的精确值而忽略近似。",
+          "tone": "accent"
+        }
+      ],
+      "cue": "核对依据",
+      "takeaway": "大样本下 s 替代 σ 只给近似区间。"
+    },
+    {
+      "layout": "concept",
+      "title": "适用条件",
+      "purpose": "recap",
+      "lead": "只有满足这些条件，才能按名义覆盖率解释区间。",
+      "blocks": [
+        {
+          "title": "条件",
+          "text": "独立随机样本；方差有限且非零。总体正态且 σ 已知时精确；否则需大样本近似，名义覆盖率仅为近似。",
+          "tone": "neutral"
+        }
+      ],
+      "cue": "先核对条件",
+      "takeaway": "条件决定精确区间还是大样本近似。"
+    },
+    {
+      "layout": "summary",
+      "title": "如何解释",
+      "purpose": "recap",
+      "lead": "置信水平指重复抽样下区间的长期覆盖率。",
+      "blocks": [
+        {
+          "title": "解释",
+          "text": "95% 不是单个区间含 μ 的概率；未知 σ 且大样本时用 s 与 z 作近似。",
+          "tone": "accent"
+        }
+      ],
+      "cue": "别误读概率",
+      "takeaway": "精确情形由方法保证覆盖率；s 与 z 近似时只是名义覆盖率。"
+    }
+  ]
+}
