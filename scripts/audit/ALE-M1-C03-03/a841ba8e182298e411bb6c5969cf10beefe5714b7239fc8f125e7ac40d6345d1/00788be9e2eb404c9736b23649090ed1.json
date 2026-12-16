@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-M1-C03-03",
+  "fingerprint": "a841ba8e182298e411bb6c5969cf10beefe5714b7239fc8f125e7ac40d6345d1",
+  "call_id": "00788be9e2eb404c9736b23649090ed1",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3dd0362d6165a9abea8ee1b50afd4748af528bcd7a210df8022acc64f2420bb5",
+  "image_sha256": [],
+  "usage": {
+    "input": 50936,
+    "output": 23699,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23210,
+    "totalTokens": 74635
+  },
+  "outcome": "completed",
+  "output_sha256": "0a67a15591b9d3a81fe8b43b90b4d4e3778e2589410131da55d3636634f28142",
+  "completed_at": "2026-12-16T23:38:24.863551+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead omits the condition 'when external impulse is negligible' present in the Chinese lead; the takeaway contains it, but the lead is not sentence-equivalent. Add: 'When external impulse is negligible, use signed momentum to find the common velocity after coalescence.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Practice prompt in both languages does not state that external impulse during impact is negligible, yet page 5 uses momentum conservation. Add 'Assume external impulse during impact is negligible' to the practice prompt/hint in both languages, or explicitly refer back to page 2."
+      }
+    ],
+    "evidence": [
+      "Page 3 example: 2×3 + 1×(−1) = 5 kg m/s; total mass 3 kg; v = 5/3 ≈ 1.67 m/s, positive/right. Initial KE = 9.5 J, final KE = 25/6 ≈ 4.17 J, confirming momentum conservation and non-conservation of KE.",
+      "Page 4/5 practice: 3×4 + 1×(−4) = 8 kg m/s; total mass 4 kg; v = 2 m/s, positive/right. Initial KE = 32 J, final KE = 8 J; answer and sign are correct.",
+      "Page 2 formula m1u1 + m2u2 = (m1 + m2)v is correct for coalescence when external impulse is negligible and m1, m2 > 0; the denominator is nonzero.",
+      "Page 2, page 3, and page 6 consistently require negligible external impulse for momentum conservation; page 4’s omission is the self-containment defect.",
+      "Translation check: page 2 formula, page 3 calculation, and page 5 answer match across zh-CN/en; page 1 English lead is the only sentence-level condition omission. No figures to validate.",
+      "Source scope: deck uses generic A-Level M1 momentum content without claiming Cambridge 9709 official verification; this is consistent with the topic’s editorial syllabus extension status."
+    ]
+  }
+}
