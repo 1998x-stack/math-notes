@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-022",
+  "fingerprint": "84c7438616b1a6e41218002be001e4f8ef62096bdb4d1ee9c5a70b29bbbcd670",
+  "call_id": "2a05f683f5744729afaa53963005d274",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "83892b655c6b036c5eb51a14736f9c44affeed32876e2589fdc3e7c4ec0cc17a",
+  "image_sha256": [],
+  "usage": {
+    "input": 51009,
+    "output": 18748,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18104,
+    "totalTokens": 69757
+  },
+  "outcome": "completed",
+  "output_sha256": "95f3daf2299383e4defc8504adaf4abc4fbf22bb3afb4ffb2977eb60f05ccb38",
+  "completed_at": "2026-12-16T23:02:31.540961+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover block mistranslates Chinese '会写分母' as 'Write P(B)'. This narrows the goal to the symbolic denominator and is not pedagogically equivalent. Change to 'Write the denominator; explain the posterior.' so it matches the Chinese goal and the later need to compute the normalizing denominator (e.g. P(+)=0.117 and P(D)=0.032)."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The practice reuses D after page 4 defined D as disease, now using D for 'defective', and uses A/B in P(D|A), P(D|B), P(A|D) without explicitly defining the events. Page 6 defines only A and says 'A is Line A/甲线' rather than event A = item from that line; B is never defined. Define A, B, and D explicitly as events on the practice page and keep the same definitions on the answer page, or use distinct symbols for disease and defective."
+      }
+    ],
+    "evidence": [
+      "Page 2: P(A|B)=P(B|A)P(A)/P(B) is valid under P(A)>0 and P(B)>0; for P(A)=0, P(B)>0, P(A∩B)=0 so P(A|B)=0/P(B)=0, matching the special-case statement.",
+      "Page 3: P(A∩B)=P(B|A)P(A) follows from P(B|A)=P(A∩B)/P(A) for P(A)>0; dividing by P(B)>0 gives Bayes' formula.",
+      "Page 4: P(D∩+)=0.02×0.95=0.019; P(D^c∩+)=0.98×0.10=0.098; P(+)=0.117; P(D|+)=0.019/0.117=19/117≈0.162393, consistent with 19/117≈0.162.",
+      "Pages 5-6: P(A∩D)=0.60×0.02=0.012; P(B∩D)=0.40×0.05=0.020; P(D)=0.032; P(A|D)=0.012/0.032=12/32=0.375, so the numerical answer is correct.",
+      "Both languages have matching symbolic MathML on pages 2-4 and 6; no figures are used, so there is no diagram geometry to verify. The source is an editorial high-school supplement and the deck does not claim an exam board or official curriculum verification."
+    ]
+  }
+}
