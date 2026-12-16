@@ -1,0 +1,159 @@
+{
+  "title": "微分方程的建模应用",
+  "series": "A-Level P3 · 微分方程",
+  "theme": "textbook",
+  "mode": "student-feed",
+  "goal": "能从比例变化率建立指数模型，利用初始条件求 A，并解释增长或衰减。",
+  "platform": "wechat",
+  "stage": "a-level",
+  "language": "zh-CN",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "purpose": "hook",
+      "title": "微分方程建模",
+      "eyebrow": "A-Level P3 · 指数模型",
+      "lead": "把变化率建模，解释增长或衰减。",
+      "blocks": [
+        {
+          "title": "核心",
+          "math": "<math display=\"block\"><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>k</mi><mi>y</mi></math>"
+        }
+      ],
+      "cue": "本页目标",
+      "takeaway": "变化率定模型，初值定常数。"
+    },
+    {
+      "layout": "concept",
+      "purpose": "explain",
+      "title": "从变化率到指数解",
+      "lead": "若 y 的变化率与 y 成正比，设比例常数为 k。",
+      "formula": "<math display=\"block\"><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>k</mi><mi>y</mi></math>",
+      "blocks": [
+        {
+          "title": "通解",
+          "math": "<math display=\"block\"><mi>y</mi><mo>=</mo><mi>A</mi><msup><mi>e</mi><mrow><mi>k</mi><mi>t</mi></mrow></msup></math>"
+        },
+        {
+          "title": "常数 A",
+          "text": "A 由初始条件确定。"
+        }
+      ],
+      "cue": "建模线索",
+      "takeaway": "成正比的关系给出指数型通解。"
+    },
+    {
+      "layout": "derivation",
+      "purpose": "example",
+      "title": "例题：细菌增长",
+      "lead": "t 以小时计，初始数为 500。设 y>0，先分离变量。",
+      "formula": "<math display=\"block\"><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mn>0.02</mn><mi>y</mi></math>",
+      "blocks": [
+        {
+          "title": "分离变量 (y>0)",
+          "math": "<math display=\"block\"><mfrac><mn>1</mn><mi>y</mi></mfrac><mi>d</mi><mi>y</mi><mo>=</mo><mn>0.02</mn><mi>d</mi><mi>t</mi></math>"
+        }
+      ],
+      "cue": "解题步骤",
+      "takeaway": "y>0 时可分离变量。"
+    },
+    {
+      "layout": "derivation",
+      "purpose": "example",
+      "title": "分离变量并积分",
+      "lead": "两边积分，得到含积分常数 K 的通解。",
+      "blocks": [
+        {
+          "title": "积分",
+          "math": "<math display=\"block\"><mi>ln</mi><mi>y</mi><mo>=</mo><mn>0.02</mn><mi>t</mi><mo>+</mo><mi>K</mi></math>"
+        }
+      ],
+      "cue": "继续",
+      "takeaway": "积分后得到含 K 的通解。"
+    },
+    {
+      "layout": "derivation",
+      "purpose": "example",
+      "title": "由初值求特解",
+      "lead": "由 y(0)=500 确定 A=500，再写出增长模型。",
+      "blocks": [
+        {
+          "title": "常数关系",
+          "math": "<math display=\"block\"><mi>A</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>K</mi></mrow></msup></math>"
+        },
+        {
+          "title": "特解",
+          "math": "<math display=\"block\"><mi>y</mi><mo>=</mo><mn>500</mn><msup><mi>e</mi><mrow><mn>0.02</mn><mi>t</mi></mrow></msup></math>"
+        }
+      ],
+      "cue": "特解",
+      "takeaway": "初值把含 A 的通解变为唯一特解。"
+    },
+    {
+      "layout": "concept",
+      "purpose": "explain",
+      "title": "增长还是衰减",
+      "lead": "看 k 的符号：增长还是衰减。",
+      "blocks": [
+        {
+          "title": "增长",
+          "text": "若 y>0 且 k>0，y 随 t 增大。"
+        },
+        {
+          "title": "衰减",
+          "text": "若 y>0 且 k<0，y 随 t 减小。"
+        },
+        {
+          "title": "实际约束",
+          "text": "若 y 表示计数或人口等非负量，需 y≥0；模型只在适用时段成立。"
+        }
+      ],
+      "cue": "符号判断",
+      "takeaway": "正数量中，k 的符号定趋势；范围也要检查。"
+    },
+    {
+      "layout": "concept",
+      "purpose": "practice",
+      "title": "练习：先建模再求解",
+      "lead": "某量 y 每小时连续衰减 10%，初始为 800。先写微分方程，再求 y(t)。",
+      "cue": "独立建模",
+      "takeaway": "用“变化率 = k × 当前数量”写方程，再用初值。",
+      "question_id": "decay-model"
+    },
+    {
+      "layout": "concept",
+      "purpose": "answer",
+      "title": "答案与反馈",
+      "lead": "t 以小时计。每小时衰减 10% 给出方程；y(0)=800，故 A=800。负指数表示衰减，且 y≥0。",
+      "blocks": [
+        {
+          "title": "微分方程",
+          "math": "<math display=\"block\"><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mn>0.1</mn><mi>y</mi></math>"
+        },
+        {
+          "title": "特解",
+          "math": "<math display=\"block\"><mi>y</mi><mo>=</mo><mn>800</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>0.1</mn><mi>t</mi></mrow></msup></math>"
+        }
+      ],
+      "cue": "核对",
+      "takeaway": "特解同时满足方程、初值和实际约束。",
+      "answer_to": "decay-model"
+    },
+    {
+      "layout": "summary",
+      "purpose": "recap",
+      "title": "建模检查单",
+      "lead": "检查比例关系、初始条件以及符号、单位和适用范围。",
+      "formula": "<math display=\"block\"><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>k</mi><mi>y</mi></math>",
+      "blocks": [
+        {
+          "title": "检查",
+          "text": "模型 y′=ky；用 y(0) 定 A；非负量保持 y≥0，并核对符号、单位和时段。"
+        }
+      ],
+      "cue": "复习",
+      "takeaway": "先建模、再定常数，最后在适用范围内解释。"
+    }
+  ]
+}
