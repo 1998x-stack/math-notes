@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G11-S1-C09-002",
+  "fingerprint": "da972bf3b2831773708f25b97f4605c326af741d409e754c3656d5794db8d666",
+  "call_id": "455d505a268d468bb210aa5c3a0c4e13",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3621494e35aaca5815324340f1e0e43529fd2d2cf7ea69fd245647562072479a",
+  "image_sha256": [],
+  "usage": {
+    "input": 52694,
+    "output": 16582,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16133,
+    "totalTokens": 69276
+  },
+  "outcome": "completed",
+  "output_sha256": "7e68cabc9bb0338b929071d9524612932d16cc527286b773beb91524698b3275",
+  "completed_at": "2026-12-16T22:00:00.431372+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P0",
+        "message": "Both language covers say '避开 AB≠BA 的陷阱' / 'avoid AB≠BA'. This tells learners to avoid a true noncommutativity property; the misconception to avoid is assuming AB=BA. Replace with '注意一般 AB≠BA' or '避免误以为 AB=BA' (English: 'remember that generally AB≠BA' or 'avoid assuming AB=BA')."
+      }
+    ],
+    "evidence": [
+      "Page 2: A+B is correctly restricted to same-shape matrices; kA multiplies every entry and leaves the shape unchanged.",
+      "Page 3: The multiplication condition A is m×s and B is s×n giving AB m×n is correct, and (AB)_ij = sum_{k=1}^s a_ik b_kj is correct.",
+      "Page 4: For A=[[1,2],[3,4]], B=[[0,1],[2,3]], AB=[[4,7],[8,15]]; all four entries recomputed correctly.",
+      "Page 5: For the same A,B, BA=[[3,4],[11,16]], so AB≠BA for this pair; the 'generally' statement is correctly qualified in the takeaway.",
+      "Pages 6-7: For A=[[2,-1],[0,3]], B=[[1,4],[2,-1]], AB=[[0,9],[6,-3]]; recomputed entries 0,9,6,-3 are correct and the practice/answer pairing is complete.",
+      "Translation check: mathematical expressions and worked answers match across zh-CN and en; the only mathematical/pedagogical defect found is the shared cover wording on page 1."
+    ]
+  }
+}
