@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M04-01",
+  "fingerprint": "c0d4febdd0a328f50eff36eab7768dd79b3031122b9088a7f9fe9901ef2eff59",
+  "call_id": "301f1b48aafc44a48d31984f0857533f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "11d4ae7293d452d15cca9ed7c36f29336962574e23c9754ff91185262a84f578",
+  "image_sha256": [],
+  "usage": {
+    "input": 51423,
+    "output": 12384,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11217,
+    "totalTokens": 63807
+  },
+  "outcome": "completed",
+  "output_sha256": "93c84ccda86a23c424030a0efad00bdce3d6e1b6782d577a9ba53f9b5f77a384",
+  "completed_at": "2026-12-16T20:37:43.263865+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Deck-level: the primary deck never uses an equal-part area/bar model or a number line. The topic description explicitly requires 等分整体与数轴, and the primary playbook requires concrete/pictorial representation before symbolic fractions. Add on card 2 a fraction bar/area showing 3/4 and 6/8 as the same shaded amount, and a number line showing both at the same point; label the whole and equal parts."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The division half of the summary formula is not restricted for primary integer fractions. a/b=(a÷k)/(b÷k), k≠0 is numerically true over rationals, but if k does not divide both a and b the result has non-integer numerator/denominator (e.g. 1/2=(1÷3)/(2÷3)=0.5/1). State the division property only when k is a common factor of a and b, or explicitly keep the identity at rational-number level and use only exact common-factor examples at this stage."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The only independent practice is the same multiply-both-by-3 structure as the worked example; it does not test the division property or a non-routine olympiad transfer. Add a paired division item such as 8/12=?/3 (divide both by 4) with its own answer/feedback, or replace the practice with a task that requires choosing between multiplication and division."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English recap lead 'Same nonzero factor: value unchanged' is not equivalent to zh '同乘或同除相同非零数，分数大小不变'. It omits division and does not say numerator and denominator. Replace with 'Multiplying or dividing the numerator and denominator by the same nonzero number leaves the value unchanged.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English block 'Denominator: equal parts; numerator: taken.' is an incomplete translation of '分母是平均分的总份数，分子是取出的份数'. It can be read as the numerator being the part itself rather than the number of parts taken. Replace with 'Denominator: the number of equal parts; numerator: the number of parts taken.'"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English hint 'Do the same above' is spatially ambiguous and not equivalent to zh '分子也相同处理'. Replace with 'Do the same to the numerator.'"
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Chinese uses '等价分数' in the goal and '等值' on card 2, which are more advanced than standard primary wording. Use '相等的分数'/'大小相等' consistently; English 'equivalent fractions' can remain."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Multiplication notation is inconsistent: cards 3–5 use ×, but the summary formula uses · in a·k and b·k. At primary level use × consistently or add a one-line notation note."
+      }
+    ],
+    "evidence": [
+      "Reviewed all six cards in both zh-CN and en. Arithmetic check p3: 1/2=(1×3)/(2×3)=3/6, and 3/6=0.5=1/2; correct.",
+      "p4: 2/3=?/9; 9÷3=3, so ?=2×3=6; the intended answer is 6/9, shown only on p5. p4 question_id oly-m04-01-q1 and p5 answer_to oly-m04-01-q1 match; no answer leakage on p4.",
+      "p5: 6/9 divided top and bottom by 3 gives 2/3; 6÷3=2, 9÷3=3; correct.",
+      "p2: 3/4=6/8 is numerically correct because 3/4=0.75 and 6/8=0.75, but it is asserted without an equal-part diagram or number-line model.",
+      "p6: a/b=(a·k)/(b·k) is valid for b,k≠0 over rationals. The chained division expression is also numerically valid for nonzero k, but in integer-fraction primary notation it needs k to divide both a and b; e.g. a=1,b=2,k=3 gives 0.5/1, not an integer fraction.",
+      "Translation comparison p4: zh '分子也相同处理' vs en 'Do the same above' — the English hint is not equivalent/clarifying.",
+      "Translation comparison p6: zh '同乘或同除相同非零数' vs en 'Same nonzero factor' — English omits division. zh '分母是平均分的总份数，分子是取出的份数' vs en 'Denominator: equal parts; numerator: taken' — English drops 'number of' and is incomplete.",
+      "p6 notation: cards 3–5 use × for multiplication, while the summary formula uses · in a·k and b·k; this is inconsistent for primary learners.",
+      "No figure fields are present in either deck, so no figure accuracy can be checked; the required primary equal-part/number-line representation is absent."
+    ]
+  }
+}
