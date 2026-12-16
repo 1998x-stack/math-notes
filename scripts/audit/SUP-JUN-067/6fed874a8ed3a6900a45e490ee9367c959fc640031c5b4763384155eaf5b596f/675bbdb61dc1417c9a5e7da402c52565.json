@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-067",
+  "fingerprint": "6fed874a8ed3a6900a45e490ee9367c959fc640031c5b4763384155eaf5b596f",
+  "call_id": "675bbdb61dc1417c9a5e7da402c52565",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "229554aab1102473069224ff231b5e17cbaeff8b9e1b52966c2cfbb216803043",
+  "image_sha256": [],
+  "usage": {
+    "input": 50810,
+    "output": 29712,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 28788,
+    "totalTokens": 80522
+  },
+  "outcome": "completed",
+  "output_sha256": "0daa721fb90120a7f9bed2887c19e74d8d68621e310cb6f095abcf30739742ba",
+  "completed_at": "2026-12-16T23:26:59.710447+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English titles are not equivalent to the Chinese: the cover title 'Converse Circle Angle' is nonstandard and omits 'inscribed angle theorem' and 'application'; page 3 omits '判共圆' (implies concyclicity); page 4 omits '例题' (Example); page 5 omits '练习' (Practice). Correction: use 'Converse of the Inscribed Angle Theorem' or 'Applying the Converse Inscribed-Angle Theorem'; page 3 'Same-side equal angles imply concyclicity'; page 4 'Example: two right angles'; page 5 'Practice: same-side equal angles'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover takeaway 'Same side: same arc' omits the necessary equal-angle condition present in Chinese '同侧等角看同弧'. As written, it is false for arbitrary same-side points; the same omission occurs on page 3 takeaway 'Same side: same arc'. Correction: 'Same-side equal angles: same arc' on both pages."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English block 'Same-side arc: D lies on the same arc as C' omits the Chinese construction and equal-angle reason '过 A,B,C 作圆，同侧等角使 D 在同一弧上'. It asserts the conclusion without the condition, so the explanation is not pedagogically equivalent. Correction: 'Draw the circle through A, B and C; equal angles on the same side force D onto the same arc.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English block 'Opposite side: Opposite: supplementary; equal only at 90°' omits 'on the same circle' from Chinese '同一圆上异侧角互补'. Without that condition, 'opposite angles are supplementary' is not valid for arbitrary opposite-side points. Correction: 'On the same circle, opposite-side angles are supplementary; they are equal only at 90°.'"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English answer takeaway 'Same side: safe. Opposite: check supplement.' is not equivalent to Chinese '同侧等角才可直接判共圆'. 'Safe' is vague and omits the equal-angle condition and the conclusion. Correction: 'Same-side equal angles: directly concyclic. Opposite: check supplement.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: Independently verified the right-angle converse: for distinct A,B,P with ∠APB=90°, the midpoint O of hypotenuse AB satisfies OP=OA=OB by the right-triangle median theorem, so P lies on the circle with diameter AB. Both languages state this correctly.",
+      "Page 3: The same-side converse is mathematically correct: if C,D are on the same side of AB and ∠ACB=∠ADB, then they lie on the same arc of the circle through A,B,C. The English block omits the equal-angle hypothesis and the construction used in the Chinese explanation.",
+      "Page 3: On a circle, points C,D on opposite sides of chord AB give supplementary inscribed angles; equality occurs only at 90°. The English block omits 'on the same circle', making the statement incomplete.",
+      "Page 4: The worked example is correct: ∠ACB=∠ADB=90° places both C and D on the circle with diameter AB, so A,B,C,D are concyclic. The English title omits 'Example'.",
+      "Page 5: The practice answer is correct: same-side ∠ACB=∠ADB=40° implies concyclicity; if D were on the opposite side with 40°, the same circle would require 140°, so they would not be concyclic; 90° is the exception. The English answer takeaway 'Same side: safe' is not equivalent to the Chinese condition.",
+      "Page 1: The English cover takeaway 'Same side: same arc' is false without the equal-angle condition; the Chinese explicitly says '同侧等角看同弧'.",
+      "Page 0: 'Converse Circle Angle' is not a standard translation of '圆周角定理的逆向应用'; it omits the inscribed angle theorem and the application."
+    ]
+  }
+}
