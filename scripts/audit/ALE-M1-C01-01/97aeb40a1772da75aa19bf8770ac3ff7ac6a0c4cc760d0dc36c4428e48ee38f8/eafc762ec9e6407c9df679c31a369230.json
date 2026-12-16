@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-M1-C01-01",
+  "fingerprint": "97aeb40a1772da75aa19bf8770ac3ff7ac6a0c4cc760d0dc36c4428e48ee38f8",
+  "call_id": "eafc762ec9e6407c9df679c31a369230",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "192a1c20b8d6ac383ad04ff89e42c860ce72230e90eac64a9ae48c942f5335de",
+  "image_sha256": [],
+  "usage": {
+    "input": 53064,
+    "output": 25081,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 24697,
+    "totalTokens": 78145
+  },
+  "outcome": "completed",
+  "output_sha256": "5e63b5f2a65b40a5cdad5873ea8e8d7ebc881f6a3d949e21150225f879ff9f30",
+  "completed_at": "2026-12-16T22:31:38.010854+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The answer force diagram uses O-W/O-R lengths of 3 and O-P/O-F lengths of 1.2, while the stated magnitudes are W=R=29.4 N and P=F=4 N. The drawn vertical:horizontal ratio is 2.5:1, not 7.35:1, so arrow lengths do not represent the relative magnitudes and could mislead. Scale the vectors consistently or add an explicit 'schematic, not to scale' caption in both languages."
+      }
+    ],
+    "evidence": [
+      "Page 3: W=2×9.8=19.6 N downward; at rest T=19.6 N upward; the scene enforces equal O-W and O-T lengths, so T=W is correct in both languages.",
+      "Pages 4-5: W=3×9.8=29.4 N downward; P=4 N right; at rest R=29.4 N upward and static friction F=4 N left; R=W and F=P are correct in both languages.",
+      "Translation check: page order, question_id/answer_to, formulas, directions (T upwards; F leftwards) and all instructional prose match between zh-CN and en; no mathematical divergence found.",
+      "Figure check: page 3 equal-length W/T is consistent; page 5 equal-length W/R and P/F are correct, but cross-pair scaling is not proportional to the stated magnitudes."
+    ]
+  }
+}
