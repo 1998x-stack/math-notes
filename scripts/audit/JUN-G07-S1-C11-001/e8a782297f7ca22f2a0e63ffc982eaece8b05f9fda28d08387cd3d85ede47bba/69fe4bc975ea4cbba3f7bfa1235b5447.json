@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S1-C11-001",
+  "fingerprint": "e8a782297f7ca22f2a0e63ffc982eaece8b05f9fda28d08387cd3d85ede47bba",
+  "call_id": "69fe4bc975ea4cbba3f7bfa1235b5447",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "2a83140e29ec704eb114984ba977cad2af378e502bc08244b482361cbf1a0d70",
+  "image_sha256": [],
+  "usage": {
+    "input": 51139,
+    "output": 14126,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13331,
+    "totalTokens": 65265
+  },
+  "outcome": "completed",
+  "output_sha256": "db45653aef640e0a81e6658f402f3fdc03d909a22168d918746f2e870f616832",
+  "completed_at": "2026-12-16T21:02:50.973686+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Pages 3–5 introduce vector notation such as (3,2) and (−2,−4) without defining it; this assumes coordinates/vectors that are not established by the grade 7 first-semester topic. Replace these with grid-language such as 'right 3, up 2' and 'left 2, down 4', or explicitly define vector notation as an extension before using it."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The English practice task says only 'compare corresponding sides and angles', while the Chinese task explicitly requires stating side parallelism, side equality and angle equality. Align the English prompt so students are asked to give the same three relationships, not a weaker comparison."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck contains no diagram for a geometric transformation. Add an exact before/after grid figure showing at least the practice triangle and its image, with corresponding-point joins and corresponding sides marked, so the claimed parallel/equal relationships can be seen rather than only asserted."
+      }
+    ],
+    "evidence": [
+      "Page 2: for translation vector v, A'=A+v and B'=B+v, so AA' and BB' are both parallel to v and equal in length. If AB is parallel to v, A, B, A', B' are collinear; otherwise AA' and BB' are distinct parallel lines. The stated 'parallel or collinear' condition is correct for nonzero v.",
+      "Page 3 zh-CN and en: A(0,0), B(3,0), C(1,2) with v=(3,2) gives A'(3,2), B'(6,2), C'(4,4). AB=A'B'=3, AC=A'C'=√5, BC=B'C'=√8; corresponding side vectors are identical, so side directions and angles are preserved.",
+      "Page 4 zh-CN and en: A(1,2), B(4,2), C(2,5) with v=(−2,−4) gives A'(−1,−2), B'(2,−2), C'(0,1). AB=A'B'=3, AC=A'C'=√10, BC=B'C'=√13; AA'=BB'=CC'=(−2,−4) with common length √20, and the three joins are parallel.",
+      "Page 5 zh-CN and en: the listed coordinates and the claims AA'∥BB'∥CC', AB∥A'B', AC∥A'C', BC∥B'C', and corresponding side/angle equality are mathematically consistent with the page 4 calculation.",
+      "Page 6 zh-CN and en: the recap 'same direction and same distance' matches the translation definition and the worked properties; no mathematical contradiction found.",
+      "Both languages preserve the same page order, coordinates, image points, translations and answers. The main cross-language discrepancy is the weaker English practice instruction on page 4.",
+      "No P0 mathematical error was found in the example, practice or answer. The scope issue is that vector/coordinate notation is used before establishing grade-level prerequisites, and no geometric figure is supplied to verify the transformation visually."
+    ]
+  }
+}
