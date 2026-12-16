@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G09-S1-C24-005",
+  "fingerprint": "632f4f87723a7d6e9e409dd239ca995b5c47c2cf6b809d538eb9d462ccba98e2",
+  "call_id": "cd80c9deaec84544be16893dd1f6c3b0",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "fb0b0134f0f02a1d404a72bf725cbaf124bbc4f0020399196400731457460149",
+  "image_sha256": [],
+  "usage": {
+    "input": 51480,
+    "output": 29819,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 28992,
+    "totalTokens": 81299
+  },
+  "outcome": "completed",
+  "output_sha256": "b275b342dc3e8f348c8b0a21ae78491df3015207bb4832d85b582e1797e92aa6",
+  "completed_at": "2026-12-16T21:33:19.621734+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "Card 2 defines k as large corresponding side ÷ small corresponding side, but then writes AB/DE=BC/EF=CA/FD=k without stating that △ABC is the larger triangle. If △ABC is the smaller triangle, those ratios equal 1/k, not k. Add 'let △ABC be the larger triangle' (or define k=AB/DE and adjust the large/small wording)."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Similar-triangle rules' is not equivalent to zh '相似三角形的性质' (properties) and can suggest similarity tests (AA/SAS/SSS), which are outside this deck's scope. Use 'Properties of similar triangles' or 'Similar-triangle properties'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English translation drops 'corresponding': zh '大对应边÷小对应边' and '对应边成比例' become 'large side÷small side' and 'sides proportional'. This can be read as longest/shortest side or all sides. Use 'corresponding side of the larger triangle ÷ corresponding side of the smaller triangle' and 'corresponding sides are proportional'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The worked example states areas 6 and 54 for 3-4-5 and 9-12-15 without showing/verifying the right angle. The values are correct because 3²+4²=5², but the card should state 'right-angled' or show the Pythagorean check before using 1/2×base×height."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The practice feedback computes 1/2×5×12=30 for a 5-12-13 triangle without showing/verifying 5²+12²=13². Add the Pythagorean check or state that the small triangle is right-angled."
+      }
+    ],
+    "evidence": [
+      "Page 2: In the example, 9/3=12/4=15/5=3=k; if the roles were reversed, the ratios would be 1/3, confirming the missing 'ABC is larger' condition.",
+      "Pages 3-4: 36/12=3 and 54/6=9=3²; 60/30=2 and 120/30=4=2², so the perimeter and area ratio claims are numerically correct once k is fixed.",
+      "Pages 5 and 7: 3²+4²=5²; 1/2×3×4=6 and 1/2×9×12=54. 5²+12²=13²; 1/2×5×12=30 and 1/2×10×24=120. The arithmetic is correct but the right-angle check is omitted.",
+      "Pages 6-7: k=26/13=2; small perimeter 5+12+13=30; large perimeter 60; small area 30; large area 120; area ratio 4=2². No answer leakage on page 6.",
+      "No figure, figure_spec, or figure_scene is present, so there is no diagram geometry to audit; the deck is textual/MathML only."
+    ]
+  }
+}
