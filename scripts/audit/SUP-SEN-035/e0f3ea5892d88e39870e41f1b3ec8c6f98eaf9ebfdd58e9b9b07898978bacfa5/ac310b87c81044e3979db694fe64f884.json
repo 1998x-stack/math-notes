@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-035",
+  "fingerprint": "e0f3ea5892d88e39870e41f1b3ec8c6f98eaf9ebfdd58e9b9b07898978bacfa5",
+  "call_id": "ac310b87c81044e3979db694fe64f884",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "ceb8fb27a4bea5cae319c4b62ee5f98ea37cb3f6f8239cba4b85619aa75ea4cb",
+  "image_sha256": [],
+  "usage": {
+    "input": 51226,
+    "output": 19931,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19387,
+    "totalTokens": 71157
+  },
+  "outcome": "completed",
+  "output_sha256": "33578982db5f786fcbd6cc0d3f804f08cfd1ca8e31f7301abe161915880983b6",
+  "completed_at": "2026-12-16T23:06:27.418618+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both language versions say the domain can be read from vertex form ('配方后读开口、顶点与定义域' / 'read opening, vertex and domain from vertex form'). Completing the square does not determine a restricted interval; the domain is the given [L,R]. Change to: 'read the opening and vertex from vertex form; keep the given domain' (zh: '配方后读开口、顶点；定义域由题目给出，需保留')."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English takeaway 'Completing the square changes form, not domain' is not pedagogically equivalent to Chinese '配方只改写法，最值还要看定义域'. It omits the point that extrema depend on the domain. Change to 'Completing the square changes only the form; extrema still depend on the domain.'"
+      }
+    ],
+    "evidence": [
+      "Page 2 identity verified: h=-b/(2a), k=c-b^2/(4a), so a(x-h)^2+k = ax^2+bx+c for a!=0.",
+      "Page 3 example verified in both languages: f(x)=x^2-4x+3=(x-2)^2-1, f(0)=3, f(2)=-1, f(3)=0; min -1 at x=2, max 3 at x=0 on [0,3].",
+      "Pages 4-5 practice/answer verified in both languages: g(x)=x^2-6x+5=(x-3)^2-4, vertex 3 not in [4,5]; g(4)=-3, g(5)=0; min -3, max 0.",
+      "Page 6 closed-interval rule is correct: if h in [L,R], compare f(h), f(L), f(R); if h outside, compare f(L), f(R). a=0 is correctly deferred.",
+      "Pages 1-6 sequence has cover, concept, worked example, independent practice, immediate answer, summary; no answer leakage on page 4; no figures to check."
+    ]
+  }
+}
