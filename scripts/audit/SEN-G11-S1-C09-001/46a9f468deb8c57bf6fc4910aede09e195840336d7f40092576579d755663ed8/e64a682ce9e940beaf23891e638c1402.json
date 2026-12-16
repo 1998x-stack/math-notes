@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G11-S1-C09-001",
+  "fingerprint": "46a9f468deb8c57bf6fc4910aede09e195840336d7f40092576579d755663ed8",
+  "call_id": "e64a682ce9e940beaf23891e638c1402",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "35ac96362f2461637a7fe487867202bf0dab1ece2be2a10055f9aeea28d0b998",
+  "image_sha256": [],
+  "usage": {
+    "input": 52258,
+    "output": 19072,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18605,
+    "totalTokens": 71330
+  },
+  "outcome": "completed",
+  "output_sha256": "b24ac8bcb9649252f0e41639623704ac4e258eb4d5c55f01f6e19f5d76ba07d7",
+  "completed_at": "2026-12-16T22:02:25.647789+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English example under-specifies B: “B entries are 5, 2, 3, 7” omits the Chinese “按行” (row-wise), and the problem formula displays only A. Show B = [[5,2],[3,7]] in the problem statement or state “reading B row by row” before equating, so the entry correspondence is unambiguous."
+      }
+    ],
+    "evidence": [
+      "Deck-level goal and routing are consistent with a high-school matrix-concept lesson; no prerequisite or source-scope error found.",
+      "Card 2: A=(a_ij)_{m×n} correctly defines m rows and n columns; a_ij is row i, column j.",
+      "Card 3: row matrix 1×n, column matrix m×1, square n×n, zero matrix all entries 0, and identity matrix main diagonal 1 with other entries 0 are correct.",
+      "Card 4: equality is correctly restricted to same-size matrices with all corresponding entries equal; the prose states the all-entries condition.",
+      "Card 5: with B = [[5,2],[3,7]] and A = [[x+1,2],[3,y]], equality gives x+1=5 so x=4, and y=7; the Chinese text is clear because it says 按行, while the English omits that ordering instruction.",
+      "Card 6: A = [[2,x],[y,5]] and B = [[2,3],[4,5]] give x=3, y=4.",
+      "Card 7: answer x=3, y=4 is correct; the four entries match 2=2, 3=3, 4=4, 5=5.",
+      "Card 8: summary correctly restates notation, special types, and the equality condition.",
+      "Most Chinese/English sentences are mathematically equivalent; the substantive mismatch is the missing row-wise ordering in the English card 5 example."
+    ]
+  }
+}
