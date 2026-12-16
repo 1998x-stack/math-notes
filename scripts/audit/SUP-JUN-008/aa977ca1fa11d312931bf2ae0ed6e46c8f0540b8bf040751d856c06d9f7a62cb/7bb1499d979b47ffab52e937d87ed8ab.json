@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-008",
+  "fingerprint": "aa977ca1fa11d312931bf2ae0ed6e46c8f0540b8bf040751d856c06d9f7a62cb",
+  "call_id": "7bb1499d979b47ffab52e937d87ed8ab",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "ff3f15cb8992cdc733bbdfa2a1520348f87485ab8eb78140eaea55315cdf361e",
+  "image_sha256": [],
+  "usage": {
+    "input": 51327,
+    "output": 20303,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19847,
+    "totalTokens": 71630
+  },
+  "outcome": "completed",
+  "output_sha256": "d9204cc530a67c45a89aab98fb124aa5eb3c3d53919a52c1f517dbe5f13e3b0d",
+  "completed_at": "2026-12-16T21:45:47.785700+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "The recap sequence says 'Sort → five numbers → rule → box and whiskers', but Q1/Q3 (and therefore the five-number summary) depend on the quartile rule; page 2 correctly says to state the rule first. Revise both languages to put the rule before computing Q1/Q3, e.g. 'sort → state quartile/whisker rule → five numbers → box/whiskers', or clearly separate reading an existing plot from constructing one."
+      }
+    ],
+    "evidence": [
+      "Page 3/4 example: sorted data 2,4,5,7,9,10,12,15; n=8; Q2=(7+9)/2=8; lower-half median=(4+5)/2=4.5; upper-half median=(10+12)/2=11; min=2, max=15; IQR=11−4.5=6.5; figure_scene five [2,4.5,8,11,15] matches.",
+      "Page 6/7 practice: sorted data 1,3,5,6,8,9,11,12; Q2=(6+8)/2=7; Q1=(3+5)/2=4; Q3=(9+11)/2=10; IQR=10−4=6; box [4,10]; whiskers 1 and 12; answer card matches.",
+      "Pages 2,4,6,7 correctly state and use the same lower/upper-half quartile rule and min/max whisker rule; no 1.5-IQR or full-data claim is made; source is presented as an editorial supplement, not an official exam/curriculum extract.",
+      "Page 8 inconsistency: the sequence and cue 'Ask the rule' conflict with placing the rule after the five-number summary; page 2 already says the rule must be declared first."
+    ]
+  }
+}
