@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C05-003",
+  "fingerprint": "d1733ba4d621997d7120bd5eb4d504c535abfbb3b3e896ffc160c51652ee708b",
+  "call_id": "9638d19d32014e799b5495fae6beb9dc",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3d4f5417932abba623ded99bdafc6ac7fc30c1a2cc2a22bc8989cca3712d17ae",
+  "image_sha256": [],
+  "usage": {
+    "input": 53578,
+    "output": 22179,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21527,
+    "totalTokens": 75757
+  },
+  "outcome": "completed",
+  "output_sha256": "c3a11bf2c23f57a66880d26bd12a1487ad1538186931a47130b59ee36f8a2e0f",
+  "completed_at": "2026-12-16T20:20:54.111241+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English notation and caption treat adjectives/types as if they were numeric angle measures: '0° < acute < right = 90° < obtuse < 180°; straight = 180°, full turn = 360°' and 'middle: right; right: obtuse'. Add 'angle' consistently and remove the ambiguity: '0° < acute angle < right angle = 90° < obtuse angle < 180°; straight angle = 180°, full turn = 360°' and 'Left: acute angle; middle: right angle; right: obtuse angle.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English lead 'Relate straight angles and full turns' is not equivalent to '用直角表示平角和周角'; it omits the right-angle unit. Use wording such as 'Use right angles to express straight angles and full turns' so the lead matches the formula and Chinese version."
+      }
+    ],
+    "evidence": [
+      "Page 2 figure: O1A1=(2,0), O1B1=(1,√3), angle=60°; O2A2=(2,0), O2B2=(0,2), angle=90°; O3A3=(2,0), O3B3=(-1,√3), angle=120°; acute/right/obtuse labels are mathematically correct.",
+      "Page 3: 360°=2×180°=4×90° and 1 full turn=2 straight angles=4 right angles; correct.",
+      "Page 4: B≈2(cos125°,sin125°)=(-1.14715,1.63830), so ∠AOB=125°; since 90°<125°<180°, it is obtuse.",
+      "Page 5: B=(1,√3)=2(cos60°,sin60°), so ∠AOB=60°; the stated construction matches the figure.",
+      "Pages 6–7: 150° satisfies 90°<150°<180°, so it is obtuse; question_id q-angle-150 and answer_to q-angle-150 are correctly paired.",
+      "Chinese definitions and relations agree with the source: 0°<measure of acute angle<90°, right angle=90°, 90°<measure of obtuse angle<180°, straight angle=180°, full turn=360°, 1 full turn=2 straight angles=4 right angles.",
+      "Bilingual comparison found the mathematics answers equivalent, but the English page 2 notation/caption and page 3 lead contain the non-equivalences above."
+    ]
+  }
+}
