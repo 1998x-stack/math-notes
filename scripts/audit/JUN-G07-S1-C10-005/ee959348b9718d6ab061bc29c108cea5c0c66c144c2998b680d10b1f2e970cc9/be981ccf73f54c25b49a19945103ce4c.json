@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S1-C10-005",
+  "fingerprint": "ee959348b9718d6ab061bc29c108cea5c0c66c144c2998b680d10b1f2e970cc9",
+  "call_id": "be981ccf73f54c25b49a19945103ce4c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "75201caff7d33b839cc3adff1211207b50e34b07a7561339ded52f7df07298c2",
+  "image_sha256": [],
+  "usage": {
+    "input": 52397,
+    "output": 20629,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20105,
+    "totalTokens": 73026
+  },
+  "outcome": "completed",
+  "output_sha256": "bcfa5c29852f3ba57d80bb76b427c92e876c0f8d055d4872e57de33a255af161",
+  "completed_at": "2026-12-16T21:01:43.166485+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English summary mistranslates 限制 as 'limits' in the title 'Rules and limits' and lead 'Read limits from the original.' In a maths context 'limits' can suggest calculus limits, not excluded values. Change to 'Rules and restrictions' and 'Read restrictions from the original.' Keep 'restrictions' consistent with pages 1, 2, 5 and 6."
+      }
+    ],
+    "evidence": [
+      "Page 3, both languages: (x^2−1)/(x+2) · (x+2)/(x−1) = ((x−1)(x+1)/(x+2))·((x+2)/(x−1)) = x+1, valid for x≠−2 and x≠1; the stated restrictions match the two original denominators.",
+      "Pages 5–6, both languages: (x^2−4)/(x+3) ÷ (x−2)/(x+3) = ((x−2)(x+2)/(x+3))·((x+3)/(x−2)) = x+2, valid for x≠−3 and x≠2; x=−2 is allowed, and the answer card correctly excludes only −3 and 2.",
+      "Pages 2, 4 and 7: multiplication A/B·C/D=AC/(BD) requires B,D≠0; division A/B÷C/D=A/B·D/C=AD/(BC) requires B,C,D≠0, with C≠0 because the divisor is zero when C=0. The formulas and conditions are correct in both languages.",
+      "No figures are used, so there are no figure-coordinate or label checks to perform. No exam-board provenance is claimed; the lesson is an original grade-7 example/practice set consistent with the stated prerequisite of simplifying rational expressions.",
+      "Page 7 Chinese is correct ('速记：乘除与限制'; '限制从原式读取'). The English page 7 uses 'limits' while the rest of the English deck uses 'restrictions', creating a terminology and possible calculus-confusion defect."
+    ]
+  }
+}
