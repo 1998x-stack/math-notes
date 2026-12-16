@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-033",
+  "fingerprint": "4e36a448ddd15f11612099ab9ca64007032e6150b26774346efb4d1f90487ccc",
+  "call_id": "65da6588db1f4a0cacd2e48124791cdf",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3fd7d59f7bff3280f6b00fe211dc8ca32389c48a3a7f83a6f9c66fb1c83ddb6d",
+  "image_sha256": [],
+  "usage": {
+    "input": 53348,
+    "output": 20933,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20102,
+    "totalTokens": 74281
+  },
+  "outcome": "completed",
+  "output_sha256": "ad847b3103d474b11af9635d20e3815c93cc74ceee72a4ba656a60139ec94982",
+  "completed_at": "2026-12-16T20:48:14.850655+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "Chinese recap lead says 比较实际差与柱高视觉差. For the page-3 example with data 90 and 100 and axis start 80, the actual difference is 100−90=10 and the bar-height difference is 20−10=10; they are equal, so comparing differences does not expose the distortion. The distortion is the ratio: value ratio 100:90=10:9 versus truncated bar ratio 20:10=2:1. Correct both languages to compare the value ratio with the bar-height ratio; the English lead currently omits this comparison entirely."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover takeaway says calculate the difference, not height ratio, while the Chinese says 不要用柱高比代替数值比. The English drops the key contrast between value ratio 100:90=10:9 and truncated bar ratio 20:10=2:1 and can imply ratios should never be used. Correct it to say not to use the bar-height ratio in place of the value ratio."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The formula 90−80=10 is unlabeled. It is the height of the 90 bar when the axis starts at 80, but 80 is not one of the data values; the data are 90 and 100. The actual data difference is 100−90=10. Because both equal 10, the unlabeled formula can reinforce the mistaken idea that 90−80 is the data difference. Label it as the 90-bar height or show both 90−80=10 and 100−80=20."
+      }
+    ],
+    "evidence": [
+      "Page 1: both decks use data 90 and 100 and warn that the axis start changes the bar-height ratio; the core warning is correct, but the English takeaway wording is imprecise.",
+      "Page 2: left bars are 90 and 100 from 0; right bars are 10 and 20 from 80; 90−80=10 and 100−80=20. Scene coordinates place the right baseline at y=8 and bar tops at y=9 and y=10, matching the stated heights.",
+      "Page 3: 100−90=10; 100:90=10:9; 20:10=2:1. The statement that the difference stays 10 while the visual ratio is exaggerated is arithmetically correct.",
+      "Page 4: values 80 and 100 with axis start 70; correct heights are 80−70=10 and 100−70=30; correct actual difference is 100−80=20. The practice page gives the method without giving the final numbers.",
+      "Page 5: answer matches heights 10 and 30; 100−80=20; taller:shorter=30:10=3:1. The practice-answer pairing is immediate and correct.",
+      "Page 6: the takeaway field correctly says the axis start changes the visual ratio and the value difference must be calculated, but the Chinese lead uses visual difference instead of ratio; the English lead omits the comparison.",
+      "Translation check: page order, MathML numbers, figure specifications, question_id/answer_to, and all exercise values match across zh-CN and en. The defects above are language-equivalence and mathematical-clarity issues, not different answers."
+    ]
+  }
+}
