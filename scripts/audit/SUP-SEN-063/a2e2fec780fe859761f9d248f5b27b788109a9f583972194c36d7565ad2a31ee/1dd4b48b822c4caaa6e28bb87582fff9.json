@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-063",
+  "fingerprint": "a2e2fec780fe859761f9d248f5b27b788109a9f583972194c36d7565ad2a31ee",
+  "call_id": "1dd4b48b822c4caaa6e28bb87582fff9",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "068e4f7d3c2008649343220256889b94f730bec1c4649fb0890e74941b32e169",
+  "image_sha256": [],
+  "usage": {
+    "input": 50733,
+    "output": 15443,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14671,
+    "totalTokens": 66176
+  },
+  "outcome": "completed",
+  "output_sha256": "8a47a7228bc409a3dea2febe162b87952f92e596205680677d896c91a0f3ac22",
+  "completed_at": "2026-12-16T23:47:12.659801+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Bilingual cover claims are not equivalent: zh-CN says '抽样比例只影响精度' (only affects precision), while en says 'sampling fractions affect precision' and omits 'only'. Align both to one precise statement, e.g. 'sampling fractions do not replace population-share weights; they affect precision'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English card 2 condition drops the per-stratum qualifier in zh-CN: zh-CN requires '各层样本须非空并可代表该层', but en says 'samples must be nonempty and representative' and the block says 'samples must be random or representative' without 'each stratum/that stratum'. The formula needs a nonempty x̄_h from every stratum; revise en to 'each stratum's sample must be nonempty and random/representative of that stratum'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English example lead says 'means 82,90' where zh-CN explicitly says '样本均值 82 与 90'. This can be read as population means. Change en to 'sample means 82 and 90'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English recap lead is not a faithful translation: zh-CN says '分层加权的关键是：先看总体占比，再看层内样本均值', while en says 'Read population shares, use stratum means, and state sampling conditions', adding a new condition and omitting the first/then emphasis and 'sample' means. Revise en to match the Chinese teaching point."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English summary conditions omit 'each stratum' and 'random' from zh-CN: zh-CN says '各层样本非空且为随机或可代表该层; N 为各层人数之和; 说明无应答与覆盖假设', while en says 'Samples nonempty and representative; N is total population; state nonresponse and coverage'. Revise en to 'Each stratum's sample is nonempty and random/representative; N is the sum of stratum sizes; state nonresponse and coverage'."
+      }
+    ],
+    "evidence": [
+      "Page 3: 600/1000=0.6, 400/1000=0.4; 0.6×82+0.4×90=85.2; equal average (82+90)/2=86.",
+      "Pages 4–5: 1200/2000=0.6, 800/2000=0.4; 0.6×76+0.4×84=79.2; sample-size weighting (50×76+20×84)/70≈78.286, so the feedback's warning is mathematically correct.",
+      "Page 2: μ̂=Σ_h(N_h/N)x̄_h has weights summing to 1 when N=Σ_hN_h; x̄_h is undefined if any stratum sample is empty, so the per-stratum nonempty condition is mathematically necessary.",
+      "Page 6: Chinese conditions include each stratum, random/representative, N=ΣN_h, and nonresponse/coverage; English summary drops 'each stratum' and 'random'.",
+      "Sentence-level comparison found non-equivalent cover and recap wording on pages 1 and 6, and ambiguous 'means' on page 3; no figures are used, so figure geometry is not applicable."
+    ]
+  }
+}
