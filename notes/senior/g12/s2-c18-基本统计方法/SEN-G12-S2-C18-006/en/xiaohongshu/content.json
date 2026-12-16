@@ -1,0 +1,138 @@
+{
+  "title": "Statistical estimation",
+  "series": "High-school mathematics · Statistical estimation",
+  "theme": "academic",
+  "mode": "student-feed",
+  "goal": "Explain conditions for unbiasedness, compute a sample variance and interpret confidence level.",
+  "platform": "xiaohongshu",
+  "stage": "high-school",
+  "language": "en",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "purpose": "hook",
+      "title": "Unbiased estimation",
+      "eyebrow": "High school · Statistics",
+      "lead": "Estimate the population mean and variance from a sample; first check whether the estimator has systematic bias.",
+      "blocks": [
+        {
+          "title": "Key question",
+          "text": "Any systematic bias?",
+          "tone": "accent"
+        }
+      ],
+      "cue": "Bias?",
+      "takeaway": "Check expectation first."
+    },
+    {
+      "layout": "concept",
+      "purpose": "explain",
+      "title": "Why sample mean is unbiased",
+      "eyebrow": "Unbiasedness",
+      "lead": "For an iid sample with E(X_i)=μ and finite variance σ², linearity gives E(X̄)=μ; X̄ is unbiased.",
+      "formula": "<math display=\"block\"><mrow><mi>E</mi><mo>(</mo><mover><mi>X</mi><mo>¯</mo></mover><mo>)</mo><mo>=</mo><mi>μ</mi></mrow></math>",
+      "blocks": [
+        {
+          "title": "Sampling variability",
+          "text": "Var(X̄)=σ²/n; larger n, less spread.",
+          "tone": "accent"
+        }
+      ],
+      "cue": "Check expectation",
+      "takeaway": "Expectation shows bias; σ²/n shows variability."
+    },
+    {
+      "layout": "derivation",
+      "purpose": "explain",
+      "title": "Why use n−1",
+      "eyebrow": "Unbiased correction",
+      "lead": "Independent and identically distributed (iid), finite second moment, n≥2; using X̄ for μ costs one degree of freedom.",
+      "formula": "<math display=\"block\"><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mo>∑</mo><msup><mrow><mo>(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><mover><mi>X</mi><mo>¯</mo></mover><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></math>",
+      "blocks": [
+        {
+          "title": "Key identity",
+          "math": "<math display=\"block\"><mrow><mi>E</mi><mo>(</mo><msup><mi>s</mi><mn>2</mn></msup><mo>)</mo><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup></mrow></math>",
+          "tone": "accent"
+        }
+      ],
+      "cue": "Keep condition",
+      "takeaway": "The n−1 denominator corrects bias from using X̄ for μ."
+    },
+    {
+      "layout": "concept",
+      "purpose": "explain",
+      "title": "Interval estimation",
+      "eyebrow": "Method limits",
+      "lead": "Interval estimation requires a model and a confidence level.",
+      "blocks": [
+        {
+          "title": "Confidence level",
+          "text": "For a 95% confidence-level procedure, provided the model holds, about 95% of repeated-sample intervals cover the parameter.",
+          "tone": "accent"
+        }
+      ],
+      "cue": "Mind the object",
+      "takeaway": "Confidence level describes the method, not one interval."
+    },
+    {
+      "layout": "derivation",
+      "purpose": "example",
+      "title": "Example: compute s²",
+      "eyebrow": "Sample variance",
+      "lead": "Sample 2, 4, 6, 8; n=4, mean 5.",
+      "formula": "<math display=\"block\"><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mn>9</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>9</mn></mrow><mrow><mn>4</mn><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mn>20</mn><mn>3</mn></mfrac></mrow></math>",
+      "blocks": [
+        {
+          "title": "Deviations and result",
+          "text": "Deviations −3, −1, 1, 3; sum of squares 20; s²≈6.67. The denominator-n estimator is biased; its value for this sample is 5.",
+          "tone": "neutral"
+        }
+      ],
+      "cue": "Work through",
+      "takeaway": "Find the mean, then find the sum of squared deviations; divide by n−1."
+    },
+    {
+      "layout": "concept",
+      "purpose": "practice",
+      "title": "Practice: find s²",
+      "eyebrow": "Independent practice",
+      "lead": "For sample 2, 3, 5, 6, find s²; then compute the comparison value using denominator n.",
+      "blocks": [
+        {
+          "title": "Show",
+          "text": "Write x̄, the sum of squared deviations and the final result; then compute the comparison value using denominator n.",
+          "tone": "neutral"
+        }
+      ],
+      "cue": "Try independently",
+      "takeaway": "First find x̄, then the sum of squared deviations, then divide by n−1.",
+      "question_id": "variance-practice-1"
+    },
+    {
+      "layout": "comparison",
+      "purpose": "answer",
+      "title": "Answer: s² = 10/3",
+      "eyebrow": "Feedback",
+      "lead": "Mean 4; deviations −2, −1, 1, 2.",
+      "formula": "<math display=\"block\"><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>10</mn><mn>3</mn></mfrac><mo>≈</mo><mn>3.33</mn></mrow></math>",
+      "blocks": [
+        {
+          "title": "Correct: use n−1",
+          "text": "Sum of squares 10.",
+          "tone": "accent",
+          "role": "correct"
+        },
+        {
+          "title": "Biased: divide by n",
+          "text": "10/4=2.5, not the requested s².",
+          "tone": "secondary",
+          "role": "wrong"
+        }
+      ],
+      "cue": "Check denominator",
+      "takeaway": "Use n−1 for the unbiased variance estimate.",
+      "answer_to": "variance-practice-1"
+    }
+  ]
+}
