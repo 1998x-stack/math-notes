@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-M1-C01-01",
+  "fingerprint": "97aeb40a1772da75aa19bf8770ac3ff7ac6a0c4cc760d0dc36c4428e48ee38f8",
+  "call_id": "f9397e93fa3e4889ba45933df323bc9c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "33dcfc55899f65ca028baea840af205444f334595c665820b8c33f9e4edd0d41",
+  "image_sha256": [],
+  "usage": {
+    "input": 53227,
+    "output": 29597,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 28759,
+    "totalTokens": 82824
+  },
+  "outcome": "completed",
+  "output_sha256": "a57f343b0f0832901261a5060afd5e7e885103c44953bdb77463eeb3e211af0d",
+  "completed_at": "2026-12-16T22:34:32.109230+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The worked example only computes W=2×9.8=19.6 N and then states T=19.6 N in the takeaway; it never shows the equilibrium equation T−W=0 or explicitly defines T as the string tension. Add the at-rest condition and T=W derivation in both languages, and state the light-string assumption."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The answer page gives R=W=29.4 N and F=P=4 N left, but the feedback does not show the component equilibrium equations or a typical error/correction. Add vertical R−W=0 and horizontal P−F=0, note that static friction is 4 N left only because the particle is stated to remain at rest (and is bounded by limiting friction), and include a common error such as assuming F=μR without μ. Apply the same correction to the English deck."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The recap is titled 'equilibrium conditions' but its main formula is only W=3×9.8=29.4 N, a weight calculation, not an equilibrium condition. Replace/add the condition ΣF=0 (vertical R=W, horizontal F=P under the stated at-rest condition), keeping W=mg as a supporting calculation. Also align the Chinese lead '再分别看竖直、水平方向' with the English 'balance vertical and horizontal components' by writing '分别列竖直、水平方向的平衡方程' or equivalent, and make the English title 'Recap: equilibrium conditions' to match the Chinese."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Source/curriculum metadata is inconsistent: the topic/path is labeled 'A-Level M1' (Pearson Edexcel module naming) while the deck cites Cambridge International 9709 §4.1, and the examples use g=9.8 (Edexcel M1 convention) rather than a verified Cambridge 9709 convention. Use one verified board/qualification and its stated convention, or clearly relabel this as an editorial M1-style example and remove/qualify the Cambridge citation; if retaining 9709, use g=10 or explicitly justify 9.8 as a teaching choice."
+      }
+    ],
+    "evidence": [
+      "Page 3: W=2×9.8=19.6 N; at rest requires T−W=0, so T=19.6 N upward. The figure arrows O-W and O-T are equal and opposite, but the card prints only the W calculation.",
+      "Pages 4–5: W=3×9.8=29.4 N; vertical equilibrium R−W=0 gives R=29.4 N; horizontal equilibrium P−F=0 with P=4 N right gives F=4 N left. The answer figure constraints O-W=O-R and O-P=O-F match these relations; the page labels the figure schematic.",
+      "Page 6: W=3×9.8=29.4 N is correct as a weight, but the equilibrium condition is R=W and F=P (equivalently ΣF=0), not W=mg. The Chinese lead is vaguer than the English 'balance vertical and horizontal components'.",
+      "Page 0: Packet topic/unit uses M1 and g=9.8 while source cites Cambridge 9709 §4.1; M1 is Pearson Edexcel naming and Cambridge 9709 mechanics uses a different convention. This is a source-scope issue, not a change to the numerical answers.",
+      "Pages 1–6: Both language decks have the same card order, same practice/answer pairing, and same figure_scene parameters; page 4 practice does not leak R or F values before page 5."
+    ]
+  }
+}
