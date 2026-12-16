@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-037",
+  "fingerprint": "ce3e2946efc998193a804fc59d90678c058c0a1c28e9125750f15c64c20c993c",
+  "call_id": "3228bfdc7d2a410f9fc9f849813839ac",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f02b69f194271c460d8cbff5abaa19776963f8793dd7ad9ebaf653888bcf0586",
+  "image_sha256": [],
+  "usage": {
+    "input": 51063,
+    "output": 8673,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 8214,
+    "totalTokens": 59736
+  },
+  "outcome": "completed",
+  "output_sha256": "740eaf0846546ad0eea136742d68a35e23fe065d514f0def0b063e1dd131d428",
+  "completed_at": "2026-12-16T23:17:51.283009+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "English quotient-rule text drops the necessary same-base condition: 'Subtract exponents; keep the base nonzero.' As written it is false for different bases, e.g. 2^3/3^2 = 8/9, not 2^(3-2) = 2. Correction: 'When dividing powers with the same nonzero base, subtract the exponents.' Also change 'like powers' to 'powers with the same base.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English 'the result may be negative' is not equivalent to Chinese '负指数幂不一定是负数' and fails to warn against the common misconception. For 2^-3 the result is +1/8. Correction: 'A negative exponent does not make the value negative; it means taking a reciprocal.'"
+      }
+    ],
+    "evidence": [
+      "Page 2 zh-CN correctly states 同底数幂相除，指数相减；底数不能为零, while en page 2 omits 同底数. Counterexample: 2^3/3^2 = 8/9, not 2^(3-2) = 2.",
+      "Page 3 formula a^{-n}=1/a^n with a≠0 and n∈N+ is correct in both languages; page 3 en wording loses the Chinese warning that the value is not necessarily negative.",
+      "Page 4 worked example: 2^{-3}=1/2^3=1/8 is correct.",
+      "Pages 5-6 practice/answer: 3^{-2}+5^0=1/9+1=10/9; the practice page withholds the answer and the answer page has matching question_id zero-negative-practice-1 and answer_to zero-negative-practice-1.",
+      "Both decks have six pages and follow the student-feed sequence cover→explain→derivation→example→practice→answer; no figures are used, so no figure geometry needs checking."
+    ]
+  }
+}
