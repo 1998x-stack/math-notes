@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S1-C03-04",
+  "fingerprint": "c70439fecbe170e4176feff67a0febad0706b49b6dfdb9d03bc88d9c62ac35e3",
+  "call_id": "ea4008fa9ceb44c8bfc3480ea6b91ddb",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f493e56f263e94b5dcdc4f5d09bce2651ddb7bb704baa5388be2700fc8767742",
+  "image_sha256": [],
+  "repair_round": 2,
+  "usage": {
+    "input": 55213,
+    "output": 9876,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 7695,
+    "totalTokens": 65089
+  },
+  "outcome": "completed",
+  "output_sha256": "78290929baff6edc4f482c25987f4e075c093e8d8afc80b97a8610ea4244e195",
+  "completed_at": "2026-12-16T22:50:51.469401+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "条件概率与概率树",
+      "series": "A-Level S1 · 概率",
+      "theme": "textbook",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "zh-CN",
+      "mode": "student-feed",
+      "content_type": "notes",
+      "goal": "能由分阶段概率求出 P(B) 与 P(A|B)，并说明分母为什么是 P(B)。",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "A-Level S1",
+          "title": "条件概率与概率树",
+          "lead": "用概率树求条件概率，不默认独立。",
+          "blocks": [
+            {
+              "title": "目标",
+              "text": "求 P(B) 与 P(A|B)。"
+            }
+          ],
+          "cue": "已知事件",
+          "takeaway": "先问：哪个事件已知发生？"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "eyebrow": "定义",
+          "title": "条件概率定义",
+          "lead": "设 P(A)>0；定义用给定事件作分母。",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>B</mi><mo>|</mo><mi>A</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo>(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><mi>A</mi><mo>)</mo></mrow></mfrac></math>",
+          "blocks": [
+            {
+              "title": "读法",
+              "text": "P(B|A) 是已知 A 发生时 B 的条件概率。"
+            },
+            {
+              "title": "反向条件",
+              "text": "P(A|B)=P(A∩B)/P(B)，需 P(B)>0。"
+            }
+          ],
+          "cue": "分母",
+          "takeaway": "分母是已知且概率非零的事件。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "eyebrow": "例题",
+          "title": "例：两层事件",
+          "lead": "先发生 A 或 A′，再发生 B 或 B′。",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>B</mi><mo>)</mo><mo>=</mo><mn>0.28</mn><mo>+</mo><mn>0.12</mn><mo>=</mo><mn>0.40</mn></math>",
+          "figure_spec": {
+            "kind": "probability-tree",
+            "p": 0.4,
+            "q_given_a": 0.7,
+            "q_given_not_a": 0.2
+          },
+          "caption": "两层树：A/A′ 后接 B/B′。",
+          "blocks": [
+            {
+              "title": "树枝输入",
+              "text": "P(A)=0.4；P(B|A)=0.7；P(A′)=0.6；P(B|A′)=0.2。"
+            },
+            {
+              "title": "先加后除",
+              "text": "0.28=0.4×0.7，0.12=0.6×0.2；P(A|B)=0.28/0.40=0.70。"
+            }
+          ],
+          "cue": "先求 P(B)",
+          "takeaway": "P(B) 是两条互斥分支概率之和。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "eyebrow": "独立试做",
+          "title": "练习：条件反向",
+          "lead": "A 与 A′ 互斥且构成全集；B 为第二阶段事件。",
+          "blocks": [
+            {
+              "title": "已知",
+              "text": "P(A)=0.5；P(B|A)=0.6；P(B|A′)=0.3。"
+            },
+            {
+              "title": "要求",
+              "text": "求 P(B) 与 P(A|B)。"
+            }
+          ],
+          "cue": "先求 P(B)",
+          "takeaway": "先求总概率，再作除法。",
+          "question_id": "ale-s1-c03-04-p1"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "answer",
+          "eyebrow": "反馈",
+          "title": "答案：先求 P(B)",
+          "lead": "先求总概率，再作除法。",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>A</mi><mo>|</mo><mi>B</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>0.30</mn></mrow><mrow><mn>0.45</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>≈</mo><mn>0.667</mn></math>",
+          "blocks": [
+            {
+              "title": "先求 P(B)",
+              "text": "P(B)=0.5×0.6+0.5×0.3=0.30+0.15=0.45。"
+            },
+            {
+              "title": "再作除法",
+              "text": "P(A∩B)=0.30；P(A|B)=0.30/0.45=2/3。"
+            }
+          ],
+          "cue": "检查分母",
+          "takeaway": "分母是 P(B)，不是 P(A)。",
+          "answer_to": "ale-s1-c03-04-p1"
+        }
+      ]
+    },
+    "en": {
+      "title": "Probability trees",
+      "series": "A-Level S1 · Probability",
+      "theme": "textbook",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "en",
+      "mode": "student-feed",
+      "content_type": "notes",
+      "goal": "Find P(B) and P(A|B) from staged probabilities, explaining why the denominator is P(B).",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "A-Level S1",
+          "title": "Probability trees",
+          "lead": "Conditional probability via branches; no assumed independence.",
+          "blocks": [
+            {
+              "title": "Goal",
+              "text": "Find P(B) and P(A|B)."
+            }
+          ],
+          "cue": "Known event",
+          "takeaway": "Ask which event is known to occur."
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "eyebrow": "Definition",
+          "title": "Conditional probability",
+          "lead": "Assume P(A)>0; the given event is the denominator.",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>B</mi><mo>|</mo><mi>A</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo>(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><mi>A</mi><mo>)</mo></mrow></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Reading",
+              "text": "P(B|A) is the chance of B given A."
+            },
+            {
+              "title": "Reverse condition",
+              "text": "P(A|B)=P(A∩B)/P(B) needs P(B)>0."
+            }
+          ],
+          "cue": "Denominator",
+          "takeaway": "The denominator must be the known event with nonzero probability."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "eyebrow": "Example",
+          "title": "Example: two-stage events",
+          "lead": "A or A′ occurs first, then B or B′.",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>B</mi><mo>)</mo><mo>=</mo><mn>0.28</mn><mo>+</mo><mn>0.12</mn><mo>=</mo><mn>0.40</mn></math>",
+          "figure_spec": {
+            "kind": "probability-tree",
+            "p": 0.4,
+            "q_given_a": 0.7,
+            "q_given_not_a": 0.2
+          },
+          "caption": "Two-stage tree: A/A′ then B/B′.",
+          "blocks": [
+            {
+              "title": "Branch inputs",
+              "text": "P(A)=0.4; P(B|A)=0.7; P(A′)=0.6; P(B|A′)=0.2."
+            },
+            {
+              "title": "Add, then divide",
+              "text": "0.28=0.4×0.7, 0.12=0.6×0.2; P(A|B)=0.28/0.40=0.70."
+            }
+          ],
+          "cue": "Find P(B) first",
+          "takeaway": "P(B) is the sum of two mutually exclusive branch probabilities."
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "eyebrow": "Independent practice",
+          "title": "Practice: reversed condition",
+          "lead": "A and A′ are mutually exclusive and exhaustive; B is a second-stage event.",
+          "blocks": [
+            {
+              "title": "Given",
+              "text": "P(A)=0.5; P(B|A)=0.6; P(B|A′)=0.3."
+            },
+            {
+              "title": "Required",
+              "text": "Find P(B) and P(A|B)."
+            }
+          ],
+          "cue": "Find P(B) first",
+          "takeaway": "Find the total probability, then divide.",
+          "question_id": "ale-s1-c03-04-p1"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "answer",
+          "eyebrow": "Feedback",
+          "title": "Answer: find P(B) first",
+          "lead": "Find the total probability, then divide.",
+          "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>A</mi><mo>|</mo><mi>B</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>0.30</mn></mrow><mrow><mn>0.45</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>≈</mo><mn>0.667</mn></math>",
+          "blocks": [
+            {
+              "title": "Find P(B)",
+              "text": "P(B)=0.5×0.6+0.5×0.3=0.30+0.15=0.45."
+            },
+            {
+              "title": "Then divide",
+              "text": "P(A∩B)=0.30; P(A|B)=0.30/0.45=2/3."
+            }
+          ],
+          "cue": "Check denominator",
+          "takeaway": "The denominator is P(B), not P(A).",
+          "answer_to": "ale-s1-c03-04-p1"
+        }
+      ]
+    }
+  }
+}
