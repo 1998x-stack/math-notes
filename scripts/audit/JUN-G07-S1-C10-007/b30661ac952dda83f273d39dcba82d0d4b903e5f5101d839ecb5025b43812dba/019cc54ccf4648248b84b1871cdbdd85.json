@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S1-C10-007",
+  "fingerprint": "b30661ac952dda83f273d39dcba82d0d4b903e5f5101d839ecb5025b43812dba",
+  "call_id": "019cc54ccf4648248b84b1871cdbdd85",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f6c074dbd2c2412a5060d437c6812c0cc72d48de4c68e63a587b4253f23e6814",
+  "image_sha256": [],
+  "usage": {
+    "input": 51291,
+    "output": 19749,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19214,
+    "totalTokens": 71040
+  },
+  "outcome": "completed",
+  "output_sha256": "f3c9e8de8b0cc04768223184b45dd0e8a699c123c705db69249239aec324190e",
+  "completed_at": "2026-12-16T21:01:25.516308+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English lead 'Variable in a denominator.' is an incomplete definition compared with zh-CN '分母含未知数的方程。'; it omits 'equation' and the full relation. Correct to 'An equation with a variable in the denominator.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English lead says 'multiply by x−1', omitting 'both sides' present in zh-CN '两边同乘 x−1'; this under-specifies the equivalence-preserving operation for Grade 7. Correct to 'multiply both sides by x−1'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English takeaway uses nonstandard 'simplest common denominator'; the standard English term is 'least common denominator' (or 'lowest common denominator'). Replace it to match the precise Chinese term '最简公分母'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English takeaway says 'multiply by x−2', omitting 'both sides' present in zh-CN '两边同乘 x−2'. Correct to 'multiply both sides by x−2'."
+      }
+    ],
+    "evidence": [
+      "Page 1–2 zh/en: rational equation definition and domain condition align mathematically; 1/(x−1)=2 requires x≠1.",
+      "Page 3–4 zh/en: 1/(x−1)=2, x≠1; clearing denominators gives 1=2(x−1), hence x=3/2; substituting gives x−1=1/2≠0, so the solution is valid.",
+      "Page 5 zh/en: x/(x−1)=1/(x−1), x≠1; clearing denominators gives x=1, but x−1=0, so x=1 is extraneous and the original equation has no solution.",
+      "Page 6–7 zh/en: 2/(x−2)=3, x≠2; clearing denominators gives 2=3(x−2), hence x=8/3; substituting gives x−2=2/3≠0, so the solution is valid.",
+      "Source scope: the packet topic description matches the deck's method—multiply by the common denominator, solve, check, and reject extraneous roots; no exam provenance is claimed."
+    ]
+  }
+}
