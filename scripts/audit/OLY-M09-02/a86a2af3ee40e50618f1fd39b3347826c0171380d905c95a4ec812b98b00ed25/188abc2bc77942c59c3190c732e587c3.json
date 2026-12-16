@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M09-02",
+  "fingerprint": "a86a2af3ee40e50618f1fd39b3347826c0171380d905c95a4ec812b98b00ed25",
+  "call_id": "188abc2bc77942c59c3190c732e587c3",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "eee1c1ec603467530c68cbeb5ab243522da99e7032915dd848e8794778d6aba4",
+  "image_sha256": [],
+  "usage": {
+    "input": 51567,
+    "output": 18386,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17974,
+    "totalTokens": 69953
+  },
+  "outcome": "completed",
+  "output_sha256": "7b87dcfd700c01aea37ba25e2831782c15181d42d876c56a4404122c7b12b562",
+  "completed_at": "2026-12-16T20:38:26.869636+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English answer lead says 'face totals: 18, 9, 18', while the Chinese says '三组面：18、9、18' (three pairs of faces). 'face totals' can be read as already-summed face areas, which would sum to 45 and omit the factor 2. Change to 'the three face-area values are 18, 9 and 18, each appearing twice' or equivalent."
+      }
+    ],
+    "evidence": [
+      "Page 2: 5×4=20, 5×3=15, 4×3=12; 2(20+12+15)=2×47=94 cm².",
+      "Page 3: 5×4×3=60 cm³, i.e. 20 unit cubes per layer ×3 layers.",
+      "Page 4: two 2 cm cubes joined form a 4×2×2 cm cuboid; S=2(8+8+4)=40 cm², V=16 cm³; hidden area is 2(2×2)=8 cm².",
+      "Pages 5-6: two 3 cm cubes joined form a 6×3×3 cm cuboid; S=2(18+18+9)=90 cm², V=54 cm³; hidden area is 2(3×3)=18 cm².",
+      "Pages 1-7: Chinese and English page order, example values, practice/answer linkage, units, and schematic-figure dimensions agree; no source-authenticity claim is made.",
+      "Page 6 issue: English 'face totals' is the only non-equivalent wording found; the stated final mathematics S=90, V=54 remains correct."
+    ]
+  }
+}
