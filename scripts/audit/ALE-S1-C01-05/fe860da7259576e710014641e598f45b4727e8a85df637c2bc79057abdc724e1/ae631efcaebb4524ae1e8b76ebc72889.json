@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S1-C01-05",
+  "fingerprint": "fe860da7259576e710014641e598f45b4727e8a85df637c2bc79057abdc724e1",
+  "call_id": "ae631efcaebb4524ae1e8b76ebc72889",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d7d9692c6d4c70fee61a96e866a14af5f6373006170df7e0c7c364952442a79e",
+  "image_sha256": [],
+  "usage": {
+    "input": 50878,
+    "output": 19916,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19201,
+    "totalTokens": 70794
+  },
+  "outcome": "completed",
+  "output_sha256": "2bb17c0a958dced8820c537e016761fe4d43b3e64c9befaf850d3c26efeadd03",
+  "completed_at": "2026-12-16T23:41:43.352884+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The formula m=(L+U)/2 uses L and U without defining them. Add that L and U are the lower and upper class boundaries (or interval endpoints) and state the class-boundary convention."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The English takeaway 'All values use midpoints, not raw data' is not equivalent to the Chinese '所有结果来自中点近似，而非原始数据'. Change it to 'All estimates are based on midpoints, not raw data' to avoid implying the data values themselves are midpoints."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The worked example gives sums and final results but omits the variance substitution. Show σ² = 7700/20 − 18² = 385 − 324 = 61 before σ ≈ 7.81."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The English takeaway 'Subtract the squared mean' omits 'from the mean of the squares' and is mathematically incomplete. Use 'Take the mean of the squares, then subtract the square of the mean; the result is still a midpoint estimate.'"
+      }
+    ],
+    "evidence": [
+      "Page 4 example independently recomputed: m=5,15,25; Σf=20; Σfm=4(5)+6(15)+10(25)=360; mean=18; Σfm²=4(25)+6(225)+10(625)=7700; variance=7700/20−18²=385−324=61; sd=√61≈7.81. Both languages state these same values.",
+      "Page 6 practice independently recomputed: m=2,6,10; Σf=10; Σfm=2(2)+5(6)+3(10)=64; mean=6.4; Σfm²=2(4)+5(36)+3(100)=488; variance=488/10−6.4²=48.8−40.96=7.84; sd=2.8. Both languages state these same values, and q1/answer_to q1 are adjacent.",
+      "Page 3 formulas x̄≈Σfm/Σf and σ²≈Σfm²/Σf−x̄² are the standard midpoint estimates; the denominator Σf is consistent with the 9709 S1 descriptive-statistics convention used here.",
+      "Source scope checked: the topic is an editorial syllabus extension tied to Cambridge 9709 S1 §5.1 (planned, not official complete coverage); the deck does not claim exam provenance or complete syllabus coverage.",
+      "Translation comparison: pages 1–6 match in mathematical values and practice/answer pairing; however the noted English takeaways on pages 4 and 6 are not sentence-equivalent to the Chinese and should be corrected."
+    ]
+  }
+}
