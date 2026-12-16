@@ -1,0 +1,128 @@
+{
+  "title": "水电计费与分段决策",
+  "series": "初中数学 · 项目建模 · 分段计费",
+  "theme": "morandi",
+  "mode": "student-feed",
+  "goal": "给定阶梯单价与固定费，能写出分段费用函数，并比较两个方案的总费用。",
+  "platform": "wechat",
+  "stage": "middle-school",
+  "language": "zh-CN",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "purpose": "hook",
+      "title": "阶梯水电费：分段建模",
+      "eyebrow": "初中数学 · 项目建模",
+      "lead": "用分段函数算清阶梯费用，并检查分界点与固定费。",
+      "cue": "先看问题",
+      "takeaway": "先分清基础额度与超出部分。"
+    },
+    {
+      "layout": "concept",
+      "purpose": "explain",
+      "title": "基础额度内",
+      "lead": "月用量 x≥0，基础额度 q>0；C(x) 只是用量费（不含固定费 F）。0≤x≤q 时单价 p1。",
+      "formula": "<math><mrow><msub><mi>C</mi><mn>1</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msub><mi>p</mi><mn>1</mn></msub><mi>x</mi></mrow></math>",
+      "blocks": [
+        {
+          "title": "含义",
+          "text": "C 是用量费；总额 T=F+C。"
+        }
+      ],
+      "cue": "先定第一段",
+      "takeaway": "额度内费用与用量成正比。"
+    },
+    {
+      "layout": "concept",
+      "purpose": "explain",
+      "title": "超出基础额度",
+      "lead": "x>q 时，前 q 单位按 p1，超出按 p2；C(x) 不含 F。",
+      "formula": "<math><mrow><msub><mi>C</mi><mn>2</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msub><mi>p</mi><mn>1</mn></msub><mi>q</mi><mo>+</mo><msub><mi>p</mi><mn>2</mn></msub><mo>(</mo><mi>x</mi><mo>−</mo><mi>q</mi><mo>)</mo></mrow></math>",
+      "blocks": [
+        {
+          "title": "读法",
+          "text": "p1q+p2(x−q)；总额再加 F。"
+        },
+        {
+          "title": "分界点",
+          "text": "在 x=q 处，第一段得到 p1q；把 x=q 代入第二段也得到 p1q，所以两段相接、没有跳变。例如 q=8、p1=0.6 时，C=4.8 元。"
+        }
+      ],
+      "cue": "再定第二段",
+      "takeaway": "超出部分从 x 中减去 q。"
+    },
+    {
+      "layout": "methods",
+      "purpose": "example",
+      "title": "例题：8 千瓦时",
+      "lead": "先列 A、B 参数，再比较 8 千瓦时。",
+      "blocks": [
+        {
+          "title": "参数",
+          "text": "单价单位：元/千瓦时。A：q=8，p1=0.6，p2=1.0，F_A=3 元；B：前 8 按 0.8，超出 0.9，F_B=0。"
+        },
+        {
+          "title": "计算",
+          "text": "A：T_A(8)=3+0.6×8=3+4.8=7.8 元；B：0.8×8=6.4 元；B 少 1.4 元。"
+        }
+      ],
+      "cue": "看步骤",
+      "takeaway": "固定费先加，再分段计超出量。"
+    },
+    {
+      "layout": "concept",
+      "purpose": "practice",
+      "title": "练习：12 千瓦时",
+      "lead": "用同一组 A、B 参数，在 12 千瓦时处比较。",
+      "question_id": "q-plan-12",
+      "blocks": [
+        {
+          "title": "参数",
+          "text": "单价单位：元/千瓦时。A：q=8，p1=0.6，p2=1.0，F_A=3 元；B：前 8 按 0.8，超出 0.9，F_B=0。"
+        },
+        {
+          "title": "任务",
+          "text": "写出 T_A(x)，求 T_A(12)，再比较。"
+        }
+      ],
+      "cue": "独立完成",
+      "takeaway": "先写分段函数，再比较总费用。"
+    },
+    {
+      "layout": "comparison",
+      "purpose": "answer",
+      "title": "答案：B 省 1.8 元",
+      "answer_to": "q-plan-12",
+      "blocks": [
+        {
+          "title": "A 的分段函数",
+          "text": "0≤x≤8 时，T_A(x)=3+0.6x；x>8 时，T_A(x)=3+0.6×8+1.0(x−8)。"
+        },
+        {
+          "title": "比较",
+          "text": "T_A(12)=3+4.8+4=11.8 元；B：0.8×8+0.9×4=10.0 元；11.8−10.0=1.8 元，B 更便宜。"
+        }
+      ],
+      "cue": "核对",
+      "takeaway": "固定费和超出量都要计入。"
+    },
+    {
+      "layout": "summary",
+      "purpose": "recap",
+      "title": "建模流程",
+      "blocks": [
+        {
+          "title": "写分段式",
+          "text": "0≤x≤q 时 C(x)=p1x；x>q 时 C(x)=p1q+p2(x−q)。"
+        },
+        {
+          "title": "比较",
+          "text": "总费用 T=F+C；同一用量比较 T，检查分界点连续性与固定费 F。"
+        }
+      ],
+      "cue": "带走方法",
+      "takeaway": "先写完整分段式，再比较，并检查固定费。"
+    }
+  ]
+}
