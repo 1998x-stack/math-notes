@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G03-S2-C03-001",
+  "fingerprint": "d4fd89ccc6c4bf29e6e039f544b90894df5128795846f5f0cfe3f2da762a332d",
+  "call_id": "9b97f80f68534800ade67f7a031e6389",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "7cb77cae8a8f4e93709e07c3b3a30232599d43c2a4bb1c8ab31e07b1d5ba3410",
+  "image_sha256": [],
+  "usage": {
+    "input": 50580,
+    "output": 22284,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21604,
+    "totalTokens": 72864
+  },
+  "outcome": "completed",
+  "output_sha256": "f59c5fd517fa143b8f2b6baa42ad8b4050c1198c1df0b6572ef28c1d637ac95b",
+  "completed_at": "2026-12-16T20:15:40.321699+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Both decks lack an actual grouped bar chart. Pages 2–6 only describe dark/light bars and give numeric tables; there is no chart with title, axes, item labels, unit scale, paired bars and legend. The stated goal 'read a grouped bar chart' and the drawing steps on p3 are therefore not exercised. Add an accurate chart to at least the example and practice pages, and ask students to read the paired bars from it."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The cover takeaway '图例说明颜色，单位说明数量' / 'The key shows groups; units show amounts' conflates unit with amount. A unit (e.g. 人) labels what is counted; the axis scale/bar length gives the amount. Correct to '图例用颜色/条纹区分组；单位说明数的是什么，刻度/直条说明有多少' / 'The key maps colours/patterns to groups; the unit says what is counted, and the scale gives the amount.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The takeaway '先认颜色' / 'Match colours' narrows the key to colour even though the lead allows colour or pattern. Use '认图例（颜色或条纹）' / 'Use the key: match colours or patterns' so pattern-based legends are not omitted."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The source description includes a simple judgment and prediction from the data, but the deck stops at reading/drawing and comparison. Add one short prediction prompt with justification (e.g. which sport might be chosen next, using the data) and a model answer."
+      }
+    ],
+    "evidence": [
+      "p4: Basketball A8/B6 gives A−B=2; football A5/B7 gives B−A=2. Both zh-CN and en state the same directions and values.",
+      "p5–p6: Skipping A9/B5 gives 9−5=4; football A6/B8 gives 8−6=2. The largest difference is skipping, 4 people. Both languages agree, and the answer page uses the same formula 9−5=4.",
+      "p3: The six drawing steps are present and one-to-one in both languages: title, axes, items, unit scale, bars, key.",
+      "p1–p7: q1/question_id on p5 matches answer_to q1 on p6; all numerical data and the answer conclusion are translation-equivalent.",
+      "p0/p2–p6: No actual grouped bar chart is rendered; only colour words and numeric tables appear. This prevents checking chart geometry and prevents students from practicing chart reading.",
+      "p1: The English 'units show amounts' and Chinese '单位说明数量' are imprecise; a unit labels what is counted, while the scale/bar length gives the amount.",
+      "p7: The recap covers reading and drawing only; no simple prediction task with justification appears, although the source description includes prediction."
+    ]
+  }
+}
