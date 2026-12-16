@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-012",
+  "fingerprint": "e179ce820213fdb5878756a140936138565a79fb09b7eddca2e65a34caed455c",
+  "call_id": "2860bb8736674dec9c3367223b61ddbd",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6a3235c0f0c4feb2a1a2866a2535bbb29b701547015803ac05b23245143f9a00",
+  "image_sha256": [],
+  "usage": {
+    "input": 51618,
+    "output": 13909,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13246,
+    "totalTokens": 65527
+  },
+  "outcome": "completed",
+  "output_sha256": "4bb8e867e5fb53920baf77083542233e4e9bf5cf0d1f209a916b64465c4da43a",
+  "completed_at": "2026-12-16T22:59:11.405465+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Both languages display f′(x)=3x²−3<0 under an [0,1] claim, but f′(1)=0, so the strict inequality is false on the closed interval. Restrict the inequality to 0<x<1, or state f′≤0 on [0,1] with equality only at x=1, then conclude strict decrease."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The zh-CN lead states the result as a bare assertion while English says 'Show ...'; more importantly, the zh-CN '唯一' block only says to check continuity/endpoints and then the derivative sign, but does not state that f′<0 on (0,1) makes f strictly decreasing, whereas the English block does. Align the instructional command and replace the Chinese block with the actual derivative-sign/unique-root conclusion."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English renders f′>0 and f′<0 as 'increasing/decreasing' while Chinese says '严格递增/严格递减'; since the at-most-one-root conclusion depends on strict monotonicity, use 'strictly increasing/decreasing' in English."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The existence step in both languages uses endpoint signs to invoke IVT without explicitly stating that the polynomial f is continuous on [0,1]. Add 'f is a polynomial, hence continuous on [0,1]' before applying the theorem."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The answer's existence step omits the continuity hypothesis before invoking IVT for g; add 'g is a polynomial, hence continuous on [0,1]' so the justification matches the lesson's condition-based method."
+      }
+    ],
+    "evidence": [
+      "Page 2: IVT statement is correct: continuity on [a,b] plus f(a)f(b)<0 gives c∈(a,b) with f(c)=0; it claims existence only.",
+      "Page 3: strict monotonicity is injective, so f(x)=0 has at most one solution; f′>0 or f′<0 on an interval is sufficient when the sign is maintained.",
+      "Page 4: f(0)=1, f(1)=−1; f′(x)=3(x²−1), which is negative on (0,1) and zero at x=1; f is strictly decreasing on [0,1], so exactly one root.",
+      "Page 5-6: g(0)=−1, g(1)=3; g′(x)=3x²+3>0 for all real x; g is strictly increasing, so exactly one root in [0,1].",
+      "No figure fields are used, so there is no diagram-coordinate or label issue to verify.",
+      "Source scope is an editorial high-school supplement; the decks do not claim official curriculum or exam provenance."
+    ]
+  }
+}
