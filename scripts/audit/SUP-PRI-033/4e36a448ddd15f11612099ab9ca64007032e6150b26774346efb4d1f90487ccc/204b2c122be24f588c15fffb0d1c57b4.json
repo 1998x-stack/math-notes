@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-033",
+  "fingerprint": "4e36a448ddd15f11612099ab9ca64007032e6150b26774346efb4d1f90487ccc",
+  "call_id": "204b2c122be24f588c15fffb0d1c57b4",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "39e35c2dac1e788a5137f93ddcff954a636922a1826ed16a415389e9bca44842",
+  "image_sha256": [],
+  "usage": {
+    "input": 53349,
+    "output": 17082,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16382,
+    "totalTokens": 70431
+  },
+  "outcome": "completed",
+  "output_sha256": "a8a472e3f294a12b5cc9479f9257d497dc13ba2677ac0ccb24005cf30875b723",
+  "completed_at": "2026-12-16T20:46:42.287018+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Truncated axis: gap?' is not equivalent to the Chinese '纵轴截断：差距更大？': it drops 'bigger' and reads as an incomplete noun phrase. Replace with 'Truncated axis: a bigger gap?' or 'Does a truncated axis make the gap look bigger?'"
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Both cover takeaways ('先读数值，再按高柱:矮柱核对。' / 'Read values; check taller:shorter.') are ambiguous and can be read as validating the misleading visual bar-height ratio. Revise to direct learners to compute the actual value difference/ratio, e.g. '先读数值，再算实际差；不要用柱高比代替数值比。' / 'Read the values and calculate the actual difference; do not use the bar-height ratio as the value ratio.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The summary lead's final clause ('比较大小先确定高低顺序' / 'fix the order before comparing sizes') is vague and tautological. Replace it with a concrete step such as '先确认哪个数值大，再比较实际差与柱高视觉差' / 'identify which value is larger, then compare the actual difference with the visual bar-height difference.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: with axis start 0, data 90 and 100 give bar heights 90 and 100, ratio 100:90=10:9; with axis start 80, heights are 90-80=10 and 100-80=20, ratio 20:10=2:1; the numerical difference remains 100-90=10. The scene coordinates y=0..9 and y=0..10 for the left bars, y=8..9 and y=8..10 for the right bars, match a 0.1 scale with right baseline 80.",
+      "Page 3: independently recomputed 100-90=10, 100:90=10:9, and 20:10=2:1; the stated exaggeration of the visual ratio is correct.",
+      "Pages 4-5: practice data 80 and 100 from axis start 70 give 80-70=10 and 100-70=30; actual difference 100-80=20; taller:shorter=30:10=3:1. The answer page matches this calculation.",
+      "Page 6: no additional numerical claim was found; the lesson's summary method is consistent with the worked examples, apart from the vague final clause noted above.",
+      "Translation check: all English mathematical values, formulas, ratios, and practice/answer IDs match the Chinese deck; the cover title and takeaway wording are the main equivalence/clarity defects."
+    ]
+  }
+}
