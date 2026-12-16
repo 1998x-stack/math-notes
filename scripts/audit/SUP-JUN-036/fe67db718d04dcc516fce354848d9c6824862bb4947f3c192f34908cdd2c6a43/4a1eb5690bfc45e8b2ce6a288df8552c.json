@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-036",
+  "fingerprint": "fe67db718d04dcc516fce354848d9c6824862bb4947f3c192f34908cdd2c6a43",
+  "call_id": "4a1eb5690bfc45e8b2ce6a288df8552c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f7f90cc9a1866fcc2c54491500668ce6ec46276588ffab1c4f013b5c6641de52",
+  "image_sha256": [],
+  "usage": {
+    "input": 51368,
+    "output": 17655,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16985,
+    "totalTokens": 69023
+  },
+  "outcome": "completed",
+  "output_sha256": "a06072ec85cbac7d253ac8b0e83115e4d2b794783061e20d8c170a489051f497",
+  "completed_at": "2026-12-16T23:15:35.179363+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "Page 4 takeaway states that when the vertex lies inside the interval the minimum is at the vertex and the maximum is compared at endpoints. This omits the necessary condition a>0 / opening upward. The example has a=1>0, so it is true there, but as a general takeaway it is false for a<0; page 5 itself shows the downward case where the interior vertex gives the maximum. Scope the takeaway to this example or to an upward-opening parabola."
+      },
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "Page 3 block gives 最小值在 3，最大值在 5 and the English says min 3, max 5. The fixed restricted-quadratic figure is y=(x−2)^2+1 on [3,5], so f(3)=2 and f(5)=10; the minimum is at x=3 with value 2, and the maximum is at x=5 with value 10. The English wording reads as minimum value 3 and maximum value 5, which is false. Rewrite both languages to say minimum at x=3 (value 2), maximum at x=5 (value 10)."
+      }
+    ],
+    "evidence": [
+      "Page 3 fixed figure: y=(x−2)^2+1, interval [3,5], vertex (2,1) outside; f(3)=2, f(5)=10, so the function is increasing and the extrema are at x=3 and x=5 with values 2 and 10.",
+      "Page 4 example: f(x)=x^2−4x+5=(x−2)^2+1 on [0,3]; f(0)=5, f(2)=1, f(3)=2. Since a=1>0 and the vertex x=2 is inside, the minimum is 1 at x=2 and the maximum is 5 at x=0.",
+      "Page 5 practice/answer: f(x)=−x^2+2x+3=−(x−1)^2+4 on [0,2]; f(0)=3, f(1)=4, f(2)=3. Here a=-1<0 and the interior vertex gives the maximum 4 at x=1, while the minimum 3 occurs at x=0 and x=2. This contradicts the unqualified page 4 takeaway.",
+      "Page 2 candidate rule is correct: for a closed interval, list both endpoints and include the vertex only when its x-coordinate lies in the interval.",
+      "Page 5 answer is correct and immediately follows the practice question with question_id/answer_to q1; no answer leakage on the practice page."
+    ]
+  }
+}
