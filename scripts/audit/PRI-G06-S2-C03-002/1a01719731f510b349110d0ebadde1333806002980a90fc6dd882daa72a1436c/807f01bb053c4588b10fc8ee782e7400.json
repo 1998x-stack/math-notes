@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G06-S2-C03-002",
+  "fingerprint": "1a01719731f510b349110d0ebadde1333806002980a90fc6dd882daa72a1436c",
+  "call_id": "807f01bb053c4588b10fc8ee782e7400",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "c08188d31d00eb7a1d5bc957b9d06971e797490ff5ff9012dcfbb4774946e72a",
+  "image_sha256": [],
+  "usage": {
+    "input": 51295,
+    "output": 17220,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16760,
+    "totalTokens": 68515
+  },
+  "outcome": "completed",
+  "output_sha256": "71c5ff99a507eeca852b8841be6590c9cd7d31b63924760a38e87b06502e73ff",
+  "completed_at": "2026-12-16T20:31:42.109482+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English goal says 'Explain the cylinder net', but the Chinese goal specifies '圆柱侧面展开图' (the lateral-surface unfolding). The deck shows the lateral rectangle and the two bases separately, not a full cylinder net with bases attached. Change the English goal to match the lateral-surface scope, e.g. 'Explain how the lateral surface of a cylinder unfolds into a rectangle...', or add the full net."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English cue/takeaway 'Relation' / 'C·h.' do not preserve the Chinese cue/takeaway '抓住长和宽' / '先求C，再乘h'. The English loses the instruction to identify the rectangle's length and width, then compute C before multiplying. Use a cue such as 'Focus on length and width' and takeaway 'Find C first, then multiply by h.'"
+      }
+    ],
+    "evidence": [
+      "Page 4: r=3, h=10 gives lateral area 2π·3·10=60π, two bases 2·π·3²=18π, total 78π cm²; both languages match.",
+      "Page 6: r=2, h=5 gives lateral area 2π·2·5=20π, two bases 2·π·2²=8π, total 28π cm²; both languages match.",
+      "Page 3 figure: rectangle width is 6.2831853≈2π and height is 2; with r=1, h=2, C=2π and lateral area C·h=4π, so the geometry is consistent.",
+      "Page 2 formula S_total=S_side+2S_base is correct in both languages; page 3 formula S_side=C·h=2πrh is correct.",
+      "Deck-level translation check found the English goal overstates a full cylinder net, and page 3 English cue/takeaway omit the Chinese procedural focus."
+    ]
+  }
+}
