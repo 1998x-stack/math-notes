@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-074",
+  "fingerprint": "70b80409764d4b220bba800c3c6f94ff96e9b5461507dd74da3dafa6af7d9d72",
+  "call_id": "18ba5a8c9e4246968f2cf35586c5fa0a",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "78e68426ffc9fa6286231c2306a8c20a5d6b51a034324bc5a53843fc9d36db30",
+  "image_sha256": [],
+  "usage": {
+    "input": 51282,
+    "output": 27697,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 26474,
+    "totalTokens": 78979
+  },
+  "outcome": "completed",
+  "output_sha256": "46ae0caff0065ae6f48ea12f4d6877e85c93aeb48d69bda5bea73556e9af9784",
+  "completed_at": "2026-12-16T23:38:49.266687+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English card 2 drops 'answerable' from the Chinese requirement '把目标写成可回答的问题'; 'Turn the goal into a question' does not require an answerable question. Correction: 'Turn the goal into an answerable question; state population, time and scope.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English 'not one class' is ambiguous for '不是只调查某班' and can be read as 'no class' rather than 'not just one class'. Correction: 'not just one class'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English 'options are exclusive' is less precise than the Chinese '选项互斥'; survey options need to be mutually exclusive and exhaustive. Correction: 'options are mutually exclusive and cover all possible answers'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The worked example lead asks for 'p̂ 及其估计对象' / 'p̂ and what it estimates', but the block only says 'sample proportion estimates population proportion'; the specific estimand is not stated. Correction: add that 70% estimates the proportion of all enrolled students in May 2026 who would say they will bring their own water bottle/cup."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English card 4 says 'Pick 80 at random from the full list', omitting the Chinese '等概率随机' assumption. Correction: 'Take a simple random sample of 80 with equal chance from the full list'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English card 4 changes the survey item from '自带水杯' (bring one's own water cup/bottle) to 'bring a bottle', losing 'own' and the water-cup/bottle object. Correction: '56 said they would bring their own water bottle/cup'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English card 6 says 'enrolled students who walk to school in May 2026'; the time phrase can attach to walking rather than enrollment, unlike the Chinese '本校2026年五月在读学生的步行比例'. Correction: 'the proportion of students enrolled at the school in May 2026 who walk to school'."
+      },
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "English card 8 has 'enlarge random samples' (plural) for '扩大随机样本' (increase the size of the random sample), and 'follow up non-response' is ungrammatical. Correction: 'increase the size of the random sample; follow up on non-response or follow up with non-respondents'."
+      }
+    ],
+    "evidence": [
+      "Page 4 zh/en: p̂=56/80=0.70=70%; n=80>0 and m=56, so the sample proportion is arithmetically correct.",
+      "Page 6 zh/en: p̂=32/50=0.64=64%; n=50>0 and m=32; page 5 practice has question_id survey-practice-1 and page 6 has matching answer_to; 64% is not printed on page 5.",
+      "Pages 2–3 zh: population is all students enrolled at the school in May 2026; equal-chance random sampling from the complete list is contrasted with convenience/friends sampling; non-response and sampling variation are required in reporting.",
+      "Pages 6–8 zh: the deck states that the survey alone cannot establish causation and lists sampling variation, non-response, wording and recording as error sources; improvements are given.",
+      "Page 4 zh example: the lead asks for 'p̂ 及其估计对象', but the block only says '样本比例估计总体比例'; the specific estimand is not stated, so the worked example is incomplete even though the arithmetic is correct.",
+      "English page 4: 'Pick 80 at random' does not preserve '等概率随机抽 80 人'; 'bring a bottle' does not preserve '自带水杯' (own water cup/bottle).",
+      "English page 2: 'not one class' is ambiguous for '不是只调查某班'; 'options are exclusive' is not the precise '互斥'; 'answerable' is absent.",
+      "English page 6: 'enrolled students who walk to school in May 2026' can attach May 2026 to walking rather than enrollment; the Chinese clearly says the proportion of students enrolled in May 2026 who walk to school.",
+      "English page 8: 'enlarge random samples' is plural and less precise than '扩大随机样本' (increase the size of the random sample); 'follow up non-response' should be 'follow up on non-response' or 'follow up with non-respondents'.",
+      "No figures or symbolic_claim are present; no practice-answer leakage observed; the deck labels the stage broadly as middle school and does not claim an exact grade or exam board, consistent with the grade-null editorial supplement."
+    ]
+  }
+}
