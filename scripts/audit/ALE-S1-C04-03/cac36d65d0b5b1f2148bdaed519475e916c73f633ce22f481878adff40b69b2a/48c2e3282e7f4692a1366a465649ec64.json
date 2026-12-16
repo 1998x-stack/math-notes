@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S1-C04-03",
+  "fingerprint": "cac36d65d0b5b1f2148bdaed519475e916c73f633ce22f481878adff40b69b2a",
+  "call_id": "48c2e3282e7f4692a1366a465649ec64",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "5e974f93aa7917e703c4b1020b9e5904c8e8a908ffaf80907541ae39921fe9cd",
+  "image_sha256": [],
+  "usage": {
+    "input": 51943,
+    "output": 16916,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16422,
+    "totalTokens": 68859
+  },
+  "outcome": "completed",
+  "output_sha256": "698515ae9196bd4522aa8207378a497cb66608d0e7b2cc480f248cb3db1c9af6",
+  "completed_at": "2026-12-16T22:55:52.953830+00:00",
+  "result": {
+    "verdict": "pass",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [],
+    "evidence": [
+      "Pages 1-2 (zh/en): binomial conditions checked: fixed n, two outcomes, independent trials, constant success probability p; X is defined as success count; the stated conditions match the model X~B(n,p).",
+      "Page 3 (zh/en): X~B(4,0.5); P(X=2)=C(4,2)(0.5)^2(0.5)^2=6/16=0.375; figure_spec n=4,p=0.5 matches the stated model and caption.",
+      "Page 4 (zh/en): general formula P(X=r)=C(n,r)p^r(1-p)^(n-r) is correct with r=0,1,...,n; MathML and plain-text takeaway agree.",
+      "Page 5 (zh/en): C(4,2)=6 and 6*0.5^4=0.375; substitution and result are correct.",
+      "Page 6 (zh/en): E(X)=np and Var(X)=np(1-p) are correct for X~B(n,p); the card context identifies a binomial distribution.",
+      "Page 7 (zh/en): independent 5 shots with constant hit probability 0.8 give X~B(5,0.8); practice asks for P(X=4), E(X), Var(X) without revealing answers.",
+      "Page 8 (zh/en): P(X=4)=5*0.8^4*0.2=0.4096, E(X)=4, Var(X)=0.8; these answer the practice card and are paired with question_id prac-hit-4.",
+      "Page 9 (zh/en): summary restates the four conditions, formula and mean/variance correctly; no contradictory or extra claim.",
+      "Translation check: zh-CN and en use the same variables, numbers, answers, page order and practice/answer pairing; differences are phrasing-level and preserve mathematical meaning.",
+      "Source scope: the deck is a standard A-Level S1 binomial-distribution lesson and does not claim verified exam provenance or official source text; the editorial/planned source limitation is not misrepresented."
+    ]
+  }
+}
