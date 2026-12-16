@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-027",
+  "fingerprint": "8cc84dd903dd5cbf4324cad0f05569a8492efb4d5239e3bf75baad890d76ba6e",
+  "call_id": "d3a98b4bdc234c6d8184d741022cdcc8",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "0ca08fdd3447c1c08776e82e9e79e474d7b5721db8a20e65a8eccba89bc3d180",
+  "image_sha256": [],
+  "usage": {
+    "input": 50869,
+    "output": 29733,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 28990,
+    "totalTokens": 80602
+  },
+  "outcome": "completed",
+  "output_sha256": "1b8c4b97e8e6d9631a2823971ebf2be882795422d91a3d8b8cca53ce315c9318",
+  "completed_at": "2026-12-16T21:51:20.368657+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P0",
+        "message": "Chinese card 5 asks for '频率密度' but the deck defines '密度=频数÷组距' and its answer uses 15/30=0.5. Standard '频率密度' would be (15/50)/30=0.01; 0.5 is '频数密度' (frequency density). Change the Chinese goal/question to '频数密度' or '密度' and align the English term to the same quantity; if relative-frequency density is intended, recompute all densities and areas."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English card 2 lead says 'find frequencies' (counts), while Chinese says '算频率' (relative frequency) and the formula f/n is relative frequency. Change to 'calculate relative frequencies' so the English matches the Chinese and the formula."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English card 3 block title 'Densities' includes 18/40=0.45, which is the relative frequency of [10,20), not a density; Chinese also leaves 0.45 unlabeled. Rename the block to 'Densities and relative frequency' and label 0.45 as the relative frequency."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Answer card does not show the [0,10) density 10/10=1.0, so the claim that [10,20) has greatest density is not fully justified from the displayed work. Add 10/10=1.0 (or state 2.5>1.0>0.5) to complete the comparison."
+      }
+    ],
+    "evidence": [
+      "Card 3: widths 5,5,10,20; counts 4,6,18,12; n=40; densities 0.8,1.2,1.8,0.6; areas 4+6+18+12=40; 18/40=0.45 relative frequency.",
+      "Card 4: 12/20=0.6 and 6/5=1.2, so [5,10) has greater count density; the comparison and conclusion are arithmetically correct.",
+      "Card 5: widths 10,10,30; counts 10,25,15; n=50; densities 1.0,2.5,0.5; max [10,20). The listed [20,50] count density 15/30=0.5 is correct, but if the requested term is '频率密度' the value would be (15/50)/30=0.01.",
+      "Card 6: 15/30=0.5 and 25/10=2.5 are correct; missing 10/10=1.0 for a complete max comparison.",
+      "Endpoint convention [a,b) with last closed right end is applied consistently in the examples: no overlap between [0,10), [10,20), [20,50]; counts sum to 50.",
+      "Source check: deck says editorial supplement/non-exam; no false exam provenance found. Translation check found the zh/en lead and block-title mismatches noted above.",
+      "Visual rendering was not assessed (runtime.visual=skip); this review covers mathematics, pedagogy, and translation only."
+    ]
+  }
+}
