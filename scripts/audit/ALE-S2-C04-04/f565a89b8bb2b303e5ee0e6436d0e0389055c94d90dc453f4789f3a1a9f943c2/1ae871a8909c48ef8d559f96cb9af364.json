@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S2-C04-04",
+  "fingerprint": "f565a89b8bb2b303e5ee0e6436d0e0389055c94d90dc453f4789f3a1a9f943c2",
+  "call_id": "1ae871a8909c48ef8d559f96cb9af364",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "20a6015bea22c1f2a108f91a3ada7d010f59c588091c0b45886f113e96289f37",
+  "image_sha256": [],
+  "usage": {
+    "input": 51472,
+    "output": 22443,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21818,
+    "totalTokens": 73915
+  },
+  "outcome": "completed",
+  "output_sha256": "681654a92d3c8dcceb3d7f5c549623d0271995e1cb8621fe84330aa8146c8146",
+  "completed_at": "2026-12-16T22:57:01.966815+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The conditions recap omits the large-sample requirement for the normal approximation when σ is unknown and s is used with z (and when σ is known but normality is not assumed). It lists independent random sample, normal population for the exact known-σ case, and finite non-zero variance, but not 'large sample' for the approximate cases. Add that condition and note nominal coverage is then approximate."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The English interpretation block drops the Chinese '作近似' and says 'use s and z' without 'as an approximation'. Both language takeaways then say coverage is guaranteed, which is too strong for the unknown-σ large-sample s-and-z interval. Add 'as an approximation' and qualify coverage as nominal/approximate for that case."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English card 4 says 'Use s for σ', while the Chinese says '用 s 估计 σ' (use s to estimate σ). The English wording suggests exact substitution; change it to 'Use s to estimate σ'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English cards 3–5 use 'margin' for the Chinese '边际误差'; standard A-Level terminology is 'margin of error'. Use 'margin of error' consistently."
+      }
+    ],
+    "evidence": [
+      "Card 3: n=25, x̄=52.0, σ=6.0; SE=6/√25=1.2; 1.96×1.2=2.352; CI=(49.648,54.352)≈(49.65,54.35). Correct.",
+      "Cards 4–5: n=100, x̄=18.4, s=5.0; SE=5/√100=0.5; 1.96×0.5=0.98; CI=(17.42,19.38). Correct under the stated large-sample z approximation.",
+      "Card 2 and card 7: z_{0.975}=1.96 for a 95% two-sided interval; the long-run coverage interpretation is correct in principle.",
+      "Card 6: the conditions list does not include the large-sample requirement for the s-and-z approximation, so the recap is incomplete.",
+      "Card 7: English 'use s and z' lacks 'as an approximation' present in Chinese '作近似'; 'guaranteed' is too strong for the approximate interval.",
+      "Card 4: English 'Use s for σ' is not equivalent to Chinese '用 s 估计 σ'; it should say 'Use s to estimate σ'.",
+      "Card 3: English 'margin' does not match Chinese '边际误差'; use 'margin of error'."
+    ]
+  }
+}
