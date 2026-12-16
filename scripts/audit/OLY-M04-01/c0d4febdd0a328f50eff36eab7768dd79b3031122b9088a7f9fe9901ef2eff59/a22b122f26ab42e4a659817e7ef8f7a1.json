@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M04-01",
+  "fingerprint": "c0d4febdd0a328f50eff36eab7768dd79b3031122b9088a7f9fe9901ef2eff59",
+  "call_id": "a22b122f26ab42e4a659817e7ef8f7a1",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "28e3dbaa6f18cc6baa3d46a1a9782fad03a68638bd26e20d43e22a1fb4966d7d",
+  "image_sha256": [],
+  "usage": {
+    "input": 51300,
+    "output": 14435,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13799,
+    "totalTokens": 65735
+  },
+  "outcome": "completed",
+  "output_sha256": "3b914bb37abc46844df0ead0b0ddad239d31adf7afd2df151039101b9e7e67f1",
+  "completed_at": "2026-12-16T20:35:57.714275+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "English self-check says 'Change only one part: the value changes' without the Chinese deck's nonzero-numerator condition. This is false for zero numerators: 0/2=0 and 0/3=0, so changing only the denominator does not change the value. Add 'When the numerator is nonzero' and name numerator/denominator explicitly."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The stated goal and page 6 lead include division by a nonzero number, but all worked and practice content only demonstrates multiplication; the summary formula also shows only the multiplication form. Add a division example/practice (e.g. 6/9 ÷ 3 = 2/3) or narrow the goal to multiplication."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The phrase '3/6 与 1/2 表示相等部分' / '3/6 and 1/2 name equal parts' conflates equal values with equal-sized parts. Replace with '表示相等的量' / 'have the same value' so the equivalence statement is precise."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The block is titled '数轴'/'Number line' and asserts that 3/4 and 6/8 are at the same position, but no number line or fraction-bar figure is provided. For primary learners, add a precise number line/fraction bar or remove the number-line-specific claim."
+      }
+    ],
+    "evidence": [
+      "Page 3: 1/2 = (1×3)/(2×3) = 3/6; both equal 0.5, so the worked equality is correct.",
+      "Page 2: 3/4 = 0.75 and 6/8 = 0.75, so the stated number-line coincidence is numerically correct.",
+      "Pages 4–5: 2/3 = (2×3)/(3×3) = 6/9; practice question_id oly-m04-01-q1 is immediately followed by answer_to oly-m04-01-q1.",
+      "Page 6: a/b = ak/(bk) with b≠0 and k≠0 is correct; the Chinese self-check correctly adds the nonzero-numerator condition.",
+      "Page 6 English counterexample: 0/2 = 0 and 0/3 = 0, so the unqualified English self-check is false.",
+      "Pages 1–5 translation comparison: quantities, formulas, answers, and practice/answer linkage match between zh-CN and en; page 6 English omits the nonzero-numerator condition.",
+      "No figure inputs are present in either deck; page 2 makes a positional number-line claim without a rendered number line.",
+      "No exam provenance is claimed; the examples are generic and were independently recomputed."
+    ]
+  }
+}
