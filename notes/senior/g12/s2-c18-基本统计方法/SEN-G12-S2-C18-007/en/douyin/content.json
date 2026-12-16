@@ -1,0 +1,175 @@
+{
+  "title": "Linear regression",
+  "series": "Upper secondary statistics · Least squares",
+  "theme": "academic",
+  "mode": "student-feed",
+  "goal": "Check conditions, compute regression coefficients and interpret r cautiously.",
+  "platform": "douyin",
+  "stage": "high-school",
+  "language": "en",
+  "content_type": "notes",
+  "cards": [
+    {
+      "title": "Linear regression",
+      "layout": "cover",
+      "purpose": "hook",
+      "eyebrow": "Upper secondary statistics · Linear regression",
+      "lead": "From scatter to regression line: compute coefficients and check conditions.",
+      "cue": "Check first",
+      "takeaway": "Beyond coefficients, first confirm x varies."
+    },
+    {
+      "title": "Conditions for the line",
+      "layout": "concept",
+      "purpose": "explain",
+      "lead": "The least-squares line uses a+bx to estimate the mean y.",
+      "formula": "<math display=\"block\"><mrow><mi>ŷ</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>x</mi></mrow></math>",
+      "blocks": [
+        {
+          "title": "Condition",
+          "text": "The explanatory variable x must not be constant, so Σ(x_i−x̄)^2>0."
+        },
+        {
+          "title": "Use",
+          "text": "For a given x, the line estimates the mean y; it does not force every point onto the line."
+        }
+      ],
+      "cue": "Check conditions",
+      "takeaway": "x must vary, or the slope is undefined."
+    },
+    {
+      "title": "Slope and intercept",
+      "layout": "derivation",
+      "purpose": "explain",
+      "lead": "Least squares minimises the residual sum of squares, giving:",
+      "formula": "<math display=\"block\"><mrow><mi>b</mi><mo>=</mo><mfrac><mrow><mi>Σ</mi><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>x̄</mi><mo>)</mo><mo>(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mi>ȳ</mi><mo>)</mo></mrow><mrow><mi>Σ</mi><msup><mrow><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>x̄</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac></mrow></math>",
+      "blocks": [
+        {
+          "title": "Condition and intercept",
+          "text": "Require Σ(x_i−x̄)^2>0; then a=ȳ−bx̄."
+        }
+      ],
+      "cue": "Watch denominator",
+      "takeaway": "The slope is the average change in y when x increases by one unit."
+    },
+    {
+      "title": "Example: scatter and fit",
+      "layout": "visual",
+      "purpose": "example",
+      "lead": "Data: (1,2), (2,3), (3,5), (4,6).",
+      "figure_scene": {
+        "bounds": [
+          0,
+          5,
+          0,
+          7
+        ],
+        "axes": true,
+        "objects": [
+          {
+            "kind": "scatter",
+            "id": "S",
+            "points": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                4,
+                6
+              ]
+            ],
+            "role": "given",
+            "style": "accent"
+          },
+          {
+            "kind": "function",
+            "id": "L",
+            "family": "linear",
+            "a": 1.4,
+            "b": 0.5,
+            "c": 0,
+            "domain": [
+              0.5,
+              4.5
+            ],
+            "role": "given",
+            "style": "secondary"
+          }
+        ]
+      },
+      "caption": "Scatter and least-squares line ŷ=0.5+1.4x.",
+      "cue": "Plot points first",
+      "takeaway": "The line need not pass through every point; least squares minimises the sum of squared vertical residuals."
+    },
+    {
+      "title": "Example: compute coefficients",
+      "layout": "methods",
+      "purpose": "example",
+      "lead": "Use the data above to compute coefficients.",
+      "blocks": [
+        {
+          "title": "Slope",
+          "text": "x̄=2.5, ȳ=4, Σ(x_i−x̄)^2=5, Σ(x_i−x̄)(y_i−ȳ)=7, so b=7/5=1.4."
+        },
+        {
+          "title": "Intercept",
+          "text": "a=4−1.4×2.5=0.5, so ŷ=0.5+1.4x."
+        }
+      ],
+      "cue": "Use deviations",
+      "takeaway": "Compute means first, then deviation sums."
+    },
+    {
+      "title": "Correlation coefficient r",
+      "layout": "concept",
+      "purpose": "explain",
+      "lead": "Both x and y must vary; −1≤r≤1, and |r| nearer 1 means a stronger linear relation.",
+      "formula": "<math display=\"block\"><mrow><mi>r</mi><mo>=</mo><mfrac><mrow><mi>Σ</mi><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>x̄</mi><mo>)</mo><mo>(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mi>ȳ</mi><mo>)</mo></mrow><msqrt><mrow><mi>Σ</mi><msup><mrow><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>x̄</mi><mo>)</mo></mrow><mn>2</mn></msup><mi>Σ</mi><msup><mrow><mo>(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mi>ȳ</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></msqrt></mfrac></mrow></math>",
+      "cue": "Do not overclaim",
+      "takeaway": "r measures linear association only; correlation is not causation, so extrapolate cautiously."
+    },
+    {
+      "title": "Practice: find the line",
+      "layout": "concept",
+      "purpose": "practice",
+      "lead": "Data: (1,2), (2,4), (3,5), (4,7). Find b, a and the regression line.",
+      "blocks": [
+        {
+          "title": "Hint",
+          "text": "First compute x̄ and ȳ, then the deviation sums."
+        }
+      ],
+      "cue": "Try independently",
+      "takeaway": "Compute means, then deviation sums.",
+      "question_id": "practice-regression-1"
+    },
+    {
+      "title": "Practice answer",
+      "layout": "summary",
+      "purpose": "answer",
+      "lead": "b=1.6, a=0.5, so the line is ŷ=0.5+1.6x.",
+      "blocks": [
+        {
+          "title": "Calculation",
+          "text": "x̄=2.5, ȳ=4.5, Σ(x_i−x̄)^2=5, Σ(x_i−x̄)(y_i−ȳ)=8, so b=8/5=1.6."
+        },
+        {
+          "title": "Check",
+          "text": "a=4.5−1.6×2.5=0.5; the line passes through (x̄,ȳ)."
+        }
+      ],
+      "cue": "Check the means",
+      "takeaway": "The regression line passes through the sample mean point (x̄,ȳ).",
+      "answer_to": "practice-regression-1"
+    }
+  ]
+}
