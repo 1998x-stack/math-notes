@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-075",
+  "fingerprint": "15a5c91a922e539d478a984b793a217ccbf39fe79f3f874dbfc3a6943daf6f1e",
+  "call_id": "4cac77ab9133471e9ad2a37d65c487b3",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "73d2a8bddafbc18cbebec027e6b0bf363767619fbd6e108a0a40ea085e224009",
+  "image_sha256": [],
+  "usage": {
+    "input": 50982,
+    "output": 26006,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 25410,
+    "totalTokens": 76988
+  },
+  "outcome": "completed",
+  "output_sha256": "077d621d2c262c49309e48c2822536416f88e74bf8e6b67b70bc3fadb3d2ccd3",
+  "completed_at": "2026-12-16T23:32:02.247839+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The concept takeaway states the ratio holds only with level ground, vertical objects and the same time, but omits parallel sunlight/太阳光方向一致, which the lead and formula require. Add 'parallel sunlight' to the takeaway in both languages, or explicitly refer back to the full conditions in the lead."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The practice condition checklist ('地面水平；物体竖直；同一时刻' / 'Level ground; vertical; same time') omits parallel sunlight/太阳光方向一致, a required assumption for H/L=h/l. Add it to both language check blocks so the independent practice is self-contained."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The Chinese error-source list names only '杆是否竖直' (pole verticality), but pages 1–2 also require the measured object to be vertical. The English 'Shadow, verticality, ground, light' is too compressed and not sentence-equivalent to the Chinese list. Expand both to explicit checks: shadow readings, pole and object verticality, level ground, consistent light."
+      }
+    ],
+    "evidence": [
+      "zh-CN p3: H=(1.5/2.0)×16=0.75×16=12 m; en p3 uses the same formula and values; correct.",
+      "zh-CN p5: H=(1.4/2.1)×21=(2/3)×21=14 m; en p5 uses the same formula and values; correct. p4 gives h=1.4, l=2.1, L=21 without revealing H, and p5 has matching answer_to q-tree-height-1.",
+      "p2: H/L=h/l is dimensionally consistent and follows from similar right triangles when the ground is level, the objects are vertical, and sunlight rays are parallel; l>0 and L>0 prevent division by zero; H and h are positive by context.",
+      "p1–p2 conditions in both languages include level ground, vertical objects, same time and parallel sunlight; p4's check block omits parallel sunlight in both languages.",
+      "p6 Chinese specifies four error checks ('影长读数、杆是否竖直、地面是否水平、光线是否一致'); English reduces them to 'Shadow, verticality, ground, light', losing specificity, and the Chinese list omits the object-verticality assumption required on p1–p2.",
+      "No figure, figure_spec or figure_scene is present, so there is no diagram geometry to recalculate. No false exam provenance is claimed; stage middle-school with grade null is consistent with an editorial supplement."
+    ]
+  }
+}
