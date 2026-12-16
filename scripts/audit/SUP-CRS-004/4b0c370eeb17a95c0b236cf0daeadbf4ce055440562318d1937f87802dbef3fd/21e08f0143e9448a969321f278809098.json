@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-CRS-004",
+  "fingerprint": "4b0c370eeb17a95c0b236cf0daeadbf4ce055440562318d1937f87802dbef3fd",
+  "call_id": "21e08f0143e9448a969321f278809098",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e18dd8a57430a3572b9562b0e389582753089d349b4845c471c00978ada36884",
+  "image_sha256": [],
+  "usage": {
+    "input": 50948,
+    "output": 23702,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23235,
+    "totalTokens": 74650
+  },
+  "outcome": "completed",
+  "output_sha256": "6f3d697d2d9f6f94c7a88aaf1b84b5c5cb4f24d18928cc1052b3c816899fd58b",
+  "completed_at": "2026-12-16T23:12:08.996733+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck does not address two explicit source requirements: identifying the sample source and distinguishing real data from schematic diagrams. It lists 'sample' and 'scale' but never asks where the sample came from, and no card explains that a schematic cannot support numerical conclusions. Add an explicit check for sample source and real-vs-schematic status without implying official curriculum coverage."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The truncated-axis example is ambiguous about the direction of the ratio. With baseline 19, bars for 20 and 25 have lengths 1 and 6; the apparent larger-to-smaller ratio is 6:1, while the true ratio is 25:20=1.25:1. The text says '20 与 25 的长度比被夸大' / 'exaggerate the length ratio of 20 and 25', which can be read as 20:25 (1:6 vs 4:5), i.e. understated rather than exaggerated. Specify the apparent ratio or say the difference is exaggerated: 25 looks six times 20 instead of 1.25 times."
+      }
+    ],
+    "evidence": [
+      "Page 4: 18/40 = 0.45 = 45%, so the worked example is correct in both languages.",
+      "Page 6: 240/800 = 0.30 = 30%, so the practice answer is correct in both languages.",
+      "Page 3: baseline 19 gives bar lengths 20-19=1 and 25-19=6; the apparent larger-to-smaller ratio is 6:1, whereas 25:20=1.25:1. This confirms the wording needs to specify direction.",
+      "Page 2: the part-whole condition N>0 and 0<=a<=N is stated and the percentage formula is correctly used.",
+      "Both decks contain the same six-page sequence and practice/answer pair q1/answer_to=q1; the mathematical values match across languages."
+    ]
+  }
+}
