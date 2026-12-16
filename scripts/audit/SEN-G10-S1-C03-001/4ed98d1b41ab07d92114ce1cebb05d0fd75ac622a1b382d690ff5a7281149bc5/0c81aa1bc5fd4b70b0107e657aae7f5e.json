@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G10-S1-C03-001",
+  "fingerprint": "4ed98d1b41ab07d92114ce1cebb05d0fd75ac622a1b382d690ff5a7281149bc5",
+  "call_id": "0c81aa1bc5fd4b70b0107e657aae7f5e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "c070a5db9b33421440a5a9cef3b74814ec0ff820b8598a503709811a5a9eb1c5",
+  "image_sha256": [],
+  "usage": {
+    "input": 51357,
+    "output": 8881,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 8322,
+    "totalTokens": 60238
+  },
+  "outcome": "completed",
+  "output_sha256": "6891deb400746fdbfd7c0449bb58f431e149b21f504b273ed7a907f5dbe699eb",
+  "completed_at": "2026-12-16T21:54:03.782999+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both editions introduce nonempty sets A and B but never state that f assigns every x∈A exactly one y∈B, nor that the range is a subset of B. The takeaway only says “unique y”. Add the codomain/unique-assignment clause."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Both editions: the block “同一个x得到同一个y” / “Same x gives same y” describes well-definedness, not equality of two functions’ rules. State explicitly: for every x in the common domain, f(x)=g(x)."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English edition only: “Fix the range of x first” mistranslates “先确定x的取值范围” and conflicts with the technical term “Range” on the same page. Replace with “First determine the allowable values of x” or “Determine the domain of x”."
+      }
+    ],
+    "evidence": [
+      "Page 1: cover slogan is acceptable as a hook; no calculation or answer leakage.",
+      "Page 2: range definition {y | y=f(x), x∈A} is correct and the note that different x may share y is correct; the gap is the missing y∈B/codomain statement.",
+      "Page 3: lead condition “same domain and same rule” matches the source row, but the rule explanation and English domain wording are imprecise as noted.",
+      "Page 4: for f(x)=sqrt(x+2)/(x−1), x+2≥0 gives x≥−2 and x−1≠0 gives x≠1; the card’s domain x≥−2, x≠1 (equivalently [−2,1)∪(1,∞)) is correct.",
+      "Pages 5-6: for g(x)=sqrt(4−x)/(x+1), 4−x≥0 gives x≤4 and x+1≠0 gives x≠−1; the intersection (−∞,−1)∪(−1,4] is correct and the answer page immediately follows the practice.",
+      "Page 7: denominator ≠0, even-root radicand ≥0, and logarithm argument >0 are correct under a fixed valid logarithm base; no figures are used, so no diagram geometry or label checks apply.",
+      "Source scope: senior G10, term 1, chapter 3; deck claims high-school math only and does not assert exam-board provenance."
+    ]
+  }
+}
