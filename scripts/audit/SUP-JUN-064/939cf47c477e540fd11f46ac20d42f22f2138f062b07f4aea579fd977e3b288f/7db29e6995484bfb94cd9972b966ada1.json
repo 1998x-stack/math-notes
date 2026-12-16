@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-064",
+  "fingerprint": "939cf47c477e540fd11f46ac20d42f22f2138f062b07f4aea579fd977e3b288f",
+  "call_id": "7db29e6995484bfb94cd9972b966ada1",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "35b6aff4ef366c250044c8f66e0f492c8c4f6978e6d22ec2d3e358e1ffa0a923",
+  "image_sha256": [],
+  "usage": {
+    "input": 51599,
+    "output": 23944,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23117,
+    "totalTokens": 75543
+  },
+  "outcome": "completed",
+  "output_sha256": "9007a2508138395eb8851f381cb2ca462ca2bd9b6fe63b98b811bb79f2f3e8d5",
+  "completed_at": "2026-12-16T23:26:12.677210+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "Both languages state '对应线段平行'/'images of segments are parallel' without the collinear exception. A segment on a line through the centre maps to a collinear segment; the page-4 example OA is such a case. Correct to '平行或在同一直线上'/'parallel or collinear'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The direction rule k>0 same side / k<0 opposite sides is stated without excluding P=O. If P=O, OP=0 and P′=O; 'same/opposite side' is undefined. Add P≠O or state the rule only for non-centre points in both languages."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The definition and practice use OP′=k·OP as 'directed segments' without marking the directed/vector nature; for k<0 the equality is ambiguous if read as lengths, and directed-segment multiplication is not defined in the deck. Define it explicitly or use a two-part length-and-side statement (or vector notation) consistently in both languages."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The worked example uses A, but the block writes 'OP′=k·OP gives A′=(6,3)'. It should be OA′=k·OA (or explicitly say take P=A). Apply in both zh-CN and en."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead says 'compare lengths and areas' while the Chinese says '求长度比与面积比' and the deck goal is ratios. Change to 'find the length ratio and area ratio' to preserve mathematical/pedagogical equivalence."
+      }
+    ],
+    "evidence": [
+      "Page 4 zh/en: O=(0,0), A=(2,1), k=3 -> A′=3(2,1)=(6,3); A′ is on the same ray as A, and |OA′|/|OA|=(3√5)/(√5)=3. Correct.",
+      "Pages 5–6 zh/en: P=(1,−2), k=−3 -> P′=−3(1,−2)=(−3,6); P′=−3P, so P and P′ are on opposite rays from O; |OP′|/|OP|=(3√5)/(√5)=3. Correct.",
+      "Page 3: The unqualified parallel claim fails for a segment whose supporting line passes through O. In the page-4 example, OA lies on a line through O and maps to OA′ on the same line, so 'parallel' must be 'parallel or collinear'.",
+      "Page 2: If P=O then OP=0 and the homothety fixes O, so P′=O; the statements 'same side'/'opposite sides' have no meaning. The deck needs P≠O for those side statements.",
+      "Page 1: zh cover asks for 长度比与面积比; en cover says 'compare lengths and areas', which drops the ratio wording. The English goal still says ratios, so this is a translation inconsistency, not a math error.",
+      "Page 4: The block's generic formula uses OP′ and OP while the point is A; the correct substitution is OA′=k·OA."
+    ]
+  }
+}
