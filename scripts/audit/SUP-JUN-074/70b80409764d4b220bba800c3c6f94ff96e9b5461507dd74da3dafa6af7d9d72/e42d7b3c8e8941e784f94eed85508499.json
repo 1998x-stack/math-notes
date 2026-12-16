@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-074",
+  "fingerprint": "70b80409764d4b220bba800c3c6f94ff96e9b5461507dd74da3dafa6af7d9d72",
+  "call_id": "e42d7b3c8e8941e784f94eed85508499",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b3c14c6ca5611b2973a7d39b028d90e08946b0b2db9e2f99203caaef2d83e33b",
+  "image_sha256": [],
+  "usage": {
+    "input": 51278,
+    "output": 28622,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 27987,
+    "totalTokens": 79900
+  },
+  "outcome": "completed",
+  "output_sha256": "19b7b6b51eeec958b66e4d6ae8ead8f03695e6f455d9fab81dd773b6d017ff28",
+  "completed_at": "2026-12-16T23:34:48.878269+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "English card 4 changes the measured response and misstates the estimand: the lead says '56 would bring their own bottle' while Chinese says '56 人说会自带水杯' (56 said they would bring), and the block says 'It estimates the population' instead of 'the population proportion'. Correct to '56 said they would bring their own bottle' and 'It estimates the population proportion of all May 2026 enrolled students who said they would bring their own bottle; it is not an exact value'; also replace 'its target' with 'what p̂ estimates'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English questionnaire condition says options 'cover all replies'; Chinese requires 'cover all possible answers' (覆盖全部可能回答). 'All replies' weakens the exhaustiveness condition. Change to 'cover all possible answers/responses'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead omits 'questionnaire' and 'equal-chance' from the Chinese list '问题、问卷、等概率抽样和比例'; it says 'question, random sample and proportion'. Add the questionnaire and equal-chance sampling wording so the promised flow matches the Chinese deck."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Chinese takeaway '样本比例估计总体，不是精确值。' omits the estimated parameter; English says 'population proportion'. Change to '样本比例估计总体比例，不是精确值。' for mathematical precision and bilingual equivalence."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Chinese takeaway '随机样本可估计总体，但非精确值' omits the estimated parameter; English says 'population proportion'. Change to '随机样本可估计总体比例，但非精确值；不可仅凭调查断言因果。'"
+      }
+    ],
+    "evidence": [
+      "Page 4: 56/80 = 0.70 = 70%, n=80>0. Arithmetic is correct, but the English lead/block misstate the response and the estimand.",
+      "Page 6: 32/50 = 0.64 = 64%, m=32, n=50>0. Practice page 5 uses question_id survey-practice-1 and answer page 6 uses matching answer_to; no answer leak.",
+      "Pages 2-3: target population is all May 2026 enrolled students; equal-chance sampling from a complete list is contrasted with convenience sampling; no unsupported source or exam claim.",
+      "Pages 7-9: error sources, reporting/improvement and causal-limit statements are consistent with the topic description; no fabricated survey provenance.",
+      "Bilingual comparison: formulas and numerical answers match across languages; listed page 1, 2, 4 and 6 wording differences remain."
+    ]
+  }
+}
