@@ -1,0 +1,113 @@
+{
+  "title": "条件概率与概率树",
+  "series": "A-Level S1 · 概率",
+  "theme": "textbook",
+  "platform": "douyin",
+  "stage": "a-level",
+  "language": "zh-CN",
+  "mode": "student-feed",
+  "content_type": "notes",
+  "goal": "能由分阶段概率求出 P(B) 与 P(A|B)，并说明分母为什么是 P(B)。",
+  "cards": [
+    {
+      "layout": "cover",
+      "purpose": "hook",
+      "eyebrow": "A-Level S1",
+      "title": "条件概率与概率树",
+      "lead": "用概率树求条件概率，不默认独立。",
+      "blocks": [
+        {
+          "title": "目标",
+          "text": "求 P(B) 与 P(A|B)。"
+        }
+      ],
+      "cue": "已知事件",
+      "takeaway": "先问：哪个事件已知发生？"
+    },
+    {
+      "layout": "concept",
+      "purpose": "explain",
+      "eyebrow": "定义",
+      "title": "条件概率定义",
+      "lead": "设 P(A)>0；定义用已知事件作分母。",
+      "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>B</mi><mo>|</mo><mi>A</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo>(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><mi>A</mi><mo>)</mo></mrow></mfrac></math>",
+      "blocks": [
+        {
+          "title": "读法",
+          "text": "P(B|A) 是已知 A 发生时 B 的条件概率；反向时需 P(B)>0。"
+        }
+      ],
+      "cue": "分母",
+      "takeaway": "分母是已知且概率非零的事件。"
+    },
+    {
+      "layout": "visual",
+      "purpose": "example",
+      "eyebrow": "例题",
+      "title": "例：两层概率树",
+      "lead": "P(A)=0.4；P(B|A)=0.7；P(A′)=0.6；P(B|A′)=0.2。",
+      "figure_spec": {
+        "kind": "probability-tree",
+        "p": 0.4,
+        "q_given_a": 0.7,
+        "q_given_not_a": 0.2
+      },
+      "caption": "两层树：A/A′ 后接 B/B′。",
+      "cue": "先读树",
+      "takeaway": "每层条件概率写在对应树枝上。"
+    },
+    {
+      "layout": "derivation",
+      "purpose": "example",
+      "eyebrow": "例题",
+      "title": "例：先加后除",
+      "lead": "P(B) 是两条互斥分支概率之和。",
+      "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>B</mi><mo>)</mo><mo>=</mo><mn>0.28</mn><mo>+</mo><mn>0.12</mn><mo>=</mo><mn>0.40</mn></math>",
+      "blocks": [
+        {
+          "title": "再求反向条件",
+          "text": "0.28=0.4×0.7；0.12=0.6×0.2；P(A|B)=0.28/0.40=0.70。"
+        }
+      ],
+      "cue": "先求 P(B)",
+      "takeaway": "P(B) 是两条互斥分支概率之和。"
+    },
+    {
+      "layout": "concept",
+      "purpose": "practice",
+      "eyebrow": "独立试做",
+      "title": "练习：条件反向",
+      "lead": "A 与 A′ 互斥且构成全集；B 为第二阶段事件。",
+      "blocks": [
+        {
+          "title": "已知",
+          "text": "P(A)=0.5；P(B|A)=0.6；P(B|A′)=0.3。"
+        },
+        {
+          "title": "要求",
+          "text": "求 P(B) 与 P(A|B)。"
+        }
+      ],
+      "cue": "先求 P(B)",
+      "takeaway": "先求总概率，再作除法。",
+      "question_id": "ale-s1-c03-04-p1"
+    },
+    {
+      "layout": "derivation",
+      "purpose": "answer",
+      "eyebrow": "反馈",
+      "title": "答案：先求 P(B)",
+      "lead": "先求总概率，再作除法。",
+      "formula": "<math display=\"block\"><mi>P</mi><mo>(</mo><mi>A</mi><mo>|</mo><mi>B</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>0.30</mn></mrow><mrow><mn>0.45</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>≈</mo><mn>0.667</mn></math>",
+      "blocks": [
+        {
+          "title": "计算",
+          "text": "P(B)=0.5×0.6+0.5×0.3=0.30+0.15=0.45；P(A∩B)=0.30。"
+        }
+      ],
+      "cue": "检查分母",
+      "takeaway": "分母是 P(B)，不是 P(A)。",
+      "answer_to": "ale-s1-c03-04-p1"
+    }
+  ]
+}
