@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-CRS-012",
+  "fingerprint": "603510a7fbf31f73094d5e748d62e13c38068d919f612ec67ce43cbe9309ad54",
+  "call_id": "a0288bb2e5e941f1be26839c5940c6f8",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "0385603439ddcd64239d7a8c458ef5b576d487e70735e813cbcc153c5ad7201b",
+  "image_sha256": [],
+  "usage": {
+    "input": 50550,
+    "output": 5017,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 4519,
+    "totalTokens": 55567
+  },
+  "outcome": "completed",
+  "output_sha256": "a9a35f7e55a3651b3c7fba11b06b2625184a20c7dd28b890616df9af672bf683",
+  "completed_at": "2026-12-16T23:55:07.739832+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "English page 3 mislabels the three alternative explanations: 'Reverse causation' is paired with the common-cause text 'Heat lifts both'; 'Selection bias' is paired with reverse-causation text 'Y may change first and then affect X'; and an extra 'Selection' block repeats the selection-bias content. This is not mathematically or pedagogically equivalent to zh-CN and teaches incorrect category labels. Replace the three English titles/texts with 'Common cause: Heat lifts both', 'Reverse causation: Y may change first and then affect X', and 'Selection bias: A special sample can create a link'."
+      }
+    ],
+    "evidence": [
+      "Page 2, both languages: −1≤r≤1 is correct for a finite Pearson correlation when both variables have nonzero variance; the text correctly limits r to linear association and notes that r near 0 does not prove no relationship.",
+      "Page 4, both languages: with ice-cream sales and drowning as X and Y, high temperature is a common cause of both; observing r>0 does not establish X→Y. The takeaway correctly treats association, temporal order, and ruling out confounders as strengthening, not proving, a causal claim.",
+      "Pages 5–6, both languages: practice question_id q1 is matched by answer card answer_to q1. The answer uses prior attainment/learning foundation as a confounder, giving prior attainment→more practice and prior attainment→higher scores, then correctly concludes that positive correlation alone does not prove practice raises scores.",
+      "Page 3, zh-CN: the three categories are correctly represented as common cause (high temperature raises both), reverse causation (Y may change first and affect X), and selection bias (a special sample can create an association).",
+      "Page 3, en: the titles and texts do not match those three categories; the common-cause explanation is placed under 'Reverse causation', reverse causation is placed under 'Selection bias', and the final 'Selection' block duplicates selection bias."
+    ]
+  }
+}
