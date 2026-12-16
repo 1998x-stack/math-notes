@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-036",
+  "fingerprint": "fe67db718d04dcc516fce354848d9c6824862bb4947f3c192f34908cdd2c6a43",
+  "call_id": "42478e88158546258d3af7c37335a036",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "0de639a4fc03c898ac40f68476b69d25b4de1db27285f58da176f631046605d2",
+  "image_sha256": [],
+  "usage": {
+    "input": 51353,
+    "output": 12161,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11648,
+    "totalTokens": 63514
+  },
+  "outcome": "completed",
+  "output_sha256": "45f9f80867d17e4e98319147d76d3fc4dd16ceca47a3a7596b198cff26703f9a",
+  "completed_at": "2026-12-16T23:16:43.198806+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "Both language versions of the worked example omit the closed interval: zh-CN says '端点 0、3' and en says 'endpoints 0 and 3' but never states that the domain is [0,3]. The claimed maximum 5 at x=0 is false for the unrestricted quadratic. Add '在 [0,3] 上' / 'On [0,3]' to the lead or candidate block."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The English takeaway drops the Chinese summary clause that the minimum is still found by comparing endpoints. Add 'the minimum is still found by comparing endpoints' so the summary is pedagogically equivalent; the answer block itself is correct."
+      }
+    ],
+    "evidence": [
+      "Page 2: vertex form f(x)=a(x−h)²+k, a≠0; for a closed interval the candidate set endpoints plus any vertex with h in the interval is correct.",
+      "Page 3: for y=(x−2)²+1 on [3,5], f(3)=2 and f(5)=10; vertex x=2 is outside, so min 2 at x=3 and max 10 at x=5 are correct.",
+      "Page 4: f(x)=(x−2)²+1 gives f(0)=5, f(2)=1, f(3)=2; the stated min 1 at x=2 and max 5 at x=0 are correct only if the interval is [0,3], which is not explicitly stated.",
+      "Pages 5–6: f(x)=−x²+2x+3=−(x−1)²+4 on [0,2] gives f(0)=3, f(1)=4, f(2)=3; max 4 at x=1 and min 3 at x=0 and x=2 are correct.",
+      "Page 5 does not leak the answer; page 6 immediately follows and gives the answer with reasoning and no answer-revealing diagram.",
+      "Both languages use the same page order, formulas, candidate sets and final answers; the only translation-level omission found is the page 6 minimum-at-endpoints clause."
+    ]
+  }
+}
