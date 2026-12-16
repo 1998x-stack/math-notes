@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S2-C13-003",
+  "fingerprint": "4f0e92656f93633de79b4cff7be5be2bfb26ff52ad719c9602c0fdd83f045f05",
+  "call_id": "da5a32224a404d6dae32e157496e8b50",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "315668c35a69e6a79454dc43c6d8e835d17f96c83dee403806d875dc9479c08d",
+  "image_sha256": [],
+  "usage": {
+    "input": 52189,
+    "output": 19882,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19143,
+    "totalTokens": 72071
+  },
+  "outcome": "completed",
+  "output_sha256": "b89c8589ac7509c35bcd0f4f307e72e95f21d503809f93cbc2c698559342ed1a",
+  "completed_at": "2026-12-16T21:15:15.045396+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The diagram has no visible labels for t, the two intersected lines, or the angle numbers 1–8: all point objects have label:false, and the supplied figure_scene angle objects provide arcs but no numeric labels. Pages 4–6 then refer to ∠4/∠3, so the learner cannot reliably map the referenced angle to the diagram. Add visible labels/numbering in the correct sectors (or a labeled key) and ensure the labeled diagram is available on the example/practice pages."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both decks impose parallelism on the two intersected lines ('两平行线' / 'two parallel lines'; the figure asserts parallel), but the three angle classifications are defined for any two lines cut by a transversal. This can create the misconception that the model requires parallel lines. Either state explicitly that the names do not require parallelism and the parallel figure is only an illustration, or use a non-parallel pair for the general definition."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The page-2 numbering instruction is incomplete/inconsistent across languages. zh-CN says '上交点从左上顺时针记1–4，下交点记5–8' (only the upper intersection explicitly gets 'from top-left'), while English says 'label 1–4 above and 5–8 below, clockwise', which is ambiguous about upper/lower intersection and omits 'from top-left'. The later practice page uses 'clockwise from top-left' for both. Use one explicit instruction in both languages: 'Upper intersection: 1–4 clockwise from top-left; lower intersection: 5–8 clockwise from top-left.'"
+      }
+    ],
+    "evidence": [
+      "Page 2 geometry check: l1 is y=2, l2 is y=-2, t is y=x-1; intersections are P=(3,2) and Q=(-1,-2). Clockwise from top-left gives upper angles 1=upper-left, 2=upper-right, 3=lower-right, 4=lower-left; lower angles 5=upper-left, 6=upper-right, 7=lower-right, 8=lower-left.",
+      "Page 4 independent solve: ∠4 is the lower-left interior angle at the upper intersection. Corresponding position at the lower intersection is lower-left ∠8; alternate interior is opposite side of t, upper-right ∠6; same-side interior is same side of t, upper-left ∠5. The deck's pairs are correct.",
+      "Page 6 independent solve: ∠3 is the lower-right interior angle at the upper intersection. Corresponding is lower-right ∠7; alternate interior is upper-left ∠5; same-side interior is upper-right ∠6. The answer page matches.",
+      "Page 3 definitions checked: corresponding = same side of t and same relative side; alternate interior = opposite sides of t, both interior; same-side interior = same side of t, both interior. The example and practice use these consistently.",
+      "Source-scope check: the topic description defines the model for two lines cut by a third, not specifically parallel lines; the deck's figure adds a parallel constraint.",
+      "Translation check: both decks have the same six-page order, same figure_scene, and same answers; the substantive translation gap is the page-2 numbering instruction."
+    ]
+  }
+}
