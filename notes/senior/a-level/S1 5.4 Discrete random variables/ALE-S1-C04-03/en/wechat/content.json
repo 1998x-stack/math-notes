@@ -1,0 +1,165 @@
+{
+  "title": "Binomial distribution",
+  "series": "A-Level S1 · Discrete random variables",
+  "theme": "textbook",
+  "mode": "student-feed",
+  "goal": "Identify binomial conditions, and calculate probabilities, mean and variance.",
+  "platform": "wechat",
+  "stage": "a-level",
+  "language": "en",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "title": "Binomial: check first",
+      "purpose": "hook",
+      "eyebrow": "A-Level S1 · Probability",
+      "lead": "From the four conditions to probability, mean and variance.",
+      "cue": "Check conditions",
+      "takeaway": "Fixed n trials, two outcomes, independent, same success probability p: write X~B(n,p)."
+    },
+    {
+      "layout": "concept",
+      "title": "Four conditions",
+      "purpose": "explain",
+      "lead": "Confirm the model before calculating.",
+      "formula": "<math><mi>X</mi><mo>∼</mo><mi>B</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>p</mi><mo>)</mo></math>",
+      "blocks": [
+        {
+          "title": "Fixed n trials, exactly two outcomes",
+          "text": "The number of trials n is fixed in advance; each trial is recorded as success or failure."
+        },
+        {
+          "title": "Independent, with the same probability p",
+          "text": "Trials do not affect one another, and each has success probability p; X counts successes."
+        }
+      ],
+      "cue": "Model check",
+      "takeaway": "Use the binomial formula directly only when all four conditions hold."
+    },
+    {
+      "layout": "visual",
+      "title": "Example: exactly 2 correct",
+      "purpose": "example",
+      "lead": "X~B(4,0.5); find the probability of exactly 2 successes.",
+      "figure_spec": {
+        "kind": "binomial-distribution",
+        "n": 4,
+        "p": 0.5
+      },
+      "caption": "X~B(4,0.5); P(X=2)=0.375.",
+      "cue": "Read chart",
+      "takeaway": "Confirm X~B(4,0.5), then read P(X=2)."
+    },
+    {
+      "layout": "derivation",
+      "title": "Binomial formula",
+      "purpose": "explain",
+      "lead": "Write the general formula first, then substitute.",
+      "blocks": [
+        {
+          "title": "General formula",
+          "math": "<math><mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mi>r</mi><mo>)</mo><mo>=</mo><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>r</mi><mo>)</mo><msup><mi>p</mi><mi>r</mi></msup><msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo></mrow><mrow><mi>n</mi><mo>−</mo><mi>r</mi></mrow></msup></math>"
+        }
+      ],
+      "cue": "Write formula first",
+      "takeaway": "P(X=r)=C(n,r)p^r(1−p)^(n−r), r=0,1,…,n."
+    },
+    {
+      "layout": "derivation",
+      "title": "Substitute and calculate",
+      "purpose": "example",
+      "lead": "X~B(4,0.5); find P(X=2).",
+      "blocks": [
+        {
+          "title": "Substitute",
+          "text": "n=4, r=2, p=0.5; C(4,2)=6; the two power factors give 0.5^4=0.0625."
+        },
+        {
+          "title": "Result",
+          "text": "P(X=2) = 6 × 0.0625 = 0.375."
+        }
+      ],
+      "cue": "Compare steps",
+      "takeaway": "P(X=2)=0.375."
+    },
+    {
+      "layout": "concept",
+      "title": "Mean and variance",
+      "purpose": "explain",
+      "lead": "The mean and variance depend only on n and p.",
+      "formula": "<math><mtext>Var</mtext><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mi>n</mi><mi>p</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo></math>",
+      "blocks": [
+        {
+          "title": "Mean",
+          "math": "<math><mtext>E</mtext><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mi>n</mi><mi>p</mi></math>"
+        },
+        {
+          "title": "Use",
+          "text": "Use E(X) for the average number of successes, then Var(X) for spread."
+        }
+      ],
+      "cue": "Remember structure",
+      "takeaway": "E(X)=np, Var(X)=np(1−p)."
+    },
+    {
+      "layout": "concept",
+      "title": "Practice: 4 hits",
+      "purpose": "practice",
+      "lead": "5 independent shots; each hits with probability 0.8.",
+      "blocks": [
+        {
+          "title": "Find",
+          "text": "Let X be the number of hits. Find P(X=4), E(X) and Var(X)."
+        }
+      ],
+      "cue": "Try independently",
+      "takeaway": "First check fixed trials, independence and the same probability.",
+      "question_id": "prac-hit-4"
+    },
+    {
+      "layout": "derivation",
+      "title": "Answer and reason",
+      "purpose": "answer",
+      "blocks": [
+        {
+          "title": "Model",
+          "text": "X~B(5,0.8); C(5,4)=5."
+        },
+        {
+          "title": "Probability",
+          "text": "5×0.8^4×0.2=0.4096."
+        },
+        {
+          "title": "Mean and variance",
+          "text": "E(X)=5×0.8=4; Var(X)=5×0.8×0.2=0.8."
+        }
+      ],
+      "cue": "Compare steps",
+      "takeaway": "P(X=4)=0.4096, E(X)=4, Var(X)=0.8.",
+      "answer_to": "prac-hit-4"
+    },
+    {
+      "layout": "summary",
+      "title": "One-page check",
+      "purpose": "recap",
+      "lead": "Check four conditions first.",
+      "blocks": [
+        {
+          "title": "Four conditions",
+          "text": "Fixed n, two outcomes, independent, same p."
+        },
+        {
+          "title": "Formula",
+          "text": "P(X=r)=C(n,r)p^r(1−p)^(n−r), r=0,1,…,n."
+        },
+        {
+          "title": "Mean, variance",
+          "text": "E(X)=np; Var(X)=np(1−p)."
+        }
+      ],
+      "cue": "Take this away",
+      "takeaway": "Check all four conditions before using the formula; mean and variance are both determined by n and p."
+    }
+  ]
+}
