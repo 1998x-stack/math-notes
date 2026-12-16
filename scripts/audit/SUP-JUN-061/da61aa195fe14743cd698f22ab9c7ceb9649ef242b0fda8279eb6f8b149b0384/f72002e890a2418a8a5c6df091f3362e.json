@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-061",
+  "fingerprint": "da61aa195fe14743cd698f22ab9c7ceb9649ef242b0fda8279eb6f8b149b0384",
+  "call_id": "f72002e890a2418a8a5c6df091f3362e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e6b3dea64493d4a05009ae43b54906bd015334392d85dd1468f22bbcda9863f0",
+  "image_sha256": [],
+  "usage": {
+    "input": 52228,
+    "output": 23835,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23166,
+    "totalTokens": 76063
+  },
+  "outcome": "completed",
+  "output_sha256": "459d0c531363100863419217e6f079ed5b0b478c61cf5e6d9259564d40cef539",
+  "completed_at": "2026-12-16T23:22:24.695863+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'SSA fails congruence' drops the Chinese qualifier '一般' and can be read as saying SSA never determines congruence; change to 'SSA is not a general congruence test' or 'SSA generally fails to prove congruence'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English takeaway 'Two possible positions for C' is not equivalent to the Chinese takeaway. The Chinese explains that ∠B is between BA and BC and AC is the opposite side, which is why the circle gives two C's. Translate the full explanation."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English HL block says 'equal hypotenuses and equal leg pairs', which is ambiguous and can be read as requiring both legs. The Chinese correctly requires the hypotenuse and one corresponding leg. Rewrite as 'HL: in right triangles, equal hypotenuses and one pair of corresponding legs are sufficient'."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English SSA block 'two sides and a non-included angle can fit two triangles' shifts the Chinese general non-criterion '一般不能判定全等' to a specific possibility and can imply SSA always gives two triangles. Use 'SSA generally does not determine a unique triangle, so it does not prove congruence'."
+      }
+    ],
+    "evidence": [
+      "Page 2: B=(0,0), A=(16,12) gives AB=sqrt(16^2+12^2)=20. Circle (x−16)^2+(y−12)^2=169 meets ray BC (y=0, x>0) at (x−16)^2=25, so C1=(11,0), C2=(21,0). Both satisfy AC=13 and share the same ∠B because BC1 and BC2 are the same ray.",
+      "Page 3: (x−16)^2+12^2=13^2 gives (x−16)^2=25, so x=11 or 21. The triangles ABC1 and ABC2 have AB=20, AC=13, same ∠B, but BC=11 vs 21, hence are non-congruent.",
+      "Pages 5–6: (x−16)^2+12^2=15^2 gives (x−16)^2=81, so x=7 or 25. Both are positive and valid; AB=20, AC=15, same ∠B, and BC=7 or 25. The answer is correct.",
+      "Page 7 Chinese HL statement correctly says '斜边和一条直角边对应相等' (hypotenuse and one corresponding leg); the English 'equal leg pairs' does not match this precisely.",
+      "Page 2 Chinese takeaway contains the angle/side explanation; the English takeaway omits it and only states the result.",
+      "Page 7 Chinese SSA block states the general limitation; the English block states only that two triangles can fit."
+    ]
+  }
+}
