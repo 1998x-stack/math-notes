@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S1-C14-002",
+  "fingerprint": "dbe8a0554635f50f77ad4458fc3f3a7ab1fe62a9c324112416d4f3c115e05535",
+  "call_id": "a3e336a3f580496998bd5de9709a5179",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "66d6ceed656ec0e4721d9cf47ca54666060d689db7a5e1c378cbceccc1119762",
+  "image_sha256": [],
+  "usage": {
+    "input": 50739,
+    "output": 30426,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 29895,
+    "totalTokens": 81165
+  },
+  "outcome": "completed",
+  "output_sha256": "523c0e0aeeb9caf7fd2d76874554f6d2f71903194e2e57353bb0fe456f47b334",
+  "completed_at": "2026-12-16T22:09:23.728068+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English card 3 says 'AB in base, CC₁ vertical, disjoint: skew.' It omits the explicit non-parallel condition present in the Chinese '不平行且无公共点'. Disjoint lines in space may be parallel, so the written criterion is incomplete; add 'not parallel and' (e.g. 'not parallel and disjoint, so skew') to match the Chinese and the correct test."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The formula θ∈(0,π/2] is presented without naming θ as the angle between skew lines. Because the same card also discusses parallel lines, whose line-angle is 0, the interval can be misapplied. Label it '异面直线所成角' / 'Angle between skew lines' and keep the interval (0,π/2]."
+      }
+    ],
+    "evidence": [
+      "Page 3: take A(0,0,0), B(1,0,0), C(1,1,0), C1(1,1,1). AB has direction (1,0,0), CC1 has direction (0,0,1); the lines are disjoint and not parallel, hence skew. The angle is 90°. The Chinese reasoning is correct; the English omits the explicit 'not parallel' condition.",
+      "Pages 4–5: take A1(0,0,1), C1(1,1,1). A1C1 has direction (1,1,0), AB has direction (1,0,0); the lines are not coplanar, hence skew. cos θ = 1/√2, so θ = 45°. The answer 45° is correct in both languages.",
+      "Pages 2 and 6: the classification of distinct lines as intersecting, parallel, or skew using coplanarity and common points is mathematically correct; no coincident-line claim is made.",
+      "Page 6: the interval (0,π/2] is correct for the angle between skew lines, but the formula lacks the defining label; parallel lines would have angle 0, so the label is necessary.",
+      "Compared all six cards in zh-CN and en: cube labels, parallel/perpendicular claims, worked example, practice, and feedback are otherwise mathematically and pedagogically equivalent."
+    ]
+  }
+}
