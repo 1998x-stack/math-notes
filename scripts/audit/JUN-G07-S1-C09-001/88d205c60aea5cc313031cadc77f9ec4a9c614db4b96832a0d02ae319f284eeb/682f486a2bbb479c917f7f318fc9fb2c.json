@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S1-C09-001",
+  "fingerprint": "88d205c60aea5cc313031cadc77f9ec4a9c614db4b96832a0d02ae319f284eeb",
+  "call_id": "682f486a2bbb479c917f7f318fc9fb2c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "afc0f7591275482dfdf5d637cc150b8287acbe235f03019b2f4ea8af629aa872",
+  "image_sha256": [],
+  "usage": {
+    "input": 51506,
+    "output": 18057,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 17657,
+    "totalTokens": 69563
+  },
+  "outcome": "completed",
+  "output_sha256": "7453230916007745a5159e39e3a8c8b10e520d523b4e1069e46be886c65e3d55",
+  "completed_at": "2026-12-16T20:59:57.964430+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P0",
+        "message": "The classification rule is incomplete and becomes false when applied generally: “先看项数，再分类” / “Check term count first, then classify” and “一项归单项式” / “a one-term expression is classified as a monomial” omit the requirement that every term must itself be a monomial. For example, 1/x has one term but is not a monomial/整式, and 2x+1/x has two terms but is not a polynomial. Add the condition that each term must be a product of numbers and letters with no variable in a denominator before counting terms; revise the takeaway in both languages accordingly."
+      }
+    ],
+    "evidence": [
+      "Re-solved all examples: 3x²y has coefficient 3 and degree 2+1=3; 2x²+3x−1 has terms 2x², 3x, −1 and degree max(2,1,0)=2; 4a²b has coefficient 4 and degree 2+1=3.",
+      "Both language versions give the same practice answers: 5m²n is a monomial with coefficient 5 and degree 3; 2x²+3x−1 has degree 2.",
+      "Counterexample to page 5: 1/x has one term but is not a monomial because the variable is in the denominator; therefore term count alone cannot determine whether an expression is a monomial or 整式/polynomial expression.",
+      "Page order and numerical answers match across zh-CN and en; the substantive defect is the missing monomial condition in the page-5 classification rule, present in both languages."
+    ]
+  }
+}
