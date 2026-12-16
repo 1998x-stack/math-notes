@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-032",
+  "fingerprint": "9d80b6867cdc9c91e356be3ea0c2ddad9122acc029bf2c1b710b21379e6b42f4",
+  "call_id": "f4f9ccd7371049f2acf7c9d605d40c65",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e39273ab9442672326d19732ab4904978451e2beb4f79f18356eb7132ca0a9c0",
+  "image_sha256": [],
+  "usage": {
+    "input": 50215,
+    "output": 12822,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12112,
+    "totalTokens": 63037
+  },
+  "outcome": "completed",
+  "output_sha256": "4c3dac5b4dbe8ded2cd43faa1b1bc7f4753ba0d2085d4b45b094cb4dda25e09e",
+  "completed_at": "2026-12-16T20:45:27.837496+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck title/goal promise table↔bar-chart conversion and the source requires reading a bar chart by scale, but no card contains a bar-chart figure; cards 4–5 only compute grid-square heights under a supplied scale, and card 5’s 'independent draw' is answered by numbers rather than a drawn chart. Add a validated bar-chart figure with axis 0,2,4,6 and a read-chart/fill-table task, plus a blank-grid task asking pupils to choose/use a scale and draw the bars."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The takeaway '条形高=人数÷每格人数' / 'Height = count ÷ people per square' is imprecise: at 2 people per square, a 6-person bar reaches 6 on the data axis and spans 3 grid intervals; 6÷2=3 is the number of squares, not the data height. Change it to '格数 = 人数 ÷ 每格人数' / 'Number of squares = count ÷ people per square', and state the bar reaches 6 people on the axis."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The lead says to check scale, groups and units, but the blocks only vary the vertical scale for the same data. The source description explicitly warns that charts with different groups or units should not be compared directly; that caution is not taught. Add a short example with different categories or units and state not to compare bar heights directly, or remove the unsupported 'groups and units' claim and cover the missing caution elsewhere."
+      }
+    ],
+    "evidence": [
+      "Re-solved all numeric content independently: card 2 6,4,2 at 2 people/square -> 3,2,1 squares with axis 0,2,4,6; card 4 8,6,4 -> 4,3,2 with axis 0,2,4,6,8; practice 6,4,2 -> 3,2,1, and the stated wrong method (1 per square) correctly gives 6 for 6 people.",
+      "Checked both languages card by card: operations, data values, answers, question_id 'bar-scale-2' and answer_to 'bar-scale-2' match; practice answer follows immediately; no arithmetic or unit conversion is wrong in the given data.",
+      "Checked definitions and source scope: data are discrete nonnegative counts and all given counts are multiples of 2, so division is exact; however, the deck never instantiates a bar-chart read/fill-table task or an actual drawing task, and does not demonstrate the source’s group/unit comparability caution.",
+      "Checked figures/assumptions: the deck has no figure inputs, so axis geometry, bar widths, and scale reading cannot be visually verified; card 5 supplies no blank grid despite its drawing purpose.",
+      "Checked English wording against Chinese: arithmetic and card order are equivalent; the cover title 'Tables and bar charts' is less explicit than '统计表与条形图互换', but the goal still states conversion, so no separate P0 translation error was found."
+    ]
+  }
+}
