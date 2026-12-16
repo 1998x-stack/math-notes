@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-050",
+  "fingerprint": "bbbd91914171651650c52ceaf5460ac0cb3eaa6ea7c40a1fc704848a98030b61",
+  "call_id": "729684e174a34426965ad220ba22a733",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "41aed57b0d4ea3db6b3df039cb4f9e412b4a2670014a58d1abcf311c12c63f17",
+  "image_sha256": [],
+  "usage": {
+    "input": 50699,
+    "output": 22570,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21844,
+    "totalTokens": 73269
+  },
+  "outcome": "completed",
+  "output_sha256": "6ee7f365cf8f564eb168ede44b6120953e3646c96a5a00f3581b95f95a5e924e",
+  "completed_at": "2026-12-16T23:19:27.743351+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover takeaway is not equivalent to the Chinese: zh-CN says '逐次相乘' (multiply step by step), while en says 'Use each new base'. Change the English takeaway to 'Multiply in turn' or change the Chinese takeaway to '每一步用新基数' so the same pedagogical instruction is delivered."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The general two-step formula omits the nonzero-base condition. For Q2=Q0(1+r1)(1+r2) to describe a second percentage change, Q0(1+r1) must be nonzero; at r1=-100% the intermediate amount is 0 and r2 is undefined. Add '各步基数不为0' (or restrict to positive intermediate amounts) and clarify that a 100% fall cannot be followed by a percentage change from zero."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The English answer takeaway drops the key reason '基数不同' from the Chinese. Chinese: '涨跌百分率相同，基数不同，结果不会回到原价。' English: 'Same rate up and down does not return to the original price.' Add 'different base' so the English takeaway is pedagogically equivalent: 'Same up/down rate but a different base: it does not return to the original price.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English cue 'Check three' is incomplete/ungrammatical and does not translate '检查三件事'. Replace with 'Check three things' or 'Three checks'."
+      }
+    ],
+    "evidence": [
+      "Page 3 zh-CN/en: 100×1.20=120; 120×0.80=96; (100−96)/100=4% net decrease. Both languages match and the statement that the second 20% uses 120 is correct.",
+      "Pages 4–5 zh-CN/en: 200×0.90=180; 180×1.10=198; 200−198=2 yuan below original. Practice answer is correct and immediately follows the practice; no answer appears on page 4.",
+      "Page 6 zh-CN/en: 20% to 15% is 5 percentage points; (15−20)/20=−25%, so the 25% relative fall is correct when the original 20% is the baseline. 1.20×0.80=0.96, so the 4% net fall is correct.",
+      "Page 2 formula Q2=Q0(1+r1)(1+r2) is algebraically correct for defined percentage rates, but the nonzero-intermediate-base condition is not stated; this is the basis for the page 2 issue.",
+      "Page 1 and page 5 English takeaway wording diverges from the Chinese wording; page 6 English cue is incomplete. These are translation/pedagogical equivalence defects, not calculation errors.",
+      "No figures are used, so there are no SVG geometry, label, or answer-leakage checks to perform.",
+      "Source scope: SUP-JUN-050 is an editorial middle-school modelling supplement; the deck labels it as lower-secondary modelling and does not claim exact grade, exam board, or official coverage."
+    ]
+  }
+}
