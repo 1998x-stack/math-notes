@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G09-S1-C24-003",
+  "fingerprint": "3e9a6c23a594fca4cdddf516310f33da419a451240210702fb338f316ec4b266",
+  "call_id": "a1fd231eea684db4945c468342a6a337",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "2cf5bb2017507d11f2b30160e58a45362d044f2b7c0cc2b70f531d506a31e62b",
+  "image_sha256": [],
+  "usage": {
+    "input": 50408,
+    "output": 14570,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13910,
+    "totalTokens": 64978
+  },
+  "outcome": "completed",
+  "output_sha256": "adbb8f51668dc3567f042cd42c731517d494e5be55fcacdab164f8751cf3785f",
+  "completed_at": "2026-12-16T21:29:42.263438+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "Both languages state that the two definitional conditions are indispensable ('两个条件缺一不可' / 'Both conditions are required'). For triangles this is mathematically false: equal corresponding angles (AA) already implies similarity, and proportional corresponding sides (SSS) also implies similarity. Correct to: 'The definition lists both features; later similarity criteria may use fewer conditions,' or remove the necessity claim."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck-level goal/cover promises that learners will judge similarity from corresponding angles and sides, but pages 3-5 only assume △ABC ∽ △DEF and solve for a side; no task asks learners to decide whether two triangles are similar. Add a short judgment task or narrow the goal to understanding the definition and using the side ratio."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English page 2 is not equivalent in precision to the Chinese: 'Three ratios equal; congruent: ratio 1' omits that the ratios are of corresponding sides and that the common ratio is the similarity ratio; the lead also omits the conclusion 'the triangles are similar.' Revise to the full definition with corresponding sides and similarity ratio."
+      }
+    ],
+    "evidence": [
+      "Page 3 (both languages): AB/DE = 3/4.5 = 2/3; BC/EF = 4/EF = 2/3, so EF = 6; cross-multiplication 3·EF = 18 is correct.",
+      "Pages 4-5 (both languages): practice AB/DE = 6/4 = 1.5; BC/EF = 9/EF = 1.5, so EF = 6; answer page uses 6/4 = 9/EF and 6·EF = 36, correct.",
+      "Page 2: the angle equalities ∠A=∠D, ∠B=∠E, ∠C=∠F and the three corresponding-side proportions are correctly stated for △ABC ∽ △DEF; the defect is the added necessity/indispensability claim.",
+      "Page 2 countercheck: for triangles, AA is sufficient; e.g., any two triangles with angle sets 30°-60°-90° are similar regardless of scale, so the two conditions are not independent necessary checks.",
+      "Both decks have identical card order, formulas, numeric givens, and question_id/answer_to pairing; the page 2 English wording is the main translation-precision defect found.",
+      "No figures are used, so no SVG/diagram geometry needs checking; the source scope is grade 9, chapter 24, and no fabricated exam provenance appears."
+    ]
+  }
+}
