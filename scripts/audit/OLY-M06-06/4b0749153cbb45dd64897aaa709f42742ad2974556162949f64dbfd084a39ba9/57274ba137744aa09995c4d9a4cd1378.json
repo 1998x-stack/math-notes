@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M06-06",
+  "fingerprint": "4b0749153cbb45dd64897aaa709f42742ad2974556162949f64dbfd084a39ba9",
+  "call_id": "57274ba137744aa09995c4d9a4cd1378",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "2217fa5b305265f860a3b12c4e96b7c39c3e9881c6ea8b6a99ef549a837c80cd",
+  "image_sha256": [],
+  "usage": {
+    "input": 51089,
+    "output": 23873,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23305,
+    "totalTokens": 74962
+  },
+  "outcome": "completed",
+  "output_sha256": "a8fb0d0a29333a48bdae5146f1178794da74a07bb3cdfa1bc92dbfcc7a81eefa",
+  "completed_at": "2026-12-16T20:35:25.485246+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover takeaway 'Choose sum or difference.' drops the Chinese instruction '先定向' (check direction first). Restore 'Check direction first, then choose sum or difference.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English same-direction card omits the Chinese '匀速' (constant speeds) condition and the explanation that the faster runner closes by the speed difference each second and must gain one full lap. Add these conditions/rationale so the formula t=L/(v1-v2) is self-contained."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The practice asks for '反向首次相遇'/'first opposite meeting' although both start together; t=0 is already a coincidence, so the literal first meeting time is 0. The answer 60 s is the first subsequent meeting. Use '出发后第一次再次相遇'/'first meeting again after starting' consistently on pages 2,4,5,6,7 and in the goal."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Worked-example results 50 and 200 are given without time units. For the primary stage, state 50 s and 200 s explicitly; likewise 60 s and 150 s on the answer card."
+      }
+    ],
+    "evidence": [
+      "Page 2 formula: for opposite directions, (v1+v2)t=L; page 3 formula: for same direction with v1>v2, (v1-v2)t=L. Both are correct for same-point, same-time, constant-speed motion.",
+      "Page 4 arithmetic: 400/(5+3)=50 s and 400/(5-3)=200 s. At 50 s, positions are 250 m and -150 mod 400 = 250 m; at 200 s, 1000 mod 400=200 and 600 mod 400=200.",
+      "Page 5/6 arithmetic: 600/(7+3)=60 s and 600/(7-3)=150 s. At 60 s, 420 mod 600 = -180 mod 600 = 420; at 150 s, 1050 mod 600=450 and 450.",
+      "The examples and practice are correctly labelled as self-authored; no fake exam provenance or unverified source claim is present.",
+      "English page 1 and page 3 are not sentence-by-sentence equivalent to the Chinese teaching rationale; the ambiguous 'first opposite meeting' wording appears in both languages."
+    ]
+  }
+}
