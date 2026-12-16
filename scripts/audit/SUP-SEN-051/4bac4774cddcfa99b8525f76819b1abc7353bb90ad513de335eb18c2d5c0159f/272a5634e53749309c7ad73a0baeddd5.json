@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-051",
+  "fingerprint": "4bac4774cddcfa99b8525f76819b1abc7353bb90ad513de335eb18c2d5c0159f",
+  "call_id": "272a5634e53749309c7ad73a0baeddd5",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "fcdc400ce15dc6daa1dc18e1c3f884839baff549ebde60d792c0ae4a8e08ece5",
+  "image_sha256": [],
+  "usage": {
+    "input": 53102,
+    "output": 14963,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14422,
+    "totalTokens": 68065
+  },
+  "outcome": "completed",
+  "output_sha256": "bb7916c9d0c826a0d300e7e09cf942fc9cc5f7269589fd47cbf658f57c3c8418",
+  "completed_at": "2026-12-16T23:08:30.039777+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "The summary conflates the induction predicate with the invariant quantity: '写出保持常数的 P(n)' / 'Write P(n) for the quantity that stays constant.' P(n) is a proposition (card 2), while c_n or d_n is the quantity. Correction: write the invariant quantity and define P(n) as the statement that it equals its constant value."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The stated goal is to find an invariant, but card 3 presents c_n without deriving it and card 6 supplies d_n, so learners only verify given invariants. Correction: add a brief discovery step (e.g. compute first terms or rewrite a_{n+1}+1=2(a_n+1)) or revise the goal to verifying given invariants."
+      }
+    ],
+    "evidence": [
+      "p3-p5: a1=1, a2=3, a3=7 for a_{n+1}=2a_n+1; c1=(1+1)/2=1 and c_{k+1}=2(a_k+1)/2^{k+1}=(a_k+1)/2^k=c_k, so c_n=1 and a_n=2^n−1. Correct in both languages.",
+      "p6-p7: b1=1, b2=4, b3=9; d1=1−1^2=0 and d_{k+1}=b_k+2k+1−(k+1)^2=b_k−k^2=d_k, so d_k=0 implies d_{k+1}=0 and b_n=n^2. Correct in both languages.",
+      "p2: The base P(1) and step P(k)⇒P(k+1) are stated in the prose and checklist; the displayed implication is the step, not the whole principle. No mathematical error found in the induction template.",
+      "Page order, formulas, examples, practice/answer pairing, and numerical conclusions match between zh-CN and en; the identified defects are pedagogical/definitional, not translation arithmetic errors."
+    ]
+  }
+}
