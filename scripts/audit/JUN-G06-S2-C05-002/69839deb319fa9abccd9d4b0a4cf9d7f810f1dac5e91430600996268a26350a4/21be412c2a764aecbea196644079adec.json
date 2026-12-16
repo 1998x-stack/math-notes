@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S2-C05-002",
+  "fingerprint": "69839deb319fa9abccd9d4b0a4cf9d7f810f1dac5e91430600996268a26350a4",
+  "call_id": "21be412c2a764aecbea196644079adec",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "23546b6edbf6c227025f64556b89673cf156da61b42702b6c3b504bcaadf38b9",
+  "image_sha256": [],
+  "usage": {
+    "input": 50626,
+    "output": 16351,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 15803,
+    "totalTokens": 66977
+  },
+  "outcome": "completed",
+  "output_sha256": "6e8096a2ec9e3e7aaae53deae4983b74d684d01aeb50923685855172a097caeb",
+  "completed_at": "2026-12-16T20:48:44.353833+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The number-line figure_spec uses start=5, delta=-10, which is an addition/translation model showing 5+(-10)=-5. Although the endpoints are correct, the arrow encodes a jump of -10, not reflection about 0. This can imply that subtracting 10 is the way to find an opposite. Replace it with a symmetry-specific figure showing 5 and -5 as equidistant points about 0, or add a caption clarifying that the arrow only shows the distance between the pair, not the operation."
+      }
+    ],
+    "evidence": [
+      "Page 1-2: independently verify a+(-a)=0; 0+0=0, so 0 is its own opposite. Both decks state the only-sign-difference rule and the 0 exception consistently.",
+      "Page 3: start=5, delta=-10 computes endpoint 5+(-10)=-5; 5 and -5 are equidistant from 0 (distance 5), so the positions are mathematically correct. The P1 defect is the addition-arrow semantics, not the endpoint arithmetic.",
+      "Page 4: a=7 gives -a=-7; 7+(-7)=0; -(-7)=7. Verified independently in both zh-CN and en; the MathML blocks match.",
+      "Page 5: opposite of -8 is 8 because -8+8=0; opposite of 0 is 0 because 0+0=0; opposite of 3.5 is -3.5 because 3.5+(-3.5)=0. Neither language shows these answers on the practice card.",
+      "Page 6: answers 8, 0, -3.5 match practice order and each pair sums to 0. The reciprocal warning is mathematically valid: reciprocals multiply to 1 except 0, and are not additive inverses.",
+      "Deck-level: page order, purpose, question_id/answer_to linkage, figure_spec, and mathematical content are identical across zh-CN and en. English prose is a faithful translation for the checked mathematical content; no exam provenance or source overclaim is present.",
+      "Pedagogy: the 6-card student-feed sequence includes hook, definition, visual, worked example, independent practice, and immediate feedback; difficulty is appropriate for middle-school rational numbers. The required fix is limited to the page 3 visual semantic mismatch."
+    ]
+  }
+}
