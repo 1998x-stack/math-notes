@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P3-C08-03",
+  "fingerprint": "363fb22e28536e2095d51f5069ad01f4c7fa4ac18fd414b0959275d399ff09b8",
+  "call_id": "1bd61224e12342ea80d4d8cc1be883a7",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "12600355032adc0f5a94760612aaaf212c861ad48645da2ae3dd5f3b8bf3a3ee",
+  "image_sha256": [],
+  "usage": {
+    "input": 52152,
+    "output": 23922,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23447,
+    "totalTokens": 76074
+  },
+  "outcome": "completed",
+  "output_sha256": "ccc8b7f09187179a235584cc66453c089e2b850b7a4e92db5d8a031e840f8f34",
+  "completed_at": "2026-12-16T22:46:13.996851+00:00",
+  "result": {
+    "verdict": "pass",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [],
+    "evidence": [
+      "Page 1-2: dy/dt=ky has general solution y=Ae^{kt}; differentiating gives dy/dt=kAe^{kt}=ky. The deck correctly reserves A for the initial-condition constant.",
+      "Pages 3-5: For dy/dt=0.02y with y(0)=500, separation with y>0 gives ln y=0.02t+K, hence y=e^K e^{0.02t}; y(0)=500 gives A=e^K=500, so y=500e^{0.02t}. Substitution gives dy/dt=0.02y and y(0)=500.",
+      "Page 6: For y>0, k>0 gives dy/dt>0 (increasing) and k<0 gives dy/dt<0 (decreasing). The nonnegative constraint y≥0 and restriction to the relevant time interval are correctly stated.",
+      "Pages 7-8: The practice asks for continuous 10% per hour decay from 800. The answer uses dy/dt=-0.1y and y=800e^{-0.1t}; substitution gives dy/dt=-0.1y and y(0)=800. For finite t, y>0, and the model tends to 0 as t→∞.",
+      "Page 9: The checklist y′=ky, use y(0) to fix A, and check nonnegative range, signs, units and time interval is consistent with the worked example and practice.",
+      "Translation check: zh-CN and en use the same equations, page order, assumptions, initial values, practice prompt and answer. English 'ODE' refers to the same ordinary differential equation dy/dt=ky; no mathematical or answer divergence found.",
+      "Source scope: The content is limited to simple exponential differential-equation models, consistent with the stated Cambridge 9709 P3 §3.8 differential-equations scope; no unsupported exam-board or past-paper provenance is claimed.",
+      "No figures are used, so there are no SVG geometry, axis, endpoint, or label checks to perform."
+    ]
+  }
+}
