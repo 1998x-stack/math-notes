@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-012",
+  "fingerprint": "e179ce820213fdb5878756a140936138565a79fb09b7eddca2e65a34caed455c",
+  "call_id": "f18215e73db749b0bc81f0c06c8d5397",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a666ee1581a43ccb00d8f56f75111e89dddf3c9477ad13fb024ee5606492a149",
+  "image_sha256": [],
+  "usage": {
+    "input": 51526,
+    "output": 12120,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 11681,
+    "totalTokens": 63646
+  },
+  "outcome": "completed",
+  "output_sha256": "8bf16f9ca9518e2a428347c3e2d3b719b7118fd39afae61644a247b5b4823881",
+  "completed_at": "2026-12-16T23:01:35.958776+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P0",
+        "message": "Practice takeaway leaks the answer in both languages: “写出存在性与唯一性的依据。” / “Give evidence for existence and uniqueness.” tells students the count is exactly one, while the question asks them to determine the count. Replace with a neutral prompt such as “写出你判断个数的依据。” / “Explain how you decide the number of roots.”"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English practice hint says “then f′ sign” although the exercise function is g; replace with “then g′ sign” to match the Chinese “导数符号” and avoid directing students to the previous example’s derivative."
+      }
+    ],
+    "evidence": [
+      "Page 4: f(0)=1 and f(1)=−1, and f′(x)=3(x²−1)<0 on (0,1); with continuity this yields exactly one root on [0,1]. Both languages state the same computation.",
+      "Page 5: g(0)=−1, g(1)=3, and g′(x)=3x²+3>0 for all x, so g has exactly one root on [0,1]; the underlying mathematics and answer page are correct.",
+      "Page 6: the answer correctly uses the intermediate value theorem for existence and g′(x)>0 for strict increase and uniqueness; no arithmetic or endpoint error.",
+      "Pages 2–3: the existence theorem requires continuity on [a,b] and f(a)f(b)<0; strict monotonicity gives at most one root. These statements are correct and consistent across languages.",
+      "Page 5’s visible takeaway reveals the one-root conclusion before the answer page; this is separate from the otherwise correct mathematics.",
+      "Page 7 summary correctly combines continuity, opposite endpoint signs, and derivative sign for existence and uniqueness; no exam-board or official-curriculum provenance is claimed."
+    ]
+  }
+}
