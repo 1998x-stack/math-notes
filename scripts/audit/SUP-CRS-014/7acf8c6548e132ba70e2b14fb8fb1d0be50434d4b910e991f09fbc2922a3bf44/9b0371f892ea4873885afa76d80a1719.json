@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-CRS-014",
+  "fingerprint": "7acf8c6548e132ba70e2b14fb8fb1d0be50434d4b910e991f09fbc2922a3bf44",
+  "call_id": "9b0371f892ea4873885afa76d80a1719",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3c6d46d9f3ee9a6f762ebf9ae4b37f8531f5d959db58fe5f348f80ca900a9866",
+  "image_sha256": [],
+  "usage": {
+    "input": 50984,
+    "output": 19274,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18535,
+    "totalTokens": 70258
+  },
+  "outcome": "completed",
+  "output_sha256": "bf459eab50229d895dc4b1673286e6d630c2f7b81224739ebfacfa494923a17f",
+  "completed_at": "2026-12-16T23:56:59.382238+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "Both languages advise adjusting 'budget or quantity' after 62 yuan gives x=3.5. For 12x+8y=62, the left side is always a multiple of 4 while 62 is not, so changing only the ticket count cannot produce an integer solution. Replace with 'adjust the budget or ticket prices' (or explicitly state that relaxing quantity alone cannot help)."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "S=D∩C is not well-defined as written because C is described as 'all constraints' rather than the set of values satisfying them. The English block titled 'Feasible set' also describes C (capacity/budget/time) and omits the Chinese condition that only x in D∩C can be substituted; 'D: sign, integer, range' is vague. Define C={x: x satisfies all constraints} or write S={x∈D: x satisfies all constraints}; align English to state S, the both-membership condition, and use 'non-negativity/sign restrictions, integrality, allowed range'."
+      }
+    ],
+    "evidence": [
+      "Deck-level: the source is an editorial cross-level supplement; no official exam-board or curriculum provenance is asserted in the cards.",
+      "Page 1: cover only states the feasibility goal; zh/en match and no numerical claim is made.",
+      "Page 2: formula S=D∩C appears in both languages. The Chinese block says only x in D and C can be substituted, but the English 'Feasible set' block instead says C lists capacity/budget/time limits.",
+      "Page 3: 12(4)+8(2)=48+16=64, so x=4 is an integer feasible solution. For 62: 12x+8(6-x)=62 => 4x=14 => x=3.5, not in {0,...,6}. Also 12x+8y=4(3x+2y), so no integer x,y can give 62; changing only the number of tickets cannot fix this.",
+      "Page 4: 7x+5(4-x)=25 => 2x=5 => x=2.5; with integer 0≤x≤4 there is no solution.",
+      "Page 5: x=2 gives 7(2)+5(2)=24; x=3 gives 7(3)+5(1)=26; neither equals 25, so 'no integer feasible solution' is correct. The instruction that rounding must be rechecked is valid.",
+      "Page 6: checklist correctly requires both domain and substituted constraints; no numerical error.",
+      "Page 7: 'report no feasible solution' is valid when no relaxation/adjustment is acceptable; zh/en match.",
+      "Language comparison: pages 1 and 3-7 are substantially equivalent in mathematical content; page 2 English loses the feasible-set condition, and the page 3 false quantity remedy appears in both languages. No figures are present, so no figure-label/geometry check applies."
+    ]
+  }
+}
