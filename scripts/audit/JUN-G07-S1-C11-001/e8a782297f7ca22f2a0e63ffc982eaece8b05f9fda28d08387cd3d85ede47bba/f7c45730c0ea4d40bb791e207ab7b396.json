@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S1-C11-001",
+  "fingerprint": "e8a782297f7ca22f2a0e63ffc982eaece8b05f9fda28d08387cd3d85ede47bba",
+  "call_id": "f7c45730c0ea4d40bb791e207ab7b396",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "942f36868af5c89ffe23bac0a210417b1852ddbd140429730bf2a5d62f5be7c1",
+  "image_sha256": [],
+  "usage": {
+    "input": 54249,
+    "output": 26372,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 25475,
+    "totalTokens": 80621
+  },
+  "outcome": "completed",
+  "output_sha256": "72c1235e19f30106ef445a72e4a9ef23de7b532fa2fd7633af55a038851f5eb6",
+  "completed_at": "2026-12-16T21:07:07.817572+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Both decks use formal coordinate calculations as the main method for a grade 7 term 1 translation topic whose source description is coordinate-free. If the note is to serve the source grade/term, replace coordinate methods with grid/arrow correspondence or mark coordinate translation as an extension and adjust stage/source metadata."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Image notation is inconsistent: cards 3 and 5 label the image triangle D,E,F, while card 5's formula/takeaway and card 4 use A′,B′,C′. Use A′,B′,C′ consistently in the figures and text, or print D=A′, E=B′, F=C′ on the figures."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English page 2 is not mathematically equivalent to the Chinese: 'Each pair ... uses one direction and distance' omits 'same'; 'Corresponding joins' is not standard; and 'AB follows the move' does not state the condition AB is parallel to the translation direction. Use 'the same direction and distance', 'segments joining corresponding points', and 'when AB is parallel to the direction of translation'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English title 'Practice: three links' does not translate '练习：说清三种关系' and does not tell students to state the three relationships. Use 'Practice: state three relationships' or explicitly name corresponding-side parallelism, side equality and angle equality."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "In both decks, the practice asks for corresponding-side parallelism, side equality and angle equality, but the answer only states corresponding-point joins parallel/equal and corresponding sides/angles equal. It never states A′B′∥AB, B′C′∥BC, C′A′∥CA (or parallel/collinear). Add the side-parallelism conclusion explicitly."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The English recap drops a Chinese property: 'Shape, size, direction unchanged; corresponding sides/angles equal' omits '对应边平行或共线且相等'. Restore 'corresponding sides are parallel or collinear and equal, and corresponding angles are equal'."
+      }
+    ],
+    "evidence": [
+      "Page 3: (0,0),(3,0),(1,2)+(3,2)=(3,2),(6,2),(4,4); AB=DE=3, AC=DF=√5, BC=EF=√8, so the scene's parallel/equal-length constraints are numerically correct.",
+      "Pages 4-5: (1,2),(4,2),(2,5)+(-2,-4)=(-1,-2),(2,-2),(0,1); AA′=BB′=CC′=√20 and all three joins have slope 2, so the coordinates and join parallelism/equality are correct.",
+      "Page 5: the requested corresponding-side parallelism is absent from the answer text in both languages even though the figure shows it.",
+      "Page 2 English: 'AB follows the move' is true for every translated segment and does not encode AB parallel to the translation vector; 'Corresponding joins' is nonstandard wording.",
+      "Page 5 English recap: the Chinese block includes '对应边平行或共线且相等'; the English block reduces this to 'corresponding sides/angles equal'.",
+      "Source scope check: the topic row is grade 7 term 1 '平移' with a description about shape/size/direction and corresponding-point joins; the deck's examples and practice instead use formal coordinates A(x,y)."
+    ]
+  }
+}
