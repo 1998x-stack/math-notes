@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-008",
+  "fingerprint": "aa977ca1fa11d312931bf2ae0ed6e46c8f0540b8bf040751d856c06d9f7a62cb",
+  "call_id": "08fff30ae1ae460cbd05fbb41a2732f2",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e44644717536686f308d3498c2a7abf303fb3df0e4163dc9182f4c3df747586e",
+  "image_sha256": [],
+  "usage": {
+    "input": 51533,
+    "output": 9557,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9076,
+    "totalTokens": 61090
+  },
+  "outcome": "completed",
+  "output_sha256": "2b34a9d4c684ac4d3011f579b86aa95091a87404331a41fc9499a3cdda9a2f9a",
+  "completed_at": "2026-12-16T21:47:43.272537+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English comparison card's wrong block contradicts its label: under 'Wrong: box = all data', the body says 'Q1 to Q3 is not every value; whiskers still show the rest,' which is the correction, not the misconception. Rewrite the wrong block to state the error, e.g. 'Treating Q1 to Q3 as all the data ignores the whiskers at both ends,' matching the Chinese."
+      }
+    ],
+    "evidence": [
+      "Example data 2,4,5,7,9,10,12,15: lower-half median Q1=(4+5)/2=4.5; upper-half median Q3=(10+12)/2=11; overall median Q2=(7+9)/2=8; IQR=11-4.5=6.5; box [4.5,11]; whiskers at 2 and 15. Both languages match.",
+      "Practice data 1,3,5,6,8,9,11,12: Q1=(3+5)/2=4; Q3=(9+11)/2=10; Q2=(6+8)/2=7; IQR=10-4=6; box [4,10]; whiskers at 1 and 12. Answer page matches independently.",
+      "Page 3 figure_scene supplies five=[2,4.5,8,11,15], y=0, bounds 0..16 by -2..2; these match the example summary and contain min/max.",
+      "Page 2 and page 7 correctly state that quartile/whisker rules must be declared and can change Q1/Q3; no claim of a universal algorithm.",
+      "Page 5 practice has question_id q1; page 6 answer has answer_to q1, so the answer is immediately after the practice page.",
+      "Sentence-by-sentence comparison found the page 4 English wrong-block wording is not mathematically/pedagogically equivalent to the Chinese; other cards preserve the same data, rule, calculations and answer."
+    ]
+  }
+}
