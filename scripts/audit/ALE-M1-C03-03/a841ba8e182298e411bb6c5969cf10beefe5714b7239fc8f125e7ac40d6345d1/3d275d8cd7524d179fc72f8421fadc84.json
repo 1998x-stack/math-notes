@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-M1-C03-03",
+  "fingerprint": "a841ba8e182298e411bb6c5969cf10beefe5714b7239fc8f125e7ac40d6345d1",
+  "call_id": "3d275d8cd7524d179fc72f8421fadc84",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "88fb1ad7b64f0944903903a9ddd3b205c9f76bcf1af0efeb593be343c8573f2d",
+  "image_sha256": [],
+  "usage": {
+    "input": 50928,
+    "output": 18929,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18447,
+    "totalTokens": 69857
+  },
+  "outcome": "completed",
+  "output_sha256": "cff1974b8fa43e01c9a5b5e92e0577d577fa5c7318f2d43cd1e67a51b71583ce",
+  "completed_at": "2026-12-16T23:36:02.099672+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "Cover takeaway '粘连：动量守恒' / 'Momentum is conserved' omits the necessary condition that external impulse during the collision is negligible. It conflicts with page 6's correct statement '粘连不自动保证动量守恒' / 'Coalescence alone does not guarantee momentum conservation.' Add the condition to both cover takeaways, e.g. '外冲量可忽略时，粘连过程动量守恒；动能不一定守恒。' / 'With negligible external impulse, momentum is conserved during coalescence; kinetic energy need not be.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English Condition block says only 'Negligible external impulse' and omits the Chinese '碰撞期间' (during the collision) qualifier; the source condition is specifically negligible external impulse during the collision. Add 'during the collision' so the English assumption matches the Chinese and the source. The mass-positivity condition is present in the English lead, so it is not missing overall."
+      }
+    ],
+    "evidence": [
+      "Page 2 formula: m1u1+m2u2=(m1+m2)v with m1,m2>0 gives a nonzero denominator; independent check correct.",
+      "Page 3: 2×3+1×(−1)=5 kg m/s; total mass 3 kg; v=5/3≈1.67 m/s rightward; correct.",
+      "Pages 4–5: practice total momentum 3×4+1×(−4)=8 kg m/s; total mass 4 kg; v=2 m/s rightward; answer page matches and follows practice; question_id/answer_to match; no answer leakage on page 4.",
+      "Page 6 correctly states momentum conservation requires negligible external impulse and KE loss is separate; this exposes the page 1 shorthand conflict.",
+      "Chinese and English examples/practice use the same masses, signs, arithmetic and answers; source is an editorial syllabus extension, and the deck makes no exam-board or official-verification claim.",
+      "No figures are used, so no diagram geometry or label checks apply."
+    ]
+  }
+}
