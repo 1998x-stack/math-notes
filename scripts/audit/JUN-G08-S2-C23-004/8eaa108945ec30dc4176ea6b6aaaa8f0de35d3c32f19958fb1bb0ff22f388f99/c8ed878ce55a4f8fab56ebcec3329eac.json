@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G08-S2-C23-004",
+  "fingerprint": "8eaa108945ec30dc4176ea6b6aaaa8f0de35d3c32f19958fb1bb0ff22f388f99",
+  "call_id": "c8ed878ce55a4f8fab56ebcec3329eac",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "364e21a9fb940f0182e4ec3168915af11bc1406919fd48399aac14ea6c9a16ba",
+  "image_sha256": [],
+  "usage": {
+    "input": 50705,
+    "output": 10993,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10392,
+    "totalTokens": 61698
+  },
+  "outcome": "completed",
+  "output_sha256": "0be9077d6af42e7f292b6759dc7037950c299f222854b2536727ee25d38d313e",
+  "completed_at": "2026-12-16T21:30:32.355685+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English block says 'Frequency may jump; it need not get closer each time' but omits the target of 'closer.' Chinese says '更接近概率.' Add 'to p' (or 'to the probability') so the finite-fluctuation statement is unambiguous and equivalent."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Chinese '一次试验不能证明p=0.5' is ambiguous because the deck elsewhere uses 试验/试验次数 for individual trials; the example is one run of 100 tosses. Clarify '仅凭这一组100次数据不能证明p=0.5' (or '一次这样的100次试验不能证明') to match English 'one run' and avoid conflating one trial with one run."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English 'many identical, independent trials usually approach p' makes the trials, not the relative frequency, the subject. Change the Why block and takeaway to 'the relative frequency over many identical, independent trials usually approaches p' to match the Chinese and the law being taught."
+      }
+    ],
+    "evidence": [
+      "Pages 1-3: conditions are explicitly identical, independent trials with fixed p; finite fluctuation is distinguished from the large-number tendency; no false claim that frequency must improve monotonically.",
+      "Page 2: f_n(A)=N_n(A)/n with n≥1; 0≤N_n(A)≤n gives 0≤f_n(A)≤1; n=0 is correctly excluded.",
+      "Page 4: 48/100=0.48; for a fair coin p=0.5; 0.48 is near 0.5 but does not prove p=0.5. The calculation is correct; only the Chinese wording of 'one run' needs clarification.",
+      "Page 5: 160/200=0.8; a second 200-shot run need not have the same relative frequency. The answer page gives 0.8 and explains fluctuation.",
+      "Page 6: Chinese correctly says the frequency usually approaches p; English wording incorrectly makes trials the subject. The q-hit-frequency question/answer linkage and page order match across languages.",
+      "Source scope: the topic is a curriculum row; the coin and shooting examples are generic editorial examples, with no fabricated exam provenance. No diagrams are present to check."
+    ]
+  }
+}
