@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S2-C12-005",
+  "fingerprint": "81ac4088f40027837ba93d6e5dde9001fbd30c7dc213870f24ea911aec43e52e",
+  "call_id": "4997929de98141209816734226940675",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "907563bffec6fd1ed2a392e2eddc631aac3b848e7f957d10b3f590f4c22eb36a",
+  "image_sha256": [],
+  "usage": {
+    "input": 51199,
+    "output": 17232,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16316,
+    "totalTokens": 68431
+  },
+  "outcome": "completed",
+  "output_sha256": "8f38f4a3fd0bc5688d7cf8612fe7fdee69056c7fa831eb7f855de072e4ec28b5",
+  "completed_at": "2026-12-16T21:07:08.277202+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck title and goal promise broader '实数的运算' / real-number operations, but the seven cards cover only radical multiplication and one negative absolute-value case. The source description also includes addition, subtraction, division, square-root operations, and exact-vs-approximate handling; the absolute-value definition is also only partially represented. Either narrow the title/goal to '根式乘法与绝对值' or add the missing operation coverage."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The card says operation laws still apply, but the displayed formula √8=2√2 is a radical simplification, and the listed '依据/Laws' (commutative, associative, distributive) do not justify it. Replace the explanation with √8=√(4×2)=√4·√2=2√2 using the square-root product property, or use a formula that actually demonstrates the named laws."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English lead is not equivalent to the Chinese lead. zh-CN says '实数包括无理数，但有理数的运算律仍然成立'; en says only 'The usual operation laws still hold.' Restore the explicit irrational-number and rational-to-real extension, e.g. 'Real numbers include irrational numbers; the operation laws that hold for rational numbers also apply to real numbers.' Also prefer 'perfect-square factors' over 'square factors.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The rule '根号相乘时，被开方数相乘' / 'When multiplying radicals, multiply the radicands' omits the nonnegative-radicand condition. Add a,b≥0 (or 'for real square roots') so the general statement is not overgeneralized. The worked example √2×√3=√6 is correct because the radicands are positive."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The cover lead '先化简根式，再按法则计算' / 'Simplify radicals first, then calculate' conflicts with page 7's '两种顺序都可' / 'either way' and with page 3, where √2 and √3 are already simplest. Change it to '能化简的先化简' / 'Simplify first when possible' or otherwise align the strategy wording."
+      }
+    ],
+    "evidence": [
+      "Deck-level: the source description includes add/subtract/multiply/divide and square-root operations plus exact-or-approximate handling; cards 1–7 only exercise radical multiplication, simplification, and one negative absolute value.",
+      "Page 2: √8=√(4×2)=√4·√2=2√2 is numerically correct; the derivation uses the square-root product property, not commutativity/associativity/distributivity alone.",
+      "Page 3: √2×√3=√6 is correct for positive radicands; the general product property requires a,b≥0.",
+      "Page 4: √2>0, so −√2<0 and |−√2|=√2; the numeric result and sign rule are correct.",
+      "Pages 5–6: √12×√3=2√3×√3=2×3=6; alternatively √12×√3=√36=6. The simplification √12=√(4×3)=2√3 and the final exact answer 6 are correct.",
+      "Page 7: the summary statement that either order works is true for radical multiplication; it should be read with that multiplication context.",
+      "Translation check pages 1–7: page 2 en omits the zh-CN reference to irrational numbers and rational-number operation laws; en 'square factors' is less precise than '完全平方因数.'"
+    ]
+  }
+}
