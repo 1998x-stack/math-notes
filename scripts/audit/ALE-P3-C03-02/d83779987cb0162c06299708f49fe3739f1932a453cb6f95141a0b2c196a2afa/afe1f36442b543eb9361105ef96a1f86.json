@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P3-C03-02",
+  "fingerprint": "d83779987cb0162c06299708f49fe3739f1932a453cb6f95141a0b2c196a2afa",
+  "call_id": "afe1f36442b543eb9361105ef96a1f86",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6c184ebd301d329ac18fe5606ec89332adb399295f64240d7fccccdc0d45133e",
+  "image_sha256": [],
+  "usage": {
+    "input": 53398,
+    "output": 22215,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21731,
+    "totalTokens": 75613
+  },
+  "outcome": "completed",
+  "output_sha256": "42c232f7b3796c87effab5d66bcfb0d7b56a5f33894a53abd20a66760378daf5",
+  "completed_at": "2026-12-16T22:41:49.028435+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English block title 'Cosine difference' drops the '平方' (squared) from the Chinese '余弦平方差' and can be confused with the cosine difference formula cos(A−B) from page 3. Rename it to 'Cosine squared difference' or 'Cosine double-angle (difference of squares)'."
+      }
+    ],
+    "evidence": [
+      "Page 2: independently checked sin(A−B)=sinA cosB−cosA sinB and sin(A+B)=sinA cosB+cosA sinB; signs are correct in both languages.",
+      "Page 3: independently checked cos(A−B)=cosA cosB+sinA sinB and cos(A+B)=cosA cosB−sinA sinB; signs are correct in both languages.",
+      "Page 4: verified sin2A=2sinA cosA, cos2A=cos²A−sin²A, and cos2A=2cos²A−1=1−2sin²A; all mathematical forms are correct. The English block label is the noted translation ambiguity.",
+      "Page 5: verified secθ=1/cosθ with cosθ≠0, cscθ=1/sinθ with sinθ≠0, and cotθ=cosθ/sinθ with sinθ≠0; conditions are correctly stated in both languages.",
+      "Page 6: recomputed [sin2x]/[1+cos2x] = [2sinx cosx]/[2cos²x] = tanx for cosx≠0; the stated domain condition is necessary and sufficient.",
+      "Pages 7–8: recomputed [1−cos2θ]/[sin2θ] = [2sin²θ]/[2sinθ cosθ] = tanθ under sin2θ≠0, which implies sinθ≠0 and cosθ≠0; the practice answer and cancellation condition are correct.",
+      "Page 9: summary identities are consistent with pages 2–5; no mathematical contradiction found. Both zh-CN and en decks were compared page by page."
+    ]
+  }
+}
