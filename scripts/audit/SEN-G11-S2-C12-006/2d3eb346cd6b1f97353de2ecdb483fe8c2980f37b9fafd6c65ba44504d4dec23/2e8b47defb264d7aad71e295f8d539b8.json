@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G11-S2-C12-006",
+  "fingerprint": "2d3eb346cd6b1f97353de2ecdb483fe8c2980f37b9fafd6c65ba44504d4dec23",
+  "call_id": "2e8b47defb264d7aad71e295f8d539b8",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "71236f9855dc8b9a14131c836e4a26cb7d9961ec27d7832bd30a907456481cec",
+  "image_sha256": [],
+  "usage": {
+    "input": 51974,
+    "output": 29314,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 28446,
+    "totalTokens": 81288
+  },
+  "outcome": "completed",
+  "output_sha256": "1f7f742bae4d80d0ec5bac4d3138eb79438f121a8d3d6533031b77394a59c22e",
+  "completed_at": "2026-12-16T22:06:22.583664+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover title and lead omit the topic object 'hyperbola' although the Chinese says '双曲线'; the English cover opens with 'Read...' instead of the knowledge object, weakening the required topic-first information scent. Change the EN title to 'Hyperbolas: read a, b, c first' and/or the lead to 'Use a, b and c to determine a hyperbola's x-extent, asymptotes and eccentricity.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The EN takeaway 'Asymptotes guide; both axes symmetric.' is not an equivalent/precise rendering of '渐近线定方向；关于两轴对称。' It can be read as the axes themselves being symmetric and weakens 'determine direction'. Change to 'Asymptotes give the direction; symmetric about both axes.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The EN title 'One-page check' does not match the ZH '一页速查' (quick reference) and may imply a quiz/check page, while this card is a recap/reference. Change to 'One-page quick reference' or 'Quick reference'."
+      }
+    ],
+    "evidence": [
+      "Page 2: standard form x²/a²−y²/b²=1 is correctly restricted to a>0, b>0 and foci on the x-axis; c²=a²+b², e=c/a>1, vertices (±a,0), |x|≥a and y∈R are correct in both languages.",
+      "Page 4: for x²/9−y²/16=1, a=3, b=4, c=√(9+16)=5, e=5/3, asymptotes y=±(4/3)x, |x|≥3 and y∈R; independently re-solved correctly in both languages.",
+      "Page 5: practice x²/16−y²/9=1 gives a=4, b=3, c=5, e=5/4, asymptotes y=±(3/4)x, |x|≥4 and y∈R; the answer is not shown on the practice card and question_id hyperbola-01 is paired with page 6 answer_to.",
+      "Page 6: the answer values match page 5; the recap c²=a²+b², e>1, asymptote and x-extent formulas are correct, and the common-error note about a² under x² and b² under y² is valid for the stated standard form.",
+      "Page 3: figure_spec hyperbola a=2, b=1 is consistent with an x-axis transverse hyperbola; its asymptotes are y=±(1/2)x, and the stated symmetry about both axes is mathematically correct (the EN wording issue is reported separately).",
+      "Translation check: card order, purposes, formulas, figure parameters, question/answer IDs, numerical values and conclusions otherwise match between zh-CN and en; the reported issues are confined to EN cover topic-word omission and two EN title/takeaway wording mismatches.",
+      "Pedagogy check: the 6-card student-feed sequence includes a cover, definition/visual explanation, worked example, independent practice, immediate answer and recap; the practice does not leak its answer and the answer page provides corrective feedback.",
+      "Source scope check: the deck explicitly narrows to a, b, c, e, asymptotes and x/y ranges; omitted source properties such as directrix, latus rectum, focal radii and equiangular hyperbola are not falsely claimed or misstated."
+    ]
+  }
+}
