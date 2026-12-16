@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S1-C15-006",
+  "fingerprint": "cdc6a00f261db405cf99be555daec013e0262f7cfab3e8f896f1afb17ba56546",
+  "call_id": "c92ca1bf408f4613be7d3d1de34592ad",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "999a9126dc49793c5a3468f2804ebb76d495ba0d095ca06f0175f76ab0c9a854",
+  "image_sha256": [],
+  "usage": {
+    "input": 52137,
+    "output": 14315,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13713,
+    "totalTokens": 66452
+  },
+  "outcome": "completed",
+  "output_sha256": "f91622d0abd380917ba45582a96536cdf79407c2163b168aea32d261f397e3f1",
+  "completed_at": "2026-12-16T22:10:34.004832+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The recap lead says lateral area, total surface area and volume all use r, h and l, and the cue says to find l first. This is false for volume: V=(1/3)πr²h uses r and h directly and does not require l. It can send students through an unnecessary slant-height calculation. Revise to: lateral and total surface areas use r and l (with l=√(r²+h²)); volume uses r and h directly."
+      }
+    ],
+    "evidence": [
+      "Page 1: cover promise (unfold lateral surface to a sector and compute lateral area) matches the stated goal; no unsupported exam or source claim.",
+      "Page 2: verified l=√(r²+h²) for a right circular cone; h and r are legs and l is the hypotenuse; the axial section is isosceles and the axis splits it into two congruent right triangles. The source definition (rotation of a right triangle about a leg) supports this right-circular-cone scope.",
+      "Page 3: verified sector radius l and arc length 2πr; sector area = 1/2(2πr)l = πrl; the takeaway correctly says use l, not h, as the sector radius.",
+      "Page 4 zh-CN/en: r=3, h=4 gives l=√(9+16)=5; S_lat=π(3)(5)=15π; V=(1/3)π(3²)(4)=12π.",
+      "Pages 5-6 zh-CN/en: r=5, h=12 gives l=√(25+144)=13; S_lat=π(5)(13)=65π; the practice page does not reveal these values; the answer page is paired by question_id/answer_to and correctly notes the 60π error from using h in place of l.",
+      "Page 7: the three displayed formulas S_lat=πrl, S_total=πr(r+l), V=(1/3)πr²h are individually correct; the dependency wording in the lead/cue is the defect noted above.",
+      "Translation parity: both languages use the same page order, numerical data, question/answer IDs, and symbolic MathML structure; localized mtext labels (侧/lat, 表/total) do not change the mathematics. No figure fields are present, so there is no SVG geometry to re-check."
+    ]
+  }
+}
