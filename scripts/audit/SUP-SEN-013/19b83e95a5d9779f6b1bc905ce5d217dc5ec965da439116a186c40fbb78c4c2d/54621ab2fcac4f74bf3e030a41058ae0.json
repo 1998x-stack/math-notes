@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-013",
+  "fingerprint": "19b83e95a5d9779f6b1bc905ce5d217dc5ec965da439116a186c40fbb78c4c2d",
+  "call_id": "54621ab2fcac4f74bf3e030a41058ae0",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "31fd43e2eee306ebdf36f444c8a69bec3e43a23c63bc84ce4dd1ed1518d18fd9",
+  "image_sha256": [],
+  "usage": {
+    "input": 51509,
+    "output": 17215,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16599,
+    "totalTokens": 68724
+  },
+  "outcome": "completed",
+  "output_sha256": "e035c7e20fd9ad18d8c38bcac1a8028cb9a35436f04c77beed850dbd997fe4f8",
+  "completed_at": "2026-12-16T22:59:39.221231+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead is not equivalent to Chinese: 'Add, subtract and scale by three components' uses 'scale by' imprecisely for scalar multiplication and omits 'check direction'. Replace with 'Use the three components to add, subtract and scalar-multiply, then check direction.'"
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover scope is weaker than Chinese: eyebrow 'High school · Vectors' omits '高中补充' (supplement) and the spatial-vector scope. Use e.g. 'High school supplement · Spatial vectors' so the supplemental topic scope is not silently changed."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English direction block says 'k=0 zero', which is ambiguous with scalar zero and omits 'vector'. Chinese says '得零向量'. Replace with 'k=0 gives the zero vector (no direction)' and make the other branches say 'same direction'/'opposite direction'."
+      }
+    ],
+    "evidence": [
+      "zh-CN/en page 2: a=(a1,a2,a3) with a1,a2,a3 ordered real components in a fixed coordinate system; direction condition is stated as nonzero, so no missing domain issue.",
+      "zh-CN/en page 3: componentwise addition c1=a1+b1, c2=a2+b2, c3=a3+b3 and subtraction a-b=(a1-b1,a2-b2,a3-b3) are correct; no equality/endpoint issues arise.",
+      "zh-CN/en page 4: k a=(k a1,k a2,k a3) is correct; for a≠0, k>0 gives same direction and k<0 gives opposite; k=0 gives zero vector (English wording needs correction).",
+      "zh-CN/en page 5: a=(2,-1,3), b=(-1,4,1); 2a=(4,-2,6); 2a-b=(4-(-1),-2-4,6-1)=(5,-6,5), matching the displayed answer.",
+      "zh-CN/en pages 6-7: a-b=(2-(-1),-1-4,3-1)=(3,-5,2); 3a=(6,-3,9); 3a+b=(6-1,-3+4,9+1)=(5,1,10); both answers and the q1/answer_to link are correct.",
+      "Translation comparison: page 1 English lead/eyebrow and page 4 English zero-vector phrasing are the only substantive math/pedagogy equivalence defects found; other core formulas and answers are identical in both languages."
+    ]
+  }
+}
