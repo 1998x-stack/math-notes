@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G11-S1-C09-001",
+  "fingerprint": "46a9f468deb8c57bf6fc4910aede09e195840336d7f40092576579d755663ed8",
+  "call_id": "0520fbd7e0f3410e8ab652319d20cf41",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "7a616d1a28a153b19f4b5b152ab7629a5ecc6b07641b30253fe3f18e34ca5ba5",
+  "image_sha256": [],
+  "usage": {
+    "input": 52284,
+    "output": 15501,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14838,
+    "totalTokens": 67785
+  },
+  "outcome": "completed",
+  "output_sha256": "ed89efe4fd121ef83942a106146612f04d9667cdfcc8231ac227de41b4c3beac",
+  "completed_at": "2026-12-16T22:00:00.330718+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover copy is not pedagogically equivalent to the Chinese: the lead omits '辨类型' (identify special types), the core question changes '何时相等' (when are matrices equal) into the broader 'compare', and the takeaway drops rows/columns and types. Align the English lead, core question and takeaway with the three Chinese lesson tasks."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English definition says only 'An m×n array has m rows and n columns', while the Chinese says 'm×n 个数排成 m 行 n 列'. The English omits that the matrix is an array of m×n numbers/entries. Correct it to state explicitly that an m×n matrix is an array of numbers with m rows and n columns."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The English heading 'Worked Example' is generic and omits the Chinese task '由相等求未知数' (solving unknowns from matrix equality). Use a specific heading such as 'Worked Example: Solving for Unknowns from Equality'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The English takeaway 'Equate entries; solve' drops the Chinese same-size precondition '同型后'. Since equality requires same dimensions first, correct it to 'After checking same size, equate corresponding entries and solve'."
+      }
+    ],
+    "evidence": [
+      "Page 2: A=(a_ij)_{m×n} correctly means m rows and n columns; a_ij is row i, column j.",
+      "Page 3: 1×n row, m×1 column, n×n square, zero matrix O, and identity matrix E definitions are consistent with the stated Chinese/English text.",
+      "Page 4: Matrix equality is stated as same-size plus all corresponding entries equal; this is mathematically correct.",
+      "Page 5: With B=[[5,2],[3,7]] and A=[[x+1,2],[3,y]], A=B gives x+1=5 so x=4, and y=7; the checks 2=2 and 3=3 hold.",
+      "Page 6: With A=[[2,x],[y,5]] and B=[[2,3],[4,5]], A=B gives x=3 and y=4; all four entries agree.",
+      "Page 7: The answer x=3, y=4 is correct and follows from the four corresponding-entry equalities.",
+      "Page 8: Summary reading, types and equality statements are mathematically consistent with pages 2-4.",
+      "No figures, counterexamples, domain endpoints, or parameter restrictions are used in this deck; figure/domain checks are not applicable.",
+      "Source scope is the grade-11 concept of matrices; the deck stays within row/column notation, special matrices and equality, and makes no unverified exam-provenance claim."
+    ]
+  }
+}
