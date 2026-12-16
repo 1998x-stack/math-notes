@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S2-C18-006",
+  "fingerprint": "8778a30414aff19f90491906355c0d3c71bafa300cb46461e7129acc50e2415e",
+  "call_id": "214762fd018c4a7789f053c2ce0bf6ec",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d320bef578e6371430015faa77a82e2768115090c54a9b768c281bb02e9c0cbe",
+  "image_sha256": [],
+  "usage": {
+    "input": 51837,
+    "output": 19111,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18434,
+    "totalTokens": 70948
+  },
+  "outcome": "completed",
+  "output_sha256": "839fafc2a685b46dc731d4afdd424c31d47c7cd7b8fbb3c613bd356cf7410231",
+  "completed_at": "2026-12-16T22:21:50.307129+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead 'Estimate ... without systematic bias' is not equivalent to zh-CN '先检查是否有系统偏差'; it can imply a realized estimate is unbiased rather than checking the estimator's sampling distribution. Revise to: 'Estimate the population mean and variance from a sample; first check whether the estimator has systematic bias.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English uses 'Iid' unexpanded here and again on page 3, while zh-CN spells out '独立同分布'. Expand the first use to 'independent and identically distributed (iid)'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Both languages state 'about 95% of intervals cover the parameter' without explicitly tying 95% to a stated confidence-level procedure; learners may read 95% as universal. Revise to: 'For a 95% confidence-level procedure (under the stated model), about 95% of repeated-sample intervals cover the parameter.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English 'then divide by n for comparison' is ambiguous; it can be read as dividing s² by n. Revise to: 'then compute the comparison value using denominator n'."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "Both languages label 'divide by n' simply as 'wrong'; dividing by n is the biased estimator (or the population variance if the data were the whole population), not universally wrong. Label it precisely: 'Not the requested s²: dividing by n gives the biased estimator 2.5'."
+      }
+    ],
+    "evidence": [
+      "Page 2: under iid with mean μ and finite variance σ², E(X̄)=μ and Var(X̄)=σ²/n; correct.",
+      "Page 3: for iid, finite second moment, n≥2, s²=Σ(Xi−X̄)²/(n−1) has E(s²)=σ²; correct.",
+      "Page 5: sample 2,4,6,8 has mean 5, deviations −3,−1,1,3, squares 9+1+1+9=20, s²=20/3≈6.67; n-denominator 20/4=5; correct.",
+      "Page 7: sample 2,3,5,6 has mean 4, deviations −2,−1,1,2, squares 4+1+1+4=10, s²=10/3≈3.33; n-denominator 10/4=2.5; correct.",
+      "Pages 1–7 checked in both zh-CN and en; practice question_id 'variance-practice-1' matches answer_to; no figures to validate.",
+      "No P0 mathematical error found; the listed defects are P1 translation/pedagogical clarity issues. The source's unreviewed status was not relied on; formulas were independently recomputed."
+    ]
+  }
+}
