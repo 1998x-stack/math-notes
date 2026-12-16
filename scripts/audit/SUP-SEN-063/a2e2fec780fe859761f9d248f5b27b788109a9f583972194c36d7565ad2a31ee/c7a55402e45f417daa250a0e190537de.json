@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-063",
+  "fingerprint": "a2e2fec780fe859761f9d248f5b27b788109a9f583972194c36d7565ad2a31ee",
+  "call_id": "c7a55402e45f417daa250a0e190537de",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "0ee066217c699252626cb0865c64d9641f23130b3048ac1e51fe3c646940d039",
+  "image_sha256": [],
+  "usage": {
+    "input": 50772,
+    "output": 7307,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 6830,
+    "totalTokens": 58079
+  },
+  "outcome": "completed",
+  "output_sha256": "c72c7889a9a09c75df3f1bcc116d02caea889314699e38db431cacb7d6e7c2d4",
+  "completed_at": "2026-12-16T23:48:05.671311+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English recap omits the zh-CN recap's 'random or representative' qualifier and the instruction to state nonresponse/coverage assumptions. Add these to the Conditions block, e.g. 'Each stratum sample is nonempty and random or representative; state nonresponse and coverage assumptions', so both decks carry the same estimator-validity caveats."
+      }
+    ],
+    "evidence": [
+      "Page 1: both cover decks state that population-share weights, not sampling fractions, target the population mean; no unsupported claim is made.",
+      "Page 2: the formula μ̂=Σ_h (N_h/N)x̄_h is correct; conditions require nonempty, random/representative samples within strata; N is defined as Σ_h N_h.",
+      "Page 3: 600/1000=0.6 and 400/1000=0.4; 0.6×82+0.4×90=49.2+36=85.2. The equal average (82+90)/2=86 is correctly labeled as an incorrect alternative for this unequal-stratum example.",
+      "Page 4: 1200/2000=0.6 and 800/2000=0.4; the practice question is solvable as 0.6×76+0.4×84=45.6+33.6=79.2.",
+      "Page 5: feedback matches page 4 exactly and correctly warns against sample-size weighting. A sample-size-weighted average would be (50×76+20×84)/70≈78.29, not the population-share estimate.",
+      "Page 6: zh-CN recap requires nonempty random/representative samples, N=Σ N_h, and stating nonresponse/coverage assumptions; en recap only says 'nonempty and representative' and omits nonresponse/coverage. This is a translation and pedagogical-equivalence defect.",
+      "No figure, figure_spec or figure_scene is used, so there are no diagram geometry, label or answer-leakage checks to perform."
+    ]
+  }
+}
