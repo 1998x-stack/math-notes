@@ -1,0 +1,359 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P3-C06-02",
+  "fingerprint": "469a85b58a8e9f39af0f56353004b24b6f35c47cefb8f405923510129352a98d",
+  "call_id": "06aa7c50873145818c5856c1aa0ede87",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "dd5f5264acc35b5f2b2563223136a5d9db07b4db04ca54ba6d5551c753c03a4a",
+  "image_sha256": [],
+  "repair_round": 7,
+  "usage": {
+    "input": 58499,
+    "output": 6729,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 2982,
+    "totalTokens": 65228
+  },
+  "outcome": "completed",
+  "output_sha256": "5959dd42546999cc6c053e70754c56efefaa1406b41105aa340f21882d8f0cd9",
+  "completed_at": "2026-12-16T22:45:36.757375+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "简单迭代公式",
+      "series": "A-Level P3 · 数值解方程",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "给定重排式，能写出不动点方程、完成 2 步迭代，并判断正根。",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "简单迭代公式",
+          "eyebrow": "A-Level P3 · 方程数值解",
+          "lead": "用重排式逼近根，并检查收敛。",
+          "purpose": "hook",
+          "cue": "先看条件",
+          "takeaway": "等价重排不保证收敛。"
+        },
+        {
+          "layout": "concept",
+          "title": "从方程到迭代",
+          "eyebrow": "P3 3.6 · 不动点",
+          "lead": "先改写成不动点形式，再生成迭代数列；注意定义域。",
+          "formula": "<math display=\"block\"><mi>x</mi><mo>=</mo><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "迭代数列",
+              "math": "<math display=\"block\"><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>F</mi><mo>(</mo><msub><mi>x</mi><mi>n</mi></msub><mo>)</mo></math>"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "先验思路",
+          "takeaway": "先写不动点式，再用同一函数迭代。"
+        },
+        {
+          "layout": "concept",
+          "title": "收敛才可代极限",
+          "eyebrow": "P3 3.6 · 极限条件",
+          "lead": "若迭代收敛到 L，连续性使极限可移入 F。",
+          "formula": "<math display=\"block\"><mi>L</mi><mo>=</mo><mi>F</mi><mo>(</mo><mi>L</mi><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "条件",
+              "text": "迭代收敛到 L，且 F 在 L 处连续。"
+            },
+            {
+              "title": "关键提醒",
+              "text": "代数等价不能保证收敛。"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "看条件",
+          "takeaway": "连续性用于把极限移到 F 内。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例题：先迭代",
+          "eyebrow": "P3 3.6 · 正根",
+          "lead": "取 x₀=2，迭代 3 次。",
+          "formula": "<math display=\"block\"><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><msub><mi>x</mi><mi>n</mi></msub></mfrac></math>",
+          "blocks": [
+            {
+              "title": "迭代值",
+              "math": "<math display=\"block\"><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mfrac><mn>5</mn><mn>3</mn></mfrac><mo>,</mo><msub><mi>x</mi><mn>3</mn></msub><mo>=</mo><mfrac><mn>8</mn><mn>5</mn></mfrac></math>"
+            }
+          ],
+          "purpose": "example",
+          "cue": "看数值",
+          "takeaway": "序列在 1.618 附近摆动；3 次迭代后仍未达到该精度。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例题：不动点方程",
+          "eyebrow": "P3 3.6 · 重排式",
+          "lead": "若收敛到 L，则 L 是 x=1+1/x 的解。",
+          "formula": "<math display=\"block\"><mi>x</mi><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mi>x</mi></mfrac><mo>,</mo><mi>x</mi><mo>≠</mo><mn>0</mn></math>",
+          "blocks": [
+            {
+              "title": "化为整式（x≠0）",
+              "math": "<math display=\"block\"><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>=</mo><mn>0</mn></math>"
+            }
+          ],
+          "purpose": "example",
+          "cue": "看关键步",
+          "takeaway": "先保留 x≠0，再化为整式。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例题：取正根",
+          "eyebrow": "P3 3.6 · 正根",
+          "lead": "解二次方程并取正根。",
+          "formula": "<math display=\"block\"><mi>x</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><msqrt><mn>5</mn></msqrt></mrow><mn>2</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "检验",
+              "text": "代回 x=1+1/x 检验。"
+            }
+          ],
+          "purpose": "example",
+          "cue": "看结果",
+          "takeaway": "代回 x=1+1/x 检验。"
+        },
+        {
+          "layout": "concept",
+          "title": "练习：换重排",
+          "eyebrow": "P3 3.6 · 独立试做",
+          "lead": "取 x₀=2，用下式求前 2 步和正根。",
+          "formula": "<math display=\"block\"><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>2</mn><mo>+</mo><mfrac><mn>1</mn><msub><mi>x</mi><mi>n</mi></msub></mfrac></math>",
+          "blocks": [
+            {
+              "title": "要写什么",
+              "text": "不动点方程、前 2 步、正根。"
+            }
+          ],
+          "purpose": "practice",
+          "cue": "独立试做",
+          "question_id": "q1",
+          "takeaway": "先化整式，再取正根。"
+        },
+        {
+          "layout": "summary",
+          "title": "答案：正根",
+          "eyebrow": "P3 3.6 · 对应练习",
+          "lead": "先迭代，再在 x≠0 下把不动点方程化为整式。",
+          "formula": "<math display=\"block\"><mi>x</mi><mo>=</mo><mn>2</mn><mo>+</mo><mfrac><mn>1</mn><mi>x</mi></mfrac><mo>,</mo><mi>x</mi><mo>≠</mo><mn>0</mn></math>",
+          "blocks": [
+            {
+              "title": "前 2 步",
+              "math": "<math display=\"block\"><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mfrac><mn>5</mn><mn>2</mn></mfrac><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mfrac><mn>12</mn><mn>5</mn></mfrac></math>"
+            },
+            {
+              "title": "整式（x≠0）",
+              "math": "<math display=\"block\"><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>1</mn><mo>=</mo><mn>0</mn></math>"
+            }
+          ],
+          "purpose": "answer",
+          "cue": "核对依据",
+          "answer_to": "q1",
+          "takeaway": "正根是 1+√2，代回原方程检验。"
+        },
+        {
+          "layout": "map",
+          "title": "判断清单",
+          "eyebrow": "P3 3.6 · 要点",
+          "lead": "检查定义域、连续性与收敛性。",
+          "blocks": [
+            {
+              "title": "定义域",
+              "text": "排除 x=0 及 F 定义域外的值。"
+            },
+            {
+              "title": "连续性",
+              "text": "收敛且 F 连续，才可代极限。"
+            },
+            {
+              "title": "可导时判据",
+              "text": "L 附近：|F′(L)|<1 时局部收敛；|F′(L)|>1 时邻近 x₀≠L 不收敛到 L；|F′(L)|=1 不能判定。"
+            }
+          ],
+          "purpose": "recap",
+          "cue": "要点",
+          "takeaway": "代数等价不保证收敛；答案代回原方程检验。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Fixed-point iteration",
+      "series": "A-Level P3 · Numerical solution of equations",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "Given a rearrangement, write the fixed-point equation, perform 2 iterations and identify the positive root.",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Fixed-point iteration",
+          "eyebrow": "A-Level P3 · Numerical solutions",
+          "lead": "Approach a root and check convergence.",
+          "purpose": "hook",
+          "cue": "Check first",
+          "takeaway": "An equivalent rearrangement does not guarantee convergence."
+        },
+        {
+          "layout": "concept",
+          "title": "Equation to iteration",
+          "eyebrow": "P3 3.6 · Fixed point",
+          "lead": "First rewrite as a fixed-point equation, then iterate with the same function; state its domain.",
+          "formula": "<math display=\"block\"><mi>x</mi><mo>=</mo><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "Iteration sequence",
+              "math": "<math display=\"block\"><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>F</mi><mo>(</mo><msub><mi>x</mi><mi>n</mi></msub><mo>)</mo></math>"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "Intuition first",
+          "takeaway": "Write the fixed-point form, then iterate with the same function."
+        },
+        {
+          "layout": "concept",
+          "title": "Only take limit if convergent",
+          "eyebrow": "P3 3.6 · Limit condition",
+          "lead": "If the iterates converge to L, continuity lets you pass to the limit.",
+          "formula": "<math display=\"block\"><mi>L</mi><mo>=</mo><mi>F</mi><mo>(</mo><mi>L</mi><mo>)</mo></math>",
+          "blocks": [
+            {
+              "title": "Condition",
+              "text": "Converges to L; F continuous at L."
+            },
+            {
+              "title": "Key caution",
+              "text": "Equivalence alone may not converge."
+            }
+          ],
+          "purpose": "explain",
+          "cue": "Check conditions",
+          "takeaway": "Continuity lets the limit pass through F."
+        },
+        {
+          "layout": "derivation",
+          "title": "Worked example: iterate",
+          "eyebrow": "P3 3.6 · Positive root",
+          "lead": "Start at x₀=2 and iterate 3 times.",
+          "formula": "<math display=\"block\"><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><msub><mi>x</mi><mi>n</mi></msub></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Iterates",
+              "math": "<math display=\"block\"><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mfrac><mn>5</mn><mn>3</mn></mfrac><mo>,</mo><msub><mi>x</mi><mn>3</mn></msub><mo>=</mo><mfrac><mn>8</mn><mn>5</mn></mfrac></math>"
+            }
+          ],
+          "purpose": "example",
+          "cue": "Read values",
+          "takeaway": "The iterates oscillate about 1.618; after 3 iterations, the value has not reached that accuracy."
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: fixed point",
+          "eyebrow": "P3 3.6 · Rearrangement",
+          "lead": "If it converges to L, then L solves x=1+1/x.",
+          "formula": "<math display=\"block\"><mi>x</mi><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mi>x</mi></mfrac><mo>,</mo><mi>x</mi><mo>≠</mo><mn>0</mn></math>",
+          "blocks": [
+            {
+              "title": "Clear fractions (x≠0)",
+              "math": "<math display=\"block\"><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>=</mo><mn>0</mn></math>"
+            }
+          ],
+          "purpose": "example",
+          "cue": "Key step",
+          "takeaway": "Keep x≠0, then clear fractions."
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: positive root",
+          "eyebrow": "P3 3.6 · Positive root",
+          "lead": "Solve the quadratic and take the positive root.",
+          "formula": "<math display=\"block\"><mi>x</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><msqrt><mn>5</mn></msqrt></mrow><mn>2</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Check",
+              "text": "Substitute into x=1+1/x."
+            }
+          ],
+          "purpose": "example",
+          "cue": "Read result",
+          "takeaway": "Substitute into x=1+1/x to check."
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: new rearrangement",
+          "eyebrow": "P3 3.6 · Independent try",
+          "lead": "Start at x₀=2; find the first 2 steps and the positive root.",
+          "formula": "<math display=\"block\"><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>2</mn><mo>+</mo><mfrac><mn>1</mn><msub><mi>x</mi><mi>n</mi></msub></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Write",
+              "text": "Fixed-point equation, first 2 steps, positive root."
+            }
+          ],
+          "purpose": "practice",
+          "cue": "Try it",
+          "question_id": "q1",
+          "takeaway": "Clear fractions, then take the positive root."
+        },
+        {
+          "layout": "summary",
+          "title": "Answer: positive root",
+          "eyebrow": "P3 3.6 · Practice answer",
+          "lead": "Iterate, then clear fractions with x≠0.",
+          "formula": "<math display=\"block\"><mi>x</mi><mo>=</mo><mn>2</mn><mo>+</mo><mfrac><mn>1</mn><mi>x</mi></mfrac><mo>,</mo><mi>x</mi><mo>≠</mo><mn>0</mn></math>",
+          "blocks": [
+            {
+              "title": "First 2 steps",
+              "math": "<math display=\"block\"><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mfrac><mn>5</mn><mn>2</mn></mfrac><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mfrac><mn>12</mn><mn>5</mn></mfrac></math>"
+            },
+            {
+              "title": "Polynomial (x≠0)",
+              "math": "<math display=\"block\"><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>1</mn><mo>=</mo><mn>0</mn></math>"
+            }
+          ],
+          "purpose": "answer",
+          "cue": "Check reason",
+          "answer_to": "q1",
+          "takeaway": "Positive root 1+√2; substitute into the original equation."
+        },
+        {
+          "layout": "map",
+          "title": "Decision checklist",
+          "eyebrow": "P3 3.6 · Key points",
+          "lead": "Check domain, continuity and convergence.",
+          "blocks": [
+            {
+              "title": "Domain",
+              "text": "Exclude x=0 and values outside F's domain."
+            },
+            {
+              "title": "Continuity",
+              "text": "Convergent and F continuous: pass the limit."
+            },
+            {
+              "title": "Derivative test",
+              "text": "Near L: |F′(L)|<1 gives local convergence; >1: nearby x₀≠L does not converge to L; =1 inconclusive."
+            }
+          ],
+          "purpose": "recap",
+          "cue": "Key points",
+          "takeaway": "Algebraic equivalence does not imply convergence; check the answer in the original equation."
+        }
+      ]
+    }
+  }
+}
