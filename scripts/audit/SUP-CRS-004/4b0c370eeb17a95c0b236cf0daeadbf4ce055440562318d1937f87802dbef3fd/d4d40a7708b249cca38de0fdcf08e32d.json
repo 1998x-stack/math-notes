@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-CRS-004",
+  "fingerprint": "4b0c370eeb17a95c0b236cf0daeadbf4ce055440562318d1937f87802dbef3fd",
+  "call_id": "d4d40a7708b249cca38de0fdcf08e32d",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "ed0bf4bfe13572968095d0dbe2bc106fbcb22662c858576b1b1269b4f2c7988b",
+  "image_sha256": [],
+  "usage": {
+    "input": 51202,
+    "output": 27607,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 27046,
+    "totalTokens": 78809
+  },
+  "outcome": "completed",
+  "output_sha256": "d3eb5a14bca1ea650245ff9befe91310828d77406b565dae27cdd83d1f55328d",
+  "completed_at": "2026-12-16T23:13:55.502253+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "zh-CN lead says a schematic “不能计算比例” (cannot calculate proportions), which is false for exact mathematical schematics such as a fraction diagram and is not equivalent to the en text “cannot support percentages or generalisation”. Change it to “不能作为实际比例/百分比证据，也不能据此推广” so the claim is about empirical evidence, not mathematical calculation."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The truncated-axis example uses bare numbers “25” and “20” without a unit or indicator, although the lesson itself requires units and identifiable measures. Add a unit (e.g. “25 人 vs 20 人” / “25 people vs 20 people”) or explicitly mark the numbers as unitless counts. The arithmetic 25−19=6, 20−19=1 and 25:20=1.25:1 is correct."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "Feedback states “30% 仅对应 800 名受访者” / “30% applies only to the 800 respondents surveyed”, but generalisation depends on the sampling design, which the problem does not state. The answer should say: 240/800=30% for the sample; without a stated representative sampling method, generalisation to all residents cannot be determined; if the sample is representative, 30% is an estimate with uncertainty; 40% is unsupported. Avoid teaching that sample results never generalise."
+      }
+    ],
+    "evidence": [
+      "Page 2: formula a/N×100% with N>0 and 0≤a≤N is mathematically correct.",
+      "Page 4: truncated-axis arithmetic is correct: 25−19=6, 20−19=1, visual 6:1 vs true 25:20=1.25:1; the defect is the missing unit/indicator.",
+      "Page 5: 18/40=0.45=45%; the denominator 40 is correct and the chart label matches.",
+      "Page 7: 240/800=0.30=30%; 40% is not supported by the given 800 responses; the defect is the unqualified generalisation statement, not the calculation.",
+      "Page 3: zh-CN and en wording diverge on whether a schematic can be used for a mathematical proportion calculation versus empirical evidence.",
+      "All 7 pages checked in both languages; no P0 arithmetic or formula error found."
+    ]
+  }
+}
