@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S1-C15-005",
+  "fingerprint": "42e80eac9daaeca9acd8df830ff8f74fb811d53b41f2a97b08d455550b2189c9",
+  "call_id": "5c2f0f3373dd48bc845d85a7133c4240",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d483b9cf8482483e44a6506437d79b902fb374b67a872e4d9300eeffa458dfd7",
+  "image_sha256": [],
+  "usage": {
+    "input": 52383,
+    "output": 10572,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 10086,
+    "totalTokens": 62955
+  },
+  "outcome": "completed",
+  "output_sha256": "a15e6c19da6ae47cc7744c05d92759987e6e606731dfbd972a7f3639118f235d",
+  "completed_at": "2026-12-16T22:09:23.519967+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English page 2 is not sentence-equivalent to the Chinese definition: it omits the generating rectangle with sides r and h and omits that the side parallel to the axis sweeps the lateral surface. The Chinese says '矩形边长 r、h，绕长为 h 的边为轴：两垂直边扫出两个圆底面，平行边扫出侧面'; English only says 'Axis: side h; adjacent sides sweep bases.' Add the rectangle and the lateral-sweeping side so an English-only reader can reconstruct the definition."
+      }
+    ],
+    "evidence": [
+      "Page 2 zh-CN: rectangle sides r and h rotated about side h; two perpendicular sides sweep the two circular bases; parallel side sweeps the lateral surface. This is mathematically correct for r>0,h>0.",
+      "Page 2 en: lead says rotate about side h, but the block omits the rectangle and the parallel side; this is a pedagogical translation omission, not a P0 false statement.",
+      "Page 3: lateral surface unrolls to rectangle of length 2πr and width h; S_lateral=2πrh is correct.",
+      "Page 4 independent check: r=3,h=5 gives S_lateral=2π·3·5=30π; S_total=2π·3²+30π=18π+30π=48π.",
+      "Page 5 independent check: V=π·3²·5=45π; axial section area=2·3·5=30; axial section is 2r by h.",
+      "Pages 6-7 independent check: r=3,h=4 gives S_lateral=24π; S_total=2π·3²+24π=42π; V=π·3²·4=36π; axial section area=2·3·4=24. Page 6 does not reveal these answers.",
+      "Figures: the cylinder preset is a schematic solid with no numerical dimension claims; no false geometric relationship found. Source scope matches the grade-12 cylinder topic and no exam provenance is claimed."
+    ]
+  }
+}
