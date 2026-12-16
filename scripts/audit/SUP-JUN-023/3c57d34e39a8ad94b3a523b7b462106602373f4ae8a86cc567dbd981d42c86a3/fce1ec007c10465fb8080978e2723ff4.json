@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-023",
+  "fingerprint": "3c57d34e39a8ad94b3a523b7b462106602373f4ae8a86cc567dbd981d42c86a3",
+  "call_id": "fce1ec007c10465fb8080978e2723ff4",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "99fe3856f59d91b0b5b7e18dc019c1222d821db68cf00ef4606917ab5b1356e3",
+  "image_sha256": [],
+  "usage": {
+    "input": 50557,
+    "output": 20632,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19921,
+    "totalTokens": 71189
+  },
+  "outcome": "completed",
+  "output_sha256": "1f2a32e8f1250703861db7712b8584318df6f119bec47873b7335d03499cde4b",
+  "completed_at": "2026-12-16T21:49:11.945588+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "The angle-bisector construction is under-specified in both languages: '以 E、F 为圆心、同半径作弧交于 C' / 'equal-radius arcs from E, F meet at C' does not require radius > EF/2 and does not specify choosing the intersection inside ∠AOB. A too-small radius gives no intersection; the other intersection gives the external bisector, so the proof only establishes an angle-bisector line, not the requested internal bisector. State radius > EF/2 (or a convenient sufficiently large equal radius) and choose C inside ∠AOB; mirror this in both languages.",
+        "message_zh": "角平分线作法缺少条件：应以 E、F 为圆心、大于 EF/2 的同半径作弧，并在 ∠AOB 内部取交点 C；否则可能无交点或得到外角平分线。"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The English translation loses the line/segment distinction: Chinese says '作直线 CD' and 'CD 上任取 P' (the line through C and D), but English says 'draw CD' and 'Any P on CD', which conventionally denotes segment CD. The perpendicular bisector is the full line. Change to 'draw line CD' and 'any point P on line CD' (or 'line CD')."
+      }
+    ],
+    "evidence": [
+      "Page 2: for two equal circles whose centres are distance d apart, radius r > d/2 gives two intersections, r = d/2 gives one tangency point, and r < d/2 gives none; the card states these cases correctly.",
+      "Page 3 (zh-CN): with r > AB/2, C and D are distinct and satisfy AC=BC, AD=BD; hence both lie on the perpendicular bisector of AB, so line CD is that perpendicular bisector and every P on line CD has PA=PB. The English wording should say 'line CD'.",
+      "Page 4: assuming strict triangle inequalities for positive a,b,c, the circles centred at B and C with radii c and b intersect at two points; choosing either intersection gives non-collinear A with AB=c, AC=b, BC=a. The singular '取交点 A' / 'meet at A' is acceptable because either choice gives a valid triangle.",
+      "Pages 5-6: the practice and answer are linked by question_id/answer_to; the SSS proof OE=OF, CE=CF, OC common implies ∠EOC=∠FOC, but only for the chosen C. Because the answer does not require choosing the interior intersection, the construction could produce the external bisector; this is the page-6 defect.",
+      "Pages 1-7 are present in both languages and the instructional sequence cover → conditions → example → example → practice → answer → recap is complete; no figure was supplied, so no diagram-coordinate check applies."
+    ]
+  }
+}
