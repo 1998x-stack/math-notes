@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S2-C13-003",
+  "fingerprint": "4f0e92656f93633de79b4cff7be5be2bfb26ff52ad719c9602c0fdd83f045f05",
+  "call_id": "169f8ae2e5024158b8597b03e0e3b554",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a7ca75e05ac24c699ca877d3f13a7f959ada973d5b179d3035ac75f893576e86",
+  "image_sha256": [],
+  "usage": {
+    "input": 52234,
+    "output": 20333,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19650,
+    "totalTokens": 72567
+  },
+  "outcome": "completed",
+  "output_sha256": "75308f77a3c4679702ed170253ffbbfa5d24f8d8ed0b5e21e0eabd1d43e22681",
+  "completed_at": "2026-12-16T21:18:41.702144+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "Both languages define corresponding angles as being on the same side of t and of 'the two lines' / '被截线同侧'. This literal rule is wrong or ambiguous and contradicts the deck's own corresponding pair ∠4/∠8: ∠4 lies between l1 and l2, while ∠8 lies below l2, so they are not on the same side of both intersected lines. Clarify that corresponding angles are on the same side of t and occupy the same relative position at each intersection (e.g. both lower-left), not that both are inside or on the same side of both lines."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The scene provides no visible numeric labels for the eight angles: all point objects have label:false, and the angle objects a1–a8 have no numeric label field. Yet pages 4–5 refer to ∠4 and ∠3, and the practice page omits the diagram. Add explicit 1–8 labels to the arcs and repeat or highlight the diagram with ∠3 on the practice card, or otherwise make the practice self-contained."
+      }
+    ],
+    "evidence": [
+      "Page 2 geometry: l1 is U(-6,2)–V(6,2), l2 is W(-6,-2)–X(6,-2), and t is Y(-3,-4)–Z(5,4) with equation y=x-1. Intersections are P(3,2) and Q(-1,-2); both lie on t and on their respective horizontal lines.",
+      "Numbering clockwise from top-left gives upper a1–a4 and lower a5–a8. Corresponding pairs are 1–5, 2–6, 3–7, 4–8; alternate interior pairs are 3–5 and 4–6; same-side interior pairs are 3–6 and 4–5.",
+      "Page 4: ∠4 is the upper lower-left interior angle; corresponding ∠8, alternate interior ∠6, same-side interior ∠5. These pairings are correct under the stated numbering.",
+      "Pages 5–6: ∠3 is the upper lower-right interior angle; corresponding ∠7, alternate interior ∠5, same-side interior ∠6. The answer key is correct under the stated numbering.",
+      "Page 3 definition check: ∠4 and ∠8 are corresponding, but ∠4 satisfies -2<y<2 while ∠8 has y<-2, so they lie on opposite sides of l2. The 'same side of the two lines' wording is therefore not mathematically adequate.",
+      "Page 2 visual check: all point objects have label:false; the angle objects are only a1...a8 and provide no specified visible numeric label. Cards 4 and 5 nevertheless use ∠4 and ∠3.",
+      "Translation check: zh-CN and en share card order, purposes, question_id/answer_to, figure_scene coordinates and constraints, and the same ∠4/∠3 pairings; the corresponding-angle wording defect appears in both languages."
+    ]
+  }
+}
