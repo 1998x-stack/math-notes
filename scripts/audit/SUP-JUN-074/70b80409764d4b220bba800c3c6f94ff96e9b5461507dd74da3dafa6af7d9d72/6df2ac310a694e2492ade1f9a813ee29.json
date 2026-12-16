@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-074",
+  "fingerprint": "70b80409764d4b220bba800c3c6f94ff96e9b5461507dd74da3dafa6af7d9d72",
+  "call_id": "6df2ac310a694e2492ade1f9a813ee29",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "dcb39717c892ec07d00907b00ed46fc9090f9aaf416582a64b3dda475e8a4eaf",
+  "image_sha256": [],
+  "repair_round": 3,
+  "usage": {
+    "input": 55823,
+    "output": 8535,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 6284,
+    "totalTokens": 64358
+  },
+  "outcome": "completed",
+  "output_sha256": "e255bb1e1ff7dc034e07fa021f277208458b9a544daee90b09ab615ec896ff2b",
+  "completed_at": "2026-12-16T23:32:16.312874+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "校园调查的完整数据流程",
+      "series": "初中 · 综合与实践｜项目建模",
+      "theme": "morandi",
+      "mode": "student-feed",
+      "goal": "设计并实施等概率抽样调查，用样本比例估计总体比例，并报告误差与因果边界。",
+      "platform": "xiaohongshu",
+      "stage": "middle-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "校园调查全流程",
+          "eyebrow": "初中 · 综合实践",
+          "lead": "用问题、问卷、等概率抽样和比例，完成一份有依据的校园调查。",
+          "purpose": "hook",
+          "cue": "先定问题",
+          "takeaway": "问题决定调查对象和证据。"
+        },
+        {
+          "layout": "concept",
+          "title": "先定问题与总体",
+          "lead": "把目标写成可回答的问题，并明确总体、时间和范围。",
+          "blocks": [
+            {
+              "title": "目标总体",
+              "text": "本校2026年五月全体在读学生；不是只调查某班。"
+            },
+            {
+              "title": "问卷设计",
+              "text": "每题只问一件事；选项互斥且覆盖全部可能回答。"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "对齐范围",
+          "takeaway": "总体写清时间、地点和对象。"
+        },
+        {
+          "layout": "comparison",
+          "title": "抽样要有代表性",
+          "lead": "从完整名单随机抽；避免只问方便找到的人。",
+          "blocks": [
+            {
+              "title": "只问朋友",
+              "text": "方便，但机会不等。",
+              "role": "wrong"
+            },
+            {
+              "title": "等概率随机",
+              "text": "每名在册学生机会相同。",
+              "role": "correct"
+            },
+            {
+              "title": "记录过程",
+              "text": "记录总体、名单、时间和 n。",
+              "role": "neutral"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "查名单",
+          "takeaway": "等概率随机有助于代表性；仍需报告无应答和抽样波动"
+        },
+        {
+          "layout": "derivation",
+          "title": "例题：整理并估计",
+          "lead": "从完整名单等概率随机抽 80 人；56 人说会自带水杯。求 p̂ 及其估计对象。",
+          "formula": "<math display=\"block\"><mi>p̂</mi><mo>=</mo><mfrac><mn>56</mn><mn>80</mn></mfrac><mo>=</mo><mn>0.70</mn><mo>=</mo><mn>70</mn><mo>%</mo></math>",
+          "blocks": [
+            {
+              "title": "计算与估计",
+              "text": "n=80（n>0），m=56；p̂=56/80=0.70=70%。样本比例估计总体比例，不是精确值。"
+            }
+          ],
+          "purpose": "example",
+          "cue": "求 p̂",
+          "takeaway": "样本比例估计总体，不是精确值。"
+        },
+        {
+          "layout": "concept",
+          "title": "练习：换一个样本",
+          "lead": "从本校 2026 年五月全体在读学生的完整名单中，等概率随机抽 50 人；32 人选“步行上学”。求 p̂，并说明可作什么推断。",
+          "blocks": [
+            {
+              "title": "要求",
+              "text": "写出 m、n 和 p̂；说明总体、方法、估计边界，以及调查不能单独断言因果。"
+            }
+          ],
+          "purpose": "practice",
+          "cue": "独立试做",
+          "takeaway": "先算比例，再写推断边界。",
+          "question_id": "survey-practice-1"
+        },
+        {
+          "layout": "concept",
+          "title": "答案与反馈",
+          "lead": "m=32，n=50；p̂ 是估计值。",
+          "formula": "<math display=\"block\"><mi>p̂</mi><mo>=</mo><mfrac><mn>32</mn><mn>50</mn></mfrac><mo>=</mo><mn>0.64</mn><mo>=</mo><mn>64</mn><mo>%</mo></math>",
+          "blocks": [
+            {
+              "title": "推断",
+              "text": "64% 估计本校2026年五月在读学生的步行比例；报告不确定性；不可仅凭调查断言因果。"
+            }
+          ],
+          "purpose": "answer",
+          "cue": "对答案",
+          "takeaway": "随机样本可估计总体，但非精确值；不可仅凭调查断言因果。",
+          "answer_to": "survey-practice-1"
+        },
+        {
+          "layout": "concept",
+          "title": "误差从哪里来",
+          "lead": "抽样、无应答、措辞和记录都可能带来误差。",
+          "blocks": [
+            {
+              "title": "误差来源",
+              "text": "抽样波动、无应答、措辞和记录错误都会影响结果。"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "列出误差",
+          "takeaway": "把误差来源和影响写清。"
+        },
+        {
+          "layout": "concept",
+          "title": "报告与改进",
+          "lead": "报告时写总体、样本、p̂、方法和不确定性。",
+          "blocks": [
+            {
+              "title": "报告与改进",
+              "text": "报告方法和不确定性；扩大随机样本、追踪无应答、预试问卷；不可仅凭调查断言因果。"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "写清边界",
+          "takeaway": "估计、误差和方法一起报告。"
+        },
+        {
+          "layout": "summary",
+          "title": "行动清单",
+          "lead": "按顺序完成，并记录每一步。",
+          "blocks": [
+            {
+              "title": "计划",
+              "text": "问题→总体→问卷→等概率随机样本。"
+            },
+            {
+              "title": "报告",
+              "text": "整理数据→求 p̂→报告方法、不确定性、改进与因果边界。"
+            }
+          ],
+          "purpose": "action",
+          "cue": "照单执行",
+          "takeaway": "每一步都留下可复核记录。"
+        }
+      ]
+    },
+    "en": {
+      "title": "School survey: complete data flow",
+      "series": "Middle school · Integrated practice | Project modelling",
+      "theme": "morandi",
+      "mode": "student-feed",
+      "goal": "Design and run an equal-chance survey, estimate a population proportion, and report uncertainty and causal limits.",
+      "platform": "xiaohongshu",
+      "stage": "middle-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "School survey flow",
+          "eyebrow": "Middle school · Projects",
+          "lead": "Use a question, questionnaire, random sample and proportion to complete an evidence-based survey.",
+          "purpose": "hook",
+          "cue": "Define the question",
+          "takeaway": "The question fixes the population and evidence."
+        },
+        {
+          "layout": "concept",
+          "title": "Define question and population",
+          "lead": "Turn the goal into a question; state population, time and scope.",
+          "blocks": [
+            {
+              "title": "Target population",
+              "text": "All students enrolled at the school in May 2026; not one class."
+            },
+            {
+              "title": "Questionnaire design",
+              "text": "Each item asks one thing; options are exclusive and cover all replies."
+            }
+          ],
+          "purpose": "explain",
+          "cue": "Fix the scope",
+          "takeaway": "State time, place and people."
+        },
+        {
+          "layout": "comparison",
+          "title": "Sampling must represent",
+          "lead": "Pick at random from a complete list; avoid convenient people.",
+          "blocks": [
+            {
+              "title": "Only friends",
+              "text": "Convenient, but chances are unequal.",
+              "role": "wrong"
+            },
+            {
+              "title": "Equal-chance random",
+              "text": "Same chance for every enrolled student.",
+              "role": "correct"
+            },
+            {
+              "title": "Record the process",
+              "text": "Record population, list, time and n.",
+              "role": "neutral"
+            }
+          ],
+          "purpose": "explain",
+          "cue": "Check the list",
+          "takeaway": "Equal chance aids representativeness; report non-response and sampling variation."
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: estimate p̂",
+          "lead": "From the complete list, sample 80 at random; 56 said they would bring their own water bottle. Find p̂ and what it estimates.",
+          "formula": "<math display=\"block\"><mi>p̂</mi><mo>=</mo><mfrac><mn>56</mn><mn>80</mn></mfrac><mo>=</mo><mn>0.70</mn><mo>=</mo><mn>70</mn><mo>%</mo></math>",
+          "blocks": [
+            {
+              "title": "Calculation and estimate",
+              "text": "n=80 (n>0), m=56; p̂=56/80=0.70=70%. This estimates the population proportion, not an exact value."
+            }
+          ],
+          "purpose": "example",
+          "cue": "Find p̂",
+          "takeaway": "A sample proportion estimates, not exactly."
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: another sample",
+          "lead": "From the May 2026 complete school list, randomly select 50 with equal chance; 32 chose “walk to school”. Find p̂ and state what can be inferred.",
+          "blocks": [
+            {
+              "title": "Task",
+              "text": "Write m, n and p̂; state population, method, estimate limits and why the survey alone does not establish causation."
+            }
+          ],
+          "purpose": "practice",
+          "cue": "Try it",
+          "takeaway": "Calculate, then state the limits.",
+          "question_id": "survey-practice-1"
+        },
+        {
+          "layout": "concept",
+          "title": "Answer and feedback",
+          "lead": "m=32, n=50; p̂ is an estimate.",
+          "formula": "<math display=\"block\"><mi>p̂</mi><mo>=</mo><mfrac><mn>32</mn><mn>50</mn></mfrac><mo>=</mo><mn>0.64</mn><mo>=</mo><mn>64</mn><mo>%</mo></math>",
+          "blocks": [
+            {
+              "title": "Inference",
+              "text": "64% estimates the proportion of enrolled students who walk to school in May 2026; report uncertainty; do not infer causation from the survey alone."
+            }
+          ],
+          "purpose": "answer",
+          "cue": "Check",
+          "takeaway": "Random sampling estimates, not exactly; do not infer causation from the survey alone.",
+          "answer_to": "survey-practice-1"
+        },
+        {
+          "layout": "concept",
+          "title": "Where error comes from",
+          "lead": "Sampling, non-response, wording and recording can all add error.",
+          "blocks": [
+            {
+              "title": "Error sources",
+              "text": "Sampling variation, non-response, wording and recording errors affect results."
+            }
+          ],
+          "purpose": "explain",
+          "cue": "List the errors",
+          "takeaway": "State each error and how it affects results."
+        },
+        {
+          "layout": "concept",
+          "title": "Report and improve",
+          "lead": "Report population, sample, p̂, method and uncertainty.",
+          "blocks": [
+            {
+              "title": "Report and improve",
+              "text": "Report method and uncertainty; enlarge random samples, follow up non-response and pilot the questionnaire; do not infer causation."
+            }
+          ],
+          "purpose": "explain",
+          "cue": "State limits",
+          "takeaway": "Report estimate, error and method together."
+        },
+        {
+          "layout": "summary",
+          "title": "Action checklist",
+          "lead": "Work in order and record each choice.",
+          "blocks": [
+            {
+              "title": "Plan",
+              "text": "Question → population → questionnaire → equal-chance random sample."
+            },
+            {
+              "title": "Report",
+              "text": "Organise data → find p̂ → report method, uncertainty, improvements and causal limits."
+            }
+          ],
+          "purpose": "action",
+          "cue": "Use the list",
+          "takeaway": "Keep a checkable record at every step."
+        }
+      ]
+    }
+  }
+}
