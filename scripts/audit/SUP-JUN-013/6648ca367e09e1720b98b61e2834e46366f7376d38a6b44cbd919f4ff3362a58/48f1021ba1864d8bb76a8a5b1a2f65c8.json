@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-013",
+  "fingerprint": "6648ca367e09e1720b98b61e2834e46366f7376d38a6b44cbd919f4ff3362a58",
+  "call_id": "48f1021ba1864d8bb76a8a5b1a2f65c8",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "3776bd4c2314b82bb6efe7fa32301641e2046ea5cf6f39c79ee1fc3990751389",
+  "image_sha256": [],
+  "usage": {
+    "input": 50839,
+    "output": 24234,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23730,
+    "totalTokens": 75073
+  },
+  "outcome": "completed",
+  "output_sha256": "85bb9dcd29957ede327969f2699334255ea2bd167a04ecf339dd6f29397dae1e",
+  "completed_at": "2026-12-16T21:48:51.299903+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Check leading term' is not equivalent to the Chinese '先看二次项系数' (check the coefficient of the quadratic term) and is inconsistent with page 2's 'leading coefficient'. Change it to 'Check leading coefficient'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English block says 'm>2: none' while Chinese says 'm>2：无实根' (no real roots). Replace 'none' with 'no real roots' to preserve the real-root domain and match the Chinese."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English summary says 'use the sign of Δ' but omits the Chinese instructional purpose '判断实根个数' (determine the number of real roots). Add 'to determine the number of real roots'."
+      }
+    ],
+    "evidence": [
+      "Page 2: For ax²+bx+c=0 with a≠0, Δ=b²−4ac; Δ>0 gives two distinct real roots, Δ=0 a repeated real root, Δ<0 no real roots. Correct.",
+      "Page 3: (m−1)x²+2x+1=0. At m=1, 2x+1=0 gives x=−1/2. For m≠1, Δ=2²−4(m−1)=8−4m. Δ>0 iff m<2 (with m≠1); Δ=0 at m=2; Δ<0 iff m>2. Correct.",
+      "Pages 4–5: (k−2)x²+4x+2=0. Need k−2≠0 and Δ=4²−4(k−2)(2)=32−8k>0, so k<4 with k≠2. At k=2 the equation is linear with one root; at k=4 Δ=0 so not two distinct. Correct.",
+      "Page 6: Degenerate a=0 cases can be linear, identity, or no solution; quadratic case uses sign of Δ. Mathematical content correct.",
+      "Translation comparison found the three P1 precision/omission issues above; no P0 mathematical errors were found."
+    ]
+  }
+}
