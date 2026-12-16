@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-029",
+  "fingerprint": "0b139706474938cb29184a5a01d903417ac63016a2d40416f5719d2cd4370eab",
+  "call_id": "3f15b989694140599c826caf96462d0d",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "49f0c6fc4b7bce5ca56e0004594c5720c421791a806f6a7150032e23c3a810be",
+  "image_sha256": [],
+  "usage": {
+    "input": 50916,
+    "output": 19724,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19004,
+    "totalTokens": 70640
+  },
+  "outcome": "completed",
+  "output_sha256": "6173e81a04eaf27cb3834040510854abb88421534aa1b8dd33ceac940393ee50",
+  "completed_at": "2026-12-16T23:03:08.416334+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English card 2 says 'Non-rejection ≠ independence.' This compares a decision with a property and omits 'proof'. Chinese says '未拒绝独立 ≠ 证明独立'. Reword as 'Failure to reject independence is not proof of independence.'"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Chinese eyebrow '先别计算期望' conflicts with the task '完成 2×2 表并算 χ²', which requires expected counts. English 'Try it first' is not equivalent. Replace with a clear cue such as '先查条件' or '独立完成' and align the English."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English practice lead says 'test sex and exercise at 5%' but omits 'whether ... are independent'. Chinese says '检验性别与运动是否独立'. Add the hypothesis being tested, e.g. 'test whether sex and exercise are independent at the 5% level.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Chinese/English answer lead says '在独立观测假设下，期望频数均为 25' / 'Under independent observations, all expected counts are 25.' Expected counts are computed from row and column totals under H0: the two variables are independent, not from independent observations. Reword as 'Using the row and column totals, each expected count is 25 (under H0: sex and exercise are independent).'"
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English recap says 'Not rejecting independence ≠ proof; rejecting independence ≠ causation.' The first clause is ambiguous and omits 'proof of independence'. Reword as 'Failure to reject independence is not proof of independence; rejecting independence does not imply causation.'"
+      }
+    ],
+    "evidence": [
+      "Page 3–4 example: rows 40/40, columns 50/30, n=80; expected counts 25,15,25,15; χ²=25/25+25/15+25/25+25/15=5.333...; df=1; 5% critical value 3.841; 5.33>3.841, so reject independence. Minimum expected count 15≥5. Calculation is correct.",
+      "Page 5–6 practice: rows 50/50, columns 50/50, n=100; expected counts all 25; χ²=(30−25)²/25+(20−25)²/25+(20−25)²/25+(30−25)²/25=4; 4>3.841, so reject independence at 5%. Correct under the uncorrected Pearson χ² formula used by this high-school scope.",
+      "Both languages use identical χ² MathML and matching numeric answers. No figure, figure_spec or figure_scene is present, so there is no diagram geometry to verify. The example is labelled as original/原创 and no exam provenance is claimed.",
+      "Translation checks found the page 5 English practice prompt incomplete, the page 5 Chinese eyebrow inconsistent with its task, the page 6 expected-count wording conflating independent observations with H0, and imprecise English conclusion wording on pages 2 and 7."
+    ]
+  }
+}
