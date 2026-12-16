@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S1-C15-006",
+  "fingerprint": "cdc6a00f261db405cf99be555daec013e0262f7cfab3e8f896f1afb17ba56546",
+  "call_id": "fa34caed0397487f9d6fb28a184cfbe6",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "0629bd910e4d3ff28075967ed6e2461736c9402e8d303ae9a2526e69cf99716c",
+  "image_sha256": [],
+  "usage": {
+    "input": 52157,
+    "output": 25494,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 24971,
+    "totalTokens": 77651
+  },
+  "outcome": "completed",
+  "output_sha256": "0fb74068f7e0e76580f6760fed84197ab6b64ffcc5b3a76e108a19a9a52d6883",
+  "completed_at": "2026-12-16T22:12:09.098937+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The English deck uses 'Cones'/'a cone' without 'right circular'; the sector-net claim and S_lat=πrl only hold for right circular cones. Add 'right circular' in the English title/cover and state it explicitly on page 2; optionally add '直圆锥/由直角三角形旋转得到' in Chinese."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English block text 'Axis: two congruent right triangles.' is a fragment and omits the explicit relation. Rewrite as 'The axis divides the isosceles axial section into two congruent right triangles.'"
+      }
+    ],
+    "evidence": [
+      "zh-CN/en p2: axial section is isosceles with equal sides l and base 2r; the altitude h splits it into two congruent right triangles with legs r and h, so l=√(r²+h²); r,h>0 is stated.",
+      "zh-CN/en p3: sector arc length is the base circumference 2πr, sector radius is l; sector area = ½(2πr)l = πrl, so S_lat=πrl is correct for a right circular cone.",
+      "zh-CN/en p4: r=3,h=4 gives l=√(9+16)=5; S_lat=π·3·5=15π; V=⅓π·3²·4=12π. All three answers match in both languages.",
+      "zh-CN/en p5-p6: r=5,h=12 gives l=√(25+144)=13; S_lat=π·5·13=65π; using h instead of l gives π·5·12=60π, exactly as the error-check states. Practice and answer IDs match and are adjacent.",
+      "zh-CN/en p7: S_total=πr²+πrl=πr(r+l) and V=⅓πr²h are correct; the summary correctly distinguishes using l for surface area and h for volume.",
+      "Translation check: numerical examples, answers, formulas, and feedback sequences match between zh-CN and en; the deck introduces no unsupported exam provenance. The remaining issues are the right-circular scope qualifier and one fragmentary English sentence."
+    ]
+  }
+}
