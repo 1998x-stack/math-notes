@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-033",
+  "fingerprint": "4e36a448ddd15f11612099ab9ca64007032e6150b26774346efb4d1f90487ccc",
+  "call_id": "c572035c5ded49159ad8ee0b3e51f92e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "c29f9895f2609ec7ceaccc3eac3aa9d4453a632a6a6bab3cc3b794f7e30ecb84",
+  "image_sha256": [],
+  "usage": {
+    "input": 50703,
+    "output": 13275,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12613,
+    "totalTokens": 63978
+  },
+  "outcome": "completed",
+  "output_sha256": "0cd640bb2c77296b90597d07b5c0118acc4ec12f660f102b9ced97b1d74ada13",
+  "completed_at": "2026-12-16T20:52:07.353976+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "The focal formula 90−80=10 is unlabeled and can be read as the value difference between the two data values 90 and 100. The actual value difference is 100−90=10; 90−80=10 is only the height of the 90 bar when the axis starts at 80. Correction: make the focal formula 100−90=10 for the value difference, and if 90−80=10 is retained, label it explicitly as the height of the 90 bar, with 100−80=20 for the other bar."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English takeaway omits the Chinese takeaway's explicit statement that the difference stays the same. Correction: render the English takeaway as 'Read values, check start; heights change, difference stays the same.' to preserve the mathematical and pedagogical equivalence."
+      }
+    ],
+    "evidence": [
+      "Page 1: 90 and 100 are values. Changing the axis start from 0 to 80 changes displayed bar heights from 90/100 to 10/20, while the value difference remains 100−90=10. The hook is mathematically valid.",
+      "Page 2: 90−80=10 and 100−80=20 correctly give bar heights when the axis starts at 80; 100−90=10 correctly gives the value difference. The Chinese takeaway explicitly says the difference is unchanged, but the English takeaway omits that point.",
+      "Page 3: The block correctly states the value difference as 100−90=10. However, the central formula is 90−80=10, which is the height of the 90 bar at axis start 80, not the difference between data values 90 and 100. Because the two calculations both equal 10, the unlabeled focal formula can hide the wrong method in an example about misleading axes.",
+      "Pages 4–5: Practice values 80 and 100 with axis start 70 give bar heights 80−70=10 and 100−70=30; actual difference 100−80=20. The answer page is arithmetically correct. The ratios 30:10=3:1 and 100:80=5:4 are also correct and support the statement that bar-height ratio is not the value ratio.",
+      "Page 6: The recap formula difference=larger−smaller and the warning not to use bar height in place of the value are mathematically correct.",
+      "Source check: Both decks identify the source as an editorial supplement to the 2022 compulsory education mathematics curriculum standard and explicitly state it is not an official excerpt; no false official-provenance claim was found."
+    ]
+  }
+}
