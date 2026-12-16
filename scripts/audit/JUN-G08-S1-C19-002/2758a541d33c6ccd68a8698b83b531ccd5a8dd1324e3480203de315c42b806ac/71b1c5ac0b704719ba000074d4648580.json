@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G08-S1-C19-002",
+  "fingerprint": "2758a541d33c6ccd68a8698b83b531ccd5a8dd1324e3480203de315c42b806ac",
+  "call_id": "71b1c5ac0b704719ba000074d4648580",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "ddf504bc91f5f8bf75e5c9ad16df8c137ff3e47976b6e496a100f5257947f57b",
+  "image_sha256": [],
+  "usage": {
+    "input": 51100,
+    "output": 14255,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13519,
+    "totalTokens": 65355
+  },
+  "outcome": "completed",
+  "output_sha256": "cd257788cea6693ab0253ab51416bfd9fb22a6e4e26c944173354b94cce8c909",
+  "completed_at": "2026-12-16T21:19:55.441455+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English 'Converse (false)' block does not explicitly state the converse 'If two angles are equal, then they are vertically opposite'; it only says 'Equal angles need not be vertically opposite' and gives a counterexample. This weakens the q⇒p modelling and attaches role='wrong' to a true explanatory sentence. Correction: state the false converse explicitly, then the counterexample, and keep role/wrong on the false proposition or restructure the block."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English 'Equal base angles ⇒ equal sides' is not a faithful translation of Chinese '若两角相等，则对边相等，所以等腰'. It drops the explicit triangle condition and uses 'base angles' in the antecedent, which can presuppose isosceles. Correction: write 'In a triangle, if two angles are equal, then the sides opposite them are equal; hence the triangle is isosceles', and make the original explicitly 'If a triangle is isosceles, then its two base angles are equal'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English practice prompt 'Original: A square has four equal sides' is not in explicit conditional form, unlike Chinese '若一个四边形是正方形，则它的四条边相等'. The converse is therefore ambiguous for a lesson about swapping condition and conclusion. Correction: write 'Original: If a quadrilateral is a square, then its four sides are equal. Write the converse and judge it...'."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English lead 'Swap, judge, then name a true converse' omits the requirement that the original theorem and its converse both be true before calling it a converse theorem. The block 3 text is correct, but the lead can imply any true converse qualifies. Correction: 'Swap, judge, and call the converse a converse theorem only when both the original theorem and its converse are true.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: p⇒q and q⇒p are exact converses; the definition and reciprocal-converse claim are correct in both languages.",
+      "Page 3: 'Vertical angles are equal' is true; its converse 'Equal angles are vertical angles' is false. Two 30° angles at different vertices are equal but cannot be vertically opposite because vertical angles share a vertex; one counterexample suffices.",
+      "Page 4: In a triangle, equal base angles imply equal opposite sides, so the original and converse are both true and the converse is a converse theorem. The English wording must retain the triangle condition and avoid circular 'base angles' phrasing.",
+      "Pages 5–6: The converse of the Chinese conditional is 'If a quadrilateral has four equal sides, then it is a square', which is false. A non-square rhombus, e.g. side 1 with angles 60°/120°, is a valid counterexample; the displayed answer and counterexample are mathematically correct.",
+      "Page 7: The three-step method is sound: swap, test, and name a converse theorem only when both the original theorem and its converse are true.",
+      "No figure inputs are present, so there are no SVG geometry, coordinate, label, or figure-answer leakage checks to fail. The practice answer q1 appears only on page 6, so no answer leakage on page 5."
+    ]
+  }
+}
