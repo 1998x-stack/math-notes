@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S1-C04-02",
+  "fingerprint": "9089b21b4f059e58f0c11f41b92991152ea1c72b067999870542abc22d7fff72",
+  "call_id": "4648fe6606d44e3f99e609fbccec5792",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "648200ba013ff58e649d051d01f89444629e7f1e48ba34601f9408ceef3be9e1",
+  "image_sha256": [],
+  "usage": {
+    "input": 51832,
+    "output": 21077,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20495,
+    "totalTokens": 72909
+  },
+  "outcome": "completed",
+  "output_sha256": "b15f93e17d1ce234446c34285b822fcc290802efda5a973ecc51d6661e801fac",
+  "completed_at": "2026-12-16T22:51:12.559638+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English eyebrow says 'Discrete variables' but Chinese says '离散随机变量'; use 'Discrete random variables' to preserve the precise A-Level term."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English takeaway 'Var(X) averages squared deviations' omits the probability weighting in Chinese '偏离平方的加权平均'; change to 'Var(X) is the probability-weighted average of squared deviations'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English conditions 'Sum 1; each from 0 to 1' are telegraphic and omit 'probabilities'; write 'Probabilities sum to 1; each probability lies between 0 and 1' to match Chinese and avoid ambiguity."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English lead 'average squared deviations' again omits 'probability-weighted', and the block titled 'Spread' actually calculates E(X²)=1.7, not the variance/spread (Var=0.49). Rename the block to 'Explanation' or 'Mean-square calculation' and state the weighting."
+      }
+    ],
+    "evidence": [
+      "Definitions checked: E(X)=Σx p(x); Var(X)=Σ(x−μ)²p(x)=E(X²)−[E(X)]². The table context supplies a finite discrete support with probabilities summing to 1.",
+      "Example X pages 3–4: probabilities 0.2+0.5+0.3=1; E(X)=0×0.2+1×0.5+2×0.3=1.1; E(X²)=0+0.5+1.2=1.7; Var(X)=1.7−1.1²=0.49.",
+      "Practice Y pages 5–6: probabilities 0.5+0.3+0.2=1; E(Y)=0×0.5+2×0.3+4×0.2=1.4; E(Y²)=0+1.2+3.2=4.4; Var(Y)=4.4−1.4²=2.44. Page 6 matches page 5 and page 5 does not leak the answer.",
+      "Translation comparison found the listed English wording issues; the Chinese formulas and numerical answers agree with the independent calculations.",
+      "Source scope is labeled as an editorial supplement to Cambridge 9709 S1 5.4; no fabricated exam question or official coverage claim was found. No figures are present, so no diagram geometry required validation."
+    ]
+  }
+}
