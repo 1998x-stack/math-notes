@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-M1-C01-05",
+  "fingerprint": "4d757dfc8ab79502d0c2c0082c401d97079b11ea37d08d03e0aaeb0e5b15f2f3",
+  "call_id": "6a34b72be3af4dcf8f2016843d1bd3b6",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "fcbefcbe190fdfd1ded749b41af6b5899d4d8a46e6939d40ca024a7d9585befd",
+  "image_sha256": [],
+  "usage": {
+    "input": 51181,
+    "output": 10488,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9998,
+    "totalTokens": 61669
+  },
+  "outcome": "completed",
+  "output_sha256": "20ec662317a1ce8a35f86ef659f0efca504fb2b66a2ccc6e011a31cfca3734a7",
+  "completed_at": "2026-12-16T23:36:21.204357+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Smooth contact forces' is not equivalent to Chinese '接触力与光滑模型' / topic title_en 'Contact forces and smooth surfaces'; it narrows the lesson to smooth contact and omits the model/rough-surface scope. Use 'Contact forces and the smooth model' (or the topic title) and make the lead include the purpose 'decide when friction is zero'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English friction block omits 'or tendency to slide' from Chinese '阻碍相对滑动或滑动趋势'; this weakens the static-friction concept. Add 'opposing relative sliding or the tendency to slide'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English 'At the point of sliding, f=μR' is ambiguous and can be read as kinetic sliding; Chinese '刚好要滑动时' means limiting equilibrium. Replace with 'When on the verge of sliding, f=μR'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English example says 'rough floor' but omits 'horizontal' (Chinese '粗糙水平地面'); the calculation R=mg=20 N assumes a horizontal floor. State 'rough horizontal floor'."
+      }
+    ],
+    "evidence": [
+      "Pages 1–7 re-solved: example R=2×10=20 N, required f=6 N, μR=0.4×20=8 N, 6≤8 so rest is possible; practice R=3×10=30 N, required f=10 N, μR=0.3×30=9 N, 10>9 so rest is impossible.",
+      "Card 2 formula F^2=R^2+f^2 is valid because R and f are perpendicular components of the contact force.",
+      "Card 3 smooth model f=0 is correct; card 4 static friction range 0≤f≤μR uses magnitude and is consistent with limiting equilibrium at f=μR.",
+      "Chinese deck is mathematically consistent; the listed issues are English translation/assumption precision defects, not P0 calculation errors."
+    ]
+  }
+}
