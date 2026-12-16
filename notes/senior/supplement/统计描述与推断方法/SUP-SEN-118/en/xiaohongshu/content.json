@@ -1,0 +1,166 @@
+{
+  "title": "Interpreting independence tests",
+  "series": "High-school statistics supplement | Independence tests",
+  "theme": "academic",
+  "mode": "student-feed",
+  "goal": "For a 2×2 table, compute expected counts and χ²; interpret reject or fail to reject at α, without claiming causation.",
+  "platform": "xiaohongshu",
+  "stage": "high-school",
+  "language": "en",
+  "content_type": "notes",
+  "cards": [
+    {
+      "layout": "cover",
+      "title": "Independence tests",
+      "purpose": "hook",
+      "eyebrow": "High-school statistics, student edition",
+      "lead": "Use χ² and expected counts to see why rejection is not causation.",
+      "cue": "Core reminder",
+      "takeaway": "Rejection is not proof of causation."
+    },
+    {
+      "layout": "concept",
+      "title": "What does χ² test?",
+      "purpose": "explain",
+      "eyebrow": "Concept",
+      "lead": "H0: independence; H1: not independent.",
+      "formula": "<math display=\"block\"><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><mo>∑</mo><mfrac><msup><mrow><mo>(</mo><msub><mi>O</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>−</mo><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>)</mo></mrow><mn>2</mn></msup><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mfrac></math>",
+      "blocks": [
+        {
+          "title": "Expected and decision",
+          "text": "Eij=row total×column total/n, Eij>0; if χ² exceeds the critical value or p<α, reject H0."
+        }
+      ],
+      "cue": "Order of checks",
+      "takeaway": "Compute expected counts first; small expected counts weaken the approximation."
+    },
+    {
+      "layout": "derivation",
+      "title": "Expected counts",
+      "purpose": "explain",
+      "eyebrow": "Derivation",
+      "lead": "Expected counts from marginal totals.",
+      "formula": "<math display=\"block\"><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>×</mo><msub><mi>C</mi><mi>j</mi></msub></mrow><mi>n</mi></mfrac></math>",
+      "blocks": [
+        {
+          "title": "df and small E",
+          "text": "2×2: df=1; r×c: df=(r−1)(c−1). If Eij<5, use Fisher for 2×2; merge only pre-specified categories."
+        }
+      ],
+      "cue": "Check conditions",
+      "takeaway": "Expected counts come from marginal totals, not observations; df is set by table structure."
+    },
+    {
+      "layout": "concept",
+      "title": "2×2 example: expected counts",
+      "purpose": "example",
+      "eyebrow": "Example",
+      "lead": "A, B: 40 each; success (S) vs failure (F).",
+      "blocks": [
+        {
+          "title": "Observed and totals",
+          "text": "A: 30 S, 10 F; B: 20 S, 20 F. Rows 40, 40; cols 50, 30; n=80."
+        },
+        {
+          "title": "Expected",
+          "text": "A: 25, 15; B: 25, 15; all >5."
+        }
+      ],
+      "cue": "Expected first",
+      "takeaway": "Marginal totals give expected counts; all >5 here."
+    },
+    {
+      "layout": "derivation",
+      "title": "Example: finding χ²",
+      "purpose": "example",
+      "eyebrow": "Example",
+      "lead": "Substitute all four cells into the χ² formula.",
+      "formula": "<math display=\"block\"><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>16</mn><mn>3</mn></mfrac><mo>≈</mo><mn>5.333</mn></math>",
+      "blocks": [
+        {
+          "title": "Substitute",
+          "text": "(30−25)²/25 + (10−15)²/15 + (20−25)²/25 + (20−15)²/15 = 16/3."
+        }
+      ],
+      "cue": "Deviation first",
+      "takeaway": "Divide each squared deviation by its expected count, then add."
+    },
+    {
+      "layout": "derivation",
+      "title": "Example: decision",
+      "purpose": "example",
+      "eyebrow": "Example",
+      "lead": "df=1, α=0.05, critical value 3.841.",
+      "formula": "<math display=\"block\"><mn>5.333</mn><mo>&gt;</mo><mn>3.841</mn></math>",
+      "blocks": [
+        {
+          "title": "Conclusion",
+          "text": "5.333>3.841, so reject independence; statistical judgement only."
+        }
+      ],
+      "cue": "Check critical value",
+      "takeaway": "χ²≈5.333>3.841: reject independence; not proof of causation."
+    },
+    {
+      "layout": "comparison",
+      "title": "Rejection ≠ causation",
+      "purpose": "explain",
+      "eyebrow": "Interpretation",
+      "lead": "Significance only means the data conflict with independence; also check sampling, definitions, confounders and effect size.",
+      "blocks": [
+        {
+          "title": "Wrong inference",
+          "text": "χ² significant, so the method causes success.",
+          "role": "wrong"
+        },
+        {
+          "title": "Correct statement",
+          "text": "At α=0.05, reject independence—a statistical judgement, not proof of causation.",
+          "role": "correct"
+        }
+      ],
+      "cue": "Error clue",
+      "takeaway": "Rejection is not causation; report α, df and conditions."
+    },
+    {
+      "layout": "concept",
+      "title": "Independent practice",
+      "purpose": "practice",
+      "eyebrow": "Practice",
+      "lead": "Find expected counts, then χ²; do not peek.",
+      "blocks": [
+        {
+          "title": "Data",
+          "text": "A: 24 success, 16 failure; B: 16 success, 24 failure; 40 each."
+        },
+        {
+          "title": "Task",
+          "text": "Find 4 expected counts and χ²; decide at α=0.05, df=1."
+        }
+      ],
+      "cue": "Try independently",
+      "takeaway": "Write expected counts and substitution, then compare with the critical value.",
+      "question_id": "q1"
+    },
+    {
+      "layout": "summary",
+      "title": "Practice feedback",
+      "purpose": "answer",
+      "eyebrow": "Answer",
+      "lead": "All 4 expected counts are 20; χ²=3.2.",
+      "blocks": [
+        {
+          "title": "Calculation",
+          "text": "(24−20)²/20+(16−20)²/20+(16−20)²/20+(24−20)²/20=3.2."
+        },
+        {
+          "title": "Decision",
+          "text": "df=1, α=0.05, critical value 3.841; 3.2<3.841, fail to reject independence."
+        }
+      ],
+      "cue": "Feedback",
+      "takeaway": "Failing to reject H0 means insufficient evidence; it does not prove independence or causation.",
+      "answer_to": "q1"
+    }
+  ]
+}
