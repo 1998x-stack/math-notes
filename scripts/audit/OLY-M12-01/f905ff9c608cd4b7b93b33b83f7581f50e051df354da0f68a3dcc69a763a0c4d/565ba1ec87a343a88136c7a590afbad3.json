@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M12-01",
+  "fingerprint": "f905ff9c608cd4b7b93b33b83f7581f50e051df354da0f68a3dcc69a763a0c4d",
+  "call_id": "565ba1ec87a343a88136c7a590afbad3",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "843d642068ff3bc5eb60051025bba278d2fd582a69b6e1c380b82ba3e42ee612",
+  "image_sha256": [],
+  "usage": {
+    "input": 53582,
+    "output": 28383,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 27542,
+    "totalTokens": 81965
+  },
+  "outcome": "completed",
+  "output_sha256": "4576ecca34434756555ee664ac05d79f2076ce6418f89bb4eaf741355d3f816f",
+  "completed_at": "2026-12-16T20:40:53.314929+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English goal is not pedagogically equivalent to the Chinese goal: zh-CN says '能按互斥区域填写人数，并求|A∪B|和都不属的人数' (can fill counts by mutually exclusive regions and find |A∪B| and the neither count), but en says 'Fill counts by region, then find |A∪B| and the neither count.' It loses the observable 'can' objective and uses the awkward noun phrase 'the neither count.' Correction: 'Can fill in counts by region and find |A∪B| and the number in neither set.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The concept page titled 'Four regions' / 'Four regions' does not explicitly define the four region names (A only, B only, A∩B, neither) or define cardinality notation |X| as the number of elements/students in X, yet later pages use '只属A', '只属B', '都不属', |A∪B| and |U|. For primary learners this is a definitional gap. Correction: Add explicit region labels/definitions and state '|X| means the number of people/elements in set X' on this page, or replace the notation with words at first use."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English practice instructions are weaker than the Chinese source: zh-CN cue '独立试做' means independent attempt, but en cue is only 'Try it'; zh-CN takeaway '写出各块，再翻页核对' explicitly says turn the page to check, but en says only 'Write each part, then check.' Correction: use 'Try independently' and 'Write each part, then turn the page to check.'"
+      }
+    ],
+    "evidence": [
+      "Page 2 geometry check: U is circle radius 4 at (0,0); A and B are radius 2.2 at (-1.5,0) and (1.5,0). The farthest A/B boundary point is 3.7 from O, so both circles lie inside U; the A/B overlap is the A∩B region, and the four regions are geometrically valid.",
+      "Page 3 arithmetic check: |A∪B|=12+10−5=17; neither=20−17=3; A only=12−5=7; B only=10−5=5; region sum 7+5+5+3=20.",
+      "Page 4 scatter check: DA has 7 points, DI 5, DB 5, DO 3. Samples verify placement: (0.3,0.8) is inside both A and B; (0,3) is inside U but outside both A and B. All 20 dots lie in the intended regions, and 7+5+5+3=20.",
+      "Page 5/6 exercise check: U=18, A=10, B=9, A∩B=2. A only=10−2=8; B only=9−2=7; |A∪B|=10+9−2=17; neither=18−17=1; region sum 8+7+2+1=18.",
+      "Page 7 summary logic is consistent with finite-set inclusion-exclusion and the computed values; no incorrect endpoint, equality, or complement assumption was found.",
+      "Source scope check: OLY-M12-01 is an editorial Olympiad outline, not a verified exam source; the deck does not claim exam-board or official provenance.",
+      "Translation comparison found the page 0 goal wording, page 5 independent-practice cue, and page 5 next-page-check takeaway differ pedagogically between zh-CN and en, matching the listed P1 issues."
+    ]
+  }
+}
