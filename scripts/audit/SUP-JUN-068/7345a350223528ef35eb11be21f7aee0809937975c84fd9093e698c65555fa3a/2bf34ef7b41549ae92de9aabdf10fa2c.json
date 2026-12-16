@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-068",
+  "fingerprint": "7345a350223528ef35eb11be21f7aee0809937975c84fd9093e698c65555fa3a",
+  "call_id": "2bf34ef7b41549ae92de9aabdf10fa2c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "7dde165d9f2f33fc0e4c6183c002207b2fbc83ecbfcad82e5a6837da538e3ac3",
+  "image_sha256": [],
+  "usage": {
+    "input": 51054,
+    "output": 24265,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23624,
+    "totalTokens": 75319
+  },
+  "outcome": "completed",
+  "output_sha256": "43be7b1b4f9089aace518c8213cc32e520d24c983ea7fc50e08215e828db0f6c",
+  "completed_at": "2026-12-16T23:29:43.753957+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English deck: histogram takeaway 'Equal widths: height ∝ frequency' omits the Chinese instruction to check the horizontal class width and vertical axis scale; caption says 'Width 5' rather than precise 'class width 5'. Correct to 'Equal class widths: bar height ∝ frequency; check the horizontal class width and vertical axis scale' and 'Class width 5'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "Chinese deck: wrong block says '纵轴不从0开始且不标断点，柱高差会被夸大.' A start below 0 does not exaggerate differences; only a truncated axis starting above 0 does. English correctly says 'A start above 0...'. Correct Chinese to '纵轴从0以上开始且不标断点，柱高差会被夸大.'"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English deck: practice says 'A school compares 4 clubs' and answer says 'compare 4 clubs', while Chinese says '比较4个社团人数' (compare the numbers in 4 clubs). This loses the count target. Correct to 'compares the numbers of students in 4 clubs' and 'compare the numbers in the 4 clubs'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both decks: cover promises '4类任务/4 tasks', but page 2 is titled '3类任务，3种图/3 tasks, 3 charts' without 'first' or 'common'. This makes the sequence appear inconsistent before page 3 introduces the fourth task. Change to '前3类任务，3种图'/'First 3 tasks, 3 charts' or '3种常用图'/'3 common charts'."
+      }
+    ],
+    "evidence": [
+      "Page 3 histogram: class width 5 × heights (2,4,5,3) = frequencies (10,20,25,15); total area 70 = total frequency 10+20+25+15; y-max 6 > 5; data correct.",
+      "Page 4: 20%×360°=72°, 30%→108°, 10%→36°, 40%→144°; sum 72+108+36+144=360°; shares 20+30+10+40=100%; correct.",
+      "Pages 6-7: bar chart is appropriate for comparing counts; pie is valid only for mutually exclusive and exhaustive categories; overlapping shares can be shown with separate percentage bars; answer logic is mathematically sound.",
+      "Page 5: English 'above 0' is precise; Chinese 'not from 0' is broader and would falsely include a baseline below 0.",
+      "Page 2 title conflicts with the cover's four-task promise before page 3 adds the fourth task."
+    ]
+  }
+}
