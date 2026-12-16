@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-051",
+  "fingerprint": "4bac4774cddcfa99b8525f76819b1abc7353bb90ad513de335eb18c2d5c0159f",
+  "call_id": "4f7e176fa28f4989a6c5e5e08ef3dc2f",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "43aaec55e6db4f34499e7be1bbe370111516b948cad1505e55faf288d4e06bff",
+  "image_sha256": [],
+  "usage": {
+    "input": 52570,
+    "output": 12577,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12166,
+    "totalTokens": 65147
+  },
+  "outcome": "completed",
+  "output_sha256": "ff25af3d894a540b8c3dd1785ecc2de920d0a8e44681edd28c7ac2276822793c",
+  "completed_at": "2026-12-16T23:06:33.476896+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "Both decks reframe SUP-SEN-051 as closed-form induction only: the selected topic is '递推数列的不变量与归纳证明' (induction and invariants for recurrences), but no invariant is defined, conjectured, or proved. Add a small invariant example and its induction proof, or obtain an explicit scope change to closed forms only before release."
+      }
+    ],
+    "evidence": [
+      "Pages 3-5 (zh-CN and en): for a_{n+1}=2a_n+1 with a_1=1, base a_1=1=2^1−1; if a_k=2^k−1 then a_{k+1}=2(2^k−1)+1=2^{k+1}−1. The induction step is correct.",
+      "Pages 6-7 (zh-CN and en): for b_{n+1}=b_n+2n+1 and b_1=1, base 1=1^2; if b_k=k^2 then b_{k+1}=k^2+2k+1=(k+1)^2. The exercise and answer agree.",
+      "Page 2 correctly states simple induction: verify P(1), then prove P(k)⇒P(k+1) for all k≥1; page 8 repeats the checklist without adding a false claim.",
+      "Sentence-by-sentence comparison found the worked recurrence proof, practice statement, and answer mathematically equivalent in Chinese and English; no figure geometry is present to validate."
+    ]
+  }
+}
