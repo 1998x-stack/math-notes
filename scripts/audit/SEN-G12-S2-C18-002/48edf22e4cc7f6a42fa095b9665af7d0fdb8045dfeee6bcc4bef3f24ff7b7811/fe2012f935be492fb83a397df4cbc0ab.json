@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S2-C18-002",
+  "fingerprint": "48edf22e4cc7f6a42fa095b9665af7d0fdb8045dfeee6bcc4bef3f24ff7b7811",
+  "call_id": "fe2012f935be492fb83a397df4cbc0ab",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6f5551de334a4a4b976ad508cf87bca1e6bcf408b4e3f662785b272d9ac21ca1",
+  "image_sha256": [],
+  "usage": {
+    "input": 51123,
+    "output": 17400,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16816,
+    "totalTokens": 68523
+  },
+  "outcome": "completed",
+  "output_sha256": "464051ed796238b9455b082dfc1143700c47ff89232f4a80c7ba793166c1a65b",
+  "completed_at": "2026-12-16T22:16:36.335309+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English takeaway says 'Without replacement, individual inclusion probability is n/N.' It drops the Chinese condition '简单随机' (simple random sampling); as written it falsely generalizes n/N to any without-replacement scheme. Reword to: 'In simple random sampling without replacement, each individual's inclusion probability is n/N.'"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English simple-random block 'Size 3: 1/220; individual: 3/12=1/4' is not equivalent to the Chinese '指定3元子集概率1/220；指定个体入样概率3/12=1/4'. 'Size 3: 1/220' is ambiguous/false as a probability of a size-3 subset and omits 'specified'. Reword to: 'A specified 3-element subset has probability 1/220; a specified individual has inclusion probability 3/12=1/4.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: Chinese conditions the n/N statement on simple random sampling; English omits this, so the takeaway is not mathematically equivalent even though the card lead defines SRS.",
+      "Page 3: N=12, n=3, k=4; r=2 yields 2,6,10, all in 1..12; random r in {1,2,3,4} gives each individual inclusion probability 1/4=3/12.",
+      "Page 4: two strata of size 6, n=3 gives proportional shares 1.5 and 1.5; integer allocations 2+1 sum to 3, with fixed rates 2/6 and 1/6; randomizing which stratum receives the extra unit gives marginal 1/4.",
+      "Page 5: C(12,3)=220, so a specified 3-element subset has probability 1/220 and a specified individual has inclusion probability 3/12=1/4; systematic r=2 gives 2,6,10.",
+      "Pages 6-7: N=20, n=5, k=4, r=3 yields 3,7,11,15,19; design inclusion probability with random start in 1..4 is 5/20=1/4, while conditional on r=3 the sample is fixed.",
+      "Pages 1-7: no figure, domain, endpoint, source-provenance, or exam-attribution issue found; the Chinese deck's definitions and examples are consistent with the topic scope."
+    ]
+  }
+}
