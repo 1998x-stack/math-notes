@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G11-S2-C12-006",
+  "fingerprint": "2d3eb346cd6b1f97353de2ecdb483fe8c2980f37b9fafd6c65ba44504d4dec23",
+  "call_id": "79fea5d133ae4d4c90e69b7db23f35b6",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "0ebf11badd9504d4bb862eea2530cc7b72bd3c78528fb5b9b79b6c4193f1fd0d",
+  "image_sha256": [],
+  "usage": {
+    "input": 51873,
+    "output": 19343,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 18494,
+    "totalTokens": 71216
+  },
+  "outcome": "completed",
+  "output_sha256": "4d20fd95020ea726017d4e1fa48e9900fa1c4424cdbdbec71ef9b79cf91de09a",
+  "completed_at": "2026-12-16T22:03:44.097815+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "English card 6 labels the result 'Asymptotes and range' and gives only |x|≥4. For x²/16−y²/9=1, the y-values are all real (range = ℝ), while x≤−4 or x≥4 is the domain/x-extent. The English answer is therefore mathematically mislabeled and incomplete. Rename to 'domain/x-extent' (or 'allowed x-values') and state y∈R; update the goal and practice wording on pages 1, 2, 5 and 7 consistently."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The worked example's 'Asymptotes and range' block gives only |x|≥3 and omits y∈R. For x²/9−y²/16=1, the allowed points also have y∈R; add y∈R or explicitly label this as the x-extent, matching the fuller statement on page 2 and page 7."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The English card 3 cue 'See' and takeaway 'Set branch direction.' are not equivalent to the Chinese '看开口' and '渐近线定方向；关于两轴对称。'; the English deck omits the stated symmetry about both axes. Replace with a cue such as 'Check the opening' and a takeaway stating 'Asymptotes set the branch direction; the curve is symmetric about both axes.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: standard form x²/a²−y²/b²=1 with a>0, b>0 and foci on the x-axis; c²=a²+b², e=c/a>1, vertices (±a,0), allowed x-values |x|≥a, y∈R. Correct.",
+      "Page 3: figure_spec hyperbola a=2, b=1 implies asymptotes y=±(1/2)x and symmetry about both axes and the origin; the figure parameters match the formula, but the English takeaway omits the symmetry statement present in Chinese.",
+      "Page 4: independently solved x²/9−y²/16=1 gives a=3, b=4, c=√(9+16)=5, e=5/3, asymptotes y=±(4/3)x, x≤−3 or x≥3, y∈R. Numeric values are correct; y∈R is omitted from the displayed range line.",
+      "Page 5: practice equation x²/16−y²/9=1 correctly asks for a, b, c, e, asymptotes and allowed values; answer is withheld until the following card, and question_id/answer_to pair hyperbola-01 correctly.",
+      "Page 6: independently solved practice gives a=4, b=3, c=5, e=5/4, asymptotes y=±(3/4)x, x≤−4 or x≥4, y∈R. The numeric/asymptote values are correct, but English 'range' is the wrong label for |x|≥4 and y∈R is omitted.",
+      "Page 7: recap repeats c²=a²+b², e=c/a>1, y=±(b/a)x, |x|≥a, y∈R and the common error about a²/b² placement; formulas are correct, but the same English 'range' terminology issue remains across the deck.",
+      "Source check: the deck labels the examples as self-authored teaching examples and cites the immutable GitHub topic row; it does not claim an exam board source or original exam problem. The cover/goal narrows scope to a, b, c, e, asymptotes and the x/y extent, so no unsupported source provenance or false exam claim was found."
+    ]
+  }
+}
