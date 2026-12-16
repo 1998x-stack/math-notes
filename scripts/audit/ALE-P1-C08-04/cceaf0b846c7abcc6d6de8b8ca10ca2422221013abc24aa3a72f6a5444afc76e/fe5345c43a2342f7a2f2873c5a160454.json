@@ -1,0 +1,385 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P1-C08-04",
+  "fingerprint": "cceaf0b846c7abcc6d6de8b8ca10ca2422221013abc24aa3a72f6a5444afc76e",
+  "call_id": "fe5345c43a2342f7a2f2873c5a160454",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b8444080e03dc8c1d46354f04196936579d8533d7d7a929a937604c3dcc7a63e",
+  "image_sha256": [],
+  "repair_round": 6,
+  "usage": {
+    "input": 58826,
+    "output": 8326,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 4472,
+    "totalTokens": 67152
+  },
+  "outcome": "completed",
+  "output_sha256": "e021899d1fbe8a75f679a834a2d94323f3c3f770fec9652e0528c7761e219527",
+  "completed_at": "2026-12-16T22:31:50.317719+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "旋转体体积",
+      "series": "A-Level P1 · 积分应用",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "给定旋转轴和区域边界，能设置内外半径，并用 dx 或 dy 求旋转体体积，含 r=0 的圆盘情形。",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "旋转体体积",
+          "eyebrow": "A-Level · 积分应用",
+          "purpose": "hook",
+          "cue": "先设半径",
+          "lead": "绕 x 轴或 y 轴，先定半径再积分。",
+          "blocks": [
+            {
+              "title": "目标",
+              "text": "写出体积积分。",
+              "tone": "accent"
+            }
+          ],
+          "takeaway": "先定内外半径，再积分。"
+        },
+        {
+          "layout": "concept",
+          "title": "垫圈从哪里来",
+          "purpose": "explain",
+          "cue": "看截面",
+          "lead": "绕 x 轴旋转时，垂直于 x 轴的截面是圆环。",
+          "formula": "<math display=\"block\"><mi>V</mi><mo>=</mo><mi>π</mi><munderover><mo>∫</mo><mi>a</mi><mi>b</mi></munderover><mrow><mo>(</mo><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mo>)</mo></mrow><mi>d</mi><mi>x</mi></math>",
+          "blocks": [
+            {
+              "title": "面积",
+              "text": "外圆面积减内圆面积。",
+              "tone": "accent"
+            },
+            {
+              "title": "条件",
+              "text": "绕 x 轴：0≤r≤R；贴轴时 r=0。"
+            }
+          ],
+          "takeaway": "面积沿轴积分得体积。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例题：贴轴圆盘",
+          "purpose": "example",
+          "cue": "先认 r=0",
+          "lead": "y=√x、x 轴、x=0 与 x=4 围成的区域绕 x 轴旋转。",
+          "formula": "<math display=\"block\"><mi>V</mi><mo>=</mo><mi>π</mi><munderover><mo>∫</mo><mn>0</mn><mn>4</mn></munderover><mi>x</mi><mi>d</mi><mi>x</mi><mo>=</mo><mn>8</mn><mi>π</mi></math>",
+          "blocks": [
+            {
+              "title": "半径",
+              "text": "R²=(√x)²=x；r=0。",
+              "tone": "accent"
+            },
+            {
+              "title": "求值",
+              "text": "∫₀⁴x dx=8，所以 V=8π。"
+            }
+          ],
+          "takeaway": "r=0 时，垫圈公式变成圆盘公式。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例题：两条曲线",
+          "purpose": "example",
+          "cue": "定内外径",
+          "lead": "由 y=x² 与 y=x 围成的区域在 [0,1] 上绕 x 轴旋转。",
+          "formula": "<math display=\"block\"><mi>V</mi><mo>=</mo><mi>π</mi><munderover><mo>∫</mo><mn>0</mn><mn>1</mn></munderover><mrow><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>4</mn></msup><mo>)</mo></mrow><mi>d</mi><mi>x</mi></math>",
+          "blocks": [
+            {
+              "title": "半径",
+              "text": "外 R=x，内 r=x²。",
+              "tone": "accent"
+            },
+            {
+              "title": "检查",
+              "text": "在 [0,1] 上 x≥x²。"
+            }
+          ],
+          "takeaway": "先比较两曲线，再定内外半径。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例题：代入求值",
+          "purpose": "example",
+          "cue": "代入求值",
+          "lead": "用原函数在上下限处求差。",
+          "formula": "<math display=\"block\"><mi>V</mi><mo>=</mo><mi>π</mi><msubsup><mrow><mo>[</mo><mfrac><msup><mi>x</mi><mn>3</mn></msup><mn>3</mn></mfrac><mo>−</mo><mfrac><msup><mi>x</mi><mn>5</mn></msup><mn>5</mn></mfrac><mo>]</mo></mrow><mn>0</mn><mn>1</mn></msubsup><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mn>15</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "计算",
+              "text": "1/3−1/5=2/15。"
+            }
+          ],
+          "takeaway": "定积分值要代入上下限。"
+        },
+        {
+          "layout": "derivation",
+          "title": "例题：绕 y 轴",
+          "purpose": "example",
+          "cue": "改积分变量",
+          "lead": "由 x=y 与 x=√y 围成的区域在 0≤y≤1 上绕 y 轴旋转。",
+          "formula": "<math display=\"block\"><mi>V</mi><mo>=</mo><mi>π</mi><munderover><mo>∫</mo><mn>0</mn><mn>1</mn></munderover><mrow><mo>(</mo><mi>y</mi><mo>−</mo><msup><mi>y</mi><mn>2</mn></msup><mo>)</mo></mrow><mi>d</mi><mi>y</mi><mo>=</mo><mfrac><mi>π</mi><mn>6</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "半径",
+              "text": "外 R=√y，内 r=y。",
+              "tone": "accent"
+            },
+            {
+              "title": "求值",
+              "text": "∫₀¹(y−y²)dy=1/2−1/3=1/6，故 V=π/6。"
+            }
+          ],
+          "takeaway": "绕 y 轴时，截面沿 y 积分。"
+        },
+        {
+          "layout": "concept",
+          "title": "独立练习：垫圈体积",
+          "purpose": "practice",
+          "cue": "先设半径",
+          "lead": "y=2、y=x、x=0、x=1 围成的区域绕 x 轴旋转。求体积。",
+          "blocks": [
+            {
+              "title": "要求",
+              "text": "先设内外半径，再求体积。",
+              "tone": "accent"
+            }
+          ],
+          "takeaway": "写出积分后计算。",
+          "question_id": "ALE-P1-C08-04-Q1"
+        },
+        {
+          "layout": "derivation",
+          "title": "答案与反馈",
+          "purpose": "answer",
+          "cue": "核对内外径",
+          "lead": "先平方半径，再逐项积分。",
+          "formula": "<math display=\"block\"><mi>V</mi><mo>=</mo><mi>π</mi><munderover><mo>∫</mo><mn>0</mn><mn>1</mn></munderover><mrow><mo>(</mo><msup><mn>2</mn><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo></mrow><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mrow><mn>11</mn><mi>π</mi></mrow><mn>3</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "计算",
+              "text": "4−1/3=11/3，故 V=11π/3。",
+              "tone": "accent"
+            },
+            {
+              "title": "反馈",
+              "text": "漏掉内圆会得 4π，偏大。"
+            }
+          ],
+          "takeaway": "垫圈体积要减去内圆面积。",
+          "answer_to": "ALE-P1-C08-04-Q1"
+        },
+        {
+          "layout": "summary",
+          "title": "方法总结",
+          "purpose": "recap",
+          "cue": "先画截面",
+          "lead": "轴选变量；0≤r≤R，贴轴 r=0。",
+          "formula": "<math display=\"block\"><mi>V</mi><mo>=</mo><mi>π</mi><munderover><mo>∫</mo><mi>a</mi><mi>b</mi></munderover><mrow><mo>(</mo><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mo>)</mo></mrow><mi>d</mi><mi>x</mi></math>",
+          "blocks": [
+            {
+              "title": "绕 x 轴",
+              "text": "用 dx。"
+            },
+            {
+              "title": "绕 y 轴",
+              "text": "把 dx 换为 dy。"
+            }
+          ],
+          "takeaway": "先定内外半径，再积分。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Volumes of revolution",
+      "series": "A-Level P1 · Integration applications",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "Given an axis and boundary curves, set the radii and use dx or dy to find a volume, including the disk case r=0.",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Volumes of revolution",
+          "eyebrow": "A-Level · Integration",
+          "purpose": "hook",
+          "cue": "Radii first",
+          "lead": "x- or y-axis: set radii first.",
+          "blocks": [
+            {
+              "title": "Goal",
+              "text": "Write the volume integral.",
+              "tone": "accent"
+            }
+          ],
+          "takeaway": "Set radii before integrating."
+        },
+        {
+          "layout": "concept",
+          "title": "Washer slices",
+          "purpose": "explain",
+          "cue": "Slice view",
+          "lead": "For rotation about the x-axis, a slice perpendicular to the x-axis is a ring.",
+          "formula": "<math display=\"block\"><mi>V</mi><mo>=</mo><mi>π</mi><munderover><mo>∫</mo><mi>a</mi><mi>b</mi></munderover><mrow><mo>(</mo><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mo>)</mo></mrow><mi>d</mi><mi>x</mi></math>",
+          "blocks": [
+            {
+              "title": "Area",
+              "text": "Outer disk minus inner disk.",
+              "tone": "accent"
+            },
+            {
+              "title": "Condition",
+              "text": "About x-axis: 0≤r≤R; r=0 on the axis."
+            }
+          ],
+          "takeaway": "Integrate section area along the axis."
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: disk on axis",
+          "purpose": "example",
+          "cue": "Spot r=0",
+          "lead": "Rotate the region bounded by y=√x, the x-axis, x=0 and x=4 about the x-axis.",
+          "formula": "<math display=\"block\"><mi>V</mi><mo>=</mo><mi>π</mi><munderover><mo>∫</mo><mn>0</mn><mn>4</mn></munderover><mi>x</mi><mi>d</mi><mi>x</mi><mo>=</mo><mn>8</mn><mi>π</mi></math>",
+          "blocks": [
+            {
+              "title": "Radii",
+              "text": "R²=(√x)²=x; r=0.",
+              "tone": "accent"
+            },
+            {
+              "title": "Evaluate",
+              "text": "∫₀⁴x dx=8, so V=8π."
+            }
+          ],
+          "takeaway": "With r=0, the washer formula becomes the disk formula."
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: two curves",
+          "purpose": "example",
+          "cue": "Radii first",
+          "lead": "Rotate the region bounded by y=x² and y=x on [0,1] about the x-axis.",
+          "formula": "<math display=\"block\"><mi>V</mi><mo>=</mo><mi>π</mi><munderover><mo>∫</mo><mn>0</mn><mn>1</mn></munderover><mrow><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>4</mn></msup><mo>)</mo></mrow><mi>d</mi><mi>x</mi></math>",
+          "blocks": [
+            {
+              "title": "Radii",
+              "text": "Outer R=x; inner r=x².",
+              "tone": "accent"
+            },
+            {
+              "title": "Check",
+              "text": "On [0,1], x≥x²."
+            }
+          ],
+          "takeaway": "Compare curves before setting radii."
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: evaluate",
+          "purpose": "example",
+          "cue": "Evaluate",
+          "lead": "Subtract the antiderivative values at the limits.",
+          "formula": "<math display=\"block\"><mi>V</mi><mo>=</mo><mi>π</mi><msubsup><mrow><mo>[</mo><mfrac><msup><mi>x</mi><mn>3</mn></msup><mn>3</mn></mfrac><mo>−</mo><mfrac><msup><mi>x</mi><mn>5</mn></msup><mn>5</mn></mfrac><mo>]</mo></mrow><mn>0</mn><mn>1</mn></msubsup><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mn>15</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Calculation",
+              "text": "1/3−1/5=2/15."
+            }
+          ],
+          "takeaway": "Evaluate the definite integral at both limits."
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: about y-axis",
+          "purpose": "example",
+          "cue": "Change variable",
+          "lead": "Rotate the region bounded by x=y and x=√y for 0≤y≤1 about the y-axis.",
+          "formula": "<math display=\"block\"><mi>V</mi><mo>=</mo><mi>π</mi><munderover><mo>∫</mo><mn>0</mn><mn>1</mn></munderover><mrow><mo>(</mo><mi>y</mi><mo>−</mo><msup><mi>y</mi><mn>2</mn></msup><mo>)</mo></mrow><mi>d</mi><mi>y</mi><mo>=</mo><mfrac><mi>π</mi><mn>6</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Radii",
+              "text": "Outer R=√y; inner r=y.",
+              "tone": "accent"
+            },
+            {
+              "title": "Evaluate",
+              "text": "∫₀¹(y−y²)dy=1/2−1/3=1/6, so V=π/6."
+            }
+          ],
+          "takeaway": "For y-axis rotation, integrate slices along y."
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: washer volume",
+          "purpose": "practice",
+          "cue": "Set radii first",
+          "lead": "The region bounded by y=2, y=x, x=0 and x=1 is rotated about the x-axis. Find the volume.",
+          "blocks": [
+            {
+              "title": "Task",
+              "text": "Set both radii, then find the volume.",
+              "tone": "accent"
+            }
+          ],
+          "takeaway": "Write the integral, then evaluate.",
+          "question_id": "ALE-P1-C08-04-Q1"
+        },
+        {
+          "layout": "derivation",
+          "title": "Answer check",
+          "purpose": "answer",
+          "cue": "Check radii",
+          "lead": "Square, then integrate.",
+          "formula": "<math display=\"block\"><mi>V</mi><mo>=</mo><mi>π</mi><munderover><mo>∫</mo><mn>0</mn><mn>1</mn></munderover><mrow><mo>(</mo><msup><mn>2</mn><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo></mrow><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mrow><mn>11</mn><mi>π</mi></mrow><mn>3</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Calculation",
+              "text": "4−1/3=11/3; V=11π/3.",
+              "tone": "accent"
+            },
+            {
+              "title": "Feedback",
+              "text": "No inner disk: 4π, too big."
+            }
+          ],
+          "takeaway": "Washer: subtract inner disk.",
+          "answer_to": "ALE-P1-C08-04-Q1"
+        },
+        {
+          "layout": "summary",
+          "title": "Method summary",
+          "purpose": "recap",
+          "cue": "Sketch first",
+          "lead": "The axis sets the variable; 0≤r≤R, with r=0 on the axis.",
+          "formula": "<math display=\"block\"><mi>V</mi><mo>=</mo><mi>π</mi><munderover><mo>∫</mo><mi>a</mi><mi>b</mi></munderover><mrow><mo>(</mo><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mo>)</mo></mrow><mi>d</mi><mi>x</mi></math>",
+          "blocks": [
+            {
+              "title": "About x-axis",
+              "text": "Use dx."
+            },
+            {
+              "title": "About y-axis",
+              "text": "Replace dx by dy."
+            }
+          ],
+          "takeaway": "Set the radii, then integrate."
+        }
+      ]
+    }
+  }
+}
