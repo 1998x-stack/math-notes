@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-M1-C01-05",
+  "fingerprint": "4d757dfc8ab79502d0c2c0082c401d97079b11ea37d08d03e0aaeb0e5b15f2f3",
+  "call_id": "a14326e663a64578b325d259b562199c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "abec4bede4f3d67c6b6cf866f20119fcbc367f9174c0303af7f079089191f39c",
+  "image_sha256": [],
+  "usage": {
+    "input": 51090,
+    "output": 20133,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19342,
+    "totalTokens": 71223
+  },
+  "outcome": "completed",
+  "output_sha256": "5e0da7c5cada591f6bb20af3f99c05310cfdab892c2e76c688e0624d3ea8acaa",
+  "completed_at": "2026-12-16T23:34:19.174976+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck labels the series/eyebrow 'A-Level M1', but the supplied source is Cambridge 9709 Mechanics. 'M1' is not the 9709 component label and risks implying Edexcel M1. Relabel to 'A-Level Mechanics' or 'Cambridge 9709 Mechanics' unless Edexcel M1 scope is explicitly verified."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover/title 'Contact forces' omits the second learning object in the Chinese title '接触力与光滑模型'. Align the English title with 'Contact forces and smooth surfaces' (or equivalent) so the bilingual decks promise the same scope."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The displayed formula F=R+f uses scalar symbols even though R and f are perpendicular components. If F is the resultant magnitude, F^2=R^2+f^2; if it is a vector equation, it needs explicit vector notation. Correct both decks."
+      },
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "English lead says 'On a smooth surface only the normal reaction acts'. Weight and any applied forces still act; only the contact force has no tangential component. Reword both languages to 'the contact force has only a normal component; friction is zero'."
+      },
+      {
+        "page": 5,
+        "severity": "P0",
+        "message": "English example says 'rough floor: 6 N pull' and omits the Chinese conditions 'horizontal floor' and 'horizontal pull'. Without them R=mg=20 N is not justified; a pull with a vertical component would change R. Restore 'rough horizontal floor' and '6 N horizontal force' in English."
+      }
+    ],
+    "evidence": [
+      "p5 zh: R=mg=2x10=20 N; f=6 N; muR=0.4x20=8 N; 6<=8, so the static-rest assumption is consistent. p5 en omits 'horizontal' for floor/pull, so the same R calculation is not licensed.",
+      "p6: R=3x10=30 N; muR=0.3x30=9 N; required f=10 N; 10>9, so rest is impossible. p7 answer formula 10>9 and text match.",
+      "p2: R and f are perpendicular; for magnitudes F^2=R^2+f^2, not F=R+f. The vector equation needs explicit arrow or bold notation for F, R and f.",
+      "p3: A smooth surface removes friction only; weight W=mg still acts. 'Only the normal reaction acts' is false globally, even though the intended contact-force component statement is true.",
+      "p1: zh cover title includes both 'contact forces' and 'smooth model'; en cover title includes only 'Contact forces', so the bilingual cover scope is not equivalent.",
+      "p0: source path is Cambridge 9709 Mathematics 2026-2027 section 4.1, while the deck series says 'A-Level M1'; this is a source-label mismatch unless Edexcel M1 scope is separately established."
+    ]
+  }
+}
