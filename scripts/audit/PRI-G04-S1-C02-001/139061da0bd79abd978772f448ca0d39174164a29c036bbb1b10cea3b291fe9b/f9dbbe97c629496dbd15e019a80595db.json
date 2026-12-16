@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C02-001",
+  "fingerprint": "139061da0bd79abd978772f448ca0d39174164a29c036bbb1b10cea3b291fe9b",
+  "call_id": "f9dbbe97c629496dbd15e019a80595db",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "b6644458d942642f4b8ac4197d7b8a82bb9c26524312ebba36d48030cb8941ff",
+  "image_sha256": [],
+  "usage": {
+    "input": 51017,
+    "output": 28438,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 27846,
+    "totalTokens": 79455
+  },
+  "outcome": "completed",
+  "output_sha256": "9c0282860c62faa6128ab5db7a4ae6a4042a8ec7613e6c392b8ecf83c6f6fb5c",
+  "completed_at": "2026-12-16T20:17:39.838642+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Counting units & chart' omits the 'place-value order chart' meaning of 数位顺序表 and is less precise than topic title_en 'Place-value units and chart'. Use 'Counting units and place-value chart' or 'Place-value units and chart'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English title 'Ten-thousands: 4 places' omits 'group', unlike page 2 'Ones group: 4 places' and Chinese '万级'. It can be read as the ten-thousands place having four places. Change to 'Ten-thousands group: 4 places'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English title 'Hundred-millions: 4 places' omits 'group'; same issue as page 3. Also 'Left 4:' is terse. Change to 'Hundred-millions group: 4 places' and 'Move left 4 places:'."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English lead 'write the number in the ten-thousands group and the ones group' uses singular 'number' for two group values; Chinese '写出万级和个级上的数' is plural. Change to 'write the numbers in the ten-thousands group and the ones group'."
+      }
+    ],
+    "evidence": [
+      "Page 6: 123456789 grouped from right by 4 gives 1 | 2345 | 6789; the leftmost digit 1 is in 亿位 (hundred-millions place), so the stated highest place is correct.",
+      "Pages 7-8: 50607300 grouped from right by 4 gives 5060 | 7300; 万级=5060 and 个级=7300; the highest digit 5 is in 千万位 (ten-millions place), so the Chinese and English answers are mathematically correct.",
+      "Pages 2-4: Place/unit lists match the Chinese four-digit groups: 个级 ones/tens/hundreds/thousands; 万级 ten-thousands/hundred-thousands/millions/ten-millions; 亿级 hundred-millions/billions/ten-billions/hundred-billions (short scale).",
+      "Page 5: 10 ones=1 ten, 10 tens=1 hundred, 10 hundreds=1 thousand; adjacent-unit rate 10 is correct.",
+      "Translation comparison found the listed English wording/clarity defects; no mathematical P0 error was found in the examples or exercise."
+    ]
+  }
+}
