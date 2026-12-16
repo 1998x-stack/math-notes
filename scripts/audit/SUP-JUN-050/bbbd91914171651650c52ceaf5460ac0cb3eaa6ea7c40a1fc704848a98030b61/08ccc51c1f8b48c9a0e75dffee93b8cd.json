@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-050",
+  "fingerprint": "bbbd91914171651650c52ceaf5460ac0cb3eaa6ea7c40a1fc704848a98030b61",
+  "call_id": "08ccc51c1f8b48c9a0e75dffee93b8cd",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e91c8b7d40d6f01532910eba5806dbd3eb68756fcabb653f5966bf4379fbeae1",
+  "image_sha256": [],
+  "usage": {
+    "input": 50700,
+    "output": 13680,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13298,
+    "totalTokens": 64380
+  },
+  "outcome": "completed",
+  "output_sha256": "5ae4d669f697ed51ecafc7149d6f5f248f2aec4875a978e01f7de8f839aa7b2f",
+  "completed_at": "2026-12-16T23:18:08.854877+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English condition is weaker than the Chinese: 'For a nonnegative amount, a fall is at most 100%' only states that the initial amount is nonnegative; if the final amount may become negative, a fall can exceed 100% (for example, 100 to -50 is a 150% fall). Reword to 'When the amount must remain non-negative, a decrease cannot exceed 100%.'"
+      }
+    ],
+    "evidence": [
+      "Page 3: 100×1.20×0.80=96; (96−100)/100=−4%, so the worked example and '4% lower overall' are correct.",
+      "Page 5: 200×0.90×1.10=198; 198−200=−2, so the answer and '2 yuan below the original' are correct.",
+      "Page 6: 20% to 15% is 20−15=5 percentage points, and (15−20)/20=−25%, so the relative decrease is 25%.",
+      "Page 6: 1.20×0.80=0.96, i.e. a 4% decrease from the original, so 'not 0%, but 4% fall' is correct.",
+      "Page 2 formula Q2=Q0(1+r1)(1+r2) is correct for successive decimal rates; no figure objects are used, so there is no figure-geometry mismatch to check.",
+      "All six pages were compared across zh-CN and en; the only substantive translation/condition defect found is the page 2 decrease-bound wording."
+    ]
+  }
+}
