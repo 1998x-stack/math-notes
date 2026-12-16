@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G08-S1-C18-001",
+  "fingerprint": "87cf9efe23010c6624985aefa7735e55d2b696dccb28c5c6796c50f31ccddb25",
+  "call_id": "8e14055480784bdeb08613711a2b43a4",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a29fb6d7450bd5643bf9d22d22261a000b41d01ec771ab76ba5adf09bfc979ef",
+  "image_sha256": [],
+  "usage": {
+    "input": 51373,
+    "output": 21525,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 21094,
+    "totalTokens": 72898
+  },
+  "outcome": "completed",
+  "output_sha256": "4d9c5758aeff0f0a2bedc751cd1e5e95c56cd86ba75918433b5e8b084281fb38",
+  "completed_at": "2026-12-16T21:19:21.547774+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The English definition card says 'Each x has exactly one y', omitting the Chinese card's '定义域内' (in the domain). A function requires exactly one y for each x in its stated domain, not for every possible x. Revise to 'Each x in the domain has exactly one y'; the heading 'Test a function' is also ambiguous and could be 'Test for a function' or 'Function test'."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The summary line 'A function restricts each input, not each output' (and Chinese '函数只限制每个输入，不能限制每个输出') is misleading: a function does determine/restrict the output for each input. The intended point is that the uniqueness condition applies to inputs, and different inputs may share an output. Reword to 'Each input has exactly one output; different inputs may share an output.'"
+      }
+    ],
+    "evidence": [
+      "zh-CN p3: y=2x+1 on domain {1,2,3,4} gives y=3,5,7,9; each input has exactly one output.",
+      "zh-CN/en p4-p5: y=3x−1 on domain {0,1,2} gives y=−1,2,5; unique output per input, so it is a function.",
+      "zh-CN/en p6-p7: the relation has (1,1), (1,2), (2,3); x=1 has two y-values, so it is not a function.",
+      "The Chinese p2 definition correctly includes '对定义域内每一个x'; the English p2 definition drops this domain qualifier.",
+      "No figures are used; practice pages q1/q2 do not reveal answers, and their immediately following feedback pages are mathematically consistent."
+    ]
+  }
+}
