@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-120",
+  "fingerprint": "3cd5f2692726bf14e694a7fbc81631523e8598332cd5eb64775fd69a785db36f",
+  "call_id": "d941320b8d454294b782f5405b17ebd6",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "9cee7727f812230b078386440db05dbae501c0add37a5f267076f1d11435f622",
+  "image_sha256": [],
+  "usage": {
+    "input": 50866,
+    "output": 29173,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 28275,
+    "totalTokens": 80039
+  },
+  "outcome": "completed",
+  "output_sha256": "c1aa939d5e20af04b9223d1a735db100a222cc3a6a6d2a82ca5f1c2e8ec50e3c",
+  "completed_at": "2026-12-16T23:57:16.234698+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English goal says '1 extremum' for zh-CN '1 个极值点' and '2 observations with direction' for '2 次观测及变化方向'. An extremum value alone does not fix φ; the time of the extremum is needed, and the direction must be instantaneous at an observation. Revise to 'one extremum point (time and value), or two observations plus the instantaneous direction at one observation'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead/takeaway uses 'one extremum sets φ' and 'an extremum fixes phase', but zh-CN says '一个极值点' and the time of the extremum is required. Use 'one extremum point (time and value)' or 'the time of one extremum'."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English lead renders '初相' as 'φ phase'; use 'φ is the initial phase' because 2πt/T+φ is the full phase. The block also says '1 extremum' and '2 observations with direction'; use 'one extremum point' and specify 'instantaneous direction at one observation'."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "zh-CN lead says '由极值与周期先求 A、B', implying the period determines A and B. The period determines T; A and B come from the extrema. Revise to '由极值求 A、B，由周期得 T，再定 φ'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English title 'Feedback: model and phase' renders '初相' as 'phase'; use 'initial phase' to match the goal and avoid confusing φ with the full phase argument."
+      }
+    ],
+    "evidence": [
+      "Page 3 example, both languages: M=18, m=10 gives A=(18-10)/2=4 and B=(18+10)/2=14; T=24 gives 2π/T=π/12. At t=6, sin(π/2+φ)=-1 gives φ=π mod 2π; at t=18, 14+4 sin(5π/2)=18. The displayed model y=14+4 sin(πt/12+π) is correct.",
+      "Pages 4-5 practice, both languages: M=14, m=6 gives A=4 and B=10; T=24. At t=3, sin(π/4+φ)=-1 gives φ=5π/4 mod 2π; at t=15, 10+4 sin(5π/2)=14. The displayed model y=10+4 sin(πt/12+5π/4) is correct.",
+      "Page 2 condition check: with A=1,B=0,T=24,t1=0,t2=12,y1=0.5,y2=-0.5, both φ=π/6 and φ=5π/6 satisfy the two observations and the overall decrease; only instantaneous direction at an observation distinguishes them. The wording must state that condition.",
+      "Translation comparison: zh-CN uses '极值点' and '初相' on pages 1, 2, and 5; en uses 'extremum' and 'phase', losing the required time coordinate and the initial-phase distinction.",
+      "Page 4 zh-CN lead check: period does not determine A or B; it determines T. A and B are determined by the extrema, so the lead should separate those steps.",
+      "Source/scope: SUP-SEN-120 is an editorial_syllabus_extension with grade=null; the deck uses stage high-school and does not claim a specific grade, exam board, or official curriculum alignment. No false provenance found.",
+      "Difficulty: example and practice both use given extrema and period; practice changes the phase (min at T/8 rather than T/4), providing a genuine near transfer, not just a number swap."
+    ]
+  }
+}
