@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-P1-C01-04",
+  "fingerprint": "4ce03b9957fb4eee09c1e654cbdcef45fdd12337a5a87df05887557fed73c9b1",
+  "call_id": "fdb73ffe17dc4b028b4274943d8b3756",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "13f43a760d9d574d00c680a9bb0fc00e23999ef885b415df4e8773bfd9077a91",
+  "image_sha256": [],
+  "usage": {
+    "input": 52194,
+    "output": 23754,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23136,
+    "totalTokens": 75948
+  },
+  "outcome": "completed",
+  "output_sha256": "9cd3fa142686aeaeb1404a15be11fd48641f7dbc65753444e4173b036c480bfc",
+  "completed_at": "2026-12-16T22:33:49.248964+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English deck goal says 'For a non-vertical line y=mx+c or x=a', which ambiguously groups the vertical line x=a with the non-vertical case. Revise to 'For a non-vertical line y=mx+c, or for the vertical line x=a, ...' to match the zh-CN distinction."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead says only 'for x=a, substitute directly' and omits that x=a is the vertical-line case present in zh-CN. Add 'for the vertical line x=a' and, if space permits, 'to find intersections'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English cue 'Pairs' and takeaway 'Both hold' do not preserve zh-CN '有序对' and '两式均成立'. Use 'Ordered pairs' and 'Both equations hold' so the ordered-pair requirement and the two-equation check are explicit."
+      }
+    ],
+    "evidence": [
+      "Page 3 zh-CN/en: (0,1) satisfies y=x²−2x+1 because 0²−2·0+1=1 and y=x+1 because 0+1=1; (3,4) satisfies 9−6+1=4 and 3+1=4.",
+      "Page 4: substituting y=x+k into y=x²−2x+1 gives x²−3x+(1−k)=0, so Δ=(-3)²−4(1)(1−k)=5+4k; the stated 2/1/0 real-intersection classification is correct for this non-vertical line family.",
+      "Pages 5–6: x²−2x+2=2x−1 gives x²−4x+3=(x−1)(x−3)=0, hence (1,1) and (3,5); both pairs satisfy the parabola and line.",
+      "Page 3 figure scene: parabola y=x²−2x+1, line y=x+1, domains [-0.75,3.75], and bounds [-1,4]×[-3.5,9] contain both plotted intersections; plotted points A=(0,1), B=(3,4) are correct.",
+      "Page 2 method F(x,mx+c)=0 and the x=a special case are mathematically valid; no answer leakage on page 5 and page 6 is paired by q1/answer_to q1.",
+      "Translation check: the zh-CN deck states the vertical-line case and ordered-pair/equation check explicitly; the English deck compresses these terms, producing the P1 precision defects above."
+    ]
+  }
+}
