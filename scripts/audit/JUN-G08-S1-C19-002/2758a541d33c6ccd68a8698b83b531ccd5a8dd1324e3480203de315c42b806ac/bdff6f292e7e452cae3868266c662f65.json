@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G08-S1-C19-002",
+  "fingerprint": "2758a541d33c6ccd68a8698b83b531ccd5a8dd1324e3480203de315c42b806ac",
+  "call_id": "bdff6f292e7e452cae3868266c662f65",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "1fe324688a90f93485630ea567d334a8268eae72c2a0e497fca1bc9229f35b67",
+  "image_sha256": [],
+  "usage": {
+    "input": 51177,
+    "output": 19923,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19150,
+    "totalTokens": 71100
+  },
+  "outcome": "completed",
+  "output_sha256": "8393579eb8787b689b6b9f776f2bdc1c062b4228b012d43963749f934c1924b5",
+  "completed_at": "2026-12-16T21:23:42.997514+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The English card 4 is not a precise/complete translation of the Chinese definition and example. 'True converse: converse theorem' omits that the original proposition must already be a theorem; 'Equal angles imply an isosceles triangle' omits that the equal angles are two angles of the same triangle and drops the standard intermediate conclusion that the opposite sides are equal. Replace with: 'If a theorem's converse is true, it is called a converse theorem. Original: If a triangle is isosceles, then its two base angles are equal. Converse: If two angles of a triangle are equal, then the sides opposite them are equal; hence the triangle is isosceles.'"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English block headings on page 3 use 'True' and 'False' instead of the Chinese roles 'Original (true)' and 'Converse (false)', so the original/converse mapping is less clear. The heading/cue 'Counter'/'Find a counter' should also be 'Counterexample'/'Find a counterexample' (and page 6 'Use the counter' should be 'Use the counterexample')."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The practice/answer on pages 5-6 depends on '非正方形的菱形' / 'non-square rhombus'. The topic is grade 8 first semester chapter 19 and rhombus is not listed in the prerequisites; in many grade 8 sequences special quadrilaterals such as rhombus come later. Verify the exact curriculum edition, or replace/support the counterexample with a labelled equilateral quadrilateral whose sides are equal and angles are not all right, without assuming a later rhombus definition."
+      }
+    ],
+    "evidence": [
+      "Page 2: p⇒q and q⇒p are exact converses; swapping twice returns p⇒q, so the definition and double-swap claim are correct.",
+      "Page 3: '对顶角相等' is true and its converse '相等的角是对顶角' is false; two 30° angles at distinct vertices are equal but not vertically opposite, so the counterexample is valid.",
+      "Page 4: In Euclidean geometry, if a triangle is isosceles then its base angles are equal; conversely, if two angles of a triangle are equal then the sides opposite them are equal, so the triangle is isosceles. The zh-CN example and the converse-theorem label are mathematically correct.",
+      "Pages 5-6: The converse of 'square ⇒ four equal sides' is 'four equal sides ⇒ square'; this is false. A non-square rhombus has four equal sides and not all right angles, so the mathematical counterexample is valid; the open issue is prerequisite/scope support for naming rhombus.",
+      "Page 7: The three-step summary (swap, judge, name) matches the earlier definition and examples; no mathematical error found in the zh-CN deck.",
+      "Translation check: the English deck preserves the main structure but page 4 drops the triangle condition and the opposite-side equality step, and page 3/6 uses 'Counter' for '反例'; these are pedagogical/mathematical-precision issues, not generator failures."
+    ]
+  }
+}
