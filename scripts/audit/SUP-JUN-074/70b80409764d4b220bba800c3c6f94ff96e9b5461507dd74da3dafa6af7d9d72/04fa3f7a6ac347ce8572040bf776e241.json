@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-074",
+  "fingerprint": "70b80409764d4b220bba800c3c6f94ff96e9b5461507dd74da3dafa6af7d9d72",
+  "call_id": "04fa3f7a6ac347ce8572040bf776e241",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a6ddfbc2d23d6d346ed6b35a2984eeea506b781a9fa46bcf1dab9f37c6638e2a",
+  "image_sha256": [],
+  "usage": {
+    "input": 51116,
+    "output": 19853,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19331,
+    "totalTokens": 70969
+  },
+  "outcome": "completed",
+  "output_sha256": "cce1cd55c20b0858c812cad9ac0a49c18e6641f7841513c797a282b2edbe644d",
+  "completed_at": "2026-12-16T23:31:41.357596+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English practice says '32 choose walking' while the Chinese specifies '步行上学' (walk to school). This leaves the survey variable under-specified, and page 6 then says 'walking proportion' instead of 'proportion who walk to school'. Change to '32 chose \"walk to school\"' and 'the proportion of students who walk to school'."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English task says 'state ... estimate limits and causal limit'. This is ambiguous and can be read as confidence limits, which are not taught. The Chinese means what the estimate can support and why causation cannot be inferred. Replace with 'state what the estimate can and cannot support, and why the survey alone does not establish causation'."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English improvement list 'use larger random samples, follow-up, piloting' is grammatically inconsistent and omits the object of 'follow-up'. The Chinese '追踪无应答' specifically means follow up non-respondents. Replace with 'use larger random samples, follow up non-respondents, and pilot the questionnaire'."
+      }
+    ],
+    "evidence": [
+      "Page 4 example: 56/80 = 0.70 = 70%; n=80>0; p̂ is correctly described as an estimate of the population proportion, not an exact population value, in both languages.",
+      "Pages 5-6 practice/feedback: 32/50 = 0.64 = 64%; n=50>0; the practice card has question_id 'survey-practice-1' and the answer card has matching answer_to, so feedback is immediately adjacent.",
+      "Pages 2-3: target population is all enrolled students in May 2026; equal-chance sampling from a complete list is correctly contrasted with a convenience/friends sample; non-response and sampling variation are explicitly required in reporting.",
+      "Pages 7-8: the deck correctly refuses causal claims from survey data alone and keeps the middle-school/supplement scope broad rather than claiming a specific grade or official source.",
+      "No P0 arithmetic, domain, equality, endpoint, figure-answer, or answer-leakage error found; the remaining defects are P1 English wording/equivalence issues."
+    ]
+  }
+}
