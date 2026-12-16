@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-074",
+  "fingerprint": "70b80409764d4b220bba800c3c6f94ff96e9b5461507dd74da3dafa6af7d9d72",
+  "call_id": "f496ba48946540e49fba2b0c7c87f324",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e7dfd887dc2b86bdb928e8b511ed4f9d3e13c56ed50f4f3461cce0533fc20078",
+  "image_sha256": [],
+  "usage": {
+    "input": 51278,
+    "output": 13997,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13497,
+    "totalTokens": 65275
+  },
+  "outcome": "completed",
+  "output_sha256": "375c493a2961282cde0d839c4d9d8d2cbd7c4fa514064270bf65e4946a0543f3",
+  "completed_at": "2026-12-16T23:33:01.741767+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead says “random sample” while the Chinese says “等概率抽样” (equal-probability sampling), omitting the deck’s core design condition. Change to “equal-chance random sample.”"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English title “Sampling must represent” is incomplete and not equivalent to “抽样要有代表性.” Change to “Sampling should be representative” or “Representative sampling.”"
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "English lead “avoid convenient people” is non-idiomatic and can be misread as avoiding helpful people rather than avoiding convenience sampling. Change to “avoid convenience sampling” or “avoid only asking people who are easy to reach.”"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English example lead says “sample 80 at random,” omitting the Chinese condition “等概率随机抽.” Change to “take an equal-chance random sample of 80.”"
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "English takeaway “A sample proportion estimates, not exactly” is incomplete and omits the estimated object. Change to “A sample proportion estimates the population proportion; it is not exact.”"
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English takeaway “Random sampling estimates, not exactly” is grammatically incomplete and omits the population proportion. Change to “Random sampling can estimate the population proportion, but not exactly; do not infer causation from the survey alone.”"
+      }
+    ],
+    "evidence": [
+      "Page 4 arithmetic is correct: 56/80 = 0.70 = 70%.",
+      "Page 6 arithmetic is correct: 32/50 = 0.64 = 64%; page 5 does not reveal the answer, and page 6 answers it.",
+      "Both decks preserve the target population (school, May 2026, enrolled students), the p̂ = m/n condition n > 0, and the causal caution.",
+      "No P0 arithmetic, domain, endpoint, figure, or answer-key defect found; the defects are P1 bilingual precision and English clarity issues."
+    ]
+  }
+}
