@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-013",
+  "fingerprint": "6648ca367e09e1720b98b61e2834e46366f7376d38a6b44cbd919f4ff3362a58",
+  "call_id": "80bcac440873490e9dd76becc23389a7",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e666bde4136a8410bda7934acf72b27f2d518b7bc2c8db3e70a77c6c010ce503",
+  "image_sha256": [],
+  "usage": {
+    "input": 50819,
+    "output": 26217,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 25697,
+    "totalTokens": 77036
+  },
+  "outcome": "completed",
+  "output_sha256": "3f9e8c19893a6e0212e1b68a032124bb7cfa29a6ee1546653e12ceb5fb903bbd",
+  "completed_at": "2026-12-16T21:51:22.719717+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Summary card (both zh-CN and en) introduces 'identity'/'no solution' degenerate cases for a=0 that were never explained in pages 2–5; the only worked degenerate case is m=1 linear. This violates the Skill summary rule to recap only explained content. Correction: either remove 'identity/no solution' and state only the covered linear degenerate case, or add a prior explanation of the a=0, b=0 subcases before the summary."
+      }
+    ],
+    "evidence": [
+      "Page 2 zh/en: Δ=b²−4ac is correctly conditioned on a≠0; for real coefficients Δ>0/=/< gives two distinct real roots, a repeated real root, no real roots respectively.",
+      "Page 3 zh/en: (m−1)x²+2x+1=0; m=1 gives 2x+1=0 -> x=−1/2 (one root); m≠1 gives Δ=8−4m; with m≠1, Δ>0 iff m<2 (two distinct real roots), m=2 gives Δ=0 and double root x=−1, m>2 gives no real roots. Both languages agree.",
+      "Pages 4–5 zh/en: (k−2)x²+4x+2=0 with two distinct real roots requires k−2≠0 and Δ=16−8(k−2)=32−8k>0 -> k<4; combined answer k<4 and k≠2. Endpoints check: k=2 is linear 4x+2=0 (one root); k=4 gives Δ=0 (2x²+4x+2=0, repeated root −1). Both languages agree.",
+      "Page 6 zh/en: a≠0 and Δ sign recap is correct; a=0 linear case is correct; the added identity/no-solution cases are mathematically correct but not previously explained in the deck.",
+      "Translation/order check: both languages have the same six pages, purposes, formulas, inequalities, question_id q1 and answer_to q1; no mathematical divergence found.",
+      "Deck-level: source is editorial syllabus extension with grade=null; deck uses broad middle-school framing and does not claim an official grade or exam provenance."
+    ]
+  }
+}
