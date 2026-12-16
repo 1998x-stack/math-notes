@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G07-S1-C10-005",
+  "fingerprint": "ee959348b9718d6ab061bc29c108cea5c0c66c144c2998b680d10b1f2e970cc9",
+  "call_id": "4bb865f445ba4542870792b44d7616be",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "9284e1dc44440b6060f498563ebe861cdc39d58794142aa8c55feb3cf36ac7c3",
+  "image_sha256": [],
+  "usage": {
+    "input": 52397,
+    "output": 7773,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 7379,
+    "totalTokens": 60170
+  },
+  "outcome": "completed",
+  "output_sha256": "99d7e4c83565f113f7d3d1f16208723e7e1ae5995a3086a96d0d294f8e2245ce",
+  "completed_at": "2026-12-16T21:02:12.296398+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P0",
+        "message": "English title 'Divide by the reciprocal' states the wrong operation. It should be 'Multiply by the reciprocal' to match the Chinese title '乘以倒数', the displayed formula A/B ÷ C/D = A/B · D/C, and the takeaway."
+      }
+    ],
+    "evidence": [
+      "Page 3: (x^2−1)/(x+2)·(x+2)/(x−1) = [(x−1)(x+1)(x+2)]/[(x+2)(x−1)] = x+1; original denominators require x≠−2 and x≠1. Spot-check x=0: LHS=1, RHS=1.",
+      "Pages 5–6: (x^2−4)/(x+3) ÷ (x−2)/(x+3) = [(x−2)(x+2)/(x+3)]·[(x+3)/(x−2)] = x+2; restrictions are x≠−3 and x≠2. Spot-check x=0: LHS=2, RHS=2; x=1: LHS=3, RHS=3.",
+      "Pages 2, 4, 7: multiplication rule requires B,D≠0; division rule requires B,C,D≠0; both are consistent with the displayed formulas.",
+      "Chinese deck and English deck otherwise match page by page in definitions, worked example, practice, answer, restrictions, and summary; no figure or source-provenance issue found.",
+      "The only translation/mathematical mismatch found is the page 4 English title, which contradicts the correct formula and takeaway on the same card."
+    ]
+  }
+}
