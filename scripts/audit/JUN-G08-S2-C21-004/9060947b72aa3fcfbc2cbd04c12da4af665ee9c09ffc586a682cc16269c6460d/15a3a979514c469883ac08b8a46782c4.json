@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G08-S2-C21-004",
+  "fingerprint": "9060947b72aa3fcfbc2cbd04c12da4af665ee9c09ffc586a682cc16269c6460d",
+  "call_id": "15a3a979514c469883ac08b8a46782c4",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "78b57c015e4ad053cc851a4771381ef90055dc3c83efa95421c2d13c1da29be6",
+  "image_sha256": [],
+  "usage": {
+    "input": 51189,
+    "output": 16654,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16015,
+    "totalTokens": 67843
+  },
+  "outcome": "completed",
+  "output_sha256": "6128d4dd447af1d05c5d9f74d430cbc903d8343441adcdd302c1fad2fe3e86ed",
+  "completed_at": "2026-12-16T21:24:12.175868+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The universal method statement is not always valid: zh-CN says to solve the linear equation for y and then guarantees a quadratic in x; en says the same. If the linear equation is x=2, it cannot be solved for y; substituting y=1−x into (x+y)^2=0 gives 1=0, not a quadratic. Correct both languages to: solve the linear equation for a suitable unknown (y if its coefficient is nonzero, otherwise x), then simplify the resulting one-variable equation, which may be quadratic, linear, or inconsistent."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The first recap block is not translation-equivalent: zh-CN “方程组中有一个一次方程时，才用本页代入法” states a necessary condition for this page’s method, while en “Use substitution when one equation is linear” states a sufficient condition and omits “本页代入法”. Align the scope wording, e.g. zh-CN “本页方法适用于含一个一次方程的二元二次方程组” and en “This page’s method applies to a two-variable system containing one linear equation.”"
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover title is incomplete relative to the Chinese: zh-CN “一次与二次方程组” names a system, while en “Linear and Quadratic” is an adjective phrase and omits “Systems”. Use “Linear and Quadratic Systems” or “Systems of Linear and Quadratic Equations” on the English cover."
+      }
+    ],
+    "evidence": [
+      "zh-CN p3 / en p3: y=5−x; x(5−x)=6 gives x²−5x+6=0, x=2,3. (2,3): 2+3=5 and 2×3=6; (3,2): 3+2=5 and 3×2=6. Both are correct.",
+      "zh-CN p4–5 / en p4–5: y=4−x; x²+(4−x)²=10 gives 2x²−8x+6=0, then x²−4x+3=0, x=1,3. (1,3): 1+3=4, 1²+3²=10; (3,1): 3+1=4, 3²+1²=10. Both are correct; p4 does not leak them.",
+      "p2 universal claim is false: linear x=2 cannot be solved for y, and substituting y=1−x into (x+y)²=0 gives 1=0, not a quadratic in x.",
+      "p1 and p6 translation mismatches are as listed; the worked examples and practice answers are mathematically identical across languages."
+    ]
+  }
+}
