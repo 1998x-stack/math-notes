@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-051",
+  "fingerprint": "4bac4774cddcfa99b8525f76819b1abc7353bb90ad513de335eb18c2d5c0159f",
+  "call_id": "f02f44935eb54d989d115bf2abb970a2",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "afcf2db6252589389b5238062bce00b9e397037e68805b642c03cd3f4886032f",
+  "image_sha256": [],
+  "repair_round": 5,
+  "usage": {
+    "input": 56756,
+    "output": 4392,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 290,
+    "totalTokens": 61148
+  },
+  "outcome": "completed",
+  "output_sha256": "8a4dc06668c79f1c75a9050c9e6829921fe0ea85cebb5895eb94ebbb2a2fdf83",
+  "completed_at": "2026-12-16T23:07:51.851178+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "递推数列的不变量",
+      "series": "高中数学 · 数列证明",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "能找出递推数列的不变量，并用数学归纳法证明它对所有项成立。",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "递推数列的不变量",
+          "eyebrow": "高中 · 数列证明",
+          "lead": "用不变量把递推式变成可归纳的结论。",
+          "blocks": [
+            {
+              "title": "目标",
+              "text": "找出不变量并完成归纳。",
+              "tone": "accent"
+            }
+          ],
+          "takeaway": "先找不变量，再归纳。",
+          "cue": "归纳",
+          "purpose": "hook"
+        },
+        {
+          "layout": "concept",
+          "title": "归纳模板",
+          "lead": "先验证 P(1)；再证明：若 P(k) 成立，则 P(k+1) 成立。",
+          "formula": "<math display=\"block\"><mrow><mi>P</mi><mo>(</mo><mi>k</mi><mo>)</mo><mo>⇒</mo><mi>P</mi><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "基础",
+              "text": "验证 P(1)。"
+            },
+            {
+              "title": "递推",
+              "text": "若 P(k) 真，则证 P(k+1)。"
+            }
+          ],
+          "takeaway": "基础加递推，覆盖所有 n≥1。",
+          "cue": "检查清单",
+          "purpose": "explain"
+        },
+        {
+          "layout": "derivation",
+          "title": "例题：猜不变量",
+          "lead": "由递推式和起点尝试构造不变量。",
+          "formula": "<math display=\"block\"><mrow><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>2</mn><msub><mi>a</mi><mi>n</mi></msub><mo>+</mo><mn>1</mn><mo>,</mo><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "候选",
+              "math": "<math display=\"block\"><mrow><msub><mi>c</mi><mi>n</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>+</mo><mn>1</mn></mrow><msup><mn>2</mn><mi>n</mi></msup></mfrac></mrow></math>"
+            }
+          ],
+          "takeaway": "先猜 c_n；下一张验证起点。",
+          "cue": "找规律",
+          "purpose": "example"
+        },
+        {
+          "layout": "derivation",
+          "title": "例题：验证起点",
+          "lead": "把 n=1 代入候选量。",
+          "formula": "<math display=\"block\"><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><mn>1</mn></mrow><msup><mn>2</mn><mn>1</mn></msup></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>1</mn></mrow></math>",
+          "takeaway": "起点成立：c_1=1。",
+          "cue": "基础",
+          "purpose": "example"
+        },
+        {
+          "layout": "derivation",
+          "title": "例题：递推一步",
+          "lead": "设 c_k=1，利用递推式化简 c_{k+1}。",
+          "formula": "<math display=\"block\"><mrow><msub><mi>c</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>a</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><mn>1</mn></mrow><msup><mn>2</mn><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msup></mfrac></mrow></math>",
+          "blocks": [
+            {
+              "title": "代入",
+              "math": "<math display=\"block\"><mrow><msub><mi>a</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><mn>1</mn><mo>=</mo><mn>2</mn><mrow><mo>(</mo><msub><mi>a</mi><mi>k</mi></msub><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow></math>"
+            },
+            {
+              "title": "结论",
+              "math": "<math display=\"block\"><mrow><msub><mi>c</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>c</mi><mi>k</mi></msub><mo>=</mo><mn>1</mn></mrow></math>"
+            }
+          ],
+          "takeaway": "比值保持为 1，故 a_n=2^n−1。",
+          "cue": "完成递推",
+          "purpose": "example"
+        },
+        {
+          "layout": "concept",
+          "title": "练习：验证不变量",
+          "lead": "证明 d_n 恒为 0，从而 b_n=n^2。",
+          "formula": "<math display=\"block\"><mrow><msub><mi>b</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>b</mi><mi>n</mi></msub><mo>+</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo>,</mo><msub><mi>b</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "不变量",
+              "math": "<math display=\"block\"><mrow><msub><mi>d</mi><mi>n</mi></msub><mo>=</mo><msub><mi>b</mi><mi>n</mi></msub><mo>−</mo><msup><mi>n</mi><mn>2</mn></msup></mrow></math>"
+            }
+          ],
+          "takeaway": "只验前几项不算证明。",
+          "cue": "独立试做",
+          "purpose": "practice",
+          "question_id": "q1"
+        },
+        {
+          "layout": "derivation",
+          "title": "答案：完成不变量证明",
+          "lead": "先算 d_1；设 d_k=0，代入递推式证明 d_{k+1}=0。",
+          "formula": "<math display=\"block\"><mrow><msub><mi>d</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>b</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msup><mrow><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup></mrow></math>",
+          "blocks": [
+            {
+              "title": "基础",
+              "math": "<math display=\"block\"><mrow><msub><mi>d</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn><mo>−</mo><msup><mn>1</mn><mn>2</mn></msup><mo>=</mo><mn>0</mn></mrow></math>"
+            },
+            {
+              "title": "化简",
+              "math": "<math display=\"block\"><mrow><msub><mi>b</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msup><mrow><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><msub><mi>b</mi><mi>k</mi></msub><mo>−</mo><msup><mi>k</mi><mn>2</mn></msup><mo>=</mo><msub><mi>d</mi><mi>k</mi></msub></mrow></math>"
+            }
+          ],
+          "takeaway": "不变量恒为 0，故 b_n=n^2。",
+          "cue": "对照答案",
+          "purpose": "answer",
+          "answer_to": "q1"
+        },
+        {
+          "layout": "summary",
+          "title": "归纳检查单",
+          "lead": "证明递推数列结论时，按顺序检查。",
+          "blocks": [
+            {
+              "title": "起点",
+              "text": "验证初始项满足猜想。"
+            },
+            {
+              "title": "不变量",
+              "text": "写出保持常数的 P(n)。"
+            },
+            {
+              "title": "递推",
+              "text": "由 P(k) 推出 P(k+1)。"
+            }
+          ],
+          "takeaway": "有限验证不是证明。",
+          "cue": "复习",
+          "purpose": "recap"
+        }
+      ]
+    },
+    "en": {
+      "title": "Recurrence invariants",
+      "series": "High-school mathematics · Sequences",
+      "theme": "academic",
+      "mode": "student-feed",
+      "goal": "Find an invariant for a recurrence and prove it for every term by induction.",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "title": "Recurrence invariants",
+          "eyebrow": "High school · Sequences",
+          "lead": "Use an invariant to turn a recurrence into an inductive claim.",
+          "blocks": [
+            {
+              "title": "Goal",
+              "text": "Find an invariant and complete the induction.",
+              "tone": "accent"
+            }
+          ],
+          "takeaway": "Find an invariant first, then induct.",
+          "cue": "Induction",
+          "purpose": "hook"
+        },
+        {
+          "layout": "concept",
+          "title": "Induction template",
+          "lead": "First verify P(1); then prove that P(k) implies P(k+1).",
+          "formula": "<math display=\"block\"><mrow><mi>P</mi><mo>(</mo><mi>k</mi><mo>)</mo><mo>⇒</mo><mi>P</mi><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>",
+          "blocks": [
+            {
+              "title": "Base",
+              "text": "Verify P(1)."
+            },
+            {
+              "title": "Step",
+              "text": "If P(k) holds, prove P(k+1)."
+            }
+          ],
+          "takeaway": "Base plus step covers every n≥1.",
+          "cue": "Checklist",
+          "purpose": "explain"
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: guess invariant",
+          "lead": "Use the recurrence and start to construct an invariant.",
+          "formula": "<math display=\"block\"><mrow><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>2</mn><msub><mi>a</mi><mi>n</mi></msub><mo>+</mo><mn>1</mn><mo>,</mo><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "Candidate",
+              "math": "<math display=\"block\"><mrow><msub><mi>c</mi><mi>n</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>+</mo><mn>1</mn></mrow><msup><mn>2</mn><mi>n</mi></msup></mfrac></mrow></math>"
+            }
+          ],
+          "takeaway": "Guess c_n first; check the base next.",
+          "cue": "Find a pattern",
+          "purpose": "example"
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: base check",
+          "lead": "Substitute n=1 into the candidate.",
+          "formula": "<math display=\"block\"><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><mn>1</mn></mrow><msup><mn>2</mn><mn>1</mn></msup></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>1</mn></mrow></math>",
+          "takeaway": "Base holds: c_1=1.",
+          "cue": "Base",
+          "purpose": "example"
+        },
+        {
+          "layout": "derivation",
+          "title": "Example: invariant step",
+          "lead": "Assume c_k=1; simplify c_{k+1} using the recurrence.",
+          "formula": "<math display=\"block\"><mrow><msub><mi>c</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>a</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><mn>1</mn></mrow><msup><mn>2</mn><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msup></mfrac></mrow></math>",
+          "blocks": [
+            {
+              "title": "Substitute",
+              "math": "<math display=\"block\"><mrow><msub><mi>a</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><mn>1</mn><mo>=</mo><mn>2</mn><mrow><mo>(</mo><msub><mi>a</mi><mi>k</mi></msub><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow></math>"
+            },
+            {
+              "title": "Conclusion",
+              "math": "<math display=\"block\"><mrow><msub><mi>c</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>c</mi><mi>k</mi></msub><mo>=</mo><mn>1</mn></mrow></math>"
+            }
+          ],
+          "takeaway": "The ratio stays 1, so a_n=2^n−1.",
+          "cue": "Complete step",
+          "purpose": "example"
+        },
+        {
+          "layout": "concept",
+          "title": "Practice: verify invariant",
+          "lead": "Prove d_n is always 0, hence b_n=n^2.",
+          "formula": "<math display=\"block\"><mrow><msub><mi>b</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>b</mi><mi>n</mi></msub><mo>+</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo>,</mo><msub><mi>b</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow></math>",
+          "blocks": [
+            {
+              "title": "Invariant",
+              "math": "<math display=\"block\"><mrow><msub><mi>d</mi><mi>n</mi></msub><mo>=</mo><msub><mi>b</mi><mi>n</mi></msub><mo>−</mo><msup><mi>n</mi><mn>2</mn></msup></mrow></math>"
+            }
+          ],
+          "takeaway": "Checking only the first terms is not a proof.",
+          "cue": "Try it",
+          "purpose": "practice",
+          "question_id": "q1"
+        },
+        {
+          "layout": "derivation",
+          "title": "Answer: invariant proof",
+          "lead": "Compute d_1; assume d_k=0 and substitute the recurrence to prove d_{k+1}=0.",
+          "formula": "<math display=\"block\"><mrow><msub><mi>d</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>b</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msup><mrow><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup></mrow></math>",
+          "blocks": [
+            {
+              "title": "Base",
+              "math": "<math display=\"block\"><mrow><msub><mi>d</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn><mo>−</mo><msup><mn>1</mn><mn>2</mn></msup><mo>=</mo><mn>0</mn></mrow></math>"
+            },
+            {
+              "title": "Simplify",
+              "math": "<math display=\"block\"><mrow><msub><mi>b</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msup><mrow><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><msub><mi>b</mi><mi>k</mi></msub><mo>−</mo><msup><mi>k</mi><mn>2</mn></msup><mo>=</mo><msub><mi>d</mi><mi>k</mi></msub></mrow></math>"
+            }
+          ],
+          "takeaway": "The invariant is always 0, so b_n=n^2.",
+          "cue": "Compare",
+          "purpose": "answer",
+          "answer_to": "q1"
+        },
+        {
+          "layout": "summary",
+          "title": "Induction checklist",
+          "lead": "When proving a recurrence claim, check in order.",
+          "blocks": [
+            {
+              "title": "Start",
+              "text": "Check the initial term satisfies the guess."
+            },
+            {
+              "title": "Invariant",
+              "text": "Write P(n) for the quantity that stays constant."
+            },
+            {
+              "title": "Step",
+              "text": "Derive P(k+1) from P(k)."
+            }
+          ],
+          "takeaway": "Finite checking is not a proof.",
+          "cue": "Review",
+          "purpose": "recap"
+        }
+      ]
+    }
+  }
+}
