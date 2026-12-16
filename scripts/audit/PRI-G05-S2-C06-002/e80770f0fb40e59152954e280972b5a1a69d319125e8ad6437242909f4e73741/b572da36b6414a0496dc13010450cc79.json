@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G05-S2-C06-002",
+  "fingerprint": "e80770f0fb40e59152954e280972b5a1a69d319125e8ad6437242909f4e73741",
+  "call_id": "b572da36b6414a0496dc13010450cc79",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "dfeef09ded915c7bf044f6fdd305deb76c9eea4fa04435f1be1af5093082a866",
+  "image_sha256": [],
+  "usage": {
+    "input": 50620,
+    "output": 21229,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 20124,
+    "totalTokens": 71849
+  },
+  "outcome": "completed",
+  "output_sha256": "741796c9b170362ece21619a1c7996033851046d30498ea75b4fceb35fbd9d20",
+  "completed_at": "2026-12-16T20:29:30.009491+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "Both languages: the cue says '先称3组' / 'Weigh 3 groups', but the card text and correct procedure say to split into 3,3,3 and weigh two groups against each other. Change the cue to '先称两组' / 'Weigh two groups' (or 'Weigh two of the three groups')."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Both languages: 'each result points to a candidate group' omits the necessary condition that the two weighed groups have equal size. Without equal-sized groups, a lighter pan can be caused by fewer items and does not identify the candidate group. Add 'when the two weighed groups are equal-sized' or move the equal-size condition before this claim."
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English answer is incomplete in the unbalanced-first-weighing branch: it says 'among 3 lighter, weigh 1 vs 1' but omits the balanced outcome. The Chinese answer says '平衡取剩下，否则取较轻者'. Add: if the second weighing balances, the remaining ball is the lighter defective one; otherwise the lighter ball is defective."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English conditions are not fully equivalent to the Chinese: 'Normal items equal; the item is lighter; balance ideal' should be 'Normal items have equal weight; the defective item is lighter; the balance is ideal.' The current wording leaves 'equal' ambiguous (count vs weight) and omits 'defective'."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English goal says 'When the only item is known lighter', which can be read as there being only one item. Change to 'When exactly one item is defective and is known to be lighter' to preserve the Chinese assumption."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The general grouping method omits the n=1 endpoint. For one candidate, 0 weighings are needed, and 'split into 3 groups and weigh two equal-sized groups' does not apply. Add a note such as 'If only one candidate remains, 0 weighings; the grouping method is for n≥2' or restrict the method domain."
+      }
+    ],
+    "evidence": [
+      "Pages 1-7: checked both zh-CN and en decks. The stated conditions are exactly one lighter defective item, normal items of equal weight, and an ideal balance.",
+      "Pages 4-5 (9 balls): 3^1=3<9≤3^2=9. Split 3,3,3; first weigh 3 vs 3. If unbalanced, take the lighter 3; if balanced, take the third 3. Second weigh 1 vs 1 identifies among 3. Two weighings are necessary and sufficient.",
+      "Pages 6-7 (8 balls): 3^1=3<8≤3^2=9. Split 3,3,2; first weigh 3 vs 3. If unbalanced, the lighter 3 is resolved by 1 vs 1. If balanced, the remaining 2 are resolved by 1 vs 1. Thus 2 weighings suffice; one weighing cannot distinguish 8 because it has only 3 outcomes.",
+      "Page 2 condition check: left-lighter / right-lighter / balanced only map to candidate groups when the two weighed groups have equal size; otherwise count imbalance can make one pan lighter regardless of the defective item's location.",
+      "Page 3 domain check: topic description includes T(1)=0, but the deck's general 'split into 3 groups' instruction gives no n=1 exception.",
+      "Page 4 cue check: card text says '分成3、3、3，称2组' and English 'weigh 2 groups'; the cue '先称3组' / 'Weigh 3 groups' contradicts this.",
+      "Page 7 translation check: Chinese includes '平衡取剩下，否则取较轻者' for the 3-suspect branch; English omits the balanced outcome.",
+      "Source scope: the deck explicitly teaches the known-lighter special case, which is within the topic's known-direction condition; it does not claim coverage of unknown-direction or multiple-defect cases.",
+      "Difficulty check: the deck uses concrete counts and 3-outcome reasoning rather than the logarithmic formula; this is appropriate for grade 5. No figure/figure_spec/figure_scene fields are present, so there are no diagram geometry or figure-answer-leakage checks to perform."
+    ]
+  }
+}
