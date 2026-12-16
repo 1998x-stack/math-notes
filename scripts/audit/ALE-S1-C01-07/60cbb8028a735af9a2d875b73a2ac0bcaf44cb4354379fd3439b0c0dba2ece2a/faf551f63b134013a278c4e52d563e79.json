@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-S1-C01-07",
+  "fingerprint": "60cbb8028a735af9a2d875b73a2ac0bcaf44cb4354379fd3439b0c0dba2ece2a",
+  "call_id": "faf551f63b134013a278c4e52d563e79",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6e47b5ef4bc0ce8f4d74d336dc65257589df01cb1f2a1ba5a0f72afeb1aff7c2",
+  "image_sha256": [],
+  "repair_round": 0,
+  "usage": {
+    "input": 55889,
+    "output": 8869,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 6300,
+    "totalTokens": 64758
+  },
+  "outcome": "completed",
+  "output_sha256": "9057ac8bb0f6f7e3cc351180121c406b4a460a7df186c0bb27a0f9f2f2dfa076",
+  "completed_at": "2026-12-16T23:39:36.663979+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "累积频数图估计百分位数",
+      "series": "A-Level S1 · 累积频数",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "给定累计频数图，估计 Q1、Q2、Q3。",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "累积频数图求百分位",
+          "eyebrow": "A-Level S1 · 统计",
+          "lead": "用累积频数图估计 Q1、Q2、Q3。",
+          "cue": "读图",
+          "takeaway": "先累计频数，后变量值。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "先定位累计频数位置",
+          "lead": "Q1、Q2、Q3 分别为第25、50、75百分位数。",
+          "formula": "<math display=\"block\"><msub><mi>F</mi><mn>1</mn></msub><mo>=</mo><mfrac><mi>n</mi><mn>4</mn></mfrac><mo>,</mo><msub><mi>F</mi><mn>2</mn></msub><mo>=</mo><mfrac><mi>n</mi><mn>2</mn></mfrac><mo>,</mo><msub><mi>F</mi><mn>3</mn></msub><mo>=</mo><mfrac><mrow><mn>3</mn><mi>n</mi></mrow><mn>4</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "纵轴",
+              "text": "Q1、Q2、Q3 的累计频数位置分别是 F1、F2、F3，即 n/4、n/2、3n/4。"
+            },
+            {
+              "title": "投影",
+              "text": "水平到曲线，再向下读数据值。"
+            }
+          ],
+          "cue": "两步读图",
+          "takeaway": "累计频数位置不是数据值。"
+        },
+        {
+          "layout": "visual",
+          "purpose": "example",
+          "title": "例题：n=36",
+          "caption": "组界 0,10,20,30,40,50；频数 5,8,10,8,5。",
+          "figure_scene": {
+            "bounds": [
+              0,
+              50,
+              0,
+              44
+            ],
+            "axes": true,
+            "objects": [
+              {
+                "kind": "cumulative-frequency",
+                "id": "C",
+                "edges": [
+                  0,
+                  10,
+                  20,
+                  30,
+                  40,
+                  50
+                ],
+                "counts": [
+                  5,
+                  8,
+                  10,
+                  8,
+                  5
+                ]
+              }
+            ]
+          },
+          "cue": "读图",
+          "takeaway": "组界处的累计频数由频数累加。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "例题：定位累计频数",
+          "lead": "n=36；P=9、18、27，分别对应 F1、F2、F3。",
+          "formula": "<math display=\"block\"><mi>Q</mi><mo>=</mo><mi>L</mi><mo>+</mo><mfrac><mrow><mo>(</mo><mi>P</mi><mo>−</mo><mi>C</mi><mo>)</mo><mi>w</mi></mrow><mi>f</mi></mfrac></math>",
+          "blocks": [
+            {
+              "title": "符号",
+              "text": "Q 为待求四分位数，L 为组下限，f 为组频数，C 为前一累计频数，w 为组距。"
+            }
+          ],
+          "cue": "插值公式",
+          "takeaway": "先找 P 所在组，再按组内比例插值。"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "例题：求 Q1、Q2、Q3",
+          "lead": "用前一组累计频数 5、13、23 插值。",
+          "blocks": [
+            {
+              "title": "Q1",
+              "text": "P=9：10+(9−5)×10/8=15"
+            },
+            {
+              "title": "Q2",
+              "text": "P=18：20+(18−13)×10/10=25"
+            },
+            {
+              "title": "Q3",
+              "text": "P=27：30+(27−23)×10/8=35"
+            }
+          ],
+          "cue": "按组内比例",
+          "takeaway": "Q1=15，Q2=25，Q3=35。"
+        },
+        {
+          "layout": "visual",
+          "purpose": "practice",
+          "title": "练习：n=48",
+          "lead": "估计 Q1、Q2、Q3。",
+          "caption": "组界 0,10,20,30,40,50；频数 8,10,10,10,10。",
+          "figure_scene": {
+            "bounds": [
+              0,
+              50,
+              0,
+              52
+            ],
+            "axes": true,
+            "objects": [
+              {
+                "kind": "cumulative-frequency",
+                "id": "C",
+                "edges": [
+                  0,
+                  10,
+                  20,
+                  30,
+                  40,
+                  50
+                ],
+                "counts": [
+                  8,
+                  10,
+                  10,
+                  10,
+                  10
+                ]
+              }
+            ]
+          },
+          "cue": "独立读图",
+          "takeaway": "先定位累计频数，再投影。",
+          "question_id": "cf-quartiles-48"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "answer",
+          "title": "答案：n=48",
+          "lead": "在相应组内按比例插值。",
+          "blocks": [
+            {
+              "title": "Q1",
+              "text": "P=12：10+(12−8)×10/10=14"
+            },
+            {
+              "title": "Q2",
+              "text": "P=24：20+(24−18)×10/10=26"
+            },
+            {
+              "title": "Q3",
+              "text": "P=36：30+(36−28)×10/10=38"
+            }
+          ],
+          "cue": "核对答案",
+          "takeaway": "Q1=14，Q2=26，Q3=38。",
+          "answer_to": "cf-quartiles-48"
+        },
+        {
+          "layout": "summary",
+          "purpose": "recap",
+          "title": "方法清单",
+          "blocks": [
+            {
+              "title": "步骤",
+              "text": "先累加频数；定位 n/4、n/2、3n/4；投影到曲线；向下读值。"
+            },
+            {
+              "title": "易错",
+              "text": "累计频数不是数据值；在组内用比例插值。"
+            }
+          ],
+          "cue": "复习",
+          "takeaway": "先定位累计频数，再读变量值。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Percentiles from cumulative frequency",
+      "series": "A-Level S1 · Cumulative frequency",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "Given a cumulative-frequency graph, estimate Q1, Q2 and Q3.",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "en",
+      "content_type": "notes",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "CF graph: percentiles",
+          "eyebrow": "A-Level S1 · Statistics",
+          "lead": "Estimate Q1, Q2 and Q3 from a cumulative-frequency graph.",
+          "cue": "Read graph",
+          "takeaway": "CF first, then value."
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "Locate CF positions",
+          "lead": "Q1, Q2 and Q3 are the 25th, 50th and 75th percentiles.",
+          "formula": "<math display=\"block\"><msub><mi>F</mi><mn>1</mn></msub><mo>=</mo><mfrac><mi>n</mi><mn>4</mn></mfrac><mo>,</mo><msub><mi>F</mi><mn>2</mn></msub><mo>=</mo><mfrac><mi>n</mi><mn>2</mn></mfrac><mo>,</mo><msub><mi>F</mi><mn>3</mn></msub><mo>=</mo><mfrac><mrow><mn>3</mn><mi>n</mi></mrow><mn>4</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Vertical axis",
+              "text": "The cumulative-frequency positions for Q1, Q2 and Q3 are F1, F2 and F3, namely n/4, n/2 and 3n/4."
+            },
+            {
+              "title": "Across",
+              "text": "Trace horizontally to the curve, then read down."
+            }
+          ],
+          "cue": "Two-step reading",
+          "takeaway": "A cumulative-frequency position is not a data value."
+        },
+        {
+          "layout": "visual",
+          "purpose": "example",
+          "title": "Worked example: n=36",
+          "caption": "Class boundaries 0,10,20,30,40,50; frequencies 5,8,10,8,5.",
+          "figure_scene": {
+            "bounds": [
+              0,
+              50,
+              0,
+              44
+            ],
+            "axes": true,
+            "objects": [
+              {
+                "kind": "cumulative-frequency",
+                "id": "C",
+                "edges": [
+                  0,
+                  10,
+                  20,
+                  30,
+                  40,
+                  50
+                ],
+                "counts": [
+                  5,
+                  8,
+                  10,
+                  8,
+                  5
+                ]
+              }
+            ]
+          },
+          "cue": "Read graph",
+          "takeaway": "Cumulative frequencies at class boundaries come from adding frequencies."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "Example: locate positions",
+          "lead": "n=36; P=9, 18 and 27 correspond to F1, F2 and F3.",
+          "formula": "<math display=\"block\"><mi>Q</mi><mo>=</mo><mi>L</mi><mo>+</mo><mfrac><mrow><mo>(</mo><mi>P</mi><mo>−</mo><mi>C</mi><mo>)</mo><mi>w</mi></mrow><mi>f</mi></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Notation",
+              "text": "Q is the required quartile; L is the class lower boundary, f the class frequency, C the previous cumulative frequency and w the class width."
+            }
+          ],
+          "cue": "Use formula",
+          "takeaway": "Find the class containing P, then interpolate within it."
+        },
+        {
+          "layout": "derivation",
+          "purpose": "example",
+          "title": "Example: find Q1, Q2, Q3",
+          "lead": "Use previous cumulative frequencies 5, 13 and 23.",
+          "blocks": [
+            {
+              "title": "Q1",
+              "text": "P=9: 10+(9−5)×10/8=15"
+            },
+            {
+              "title": "Q2",
+              "text": "P=18: 20+(18−13)×10/10=25"
+            },
+            {
+              "title": "Q3",
+              "text": "P=27: 30+(27−23)×10/8=35"
+            }
+          ],
+          "cue": "Interpolate",
+          "takeaway": "Q1=15, Q2=25, Q3=35."
+        },
+        {
+          "layout": "visual",
+          "purpose": "practice",
+          "title": "Practice: n=48",
+          "lead": "Estimate Q1, Q2 and Q3.",
+          "caption": "Class boundaries 0,10,20,30,40,50; frequencies 8,10,10,10,10.",
+          "figure_scene": {
+            "bounds": [
+              0,
+              50,
+              0,
+              52
+            ],
+            "axes": true,
+            "objects": [
+              {
+                "kind": "cumulative-frequency",
+                "id": "C",
+                "edges": [
+                  0,
+                  10,
+                  20,
+                  30,
+                  40,
+                  50
+                ],
+                "counts": [
+                  8,
+                  10,
+                  10,
+                  10,
+                  10
+                ]
+              }
+            ]
+          },
+          "cue": "Read independently",
+          "takeaway": "Locate cumulative frequency, then project.",
+          "question_id": "cf-quartiles-48"
+        },
+        {
+          "layout": "derivation",
+          "purpose": "answer",
+          "title": "Answer: n=48",
+          "lead": "Interpolate proportionally within the relevant class.",
+          "blocks": [
+            {
+              "title": "Q1",
+              "text": "P=12: 10+(12−8)×10/10=14"
+            },
+            {
+              "title": "Q2",
+              "text": "P=24: 20+(24−18)×10/10=26"
+            },
+            {
+              "title": "Q3",
+              "text": "P=36: 30+(36−28)×10/10=38"
+            }
+          ],
+          "cue": "Check answers",
+          "takeaway": "Q1=14, Q2=26, Q3=38.",
+          "answer_to": "cf-quartiles-48"
+        },
+        {
+          "layout": "summary",
+          "purpose": "recap",
+          "title": "Method checklist",
+          "blocks": [
+            {
+              "title": "Steps",
+              "text": "Add frequencies; locate n/4, n/2 and 3n/4; project to the curve; read down."
+            },
+            {
+              "title": "Common error",
+              "text": "Cumulative frequency is not a value; interpolate within a class."
+            }
+          ],
+          "cue": "Review",
+          "takeaway": "Locate cumulative frequency first, then read the value."
+        }
+      ]
+    }
+  }
+}
