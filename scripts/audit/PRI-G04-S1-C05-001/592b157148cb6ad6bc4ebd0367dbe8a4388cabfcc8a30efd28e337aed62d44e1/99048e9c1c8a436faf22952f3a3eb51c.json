@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C05-001",
+  "fingerprint": "592b157148cb6ad6bc4ebd0367dbe8a4388cabfcc8a30efd28e337aed62d44e1",
+  "call_id": "99048e9c1c8a436faf22952f3a3eb51c",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "d83c6d3b88850d2bb6d7c1b3ef6d9acc3b8671ee424158b73854af6bc2dab915",
+  "image_sha256": [],
+  "usage": {
+    "input": 51274,
+    "output": 13423,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 12881,
+    "totalTokens": 64697
+  },
+  "outcome": "completed",
+  "output_sha256": "c1d53ddd6e2e2d12edda06c9bd8a6d477cf2d23a631ae9c43b489dd53365575d",
+  "completed_at": "2026-12-16T20:17:19.271440+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover title 'Line segments & rays' omits lines, although the deck title and Chinese cover include 直线 and the lesson teaches all three. Change it to include lines, e.g. 'Line segments, rays & lines'."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cover lead and method block reduce the Chinese two-criterion method ('数端点，看延伸') to endpoint counting only ('Count endpoints...' / 'Endpoints first.'). Add the extension check so the cover is pedagogically equivalent."
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The scene draws the ray and line as finite linear function paths without arrowheads; only the caption explains that parts are shown. Add directional arrowheads or a dedicated ray/line figure, and clarify the Chinese caption as '射线和直线在图中只画出一部分' instead of ambiguous '图中只画一段'."
+      }
+    ],
+    "evidence": [
+      "Page 1: Chinese cover names 线段、射线、直线 and says '数端点，看延伸，判断名称'; English deck title names all three, but English cover says only 'Line segments & rays' and its lead/block reduce the method to endpoint counting.",
+      "Page 2: Rechecked scene: AB is (1,5)-(4,5); ray R1 is y=3 for x in [1,10], starting at C(1,3); line L1 is y=1 for x in [0,10], through F(2,1), G(7,1). Geometry is correct as portions, but arrowheads are absent and Chinese caption '图中只画一段' is ambiguous.",
+      "Pages 3 and 7: Definitions are correct: segment = 2 endpoints and measurable; ray = 1 endpoint, one-way infinite, not measurable; line = 0 endpoints, two-way infinite, not measurable.",
+      "Pages 4-6: Example: C through D = ray CD; E/F both ways = line EF; GH=5 cm = segment GH. Practice: P through Q = ray PQ; P/Q both ways = line PQ; PQ=3 cm = segment PQ. Answers and reasons agree in both languages.",
+      "Pages 5-6: Practice answer is on the next page and includes reasons, satisfying the student-feed feedback sequence; no answer leakage on page 5."
+    ]
+  }
+}
