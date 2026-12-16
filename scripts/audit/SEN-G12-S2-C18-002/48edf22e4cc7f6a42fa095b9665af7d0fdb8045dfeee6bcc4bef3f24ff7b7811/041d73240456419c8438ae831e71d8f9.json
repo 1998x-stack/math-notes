@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "topic_id": "SEN-G12-S2-C18-002",
+  "fingerprint": "48edf22e4cc7f6a42fa095b9665af7d0fdb8045dfeee6bcc4bef3f24ff7b7811",
+  "call_id": "041d73240456419c8438ae831e71d8f9",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "7ab21ba3962de4eb5991ed4f914fd14ff694d0b59ca820364c716f7dc3d297bb",
+  "image_sha256": [],
+  "usage": {
+    "input": 51137,
+    "output": 17486,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16966,
+    "totalTokens": 68623
+  },
+  "outcome": "completed",
+  "output_sha256": "81461727adef791fb5cdaeff8e469b1bcb61444639efe260e94d3aa7de98d0a6",
+  "completed_at": "2026-12-16T22:17:53.948791+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English stratified block is not equivalent to the Chinese and is ambiguous: 'randomise 1' can be read as randomising the number 1 rather than randomly assigning the extra unit to one stratum. The Chinese also notes the fixed 2+1 allocation is an approximation. Rewrite the block to state: fixed 2+1 gives conditional rates 2/6 and 1/6; alternatively, randomly choose which stratum receives the extra unit, making the marginal inclusion probability 1/4 for every individual."
+      }
+    ],
+    "evidence": [
+      "Page 1: cover goals and cue align with the topic; no mathematical claim to verify.",
+      "Page 2: SRS without replacement; individual inclusion probability C(N-1,n-1)/C(N,n)=n/N verified.",
+      "Page 3: systematic sampling requires N/n=k integer; for N=12,n=3,k=4,r=2 sample 2,6,10; each residue class has n members so random start gives inclusion probability 1/k=n/N.",
+      "Page 4: proportional allocation n_h=nN_h/N with integer rounding; requirement sum n_h=n is correct; formula uses approximation only because of rounding.",
+      "Page 5: C(12,3)=220 and specified individual inclusion C(11,2)/C(12,3)=55/220=1/4; systematic r=2 gives 2,6,10; stratified 6+6 with n=3 gives 1.5+1.5, fixed 2+1 gives conditional rates 2/6 and 1/6, randomising the extra unit gives marginal 1/4.",
+      "Page 6: practice N=20,n=5,k=4,r=3 gives 3,7,11,15,19, five labels within 1..20; answer is not leaked on the practice page.",
+      "Page 7: answer matches practice; random start in 1..4 gives each individual exactly one possible sample, so design inclusion probability is 5/20=1/4; conditioning on r=3 fixes the sample.",
+      "Page-by-page comparison: Chinese and English page order, formulas, IDs, and computed values match; only page 5 English wording needs correction."
+    ]
+  }
+}
