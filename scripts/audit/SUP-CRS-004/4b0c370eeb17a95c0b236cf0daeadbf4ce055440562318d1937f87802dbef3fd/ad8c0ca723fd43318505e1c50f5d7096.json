@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-CRS-004",
+  "fingerprint": "4b0c370eeb17a95c0b236cf0daeadbf4ce055440562318d1937f87802dbef3fd",
+  "call_id": "ad8c0ca723fd43318505e1c50f5d7096",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "33d46a296870127157eebb38a9ab929fbee8b693173c85216bed104c008c46b2",
+  "image_sha256": [],
+  "usage": {
+    "input": 50944,
+    "output": 29525,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 29102,
+    "totalTokens": 80469
+  },
+  "outcome": "completed",
+  "output_sha256": "e220abe88cb0228af17547cfb6bc68b5adf10236b035679617ff4745e944ead8",
+  "completed_at": "2026-12-16T23:11:06.329756+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English feedback says '30% covers 800 surveyed' while the Chinese says '30% 仅对应 800 名受访者'. The English omits 'only' and uses 'covers', so it does not clearly limit the 30% to the 800 respondents and weakens the generalization boundary. Revise to: '30% applies only to the 800 respondents surveyed; 40% is unsupported.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: N>0 and 0≤a≤N support a/N×100%; the Chinese and English MathML formulas are identical.",
+      "Page 4: 18/40 = 0.45 = 45%, with total 40 > 0; both languages state the same calculation and conclusion.",
+      "Page 5: The practice withholds the answer and uses question_id q1; page 6 uses answer_to q1 and computes 240/800 = 0.30 = 30%, so the 40% claim is unsupported.",
+      "Page 6: The Chinese scope statement uses '仅' (only), but the English omits this restriction; this is the flagged P1.",
+      "Page 3: With baseline 19, values 20 and 25 give bar lengths 1 and 6, so the length ratio is exaggerated; starting bars at 0 or switching to a dot/line chart is sound advice.",
+      "Pages 1-5: Definitions, assumptions, practice/answer adjacency, and translation are otherwise mathematically and pedagogically equivalent; no figure input is present, so there is no diagram geometry to validate."
+    ]
+  }
+}
