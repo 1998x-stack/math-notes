@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G06-S2-C08-002",
+  "fingerprint": "76b2fe5fa1786882baf7db4955959747624b030fbd34fcbd83cd55d66d77e47f",
+  "call_id": "0909165a21674877b6475fad2acfe6fb",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "bfc2ff8da5f974a3baba9f48b576bed659a2367d6f65674ca3627f77b40e9d2b",
+  "image_sha256": [],
+  "usage": {
+    "input": 50315,
+    "output": 16975,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 16540,
+    "totalTokens": 67290
+  },
+  "outcome": "completed",
+  "output_sha256": "b35d3aee043185f21de8928d3620b61ba0179285132b93687068c4b4ef891d73",
+  "completed_at": "2026-12-16T20:54:47.778292+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 3,
+        "severity": "P0",
+        "message": "The fixed `cuboid` preset is length 2 × height 1.5 × depth 1. Both decks state length 2, width/depth 1.5, height 1 (zh: '长2、宽1.5、高1'; en: '2 by 1.5 by 1'), so height and depth are swapped relative to page 4's convention that width is the depth direction. Correct the card to length 2, depth 1, height 1.5 (or use a different figure matching the stated dimensions) and make the English dimensions explicit."
+      }
+    ],
+    "evidence": [
+      "Page 2: rules match the 斜二测/cabinet projection contract: horizontal and vertical lengths/directions unchanged; depth is halved and drawn at 45° to the horizontal.",
+      "Page 4: length 4 cm and height 3 cm remain unchanged; depth 2 cm ÷ 2 = 1 cm at 45° — independently correct in both languages.",
+      "Pages 5–6: practice uses length 6 cm, depth 2 cm, height 4 cm; depth 2 ÷ 2 = 1 cm at 45°, while 6 cm and 4 cm remain unchanged; page 5 does not leak the answer and page 6 gives correct feedback.",
+      "Page 3: the repository's fixed `cuboid` preset has W=2 length, H=1.5 height, D=1 depth; the stated width/depth 1.5 and height 1 contradict the rendered geometry.",
+      "Translation check: pages 1–2 and 4–6 preserve the same mathematical values and answers across zh-CN and en; page 3's English '2 by 1.5 by 1' is also dimensionally ambiguous and inherits the same mismatch."
+    ]
+  }
+}
