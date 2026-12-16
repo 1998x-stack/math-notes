@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G09-S1-C26-008",
+  "fingerprint": "a5c436ff713f34d8c6561964b64cc0997a7f7934e7b0fe5ccc79b017ef87348e",
+  "call_id": "7d6bacf399c244c38d9ad25d0ec63ab1",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "789983f0edd46b5474a93655ab62f0d3b9da3a43b5014f5a007cb0307a64b411",
+  "image_sha256": [],
+  "usage": {
+    "input": 50977,
+    "output": 23645,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 22942,
+    "totalTokens": 74622
+  },
+  "outcome": "completed",
+  "output_sha256": "2c4e050acc27f95a196ff7de37b6d3c0d80e71b4b8741934a2653ebb81e6f58a",
+  "completed_at": "2026-12-16T21:37:16.786066+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The takeaway 'Without the domain, extrema are undefined' / '定义域不明，最值无从谈起' is too strong. On the natural domain R, a quadratic still has an extremum at its vertex, e.g. y=(x−2)^2+1 has minimum 1 at x=2 and y=−2(x−1)^2+8 has maximum 8 at x=1. In an application, the actual feasible domain is needed to choose the relevant extremum, not to make extrema undefined. Replace with wording such as: 'Without the actual domain, you may choose the wrong extremum; if the domain is all real, use the vertex.'"
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The deck-level goal says to compare the vertex and endpoints on closed or discrete domains, and card 7 only illustrates discrete domains by integer x. For a general discrete domain, endpoints and vertex alone are insufficient: every allowed candidate value (integers or other listed values) must be checked. Revise the goal and card 7 to say: 'On a closed interval compare endpoints and any interior vertex; on a discrete domain check every allowed candidate value, whether integer or otherwise.'"
+      }
+    ],
+    "evidence": [
+      "Page 3: y=(x−2)^2+1 on [3,5]; f(3)=2, f(5)=10; vertex x=2 is outside the interval; since a=1>0 the function is increasing on [3,5], so min=2 at x=3 and max=10 at x=5. The restricted-quadratic preset matches this exact example.",
+      "Pages 4–5: y=−2(x−1)^2+8 on [0,3]; f(1)=8 (a<0, so the vertex is the maximum), f(0)=6, f(3)=0; max=8 at x=1 and min=0 at x=3. The answer card and the q1→q1 link match in both languages.",
+      "Page 2: h=−b/(2a), a≠0 is correct for y=ax^2+bx+c; the closed-interval candidate method is correct.",
+      "Translation check: formulas, numeric values, figure caption, and practice/answer IDs are identical across zh-CN and en; no mathematical prose mismatch was found.",
+      "Page 6 issue evidence: even with no restriction, y=(x−2)^2+1 has minimum 1 at x=2, so the English 'extrema are undefined' overstates the mathematical situation.",
+      "Page 0/7 issue evidence: a non-integer discrete domain such as {0, 0.5, 1} would not be handled by the deck's 'check allowed integer points' wording, although the topic scope requires legal integers or other candidate values."
+    ]
+  }
+}
