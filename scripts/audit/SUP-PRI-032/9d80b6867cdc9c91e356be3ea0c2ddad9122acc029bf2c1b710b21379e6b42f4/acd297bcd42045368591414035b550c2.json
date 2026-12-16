@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-032",
+  "fingerprint": "9d80b6867cdc9c91e356be3ea0c2ddad9122acc029bf2c1b710b21379e6b42f4",
+  "call_id": "acd297bcd42045368591414035b550c2",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "506824abb9e5097be5329b7c4c52b1e610dc56abf076569c152074279687cef2",
+  "image_sha256": [],
+  "usage": {
+    "input": 55174,
+    "output": 32214,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 31092,
+    "totalTokens": 87388
+  },
+  "outcome": "completed",
+  "output_sha256": "70ae1b3d38441c337efe87f70d11ad4b69e3194f6a9452d8e226dd772361e809",
+  "completed_at": "2026-12-16T20:50:08.119617+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P0",
+        "message": "Both decks: the bar-chart scene does not encode the stated 2-people-per-square scale. Bars are drawn at y=6,4,2 with no 2-person gridlines, no y-axis tick labels, and no category labels on the figure; the text says the tallest bar is 3 squares, but the figure does not show 3 squares. The same defect occurs on pages 5-6. Add a labelled y-axis at 0,2,4,6,8..., gridlines at 2-person intervals, category labels, and grid-aligned bounds (e.g. 0-8) so the bar top at 6 people visibly spans 3 squares."
+      },
+      {
+        "page": 8,
+        "severity": "P0",
+        "message": "Both decks: the 'blank chart' contains only axes and a single origin point; it has no visible 2-person grid, tick labels, category positions, or scale. A pupil cannot draw the requested 5,4,3 squares (tops at 10,8,6 people) from this figure. Provide a blank chart with the same labelled grid and category labels as the worked example, with grid-aligned bounds (e.g. 0-12), or change the practice to a table/list task."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "English deck: the goal says 'do not compare different groups or units', but page 3 explicitly teaches comparing choir and calligraphy, which are different groups on the same chart/scale. The Chinese goal means 'do not directly compare charts with different groupings or units'; the English wording overgeneralizes and contradicts the lesson. Revise to 'do not compare charts with different groupings or units by raw bar height; on the same chart and scale, compare values.'"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English deck: pages 5 and 8 omit the unit 'people' from the data and scale ('Jump rope 8, shuttlecock 6, basketball 4; 2 per square' and 'Football 10, table tennis 8, badminton 6; 2 per square'), while the Chinese explicitly says '8人/6人/4人' and '每格2人'. Since the lesson is about units, write '8 people', '6 people', etc. and '2 people per square'. Also translate '踢毽' as 'shuttlecock kicking' or 'jianzi', not the object 'shuttlecock'."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "Both decks: the practice is labelled 'fill the table'/'填统计表' but no statistical table is shown; page 7 answers with a prose sentence, not a completed table. The deck title and goal promise table-to-chart/chart-to-table conversion. Add a two-row table (category, number of people) for the learner to fill, and show the completed table in the answer; otherwise the table-conversion objective is not delivered."
+      }
+    ],
+    "evidence": [
+      "Page 2: 3×2=6; bars are at y=6,4,2, so with 2 people/square they are 3,2,1 squares, but the scene has no 2-person grid/tick labels and bounds [0,7] is not a multiple of 2.",
+      "Page 5: 8÷2=4, 6÷2=3, 4÷2=2; bars at y=8,6,4 match the counts, but the 2-person grid is not drawn, so the stated square counts cannot be read from the figure.",
+      "Page 6: chart gives 6,2,4 people = 3,1,2 squares at 2 people/square; page 7 answer 6,2,4 is arithmetically correct, but no table is present for the 'fill the table' task.",
+      "Page 8: 10÷2=5, 8÷2=4, 6÷2=3; page 9 answer 5,4,3 squares and tops 10,8,6 is correct, but the blank chart has no grid/scale/labels.",
+      "Page 3: same chart/scale comparison choir 6 vs calligraphy 4 is valid; the English goal 'do not compare different groups' contradicts this.",
+      "English pages 5/8: Chinese has '8人/6人/4人' and '每格2人'; English has '8,6,4' and '2 per square', dropping the unit 'people'; 'shuttlecock' is the object, not the activity '踢毽'."
+    ]
+  }
+}
