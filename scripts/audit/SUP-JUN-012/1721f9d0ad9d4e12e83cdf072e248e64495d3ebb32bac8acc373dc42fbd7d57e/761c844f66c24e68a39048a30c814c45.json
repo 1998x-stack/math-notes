@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-012",
+  "fingerprint": "1721f9d0ad9d4e12e83cdf072e248e64495d3ebb32bac8acc373dc42fbd7d57e",
+  "call_id": "761c844f66c24e68a39048a30c814c45",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "95becaeda35aa13836aba4dcb3c606d1700f843d0f13637b4572fadf3ce4c05d",
+  "image_sha256": [],
+  "usage": {
+    "input": 52146,
+    "output": 26195,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 25517,
+    "totalTokens": 78341
+  },
+  "outcome": "completed",
+  "output_sha256": "6fe26b0bdc35e34a4e57833ffc9ddce243a762461ee17f58dcb6716411dd8f06",
+  "completed_at": "2026-12-16T21:47:20.964781+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The page-2 lead is imprecise/nonstandard: '对任意实数 a，主平方根的结果非负' and 'For every real number a, the principal square root is nonnegative' omit the radicand and can be misread as claiming √a is real for negative a; '主平方根' is also not the standard mainland middle-school term. Rewrite as 'a² 的算术平方根非负（即 √(a²)=|a|）' and 'the principal square root of a² is nonnegative'."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The Chinese cue '先代再判' means 'substitute/evaluate first, then judge', but the English cue is 'Judge the sign', dropping the first procedural step. Use 'Substitute first, then judge the sign' or align the Chinese cue to '判断符号'."
+      }
+    ],
+    "evidence": [
+      "Page 2: a=-3 gives √((-3)²)=√9=3=|-3|; a=2 gives √4=2=|2|; a=0 gives 0. The common-error formula √(a²)=a fails at a=-3 because 3≠-3.",
+      "Page 3: √((-5)²)=√25=5. For x=1 (≤3), √((3−1)²)=√4=2=3−1; for x=3, 0=0. At x=4 the condition fails: √((3−4)²)=1 but 3−4=−1.",
+      "Page 4: a=-4, b=-9 gives ab=36 and √36=6 real, while √(-4) and √(-9) are not real; a=4, b=9 gives √36=6=2·3. Thus splitting requires a,b≥0.",
+      "Page 5: √x=−2 has no real solution because the left side is nonnegative and the right side is negative. Squaring gives x=4, but √4=2≠−2, so x=4 is extraneous.",
+      "Pages 6–7: √(x+2)=x requires x+2≥0 and x≥0, hence x≥0. Squaring gives x+2=x², i.e. x²−x−2=0=(x−2)(x+1), so candidates are 2 and −1. Check: x=2 gives √4=2, valid; x=−1 gives √1=1≠−1, invalid. Answer x=2.",
+      "Page 8: The recap correctly states that the radicand and right side must be nonnegative and that candidates after squaring must be checked in the original equation.",
+      "Both languages contain the same formulas, domain conditions, candidates and checks; no mathematical divergence or P0 error was found. The required fixes are terminology/clarity and a procedural cue translation."
+    ]
+  }
+}
