@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-PRI-033",
+  "fingerprint": "4e36a448ddd15f11612099ab9ca64007032e6150b26774346efb4d1f90487ccc",
+  "call_id": "07a5dee32557476a86f5ec7be6b6a03a",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a9ccbec613e2f5b3734ecf7017e7f3488504a130bf375c91d09f1b270d20606b",
+  "image_sha256": [],
+  "usage": {
+    "input": 53389,
+    "output": 27441,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 26630,
+    "totalTokens": 80830
+  },
+  "outcome": "completed",
+  "output_sha256": "26e7db8cb4ffbbfd1a9c0905b618d05b4e606135984f9f371e45640355b2ce2c",
+  "completed_at": "2026-12-16T20:50:47.685954+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The figure scene draws the left bars at heights 9 and 10 and the right bars at 1 and 2, while the caption states 90/100 and 10/20. The y-axes have no numeric labels (0, 80, 90, 100), so the stated axis starts and values cannot be read from the figure; it relies on an unstated ×10 scale. Add explicit axis labels/scale in the figure or adjacent text, or use a labelled chart so the visual is self-consistent."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The teaching order is inconsistent across the deck: the cover cue says '先看起点'/'Check start' first, but the answer takeaway says '先读数值，再看纵轴起点'/'Read values, then check the axis start' and the summary block says '先读数值；再问纵轴从何开始'/'Read values, check the axis start'. Choose one procedure and use it consistently, e.g. read values → check axis start → calculate difference."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The 'Actual difference' block ends with '高柱:矮柱=30:10=3:1' / 'taller:shorter=30:10=3:1', but 3:1 is the bar-height ratio, not the actual value ratio (100:80=5:4). Under the 'Actual difference' heading this can be misread as the data ratio. Label it explicitly as the bar-height ratio, or remove it; if comparing, also give 100:80=5:4."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover is not pedagogically equivalent to the Chinese: Chinese '纵轴截断：差距更大？' plus '先读数值再判断' preserves the 'does the gap look bigger?' misconception and the 'then judge' step; English 'Truncated axis?' plus 'Read values first' omits both. Align the English hook, e.g. 'Truncated axis: bigger gap?' and 'Read the values before judging.'"
+      }
+    ],
+    "evidence": [
+      "Page 2 scene coordinates: L1 height 9, L2 height 10; R1 height 1, R2 height 2; right baseline y=8. Caption says heights 90,100 and 10,20, so the diagram uses an unstated ×10 scale and no y-axis tick labels.",
+      "Page 3: 100−90=10; 100:90=10:9; with axis start 80, 90−80=10 and 100−80=20, so 20:10=2:1. The actual difference remains 10.",
+      "Pages 4–5: 80−70=10, 100−70=30, and 100−80=20. The bar-height ratio is 30:10=3:1; the actual value ratio is 100:80=5:4.",
+      "Pages 1/5/6: cover cue '先看起点' conflicts with page 5 '先读数值，再看纵轴起点' and page 6 '先读数值；再问纵轴从何开始'."
+    ]
+  }
+}
