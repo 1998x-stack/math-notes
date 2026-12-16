@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G08-S2-C22-003",
+  "fingerprint": "f52390bbbaa6d01beb8363fc6e4e3f158254cbd761813665e3f96a7bf960716e",
+  "call_id": "2d54ce7836f742dd8a19189564f0a7ed",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "8e9464cccd13ddd0b2ac0069a88e3d38f5f32c0807d5eca0d19464483f1036e4",
+  "image_sha256": [],
+  "usage": {
+    "input": 51653,
+    "output": 14036,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 13527,
+    "totalTokens": 65689
+  },
+  "outcome": "completed",
+  "output_sha256": "5729129dba47a96e507b1643607ccd8d68b1d09988899ef8ef4a6e55e5bbd863",
+  "completed_at": "2026-12-16T21:28:24.662685+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English criterion says 'diagonals bisect' instead of 'diagonals bisect each other'; this is incomplete and does not fully match '对角线互相平分'. Change to 'the diagonals bisect each other.'"
+      },
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "English 'One pair parallel and equal' omits 'of opposite sides' and is ambiguous; change to 'One pair of opposite sides is parallel and equal.' For consistency, make 'Both pairs parallel, or both pairs equal' explicit as 'Both pairs of opposite sides are parallel, or both pairs are equal.'"
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English blocks use Chinese full stops in 'Only AB∥CD。' and 'AB∥CD and AB=CD。'; replace each '。' with an English period and rerun the English localization/preflight check."
+      }
+    ],
+    "evidence": [
+      "Page 3 geometry: A(0,0), B(4,0), C(5,2), D(1,2); |AB|=4=|CD|, AB and CD are both horizontal, and BC and AD both have slope 2 and length sqrt(5); the drawn parallel/equal marks match the stated Test 3 condition.",
+      "Page 4 example: AB=CD=4 and AB parallel CD satisfy Test 3, so ABCD is a parallelogram; hence BC=AD=3 cm. The calculation is correct in both languages.",
+      "Page 6 practice and page 7 answer: EF=GH=5 and EF parallel GH satisfy Test 3, so EFGH is a parallelogram; opposite sides equal gives FG=EH=4 cm. The practice page does not reveal the answer before the feedback page.",
+      "Page 2 lists the five standard valid quadrilateral criteria for being a parallelogram; page 5 correctly states that one pair of opposite sides being parallel alone is insufficient, with a non-parallelogram trapezoid as a counterexample. No fabricated exam provenance is present; the source remains grade-eight curriculum scope.",
+      "Translation comparison found the listed English precision/localization defects; otherwise page order, purpose labels, question_id/answer_to linkage q1, and the mathematics agree across languages."
+    ]
+  }
+}
