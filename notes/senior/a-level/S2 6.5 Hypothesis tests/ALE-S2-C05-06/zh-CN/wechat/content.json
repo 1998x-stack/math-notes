@@ -1,0 +1,123 @@
+{
+  "title": "离散检验：临界域与实际显著性",
+  "series": "A-Level S2 · 假设检验",
+  "theme": "textbook",
+  "platform": "wechat",
+  "stage": "a-level",
+  "language": "zh-CN",
+  "content_type": "notes",
+  "mode": "student-feed",
+  "goal": "为单尾二项检验选择整数拒绝域，并计算实际显著性。",
+  "cards": [
+    {
+      "title": "离散临界域",
+      "layout": "cover",
+      "purpose": "hook",
+      "eyebrow": "A-Level S2 · 单尾检验",
+      "lead": "为离散检验选整数边界，并重算实际显著性。",
+      "cue": "先看边界",
+      "takeaway": "临界域是整数集合，实际 α 要重算。"
+    },
+    {
+      "title": "名义 α 与实际 α",
+      "layout": "concept",
+      "purpose": "explain",
+      "eyebrow": "核心区别",
+      "lead": "二项计数 X~Bin(n,p) 取 0,1,...,n，因此临界域要逐个试整数边界。",
+      "formula": "<math display='block'><msub><mi>α</mi><mtext>实际</mtext></msub><mo>=</mo><msub><mi>P</mi><mn>0</mn></msub><mo>(</mo><mi>X</mi><mo>∈</mo><mi>C</mi><mo>)</mo><mo>≤</mo><mi>α</mi></math>",
+      "blocks": [
+        {
+          "title": "拒绝域",
+          "text": "C 是整数集合；不同 c 给出不同尾概率。"
+        },
+        {
+          "title": "实际水平",
+          "text": "α_actual 由 H0 分布直接计算。"
+        }
+      ],
+      "cue": "区分两者",
+      "takeaway": "先定整数域，再用 H0 算尾概率。"
+    },
+    {
+      "title": "例：右尾 α=0.05",
+      "layout": "derivation",
+      "purpose": "example",
+      "eyebrow": "二项检验",
+      "lead": "H0 的 p=0.3，n=20，右尾检验，α=0.05。",
+      "formula": "<math display='block'><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>p</mi><mo>=</mo><mn>0.3</mn><mo>,</mo><msub><mi>H</mi><mn>1</mn></msub><mo>:</mo><mi>p</mi><mo>&gt;</mo><mn>0.3</mn></math>",
+      "blocks": [
+        {
+          "title": "试 c=9",
+          "text": "P₀(X ≥ 9) ≈ 0.113 > 0.05，不可用。"
+        },
+        {
+          "title": "试 c=10",
+          "text": "P₀(X ≥ 10) ≈ 0.0480 ≤ 0.05，取 c=10。"
+        }
+      ],
+      "cue": "从边界试起",
+      "takeaway": "X≥10 时，实际显著性 ≈0.0480≤0.05。"
+    },
+    {
+      "title": "练习：左尾 c",
+      "layout": "concept",
+      "purpose": "practice",
+      "eyebrow": "独立试做",
+      "lead": "设 X~Bin(15,p)。H0 的 p=0.4，左尾检验，α=0.05。",
+      "formula": "<math display='block'><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>p</mi><mo>=</mo><mn>0.4</mn><mo>,</mo><msub><mi>H</mi><mn>1</mn></msub><mo>:</mo><mi>p</mi><mo>&lt;</mo><mn>0.4</mn></math>",
+      "blocks": [
+        {
+          "title": "任务",
+          "text": "求最大整数 c，使 X ≤ c 且 P₀(X ≤ c) ≤ 0.05。"
+        }
+      ],
+      "question_id": "practice-1",
+      "cue": "先试整数",
+      "takeaway": "把候选 c 的尾概率与原假设水平比较。"
+    },
+    {
+      "title": "答案：X≤2",
+      "layout": "comparison",
+      "purpose": "answer",
+      "answer_to": "practice-1",
+      "eyebrow": "反馈",
+      "lead": "检查 c=2 与 c=3 的尾概率。",
+      "formula": "<math display='block'><msub><mi>P</mi><mn>0</mn></msub><mo>(</mo><mi>X</mi><mo>≤</mo><mn>2</mn><mo>)</mo><mo>≈</mo><mn>0.0271</mn><mo>≤</mo><mn>0.05</mn></math>",
+      "blocks": [
+        {
+          "title": "c=2",
+          "text": "P₀(X ≤ 2) ≈ 0.0271 ≤ 0.05，保留。"
+        },
+        {
+          "title": "c=3",
+          "text": "P₀(X ≤ 3) ≈ 0.0905 > 0.05，不保留。"
+        }
+      ],
+      "cue": "核对实际 α",
+      "takeaway": "临界域 X≤2；实际显著性 ≈0.0271。"
+    },
+    {
+      "title": "检查流程",
+      "layout": "summary",
+      "purpose": "recap",
+      "eyebrow": "复习",
+      "lead": "每一步都回到原假设分布。",
+      "blocks": [
+        {
+          "title": "定尾侧",
+          "text": "由 H1 的方向决定右尾或左尾。"
+        },
+        {
+          "title": "试整数",
+          "text": "离散变量只能取整数，边界 c 要逐个核对。"
+        },
+        {
+          "title": "算实际",
+          "text": "在原假设下比较尾概率与 α。"
+        }
+      ],
+      "cue": "按序检查",
+      "takeaway": "拒绝域是整数集合，实际显著性必须重算。"
+    }
+  ]
+}

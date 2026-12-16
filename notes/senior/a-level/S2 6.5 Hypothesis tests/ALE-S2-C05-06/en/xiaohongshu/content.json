@@ -1,0 +1,123 @@
+{
+  "title": "Discrete tests: critical regions and actual significance",
+  "series": "A-Level S2 · Hypothesis tests",
+  "theme": "textbook",
+  "platform": "xiaohongshu",
+  "stage": "a-level",
+  "language": "en",
+  "content_type": "notes",
+  "mode": "student-feed",
+  "goal": "Choose an integer rejection region for a one-tailed binomial test and compute its actual significance.",
+  "cards": [
+    {
+      "title": "Critical regions",
+      "layout": "cover",
+      "purpose": "hook",
+      "eyebrow": "A-Level S2 · one tail",
+      "lead": "Choose integer bounds and recompute actual significance.",
+      "cue": "Bounds first",
+      "takeaway": "Critical regions are integer sets; recompute actual α."
+    },
+    {
+      "title": "Nominal and actual α",
+      "layout": "concept",
+      "purpose": "explain",
+      "eyebrow": "Key distinction",
+      "lead": "The binomial count X~Bin(n,p) takes 0,1,...,n, so test integer boundaries one by one.",
+      "formula": "<math display='block'><msub><mi>α</mi><mtext>actual</mtext></msub><mo>=</mo><msub><mi>P</mi><mn>0</mn></msub><mo>(</mo><mi>X</mi><mo>∈</mo><mi>C</mi><mo>)</mo><mo>≤</mo><mi>α</mi></math>",
+      "blocks": [
+        {
+          "title": "Rejection region",
+          "text": "C is an integer set; each c gives its own tail."
+        },
+        {
+          "title": "Actual level",
+          "text": "Compute α_actual under H0."
+        }
+      ],
+      "cue": "Distinguish",
+      "takeaway": "Set the integer region first, then compute the tail probability under H0."
+    },
+    {
+      "title": "Upper-tail example: α=0.05",
+      "layout": "derivation",
+      "purpose": "example",
+      "eyebrow": "Binomial test",
+      "lead": "H0: p=0.3, n=20; upper-tail test, α=0.05.",
+      "formula": "<math display='block'><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>p</mi><mo>=</mo><mn>0.3</mn><mo>,</mo><msub><mi>H</mi><mn>1</mn></msub><mo>:</mo><mi>p</mi><mo>&gt;</mo><mn>0.3</mn></math>",
+      "blocks": [
+        {
+          "title": "Try c=9",
+          "text": "P₀(X ≥ 9) ≈ 0.113 > 0.05; too large."
+        },
+        {
+          "title": "Try c=10",
+          "text": "P₀(X ≥ 10) ≈ 0.0480 ≤ 0.05; c=10."
+        }
+      ],
+      "cue": "Test boundaries",
+      "takeaway": "For X≥10, actual significance ≈0.0480≤0.05."
+    },
+    {
+      "title": "Practice: lower tail c",
+      "layout": "concept",
+      "purpose": "practice",
+      "eyebrow": "Try independently",
+      "lead": "Let X~Bin(15,p). Under H0, p=0.4; lower-tail test, α=0.05.",
+      "formula": "<math display='block'><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>p</mi><mo>=</mo><mn>0.4</mn><mo>,</mo><msub><mi>H</mi><mn>1</mn></msub><mo>:</mo><mi>p</mi><mo>&lt;</mo><mn>0.4</mn></math>",
+      "blocks": [
+        {
+          "title": "Task",
+          "text": "Find the largest integer c such that X ≤ c and P₀(X ≤ c) ≤ 0.05."
+        }
+      ],
+      "question_id": "practice-1",
+      "cue": "Try integers",
+      "takeaway": "Compare the candidate c's tail probability with the null level."
+    },
+    {
+      "title": "Answer: X≤2",
+      "layout": "comparison",
+      "purpose": "answer",
+      "answer_to": "practice-1",
+      "eyebrow": "Feedback",
+      "lead": "Check tail probabilities for c=2 and c=3.",
+      "formula": "<math display='block'><msub><mi>P</mi><mn>0</mn></msub><mo>(</mo><mi>X</mi><mo>≤</mo><mn>2</mn><mo>)</mo><mo>≈</mo><mn>0.0271</mn><mo>≤</mo><mn>0.05</mn></math>",
+      "blocks": [
+        {
+          "title": "c=2",
+          "text": "P₀(X ≤ 2) ≈ 0.0271 ≤ 0.05; keep."
+        },
+        {
+          "title": "c=3",
+          "text": "P₀(X ≤ 3) ≈ 0.0905 > 0.05; discard."
+        }
+      ],
+      "cue": "Check actual α",
+      "takeaway": "Critical region X≤2; actual significance ≈0.0271."
+    },
+    {
+      "title": "Checklist",
+      "layout": "summary",
+      "purpose": "recap",
+      "eyebrow": "Recap",
+      "lead": "Each step returns to the null distribution.",
+      "blocks": [
+        {
+          "title": "Choose tail",
+          "text": "Use H1's direction to choose the tail."
+        },
+        {
+          "title": "Test integers",
+          "text": "X is discrete: check each integer c."
+        },
+        {
+          "title": "Actual level",
+          "text": "Under the null distribution, compare the tail probability with α."
+        }
+      ],
+      "cue": "Review order",
+      "takeaway": "A rejection region is an integer set; actual significance must be recomputed."
+    }
+  ]
+}
