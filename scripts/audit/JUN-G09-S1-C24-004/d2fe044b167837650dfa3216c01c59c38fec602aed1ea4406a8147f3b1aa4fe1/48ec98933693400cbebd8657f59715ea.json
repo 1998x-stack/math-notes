@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "topic_id": "JUN-G09-S1-C24-004",
+  "fingerprint": "d2fe044b167837650dfa3216c01c59c38fec602aed1ea4406a8147f3b1aa4fe1",
+  "call_id": "48ec98933693400cbebd8657f59715ea",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "ff9f89bd5a464befd2c24363c0957d4f5019628f5b6657099bab7d3fe07defea",
+  "image_sha256": [],
+  "usage": {
+    "input": 52236,
+    "output": 24192,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 23630,
+    "totalTokens": 76428
+  },
+  "outcome": "completed",
+  "output_sha256": "7177db375d0591834f8342ee90c23e478a70198005a4a3c95fe409e5486c0608",
+  "completed_at": "2026-12-16T21:30:20.567625+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "English HL lead says 'the hypotenuse ratio equals a leg ratio' but omits 'corresponding'; Chinese says '一组对应直角边的比'. HL requires the ratio of the hypotenuses to equal the ratio of a pair of corresponding legs. Add 'corresponding' (e.g. 'a corresponding leg ratio') to preserve the necessary condition."
+      },
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "English HL answer explanation says 'the hypotenuse ratio equals a leg ratio' and the takeaway says 'matching side ratios'; both omit the specific hypotenuse-to-corresponding-leg condition and 'matching side ratios' can suggest SSS. State 'the hypotenuse ratio equals the ratio of a pair of corresponding legs' and change the takeaway to 'HL needs right angles and a hypotenuse-to-corresponding-leg ratio.'"
+      }
+    ],
+    "evidence": [
+      "Page 2: AA/SAS/SSS statements are correct; SAS explicitly includes the angle between the two proportional side pairs.",
+      "Page 3: Given ∠A=∠D and ∠B=∠E forces ∠C=∠F, so AA gives △ABC∼△DEF with correspondence A↔D, B↔E, C↔F.",
+      "Pages 4-5: AB/DE=AC/DF and ∠A=∠D are two proportional corresponding side pairs with equal included angle; SAS applies. SSS does not, because only two side ratios are given.",
+      "Pages 6-8: For right triangles with ∠C=∠F=90°, AB/DE is a hypotenuse ratio and AC/DF is a corresponding-leg ratio. If AB/DE=AC/DF=k, then BC²=AB²−AC²=k²(DE²−DF²)=k²EF², so BC=kEF; HL similarity and △ABC∼△DEF are valid.",
+      "Pages 4-5 and 7-8: q1 is correctly answered SAS; q2 is correctly answered HL; question_id/answer_to adjacency is correct.",
+      "Translation defect: Chinese page 6 and page 8 specify '一组对应直角边的比' (a pair of corresponding legs), while English page 6 lead and page 8 why block say only 'a leg ratio'. Page 8 takeaway 'matching side ratios' is also imprecise for HL.",
+      "Source scope: deck covers exactly AA, SAS, SSS and right-triangle HL similarity from the topic description; no unsupported exam provenance or extra criteria are claimed."
+    ]
+  }
+}
