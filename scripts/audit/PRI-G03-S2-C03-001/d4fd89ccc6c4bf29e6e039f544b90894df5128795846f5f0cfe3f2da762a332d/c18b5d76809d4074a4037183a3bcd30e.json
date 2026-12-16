@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G03-S2-C03-001",
+  "fingerprint": "d4fd89ccc6c4bf29e6e039f544b90894df5128795846f5f0cfe3f2da762a332d",
+  "call_id": "c18b5d76809d4074a4037183a3bcd30e",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "8f06c3fcd0aa209def860f56b4dc64d773046a781b72a6bc500e6e2c0b5b2b80",
+  "image_sha256": [],
+  "usage": {
+    "input": 57823,
+    "output": 20055,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 19247,
+    "totalTokens": 77878
+  },
+  "outcome": "completed",
+  "output_sha256": "c1e174570532c52c50fe1b51e452f169f1aaaa79fb6de9497ddaa05aaf9916a9",
+  "completed_at": "2026-12-16T20:18:13.080214+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "The prediction is not supported for the pooled data. Skipping totals 9+5=14 and football totals 6+8=14, so a student drawn from both groups has no basis to favour skipping. The stated reason only uses Group A's 9 (9 vs 6). Correction: either specify 'for Group A, skipping is most common (9 vs 6), so a Group A student might choose skipping' or use combined totals and state that the two sports tie at 14, so no preference can be predicted. Also restore '可能' in the English title (e.g. 'Prediction: might choose skipping')."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The example chart (same template on page 5) is not a complete grouped bar chart for a chart-reading lesson: it has no chart title, no y-axis ticks/scale, no unit label on the axis, and uses X/Y and A/B that are only explained in the caption. The lesson itself requires title, axes, items, unit length and key. Correction: use a proper grouped-bar figure with a title, direct category labels (basketball/football, skipping/football), a 0–10 y-axis with unit 'people', and legend A/B; or add equivalent labels so the figure is self-contained."
+      },
+      {
+        "page": 0,
+        "severity": "P1",
+        "message": "The English deck goal is not equivalent to the Chinese goal. Chinese says students can '说出标题、图例、单位和画图步骤' (state the title, key, unit and drawing steps); English says 'use the title, key and unit; draw and predict from data', which overclaims drawing ability and omits stating the steps. The deck only teaches the six steps and has no drawing practice. Correction: change the English goal to include stating the six steps and the title/key/unit, or add a drawing task; do not claim 'draw' unless assessed."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The English answer title 'Answer: skipping, 4 people' is ambiguous and not equivalent to '答案：跳绳相差4人'. It can be read as '4 people chose skipping' rather than 'the difference is 4 people'. Correction: use 'Answer: skipping differs by 4 people' or 'Answer: skipping, difference 4 people'."
+      }
+    ],
+    "evidence": [
+      "Page 4 re-solved in both languages: basketball A=8, B=6, difference 2; football A=5, B=7, difference 2; SVG bar heights 8,6,5,7 match the text.",
+      "Page 5 re-solved: skipping A=9, B=5, difference 4; football A=6, B=8, difference 2; largest difference is skipping (4>2).",
+      "Page 6 answer checked: 9−5=4 and 8−6=2 are correct; the comparison 4>2 correctly identifies skipping.",
+      "Page 7 pooled check: skipping = 9+5 = 14; football = 6+8 = 14; the cell maximum 9 is A-group skipping, but the pooled totals tie.",
+      "Pages 4–5 figure check: bar x-positions and heights are internally consistent, legend colours match accent/secondary, but no numeric y-axis scale, axis unit, chart title or direct category labels are present.",
+      "Translation check: page 6 Chinese '相差4人' vs English 'skipping, 4 people'; page 1 Chinese '说出...画图步骤' vs English 'draw'."
+    ]
+  }
+}
