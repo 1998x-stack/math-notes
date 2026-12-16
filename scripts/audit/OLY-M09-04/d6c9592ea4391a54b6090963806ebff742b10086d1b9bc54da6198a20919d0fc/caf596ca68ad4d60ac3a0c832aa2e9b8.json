@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "topic_id": "OLY-M09-04",
+  "fingerprint": "d6c9592ea4391a54b6090963806ebff742b10086d1b9bc54da6198a20919d0fc",
+  "call_id": "caf596ca68ad4d60ac3a0c832aa2e9b8",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "f73bfc32e32543ec6849c721b5a86823ff9df61b09d3921691f56de812daeef9",
+  "image_sha256": [],
+  "usage": {
+    "input": 50383,
+    "output": 31497,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 30673,
+    "totalTokens": 81880
+  },
+  "outcome": "completed",
+  "output_sha256": "22a6f65a2b62012f746931bb4d739e628a89d8276497ace1d9c2fc4e776c1d93",
+  "completed_at": "2026-12-16T20:40:51.387580+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "The note never states the aligned unit-cube/vertical-stack assumption (same-size cubes, no overhang, one vertical stack per occupied cell). The min/max answers depend on this model; add it explicitly on the rules page."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The example uses the derivation layout but packs both minimum and maximum into one paragraph/block; it is not a step-by-step sequence and is dense for primary. Split into ordered steps or separate min/max cards, with a small 2×2 grid or stack diagram."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "The practice givens (front view: 3 columns of height 2; side view: 2 columns of height 2) appear only in the caption, while the figure shows only the top view. Essential problem conditions should be in a body block or lead, or shown in a three-view figure."
+      },
+      {
+        "page": 5,
+        "severity": "P1",
+        "message": "English caption '3 columns high 2; side view: 2 columns high 2' is not precise and can be misread. Use '3 columns, each of height 2' and '2 columns, each of height 2' (or 'each of maximum height 2')."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The answer page gives a minimizing arrangement but does not explicitly justify the lower bound. Add the reason: three columns each require a height-2 cell, so at least three cells are height 2; the remaining three cells are at least height 1, giving 3×2+3×1=9."
+      },
+      {
+        "page": 6,
+        "severity": "P1",
+        "message": "The wrong arrangement is embedded in a neutral block titled 'Solution/解法'; the Skill requires explicit wrong/correct roles and titles. Split into '正确/Correct' and '错误/Error' blocks with role fields."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The English cover takeaway 'Cells first, then heights' is not equivalent to the Chinese '俯视图定占地，正、侧视图定最高'; it omits the view-to-height mapping. Use a complete translation such as 'Top view sets the footprint; front and side views set the maximum heights.'"
+      }
+    ],
+    "evidence": [
+      "Independently solved 2×2 full footprint with front and side maxima 2: minimum 6 via heights [[2,1],[1,2]], maximum 8 via all cells height 2; both satisfy all views.",
+      "Independently solved 2×3 full footprint with front column maxima 2 and side row maxima 2: minimum 9 via heights [[2,1,1],[1,2,2]] (three height-2 cells cover all three columns and both rows, other three cells height 1); maximum 12 via all six cells height 2.",
+      "Checked non-uniqueness: the same 2×2 views admit totals 6 and 8; the same 2×3 views admit totals 9 through 12 under the unit-cube vertical-stack model.",
+      "Checked the stated error case: putting all three height-2 cells in one row gives row maxima (2,1), so it fails the side view; the correct minimum must distribute height-2 cells across both rows.",
+      "Compared zh-CN and en page order, titles, formulas, answers, and question_id/answer_to: math solutions and answer pair match; translation issues are noted above.",
+      "Figure check: the practice figure is a 2×3 area grid showing the top view; it does not show front/side views, so the front/side data are text-only in the caption."
+    ]
+  }
+}
