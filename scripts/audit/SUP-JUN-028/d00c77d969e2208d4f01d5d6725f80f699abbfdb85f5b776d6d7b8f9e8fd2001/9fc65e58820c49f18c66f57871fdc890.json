@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-JUN-028",
+  "fingerprint": "d00c77d969e2208d4f01d5d6725f80f699abbfdb85f5b776d6d7b8f9e8fd2001",
+  "call_id": "9fc65e58820c49f18c66f57871fdc890",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "781e1d63ad8befc0e7f8e31d0b305874a8d9945f0348c6e95236f0328a06e22e",
+  "image_sha256": [],
+  "usage": {
+    "input": 51493,
+    "output": 9765,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 9131,
+    "totalTokens": 61258
+  },
+  "outcome": "completed",
+  "output_sha256": "5eff61332aec7957e13214ada05f765e87b2e0a5e69e9ac1af67b9bc1b340331",
+  "completed_at": "2026-12-16T21:50:27.531477+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "issues": [
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "English cue “Ask first” does not translate “先看问题” (“look at the problem/question first”); it changes the instruction to asking a question. Replace with “Read the problem first” or “Look at the question first.”"
+      },
+      {
+        "page": 7,
+        "severity": "P1",
+        "message": "English answer blocks reduce “总和50” and “总和100” to “50:” and “100:”, and the takeaway “Original 10 and 5; new 20 and 5” omits the mean/median labels present in Chinese. This makes the feedback ambiguous. Use “Total 50: mean 10; median 5” / “Total 100: mean 20; median still 5” and label the takeaway “Original: mean 10, median 5; new: mean 20, median 5.”"
+      },
+      {
+        "page": 8,
+        "severity": "P1",
+        "message": "English lead “With outliers, the mean shifts more” omits the Chinese claim “中位数更稳” (the median is more stable), weakening the summary comparison. Also “It uses the middle” omits “sorted middle value.” Use “With outliers, the mean shifts more while the median is more stable” and “It uses the middle value after sorting.”"
+      }
+    ],
+    "evidence": [
+      "Page 2: mean formula x̄=(x1+⋯+xn)/n with n≥1 is correct for a finite data list; English and Chinese formulas match.",
+      "Page 3: median rules are correct: odd count uses the middle sorted value; even count averages the two middle sorted values.",
+      "Page 4: 7+8+9+10+16=50, mean=50/5=10; sorted data 7,8,9,10,16 gives median 9. Both languages match.",
+      "Page 5: 7+8+9+10+100=134, mean=134/5=26.8; sorted median remains 9. Both languages match.",
+      "Page 6 practice: original 4+5+5+6+30=50, mean=10, median=5; new 4+5+5+6+80=100, mean=20, median=5. Both languages match.",
+      "Page 7: answer formula 100/5=20 is correct; blocks correctly state original mean 10/median 5 and new mean 20/median 5, apart from the English clarity defect noted.",
+      "Page 8: qualitative conclusion is mathematically reasonable with “usually/may” qualifiers; no figures, endpoints, domains, or equality-case errors found.",
+      "Source scope: deck is presented as a middle-school statistics supplement, not as an official curriculum or exam claim; no fabricated provenance found."
+    ]
+  }
+}
