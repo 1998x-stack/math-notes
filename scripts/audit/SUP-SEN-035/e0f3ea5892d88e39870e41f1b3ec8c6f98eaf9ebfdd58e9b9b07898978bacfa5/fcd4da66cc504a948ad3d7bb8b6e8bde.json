@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-035",
+  "fingerprint": "e0f3ea5892d88e39870e41f1b3ec8c6f98eaf9ebfdd58e9b9b07898978bacfa5",
+  "call_id": "fcd4da66cc504a948ad3d7bb8b6e8bde",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "cd511f170624028f269d772406717efeea7fe5192bae997b7551b0a5c68d6549",
+  "image_sha256": [],
+  "usage": {
+    "input": 50967,
+    "output": 25341,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 24462,
+    "totalTokens": 76308
+  },
+  "outcome": "completed",
+  "output_sha256": "ae04ee98c70e6da723001fa63e210758ac68de494478701d3104513d5b5ed059",
+  "completed_at": "2026-12-16T23:03:34.179520+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 6,
+        "severity": "P0",
+        "message": "The summary rule '有限区间比较顶点与两端点' / 'finite interval: compare vertex and endpoints' (also reflected in the page 2 'Domain' block) omits the necessary condition that the vertex x-coordinate h lies in the closed interval. For example, g(x)=(x−3)²−4 on [4,5] has vertex x=3 outside the domain; the minimum is g(4)=−3 and maximum g(5)=0, and comparing g(3)=−4 is invalid. It also assumes a closed interval. Correction: state the closed interval [L,R]; if h∈[L,R], compare f(h), f(L), f(R); if h∉[L,R], compare only f(L), f(R) (or use monotonicity); if the domain is R, the vertex gives the global extremum according to the sign of a."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The only practice uses g(x)=(x−3)²−4 on [1,4], so its vertex x=3 is inside the interval, the same structural case as the worked example f(x)=(x−2)²−1 on [0,3]. A learner can succeed by always comparing the vertex and endpoints without checking h∈[L,R]. Correction: change the practice to an interval excluding the vertex, e.g. g(x)=(x−3)²−4 on [4,5] (min −3 at x=4, max 0 at x=5) or [0,2] (min −3 at x=2, max 5 at x=0), or add a second practice."
+      },
+      {
+        "page": 1,
+        "severity": "P1",
+        "message": "The deck title/series use '二次型 / Quadratic forms' while the content is a single-variable quadratic expression/function ax²+bx+c with linear and constant terms. In standard mathematical English a quadratic form is homogeneous (e.g. ax²+bxy+cy²); the summary also switches to '二次式'. Correction: rename to '二次函数/二次式 and completing the square' / 'Quadratic functions/expressions and completing the square', or explicitly define the nonstandard usage and keep terminology consistent."
+      }
+    ],
+    "evidence": [
+      "Page 3 zh/en: f(x)=x²−4x+3=(x−2)²−1; f(0)=3, f(2)=−1, f(3)=0; on [0,3], min −1 at x=2, max 3 at x=0. Correct.",
+      "Pages 4–5 zh/en: g(x)=x²−6x+5=(x−3)²−4; g(1)=0, g(3)=−4, g(4)=−3; on [1,4], min −4 at x=3, max 0 at x=1. Correct.",
+      "Page 6 counterexample check: g(x)=(x−3)²−4 on [4,5] has g(4)=−3 and g(5)=0; the vertex x=3 is not in [4,5], so g(3)=−4 must not be compared as an attained value.",
+      "Pages 3–4 structural comparison: example vertex x=2 lies in [0,3]; practice vertex x=3 lies in [1,4]; neither tests the vertex-outside case.",
+      "Page 1 scope check: ax²+bx+c is not a homogeneous quadratic form; standard 'quadratic form' terminology does not match the single-variable quadratic function/expression being taught."
+    ]
+  }
+}
