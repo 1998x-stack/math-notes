@@ -1,0 +1,601 @@
+{
+  "schema_version": 1,
+  "topic_id": "SUP-SEN-019",
+  "fingerprint": "f5b423285c3e25f56f718c26e867f7f3c9e3182665095a9cce4edb424c4fb4a8",
+  "call_id": "8ef1fc04a6bb4fdeba0aff74a5a12c08",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "a3a6fd0abc2e3f8c7698ec7839bdc2ba73101015f7bf8d9c83592b9f324e812e",
+  "image_sha256": [],
+  "repair_round": 0,
+  "usage": {
+    "input": 58898,
+    "output": 10181,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 5594,
+    "totalTokens": 69079
+  },
+  "outcome": "completed",
+  "output_sha256": "1bb160e6aa6c6e91cb6ef8f780539c6fc2e1458c92756c426b82f94e9c5030e1",
+  "completed_at": "2026-12-16T22:59:48.610092+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "空间向量：线面角与二面角",
+      "series": "高中数学 · 空间向量",
+      "goal": "给定非零向量，会求线面角与指定二面角，并能判断何时取补角。",
+      "theme": "academic",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "mode": "student-feed",
+      "cards": [
+        {
+          "title": "空间角",
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "高中 · 空间向量专题",
+          "lead": "用方向向量和法向量：先求较小夹角，再判断指定二面角是否取补角。",
+          "cue": "核心原则",
+          "takeaway": "先投影，后补角。"
+        },
+        {
+          "title": "线面角：先看投影",
+          "layout": "visual",
+          "purpose": "explain",
+          "lead": "斜线 OP 在平面上的投影为 OQ，ON 是平面法向量。",
+          "figure_scene": {
+            "bounds": [
+              -5,
+              5,
+              -1,
+              4
+            ],
+            "objects": [
+              {
+                "kind": "point",
+                "id": "L",
+                "x": -4,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "R",
+                "x": 4,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "O",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "kind": "point",
+                "id": "Q",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "kind": "point",
+                "id": "P",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "kind": "point",
+                "id": "N",
+                "x": 0,
+                "y": 3
+              },
+              {
+                "kind": "segment",
+                "id": "plane",
+                "points": [
+                  "L",
+                  "R"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "segment",
+                "id": "OP",
+                "points": [
+                  "O",
+                  "P"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "segment",
+                "id": "OQ",
+                "points": [
+                  "O",
+                  "Q"
+                ],
+                "style": "guide"
+              },
+              {
+                "kind": "segment",
+                "id": "ON",
+                "points": [
+                  "O",
+                  "N"
+                ],
+                "style": "secondary"
+              },
+              {
+                "kind": "segment",
+                "id": "PQ",
+                "points": [
+                  "P",
+                  "Q"
+                ],
+                "style": "guide"
+              },
+              {
+                "kind": "angle",
+                "id": "theta",
+                "points": [
+                  "P",
+                  "O",
+                  "Q"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "right-angle",
+                "id": "rq",
+                "points": [
+                  "P",
+                  "Q",
+                  "O"
+                ],
+                "style": "secondary"
+              }
+            ],
+            "constraints": [
+              {
+                "kind": "perpendicular",
+                "pairs": [
+                  [
+                    "O",
+                    "N"
+                  ],
+                  [
+                    "O",
+                    "Q"
+                  ]
+                ]
+              },
+              {
+                "kind": "perpendicular",
+                "pairs": [
+                  [
+                    "P",
+                    "Q"
+                  ],
+                  [
+                    "Q",
+                    "O"
+                  ]
+                ]
+              },
+              {
+                "kind": "collinear",
+                "points": [
+                  "L",
+                  "O",
+                  "R"
+                ]
+              },
+              {
+                "kind": "collinear",
+                "points": [
+                  "L",
+                  "Q",
+                  "R"
+                ]
+              }
+            ]
+          },
+          "caption": "截面示意：θ 是 OP 与投影 OQ 的夹角。",
+          "cue": "看投影",
+          "takeaway": "θ 是斜线与投影的夹角。"
+        },
+        {
+          "title": "线面角公式",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "非零 d 与法向量 n：β∈[0,π/2] 为较小夹角，β 与线面角 θ 互余，故取绝对值。",
+          "formula": "<math display=\"block\"><mi>sin</mi><mi>θ</mi><mo>=</mo><mfrac><mrow><mo>|</mo><mi>d</mi><mo>·</mo><mi>n</mi><mo>|</mo></mrow><mrow><mo>|</mo><mi>d</mi><mo>|</mo><mo>|</mo><mi>n</mi><mo>|</mo></mrow></mfrac><mo>,</mo><mn>0</mn><mo>≤</mo><mi>θ</mi><mo>≤</mo><mfrac><mi>π</mi><mn>2</mn></mfrac></math>",
+          "cue": "代入前检查",
+          "takeaway": "d、n 非零；β∈[0,π/2]，sinθ=|cosβ|。"
+        },
+        {
+          "title": "二面角：先取较小角",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "两平面法向量 n₁、n₂ 非零；先求较小夹角 φ，再依据半平面方向定 α∈[0,π]。",
+          "formula": "<math display=\"block\"><mi>cos</mi><mi>φ</mi><mo>=</mo><mfrac><mrow><mo>|</mo><msub><mi>n</mi><mn>1</mn></msub><mo>·</mo><msub><mi>n</mi><mn>2</mn></msub><mo>|</mo></mrow><mrow><mo>|</mo><msub><mi>n</mi><mn>1</mn></msub><mo>|</mo><mo>|</mo><msub><mi>n</mi><mn>2</mn></msub><mo>|</mo></mrow></mfrac><mo>,</mo><mn>0</mn><mo>≤</mo><mi>φ</mi><mo>≤</mo><mfrac><mi>π</mi><mn>2</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "补角判断",
+              "math": "<math display=\"block\"><mn>0</mn><mo>≤</mo><mi>α</mi><mo>≤</mo><mi>π</mi><mo>,</mo><mi>α</mi><mo>=</mo><mi>φ</mi><mtext> 或 </mtext><mi>α</mi><mo>=</mo><mi>π</mi><mo>−</mo><mi>φ</mi></math>"
+            }
+          ],
+          "cue": "再判断",
+          "takeaway": "较小法向量夹角未必是指定二面角。"
+        },
+        {
+          "title": "例：正方体线面角",
+          "layout": "derivation",
+          "purpose": "example",
+          "lead": "单位正方体中，A(0,0,0)，C₁(1,1,1)；求 AC₁ 与平面 ABCD（z=0）的线面角 θ。",
+          "formula": "<math display=\"block\"><mi>sin</mi><mi>θ</mi><mo>=</mo><mfrac><mrow><mo>|</mo><mn>1</mn><mo>|</mo></mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><msqrt><mn>3</mn></msqrt></mfrac></math>",
+          "blocks": [
+            {
+              "title": "方向与法向量",
+              "text": "d=(1,1,1)，n=(0,0,1)；d·n=1，|d|=√3。"
+            }
+          ],
+          "cue": "代入",
+          "takeaway": "d·n=1，|d|=√3，故 sinθ=1/√3。"
+        },
+        {
+          "title": "例：二面角的补角",
+          "layout": "derivation",
+          "purpose": "example",
+          "lead": "H₁:z=0,y≥0，H₂:y+z=0,y≤0；法向量 n₁=(0,0,1)、n₂=(0,1,1) 给较小角 φ。取 u=(0,1,0)，v=(0,−1,1) 求 α。",
+          "formula": "<math display=\"block\"><mi>cos</mi><mi>φ</mi><mo>=</mo><mfrac><mn>1</mn><msqrt><mn>2</mn></msqrt></mfrac><mo>,</mo><mi>cos</mi><mi>α</mi><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><msqrt><mn>2</mn></msqrt></mfrac></math>",
+          "blocks": [
+            {
+              "title": "补角选择",
+              "text": "φ=π/4；u·v<0，故 α=3π/4。"
+            }
+          ],
+          "cue": "看方向",
+          "takeaway": "法向量给 φ；半平面方向决定 α=φ 或 π−φ。"
+        },
+        {
+          "title": "自测：线面角与二面角",
+          "layout": "concept",
+          "purpose": "practice",
+          "lead": "先求 d=(1,−2,2) 与 n=(0,0,1) 的线面角 θ；再对 H₁:z=0,y≥0 与 H₂:y+z=0,y≥0 求指定二面角 α。",
+          "blocks": [
+            {
+              "title": "任务",
+              "text": "给出 sinθ 与 cosα 的精确值。"
+            }
+          ],
+          "cue": "独立试做",
+          "takeaway": "线面角取绝对值；二面角看半平面。",
+          "question_id": "q1"
+        },
+        {
+          "title": "反馈：取角结果",
+          "layout": "derivation",
+          "purpose": "answer",
+          "lead": "线面角用 n=(0,0,1)；二面角在 H₁ 取 u=(0,1,0)，在 H₂ 取 v=(0,1,−1)。",
+          "formula": "<math display=\"block\"><mi>sin</mi><mi>θ</mi><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mo>,</mo><mi>cos</mi><mi>α</mi><mo>=</mo><mfrac><mn>1</mn><msqrt><mn>2</mn></msqrt></mfrac></math>",
+          "blocks": [
+            {
+              "title": "结果",
+              "text": "u·v=1>0，故 α=π/4。"
+            }
+          ],
+          "answer_to": "q1",
+          "cue": "核对",
+          "takeaway": "u·v>0，故 α=φ=π/4。"
+        },
+        {
+          "title": "速记：线面角与二面角",
+          "layout": "concept",
+          "purpose": "recap",
+          "lead": "非零向量：线面角用 sin，二面角先求较小夹角 φ，再用半平面方向选 α。",
+          "formula": "<math display=\"block\"><mi>sin</mi><mi>θ</mi><mo>=</mo><mfrac><mrow><mo>|</mo><mi>d</mi><mo>·</mo><mi>n</mi><mo>|</mo></mrow><mrow><mo>|</mo><mi>d</mi><mo>|</mo><mo>|</mo><mi>n</mi><mo>|</mo></mrow></mfrac></math>",
+          "blocks": [
+            {
+              "title": "补角选择",
+              "text": "θ,φ∈[0,π/2]；α∈[0,π]；α=φ 或 π−φ。"
+            }
+          ],
+          "cue": "速记",
+          "takeaway": "先算较小角，再定补角。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Vectors: Line–Plane and Dihedral Angles",
+      "series": "High School Maths · Space Vectors",
+      "goal": "Given nonzero vectors, compute line–plane and specified dihedral angles, deciding when to use the supplement.",
+      "theme": "academic",
+      "platform": "xiaohongshu",
+      "stage": "high-school",
+      "language": "en",
+      "content_type": "notes",
+      "mode": "student-feed",
+      "cards": [
+        {
+          "title": "Space Angles",
+          "layout": "cover",
+          "purpose": "hook",
+          "eyebrow": "High school · Space vectors",
+          "lead": "Use direction and normal vectors: find the smaller angle first, then decide whether a specified dihedral angle needs its supplement.",
+          "cue": "Key idea",
+          "takeaway": "Project first, then adjust by supplement."
+        },
+        {
+          "title": "Line–plane angle",
+          "layout": "visual",
+          "purpose": "explain",
+          "lead": "OP projects to OQ; ON is a plane normal.",
+          "figure_scene": {
+            "bounds": [
+              -5,
+              5,
+              -1,
+              4
+            ],
+            "objects": [
+              {
+                "kind": "point",
+                "id": "L",
+                "x": -4,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "R",
+                "x": 4,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "O",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "kind": "point",
+                "id": "Q",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "kind": "point",
+                "id": "P",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "kind": "point",
+                "id": "N",
+                "x": 0,
+                "y": 3
+              },
+              {
+                "kind": "segment",
+                "id": "plane",
+                "points": [
+                  "L",
+                  "R"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "segment",
+                "id": "OP",
+                "points": [
+                  "O",
+                  "P"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "segment",
+                "id": "OQ",
+                "points": [
+                  "O",
+                  "Q"
+                ],
+                "style": "guide"
+              },
+              {
+                "kind": "segment",
+                "id": "ON",
+                "points": [
+                  "O",
+                  "N"
+                ],
+                "style": "secondary"
+              },
+              {
+                "kind": "segment",
+                "id": "PQ",
+                "points": [
+                  "P",
+                  "Q"
+                ],
+                "style": "guide"
+              },
+              {
+                "kind": "angle",
+                "id": "theta",
+                "points": [
+                  "P",
+                  "O",
+                  "Q"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "right-angle",
+                "id": "rq",
+                "points": [
+                  "P",
+                  "Q",
+                  "O"
+                ],
+                "style": "secondary"
+              }
+            ],
+            "constraints": [
+              {
+                "kind": "perpendicular",
+                "pairs": [
+                  [
+                    "O",
+                    "N"
+                  ],
+                  [
+                    "O",
+                    "Q"
+                  ]
+                ]
+              },
+              {
+                "kind": "perpendicular",
+                "pairs": [
+                  [
+                    "P",
+                    "Q"
+                  ],
+                  [
+                    "Q",
+                    "O"
+                  ]
+                ]
+              },
+              {
+                "kind": "collinear",
+                "points": [
+                  "L",
+                  "O",
+                  "R"
+                ]
+              },
+              {
+                "kind": "collinear",
+                "points": [
+                  "L",
+                  "Q",
+                  "R"
+                ]
+              }
+            ]
+          },
+          "caption": "Schematic cross-section: θ is the angle between OP and its projection OQ.",
+          "cue": "Projection",
+          "takeaway": "θ is the angle between the slant line and its projection."
+        },
+        {
+          "title": "Line–plane angle formula",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "For nonzero d and normal n, let β∈[0,π/2] be the smaller angle. β and line–plane angle θ are complementary, so take absolute value.",
+          "formula": "<math display=\"block\"><mi>sin</mi><mi>θ</mi><mo>=</mo><mfrac><mrow><mo>|</mo><mi>d</mi><mo>·</mo><mi>n</mi><mo>|</mo></mrow><mrow><mo>|</mo><mi>d</mi><mo>|</mo><mo>|</mo><mi>n</mi><mo>|</mo></mrow></mfrac><mo>,</mo><mn>0</mn><mo>≤</mo><mi>θ</mi><mo>≤</mo><mfrac><mi>π</mi><mn>2</mn></mfrac></math>",
+          "cue": "Check first",
+          "takeaway": "d and n are nonzero; β∈[0,π/2], sinθ=|cosβ|."
+        },
+        {
+          "title": "Dihedral: smaller angle first",
+          "layout": "concept",
+          "purpose": "explain",
+          "lead": "For nonzero normals n₁,n₂, find the smaller angle φ first; use half-plane directions to choose α∈[0,π].",
+          "formula": "<math display=\"block\"><mi>cos</mi><mi>φ</mi><mo>=</mo><mfrac><mrow><mo>|</mo><msub><mi>n</mi><mn>1</mn></msub><mo>·</mo><msub><mi>n</mi><mn>2</mn></msub><mo>|</mo></mrow><mrow><mo>|</mo><msub><mi>n</mi><mn>1</mn></msub><mo>|</mo><mo>|</mo><msub><mi>n</mi><mn>2</mn></msub><mo>|</mo></mrow></mfrac><mo>,</mo><mn>0</mn><mo>≤</mo><mi>φ</mi><mo>≤</mo><mfrac><mi>π</mi><mn>2</mn></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Supplement choice",
+              "math": "<math display=\"block\"><mn>0</mn><mo>≤</mo><mi>α</mi><mo>≤</mo><mi>π</mi><mo>,</mo><mi>α</mi><mo>=</mo><mi>φ</mi><mtext> or </mtext><mi>α</mi><mo>=</mo><mi>π</mi><mo>−</mo><mi>φ</mi></math>"
+            }
+          ],
+          "cue": "Then decide",
+          "takeaway": "The smaller normal angle may not be the required dihedral angle."
+        },
+        {
+          "title": "Example: cube line–plane angle",
+          "layout": "derivation",
+          "purpose": "example",
+          "lead": "In a unit cube, A(0,0,0), C₁(1,1,1); find the line–plane angle θ between AC₁ and plane ABCD (z=0).",
+          "formula": "<math display=\"block\"><mi>sin</mi><mi>θ</mi><mo>=</mo><mfrac><mrow><mo>|</mo><mn>1</mn><mo>|</mo></mrow><mrow><msqrt><mn>3</mn></msqrt><mo>·</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><msqrt><mn>3</mn></msqrt></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Direction and normal",
+              "text": "d=(1,1,1), n=(0,0,1); d·n=1, |d|=√3."
+            }
+          ],
+          "cue": "Substitute",
+          "takeaway": "d·n=1 and |d|=√3 give sinθ=1/√3."
+        },
+        {
+          "title": "Example: dihedral supplement",
+          "layout": "derivation",
+          "purpose": "example",
+          "lead": "For H₁:z=0,y≥0 and H₂:y+z=0,y≤0, normals n₁=(0,0,1), n₂=(0,1,1) give the smaller angle φ. Take u=(0,1,0), v=(0,−1,1) and find α.",
+          "formula": "<math display=\"block\"><mi>cos</mi><mi>φ</mi><mo>=</mo><mfrac><mn>1</mn><msqrt><mn>2</mn></msqrt></mfrac><mo>,</mo><mi>cos</mi><mi>α</mi><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><msqrt><mn>2</mn></msqrt></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Supplement choice",
+              "text": "φ=π/4; u·v<0, so α=3π/4."
+            }
+          ],
+          "cue": "Use direction",
+          "takeaway": "Normals give φ; half-plane directions choose α=φ or π−φ."
+        },
+        {
+          "title": "Check: line–plane & dihedral",
+          "layout": "concept",
+          "purpose": "practice",
+          "lead": "First find the line–plane angle θ for d=(1,−2,2) and n=(0,0,1); then find the specified dihedral angle α for H₁:z=0,y≥0 and H₂:y+z=0,y≥0.",
+          "blocks": [
+            {
+              "title": "Task",
+              "text": "Give exact values of sinθ and cosα."
+            }
+          ],
+          "cue": "Try it",
+          "takeaway": "Absolute value for line–plane; half-planes for dihedral.",
+          "question_id": "q1"
+        },
+        {
+          "title": "Feedback: angle results",
+          "layout": "derivation",
+          "purpose": "answer",
+          "lead": "For line–plane use n=(0,0,1); for the dihedral, take in H₁ u=(0,1,0), and in H₂ v=(0,1,−1).",
+          "formula": "<math display=\"block\"><mi>sin</mi><mi>θ</mi><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mo>,</mo><mi>cos</mi><mi>α</mi><mo>=</mo><mfrac><mn>1</mn><msqrt><mn>2</mn></msqrt></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Result",
+              "text": "u·v=1>0, so α=π/4."
+            }
+          ],
+          "answer_to": "q1",
+          "cue": "Check",
+          "takeaway": "u·v>0, so α=φ=π/4."
+        },
+        {
+          "title": "Summary: line–plane & dihedral",
+          "layout": "concept",
+          "purpose": "recap",
+          "lead": "Nonzero vectors: sin for line–plane; dihedral: find smaller φ, then half-planes choose α.",
+          "formula": "<math display=\"block\"><mi>sin</mi><mi>θ</mi><mo>=</mo><mfrac><mrow><mo>|</mo><mi>d</mi><mo>·</mo><mi>n</mi><mo>|</mo></mrow><mrow><mo>|</mo><mi>d</mi><mo>|</mo><mo>|</mo><mi>n</mi><mo>|</mo></mrow></mfrac></math>",
+          "blocks": [
+            {
+              "title": "Supplement choice",
+              "text": "θ,φ∈[0,π/2]; α∈[0,π]; α=φ or π−φ."
+            }
+          ],
+          "cue": "Quick rule",
+          "takeaway": "Find the smaller angle, then adjust by supplement."
+        }
+      ]
+    }
+  }
+}
