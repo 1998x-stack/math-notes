@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "topic_id": "PRI-G04-S1-C06-001",
+  "fingerprint": "99ebe2c2cbdf840122dc143032bcbe314976c1f44947a1dc4ead4350e442435a",
+  "call_id": "8453baf75cc5465ca36c769de7a8d869",
+  "role": "review_math",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "6d00bf60129a0bde507a52766b36fcf3fc586f187b947b6a61f25341b225af86",
+  "image_sha256": [],
+  "usage": {
+    "input": 50736,
+    "output": 14872,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 14299,
+    "totalTokens": 65608
+  },
+  "outcome": "completed",
+  "output_sha256": "41ea89472e968e3b23b084fee76dfc064683c493e5c3af9d1a9848f795501739",
+  "completed_at": "2026-12-16T20:24:08.414291+00:00",
+  "result": {
+    "verdict": "needs_fix",
+    "checked_languages": [
+      "zh-CN",
+      "en"
+    ],
+    "checked_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "issues": [
+      {
+        "page": 2,
+        "severity": "P1",
+        "message": "Neither deck contains an actual grouped bar chart or figure; pages 2–4 only describe legend, scale and grid counts in prose. For a primary lesson whose object is a bar chart, students cannot practise locating the legend, category labels, scale and paired bars. Add an exact grouped-bar-chart figure (or explicitly scope the deck as a text-only scale exercise) and keep the example/practice data consistent with it."
+      },
+      {
+        "page": 3,
+        "severity": "P1",
+        "message": "The English example omits the category '阅读组' from zh-CN: '阅读组男40人、女30人' is rendered only as '40 boys, 30 girls'. This removes the category context needed for a grouped bar chart and is not mathematically/pedagogically equivalent. Use 'Reading group: 40 boys, 30 girls' and keep the same category/legend/scale wording."
+      },
+      {
+        "page": 4,
+        "severity": "P1",
+        "message": "The English practice title 'Sports: how many more boys?' drops 'than girls' from the Chinese question, so the comparison is not fully stated in the title. Change it to 'Sports: how many more boys than girls?' or equivalent."
+      }
+    ],
+    "evidence": [
+      "Re-solved zh-CN p3: 40 ÷ 10 = 4 squares for boys and 30 ÷ 10 = 3 squares for girls; 40 − 30 = 10, so boys are 10 more. The English numbers are the same, but the reading-group category is missing.",
+      "Re-solved both p4/p5: Sports boys 9 × 2 = 18 people; girls 4 × 2 = 8 people; 18 − 8 = 10. The answer page is correct in both languages.",
+      "Checked p1–p2 and p6: the key/scale/comparison definition and the 'key → scale → data' reading order are consistent across languages; no domain, endpoint or equality conditions apply in this primary counting context.",
+      "Confirmed no figure, figure_spec or figure_scene is present in either bundle, so no chart geometry or scale drawing was available to verify; the prose-only deck is a pedagogical limitation for a chart-reading topic."
+    ]
+  }
+}
