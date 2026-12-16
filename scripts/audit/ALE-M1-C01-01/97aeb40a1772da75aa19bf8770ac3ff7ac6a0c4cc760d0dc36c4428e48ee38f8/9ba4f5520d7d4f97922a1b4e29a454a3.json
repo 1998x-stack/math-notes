@@ -1,0 +1,823 @@
+{
+  "schema_version": 1,
+  "topic_id": "ALE-M1-C01-01",
+  "fingerprint": "97aeb40a1772da75aa19bf8770ac3ff7ac6a0c4cc760d0dc36c4428e48ee38f8",
+  "call_id": "9ba4f5520d7d4f97922a1b4e29a454a3",
+  "role": "generate",
+  "model": "iagent/iagent/standard",
+  "thinking": "high",
+  "input_sha256": "e0346cdc4b9bb4980243f7d3bcba8151ebe7b6e719fd90594904589a6c251680",
+  "image_sha256": [],
+  "repair_round": 8,
+  "usage": {
+    "input": 58590,
+    "output": 11412,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 7784,
+    "totalTokens": 70002
+  },
+  "outcome": "completed",
+  "output_sha256": "183fd34ba663aa4efecfcbf77eca4d2b7c3741ec29069e42d9b400315911f6bd",
+  "completed_at": "2026-12-16T22:36:03.027611+00:00",
+  "result": {
+    "zh-CN": {
+      "title": "受力分析与受力图",
+      "series": "A-Level 力学 · 力与平衡",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "能识别重力、支持力、拉力和摩擦力，并独立画出静止质点的受力图。",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "zh-CN",
+      "content_type": "notes",
+      "source": "自编 M1 力学示例；取 g=9.8 m/s² 为本题设定；非真题，也不代表任何考试局官方材料。",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "受力图：先找力",
+          "eyebrow": "A-Level 力学",
+          "lead": "识别实际作用力，画出质点受力图。",
+          "cue": "本页目标",
+          "takeaway": "说出每个力的施力物体和方向。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "只画质点受到的力",
+          "eyebrow": "定义",
+          "lead": "只画作用在质点上的力。",
+          "formula": "<math><mi>W</mi><mo>=</mo><mi>m</mi><mi>g</mi></math>",
+          "blocks": [
+            {
+              "title": "识别力",
+              "text": "重力竖直向下；支持力垂直于接触面；拉力沿绳；摩擦力沿接触面，阻碍相对运动趋势。",
+              "tone": "accent"
+            }
+          ],
+          "cue": "检查点",
+          "takeaway": "没有接触就不画接触力。"
+        },
+        {
+          "layout": "visual",
+          "purpose": "example",
+          "title": "例题：悬挂",
+          "eyebrow": "静止悬挂",
+          "lead": "2 kg 质点由轻绳悬挂静止；g=9.8 m/s²。求 T：T−W=0，W=mg=2×9.8=19.6 N，故 T=19.6 N。",
+          "formula": "<math><mi>T</mi><mo>−</mo><mi>W</mi><mo>=</mo><mn>0</mn><mo>⇒</mo><mi>T</mi><mo>=</mo><mi>W</mi></math>",
+          "figure_scene": {
+            "bounds": [
+              -5,
+              5,
+              -5,
+              5
+            ],
+            "objects": [
+              {
+                "kind": "point",
+                "id": "O",
+                "x": 0,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "W",
+                "x": 0,
+                "y": -3
+              },
+              {
+                "kind": "point",
+                "id": "T",
+                "x": 0,
+                "y": 3
+              },
+              {
+                "kind": "point",
+                "id": "W1",
+                "x": -0.35,
+                "y": -2.5,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "W2",
+                "x": 0.35,
+                "y": -2.5,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "T1",
+                "x": -0.35,
+                "y": 2.5,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "T2",
+                "x": 0.35,
+                "y": 2.5,
+                "label": false
+              },
+              {
+                "kind": "segment",
+                "id": "sW",
+                "points": [
+                  "O",
+                  "W"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "segment",
+                "id": "sT",
+                "points": [
+                  "O",
+                  "T"
+                ],
+                "style": "secondary"
+              },
+              {
+                "kind": "polygon",
+                "id": "aW",
+                "points": [
+                  "W1",
+                  "W",
+                  "W2"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "polygon",
+                "id": "aT",
+                "points": [
+                  "T1",
+                  "T",
+                  "T2"
+                ],
+                "style": "secondary"
+              }
+            ],
+            "constraints": [
+              {
+                "kind": "equal_length",
+                "pairs": [
+                  [
+                    "O",
+                    "W"
+                  ],
+                  [
+                    "O",
+                    "T"
+                  ]
+                ]
+              }
+            ]
+          },
+          "cue": "作答",
+          "takeaway": "T=19.6 N，向上。"
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "独立练习",
+          "eyebrow": "练习",
+          "lead": "3 kg 质点静止在粗糙水平桌面上；P=4 N 水平向右。取 g=9.8 m/s²。求 W、R 和静摩擦力 F，并画受力图。",
+          "cue": "独立试做",
+          "takeaway": "先画全各力，再竖直、水平分别平衡。",
+          "question_id": "ALE-M1-C01-01-practice-1"
+        },
+        {
+          "layout": "visual",
+          "purpose": "answer",
+          "title": "答案",
+          "eyebrow": "反馈",
+          "lead": "静止：R−W=0，P−F=0，故 R=W=29.4 N，F=P=4 N，向左。4 N 为静摩擦（因质点静止）；F≤μR，未给 μ 不能直接用 F=μR。",
+          "formula": "<math><mi>R</mi><mo>−</mo><mi>W</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>P</mi><mo>−</mo><mi>F</mi><mo>=</mo><mn>0</mn></math>",
+          "figure_scene": {
+            "bounds": [
+              -5,
+              5,
+              -5,
+              5
+            ],
+            "objects": [
+              {
+                "kind": "point",
+                "id": "O",
+                "x": 0,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "W",
+                "x": 0,
+                "y": -3
+              },
+              {
+                "kind": "point",
+                "id": "R",
+                "x": 0,
+                "y": 3
+              },
+              {
+                "kind": "point",
+                "id": "P",
+                "x": 1.2,
+                "y": 0
+              },
+              {
+                "kind": "point",
+                "id": "F",
+                "x": -1.2,
+                "y": 0
+              },
+              {
+                "kind": "point",
+                "id": "W1",
+                "x": -0.35,
+                "y": -2.5,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "W2",
+                "x": 0.35,
+                "y": -2.5,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "R1",
+                "x": -0.35,
+                "y": 2.5,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "R2",
+                "x": 0.35,
+                "y": 2.5,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "P1",
+                "x": 0.8,
+                "y": -0.2,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "P2",
+                "x": 0.8,
+                "y": 0.2,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "F1",
+                "x": -0.8,
+                "y": -0.2,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "F2",
+                "x": -0.8,
+                "y": 0.2,
+                "label": false
+              },
+              {
+                "kind": "segment",
+                "id": "sW",
+                "points": [
+                  "O",
+                  "W"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "segment",
+                "id": "sR",
+                "points": [
+                  "O",
+                  "R"
+                ],
+                "style": "secondary"
+              },
+              {
+                "kind": "segment",
+                "id": "sP",
+                "points": [
+                  "O",
+                  "P"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "segment",
+                "id": "sF",
+                "points": [
+                  "O",
+                  "F"
+                ],
+                "style": "secondary"
+              },
+              {
+                "kind": "polygon",
+                "id": "aW",
+                "points": [
+                  "W1",
+                  "W",
+                  "W2"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "polygon",
+                "id": "aR",
+                "points": [
+                  "R1",
+                  "R",
+                  "R2"
+                ],
+                "style": "secondary"
+              },
+              {
+                "kind": "polygon",
+                "id": "aP",
+                "points": [
+                  "P1",
+                  "P",
+                  "P2"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "polygon",
+                "id": "aF",
+                "points": [
+                  "F1",
+                  "F",
+                  "F2"
+                ],
+                "style": "secondary"
+              }
+            ],
+            "constraints": [
+              {
+                "kind": "equal_length",
+                "pairs": [
+                  [
+                    "O",
+                    "W"
+                  ],
+                  [
+                    "O",
+                    "R"
+                  ]
+                ]
+              },
+              {
+                "kind": "equal_length",
+                "pairs": [
+                  [
+                    "O",
+                    "P"
+                  ],
+                  [
+                    "O",
+                    "F"
+                  ]
+                ]
+              }
+            ]
+          },
+          "cue": "核对",
+          "takeaway": "R=W，F=P；静摩擦受 F≤μR 限制。",
+          "answer_to": "ALE-M1-C01-01-practice-1"
+        },
+        {
+          "layout": "concept",
+          "purpose": "recap",
+          "title": "复盘：平衡条件",
+          "eyebrow": "方法",
+          "lead": "先画全部力，再分别列竖直、水平方向的平衡方程。",
+          "formula": "<math><mo>Σ</mo><mi>F</mi><mo>=</mo><mn>0</mn><mo>:</mo><mi>R</mi><mo>=</mo><mi>W</mi><mo>,</mo><mi>F</mi><mo>=</mo><mi>P</mi></math>",
+          "blocks": [
+            {
+              "title": "代入本例",
+              "text": "W=mg=3×9.8=29.4 N，故 R=W=29.4 N；P=4 N，故 F=P=4 N。",
+              "tone": "accent"
+            }
+          ],
+          "cue": "结论",
+          "takeaway": "静止质点：ΣF=0，R=W，F=P。"
+        }
+      ]
+    },
+    "en": {
+      "title": "Force diagrams",
+      "series": "A-Level Mechanics · Forces and equilibrium",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "goal": "Identify weight, normal reaction, tension and friction, and draw a force diagram for a particle at rest.",
+      "platform": "xiaohongshu",
+      "stage": "a-level",
+      "language": "en",
+      "content_type": "notes",
+      "source": "Editorial M1 mechanics example; g=9.8 m/s² is the stated convention; not an exam question or official material from any board.",
+      "cards": [
+        {
+          "layout": "cover",
+          "purpose": "hook",
+          "title": "Force diagrams",
+          "eyebrow": "A-Level Mechanics",
+          "lead": "Identify real forces and draw a particle force diagram.",
+          "cue": "Goal",
+          "takeaway": "Name each force's source and direction."
+        },
+        {
+          "layout": "concept",
+          "purpose": "explain",
+          "title": "Forces on the particle only",
+          "eyebrow": "Definition",
+          "lead": "Draw only the forces acting on the particle.",
+          "formula": "<math><mi>W</mi><mo>=</mo><mi>m</mi><mi>g</mi></math>",
+          "blocks": [
+            {
+              "title": "Identify forces",
+              "text": "Weight acts vertically down. The normal reaction is perpendicular to the surface. Tension acts along a string. Friction acts along the surface and opposes the tendency to slide.",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Check",
+          "takeaway": "No contact, no contact force."
+        },
+        {
+          "layout": "visual",
+          "purpose": "example",
+          "title": "Worked example",
+          "eyebrow": "At rest",
+          "lead": "A 2 kg particle hangs at rest from a light string; g=9.8 m/s². Find T: T−W=0, W=mg=2×9.8=19.6 N, so T=19.6 N.",
+          "formula": "<math><mi>T</mi><mo>−</mo><mi>W</mi><mo>=</mo><mn>0</mn><mo>⇒</mo><mi>T</mi><mo>=</mo><mi>W</mi></math>",
+          "figure_scene": {
+            "bounds": [
+              -5,
+              5,
+              -5,
+              5
+            ],
+            "objects": [
+              {
+                "kind": "point",
+                "id": "O",
+                "x": 0,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "W",
+                "x": 0,
+                "y": -3
+              },
+              {
+                "kind": "point",
+                "id": "T",
+                "x": 0,
+                "y": 3
+              },
+              {
+                "kind": "point",
+                "id": "W1",
+                "x": -0.35,
+                "y": -2.5,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "W2",
+                "x": 0.35,
+                "y": -2.5,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "T1",
+                "x": -0.35,
+                "y": 2.5,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "T2",
+                "x": 0.35,
+                "y": 2.5,
+                "label": false
+              },
+              {
+                "kind": "segment",
+                "id": "sW",
+                "points": [
+                  "O",
+                  "W"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "segment",
+                "id": "sT",
+                "points": [
+                  "O",
+                  "T"
+                ],
+                "style": "secondary"
+              },
+              {
+                "kind": "polygon",
+                "id": "aW",
+                "points": [
+                  "W1",
+                  "W",
+                  "W2"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "polygon",
+                "id": "aT",
+                "points": [
+                  "T1",
+                  "T",
+                  "T2"
+                ],
+                "style": "secondary"
+              }
+            ],
+            "constraints": [
+              {
+                "kind": "equal_length",
+                "pairs": [
+                  [
+                    "O",
+                    "W"
+                  ],
+                  [
+                    "O",
+                    "T"
+                  ]
+                ]
+              }
+            ]
+          },
+          "cue": "Solve",
+          "takeaway": "T=19.6 N, upwards."
+        },
+        {
+          "layout": "concept",
+          "purpose": "practice",
+          "title": "Independent practice",
+          "eyebrow": "Practice",
+          "lead": "A 3 kg particle rests on a rough horizontal table; P=4 N acts rightwards. Take g=9.8 m/s². Find W, R and static friction F; draw the forces.",
+          "cue": "Try it",
+          "takeaway": "Draw all forces; balance vertically and horizontally.",
+          "question_id": "ALE-M1-C01-01-practice-1"
+        },
+        {
+          "layout": "visual",
+          "purpose": "answer",
+          "title": "Answer",
+          "eyebrow": "Feedback",
+          "lead": "At rest: R−W=0, P−F=0, so R=W=29.4 N and F=P=4 N, left. The 4 N is static friction while at rest; F≤μR, so do not use F=μR without μ.",
+          "formula": "<math><mi>R</mi><mo>−</mo><mi>W</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>P</mi><mo>−</mo><mi>F</mi><mo>=</mo><mn>0</mn></math>",
+          "figure_scene": {
+            "bounds": [
+              -5,
+              5,
+              -5,
+              5
+            ],
+            "objects": [
+              {
+                "kind": "point",
+                "id": "O",
+                "x": 0,
+                "y": 0,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "W",
+                "x": 0,
+                "y": -3
+              },
+              {
+                "kind": "point",
+                "id": "R",
+                "x": 0,
+                "y": 3
+              },
+              {
+                "kind": "point",
+                "id": "P",
+                "x": 1.2,
+                "y": 0
+              },
+              {
+                "kind": "point",
+                "id": "F",
+                "x": -1.2,
+                "y": 0
+              },
+              {
+                "kind": "point",
+                "id": "W1",
+                "x": -0.35,
+                "y": -2.5,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "W2",
+                "x": 0.35,
+                "y": -2.5,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "R1",
+                "x": -0.35,
+                "y": 2.5,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "R2",
+                "x": 0.35,
+                "y": 2.5,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "P1",
+                "x": 0.8,
+                "y": -0.2,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "P2",
+                "x": 0.8,
+                "y": 0.2,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "F1",
+                "x": -0.8,
+                "y": -0.2,
+                "label": false
+              },
+              {
+                "kind": "point",
+                "id": "F2",
+                "x": -0.8,
+                "y": 0.2,
+                "label": false
+              },
+              {
+                "kind": "segment",
+                "id": "sW",
+                "points": [
+                  "O",
+                  "W"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "segment",
+                "id": "sR",
+                "points": [
+                  "O",
+                  "R"
+                ],
+                "style": "secondary"
+              },
+              {
+                "kind": "segment",
+                "id": "sP",
+                "points": [
+                  "O",
+                  "P"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "segment",
+                "id": "sF",
+                "points": [
+                  "O",
+                  "F"
+                ],
+                "style": "secondary"
+              },
+              {
+                "kind": "polygon",
+                "id": "aW",
+                "points": [
+                  "W1",
+                  "W",
+                  "W2"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "polygon",
+                "id": "aR",
+                "points": [
+                  "R1",
+                  "R",
+                  "R2"
+                ],
+                "style": "secondary"
+              },
+              {
+                "kind": "polygon",
+                "id": "aP",
+                "points": [
+                  "P1",
+                  "P",
+                  "P2"
+                ],
+                "style": "accent"
+              },
+              {
+                "kind": "polygon",
+                "id": "aF",
+                "points": [
+                  "F1",
+                  "F",
+                  "F2"
+                ],
+                "style": "secondary"
+              }
+            ],
+            "constraints": [
+              {
+                "kind": "equal_length",
+                "pairs": [
+                  [
+                    "O",
+                    "W"
+                  ],
+                  [
+                    "O",
+                    "R"
+                  ]
+                ]
+              },
+              {
+                "kind": "equal_length",
+                "pairs": [
+                  [
+                    "O",
+                    "P"
+                  ],
+                  [
+                    "O",
+                    "F"
+                  ]
+                ]
+              }
+            ]
+          },
+          "cue": "Check",
+          "takeaway": "R=W, F=P; static friction is bounded by F≤μR.",
+          "answer_to": "ALE-M1-C01-01-practice-1"
+        },
+        {
+          "layout": "concept",
+          "purpose": "recap",
+          "title": "Recap: equilibrium conditions",
+          "eyebrow": "Method",
+          "lead": "Draw all forces, then write vertical and horizontal equilibrium equations.",
+          "formula": "<math><mo>Σ</mo><mi>F</mi><mo>=</mo><mn>0</mn><mo>:</mo><mi>R</mi><mo>=</mo><mi>W</mi><mo>,</mo><mi>F</mi><mo>=</mo><mi>P</mi></math>",
+          "blocks": [
+            {
+              "title": "For this example",
+              "text": "W=mg=3×9.8=29.4 N gives R=W=29.4 N; P=4 N gives F=P=4 N.",
+              "tone": "accent"
+            }
+          ],
+          "cue": "Result",
+          "takeaway": "For a particle at rest: ΣF=0, R=W, F=P."
+        }
+      ]
+    }
+  }
+}
