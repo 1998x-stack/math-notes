@@ -1,0 +1,45 @@
+name: Statistical review preview (batch 07)
+on:
+  pull_request:
+    paths:
+      - 'tools/statistical_review_preview.py'
+      - 'scripts/recovery_candidates/**'
+      - '.pi/skills/math-note-design/**'
+      - '.github/workflows/statistical-review-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        topic: [PRI-G04-S1-C06-001, SUP-JUN-008, SUP-PRI-033]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .pi/skills/math-note-design
+            scripts
+            tools
+            data
+            schemas
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install -r scripts/requirements.txt -r .pi/skills/math-note-design/requirements.txt
+          python -m playwright install --with-deps chromium
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk
+      - name: Render and verify all six review editions
+        run: python tools/statistical_review_preview.py --topic "${{ matrix.topic }}" --output "$RUNNER_TEMP/statistics-preview"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: statistical-preview-${{ matrix.topic }}
+          path: ${{ runner.temp }}/statistics-preview
+          if-no-files-found: warn

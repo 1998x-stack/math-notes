@@ -78,3 +78,15 @@ New examples (see `evals/parameterized-cases.json` for exact fixture parameters)
 
 
 Quality refinement: number-line question mode omits the target tick's numeric label unless it is the given start or origin. Reciprocal/parabola coefficients with magnitude below .001 are rejected as a display limit. Signed-integral titles include bounds. Variant checking additionally compares symbolic MathML trees (ignoring translated mtext) and all same-language source content except routing/legacy footer. Equivalent but differently written symbolic formulas may require aligning the source deck before validation; cross-language prose still requires human or independent math review.
+
+## Categorical grouped bar chart
+
+Use `grouped-bar-chart` for two categories and two series, never histogram bins. The controlled category pairs are `reading-art`, `sports-music`, `class-a-b`; series pairs `boys-girls`, `week-a-b`; unit `people` or `items`. The four values `a1,a2,b1,b2` follow category-major order. Set `tick_step` and `y_max` explicitly; the zero-based scale must have 2–8 equal intervals, include every value, and end on a tick. All values are integer counts. Both editions use identical parameters; renderer localizes labels. Set `question:true` for independent reading practice: direct numeric bar labels are suppressed; the grid and key remain. This bounded model is not a general chart editor, and is not for truncated axes.
+
+Example: `{"kind":"grouped-bar-chart","categories":"reading-art","series":"boys-girls","unit":"people","a1":8,"a2":6,"b1":4,"b2":10,"tick_step":2,"y_max":12}`.
+
+## Computed statistical diagrams
+
+`boxplot-eight` accepts eight integer observations (order arbitrary), explicitly uses `quartiles: median-halves-even`, and supports `whiskers: min-max` or `tukey-1.5-iqr`. It calculates quartiles from observations, uses the most extreme observed values within inclusive Tukey fences, and marks outside observations separately. It is limited to eight observations and does not implement other quartile algorithms. `truncated-bar-pair` compares two positive unequal integer observations at a common axis maximum, with zero and positive truncated starts and explicit valid tick steps. Both panels show the actual values, not heights mislabeled as observations. Both diagrams reveal computed results and are rejected on practice cards. Use an unillustrated calculation question and the diagram in feedback.
+
+Examples: `{"kind":"boxplot-eight","v1":2,"v2":4,"v3":5,"v4":7,"v5":9,"v6":10,"v7":12,"v8":15,"quartiles":"median-halves-even","whiskers":"min-max"}`, `{"kind":"truncated-bar-pair","a":90,"b":100,"baseline":80,"y_max":120,"left_step":20,"right_step":10}`.
