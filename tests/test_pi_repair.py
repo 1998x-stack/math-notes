@@ -56,3 +56,12 @@ class RepairTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 runner.confirm("one")
             self.assertTrue(journal.exists())
+
+    def test_prose_token_gate_after_skill_check(self):
+        decks = {(lang, "xiaohongshu"): {"cards": [{"lead": lead}]}
+                 for lang, lead in (("zh-CN", "用 30°、45°、60°"), ("en", "Use special angles"))}
+        with patch.object(runner, "check"):
+            with self.assertRaisesRegex(ValueError, "mismatches"):
+                runner.parity(decks)
+            decks["en", "xiaohongshu"]["cards"][0]["lead"] = "Use 30°, 45°, 60°"
+            runner.parity(decks)

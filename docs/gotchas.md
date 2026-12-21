@@ -660,3 +660,8 @@ scripts/.venv/bin/python data/research/2026-12-04/blocked-13/harness/replay.py <
 
 - **现象**　13 项视频回归在 /var 符号链接边界报错。
 - **方法**　使用 `TMPDIR=/private/tmp python -m unittest discover -s tests -v`。无需删除路径检查或跳过回归。
+
+### G-081 Skill 六版通过，正文数字仍可能不同
+
+- **现象**　首轮 ALE-P1-C05-04 英文封面漏列三个特殊角，Q3 又比中文“第三象限”多一个数字。ALE-P1-C08-05 英文把积分下限 1 在正文多写了一次。两篇公式结构均通过 Skill 校验。
+- **方法**　加跑 scripts.bundle.structural，先对齐对应字段的数字和运算符，跨语不合格字段成对保留旧文。整页溢出时双语一起退回该页，重新独立审查最终版本。提交前再查单位和解数等语义冲突。该规则会提示等义写法，不能由机器擅自删除数学条件。
