@@ -56,3 +56,7 @@ PY
 ```
 
 本次没有启动 pi 模型批处理。详见 [逐篇修订 Skill](../../.pi/skills/math-note-repair/SKILL.md)。
+
+## 实际执行队列
+
+以上快照保留审计时点的数据。后续使用 `tools/pi_repair.py` 驱动，替代上面的交互示例。启动后不要再用同一清单开启第二套控制器。完整操作命令见 [运行说明](queue-run.md)。
