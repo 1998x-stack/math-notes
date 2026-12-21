@@ -60,3 +60,11 @@ Bilingual bundle hash: 44cca5412b22af4010429b2fd6ca792e788184ad9eb060efcb8ccd7b7
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · ALE-P2-C03-03 · douyin-zh-cn
+
+- 改动　问题集中在封面及第2、3、6页。douyin-en/xhs-en 第1页封面英文 lead、提示语和首块正文偏长，且 Lesson goal 与 Goal 重复；中英文同步压缩这些字段。第2页 lead 冗长，改为强调各形式等价并按已知量匹配。第3页 takeaway 重复两个 block 标题中的分母条件，替换为不能除以零的警示，条件仍完整保留在标题中。第6页反馈把 0&lt;x&lt;π/2、cos x&gt;0 当作求 cos 2x 的必要理由，实际只需 cos²x，已改为无需判断符号并保留原练习条件。未改公式、MathML、原始条件与图示数值。
+- 演算　cos x=1/3 时，cos 2x=2(1/3)²−1=2/9−1=−7/9；又 sin²x=8/9，故 cos²x−sin²x=1/9−8/9=−7/9，一致。sin x=1/2 时，cos 2x=1−2(1/2)²=1/2，x=π/6 与 5π/6 均成立。tan x=2 且 x 为锐角时，cos²x=1/(1+2²)=1/5，故 cos 2x=2(1/5)−1=−3/5；也可取 sin x=2/√5、cos x=1/√5 得 cos²x−sin²x=1/5−4/5=−3/5。第三象限同 tan 值的角仍得 cos²x=1/5、cos 2x=−3/5，说明反馈不需判断 cos x 符号。平方恒等式除以 cos²x 需 cos x≠0，得 1+tan²x=sec²x；除以 sin²x 需 sin x≠0，得 1+cot²x=cosec²x；x=0 时 cot 无定义，x=π/2 时 tan、sec 无定义。
+- 另一次模型复核　逐页核算：① cos2x=cos²x−sin²x=1−2sin²x=2cos²x−1，三种形式等价；② 由 sin²x+cos²x=1 除以 cos²x 得 1+tan²x=sec²x（cos x≠0），除以 sin²x 得 1+cot²x=cosec²x（sin x≠0）；边界 x=π/2、x=0 处相应函数无定义，题目已明确排除；③ 例题 cos x=1/3：cos2x=2(1/3)²−1=2/9−1=−7/9，正确；④ 练习 tan x=2、0&lt;x&lt;π/2：sec²x=1+2²=5，cos²x=1/5，故 cos2x=2/5−1=−3/5；用 (1−tan²x)/(1+tan²x) 复核亦为 −3/5。练习与反馈的 question_id、answer_to 一致；中英文公式、MathML、术语及条件均一致，结论无单位。英文反馈页末句误用中文句号“。”，仅属标点瑕疵，不影响数学内容。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
