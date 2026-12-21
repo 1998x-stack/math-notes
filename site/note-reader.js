@@ -18,7 +18,8 @@ document.addEventListener("DOMContentLoaded", () => {
   zip.className = "reader-zip";
   zip.href = body.dataset.readerZip || "images.zip";
   zip.download = "math-notes-images.zip";
-  zip.textContent = "下载全部 PNG ↧";
+  zip.textContent = document.querySelector('meta[name="reading-edition"][content="revised"]')
+    ? "下载原版 PNG ↧" : "下载全部 PNG ↧";
   toolbar.append(back, name, zip);
   const controls = document.createElement("nav");
   controls.className = "reader-controls";

@@ -63,6 +63,27 @@ def read_cards(folder, manifest):
         names.append(name)
     require({p.name for p in folder.glob("*.png")}==set(names),f"{folder}: stale or unexpected PNG")
     return names
+def copy_reading_figures(html_file, original, target):
+    """Validate local illustrations separately from the ordered card export."""
+    folder = html_file.parent / "figures"
+    refs = re.findall(r'<img\b[^>]*?\bsrc="(figures/fig-[0-9]{2}\.png)"', original)
+    require(len(refs) == len(re.findall(r"<img\b", original, re.I)), f"{html_file}: invalid image reference")
+    require(not folder.is_symlink(), f"{folder}: linked figure directory")
+    expected = {Path(ref).name for ref in refs}
+    actual = {p.name for p in folder.iterdir()} if folder.is_dir() else set()
+    require(actual == expected, f"{folder}: stale or missing figure")
+    for name in sorted(expected):
+        src = folder / name
+        require(src.is_file() and not src.is_symlink(), f"{src}: invalid figure")
+        with Image.open(src) as im:
+            require(im.format == "PNG", f"{src}: expected PNG")
+            im.verify()
+        with Image.open(src) as im:
+            im.load()
+        (target / "figures").mkdir(exist_ok=True)
+        shutil.copyfile(src, target / "figures" / name)
+
+
 def package(out, route, folder, html_file, metadata):
     manifest=jsread(folder/"manifest.json"); names=read_cards(folder,manifest)
     target=out/route
@@ -71,6 +92,9 @@ def package(out, route, folder, html_file, metadata):
     original=html_file.read_text(encoding="utf-8")
     require("</head>" in original and "<body" in original and 'class="deck"' in original and 'class="card ' in original,
             f"{html_file}: expected Skill HTML card document")
+    revised = '<meta name="reading-edition" content="revised">' in original
+    if metadata.get("status") != "demo":
+        copy_reading_figures(html_file, original, target)
     reader_page=route+"/note.html"
     back=("examples/index.html" if metadata.get("status")=="demo" else
           "topics/"+metadata["topic_id"]+"/index.html" if metadata.get("topic_id") else "index.html")
@@ -88,7 +112,7 @@ def package(out, route, folder, html_file, metadata):
         for name in names:
             info=zipfile.ZipInfo(name,date_time=(1980,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED
             z.writestr(info,(target/name).read_bytes())
-    return {**metadata,"route":route,"files":names,"width":manifest["width"],"height":manifest["height"]}
+    return {**metadata,"revised":revised,"route":route,"files":names,"width":manifest["width"],"height":manifest["height"]}
 def publications(out, byid):
     published=defaultdict(list); work=Counter(); variants=[]
     seen=set()
@@ -203,7 +227,8 @@ def assets_gallery(page,asset):
         target=route+"/"+f; href=esc(relative(page,target))
         gallery.append(f'<figure class="image-card"><a href="{href}" target="_blank" rel="noopener"><img loading="lazy" width="{asset["width"]}" height="{asset["height"]}" src="{href}" alt="{esc(name)} 第{i}页"></a><figcaption><span>第 {i:02d} 页</span><a href="{href}" download="{esc(download_prefix+chr(45)+f)}">下载 PNG ↓</a></figcaption></figure>')
     z=esc(relative(page,route+"/images.zip"))
-    return f'<section class="deck" data-note-deck data-language="{esc(language_slot(asset["language"]) if asset.get("language") else "")}" data-platform="{esc(asset.get("platform") or "")}"><div class="section-head"><div><p class="eyebrow">{esc("Skill 既有示例 · 不计入发布统计" if asset["status"]=="demo" else PLATFORM.get(asset["platform"],"")+" · "+asset["language"]+(" · 自动上线 / 审核未完成" if asset["status"]!="published" else " · 已审核"))}</p><h2>{esc(name)}</h2><p>{len(gallery)} 张 · {asset["width"]} × {asset["height"]} PNG</p></div><div class="actions">{link(page,route+"/note.html","阅读 HTML","secondary")}<a class="button" href="{z}" download="{esc(download_prefix+chr(45)+'images.zip')}">全部 PNG · ZIP ↓</a></div></div><div class="image-grid">{"".join(gallery)}</div></section>'
+    notice = "<p>HTML 为修订稿。以下 PNG 和 ZIP 为原版，内容可能不同。</p>" if asset.get("revised") else ""
+    return f'<section class="deck" data-note-deck data-language="{esc(language_slot(asset["language"]) if asset.get("language") else "")}" data-platform="{esc(asset.get("platform") or "")}"><div class="section-head"><div><p class="eyebrow">{esc("Skill 既有示例 · 不计入发布统计" if asset["status"]=="demo" else PLATFORM.get(asset["platform"],"")+" · "+asset["language"]+(" · 自动上线 / 审核未完成" if asset["status"]!="published" else " · 已审核"))}</p><h2>{esc(name)}</h2><p>{len(gallery)} 张 · {asset["width"]} × {asset["height"]} PNG</p>{notice}</div><div class="actions">{link(page,route+"/note.html","阅读 HTML","secondary")}<a class="button" href="{z}" download="{esc(download_prefix+chr(45)+'images.zip')}">全部 PNG · ZIP ↓</a></div></div><div class="image-grid">{"".join(gallery)}</div></section>'
 def variant_panel(page,assets):
     available={(language_slot(a["language"]),a["platform"]):a["status"] for a in assets}
     def choice(name,value,label,checked=False):
