@@ -110,7 +110,7 @@ Read the stage-specific mathematical checks in references/math-accuracy.md. In a
 
 ## Parameterized figures (4.0.0 compatible extension)
 
-Use `figure_spec` for bounded mathematical parameters, or the existing `figure` string for a fixed preset, never both. Read [parameterized figures](references/parameterized-figures.md) before selecting a model. Keep the same specification across all language/platform variants. Validate mathematical constraints and answer leakage; never use arbitrary SVG or a mismatched diagram. The extension has 33 model families; it is not a generic equation plotter. Run `python -m unittest discover -s evals -v` plus the existing browser/export checks. Explicit batch visual-review skips remain NOT_RUN.
+Use `figure_spec` for bounded mathematical parameters, or the existing `figure` string for a fixed preset, never both. Read [parameterized figures](references/parameterized-figures.md) before selecting a model. Keep the same specification across all language/platform variants. Validate mathematical constraints and answer leakage; never use arbitrary SVG or a mismatched diagram. The extension has 35 model families; it is not a generic equation plotter. Run `python -m unittest discover -s evals -v` plus the existing browser/export checks. Explicit batch visual-review skips remain NOT_RUN.
 
 
 ## Second quality extension (required for new parameterized decks)
@@ -142,3 +142,5 @@ Historical formula inventory includes a narrow exact numeric relation screen. Ne
 P0: use explicit `assumptions` for supported identities/inequalities/counterexamples; do not omit original denominator conditions. See symbolic-claims.md. Semantic triage is advisory, not theorem certification. UNKNOWN blocks the opt-in claim.
 
 For categorical two-by-two comparisons use `figure_spec.kind=grouped-bar-chart`, with an explicit zero-based scale, separate bars and a key. Do not use histograms as grouped bars. For practice use `question:true`, and ask the learner to read the actual scale before comparing.
+
+Computed statistical diagrams: use `boxplot-eight` with an explicit median-of-halves rule and whisker convention; use `truncated-bar-pair` to distinguish observations from visible bar heights. These models display computed answers; keep them off independent practice cards.

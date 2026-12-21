@@ -30,6 +30,15 @@ def validate(spec):
               not constraint['minimum'] <= v <= constraint['maximum']):
             raise ValueError(f'{kind}.{key}: invalid numeric value')
     conditions = {
+        'truncated-bar-pair': lambda: (
+            0 < spec['baseline'] < min(spec['a'],spec['b'])
+            and spec['a'] != spec['b']
+            and max(spec['a'],spec['b']) <= spec['y_max']
+            and spec['y_max'] % spec['left_step'] == 0
+            and (spec['y_max']-spec['baseline']) % spec['right_step'] == 0
+            and 2 <= spec['y_max']//spec['left_step'] <= 8
+            and 2 <= (spec['y_max']-spec['baseline'])//spec['right_step'] <= 8
+        ),
         'grouped-bar-chart': lambda: (
             spec['y_max'] % spec['tick_step'] == 0
             and 2 <= spec['y_max'] // spec['tick_step'] <= 8
@@ -149,6 +158,25 @@ def plot(curves, title, shade=None, extra_points=(), equal=False, guides=(),
     return body
 
 
+def boxplot_summary(spec):
+    """Eight observations, median-of-halves quartiles, explicit whiskers."""
+    if validate(spec)!='boxplot-eight':
+        raise ValueError('expected boxplot-eight')
+    values=sorted(spec[f'v{i}'] for i in range(1,9))
+    q1=(values[1]+values[2])/2
+    q2=(values[3]+values[4])/2
+    q3=(values[5]+values[6])/2
+    iqr=q3-q1
+    if spec['whiskers']=='min-max':
+        lo,hi=values[0],values[-1]
+    else:
+        eligible=[v for v in values if q1-1.5*iqr <= v <= q3+1.5*iqr]
+        lo,hi=eligible[0],eligible[-1]
+    return {'five':[values[0],q1,q2,q3,values[-1]],
+            'iqr':iqr,'whiskers':[lo,hi],
+            'outliers':[v for v in values if v<lo or v>hi]}
+
+
 def render(spec, uid, language='zh-CN'):
     from figures import _svg, _clock
     k=validate(spec)
@@ -176,6 +204,46 @@ def render(spec, uid, language='zh-CN'):
         if delta:
             body+=line(X(start),175,X(end),175,'a',f'marker-end="url(#{uid}-a)"')
         body+=txt(380,110,f'{start} + ({delta}) = '+('?' if question else str(end)))
+    elif k=='boxplot-eight':
+        s=boxplot_summary(spec)
+        mn,q1,q2,q3,mx=s['five']; lo,hi=s['whiskers']
+        margin=max(1,(mx-mn)*.12)
+        left,right=mn-margin,mx+margin
+        X=lambda v:75+610*(v-left)/(right-left)
+        body=txt(380,40,tr('上下半组中位数（8个数据）','Median of each half (8 values)'),size=24)
+        body+=txt(380,78,tr('最小值 / 最大值须线','Min / max whiskers') if p['whiskers']=='min-max' else tr('1.5 IQR 须线','1.5 IQR whiskers'),size=23)
+        body+=line(75,320,685,320)
+        for v in ticks(left,right,6):
+            body+=line(X(v),313,X(v),327)+txt(X(v),351,fmt(v),size=19)
+        body+=line(X(lo),205,X(q1),205,'a')+line(X(q3),205,X(hi),205,'a')
+        body+=line(X(lo),177,X(lo),233,'a')+line(X(hi),177,X(hi),233,'a')
+        body+=rect(X(q1),160,X(q3)-X(q1),90,'var(--surface)')
+        body+=line(X(q2),160,X(q2),250,'a')
+        for v in sorted(set(s['outliers'])):
+            body+=dot(X(v),205)
+            count=s['outliers'].count(v)
+            if count>1:body+=txt(X(v),189,f'×{count}',size=16)
+        body+=txt(380,395,f'Q1 = {fmt(q1)}   Q2 = {fmt(q2)}   Q3 = {fmt(q3)}',size=23)
+        body+=txt(380,430,f'IQR = {fmt(s["iqr"])}',size=23)
+        return _svg(f'<g data-figure-kind="{k}">{body}</g>',tr('按声明规则计算的箱线图','Box plot computed under the stated convention'),uid,'0 0 760 455')
+    elif k=='truncated-bar-pair':
+        # Same observations and axis endpoint; each panel uses its own linear scale.
+        body=''
+        for index,(start,step) in enumerate(((0,p['left_step']),(p['baseline'],p['right_step']))):
+            x0=85+365*index; x1=x0+260; top,bottom=95,340
+            Y=lambda v:bottom-(bottom-top)*(v-start)/(p['y_max']-start)
+            body+=txt((x0+x1)/2,40,tr('纵轴起点','Axis start')+f' {start}',size=23)
+            for v in range(start,p['y_max']+1,step):
+                y=Y(v)
+                body+=line(x0,y,x1,y,'grid')+txt(x0-12,y+6,v,'end',19)
+            body+=line(x0,top,x0,bottom)+line(x0,bottom,x1,bottom)
+            for j,value in enumerate((p['a'],p['b'])):
+                x=x0+44+j*109; y=Y(value)
+                body+=f'<g data-panel="{index}" data-observation="{j}">'+rect(x,y,74,bottom-y,('var(--accent)','var(--secondary)')[j])
+                body+=txt(x+37,y-8,value,size=22)+txt(x+37,bottom+28,('A','B')[j],size=22)+'</g>'
+            body+=txt((x0+x1)/2,405,tr('柱高','Bar heights')+f': {p["a"]-start}, {p["b"]-start}',size=21)
+        body+=txt(380,442,tr('实际数据相同；纵轴起点不同。','Same values; different axis starts.'),size=20)
+        return _svg(f'<g data-figure-kind="{k}">{body}</g>',tr('同一数据的零基线与截断基线比较','Same observations on zero and truncated baselines'),uid,'0 0 760 455')
     elif k=='grouped-bar-chart':
         # Categorical positions, not numeric bins; common zero baseline.
         categories={
