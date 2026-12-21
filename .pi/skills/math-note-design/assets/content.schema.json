@@ -1471,6 +1471,80 @@
               "type": "boolean"
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "categories",
+            "series",
+            "unit",
+            "a1",
+            "a2",
+            "b1",
+            "b2",
+            "tick_step",
+            "y_max"
+          ],
+          "properties": {
+            "kind": {
+              "const": "grouped-bar-chart"
+            },
+            "categories": {
+              "enum": [
+                "reading-art",
+                "sports-music",
+                "class-a-b"
+              ]
+            },
+            "series": {
+              "enum": [
+                "boys-girls",
+                "week-a-b"
+              ]
+            },
+            "unit": {
+              "enum": [
+                "people",
+                "items"
+              ]
+            },
+            "a1": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "a2": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "b1": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "b2": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "tick_step": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            },
+            "y_max": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 100
+            },
+            "question": {
+              "type": "boolean",
+              "description": "Suppress per-bar numeric labels and answer-bearing accessibility text."
+            }
+          }
         }
       ]
     },
