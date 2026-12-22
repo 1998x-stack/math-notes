@@ -62,3 +62,11 @@ Bilingual bundle hash: 57e90bc57117e185660851620c44b102b8d48513fca3b3c0d5a97cb9e
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · OLY-M09-01 · douyin-zh-cn
+
+- 改动　第2页英文稿在原稿与阅读稿的抖音、微信、小红书三版中均出现 figure child overflow：svg 与 FIGCAPTION。该页英文标题和图注较中文更长，容易换行并挤压图区高度。将标题压短为 Faces, edges, vertices，并将图注压短为 Dashed: hidden edges.，保留面、棱、顶点及虚线表示不可见棱的原意；未改动公式、图形数值或其他语言。
+- 演算　例题核验：正方体12条棱等长，棱长总和48 cm，所以每条棱长48÷12=4 cm。练习核验：长方体长、宽、高分别为4 cm、3 cm、2 cm，每组各4条棱，总和为4×(4+3+2)=4×9=36 cm。两处计算与答案均正确，无需改动数学内容。
+- 另一次模型复核　核对中英文卡片与原题，内容一致且数学表述正确：正方体有6个面、12条棱、8个顶点，每个顶点连接3条棱，相对面平行；正方体和长方体均有6面、12棱、8顶点，长方体相对面分别全等，正方体6个面均为正方形，是特殊的长方体。例题48÷12=4 cm正确；练习长方体长4 cm、宽3 cm、高2 cm，长宽高各4条，棱长总和4×(4+3+2)=36 cm，公式、结论和单位均正确，且练习前页未泄露答案。中英文术语与条件相符，MathML结构及数字、单位未见错误；阅读稿与gallery_alt为空，无额外条件或讲解遗失。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
