@@ -57,3 +57,11 @@ Bilingual bundle hash: 3f92b8a9110a94d8c265363402cb0df9b61ff6e6c604f29b1e45c05c7
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · PRI-G06-S1-C05-003 · xhs-en
+
+- 改动　英文第 2 页在 douyin、wechat、xhs 三种版式中均报告 figure 内 svg 与 FIGCAPTION 越界，而中文版无此问题，源稿与阅读稿一致；英文标题、导语和图注较长，导致图区纵向被挤压。将英文标题缩为 Absolute value、导语缩为 |a| is the distance from a to 0.、图注缩为 From −5 to 0: length 5.，保留 |a|、a、−5、0、5 及全部数学关系，不改编公式、图形或中文。
+- 演算　独立核验：|−5| 是数轴上 −5 到 0 的 5 个单位长度，故为 5；|5|=5；|0|=0，且 |a|≥0。练习 |−3|：从 −3 到 0 有 3 个单位长度，所以 |−3|=3；−3 是错解，它把方向误当成距离。
+- 另一次模型复核　逐页核算：定义页由数轴上点到原点的距离得 |a|≥0；示例 −5 到 0 的距离为 |−5−0|=5，与 figure_spec 的 start=−5、步长 delta=5 及图注从 −5 到 0 长 5 一致。例题代入得 |−5|=5、|5|=5、|0|=0，负数的绝对值为其相反数即正数、0 的绝对值为 0，结论正确。练习 |−3|=3，因 −3 到 0 为 3 格；前页只解了 −5、5、0，未原样给出 −3 的答案。答案页正确指出写成 −3 混淆方向与距离，给出 |−3|=3，关键推理可由定义、提示和正误对照读到。中英文的数学条件、数值、结论一致；英文定义页标题虽由 Absolute value is distance 简写为 Absolute value，但 lead 仍完整表述距离定义，未遗失条件；无单位。阅读稿及 gallery_alt 为空，无需核对独有讲解或图注；未发现换题、条件偷换或前页泄露答案。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
