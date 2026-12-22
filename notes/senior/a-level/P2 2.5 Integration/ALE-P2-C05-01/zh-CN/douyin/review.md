@@ -65,3 +65,11 @@ Bilingual bundle hash: ffe09360d34193a2075adbc25fa1f7af13b117a08ade4d774e9a0be44
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · ALE-P2-C05-01 · douyin-zh-cn
+
+- 改动　源稿第2页“检查”块使用 e^{ax+b} 这类裸露脱字符写法，且只写“求导得…”未说明内层系数 a 如何与分母 a 抵消。将该块改为文字说明链式法则的抵消过程，保留 a≠0、公式、例题与练习不变。阅读稿第1、2页的额外图注和平台示例不是 cards 字段，未作源稿修改。
+- 演算　独立核验：d/dx[e^(ax+b)/a]=(1/a)·a·e^(ax+b)=e^(ax+b)；d/dx[ln|ax+b|/a]=1/(ax+b)（ax+b≠0）；d/dx[-cos(ax+b)/a]=sin(ax+b)；d/dx[sin(ax+b)/a]=cos(ax+b)；d/dx[tan(ax+b)/a]=sec²(ax+b)（cos(ax+b)≠0）。例题：∫e^(2x+1)dx=½e^(2x+1)+C，∫cos(3x)dx=⅓sin(3x)+C。练习：∫(e^(3x−2)−sin(2x+1))dx=⅓e^(3x−2)+½cos(2x+1)+C，定义域为实数集；逐项求导得 e^(3x−2)−sin(2x+1)。
+- 另一次模型复核　逐项求导核算均成立：d/dx[e^(ax+b)/a]=e^(ax+b)；d/dx[ln|ax+b|/a]=1/(ax+b)（ax+b≠0）；d/dx[-cos(ax+b)/a]=sin(ax+b)；d/dx[sin(ax+b)/a]=cos(ax+b)；d/dx[tan(ax+b)/a]=sec²(ax+b)（cos(ax+b)≠0）。例题中 ∫e^(2x+1)dx=e^(2x+1)/2+C、∫cos(3x)dx=sin(3x)/3+C 均正确。练习 ∫(e^(3x−2)−sin(2x+1))dx 的答案为 e^(3x−2)/3+cos(2x+1)/2+C，逐项求导还原为 e^(3x−2)−sin(2x+1)，内层系数 3、2 非零且定义域为全体实数。练习未在前页原样解答，原题条件未被偷换。中英文公式、术语、条件、MathML 与结论一致；速查通式需 a≠0，并保留倒数与 sec² 的定义域限制。阅读稿额外举例如 e^(2x)/2、ln|2x−1|/2、sin/cos(3x)、tan(2x)/2 及倒数在各连通区间成立的说明均正确；图集说明中 F(x)=e^(2x)/2+C 在 x=0 的斜率为1也正确。额外例子和展开提示属补充，正文仍保留关键公式、非零系数、定义域、绝对值、积分常数及求导核验，未见实质缺陷或关键解释遗失。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
