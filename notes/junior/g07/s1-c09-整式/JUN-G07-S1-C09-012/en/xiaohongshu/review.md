@@ -60,3 +60,11 @@ Bilingual bundle hash: d09c220ab9c1590972c601fcf14abcccac94b05736b50708ea2ff2827
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · JUN-G07-S1-C09-012 · xhs-en
+
+- 改动　douyin-en 第2页阅读稿的区块段落出现 block child overflow: P。英文阅读稿把源稿两条短规则扩写并各加例子（6÷2=3；x³÷x=x²），导致段落过长；本次将 en.2.1.text 改为“Divide the coefficients to get the quotient coefficient.”，将 en.2.2.text 收紧为“Same base: subtract the exponents.”，保留系数相除与同底数幂指数相减的含义，不新增数字，也不改公式、中文或其他页。其余例题、练习、条件及乘法检查均正确。
+- 演算　单独核算：第3页 (6x³+4x²)÷2x，x≠0。6x³÷2x=3x²，4x²÷2x=2x，故商为 3x²+2x。第4—5页练习 (8x⁴−12x³)÷4x²，x≠0。8x⁴÷4x²=2x²，−12x³÷4x²=−3x，故商为 2x²−3x；乘以除数 4x² 得 8x⁴−12x³，验证正确。同底数幂法则 aᵐ÷aⁿ=aᵐ⁻ⁿ 的条件 a≠0、m≥n 均已保留。
+- 另一次模型复核　逐页核算：1）概念页 a^m/a^n=a^(m−n)，条件 a≠0、m≥n、m,n 为正整数，取 m=n=1 时 a/a=1=a^0（a≠0）成立；取 a=0 已排除，取 m&lt;n 已排除，法则适用。2）例题 (6x³+4x²)÷2x：6x³÷2x=3x²，4x²÷2x=2x，合并为 3x²+2x；乘法检验 (3x²+2x)·2x=6x³+4x²，条件 x≠0 保证除数 2x≠0。3）练习 (8x⁴−12x³)÷4x²：8x⁴÷4x²=2x²，−12x³÷4x²=−3x，商为 2x²−3x；答案页乘法检验 (2x²−3x)·4x²=8x⁴−12x³，且保留 x≠0（除数 4x²≠0）。4）练习页及对应阅读稿均未提前给出答案，前一页例题为 2x 除数、加号且数值不同，不属于原样解答；答案页与练习一一对应。5）中英文卡片、阅读稿与 gallery_alt 说明中的数学式、符号（含第二项负号）、条件（x≠0、a≠0、m≥n、除数≠0）一致；阅读稿新增的 6÷2=3、x³÷x=x²（x≠0）均正确，且未遗失卡片独有条件或关键推理。6）各 MathML 标签闭合、结构完整，所见公式内容与文字叙述一致；摘要页两类除法法则和“商×除数检查”结论正确。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
