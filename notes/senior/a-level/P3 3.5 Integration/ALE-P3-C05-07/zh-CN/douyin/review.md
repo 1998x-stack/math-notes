@@ -59,3 +59,11 @@ Bilingual bundle hash: a0fe1f770b8962414cfbe829113e5035dabda85b6642306e459653955
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · ALE-P3-C05-07 · douyin-zh-cn
+
+- 改动　第2页“标准结构”源稿只写“写成 x²+a²，a&gt;0”，未说明如何提出 a² 并形成 x/a，使第3页令 u=x/a 的缩放缺少依据；阅读稿已有 x²+a²=a²[1+(x/a)²] 这一有效讲解。仅将该区块的中英文改写为同一因式分解式，保留 a&gt;0 条件、原公式、例题与练习不变。
+- 演算　对 a&gt;0，令 u=x/a，则 dx=a du，∫dx/(x²+a²)=∫a du/(a²u²+a²)=(1/a)∫du/(u²+1)=(1/a)arctan(x/a)+C。第4页 a=3：d/dx[(1/3)arctan(x/3)]=(1/3)·(1/3)/(1+x²/9)=1/(x²+9)。第5—6页练习：4x²+1=(2x)²+1，令 u=2x，dx=du/2，∫dx/(4x²+1)=(1/2)∫du/(u²+1)=(1/2)arctan(2x)+C；求导得 (1/2)·2/(1+4x²)=1/(4x²+1)。
+- 另一次模型复核　逐页复核：a&gt;0 时令 u=x/a，dx=a du，∫dx/(x²+a²)=∫a du/[a²(1+u²)]=(1/a)arctan(x/a)+C；例题 a=3 得 (1/3)arctan(x/3)+C，求导为 (1/3)·1/[1+(x/3)²]·(1/3)=1/(x²+9)；练习令 u=2x，dx=du/2，得 (1/2)arctan(2x)+C，求导为 (1/2)·1/(1+4x²)·2=1/(4x²+1)。中英文结论、a&gt;0 条件、常数 C、MathML 分式与微分结构一致；阅读稿独有的 x²+a²=a²[1+(x/a)²] 已纳入卡片，关于 1/(1+x²) 与 1/(1+4x²) 横向缩放及 dx=du/2 的数学说明正确且仅位于 gallery_alt。练习答案在后页，未在前页原样解答；换元、系数与求导检验仍可在卡片中读到，未发现实质缺陷或关键讲解遗失。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
