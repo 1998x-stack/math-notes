@@ -178,3 +178,10 @@ class RepairTests(unittest.TestCase):
         with patch.object(runner, "originals", return_value=base), patch.object(runner, "parity"):
             with self.assertRaisesRegex(ValueError, "en.1.lead.*numeric"):
                 runner.filter_changes("example", {"changes": {"en.1.lead": "2"}})
+
+    def test_prompt_includes_source_limits_and_skill_page_budget(self):
+        job = next(j for j in runner.queue() if j["topic"] == "JUN-G06-S2-C08-003")
+        payload = json.loads(runner.prompt(job).splitlines()[-1])
+        self.assertEqual(payload["editable_limits"]["en"]["1.lead"], 160)
+        self.assertIsInstance(payload["page_room"]["en"]["1"], (float, int))
+        self.assertIn("en_gallery_alt", payload["material"])
