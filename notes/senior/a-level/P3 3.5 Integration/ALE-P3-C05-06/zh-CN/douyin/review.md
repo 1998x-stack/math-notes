@@ -58,3 +58,11 @@ Bilingual bundle hash: 24c7326d511a618f90d4e205a1edb077ddbbe30ce79a541973a77b28d
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · ALE-P3-C05-06 · douyin-zh-cn
+
+- 改动　第1页英文三平台共用稿的页内加权文字为 105.4，超过上限 105。将 takeaway 从“Integrate to a logarithm; keep the absolute value.”改为“Integrate to ln|f|; keep the absolute value.”，表达同一结论且略短，可消除第1页英文溢出；未改动公式、例题、练习或中文字段。
+- 演算　例中取 f=x³+5，则 f′=3x²，且 6x²=2f′，故在 x³+5≠0 的区间上 ∫6x²/(x³+5) dx=2 ln|x³+5|+C；求导可验回原式。练习中取 f=x²+9，则 f′=2x，且 4x=2f′；因 x²+9&gt;0，∫4x/(x²+9) dx=2 ln(x²+9)+C，求导同样正确。两题条件充分、解唯一到常数。
+- 另一次模型复核　逐页核算：公式 ∫k f′/f dx=k ln|f|+C 在 f 可微、f≠0 的连通区间上成立，定积分不得跨越 f=0 的奇点，中英文及 MathML 一致。例 ∫6x²/(x³+5)dx：f=x³+5，f′=3x²，6x²=2f′，故结果为 2ln|x³+5|+C，与卡片及练习反馈一致。练习 ∫4x/(x²+9)dx：f=x²+9，f′=2x，4x=2f′，且 x²+9&gt;0，故 2ln(x²+9)+C 正确；练习页未提前原样解答，条件未被偷换。阅读稿补充的 f=x²+1、f′/f=2x/(x²+1) 正确；gallery_alt 中 y=ln(1+x²) 在 x=1 的导数为 2x/(1+x²)|ₓ₌₁=1，所述斜率数值与之一致，仅核对说明中的数学，不确认图形像素或几何。中英文术语、结论、绝对值、常数倍数、积分常数 C 及适用条件均无实质遗漏或矛盾。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
