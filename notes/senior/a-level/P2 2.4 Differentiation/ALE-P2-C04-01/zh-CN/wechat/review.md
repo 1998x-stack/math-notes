@@ -68,3 +68,11 @@ Bilingual bundle hash: 00197ccc262599303b2660f74a6a6a55d5df4d25ab1f4bb2f12f94a26
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · ALE-P2-C04-01 · wechat-zh-cn
+
+- 改动　第 1、2、5、8、9 页源稿正文用 ASCII 的 e^x / e^{...} 写指数，属于裸露的纯文本上标，在阅读稿和平台文本中易断裂且与 MathML 公式不统一；已将两语种这些字段改为 eˣ 或自然语言（如“以 sin x 为指数”“the exponential of sin x”），保留 x&gt;0、cos x≠0、全体实数等全部条件。其余例题、练习答案和反馈经独立计算均正确，无需改动。
+- 演算　令 u=cos x，则 y=e^u，dy/dx=e^u·u&#x27;=e^{cos x}·(−sin x)=−sin x·e^{cos x}；u=cos x 与指数函数均在 ℝ 上有定义，所以定义域为全体实数。例 ln(3x+1)：定义域 3x+1&gt;0 ⇒ x&gt;−1/3，导数为 (1/(3x+1))·3=3/(3x+1)。e^{sin x} 的导数为 e^{sin x}cos x，定义域为全体实数；x=0 时为 1。sin&#x27; = cos，cos&#x27; = −sin，tan&#x27; = 1/cos² x（cos x≠0）。第 7 页练习求 y=e^{cos x} 的导数与定义域，与第 8 页答案一致，无数学错误。
+- 另一次模型复核　逐页复核：e^x 的导数为 e^x（全体实数），ln x 的导数为 1/x（严格 x&gt;0）；在 x=1 时分别为 e 和 1。sin x、cos x 的导数分别为 cos x、−sin x，并声明弧度制；在 x=0 时为 1 和 0。tan x 的导数为 1/cos²x=sec²x，条件 cos x≠0，即 x≠π/2+kπ（k∈ℤ）；x=π/4 时导数为 2，边界 x=π/2 处 tan x 无定义。链式法则及 e^{sin x} 的导数为 e^{sin x}cos x（全体实数），x=0 时为 1。ln(3x+1) 的定义域为严格 x&gt;−1/3（x=−1/3 时对数无定义），导数为 1/(3x+1)·3=3/(3x+1)，中间步骤完整。独立练习未在前页给出答案；答案为 d/dx(e^{cos x})=−sin x·e^{cos x}，定义域为全体实数，且“漏乘内层导数 −sin x”的反馈正确。小结公式与条件正确。中英文条件、公式和结论一致；MathML 结构及语义均正确；阅读稿新增的 x=1、x=0、x=π/4、x=0 链式法则示例以及图集说明中的 e^(sin x)·cos x 均核算无误。未发现原题条件偷换、关键推理缺失或需换题、重画的问题。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
