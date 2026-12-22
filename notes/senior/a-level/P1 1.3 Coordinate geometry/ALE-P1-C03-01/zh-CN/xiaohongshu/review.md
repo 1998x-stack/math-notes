@@ -61,3 +61,11 @@ Bilingual bundle hash: 98b0c135fc960db544bd77a8885a9fd8cfb68f56fa1feb00c1703a6bc
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · ALE-P1-C03-01 · xhs-zh-cn
+
+- 改动　第3页英文“Distance from squares”的区块 3.2 正文在 wechat/xiaohongshu/douyin 出现段落（P）溢出；仅精简该正文，把“The square root is non-negative; coincident points give distance 0.”改为“The root is non-negative; coincident points give 0.”，保留非负根、重合点距离为0的含义及数字0，缩短约11字符，不改公式、题设或其他语言。
+- 演算　独立核算：A(1,2) 到 B(5,10)，m=(10−2)/(5−1)=8/4=2，AB=√((5−1)^2+(10−2)^2)=√(16+64)=√80=4√5，中点 M=((1+5)/2,(2+10)/2)=(3,6)。练习 P(−1,4)、Q(3,−2)：m=(−2−4)/(3−(−1))=−6/4=−3/2；PQ=√(4^2+(−6)^2)=√52=2√13；中点 M=((−1+3)/2,(4+(−2))/2)=(1,1)。原题与公式均正确。
+- 另一次模型复核　逐页核算通过。第2页斜率公式在 x₂=x₁ 时分母为0、斜率不存在，条件正确。第3页距离公式为 Δx、Δy 平方和的非负平方根，并说明重合点为0。第4页中点公式分别平均横纵坐标，并指出竖直线仍可用。第5页 A(1,2)、B(5,10)：Δx=4、Δy=8，m=8/4=2，AB=√(4²+8²)=√80=4√5，M=((1+5)/2,(2+10)/2)=(3,6)，中英文及 MathML 均正确。第6页练习 P(−1,4)、Q(3,−2) 未在前页原样解答；第7页 Δx=4、Δy=−6，m=−6/4=−3/2，PQ=√(4²+(−6)²)=√52=2√13，M=((−1+3)/2,(4−2)/2)=(1,1)，答案、负斜率判断及取正根依据均正确。第8页总结与前述条件一致。中英文术语（gradient/斜率、undefined/不存在、surd/最简根式）对应，公式 MathML 结构完整，坐标无单位要求。阅读稿独有的 A(0,0) 到 B(4,2) 例子差为(4,2)、中点(2,1)，以及 (0,0) 与 (4,2) 斜率 2/4=1/2 均正确；gallery_alt 中的数学说明亦与此一致。未发现实质数学缺陷、条件偷换或关键推理缺失。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
