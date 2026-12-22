@@ -60,3 +60,11 @@ Bilingual bundle hash: 88e3c8028804d2f9a741e5a32e52315d6a6b1f839ca85d3ab090323e5
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · ALE-P3-C05-04 · wechat-zh-cn
+
+- 改动　第1页（封面）源稿 lead 仅说“倍角恒等式使平方可积”，未交代先降次、逐项积分和核对符号的实际步骤，较阅读稿空泛；英文标题“simplify”也未对应中文“先降次”。将中英文 lead 改为具体策略，并把英文标题改为“reduce first”。其余页公式、例题和练习经求导核验正确，未作改动。
+- 演算　独立计算：∫sin²x dx=1/2∫(1−cos2x)dx=x/2−sin2x/4+C，求导得 1/2−(1/2)cos2x=sin²x；练习 ∫cos²x dx=1/2∫(1+cos2x)dx=x/2+sin2x/4+C，求导得 1/2+(1/2)cos2x=cos²x。两式对任意实数 x 成立，C 为任意常数，答案页与练习一致，无额外隐含条件。
+- 另一次模型复核　逐页核算均成立：sin²x=(1−cos2x)/2、cos²x=(1+cos2x)/2；对 x/2−sin2x/4+C 求导得 1/2−(2cos2x)/4=sin²x，对 x/2+sin2x/4+C 求导得 1/2+(2cos2x)/4=cos²x。代入 x=0、π/6、π/4 亦分别得到 0 与 1、1/4 与 3/4、1/2 与 1/2，符号和 1/4 系数正确，且两处不定积分均保留 +C。中英文各卡片、例题步骤、练习答案和速查结果一致，术语对应，MathML 与文字公式一致，无适用条件遗漏或单位问题。练习 ∫cos²x dx 的前页没有原样解答，答案仅在标注 answer_to 的下一页出现，提示中的降次、逐项积分和 +C 足以支持学生推导。阅读稿独有的“常数项与二倍角项”及系数、正负号核对说明数学上正确，卡片中已有相应公式与检查步骤；gallery_alt 中 sin²x 与 cos²x 关于 y=1/2 对称的说明可由 sin²x+cos²x=1 验证，仅核对说明中的数学，不据此判断图像像素或颜色。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
