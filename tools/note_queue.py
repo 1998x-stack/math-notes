@@ -13,9 +13,12 @@ def worker(topic):
     return int(hashlib.sha256(topic.encode()).hexdigest(), 16) % 2
 
 
+CONTENT = re.compile(r'<div class="content"[^>]*>(.*?)<footer\b[^>]*>', re.S)
+
+
 def signals(text):
     """Compare visible teaching markup only. Ignore platform footers and CSS."""
-    bodies = re.findall(r'<div class="content">(.*?)<footer>', text, re.S)
+    bodies = CONTENT.findall(text)
     maths = re.findall(r"<math.*?</math>", text, re.S)
     return bodies, [re.sub(r"<mtext.*?</mtext>", "", m, flags=re.S) for m in maths]
 

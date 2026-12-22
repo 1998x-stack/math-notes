@@ -70,3 +70,9 @@ class ReadingTests(unittest.TestCase):
             (root / "figures/fig-01.png").write_bytes(b"corrupt")
             with self.assertRaises(OSError):
                 copy_reading_figures(path, moved, target)
+
+    def test_inline_layout_attributes_keep_card_text(self):
+        from note_queue import signals
+        card = '<article class="card layout-cover"><div class="content" style="gap:16px">TODO</div><footer>'
+        self.assertEqual(signals(card)[0], ["TODO</div>"])
+        self.assertEqual(editorial_checks(card)["placeholder"], [1])

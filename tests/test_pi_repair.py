@@ -65,3 +65,116 @@ class RepairTests(unittest.TestCase):
                 runner.parity(decks)
             decks["en", "xiaohongshu"]["cards"][0]["lead"] = "Use 30°, 45°, 60°"
             runner.parity(decks)
+
+    def test_single_language_edit_has_exact_field_limits(self):
+        cards = [{"lead": "old", "cue": "try", "blocks": [{"title": "hint"}]}]
+        self.assertEqual(runner.editable(cards), {"1.lead": 160, "1.cue": 20, "1.1.title": 60})
+        decks = {("en", "wechat"): {"cards": cards}}
+        runner.apply_changes(decks, {"en.1.lead": "new"})
+        self.assertEqual(cards[0]["lead"], "new")
+        for edit in ({"en.1.caption": "missing"}, {"en.1.cue": "x"*21},
+                     {"en.1.1.title": "x"*61}, {"en.1.lead": "new"}):
+            with self.assertRaises(ValueError):
+                runner.apply_changes(decks, edit)
+
+    def test_pilot_isolated_bounded_and_concurrent(self):
+        from threading import Barrier
+        jobs = runner.queue()
+        topics = [next(j["topic"] for j in jobs if j["worker"] == w) for w in (0, 1)]
+        barrier = Barrier(2, timeout=5)
+
+        def prepare(job, root, attempts):
+            self.assertEqual(attempts, 1)
+            barrier.wait()
+            runner.event(job["topic"], "blocked", progress=root / "progress")
+
+        with tempfile.TemporaryDirectory() as d, patch.object(runner, "STATE", Path(d)), \
+                patch.object(runner, "prepare", side_effect=prepare) as call, \
+                patch.object(runner, "publish") as publish, patch.object(runner, "git", return_value="head"):
+            for invalid in ([], topics * 2, ["../bad"]):
+                with self.assertRaises(ValueError):
+                    runner.pilot(invalid)
+            folder = runner.pilot(topics, 1)
+            self.assertEqual(call.call_count, 2)
+            self.assertEqual(runner.read(folder / "summary.json"), dict.fromkeys(topics, "blocked"))
+            publish.assert_not_called()
+
+    def test_no_edit_requires_evidence_and_independent_review(self):
+        plan = {"changes": {}, "reason": "reason with page numbers", "math": "independent derivation"}
+        row = runner.queue()[0]
+        base = {"xhs-en": dict(reading={}, source={}, drift=True, hard=[])}
+        with tempfile.TemporaryDirectory() as d, patch.object(runner, "STATE", Path(d)), \
+                patch.object(runner, "diagnose", return_value=base), \
+                patch.object(runner, "propose", return_value=plan), \
+                patch.object(runner, "second_opinion", return_value="verified") as verify:
+            record = Path(d) / "progress" / (row["topic"] + ".json")
+            runner.prepare(row, Path(d), 1)
+            self.assertEqual(runner.read(record)["state"], "blocked")
+            verify.assert_not_called()
+            base["xhs-en"]["drift"] = False
+            runner.prepare(row, Path(d), 1)
+            self.assertEqual(runner.read(record)["state"], "unchanged")
+            verify.assert_called_once()
+
+    def test_fingerprint_detects_stale_and_linked_files(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            src = root / "note.html"
+            src.write_text("a")
+            first = runner.fingerprint(root)
+            src.write_text("b")
+            self.assertNotEqual(first, runner.fingerprint(root))
+            (root / "other").symlink_to(src)
+            with self.assertRaises(ValueError):
+                runner.fingerprint(root)
+
+    def test_provider_redaction_and_model(self):
+        from subprocess import CompletedProcess
+        response = CompletedProcess([], 1, "", "429 request failed sensitive detail")
+        with patch.object(runner.subprocess, "run", return_value=response) as run:
+            with self.assertRaisesRegex(RuntimeError, r"^Pi rate limit failure .exit 1.$"):
+                runner.call_pi("test", Path.cwd())
+            args = run.call_args.args[0]
+            self.assertEqual(args[1:7], ["--provider", "iagent", "--model", "iagent/standard",
+                                        "--thinking", "high"])
+            self.assertIn("--no-tools", args)
+            self.assertIn("--no-mcp", args)
+
+    def test_unsafe_production_start_rejected(self):
+        from contextlib import redirect_stderr
+        from io import StringIO
+        with patch.object(runner, "run") as run, redirect_stderr(StringIO()):
+            for args in (["run"], ["run", "--rounds", "1"], ["run", "--push"],
+                         ["pilot", "--topics", "X", "--push"]):
+                with patch.object(sys, "argv", ["pi_repair.py", *args]), self.assertRaises(SystemExit):
+                    runner.main()
+            run.assert_not_called()
+
+    def test_later_pass_does_not_erase_prior_objection_or_filtered_edits(self):
+        row = runner.queue()[0]
+        with tempfile.TemporaryDirectory() as d, patch.object(runner, "STATE", Path(d)), \
+                patch.object(runner, "diagnose", return_value={}), \
+                patch.object(runner, "propose", return_value={"changes": {"en.1.title": "Title"}}), \
+                patch.object(runner, "filter_changes", side_effect=lambda _, plan: plan), \
+                patch.object(runner, "candidate", return_value={}), patch.object(runner, "export"), \
+                patch.object(runner, "validate_ready"), \
+                patch.object(runner, "second_opinion", side_effect=[
+                    ValueError("review: missing condition"), "recomputed"]) as verify:
+            self.assertIsNone(runner.prepare(row, Path(d), 2))
+            status = runner.read(Path(d) / "progress" / (row["topic"] + ".json"))
+            self.assertEqual(status["state"], "partial")
+            self.assertEqual(status["prior_concerns"], ["review: missing condition"])
+            self.assertEqual(verify.call_args.args[-1], status["prior_concerns"])
+            verify.side_effect = None
+            verify.return_value = "recomputed"
+            with patch.object(runner, "filter_changes", return_value={"discarded": ["en.2.1.text"]}):
+                self.assertIsNone(runner.prepare(row, Path(d), 1))
+            status = runner.read(Path(d) / "progress" / (row["topic"] + ".json"))
+            self.assertEqual(status["state"], "partial")
+            self.assertEqual(status["discarded"], ["en.2.1.text"])
+
+    def test_number_mismatch_reports_the_exact_field(self):
+        base = {(lang, "xiaohongshu"): {"cards": [{"lead": "1"}]} for lang in runner.LANGS}
+        with patch.object(runner, "originals", return_value=base), patch.object(runner, "parity"):
+            with self.assertRaisesRegex(ValueError, "en.1.lead.*numeric"):
+                runner.filter_changes("example", {"changes": {"en.1.lead": "2"}})

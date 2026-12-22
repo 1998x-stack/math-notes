@@ -11,6 +11,7 @@ import re
 import sys
 
 from catalog import ROOT, load, note_dir
+from note_queue import CONTENT
 
 SKILL = ROOT / ".pi/skills/math-note-design"
 sys.path.insert(0, str(SKILL / "scripts"))
@@ -166,7 +167,8 @@ def editorial_checks(text):
     chunks = ARTICLE.split(text)[1:]
     purposes = re.findall(r'data-purpose="([^"]+)"', text)
     for i, card in enumerate(chunks, 1):
-        body = card.partition('<div class="content">')[2].partition("<footer>")[0]
+        match = CONTENT.search(card)
+        body = match[1] if match else ""
         prose = re.sub(r"<(math|svg)\b.*?</\1>", " ", body, flags=re.S)
         visible = html.unescape(re.sub(r"<[^>]+>", " ", prose))
         leads = re.findall(r'<p class="lead"[^>]*>(.*?)</p>', body, re.S)

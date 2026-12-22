@@ -1,28 +1,31 @@
-# 逐篇修订队列
+# 逐篇修订控制器
 
-批次使用固定 [queue.jsonl](queue.jsonl)，与原有新稿生产 SQLite 队列分开。专用分支为 `repair/pi-20261221`。不向 main 直接提交。
+自 2026-12-22 起在 main 上开发。历史分支 repair/pi-20261221 已并入 main，不要在旧工作树运行旧版启动脚本。主线使用固定 [队列快照](queue.jsonl)，和新稿生产 SQLite 队列分开。先在仓库根目录配置 Python 3.12、Playwright Chromium、Pillow、jsonschema、SymPy 及已登录的 Pi CLI。
 
-## 启动和暂停
-
-本机状态目录在仓库外。需要已有 pi 登录、Python 3.12 环境、Playwright Chromium、Pillow、jsonschema 与 SymPy。首次从包含控制器的分支创建独立 worktree。已存在则复用，不能再次执行 worktree add。
+## 限定样本试跑
 
 ```bash
 S="$HOME/.local/share/math-notes-repair"
-git worktree add -b repair/pi-20261221 "$S/checkout" HEAD
-cd "$S/checkout"
-"$S/venv/bin/python" tools/pi_repair.py status
-"$S/venv/bin/python" tools/pi_repair.py run --rounds 1
+P="$S/venv/bin/python"
+"$P" tools/pi_repair.py status
+"$P" tools/pi_repair.py pilot --attempts 1 --topics ALE-S1-C03-03 ALE-S2-C01-01
 ```
 
-去掉 `--rounds 1` 持续处理到队列耗尽或停止。控制器持有文件锁。两个 pi 进程仅获数据和 Skill 文本，无 shell、MCP、编辑及推送权限。每篇用独立临时目录。两个分片分别取一篇，各自依次执行编辑和独立复核。任一时点最多两次模型调用。每题最多三次尝试，另一次审稿使用独立会话但相同模型。模型、网络、磁盘或推送故障会暂停运行。进程结束后可用原命令继续。
+试跑只取明确列出的 ID。每个 ID 全部六版归一个固定分片。同一分片内顺序处理，两个分片可以并发。只有一个分片有任务时只运行一个 Pi。每题最多尝试 1 至 3 次，默认 3 次。每次编辑和复核分别启动无工具、无会话的 Pi，均使用 iagent/standard 和 high，不覆盖上下文上限。两次判断来自同一模型，不代表人工复核。
 
-- `touch "$S/STOP"` 让控制器在本轮结束后停下。移除 STOP 后重新运行可继续。
-- `progress/<ID>.json` 保存 editing、checking、exporting、ready、pushed、paused 或 blocked。blocked 单独复核原因，解决后将对应状态文件移出 progress 再运行。
-- `pending.json` 表示提交或推送尚未确认。若工作树干净，重启将检查 HEAD 与提交主题并补推。若工作树脏，先比对日志中的临时稿、git status 与差异，不得自动覆盖现场。
-- 本机若由 screen 托管，查看 `screen -ls` 及 `$S/run.log`。终端关闭不等于停机。关机或重启后需重新启动控制器。
+输出目录为启动时打印的 `$S/pilot-*/`。其中 run.json 记录版本和范围，progress 记录每题状态，summary.json 汇总结果。每次尝试单独保存 before.json 和可用的提案、候选稿或错误。失败时清理临时图片。试跑不会更新正式进度、覆盖正文、提交或推送。即使进程正常退出，也要核对每题状态。
 
-## 交付门槛
+## 如何判断结果
 
-脚本只接受已有文案字段，禁止模型直接改公式、题型、路径、图形参数或审核状态。中英文分别编辑，同语三平台复用。对照原题复核，两次模型判断均不代替人工。若结构或图形需重做，记录阻塞。现有插图单独保留在图集辅助图解中，使用原始字节与哈希。新卡片应能独立阅读。
+1. 查看 before.json。reading 表示浏览器实测的现有阅读稿错误，source 表示从原始 JSON 重建后的错误，drift 表示 HTML 和重建稿不同。只有 reading 越界时，首先核对阅读稿特有的图文和图注。
+2. 对照 proposal.json、candidate.json 和实际正文。只允许修改原有文字字段，允许单语修改。任何被过滤的字段都要查明原因。两种语言的公式、数值、运算符、单位和题意必须复核。原图进入辅助图集时，模型只获得文字说明，几何与清晰度仍待目检。
+3. ready 表示候选通过独立会话复核、Skill 构建、DOM、六版导出、清单、ZIP 和重建检查。partial 表示部分字段被撤回或曾有独立复核异议，即使导出通过也不自动提交。unchanged 要求无未解的阅读稿或源稿差异并经复核。blocked 需要人工处理，paused 优先排查运行环境。所有候选都保持 reviewing，未做人工视觉验收记为 NOT_RUN。
 
-控制器调用原 Skill 的 communication、build、check_variants、DOM 审计及 export.py。每篇对六版执行真实渲染、清单、ZIP 与源稿重建核验，经过验证才更新工作树。每篇一个 commit，串行非强制 push 后对比远端 HEAD，确认后推进。原审核状态保持 reviewing。未逐页人工验收的视觉项写 NOT_RUN。合并前统一执行 catalog、完整建站、测试及浏览器烟测，复查 blocked 和发布状态。
+## 正式队列
+
+仅在已授权按队列顺序修改并推送 main 时，使用 `"$P" tools/pi_repair.py run --rounds 1 --push`。每轮每个分片最多一题，范围与 pilot 相互独立。必须在干净且已与 origin/main 同步的 main 启动。模型不能写 Git。控制器按题串行提交，非强制推送，核对远端提交。源稿或候选的文件指纹变化时拒绝续交。
+
+- `touch "$S/STOP"` 让控制器在当前任务或轮次后停止。恢复前确认停机原因，再移除自己的 STOP。pilot 和 run 共用文件锁。
+- 正式状态位于 `$S/progress/<ID>.json`。pushed、blocked、partial、unchanged 跳过。修复阻塞后先归档对应记录，再明确安排复测。旧版 ready 缺少指纹，需重新验证。
+- pending.json 表示提交或推送尚未确认。工作树干净时控制器核对基线和提交范围。工作树脏时检查 git status、差异和候选目录，不得自动覆盖或清理。不要同时启动旧版控制器。
+- 完成后运行 catalog、完整建站、单元测试及浏览器烟测，另行复核数学和视觉。不得凭自动结果提升出版状态。
