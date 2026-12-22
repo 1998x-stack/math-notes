@@ -58,3 +58,11 @@ Bilingual bundle hash: a54ddb8240e17ef20cd28fba6a105e6195a8db2b9fb494374d85856ab
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · ALE-P3-C09-08 · xhs-en
+
+- 改动　第2页英文阅读稿的 Why 段叠加例句后触发 block child overflow: P（三平台复测均报）。将 lead 缩为更紧凑的“Real coefficients let conjugation pass through P.”，并把 Why 改为“Conjugation leaves real coefficients unchanged.”以明确共轭固定实系数的原因，同时删去与后页例题重复且造成溢出的例句；保留实系数条件、公式和全部例题练习。未改 MathML，最终版式需控制器复测。
+- 演算　独立核验：第3—4页 (z−(1+2i))(z−(1−2i))=(z−1)^2+4=z^2−2z+5，且 (z−2)(z^2−2z+5)=z^3−4z^2+9z−10，根为 2,1+2i,1−2i。第5—6页共轭根为 2+i，二次因子 (z−(2−i))(z−(2+i))=(z−2)^2+1=z^2−4z+5，且 (z−3)(z^2−4z+5)=z^3−7z^2+17z−15，根为 3,2+i,2−i。实系数条件必要：P(z)=z−i 的根 i 的共轭 −i 不是根。
+- 另一次模型复核　共轭根原理成立：实系数 P 满足 P(z̄)=overline(P(z))，因此 P(z)=0 时有 P(z̄)=0；反例 P(z)=z−i 说明复系数时结论不成立。例题中 (z−(1+2i))(z−(1−2i))=z²−2z+5，且 (z−2)(z²−2z+5)=z³−4z²+9z−10，根为 2、1+2i、1−2i；1+2i 确为根。练习中 (z−(2−i))(z−(2+i))=z²−4z+5，且 (z−3)(z²−4z+5)=z³−7z²+17z−15，根为 3、2±i，与反馈一致，且未在前页原样解答。阅读稿新增的“已知 1+2i 则 1−2i 也是根”正确；关于共轭根关于实轴对称、实根在实轴上的图集说明对应本题三次例图（另一根为 2），数学上成立。中英文、MathML 运算结构与关键条件一致；总结仍明确限定实系数并指出复系数不保证，未见关键推理遗失或需修复的实质缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
