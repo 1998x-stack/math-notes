@@ -60,3 +60,11 @@ Bilingual bundle hash: a1ada00a5efd307e33b5d2387130f41965d2e9d198664352025cf1207
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · ALE-P1-C06-04 · douyin-zh-cn
+
+- 改动　第 2 页通项公式的引导语此前漏写“n 为非负整数”这一必要条件，而源公式明确含此条件；已在中文第 2 页 lead 补明；同时因同一处由中文和英文共用相同数学条件，也需要把英文第 2 页 lead 补齐，写法为“for a nonnegative integer n”。英文第 5 页 takeaway 中“the minus sign is powered with”表达不自然，改为“the minus sign is raised to the power k inside (−2x)^k”。其余例题、练习、项号与系数计算均正确，未改动原题、公式或图示数值。
+- 演算　独立核验：对 (2+x)^5，通项为 C(5,k)2^(5-k)x^k；要求 x³ 项，令 k=3，系数为 C(5,3)·2^(5-3)=10·4=40，且 T(k+1)=T(4)，与第 3 页相符。对练习 (3−2x)^4，通项为 C(4,k)3^(4-k)(−2x)^k；令 x 的指数 k=2，系数为 C(4,2)·3^(4-2)·(−2)^2=6·9·4=216，第 5 页反馈正确，负号随 (−2)^2 变为正。
+- 另一次模型复核　通项 T(k+1)=C(n,k)a^(n−k)b^k 对非负整数 n、0≤k≤n 成立；a、b 的指数和为 n，k=0 对应首项，边界 n=0 时得到 T(1)=1，公式仍成立。例题 (2+x)^5 的 x³ 项需 k=3，系数为 C(5,3)·2²=10·4=40。练习 (3−2x)^4 的 x² 项需 k=2，反馈中通项正确，系数为 C(4,2)·3²·(−2)²=6·9·4=216，负号已随 (−2x)^k 一起取幂；练习页未提前给出解答。中英文题设、公式、MathML 结构、术语、适用条件和结论一致。阅读稿补充的“k=3 对应五次幂展开第四项”、核对项号与符号等内容与原条件不冲突，也未遗失关键推理。gallery_alt 中“六个组合数”对应 k=0,…,5，“第四个”对应 k=3，数学陈述成立；未据此确认像素、颜色或几何。未发现实质缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
