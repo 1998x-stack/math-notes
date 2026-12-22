@@ -59,3 +59,11 @@ Bilingual bundle hash: ba7786d29a891d929a34971de2601dbbea5a1a6f6714b0e8b93846198
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · PRI-G02-S1-C03-002 · wechat-zh-cn
+
+- 改动　第1页封面的原问法“能装几袋”及英文“how many bags”会把未装满的袋子也算进去，存在歧义；阅读稿已用“装满/full bags”澄清，但源稿未同步。本次只改第1页中文和英文 lead，明确求的是装满的袋数，保留原数13、4和问题结构，不改公式与其他页。
+- 演算　独立计算：13÷4=3余1，因为4×3+1=13且0≤1&lt;4；练习17÷5=3余2，因为5×3+2=17且0≤2&lt;5。两题答案均唯一，练习页未提前泄题。
+- 另一次模型复核　逐页核算：13÷4：4×3=12，13−12=1，所以商3、余1；4×3+1=13且0≤1&lt;4。17÷5：5×3=15，17−15=2，所以商3、余2；5×3+2=17且0≤2&lt;5。练习页未提前给出答案，答案页用question_id/answer_to对应q1，条件未被改换。中英文均正确使用被除数、除数、商、余数（dividend、divisor、quotient、remainder），单位对应为袋和苹果。中文“能装满”及英文“full bags”与原题“能装几袋”一致，均指装满的袋数；英文“Quotient 3, remainder 2”与中文“商3，余2”一致。MathML结构、数字、运算符、不等号及中文省略号/英文R均对应正确。阅读稿补充的余数定义、“3袋各装4个苹果，还有1个没有装袋”及“检查剩下的2个是否够再装一袋”数学上正确，且学生仍能从卡片读到乘加验算和余数小于除数这两项关键检查；gallery_alt仅作数学说明，不据此确认图形。未发现实质缺陷或需修复页。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
