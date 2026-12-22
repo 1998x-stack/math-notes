@@ -61,3 +61,11 @@ Bilingual bundle hash: d7e9f5be309482d46d59c43240635cc6caa5b934caffef4e999680882
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · ALE-P3-C05-02 · wechat-zh-cn
+
+- 改动　第1页原导语较泛，吸收阅读稿中逆用乘积求导与选 u 的信息并保留验算；第2页导语补出分部积分是乘积求导的逆过程，与阅读稿一致且不重复第3页例子；第3页标题、说明和 takeaway 残留裸露的 e^x，且未展示代入过程，改为 eˣ 并补出 x eˣ−∫eˣ dx=(x−1)eˣ+C；第6页 x^2 e^x 改为 x²eˣ 并明确其为因子；第7页采用阅读稿更具体的选 u、正确求 v、用乘积求导验算的提示。其余原题、公式、数学条件和图示数值未改。
+- 演算　例：∫x eˣ dx，取 u=x，dv=eˣ dx，则 du=dx，v=eˣ，故 ∫x eˣ dx=x eˣ−∫eˣ dx=(x−1)eˣ+C；求导 [(x−1)eˣ]′=eˣ+(x−1)eˣ=x eˣ。练习：∫x cos x dx，取 u=x，dv=cos x dx，则 du=dx，v=sin x，故 x sin x−∫sin x dx=x sin x+cos x+C；求导得 sin x+x cos x−sin x=x cos x。反选 u=eˣ，dv=x dx 时 du=eˣ dx，v=x²/2，新积分为 ∫(x²/2)eˣ dx，次数升高。
+- 另一次模型复核　逐页核算：由 (uv)′=u′v+uv′ 移项并积分得 ∫u dv=uv−∫v du，公式及 MathML 正确。例 ∫x eˣ dx 取 u=x、dv=eˣdx、du=dx、v=eˣ，得 x eˣ−∫eˣdx=(x−1)eˣ+C；求导为 eˣ+(x−1)eˣ=x eˣ。练习 ∫x cos x dx 前一页仅给提示，未原样给出答案；答案页取 u=x、dv=cos x dx、du=dx、v=sin x，结果为 x sin x+cos x+C，求导得 sin x+x cos x−sin x=x cos x，正确且含积分常数 C。反选 u=eˣ、dv=x dx 时 v=x²/2，剩余积分为 ∫(x²/2)eˣdx，确含 x²eˣ 因子；正选使 x 降为常数，表述成立。图注数学核算：v=u² 时 ∫v du=∫₀¹u²du=1/3，∫u dv=∫₀¹u·2u du=2/3，和为 1。中英文公式、选法、验算与 C 的说明一致；阅读稿新增的乘积求导来源说明及示例选法未丢失关键内容，摘要公式与结论相互吻合，无单位问题。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
