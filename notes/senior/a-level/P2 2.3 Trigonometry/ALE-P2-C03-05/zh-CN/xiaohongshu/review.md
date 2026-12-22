@@ -61,3 +61,11 @@ Bilingual bundle hash: 4bd4804362fa7a57de294c213d4666e296c149a66a810089b557bbfea
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · ALE-P2-C03-05 · xhs-zh-cn
+
+- 改动　第2页源稿只写 cos x≠0、sin x≠0 两个条件，而阅读稿在抖音、微信、小红书均给出 x=π/6 的具体倒数取值；将该有价值例子分别并入正割、余割区块，使六版共用的源稿与网页讲解一致。原数学条件、公式和第5题答案均正确；第3页的 π/4 数值核对与第4页例题重复，未再堆叠。
+- 演算　独立核验：sin(π/6)=1/2≠0，cos(π/6)=√3/2≠0，故 sec(π/6)=1/cos(π/6)=2/√3，csc(π/6)=1/sin(π/6)=2。由 sin²x+cos²x=1，在 cos x≠0 时同除 cos²x 得 tan²x+1=sec²x；在 sin x≠0 时同除 sin²x 得 1+cot²x=csc²x。第4页例 x=π/4：cos(π/4)=√2/2≠0，sec²(π/4)=2，1+tan²(π/4)=1+1=2。第5题因 sin(π/6)=1/2≠0，csc²(π/6)−cot²(π/6)=1，答案正确。
+- 另一次模型复核　逐卡复核：第2卡 sec x=1/cos x、csc x=1/sin x 及定义域正确；x=π/6 时 cos x=√3/2、sin x=1/2，故 sec x=2/√3、csc x=2。第3卡由 sin²x+cos²x=1 分别除以 cos²x、sin²x，得到 sec²x=1+tan²x（cos x≠0）和 csc²x=1+cot²x（sin x≠0），推导及条件正确。第4卡 cos(π/4)=√2/2≠0，sec²(π/4)=2、tan²(π/4)=1，2=1+1 正确。练习页未提前给出该数值答案，仅提供一般恒等式供选择；第6卡以恒等式求值正确，直接核算亦有 csc²(π/6)=4、cot²(π/6)=3，差为1，sin(π/6)=1/2≠0 条件满足。边界核对：x=0 时余割式因 sin x=0 不使用，而正割式 1=1；x=π/2 时正割式因 cos x=0 不使用，而余割式 1=1；第7卡 x≠π/2+kπ、x≠kπ（k∈Z）准确。中英文条件、公式、数值、术语及 MathML 结构一致，无原题条件偷换。阅读稿中 π/4 的补充数值例子属例证，相关恒等式与正割算例已保留；gallery_alt 的数学说明 OQ=√2、sec(π/4)=csc(π/4)=√2 正确，但未据此判断图形像素。未发现需换题、重画或补充关键推理的实质缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
