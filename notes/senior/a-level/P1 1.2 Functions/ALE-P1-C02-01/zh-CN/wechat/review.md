@@ -60,3 +60,11 @@ Bilingual bundle hash: 6a621a040d68f9c874e58a62e5584f984898f6f13d33aad53b20981a2
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · ALE-P1-C02-01 · wechat-zh-cn
+
+- 改动　第4页英文例题的两个区块正文在 douyin、wechat、xiaohongshu 三版阅读稿中均出现 block child overflow: P。保留原有数学条件、公式与推导关系，仅压缩英文正文：定义域段删去冗余的 “The denominator”，值域段改用更紧凑的分号连接并保留 y≠0 的必要条件，避免区块溢出。中文及其余页面数学内容正确，无需改动。
+- 演算　独立计算：f(x)=1/(x−3) 的分母要求 x−3≠0，故定义域为 x≠3；令 y=1/(x−3)，反解得 x=3+1/y，因分子为 1，故 y≠0，且每个 y≠0 都给出合法的 x=3+1/y，所以值域为 y≠0。练习 g(x)=√(x−2)：x−2≥0 得定义域 x≥2，即 [2,∞)；算术平方根输出非负，且对任意 y≥0 取 x=y²+2≥2 可得到 y，故值域为 [0,∞)。
+- 另一次模型复核　核算无误：f(x)=1/(x−3) 定义域为 x≠3；由 y=1/(x−3) 反解得 x=3+1/y，任取 y≠0 均得到合法 x≠3，而 y=0 无解，故值域为 y≠0。g(x)=√(x−2) 的被开方数须 x−2≥0，得定义域 [2,∞)；主平方根输出非负，且对任意 t≥0 取 x=2+t² 可使 g(x)=t，故值域为 [0,∞)。端点包含关系、常见限制（分母≠0、偶次根号被开方数≥0、对数真数&gt;0）均正确；中英文卡片与阅读稿条件一致，阅读稿补充的 y=√x“从原点出发、输入输出均非负”在数学上正确，未替换原题条件，练习反馈也保留关键推理。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
