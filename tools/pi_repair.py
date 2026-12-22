@@ -1,6 +1,8 @@
 """Run two isolated Pi editors. Only the controller may publish validated topic commits."""
 import argparse
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from collections import Counter, deque
+import os
 from threading import Event
 import fcntl
 from hashlib import sha256
@@ -14,7 +16,7 @@ import sys
 import tempfile
 import time
 
-from catalog import ROOT, load, note_dir, variant_id
+from catalog import ROOT, PLATFORM_SLOTS, load, note_dir, variant_id
 sys.path.insert(0, str(ROOT))
 from scripts.bundle import structural, mismatch_diagnostics
 from scripts.semantic_parity import conflicts, measurement_advisories, claim_advisories
@@ -51,6 +53,21 @@ def write(path, obj):
     tmp = path.with_suffix(".new")
     tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(path)
+
+
+CORRECTIONS = {entry["id"]: entry for path in (ROOT / "data/research/p0-2026-12-03").glob(
+    "math-corrections*.json") for entry in read(path)["records"]}
+TEACHING = {
+    "ALE-S1-C03-03": "互斥要求交集为空。两个概率都为正的互斥事件不独立，注意空事件。",
+    "ALE-S2-C01-01": "区分已给定分布和过程建模。保留区间长度，独立增量与平均率恒定仍不能排除成批到达。",
+    "SEN-G12-S2-C17-003": "固定 0<p<1 时方差严格减小，端点恒为零。样本频率不必逐次更接近 p。不得凭空加入硬币。",
+    "SUP-PRI-081": "第 4 页给出了第 5 页的练习答案。若需换题或重画，请阻塞，不修改原题。",
+    "EXT-EXP-monty-hall": "区分知情主持人与独立随机开门；保留平局开门协议及观察到指定门的条件。",
+}
+
+
+def evidence(topic):
+    return {"p0": CORRECTIONS.get(topic), "teaching": TEACHING.get(topic)}
 
 
 def inputs(topic):
@@ -98,7 +115,7 @@ def prompt(task, feedback=""):
     row = ROWS[topic]
     rules += "仅允许 editable_limits 中对应语言的字段，键需加语言前缀；值为硬性字符上限。阅读稿中额外的图注不是源稿字段。保留原题，优先做最少必要改动。无需重写整篇。建议只改最关键的1处问题，避免增加不必要的推导和重复例子。"
     rules += "page_room 是各页原稿可再用的加权字数，整页合计，中文约每字1，英文约每个非空格字符0.55。不得超预算，仍须浏览器验证。"
-    payload = {"task": task, "page_room": budgets, "editable_limits": {k: editable(context[k]) for k in LANGS}, "source": {k: row[k] for k in (
+    payload = {"evidence": evidence(topic), "task": task, "page_room": budgets, "editable_limits": {k: editable(context[k]) for k in LANGS}, "source": {k: row[k] for k in (
         "id", "title", "title_en", "stage", "grade", "description", "formulas", "prerequisite_ids")},
         "material": context, "retry": feedback}
     return GUIDE.read_text().split("## 领取任务")[0] + "\n" + rules + "\n" + json.dumps(payload, ensure_ascii=False)
@@ -108,7 +125,25 @@ def propose(task, work, feedback=""):
     return call_pi(prompt(task, feedback), work)
 
 
+class TransientPiError(RuntimeError):
+    pass
+
+
 def call_pi(message, work):
+    for delay in (30, 120, 300, None):
+        try:
+            return invoke_pi(message, work)
+        except (TransientPiError, subprocess.TimeoutExpired) as exc:
+            if delay is None or (STATE / "STOP").exists():
+                raise RuntimeError("Pi temporarily unavailable; resume from checkpoint") from None
+            print(time.strftime("%F %T"), work.name, type(exc).__name__, "retry in", delay, flush=True)
+            for _ in range(delay):
+                if (STATE / "STOP").exists():
+                    raise RuntimeError("stopped during Pi retry") from None
+                time.sleep(1)
+
+
+def invoke_pi(message, work):
     args = ["pi", "--provider", "iagent", "--model", MODEL, "--thinking", "high",
             "--no-session", "--no-tools", "--no-mcp", "--no-extensions", "--no-context-files",
             "--no-prompt-templates", "--no-skills", "--skill", str(GUIDE), "-p"]
@@ -122,7 +157,8 @@ def call_pi(message, work):
             if re.search(pattern, error, re.I):
                 category = label
                 break
-        raise RuntimeError(f"Pi {category} failure (exit {result.returncode})")
+        error_type = RuntimeError if category == "auth" else TransientPiError
+        raise error_type(f"Pi {category} failure (exit {result.returncode})")
     value = re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", result.stdout.strip())
     if re.search(r"(?:igw_|sk-|ghp_)[a-zA-Z0-9_-]{18,}", value):
         raise RuntimeError("sensitive output rejected")
@@ -376,6 +412,8 @@ def second_opinion(topic, decks, work, concerns=()):
     ctx["reading"] = {k:v for k,v in inputs(topic).items() if k.endswith(("_reading", "_gallery_alt"))}
     msg += "对照阅读稿独有条件和讲解，检查有无遗失。可以省略重复提示。gallery_alt 是将保留在图集的图片说明，不在卡片正文。只能核对说明中的数学，不能据此确认像素或几何。"
     ctx["topic"] = ROWS[topic]["description"]
+    ctx["evidence"] = evidence(topic)
+    msg += "核查练习有无在前页原样解答、原题条件有无偷换、学生是否仍能从卡片读到关键推理。缺少关键解释或需换题、重画时返回 false。"
     if concerns:
         ctx["prior_concerns"] = concerns
         msg += "独立求解后逐一核对历史异议。仅依据最终卡片判断，指出实际解决异议的页码和文字。未解决则返回 false。"
@@ -410,11 +448,14 @@ def fingerprint(folder):
 
 def prepare(task, pilot_root=None, attempts=3):
     def record(state, **info):
+        if concerns:
+            info.setdefault("prior_concerns", concerns)
         event(topic, state, progress=pilot_root / "progress" if pilot_root else PROGRESS, **info)
 
     topic = task["topic"]
     error = ""
-    concerns = []
+    previous = (pilot_root / "progress" if pilot_root else PROGRESS) / f"{topic}.json"
+    concerns = list(read(previous).get("prior_concerns", [])) if previous.exists() else []
     try:
         source_hash = fingerprint(note_dir(ROWS[topic]))
         inputs(topic)  # Refuse unmapped reading-only pages before any model call.
@@ -494,11 +535,14 @@ def git(*args):
 
 
 def push():
+    commit = git("rev-parse", "HEAD")
     for attempt in range(3):
         try:
-            git("push", "origin", f"HEAD:refs/heads/{BRANCH}")
-            if git("ls-remote", "--heads", "origin", BRANCH).split()[0] == git("rev-parse", "HEAD"):
-                return
+            git("push", "origin", f"{commit}:refs/heads/{BRANCH}")
+            if git("ls-remote", "--heads", "origin", BRANCH).split()[0] == commit:
+                if git("rev-parse", "HEAD") != commit:
+                    raise RuntimeError("main advanced during push")
+                return commit
         except (subprocess.SubprocessError, IndexError):
             pass
         time.sleep(5 * (attempt+1))
@@ -564,8 +608,8 @@ def publish(topic, ready):
 
 
 def confirm(topic):
-    push()
-    event(topic, "pushed", commit=git("rev-parse", "HEAD"))
+    commit = push()
+    event(topic, "pushed", commit=commit)
     (STATE / "pending.json").unlink()
 
 
@@ -576,6 +620,77 @@ def queue():
             or any(task["worker"] != worker(task["topic"]) for task in items)):
         raise ValueError("invalid queue")
     return items
+
+
+DONE = {"pushed", "unchanged"}
+HELD = {"partial", "blocked"}
+
+
+def progress(jobs):
+    records = {}
+    for job in jobs:
+        topic = job["topic"]
+        path = PROGRESS / f"{topic}.json"
+        if path.exists():
+            record = read(path)
+            if record["topic"] != topic:
+                raise ValueError("mismatched progress ID")
+            records[topic] = record
+    return records
+
+
+def summary(jobs, records=None):
+    if records is None:
+        records = progress(jobs)
+    states = Counter(r["state"] for r in records.values())
+    held = sum(states[s] for s in HELD)
+    done = sum(states[s] for s in DONE)
+    return dict(total=len(jobs), unstarted=len(jobs)-len(records), states=dict(states),
+                complete=done, needs_review=held, remaining=len(jobs)-done-held,
+                stop=(STATE / "STOP").exists(), pending_push=(STATE / "pending.json").exists())
+
+
+def check_scope(jobs):
+    expected = {note_dir(ROWS[j["topic"]]) / lang / platform / "content.json"
+                for j in jobs for lang in LANGS for platform in PLATFORM_SLOTS}
+    actual = set((ROOT / "notes").rglob("content.json"))
+    if expected != actual:
+        raise RuntimeError(f"queue coverage mismatch: missing {len(expected-actual)}, extra {len(actual-expected)}")
+    for topic, record in progress(jobs).items():
+        if record["state"] == "pushed":
+            git("merge-base", "--is-ancestor", record["commit"], "HEAD")
+            git("diff", "--quiet", record["commit"], "HEAD", "--", str(note_dir(ROWS[topic])))
+
+
+def scheduled(jobs, records, rounds):
+    """Stream one future per shard. Only the caller updates the Git checkout."""
+    shards = [deque(), deque()]
+    for job in jobs:
+        prior = records.get(job["topic"], {})
+        shard = shards[job["worker"]]
+        if prior.get("state") not in DONE | HELD and (rounds is None or len(shard) < rounds):
+            shard.append((job, prior))
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        pending = {}
+
+        def submit(index):
+            if not shards[index] or (STATE / "STOP").exists():
+                return
+            job, prior = shards[index].popleft()
+            future = (pool.submit(Path, prior["path"]) if prior.get("state") == "ready"
+                      else pool.submit(prepare, job))
+            pending[future] = job
+
+        for index in range(2):
+            submit(index)
+        while pending:
+            completed, _ = wait(pending, return_when=FIRST_COMPLETED)
+            for future in completed:
+                job = pending.pop(future)
+                ready = future.result()
+                yield job["topic"], ready
+                submit(job["worker"])
 
 
 def run(rounds):
@@ -603,32 +718,18 @@ def run(rounds):
             raise RuntimeError("pending commit differs from HEAD")
     expected = git("rev-parse", "HEAD")
     jobs = queue()
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        for _ in range(rounds):
-            if (STATE / "STOP").exists():
-                return
-            batch = {}
-            for job in jobs:
-                topic = job["topic"]
-                record = PROGRESS / f"{topic}.json"
-                prior = read(record) if record.exists() else {}
-                if prior.get("state") in ("pushed", "blocked", "unchanged", "partial") or job["worker"] in batch:
-                    continue
-                future = None if prior.get("state") == "ready" else pool.submit(prepare, job)
-                batch[job["worker"]] = (topic, prior, future)
-                if len(batch) == 2:
-                    break
-            if not batch:
-                return
-            for topic, prior, future in batch.values():
-                ready = future.result() if future else Path(prior["path"])
-                if ready:
-                    if git("rev-parse", "HEAD") != expected:
-                        raise RuntimeError("main advanced during repair")
-                    publish(topic, ready)
-                    expected = git("rev-parse", "HEAD")
-                    if ready.parent.parent == STATE and ready.parent.name.startswith(topic + "-"):
-                        shutil.rmtree(ready.parent)
+    if rounds is None:
+        check_scope(jobs)
+    print("start", summary(jobs), flush=True)
+    for topic, ready in scheduled(jobs, progress(jobs), rounds):
+        if ready:
+            if git("rev-parse", "HEAD") != expected:
+                raise RuntimeError("main advanced during repair")
+            publish(topic, ready)
+            expected = git("rev-parse", "HEAD")
+            if ready.parent.parent == STATE and ready.parent.name.startswith(topic + "-"):
+                shutil.rmtree(ready.parent)
+    print("queue stopped" if (STATE / "STOP").exists() else "pass finished", summary(jobs), flush=True)
 
 
 def pilot(topics, attempts=3):
@@ -669,7 +770,9 @@ def pilot(topics, attempts=3):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("run", "status", "pilot"))
-    parser.add_argument("--rounds", type=int)
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--rounds", type=int)
+    scope.add_argument("--all-existing", action="store_true", help="verify coverage and drain the snapshot")
     parser.add_argument("--push", action="store_true", help="allow run to commit and push to main")
     parser.add_argument("--topics", nargs="+")
     parser.add_argument("--attempts", type=int, choices=(1, 2, 3))
@@ -679,25 +782,31 @@ def main():
     if bool(args.topics) != (args.action == "pilot"):
         parser.error("--topics required for pilot only")
     if args.action == "run":
-        if not args.push or not args.rounds or args.rounds < 1:
-            parser.error("run requires --push and a positive --rounds count")
-    elif args.push or args.rounds is not None:
+        if not args.push or (not args.all_existing and (not args.rounds or args.rounds < 1)):
+            parser.error("run requires --push and either --all-existing or positive --rounds")
+    elif args.push or args.rounds is not None or args.all_existing:
         parser.error("--push and --rounds apply only to run")
     STATE.mkdir(parents=True, exist_ok=True)
     if args.action == "status":
-        from collections import Counter
-        jobs = queue()
-        records = [read(p) for p in PROGRESS.glob("*.json")]
-        print(dict(total=len(jobs), unstarted=len(jobs)-len(records), states=dict(Counter(
-            j["state"] for j in records)), stop=(STATE / "STOP").exists(),
-            pending_push=(STATE / "pending.json").exists()))
+        print(json.dumps(summary(queue()), ensure_ascii=False))
         return
     with (STATE / "controller.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if args.action == "pilot":
             pilot(args.topics, args.attempts or 3)
         else:
-            run(args.rounds)
+            session = STATE / "session.json"
+            info = dict(pid=os.getpid(), started=int(time.time()), head=git("rev-parse", "HEAD"),
+                        model=MODEL, workers=2)
+            write(session, dict(info, state="running"))
+            try:
+                run(args.rounds)
+            except BaseException as exc:
+                write(session, dict(info, state="paused", error=type(exc).__name__, ended=int(time.time())))
+                raise
+            else:
+                write(session, dict(info, state="stopped" if (STATE / "STOP").exists() else "finished",
+                                    ended=int(time.time())))
 
 
 if __name__ == "__main__":

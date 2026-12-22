@@ -29,3 +29,20 @@ P="$S/venv/bin/python"
 - 正式状态位于 `$S/progress/<ID>.json`。pushed、blocked、partial、unchanged 跳过。修复阻塞后先归档对应记录，再明确安排复测。旧版 ready 缺少指纹，需重新验证。
 - pending.json 表示提交或推送尚未确认。工作树干净时控制器核对基线和提交范围。工作树脏时检查 git status、差异和候选目录，不得自动覆盖或清理。不要同时启动旧版控制器。
 - 完成后运行 catalog、完整建站、单元测试及浏览器烟测，另行复核数学和视觉。不得凭自动结果提升出版状态。
+
+## macOS 全库后台运行
+
+在仓库根目录执行。启动前确认 main 已同步，本机 Pi 已登录，磁盘空间充足，且同一仓库暂时没有其他改写或提交工作。历史审计的 1,071 个 ID 和 6,426 份源稿在启动时逐路径核对。以后若新增笔记，须先更新队列范围。67 个尚无成品的目录记录不进入本次修订。
+
+```bash
+tools/repair_background.sh monitor
+tools/repair_background.sh start
+tools/repair_background.sh status
+tail -f "$HOME/.local/share/math-notes-repair/production.log"
+```
+
+- `monitor` 单独启动只读的 [本机进度页](http://127.0.0.1:8001/)，每 20 秒刷新。页面只显示进度、标题和时间。关闭浏览器不停止生产。原站 [本机图书馆](http://127.0.0.1:8000/) 服务的是最近一次完整构建，和生产队列独立。新提交需要重建才会反映在静态站点。
+- `start` 使用 screen 托管 nohup 和 caffeinate，等价的控制器参数为 `run --all-existing --push`。两条固定分片各自推进，控制器单独负责逐题提交与非强制推送。单分片完成后另一条继续。遇到短暂 Pi 故障按 30、120、300 秒等待再试；鉴权、持久故障、远端分叉或工作区冲突须检查日志，不能自动覆盖。禁止同时启动旧脚本。
+- `tools/repair_background.sh stop` 发出停止标记，让已经领取的任务收尾。确认生产会话结束后，`tools/repair_background.sh resume` 移除标记并从正式记录继续。重启或注销后要手动恢复。不要删除 pending.json 或强制重置 main。
+- `caffeinate -is` 仅在生产会话期间阻止空闲睡眠，允许息屏，建议接电、开盖。强制睡眠、合盖实际睡眠和关机期间，本地进程不能计算。恢复后检查进度和网络。后台服务不会修改永久电源设置。
+- `complete` 只统计已推送和经复核无需改动的条目。`needs_review` 单列 partial 和 blocked。剩余项 `remaining` 包括正在处理及暂停的任务。即使一次遍历已结束，也必须单独处理待复核项。历史异议随中断保留。最后仍须按仓库规范验收审核证据和发布状态。

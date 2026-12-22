@@ -133,7 +133,7 @@ class RepairTests(unittest.TestCase):
         response = CompletedProcess([], 1, "", "429 request failed sensitive detail")
         with patch.object(runner.subprocess, "run", return_value=response) as run:
             with self.assertRaisesRegex(RuntimeError, r"^Pi rate limit failure .exit 1.$"):
-                runner.call_pi("test", Path.cwd())
+                runner.invoke_pi("test", Path.cwd())
             args = run.call_args.args[0]
             self.assertEqual(args[1:7], ["--provider", "iagent", "--model", "iagent/standard",
                                         "--thinking", "high"])
@@ -185,3 +185,63 @@ class RepairTests(unittest.TestCase):
         self.assertEqual(payload["editable_limits"]["en"]["1.lead"], 160)
         self.assertIsInstance(payload["page_room"]["en"]["1"], (float, int))
         self.assertIn("en_gallery_alt", payload["material"])
+
+    def test_streaming_shards_preserve_holds_and_skip_pushed(self):
+        from threading import Event
+        release = Event()
+        jobs = [{"topic": topic, "worker": i} for topic, i in
+                [("old", 0), ("hold", 1), ("slow", 0), ("fast", 1), ("next", 1)]]
+        records = {"old": {"state": "pushed"}, "hold": {"state": "partial"}}
+
+        def prepare(job):
+            if job["topic"] == "slow":
+                self.assertTrue(release.wait(5))
+            return None
+
+        with tempfile.TemporaryDirectory() as d, patch.object(runner, "STATE", Path(d)), \
+                patch.object(runner, "prepare", side_effect=prepare):
+            stream = runner.scheduled(jobs, records, None)
+            try:
+                self.assertEqual(next(stream), ("fast", None))
+                self.assertEqual(next(stream), ("next", None))
+            finally:
+                release.set()
+            self.assertEqual(list(stream), [("slow", None)])
+            (Path(d) / "STOP").touch()
+            self.assertEqual(list(runner.scheduled(jobs, records, None)), [])
+
+    def test_summary_distinguishes_review_from_completed(self):
+        records = {str(i): {"state": s} for i, s in enumerate(
+            ("pushed", "unchanged", "partial", "blocked", "paused", "ready"))}
+        stats = runner.summary(range(7), records)
+        self.assertEqual((stats["complete"], stats["needs_review"], stats["remaining"]), (2, 2, 3))
+        self.assertEqual(stats["unstarted"], 1)
+
+    def test_network_retry_and_no_auth_retry(self):
+        with tempfile.TemporaryDirectory() as d, patch.object(runner, "STATE", Path(d)), \
+                patch.object(runner.time, "sleep"), patch.object(runner, "invoke_pi") as invoke:
+            invoke.side_effect = [runner.TransientPiError("rate limit"), {"ok": True}]
+            self.assertTrue(runner.call_pi("test", Path(d))["ok"])
+            invoke.side_effect = RuntimeError("auth")
+            with self.assertRaisesRegex(RuntimeError, "auth"):
+                runner.call_pi("test", Path(d))
+            self.assertEqual(invoke.call_count, 3)
+
+    def test_scope_refuses_unlisted_note(self):
+        with tempfile.TemporaryDirectory() as d, patch.object(runner, "ROOT", Path(d)):
+            (Path(d) / "notes").mkdir()
+            (Path(d) / "notes/content.json").write_text("{}")
+            with self.assertRaisesRegex(RuntimeError, "coverage mismatch"):
+                runner.check_scope([])
+
+    def test_held_on_resume_after_prior_review_concern(self):
+        row = runner.queue()[0]
+        with tempfile.TemporaryDirectory() as d, patch.object(runner, "STATE", Path(d)), \
+                patch.object(runner, "diagnose", return_value={}), \
+                patch.object(runner, "propose", return_value={"changes": {}, "reason": "existing condition",
+                                                            "math": "verified example"}), \
+                patch.object(runner, "second_opinion", return_value="reviewed"):
+            path = Path(d) / "progress" / (row["topic"] + ".json")
+            runner.write(path, {"prior_concerns": ["missed boundary"], "state": "paused"})
+            runner.prepare(row, Path(d), 1)
+            self.assertEqual(runner.read(path)["state"], "blocked")
