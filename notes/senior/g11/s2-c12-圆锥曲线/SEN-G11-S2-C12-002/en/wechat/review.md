@@ -62,3 +62,11 @@ Bilingual bundle hash: c11acc8e9eeddc0a13c49efd472623a8cbeabba31dce8c78f8a7d715e
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SEN-G11-S2-C12-002 · wechat-en
+
+- 改动　英文阅读稿第 1 页在 wechat、xiaohongshu、douyin 的加权正文均为 108.1，超过 105 上限；缺陷集中在英文导语偏长。仅将 en.1.lead 从 “Complete the square; use r² to classify.” 改为 “Complete the square; check r².”，保留配方与 r² 判断线索，减少 9 个非空格字符（约 4.95 权重），不改中文稿、公式及其他页面。
+- 演算　配方核验：x²+y²−4x+6y−12=0 得 (x−2)²+(y+3)²=25，圆心 (2,−3)、半径 5。练习 x²+y²+2x−8y+8=0 得 (x+1)²+(y−4)²=9，圆心 (−1,4)、r=3；圆心到 x+y−5=0 的距离 d=|−1+4−5|/√(1²+1²)=2/√2=√2&lt;3，故相交于两点，反馈正确。
+- 另一次模型复核　核算无误：例题 x²+y²−4x+6y−12=0 移项并配方得 (x−2)²+(y+3)²=25，圆心 (2,−3)、半径 5，25&gt;0 为实圆。练习 x²+y²+2x−8y+8=0 配方得 (x+1)²+(y−4)²=9，圆心 (−1,4)、半径 3；到直线 x+y−5=0 的距离 d=|−1+4−5|/√(1²+1²)=2/√2=√2&lt;3，故相交于两点，反馈页结论一致。一般式圆心 (−D/2,−E/2) 与 r²=(D²+E²−4F)/4 正确；r²=0 为单点、r²&lt;0 无实点的边界情形已覆盖。中英文条件、公式和结论一致，MathML 结构完整；练习答案位于练习页之后，未在前页原样解答；阅读稿无额外条件可遗失，未发现原题条件被偷换或关键推理缺失。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
