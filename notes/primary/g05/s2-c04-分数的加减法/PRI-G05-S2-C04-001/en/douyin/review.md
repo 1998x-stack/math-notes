@@ -62,3 +62,11 @@ Bilingual bundle hash: 4cb62d59af68b33ebc5290b45ce29c94d92241d1acfed1079287e8e60
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · PRI-G05-S2-C04-001 · douyin-en
+
+- 改动　第4页英文结论“Improper results become mixed numbers or integers.”把“假分数”写成“improper results”，容易被理解为“不正确的答案”，丢失了 improper fraction 这一术语。仅将该英文结论改为“Write improper fractions as mixed numbers or integers.”，中文及其余页无需改动。
+- 演算　2/7+3/7=(2+3)/7=5/7；4/9+2/9=6/9=2/3；5/8+7/8=12/8=3/2=1又1/2；练习5/8−1/8=(5−1)/8=4/8=1/2，结果唯一且已约成最简分数，与答案页一致。
+- 另一次模型复核　逐项核算：2/7+3/7=(2+3)/7=5/7；4/9+2/9=6/9=2/3；5/8+7/8=12/8=3/2=1又1/2；练习5/8−1/8=(5−1)/8=4/8=1/2，答案页推导与最简分数正确。中英文题意、算式、步骤、结论一致，分母保持不变、同分母时分子相加减、结果约分及假分数化带分数均正确，单位与适用条件无异常。练习未在前页提前给出答案，答案仅在后续答案页出现；关键算理和提示均可从卡片读到。对照原题未发现条件丢失或偷换；gallery_alt 为空，无图集数学说明可额外核对。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
