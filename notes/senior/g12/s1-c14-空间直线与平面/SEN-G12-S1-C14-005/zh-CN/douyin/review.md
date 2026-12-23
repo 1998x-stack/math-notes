@@ -59,3 +59,11 @@ Bilingual bundle hash: d8fdfcae5a2a66f2c758a7b1a05eff39589de4ffead14f24bbdc1a87b
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SEN-G12-S1-C14-005 · douyin-zh-cn
+
+- 改动　英文第1页阅读稿加权文本 105.6 超过上限 105，导致英文三种版式均溢出；仅将该页 lead 的 “Check for common points” 改为 “Check common points”，删去冗余介词，减少3个非空格字符（加权约1.65），保留原意与全部数学条件，其余页面和中英文文案无缺陷。
+- 演算　取正方体坐标 A(0,0,0)、B(1,0,0)、D(0,1,0)、A1(0,0,1)、B1(1,0,1)、C(1,1,0)、C1(1,1,1)、D1(0,1,1)。例题中 AB1=(1,0,1)=DC1，AD1=(0,1,1)=BC1；DC1、BC1 在平面 C1BD 内且交于 C1，AB1、AD1 在平面 AB1D1 内且交于 A，故两平面平行。练习中 A1B=(1,0,-1)=D1C，A1D=(0,1,-1)=B1C；D1C、B1C 在平面 CB1D1 内且交于 C，A1B、A1D 在平面 A1BD 内且交于 A1，故平面 A1BD 与平面 CB1D1 平行，答案与依据均成立。
+- 另一次模型复核　已逐页核算。设定正方体坐标 A(0,0,0)、B(1,0,0)、D(0,1,0)、A1(0,0,1)、B1(1,0,1)、D1(0,1,1)、C1(1,1,1)。例题中 AB1 与 DC1 的方向向量均为 (1,0,1)，AD1 与 BC1 均为 (0,1,1)，故两组线分别平行；DC1、BC1 在平面 C1BD 内，而 AB1、AD1 不在其内，且二者相交于 A，满足线面平行及面面平行判定的全部条件。两平面分别为 x+y−z=0 与 x+y−z=1，确为不同平行平面。练习中 A1B 与 D1C 的方向向量均为 (1,0,−1)，A1D 与 B1C 均为 (0,1,−1)；相应平面为 x+y+z=1 与 x+y+z=2，故练习结论“平行”正确。答案说明 D1C、B1C 在平面 CB1D1 内，而 A1B、A1D 不在其内，并指出 A1B、A1D 相交于 A1，关键推理完整；练习与例题所用平面不同，不存在前页原样给出答案。判定条件中的“两线相交”不可省略：若仅取 α 内两条平行且均平行于 β 的直线，而 α 与 β 相交，则条件不足，卡片及总结均保留了相交条件。定义中“不同平面”前提明确，中英文条件、结论及 MathML 符号一致，未发现实质数学缺陷或需改题、重画之处。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
