@@ -438,6 +438,11 @@ def fatal(exc):
 def record_error(topic, stage, exc, attempt=None):
     """Append a redacted failure record so one bad topic never blocks the queue."""
     text = " ".join(f"{type(exc).__name__}: {exc}".split())
+    detail = getattr(exc, "stderr", None) or getattr(exc, "output", None)
+    if isinstance(detail, bytes):
+        detail = detail.decode("utf-8", "replace")
+    if detail:
+        text += " | " + " ".join(str(detail).split())
     text = re.sub(r"(?:igw_|sk-|ghp_)[A-Za-z0-9_-]{18,}", "[redacted]", text)[:600]
     entry = dict(topic=topic, stage=stage, error=text, updated=int(time.time()))
     if attempt is not None:
@@ -564,7 +569,21 @@ def prepare(task, pilot_root=None, attempts=3):
 
 
 def git(*args):
-    return subprocess.check_output(["git", *args], cwd=ROOT, text=True, timeout=300).strip()
+    """Retry transient index/ref lock contention from other git clients on this checkout."""
+    delay = 1.5
+    for attempt in range(6):
+        done = subprocess.run(["git", *args], cwd=ROOT, text=True, capture_output=True, timeout=300)
+        if not done.returncode:
+            return done.stdout.strip()
+        detail = " ".join((done.stderr or done.stdout).split())[:300]
+        locked = ("index.lock" in detail or "Unable to create" in detail
+                  or "cannot lock ref" in detail or "Another git process" in detail)
+        if locked and attempt < 5:
+            time.sleep(delay)
+            delay = min(delay * 2, 20)
+            continue
+        raise subprocess.CalledProcessError(done.returncode, ["git", *args],
+                                            output=done.stdout, stderr=detail)
 
 
 def push():
@@ -618,6 +637,15 @@ def validate_ready(topic, ready):
     parity(decks)
 
 
+def rollback(rel, base):
+    """Undo a partially staged topic so the next publish still sees a clean checkout."""
+    try:
+        git("reset", "--hard", base)
+        git("clean", "-fd", "--", rel)
+    except Exception as exc:
+        record_error("-", "rollback", exc)
+
+
 def publish(topic, ready):
     """One durable commit per topic. A push failure is recorded; the journal keeps it for retry."""
     if git("branch", "--show-current") != BRANCH or git("status", "--porcelain"):
@@ -636,27 +664,35 @@ def publish(topic, ready):
         journal = read(journal_path)
         base = journal["base"]
         entries = list(journal.get("entries") or [])
-    entries.append(dict(topic=topic, path=str(ready)))
-    write(journal_path, dict(base=base, entries=entries))
-    for src in ready.glob("*/*/content.json"):
-        dest = folder / src.parent.relative_to(ready)
-        for name in ("content.json", "review.md", "note.html", "illustrations.json"):
-            if (src.parent / name).is_file():
-                shutil.copyfile(src.parent / name, dest / name)
-        for file in (src.parent / "png").iterdir():
-            shutil.copyfile(file, dest / "png" / file.name)
-    git("add", "--", rel)
-    changed = git("-c", "core.quotepath=false", "diff", "--cached", "--name-only").splitlines()
-    if not changed or any(not p.startswith(rel + "/") for p in changed):
-        raise RuntimeError("unexpected staged diff")
-    git("commit", "-m", f"notes({topic}): reconcile bilingual explanations and regenerate six verified exports", "--", rel)
-    entries[-1]["commit"] = git("rev-parse", "HEAD")
-    write(journal_path, dict(base=base, entries=entries))
+    entry = dict(topic=topic, path=str(ready))
+    write(journal_path, dict(base=base, entries=entries + [entry]))
+    try:
+        for src in ready.glob("*/*/content.json"):
+            dest = folder / src.parent.relative_to(ready)
+            for name in ("content.json", "review.md", "note.html", "illustrations.json"):
+                if (src.parent / name).is_file():
+                    shutil.copyfile(src.parent / name, dest / name)
+            for file in (src.parent / "png").iterdir():
+                shutil.copyfile(file, dest / "png" / file.name)
+        git("add", "--", rel)
+        changed = git("-c", "core.quotepath=false", "diff", "--cached", "--name-only").splitlines()
+        if not changed or any(not p.startswith(rel + "/") for p in changed):
+            raise RuntimeError("unexpected staged diff")
+        git("commit", "-m", f"notes({topic}): reconcile bilingual explanations and regenerate six verified exports", "--", rel)
+    except Exception:
+        rollback(rel, base)
+        if entries:
+            write(journal_path, dict(base=base, entries=entries))
+        else:
+            journal_path.unlink(missing_ok=True)
+        raise
+    entry["commit"] = git("rev-parse", "HEAD")
+    write(journal_path, dict(base=base, entries=entries + [entry]))
     try:
         confirm(topic)
     except Exception as exc:
         message = record_error(topic, "push", exc)
-        event(topic, "error", error=message, path=str(ready), commit=entries[-1]["commit"])
+        event(topic, "error", error=message, path=str(ready), commit=entry["commit"])
 
 
 def journal_entries(journal):
@@ -764,13 +800,20 @@ def check_scope(jobs):
             git("diff", "--quiet", record["commit"], "HEAD", "--", str(note_dir(ROWS[topic])))
 
 
+def resumable(prior):
+    """A validated staging candidate survives transient publish failures for the next pass."""
+    return bool(prior.get("state") == "ready" or (
+        prior.get("state") == "error" and prior.get("retryable") and prior.get("path")))
+
+
 def scheduled(jobs, records, rounds):
     """Stream one future per shard. Only the caller updates the Git checkout."""
     shards = [deque(), deque()]
     for job in jobs:
         prior = records.get(job["topic"], {})
         shard = shards[job["worker"]]
-        if prior.get("state") not in DONE | HELD and (rounds is None or len(shard) < rounds):
+        if (resumable(prior) or prior.get("state") not in DONE | HELD) and (
+                rounds is None or len(shard) < rounds):
             shard.append((job, prior))
 
     with ThreadPoolExecutor(max_workers=2) as pool:
@@ -780,7 +823,7 @@ def scheduled(jobs, records, rounds):
             if not shards[index] or (STATE / "STOP").exists():
                 return
             job, prior = shards[index].popleft()
-            future = (pool.submit(Path, prior["path"]) if prior.get("state") == "ready"
+            future = (pool.submit(Path, prior["path"]) if resumable(prior)
                       else pool.submit(prepare, job))
             pending[future] = job
 
@@ -841,7 +884,9 @@ def run(rounds):
                 publish(topic, ready)
             except Exception as exc:
                 message = record_error(topic, "publish", exc)
-                event(topic, "error", error=message)
+                prior = read(PROGRESS / f"{topic}.json")
+                keep = {key: prior[key] for key in ("path", "source_hash", "ready_hash") if key in prior}
+                event(topic, "error", error=message, retryable=True, **keep)
                 if fatal(exc):
                     raise
             expected = git("rev-parse", "HEAD")

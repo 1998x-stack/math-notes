@@ -342,3 +342,23 @@ class RepairTests(unittest.TestCase):
         with patch.object(runner, "git", side_effect=fake_git):
             entries = runner.resolve_entries(journal, "head")
         self.assertEqual(entries, [dict(topic=topic, path="/tmp/ready", commit="c1")])
+
+    def test_git_retries_index_lock_contention(self):
+        from subprocess import CompletedProcess
+        ok = CompletedProcess(["git", "status"], 0, "clean", "")
+        busy = CompletedProcess(["git", "status"], 128, "", "fatal: Unable to create '.git/index.lock': File exists.")
+        with patch.object(runner.subprocess, "run", side_effect=[busy, ok]) as run, \
+                patch.object(runner.time, "sleep") as sleep:
+            self.assertEqual(runner.git("status"), "clean")
+        self.assertEqual(run.call_count, 2)
+        sleep.assert_called_once()
+
+    def test_error_with_staging_is_retryable_on_resume(self):
+        jobs = [{"topic": "one", "worker": 0}, {"topic": "two", "worker": 1}]
+        records = {"one": {"state": "error", "retryable": True, "path": "/tmp/one/ready"},
+                   "two": {"state": "error", "error": "prepare failed"}}
+        with tempfile.TemporaryDirectory() as d, patch.object(runner, "STATE", Path(d)), \
+                patch.object(runner, "prepare", return_value=None) as prepare:
+            results = dict(runner.scheduled(jobs, records, None))
+        self.assertEqual(results, {"one": Path("/tmp/one/ready")})
+        prepare.assert_not_called()
