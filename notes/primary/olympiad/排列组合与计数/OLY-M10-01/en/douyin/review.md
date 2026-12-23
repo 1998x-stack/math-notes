@@ -57,3 +57,11 @@ Bilingual bundle hash: 4b6ebbf39713df4e168f592da2f84be2f02cb26b6d91c86c80c0bddc0
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · OLY-M10-01 · douyin-en
+
+- 改动　第1页六版出现提示；核对后例题与练习计算及互斥、穷尽条件均成立。第1页导语中“再加起来”和“then add”省略了相加对象，英文还漏译“互不重叠”，容易把“把对象分类后相加”误解为直接相加对象本身。现将中英文导语明确为把各类数量相加，并补出英文的 non-overlapping；其余页面和题目条件无需改动。
+- 演算　例题按颜色分为互不重叠且覆盖全部球的3类，取1个球的取法数为3+2+4=9；练习同样分为2、5、3三类，取1个球的取法数为2+5+3=10，均无重复或遗漏。
+- 另一次模型复核　逐页核算：概念页给出 N=n1+n2+…+nk，并以“互斥、穷尽”为适用条件，中文与英文对应一致。例题三类球互不重叠且覆盖全部球，3+2+4=9，正确。练习为2红、5蓝、3黑，任取1个时三类互斥且穷尽，2+5+3=10；练习页未提前给出该题答案，后页 summary 标注 answer_to=q1，数值和结论一致，无原样解答泄漏或条件偷换。MathML 的 N、n_i、k、求和式及例题、练习算式均与正文数值一致。中英文在数量、对象、取法单位及互斥/穷尽条件上对应；对照原稿未发现关键条件或讲解遗失。reading 与 gallery_alt 无内容，故无需额外核对。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
