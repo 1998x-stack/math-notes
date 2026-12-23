@@ -57,3 +57,11 @@ Bilingual bundle hash: 20a3c7d7dcf1a1c7e0073c74e509cc8055a614f312106a831e410a76c
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · OLY-M03-06 · xhs-en
+
+- 改动　第3页原导语“周期p中的位置”及英文“within period p”易读成“第p个周期”而非“长度为p的周期”，且未说明n为项数；同页余数规则直接用n除以p，与紧邻的((n−1) mod p)+1形式不同，可能让小学生误以为两法冲突。中文改为“第n项在长度为p的一个周期中的位置”，英文改为“position of the nth term in a period of length p”，并在规则前加“等价地/Equivalently”明确与公式一致。第1页仅有text_only_cover版面警告，本材料无插图字段可改，正文数学、例题与练习答案均核验无误。
+- 演算　独立核验：2,5,8循环，周期3。第8项：8=3×2+2，余数2，对应周期第2项5；第15项：15=3×5+0，余数0按规则对应第3项8。公式((n−1) mod p)+1与“n除以p，余0取p，余r&gt;0取r”一致：写n=kp+r（0≤r&lt;p），r=0时公式给p，r&gt;0时给r。练习第15项答案8正确，未提前泄题。
+- 另一次模型复核　数列为2,5,8循环，最短重复组长度确为3。公式((n−1) mod p)+1在p=3时：n=1得第1项2；n=3得第3项8；n=4得第1项2。第8项：8=3×2+2，余数2对应周期第2项5；公式((8−1) mod 3)+1=2，也得到5。第15项：15=3×5+0，余数0对应周期第3项8；公式((15−1) mod 3)+1=3，也得到8。练习15÷3的余数计算未在前页原样解答，答案页紧随其后且保留定位推理；中英文术语、条件、结论一致，原稿条件未遗失或偷换，无单位，MathML结构及公式表达正确。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
