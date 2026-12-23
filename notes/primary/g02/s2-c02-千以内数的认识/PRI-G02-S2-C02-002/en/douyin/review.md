@@ -59,3 +59,11 @@ Bilingual bundle hash: 8df64dc6c22143a863b9e0a0c1bd14af55317c56a9be8c7df0aadf5d0
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · PRI-G02-S2-C02-002 · douyin-en
+
+- 改动　第2页英文阅读稿原引导句过长，按原版权重计为137.3，超过135上限；改为“Split into hundreds, tens and ones; 0 means none in that place.”后既保留百、十、个位拆分和0的占位含义，又按同口径估算降至约125.2，源稿重建页也低于上限。同步把中文阅读稿中“0表示这一位没有相应的单位”这一有效讲解提炼进第2页源稿引导句，避免六版共用源稿时丢失该说明。第6页英文阅读稿引导句“Middle and final zeros hold different places. neither may be dropped.”存在句号后小写、句子破碎问题，改为完整自然的“Check where the 0 is, then write and read the number.”，与中文第6页“先看0在哪一位，再写数和读数”一致，且不改变任何公式、题目、数字或单位。
+- 演算　304=3×100+0×10+4=304，读作三百零四；580=5×100+8×10+0=580，读作五百八十；256=2×100+5×10+6=25×10+6=256；练习407=4×100+0×10+7，由4个百、0个十、7个一组成，读作四百零七，答案唯一，练习页未泄露答案。
+- 另一次模型复核　逐页核算：第1—2页，304=3×100+0×10+4=300+4，580=5×100+8×10+0=500+80，组成分别为3个百、0个十、4个一和5个百、8个十、0个一；读作“三百零四/three hundred and four”“五百八十/five hundred and eighty”，中英文一致，中间0与末尾0的位置判断正确。第3页，256=2×100+5×10+6=200+50+6，2个百、5个十、6个一和25个十、6个一均等于256，读法正确。第4页练习407未在前页原样解答，只给出组成与读法问题；第5页答案407=4×100+0×10+7=400+7，4个百、0个十、7个一，读作“四百零七/four hundred and seven”，正确且说明0占十位不能漏写。第6页小结与前述例子一致。三处MathML的数值、等号、乘号及加法结构均与文字推导一致；术语“hundreds/tens/ones、middle 0、final 0”使用正确。gallery_alt中的H、T、O分别表示百位、十位、个位，数学含义正确，但不据此确认图像像素或几何。阅读稿新增的“中间0和末尾0的读法不同”“写数要保留占位0”“先按百、十、一拆分”等均与卡片讲授一致，未发现关键条件或讲解遗失，也未发现需要换题、重画或修复的实质缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
