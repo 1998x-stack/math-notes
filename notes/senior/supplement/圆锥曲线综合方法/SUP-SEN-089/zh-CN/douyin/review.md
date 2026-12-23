@@ -58,3 +58,11 @@ Bilingual bundle hash: 7229a348c52d87105f6fe994cfd209b1fbd52fbd40886bd6459239ea6
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-SEN-089 · douyin-zh-cn
+
+- 改动　第3页“两根差”把水平差与 S²−4P 混写；英文 it 还可能指代 S²−4P，使竖直差倍率产生歧义。改为明确横坐标差平方为 S²−4P、纵坐标差绝对值为 |k| 倍横坐标差绝对值，中英文同步。
+- 演算　例题代入 y=x+1 得 5x²+8x=0，Δ=64&gt;0，x₁=0、x₂=−8/5，S=−8/5、P=0，|AB|=√2·√(64/25)=8√2/5。练习代入 y=x−1 得 x²−6x+1=0，Δ=32&gt;0，S=6、P=1，|AB|=√2·√32=8；答案 8 正确。竖直线需改用纵坐标差。
+- 另一次模型复核　逐页核算通过。方法页条件正确：将 y=kx+m 代入圆锥曲线得 ax²+bx+c=0（a≠0）；Δ&gt;0 时有两个不同实根，S=−b/a、P=c/a，故 |x₁−x₂|=√(S²−4P)，|AB|=√(1+k²)|x₁−x₂|。例题代入得 x²/4+(x+1)²=1，即 5x²+8x=0，Δ=64&gt;0，S=−8/5、P=0，弦长 √2·8/5=8√2/5；交点 (0,1)、(−8/5,−3/5) 复核距离一致。练习代入得 (x−1)²=4x，即 x²−6x+1=0，S=6、P=1、Δ=32&gt;0，弦长 √2·√(36−4)=8，答案正确且未在题前泄露。竖直线 x=c 时斜率不存在，不能写成 y=kx+b，改用纵坐标差或将 x=c 代入曲线求 y₁、y₂，边界情形处理正确。中英文表述、公式与 MathML 结构一致；无图形参数、单位或 gallery_alt/阅读稿额外数学条件可核对，未见关键条件、推理或原题条件遗失。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
