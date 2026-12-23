@@ -61,3 +61,11 @@ Bilingual bundle hash: 7027a880529e5f7fc80f5b63cb6aa011666ce7633e17d8c915d21588b
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · OLY-M08-03 · wechat-en
+
+- 改动　第1页英文 lead “Tell boundary from inside” 未准确表达“边界长度与内部面积”，eyebrow 漏译“奥数”，cue “Sort first” 与“先分清”不对应，已分别改为准确自然的英文。第6页英文 lead “Compound shapes: boundary or inside?” 是二选一疑问片段，偏离“复杂图形也先分边界和里面”，改为完整陈述。中文及其余页未发现数学或翻译缺陷，公式、数值、单位和图示数值均未改动。
+- 演算　例：6×4=24，剪去2×1=2，A=24−2=22 m²；缺口补回与原两边等长的2 m和1 m，故P=2(6+4)=20 m。练习：8×5−3×2=40−6=34 m²，P=2(8+5)=26 m，页5答案26 m与34 m²正确，条件3&lt;8、2&lt;5充分。无数学错误。
+- 另一次模型复核　已逐页核算：长方形P=2(a+b)、A=ab，条件a&gt;0、b&gt;0；例题外框6 m×4 m，P=2(6+4)=20 m，A=6×4−2×1=22 m²，剪去w×h矩形角后边界减少w+h又增加w+h，故周长不变；练习外框8 m×5 m剪去3 m×2 m，P仍为2(8+5)=26 m，A=8×5−3×2=34 m²，答案页与推导一致，且未在练习前原样给出该题答案。中英文条件、公式、结论和长度/面积单位一致；MathML两页相同且单位与上标正确。原题与生成稿一致，无偷换条件；例题保留“边界等长替换”和面积相减的关键推理，练习答案页可读到完整计算。reading独有内容为空，无遗失条件；gallery_alt为空，无说明数学可核，也未据此确认图形或像素。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
