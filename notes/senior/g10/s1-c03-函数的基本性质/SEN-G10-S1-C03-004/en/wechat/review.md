@@ -60,3 +60,11 @@ Bilingual bundle hash: 7c11d8960af1d9fbd8796e8c361a563424aa20a2ff6120c37a0127490
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SEN-G10-S1-C03-004 · wechat-en
+
+- 改动　第1页六版仅有 text_only_cover 警告，封面无图属版式提示，允许字段不能增图，封面文案无缺陷。第2页英文 lead 的 &#x27;if always f(x1)&lt;f(x2)&#x27; 语序生硬，改为 &#x27;if f(x1)&lt;f(x2) always holds&#x27;。第7页英文标题 &#x27;Take away a decision card&#x27; 不自然，且 7.1 的 &#x27;then endpoints and conclusion&#x27; 缺谓语；分别改为 &#x27;Summary: a decision card&#x27; 和 &#x27;then check endpoints and state the conclusion&#x27;。中文无需改动，未改公式、区块、题设或练习。
+- 演算　独立核验：对 f(x)=x² 在 [0,+∞) 上，任取 0≤x1&lt;x2，则 f(x2)−f(x1)=(x2−x1)(x2+x1)&gt;0，故严格递增。练习 f(x)=x²−4x+3 的 f′(x)=2x−4：x&lt;2 时为负，x&gt;2 时为正，且 f 在 x=2 连续，因此递减区间为 (-∞,2]，递增区间为 [2,+∞)。又 f(x)=x³ 的 f′(0)=0，说明 f′&gt;0 是充分而非必要条件。
+- 另一次模型复核　逐张复核：第2张卡片给出的严格递增定义、严格递减的反向不等式及“先指定区间I”均正确，中英文一致。第3张卡片区分导数符号仅为充分条件正确；f(x)=x³严格递增而f′(0)=0，反例成立，闭端点连续性作为由内部导数推出含端点结论的充分条件使用亦恰当。第4张卡片中，任取0≤x1&lt;x2时，x2−x1&gt;0、x2+x1&gt;0，故x2²−x1²=(x2−x1)(x2+x1)&gt;0；作差推理完整。第5、6张卡片练习为f(x)=x²−4x+3=(x−2)²−1，导数f′(x)=2x−4，x&lt;2时为负、x&gt;2时为正，且f在x=2连续，因此(-∞,2]严格递减、[2,+∞)严格递增，结论正确。练习未在前页原样解答，条件未被替换，关键步骤仍可从卡片读到。中英文数学条件、结论和MathML符号一致，公式标签配对；对照原稿仅英文总结措辞更完整，未见实质条件或讲解遗失。reading与gallery_alt为空，无额外条件或图注数学需核；本题不涉及单位。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
