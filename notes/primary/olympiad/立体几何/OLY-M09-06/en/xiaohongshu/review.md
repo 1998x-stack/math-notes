@@ -62,3 +62,11 @@ Bilingual bundle hash: 74b248593378d6691a932c2de643426d74742d423c5c783eb50b0034d
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · OLY-M09-06 · xhs-en
+
+- 改动　第1页英文封面在 douyin/wechat/xiaohongshu 的加权文本量107.6超过105，属于标题、导语与收束语偏长造成的版式溢出；中文第1页及数学内容无缺陷。仅压缩英文封面用词：eyebrow、lead、takeaway共减约11个字符，保留 n≥2、6面、0/1/2/3面与4类等全部数字、条件和运算符序列，原题、公式、图示数值及练习答案均未改动。text_only_cover 是纯文本封面提示，需新增插图或结构才能消除，不属于本次可编辑文本缺陷。
+- 演算　独立核算：设 m=n−2。3面为8，2面为12m，1面为6m²，0面为m³；总数 8+12m+6m²+m³=(m+2)³=n³，适用于 n≥2。例 n=3 时 m=1，得 8+12+6+1=27=3³；练习 n=4 时每面剩 (4−2)²=4，6×4=24，与答案一致。
+- 另一次模型复核　核查通过。四类计数为3面8、2面12(n−2)、1面6(n−2)^2、0面(n−2)^3，且和式展开为(n−2+2)^3=n^3；边界n=2得8+0+0+0=8，n=3得8+12+6+1=27，均正确。练习n=4仅在第7页设问，第8页解答，前页未原样给出答案；6×(4−2)^2=24，且“每面2×2、六面共24”核对正确，边框块易错说明准确。中英文的条件n为整数且n≥2、四类公式、例题与练习、易错提示均对应，无关键推理遗失；MathML结构与公式一致。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
