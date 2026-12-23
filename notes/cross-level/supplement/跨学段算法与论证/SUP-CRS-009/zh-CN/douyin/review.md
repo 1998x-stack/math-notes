@@ -60,3 +60,11 @@ Bilingual bundle hash: 4f9b573be1d05a38740c79fa8f9f36679dad3b4db2ab6407003b2a2b4
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-CRS-009 · douyin-zh-cn
+
+- 改动　第4页（练习卡，cards 索引 3）英文 lead 被控制器复测标为未翻译。原句以“Decide: for every...”开头，句法生硬，容易被理解成祈使句；现改为直接问句，并保留原题、量词、表达式 n²+n+41 及“写出反例并说明理由”的全部要求。其余各页的数学计算、条件、反馈和翻译经核对无实质缺陷；六版封面的 text_only_cover 属于缺少插图的版式警告，不能靠改写短文修复，也不影响卡片独立阅读。
+- 演算　独立核验：取 x=1/2，x²=1/4，而 x=1/2；因 1/4&lt;1/2，故 x²&lt;x，所以“对所有实数 x，x²≥x”为假。练习取 n=40（正整数），n²+n+41=1600+40+41=1681=41²；由于 41 是 1681 的非平凡因子，1681 不是质数，且 n=40 满足题设条件，因此它是有效反例。量词否定 ¬∀x P(x) ⇔ ∃x ¬P(x) 与这两例一致。
+- 另一次模型复核　逐页核算：概念页量词否定 ¬∀xP(x)⇔∃x¬P(x) 正确。例题取 x=1/2∈R，x²=1/4&lt;1/2=x，故“对所有实数 x，x²≥x”为假，反例满足实数条件。练习 q-counter-1 要求对所有正整数 n 判断 n²+n+41 是否为质数；反馈取 n=40（正整数），n²+n+41=1600+40+41=1681=41²，41² 为合数而非质数，因此确为反例，且一个反例足以否定全称命题。前页未原样解答该练习，原题“正整数”条件未被偷换；中英文结论、术语（prime/composite 与质数/合数）及 MathML 公式一致。reading/gallery_alt 无额外数学条件或讲解可遗失；未发现需换题、重画或补充关键推理的实质缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
