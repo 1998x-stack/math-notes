@@ -57,3 +57,11 @@ Bilingual bundle hash: 1c15935250bbe96ee7c53686a9def6b52d51e618fe7aeb444aaac74bd
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-SEN-097 · douyin-zh-cn
+
+- 改动　六版基线无硬错误，唯一警告是封面纯文字，属于版式问题，不能靠修改文案补图。第3页结论“候选值属于 D，才有资格比较”与第4页在开区间 0&lt;x&lt;12 上比较端点极限的做法不一致；改为先确认候选在 D 内、再与边界比较，保留必要条件与 D，中英文同义，未增删数字或公式。
+- 演算　例：A(x)=x(24−2x)，A′(x)=24−4x，驻点 x=6 在 (0,12) 内，A(6)=72 m²；x→0⁺与 x→12⁻时 A→0，故最大面积为 72 m²。练习：整数 x 满足 1≤x≤8；A′(x)=18−4x 在 x&lt;4.5 时为正、x&gt;4.5 时为负，比较 x=4,5，得 A(4)=A(5)=40 m²，大于端点整数值 A(1)=A(8)=16 m²，故最大面积为 40 m²。
+- 另一次模型复核　中英文内容及各页数学结论一致，未发现实质缺陷。例：A(x)=x(24−2x)=24x−2x²，0&lt;x&lt;12；A′(x)=24−4x，驻点 x=6 在定义域内，A(6)=6×12=72 m²；两端极限均为0，故最大面积为72 m²。练习：x为正整数且18−2x&gt;0，得x=1,…,8；A′(x)=18−4x，在x&lt;4.5时为正、x&gt;4.5时为负，故整数候选为4和5，A(4)=4×10=40 m²，A(5)=5×8=40 m²，最大面积为40 m²；答案页给出可行域、符号变化、候选比较和单位，关键推理完整。MathML表达与公式一致，原题条件未被偷换，练习未在前页原样解答，中英文对应内容无关键遗失。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
