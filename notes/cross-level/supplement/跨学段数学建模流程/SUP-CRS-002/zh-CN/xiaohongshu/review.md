@@ -60,3 +60,11 @@ Bilingual bundle hash: 7326435c1db90cec6a168996ae2b6f8e8c20aeae7c981bc32caae39e3
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-CRS-002 · xhs-zh-cn
+
+- 改动　第2页源稿两个语言块1都未写入阅读稿中已有举例；英文阅读稿该段过长，导致三种平台第2页段落溢出。将中英文同步为含 1 km、200 m、1.2 km 的简洁例子，英文压缩后保留同量纲相加及单位统一后求和的要点，并满足字数与页面余量。
+- 演算　72 km/h÷3.6=20 m/s；2 h=7200 s；20×7200=144000 m=144 km，与 72×2=144 km 一致。练习：20 min=20/60 h=1/3 h；54×1/3=18 km；换算成秒制为 15 m/s×1200 s=18000 m=18 km。1 km+200 m=1000 m+200 m=1200 m=1.2 km。
+- 另一次模型复核　逐张核对中英文第1—6张卡片：1 km 与 200 m 统一后为 1.2 km；1 m/s=3600 m/3600 s=3.6 km/h；例题 72 km/h×2 h=144 km，换算为 20 m/s×7200 s=144000 m=144 km；练习 54 km/h×20 min=54×20/60=18 km，答案位于下一张卡片，前页未原样给出。各例均为匀速情境，s=vt 适用，单位与结论一致。中英文术语、公式及 MathML 结构无实质差异；阅读稿中额外的 72 km/h=20 m/s、2 h=7200 s 及两种单位制均得 144 km 的演算正确且属重复说明，gallery_alt 仅作文本图注，关键换算与代入推理仍可从卡片直接读到，无实质缺陷或关键条件遗失。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
