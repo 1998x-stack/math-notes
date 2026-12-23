@@ -58,3 +58,11 @@ Bilingual bundle hash: ba67a903eeecc6cbdf760b549fd518c979f7a8bbe00c119210db647f4
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-SEN-071 · wechat-zh-cn
+
+- 改动　第3页英文两个 block 的段落文本偏长，触发 block child overflow: P；将 3.1.text 压缩为标签式表述，将 3.2.text 改为更短的展开说明，保留半和、半差及 2、+ 等原有数学信息，未改公式、题目、数值或其他语言。
+- 演算　sin75°+sin15°=2sin45°cos30°=2·(√2/2)·(√3/2)=√6/2；sin5x+sin x=2sin((5x+x)/2)cos((5x−x)/2)=2sin3xcos2x；当 p=(x+y)/2、q=(x−y)/2 时 p+q=x、p−q=y，故 2sinpcosq=sin(p+q)+sin(p−q)=sinx+siny，例题、练习与公式均正确。
+- 另一次模型复核　逐卡核算：第2卡由 sin(x+y)+sin(x−y)=2sinxcosy，故 S=2sinxcosy，对任意实数成立；第3卡令 p=(x+y)/2、q=(x−y)/2，则 2sinpcosq=sin(p+q)+sin(p−q)=sinx+siny，恒成立；第4卡 (75°+15°)/2=45°，(75°−15°)/2=30°，2sin45°cos30°=2·(√2/2)·(√3/2)=√6/2，且 sin75°+sin15°≈1.2247；第5—6卡半和为3x、半差为2x，2sin3xcos2x=sin5x+sinx，取 x=0、x=π/2 等均成立；第1、7卡结论与公式一致。中英文条件、公式、例题数值和练习答案一致，MathML 中根式、分式、上下标及度数表示与算式对应；阅读稿与 gallery_alt 为空，无额外条件或讲解可遗失。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
