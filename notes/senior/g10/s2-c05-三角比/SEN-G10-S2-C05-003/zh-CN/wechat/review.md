@@ -65,3 +65,11 @@ Bilingual bundle hash: 7887694cf1c89ca1d3ab8c6dcbb7fda4f6340ac3b2f0ae07855745928
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SEN-G10-S2-C05-003 · wechat-zh-cn
+
+- 改动　On page 3, the English lead said “take α acute,” which is ungrammatical and can suggest changing the domain of α rather than applying the sign mnemonic. Replaced it with “treat α as acute only to decide the sign.” The Chinese “先看作” already conveys the temporary mnemonic, so no Chinese change was needed.
+- 演算　Check: sin α=3/5 in QII gives cos α=-√(1-9/25)=-4/5, so tan α=(3/5)/(-4/5)=-3/4. sin(7π/6)=sin(π+π/6)=-sin(π/6)=-1/2. Practice: cos(5π/4)=cos(π+π/4)=-cos(π/4)=-√2/2. The listed reduction formulas and quadrant signs are consistent with these values.
+- 另一次模型复核　逐页复核中英文稿及原题：平方关系对任意实数 α 成立；商数关系在 cos α=0 时无定义，稿中已明确 cos α≠0。π±α、π/2±α 及负角各式的函数名、正负号均正确；π/2−α 的正弦式在 lead 中给出，其余在 blocks 中给出，未漏关键结论。例题 sin α=3/5、α 在第二象限：cos²α=1−9/25=16/25，取 cos α=−4/5，tan α=(3/5)/(−4/5)=−3/4，正确。7π/6=π+π/6，故 sin(7π/6)=−sin(π/6)=−1/2，正确。练习 5π/4=π+π/4 在第三象限，cos(5π/4)=−cos(π/4)=−√2/2，答案页推导与结论一致；边界值核算如 α=0、π/2 时商数关系和相应诱导式条件亦一致。全部 MathML 标签闭合、分式/根式/上下标及负号表达与文字结论相符；中英文条件、术语、公式和答案对应，原稿中“仅用于判定符号”的限定未遗失；无图形参数或单位换算问题，角度均为弧度制。reading 与 gallery_alt 为空，无额外独有条件需核对。未发现实质缺陷或无法确认项。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
