@@ -59,3 +59,11 @@ Bilingual bundle hash: 022f1c54dd7a4eb6365bbf4a154e69f2ffe8d624b48542136bfa6c64a
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · PRI-G04-S2-C04-006 · wechat-zh-cn
+
+- 改动　第1页封面：中文 takeaway“不能太短/太长”只有模糊描述，未给出可操作的严格边界，改为“大于两边之差、小于两边之和”；英文同页 takeaway 同样笼统，改为严格介于差与和之间；英文 lead“Test triangle formation with sum and difference”搭配生硬，改为“Given two sides, use sum and difference to test the third.”。其余页例题、最长边判定与练习3、4、8均核算无误，未改动。
+- 演算　设三边为3、5、c（c&gt;0）。三角不等式要求|5−3|&lt;c&lt;5+3，即2&lt;c&lt;8；取c=7时3+5=8&gt;7、3+7=10&gt;5、5+7=12&gt;3，成立。练习3、4、8中3+4=7&lt;8，故不能围成；若改成3、4、7则3+4=7，取等号仍退化，不能围成，说明边界必须严格。
+- 另一次模型复核　逐卡核算中英文内容一致，数学结论正确。第三边范围由三角不等式等价得到 |5−3|&lt;c&lt;5+3，即 2&lt;c&lt;8，且 c=7 时 3+5&gt;7、3+7&gt;5、5+7&gt;3，能构成非退化三角形。最长边判定 c&lt;a+b 在 c 为最长边时等价于三角不等式，因为只需检查最大边与另外两边之和，其余两边之和必然更大。练习三边 3、4、8 中 3+4=7&lt;8，因此 8&gt;3+4，不能构成三角形；练习卡只给出比较步骤，答案卡随后才给出计算与结论，未在前页原样解答。取等号如 3、4、7 时 3+4=7，不能构成非退化三角形，与“取等号时围不成”一致。中英文的公式 MathML、数值、术语和结论相符，无单位遗漏；对照原题未发现条件偷换或关键推理遗失。gallery_alt 与 reading 均为空，无额外数学说明需核对。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
