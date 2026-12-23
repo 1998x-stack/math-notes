@@ -56,3 +56,11 @@ Bilingual bundle hash: 4a07361e68e1093a3de0d5ef062b9544ca14fc4324b96445cdf337a78
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-SEN-011 · douyin-zh-cn
+
+- 改动　第1页各版本文案的 cue 与 takeaway 原样重复（“先定域”/“Domain first”），改为点明下一步操作，消除重复提示。第4页练习 takeaway 提前列出 a&lt;0、a=0、a&gt;0 三类，泄露了 a=0 这一关键临界情形，改为只提示求导并按参数符号写区间，保留 lead 中的分类要求。第5页中英文 lead 将裸露的 x^2 改为上标 x²，与公式一致，避免纯文本脚本记号。
+- 演算　独立计算：例中 f(x)=ln x−ax（x&gt;0），f′(x)=1/x−a=(1−ax)/x。a≤0 时 1−ax&gt;0，故 f′&gt;0，函数在定义域上递增；a&gt;0 时唯一驻点 x=1/a，0&lt;x&lt;1/a 时 f′&gt;0，x&gt;1/a 时 f′&lt;0，故最大值为 f(1/a)=ln(1/a)−1=−ln a−1。练习 f(x)=x³−3ax 的导数为 f′(x)=3x²−3a=3(x²−a)。a&lt;0 时 f′&gt;0，函数在 R 上递增；a=0 时 f′=3x²≥0，仅 x=0 处为零且不变号，函数仍在 R 上递增，x=0 不是极值点；a&gt;0 时驻点为 ±√a，f′在 (−∞,−√a) 和 (√a,∞) 为正、在 (−√a,√a) 为负，故增区间为 (−∞,−√a)、(√a,∞)，减区间为 (−√a,√a)。反馈结果正确；a=0 是临界参数值，因为两个驻点在此合并后消失。
+- 另一次模型复核　逐页复核：例 f(x)=ln x−a x，定义域 x&gt;0，f′(x)=1/x−a=(1−ax)/x。a≤0 时对 x&gt;0 有 f′(x)&gt;0，递增；a&gt;0 时 x&lt;1/a 有 f′&gt;0、x&gt;1/a 有 f′&lt;0，故 x=1/a 为最大值点，f(1/a)=ln(1/a)−1=−ln a−1，核算正确。练习 f(x)=x³−3ax，f′(x)=3x²−3a=3(x²−a)：a&lt;0 时 f′&gt;0，a=0 时 f′=3x²≥0 且仅 x=0 取零，二者均在 R 上递增且 a=0 时 x=0 不变号、无极值；a&gt;0 时驻点 ±√a，(−∞,−√a) 与 (√a,∞) 上递增，(−√a,√a) 上递减，反馈结论正确覆盖了边界参数 a=0。中英文公式、分类与结论一致；MathML 结构可解析为所述表达式；无图形与单位需核对；“原题”与现稿的差异仅为例题/练习提示语更概括，练习卡答案仍明确给出 a=0 的临界情形及符号判断，无关键推理遗失或条件偷换。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
