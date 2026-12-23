@@ -60,3 +60,11 @@ Bilingual bundle hash: 832eaaca26a53e15270350aed211bfd6e174a15b204a89c746ce7de84
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-PRI-075 · xhs-en
+
+- 改动　第4页英文要点把中文‘每天节约量不变，才能按比例推算’译成祈使句‘Keep the saving per day constant’，把必要条件说成了可人为保持的要求，改变了数学含义；改为‘only if the saving per day stays constant’，保留30天与150 L，条件表达与源稿一致。其余例题、练习和答案核算无误。
+- 演算　验算：20−15=5 L，5÷20=0.25=25%；15÷3×30=5×30=150 L；练习：30−24=6 L，6÷30=0.2=20%。各步数值与单位一致，前提为同一任务、同一条件、原用量大于0、新用量不大于原用量，短期推算还需每天节约量不变。
+- 另一次模型复核　逐页核算：例中20−15=5 L，5÷20=25%，单位与分母正确；一般式S=O−N、r=S/O，限定O&gt;0且N≤O，边界N=O时S=0、r=0，N=0时r=100%，均成立。推算15÷3×30=150 L，并明确以“每天节约量不变”为前提。练习为30 L与24 L，得30−24=6 L、6÷30=20%，与答案一致；前页例题为20 L与15 L，未见练习原样解答或条件偷换，练习页仍给出“先算差、再除以原用量”的关键思路。中英文条件、公式、数值和单位一致；阅读稿与gallery_alt为空，无额外独有条件或讲解遗失。未发现实质缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
