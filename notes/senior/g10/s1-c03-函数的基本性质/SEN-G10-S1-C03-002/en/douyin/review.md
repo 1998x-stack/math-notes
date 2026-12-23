@@ -63,3 +63,11 @@ Bilingual bundle hash: d49c05cabf3e9e4eb04df56ec3d8fb0124e242e46a079ef7cbb552f6c
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SEN-G10-S1-C03-002 · douyin-en
+
+- 改动　第5页“值域：换元与单调性”第1区块“换元法”英文仅写“State the new variable&#x27;s range.”，漏译“替换复杂部分”，使换元动作不完整；改为“Replace the complex part, then state the range of the new variable.”，与中文同义且保留原条件。其余例题与练习核对无误。
+- 演算　独立核算：第6页 f(x)=√(x−1)+1/(x−3) 需 x−1≥0 且 x−3≠0，得 D=[1,3)∪(3,+∞)；第7页 y=x²−4x+6=(x−2)²+2≥2，值域 [2,+∞)，x=2 取等；第8页练习 f(x)=√(x−1)+2 需 x≥1，D=[1,+∞)，且 √(x−1)≥0 得 f(x)≥2，值域 [2,+∞)，x=1 取等，与第9页答案一致。未发现反例或隐含条件遗漏。
+- 另一次模型复核　中文稿、英文稿与 original 的数学条件一致，reading、gallery_alt 为空，无独有讲解或条件遗漏。逐页核算：分母 g(x)≠0、偶次根 g(x)≥0、对数真数&gt;0且底数&gt;0且≠1、零次幂底数≠0，条件完整；配方 y=a(x−h)^2+k 中 a&gt;0 与 a&lt;0 的结论正确，区间 [p,q] 上仅在 h∈[p,q] 时计入顶点、否则比较端点的说明成立。例 f(x)=√(x−1)+1/(x−3)：x≥1 且 x≠3，得 [1,3)∪(3,+∞)，正确。例 y=x²−4x+6=(x−2)²+2：最小值 2 在 x=2 取得，值域 [2,+∞)，正确。练习 f(x)=√(x−1)+2：定义域 [1,+∞)，值域 [2,+∞)，x=1 取最小值，答案页与题干一致，且该练习未在前页原样解答。中英文术语（domain/range、completing the square、argument、base）及 MathML 结构、不等号、区间开闭均一致；无单位问题。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
