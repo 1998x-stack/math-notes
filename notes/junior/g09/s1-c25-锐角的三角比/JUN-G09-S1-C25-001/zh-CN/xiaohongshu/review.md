@@ -61,3 +61,11 @@ Bilingual bundle hash: 30446c93b92c61f496b0907f031cd188e499d6fa1bdb6580ae9fa9e3d
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · JUN-G09-S1-C25-001 · xhs-zh-cn
+
+- 改动　重试报告显示英文第3页三个 math 子块溢出（block child overflow: math）。该页英文 lead 与 takeaway 较长，且原 takeaway “tan: both legs” 未说明两条直角边谁作分子，中文“tan 用两边”也有同样的歧义。现缩短英文 lead 与 takeaway 以给公式块留出空间，并把中英文 takeaway 改为准确说明每个三角比都是两边之比；未改公式、题目、单位或数值。
+- 演算　取 A(0,0)、B(4,0)、C(4,3)，则 AB=4，BC=3，AC=√(4²+3²)=5，且∠B=90°。对∠A，对边 BC=3、邻边 AB=4、斜边 AC=5，所以 sin A=3/5、cos A=4/5、tan A=3/4，且 sin A/cos A=(3/5)/(4/5)=3/4=tan A。对∠C，对边 AB=4、邻边 BC=3、斜边 AC=5，所以 sin C=4/5、cos C=3/5、tan C=4/3。练习 q-angle-c 的答案与此一致，并满足 sin C=cos A、cos C=sin A、tan C=1/tan A；原题数值未被改动。
+- 另一次模型复核　已逐卡核对中英文正文、MathML、图形参数、练习与答案的衔接。由 AB=4、BC=3、∠B=90° 得 AC=√(4²+3²)=5，与题设一致；BC 是 ∠A 的对边，AB 是 ∠A 的邻边，AC 是斜边。因此 sin A=BC/AC=3/5，cos A=AB/AC=4/5，tan A=BC/AB=3/4。换成 ∠C 后，AB=4 为对边，BC=3 为邻边，AC=5 仍为斜边，所以 sin C=4/5，cos C=3/5，tan C=4/3；答案卡正确，且练习 ∠C 未在前页原样解答。定义卡、例题卡与答案卡中的 MathML 分子分母均与上述推导一致。总结所述“同一锐角下三角形放大不改变边比”可由相似三角形对应边成比例推出，适用条件为锐角及直角三角形，表述正确。中英文条件、结论和边长一致；阅读稿中的找边说明、参考角和边比不变性均已在相应卡片中保留或可由定义与图示说明直接读出，没有关键推理遗失或偷换条件。gallery_alt 的数学说明与 3-4-5 直角三角形参数一致，未据此推断像素或实际几何呈现。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
