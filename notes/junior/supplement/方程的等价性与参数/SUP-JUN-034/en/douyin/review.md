@@ -60,3 +60,11 @@ Bilingual bundle hash: 2a6c68a9baddd075f87f766ee36baf11238a4c2ce1b61da0e8cb1ad0c
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-JUN-034 · douyin-en
+
+- 改动　第5页练习页的 takeaway 在中英文里都直接写出 p−3，提前泄露了整理后的含参系数，违反练习不泄题。改为只提示先整理成 ax=b，再讨论 x 的系数是否为零，保留方法提示但不点明 p−3。
+- 演算　例题：mx−2=3x+1，移项得 (m−3)x=3；m≠3 时 x=3/(m−3)，m=3 时 0=3，无解。练习：p(x−2)=3x−6，整理得 (p−3)x=2(p−3)；p≠3 时 x=2，p=3 时 0=0，x 为任意实数。两题分类均正确。
+- 另一次模型复核　逐题核算：例题 mx−2=3x+1 等价于 (m−3)x=3；m=3 时为 0=3，无解；m≠3 时 x=3/(m−3)。边界 m=4 得 x=3，代回 10=10；m=0 得 x=−1，代回 −2=−2。练习 p(x−2)=3x−6 等价于 (p−3)x=2(p−3)；p=3 时为恒等式 0=0，所有实数均为解；p≠3 时 x=2。边界 p=4、p=0 均得 x=2，代回均成立。练习未在前页原样解答，前页只讨论参数 m，练习卡也未泄露 p−3 的具体值。中英文结论、公式与条件一致；MathML 标签闭合及运算符号正确；原题条件未被替换。阅读稿补充的实例、实数范围及“无额外限制”条件与卡片一致，卡片仍保留关键分类依据：a≠0 时唯一解，a=0 时按 b 是否为零区分。gallery_alt 的数学说明“m=3 得 0=3；m≠3 有唯一解”正确；仅核对说明中的数学，不据此确认图形像素或几何。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
