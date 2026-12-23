@@ -65,3 +65,11 @@ Bilingual bundle hash: b849f797bddf966031c4d05f9edb833c0033a138e03dcbf1fa1270daf
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · JUN-G07-S2-C12-005 · xhs-zh-cn
+
+- 改动　第4页英文例题“Multiplying Radicals”的步骤1段落过长，导致英文三平台该页出现 block child overflow: P。将步骤1压缩为条件句并保留 a≥0、b≥0、√a×√b=√(ab) 与 √2×√3=√6 的完整条件、数值和运算符序列，未改动公式或题设。
+- 演算　√2×√3=√(2×3)=√6，且 |−√2|=√2。练习：√12×√3=√36=6；也可先化简 √12=2√3，再算 2√3×√3=2×3=6。
+- 另一次模型复核　逐页复核：√8=√(4×2)=√4×√2=2√2；在 a≥0、b≥0 下，√2×√3=√6；−√2&lt;0，所以 |−√2|=√2。练习 q1 为 √12×√3，反馈中 √12=√(4×3)=2√3，继而 2√3×√3=2×3=6，或直接 √12×√3=√36=6，结果及理由均正确。前页仅演算 √8、√2×√3 和 |−√2|，未原样解答 q1；练习反馈与原题一致，没有偷换条件。中英文术语、MathML 中的根号、乘号、绝对值符号和等式均一致。阅读稿独有的“分母不得为0”及“面积8的正方形分成4个面积2的小正方形，边长√8=2√2”数学上成立；后者仅在图集说明中，卡片已保留平方因数化简这一关键推理，未造成实质遗失。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
