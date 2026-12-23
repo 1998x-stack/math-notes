@@ -59,3 +59,11 @@ Bilingual bundle hash: fc074ebb892e98c9c4387d84b155f4b75e064cbcd6bc50786bc3df534
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-JUN-026 · xhs-en
+
+- 改动　第2页英文页脚提示块在重测中仍越出编辑框（DIV ReadA tangent-chord angle equals...）。原提示语偏长且采用省略主语的表达，故仅将 en.2.takeaway 改为更短且数学上明确的“Only same-arc inscribed angles match.”，保留同弧对应条件，不增加数字或改动公式，以缓解该页溢出。
+- 演算　取半径3，T=(3,0)，A=(-1.5,2.598)，B=(-1.5,-2.598)，P=(3,4)。TP=(0,4)，TA=(-4.5,2.598)，点积10.392，|TP||TA|=4·5.196=20.784，cos∠PTA=0.5，所以∠PTA=60°；BT=(4.5,2.598)，BA=(0,5.196)，点积13.5，|BT||BA|=5.196²=27，cos∠TBA=0.5，所以∠TBA=60°，与所截小弧TA=120°的一半一致。反向切线射线与TA夹角为120°，锐角仍为60°。练习∠TBA=35°时，小弧TA=70°，弦切角锐角=35°，反向切线补角=180°−35°=145°，核验无误。
+- 另一次模型复核　按给定坐标核算：O(0,0)、T(3,0)、P(3,4)，故 OT⊥TP；A 对应圆心角 120°，B 对应 240°。∠TBA 截取不含 B 的小弧 TA（120°），所以 ∠TBA=120°/2=60°；向量 TP 方向为 90°、TA 方向为 150°，故 ∠PTA=60°。也可由 ∠TOA=120°、∠OTA=30° 得 ∠PTA=90°−30°=60°，例题结论成立。练习中 ∠TBA=35°，B 在另一段弧时小弧 TA=70°，切线弦角及所问锐角均为 35°；取反向切线射线所得补角为 145°，与答案卡一致。边界反例：若 B 改到小弧 TA 上，则 ∠TBA 截取大弧 240°，其值为 120°，不再等于 60° 的锐弦切角，说明“B 在另一段弧上”是必要且已明示的条件。中英文的题设、公式、MathML、角度单位及答案相互一致；阅读稿中的补充讲解是前文条件与结论的复述，未引入缺失条件或改变题意。练习仅把 60° 换为 35°，前页没有直接给出 35° 答案，且答案卡保留了“同弧两角相等”的关键依据。gallery_alt 的说明只陈述两角截取同一小弧 TA，数学上正确。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
