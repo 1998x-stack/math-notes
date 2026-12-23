@@ -60,3 +60,11 @@ Bilingual bundle hash: 5703f974885835177e0b5aa8f7e76962d0c125ee1d6c99ee2edd519d7
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · OLY-M08-09 · xhs-en
+
+- 改动　第5页练习题只说“求面积比”，未规定两个三角形的先后次序，6:1 与 1:6 都成立，答案不唯一；中英文均已补明 ABC 与 ADE 的对应顺序，答案 6:1 得以唯一。其余例题、反馈、公式与图形数值核验一致。封面的 text_only_cover 属版式提示，未见可仅靠文本字段修复的缺陷，故未改封面。
+- 演算　夹角为 A 时，S_ABC/S_ADE=[(1/2)AB·AC·sin A]/[(1/2)AD·AE·sin A]=AB·AC/(AD·AE)；非退化保证 sin A&gt;0，可约去。图中 AB=6、AC=4、AD=3、AE=2，故面积为 24:6=4:1；练习为 9×4:3×2=36:6=6:1。两组均满足 D、E 在线段 AB、AC 上且非退化：3&lt;6、2&lt;4 和 3&lt;9、2&lt;4。
+- 另一次模型复核　按共角三角形面积公式核算：S_ABC/S_ADE=[(1/2)·AB·AC·sin A]/[(1/2)·AD·AE·sin A]=(AB·AC)/(AD·AE)，前提是两三角形在 A 点夹角相等且均非退化，卡片条件与公式一致。图示参数核算：A(0,0)、B(6,0)、C(2,2√3)、D(3,0)、E(1,√3)，故 AB=6、AC=4、AD=3、AE=2，且 A、D、B 共线，A、E、C 共线，∠BAC=60°；与图注及中英文题干一致。例题：6×4=24，3×2=6，24:6=4:1，正确。练习：AB=9、AC=4、AD=3、AE=2，则 9×4=36，3×2=6，36:6=6:1，与答案卡一致；该题未在前页原样解答，且中英文均明确所求为 ABC 与 ADE 的面积比，未偷换条件。MathML 分式、下标、乘号与冒号结构对应“S_ABC/S_ADE=(AB×AC)/(AD×AE)”及“36:6=6:1”，无数学错误。小结的适用条件与公式一致；中英文版本及相对原题稿仅补全了练习所求对象，没有丢失关键条件或推理信息。未发现需要换题、重画或补充关键解释的实质问题。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
