@@ -61,3 +61,11 @@ Bilingual bundle hash: 53e5405d609eaa82409057df1a5c3af15d9289f557871a63d253d42fd
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-JUN-005 · wechat-en
+
+- 改动　第1页中文要点只写“同一点”，英文导语和要点只写“one point”，均未说明该点必须在圆外，与中文导语及第2页条件不一致；现仅补回“圆外/ external”这一必要条件。第2–6页的条件、HL证明、例题与练习计算及单位均核验无误。
+- 演算　设圆心为O、P为圆外一点，PA、PB分别切圆于A、B。因OA=OB（半径相等），且OA⊥PA、OB⊥PB，故△OAP与△OBP均为直角三角形；又共用斜边OP，由HL得Rt△OAP≌Rt△OBP，所以PA=PB。例题：3x+2=5x−6，解得x=4，PA=3×4+2=14 cm，PB=5×4−6=14 cm，长度为正，解唯一。练习：4x−3=2x+5，解得x=4，PA=4×4−3=13 cm，PB=2×4+5=13 cm，长度为正，答案页的方程与长度均正确。关键是P必须在圆外才能引出两条切线；缺少这一条件时，定理表述不完整。
+- 另一次模型复核　例题：3x+2=5x−6，解得x=4，PA=PB=14 cm；练习：4x−3=2x+5，解得x=4，PA=PB=13 cm，代回均成立且长度为单位cm的正值。证明中OA=OB为同圆半径、OP为公共斜边，且OA⊥PA、OB⊥PB，HL全等条件充分；前提是同圆外一点P引两条切线，中英文均明确。公式、结论、单位及MathML在中英文卡片间一致，原题条件未被偷换。练习未在前页原样解答，答案页随后给出方程与求长过程，关键推理仍可由定理页和证明页读到。阅读稿中“PA=14 cm则PB=14 cm”、封面垂直提示及末页依据说明属于示例或重复讲解，卡片保留核心条件与推理，不构成实质遗失。gallery_alt仅核对数学说明：其切点及垂直关系正确，未据此确认图形本身。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
