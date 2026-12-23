@@ -62,3 +62,11 @@ Bilingual bundle hash: 22fad25de2ad07b647aacb2dde4cb68bf6d0b98c7521606c3159274aa
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SEN-G11-S1-C10-003 · xhs-en
+
+- 改动　第2页第1块只说明 IF 中的 = 表示判等，但第3页还使用 WHILE 条件；该说法范围过窄，可能使学生误以为 WHILE 条件中的 = 仍是赋值。本次将该句改为“IF 或 WHILE 的条件中，= 表示判断相等”，英文同步修改；未改公式、数值、单位或例题练习。
+- 演算　独立核算：第4页循环 i=1 到 5，条件 i MOD 2=0 仅对 i=2、4 成立，S 依次为 0→2→6，故输出 6，跟踪正确。第5页改为 i=1 到 6，累加 2、4、6，S 依次为 0→2→6→12，故第6页答案 12 正确；i=1、3、5 被跳过。全部公式、数值和练习答案无需改动。
+- 另一次模型复核　逐卡核算：例题 i=1 到 5，仅 i MOD 2=0 时累加，i=2 时 S=2、i=4 时 S=6，输出 6；练习 i=1 到 6，仅累加 2、4、6，S=12，被累加的 i 值及答案均正确。中英文对赋值、INPUT/PRINT、IF/ELSE、FOR/NEXT、WHILE/WEND 的表述一致；中文稿将“IF 中的 =”完善为“IF 或 WHILE 的条件中，=”，英文同步为“IF or WHILE conditions”，属于正确补全而非条件偷换，原稿信息未遗失。练习未在前页原样解答，答案页给出计算、判断理由和输出检查，学生可读到关键推理。材料无图形参数、MathML 或单位需另核，未发现实质缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
