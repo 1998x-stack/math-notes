@@ -60,3 +60,11 @@ Bilingual bundle hash: 9bae4688010c5fd468f72d8bbc8b399a8e5ea66fd13def597f801c19a
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-JUN-022 · douyin-en
+
+- 改动　第2页源稿的中英文 lead 与 takeaway 把带符号的坐标差直接称为直角边，未取绝对值；当横差或纵差为负时，边长不能为负，属于必要的数学条件缺失。六版阅读稿的 lead 已出现“绝对值/absolute differences”，但源稿和 takeaway 仍未补上。本次只修订第2页中英文 lead 和 takeaway，明确用坐标差的绝对值作为两条直角边，保留 A(1,1)、C(5,1)、B(5,4) 及 4、3 等图示数值，不改公式、MathML、例题与练习。
+- 演算　AB=√[(5−1)²+(4−1)²]=√(16+9)=5；练习 PQ=√[(3−(−2))²+(4−1)²]=√(25+9)=√34，取非负平方根；两点重合时平方和为0，距离为0。
+- 另一次模型复核　核算：例题 A(1,1)、B(5,4)，横差 5−1=4、纵差 4−1=3，故 AB=√(4²+3²)=√25=5；C(5,1) 时 AC=4、CB=3，直角在 C，AB 为斜边，参数自洽。练习 P(−2,1)、Q(3,4)，横差 3−(−2)=5、纵差 4−1=3，PQ=√(5²+3²)=√34，答案页数值、平方和及“3−(−2)=5”提示均正确，且练习页未提前给出答案。边界情形取 P=Q，则 Δx=Δy=0，公式给出距离 0；同横坐标或同纵坐标时分别退化为纵差或横差的绝对值，均符合非负平方根。中英文卡片的条件、公式、答案和 question_id/answer_to 对应一致；MathML 中例题、练习及方法卡公式结构完整且数值正确。原题条件未被偷换；阅读稿额外提到的“重合点距离为零”由卡片“任意两点”和平方和公式直接涵盖，斜边关系也在方法卡提示中保留，未见需要补回的关键条件或推理。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
