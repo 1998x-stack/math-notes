@@ -59,3 +59,11 @@ Bilingual bundle hash: 8d847fa3e818c55750c2fbb448d35628c82b753b24f728e2f9bd231e3
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SEN-G11-S1-C07-005 · xhs-zh-cn
+
+- 改动　第1页（六版共用文案）封面要点“归纳法是无限命题的证明/Induction proves an infinite claim”概念不准确：归纳法并非证明一个“无限命题”，而是用起点和递推证明无穷多个命题（或证明对所有整数 n≥n₀ 成立的命题）；中英文同步改为“无穷多个命题/indeed infinitely many claims”。其余页经独立核验，奇数求和与 1 到 n 求和的起点、递推及结论均正确，练习未泄题。text_only_cover 属版式提示，封面文字已可独立阅读，无需改文或加图。
+- 演算　奇数求和：n=1 时 1=1²；设前 k 个奇数之和为 k²（k≥1），第 k+1 个奇数为 2(k+1)−1=2k+1，故前 k+1 项之和为 k²+(2k+1)=k²+2k+1=(k+1)²。另验 n=2：1+3=4=2²。练习：n=1 时 1=1·2/2；设前 k 个正整数之和为 k(k+1)/2，加 k+1 得 k(k+1)/2+(k+1)=(k+1)(k+2)/2，正是 n=k+1 时的公式。另验 n=2：1+2=3=2·3/2。起点与递推两步均成立。
+- 另一次模型复核　逐页核算：第2页归纳模式条件正确，n₀∈Z，先验证P(n₀)，再对任意整数k≥n₀由P(k)推出P(k+1)，结论范围仅为n≥n₀，包含k=n₀的边界。第3页例题：n=1时1=1²；设前k个正奇数之和为k²，则增加下一项2(k+1)−1=2k+1后，k²+(2k+1)=(k+1)²，成立；公式末项2n−1与MathML标签、分式结构均正确。第4页练习是1到n求和，前页例题为奇数求和，未在前页原样解答；第5页答案：n=1时1=1·2/2，设前k个正整数和为k(k+1)/2，则加k+1得k(k+1)/2+(k+1)=(k+1)(k+2)/2，起点与归纳步均覆盖k≥1，结论为所有正整数n，未偷换条件。中英文的起点、归纳步骤、适用范围和术语一致，公式与结论无单位或图形参数需另核。reading与gallery_alt无额外条件；仅核对说明文字及MathML，不据此确认像素或几何。未发现缺失关键推理或实质数学缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
