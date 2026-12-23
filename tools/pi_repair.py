@@ -668,11 +668,20 @@ def journal_entries(journal):
 def resolve_entries(journal, head):
     """Bind journal entries to their exact commits before anything is pushed again."""
     entries = journal_entries(journal)
-    commits = git("rev-list", "--reverse", f"{journal['base']}..{head}").split()
-    if len(entries) == len(commits) + 1 and not entries[-1].get("commit"):
+    if entries and not entries[-1].get("commit"):
         entries = entries[:-1]
-    if len(commits) != len(entries) or not entries:
-        raise RuntimeError("pending commits differ from journal")
+    if not entries:
+        raise RuntimeError("pending journal has no committed topic")
+    base = journal["base"]
+    reachable = git("rev-list", f"{base}..{head}").split()
+    if all(entry.get("commit") for entry in entries):
+        commits = [entry["commit"] for entry in entries]
+        if any(commit not in reachable for commit in commits):
+            raise RuntimeError("pending commit differs from journal")
+    else:
+        commits = git("rev-list", "--reverse", f"{base}..{head}").split()
+        if len(commits) != len(entries):
+            raise RuntimeError("pending commits differ from journal")
     for entry, commit in zip(entries, commits):
         if entry.get("commit") and entry["commit"] != commit:
             raise RuntimeError("pending commits differ from journal")
@@ -684,6 +693,10 @@ def resolve_entries(journal, head):
         if not paths or any(not p.startswith(rel + "/") for p in paths):
             raise RuntimeError("pending commit contains unrelated files")
         entry["commit"] = commit
+    for commit in reachable:
+        if (commit not in commits
+                and git("log", "-1", "--format=%s", commit).startswith("notes(")):
+            raise RuntimeError("pending commit differs from journal")
     return entries
 
 
