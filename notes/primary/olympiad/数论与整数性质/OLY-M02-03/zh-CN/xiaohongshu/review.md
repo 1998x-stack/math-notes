@@ -57,3 +57,11 @@ Bilingual bundle hash: 9499401ead6cf3a876bf361c08da463455573350b7e824bc5f572cdf2
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · OLY-M02-03 · xhs-zh-cn
+
+- 改动　第 1 页封面的判断标准在中文里省略了“个数”，英文“Exactly two, or more than two?”既缺少被比较的对象，也未限定为正因数，读者无法确定在数什么；现将两版都改为明确比较正因数的个数，并保留原有数值关系。其余页面未发现条件错误、反例或答案泄漏。
+- 演算　2 的正因数是 1、2，恰有两个，所以是质数；4 的正因数是 1、2、4，超过两个，所以是合数；1 只有正因数 1，既非质数也非合数。例题核验：11 的正因数为 1、11，是质数；15 的正因数为 1、3、5、15，是合数。练习核验：9 的正因数为 1、3、9，是合数；13 的正因数为 1、13，是质数；答案页与练习一致，且练习页未提前给出答案。
+- 另一次模型复核　逐页核算：正因数定义无误。11 的正因数为 1、11，共 2 个，是质数；15 的正因数为 1、3、5、15，共 4 个，是合数；9 的正因数为 1、3、9，共 3 个，是合数；13 的正因数为 1、13，共 2 个，是质数。1 的正因数只有 1 个，因此既不是质数也不是合数；定义中“大于 1 的整数”这一适用前提已明确。练习页未在前页原样解答，答案紧随其后且理由完整。中英文例题、结论一致；英文封面省略“positive divisors”的限定，但后续卡片明确为 positive divisors，不影响理解。reading 和 gallery_alt 均为空，无独有条件遗失。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
