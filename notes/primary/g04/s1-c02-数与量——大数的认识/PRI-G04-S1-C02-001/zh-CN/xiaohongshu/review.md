@@ -63,3 +63,11 @@ Bilingual bundle hash: 0675c82087e3b1c5d20b2bbf3ab3039cb21d31b2288514c46df537fab
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · PRI-G04-S1-C02-001 · xhs-zh-cn
+
+- 改动　第1页六版均为纯文本封面，原 lead 只陈述学习目标，缺少封面应有的引入。将中英文 lead 改为问题式引入，保留原有三个数级和“每 4 位”规则，未新增数字、公式或练习。其余各页经独立核算无数学错误，故不修改。
+- 演算　123456789 从右每 4 位分为 6789（个级）、2345（万级）、1（亿级），最高位是亿位；50607300 分为 7300（个级）、5060（万级），最高级是万级，最高位是千万位，且 5060万+7300=50607300，答案正确。
+- 另一次模型复核　核算无误：123456789 从右每四位分级为 1|2345|6789，最高位的 1 在亿位；50607300 分级为 5060|7300，万级为 5060、个级为 7300，最高级是万级，最高位 5 在千万位。相邻计数单位进率为 10，示例与结论一致。中英文数位、计数单位对应一致：万=ten-thousand、十万=hundred-thousand、百万=million、千万=ten-million；亿=hundred-million、十亿=billion、百亿=ten-billion、千亿=hundred-billion。中英文卡片与原题条件一致，阅读稿及 gallery_alt 无额外数学条件或说明可遗失。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
