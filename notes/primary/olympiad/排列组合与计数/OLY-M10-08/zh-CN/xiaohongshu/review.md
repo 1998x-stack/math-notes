@@ -61,3 +61,11 @@ Bilingual bundle hash: e58c56bf2dddc8c863d58e2df63931c838de9d2e8bc369f31bbb4a155
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · OLY-M10-08 · xhs-zh-cn
+
+- 改动　第7页口诀/Rule把有余数时的结论写成‘至少一盒多1个’/‘some box gets 1 more’，当余数大于1时易被理解为恰好多1个；例如10张放4盒的合法分布4,2,2,2中没有盒子恰好3张。改为‘至少有一盒超过商，且至少多1个’及‘at least one box exceeds the quotient by at least 1’，与第5页‘不少于3张’和第6页ceil公式一致。其余例题、练习和答案经计算无误，未改原题、公式、数值或结构。
+- 演算　设N=kq+r，0≤r&lt;k。r=0时⌈N/k⌉=q；若每盒≤q−1，总数≤k(q−1)&lt;N，矛盾。r&gt;0时⌈N/k⌉=q+1；若每盒≤q，总数≤kq&lt;N，矛盾。所以至少一盒≥⌈N/k⌉。核验：5=4×1+1得至少2；7=3×2+1得至少3；练习10=4×2+2得至少3，第5页答案3正确。余数2时分布4,2,2,2没有盒子恰为3，故第7页需写‘至少多1个’。
+- 另一次模型复核　逐页核算：5个苹果放入4个盒子，若每盒最多1个，则只能放4个，所以必有一盒至少放2个，成立。例题7=3×2+1；若每盒最多2支，则最多放6支，故至少一盒不少于3支，且(3,2,2)能达到3支，界是紧的。练习10=4×2+2；若每盒最多2张，则总容量为8张&lt;10张，所以必有一盒至少3张；按(3,3,2,2)分配可达到该上界，答案是3张，与前页提示、后页答案和“不是2”的说明一致，练习未在前页原样解答。一般式M≥⌈N/k⌉在N为非负整数、k为正整数时成立；有余数时⌈N/k⌉=商+1，k&gt;N&gt;0时⌈N/k⌉=1，N=0时为0，边界无矛盾。中英文内容对应，单位“个、支、张”一致；MathML中×、÷、≥、⌈⌉及分式均表达正确。阅读稿相较原稿仅将末页口诀明确为“超过商且至少多1个/ exceeds the quotient by at least 1”，数学上正确，保留了“有余数”条件，未遗失原有条件或关键推理。gallery_alt为空，无图形说明中的额外数学条件可核。未发现需修复的实质缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
