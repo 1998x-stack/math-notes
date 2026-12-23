@@ -61,3 +61,11 @@ Bilingual bundle hash: 187d7b95cc828de307762e241923adcdd12d6ea2a825f65eace414fb4
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SEN-G10-S1-C01-005 · xhs-zh-cn
+
+- 改动　第1页六版均被警示：原 lead 用“有它够不够、没它行不行”和 what is enough and what is required，未点明是判断 p 相对 q 的关系，也未给出充要及都不是的情形，容易把充分与必要的方向对调。改为明确按充分、必要、充要、都不是四类判断 p 对 q 的条件关系，与第6页练习的问法一致；未改公式、例题、练习或答案。
+- 演算　独立核验：由 x&gt;1 可直接推出 x&gt;0，故第5页例题中 p 是 q 的充分条件；取 x=0.5，满足 x&gt;0 但不满足 x&gt;1，故 q⇒p 不成立，p 不是必要条件，结论正确。练习 p:x&gt;3，q:x&gt;1：由 x&gt;3 得 x&gt;1；取 x=2，满足 q 而不满足 p，故 q⇒p 不成立，p 是 q 的充分不必要条件，第7页反馈正确。第4页用 x=0 说明 x≥0 不能推出 x&gt;0，故 x&gt;0 与 x≥0 不等价，正确。集合判断 A⊆B 等价于 p⇒q，B⊆A 等价于 q⇒p，第3页方向无误；第2、4页对充分、必要及充要的表述一致。
+- 另一次模型复核　逐张复核：定义与逆否表述一致，p⇒q 表示 p 是 q 的充分条件、q 是 p 的必要条件。集合判断中 A 为满足 p 的集合、B 为满足 q 的集合，则 A⊆B⇔p⇒q，B⊆A⇔q⇒p，因此 p 是 q 的必要条件；A=B⇔p⇔q，正确。必要/充要反例核验：x&gt;0 与 x≥0 在边界 x=0 处不同，确不等价。例题 p:x&gt;1、q:x&gt;0：由 x&gt;1 必得 x&gt;0；反向取 x=0.5 满足 x&gt;0 而不满足 x&gt;1，故 p 是 q 的充分不必要条件，结论正确。练习 p:x&gt;3、q:x&gt;1：由 x&gt;3 必得 x&gt;1；反向取 x=2 满足 x&gt;1 而不满足 x&gt;3，故仍为充分不必要条件；后页反馈的推理与结论一致，且该练习未在前页原样解答。中英文结论、反例和术语一致，MathML 结构、关系符及转义正确；未发现原题条件被偷换，阅读稿与 gallery_alt 无额外数学条件或讲解遗漏。无实质缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
