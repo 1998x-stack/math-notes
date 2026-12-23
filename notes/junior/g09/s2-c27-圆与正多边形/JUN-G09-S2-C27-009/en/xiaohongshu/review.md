@@ -61,3 +61,11 @@ Bilingual bundle hash: 9001271b3712ea4cbd3eb1c2799d5d2d4fb4db3b68ffd6dad9cb62f5b
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · JUN-G09-S2-C27-009 · xhs-en
+
+- 改动　第1页 takeaway“先比较 d 与临界值”与 cue 重复且空泛，未说明比较对象和 d=0 的重合检查；第8页总结 takeaway“先算临界值，再比较 d”遗漏单独检查 d=0，阅读稿已有更完整表述。仅将中英文这两处 takeaway 改为具体、完整且与原文数学条件一致的表述。
+- 演算　独立核验：R=5、r=3、d=4 时，R+r=8，R−r=2，且 2&lt;4&lt;8，所以两圆相交。练习 R=6、r=2、d=1 时，R+r=8，R−r=4，且 0≤1&lt;4，所以两圆内含而非内切；内切需 d=R−r=4&gt;0。d=0 时还须比较 R 与 r：R=r 为重合且有无数公共点，R&gt;r 为同心内含。
+- 另一次模型复核　例题复核：R+r=5+3=8，R−r=5−3=2，d=4，满足2&lt;4&lt;8，结论相交正确。练习复核：R+r=6+2=8，R−r=6−2=4，d=1，满足0≤1&lt;4，结论内含正确；d=1≠0，不是同心内含，且不等于半径差4，故不是内切。边界反例核查：R=r时，d=0为重合，0&lt;d&lt;2R为相交，d=2R为外切，d&gt;2R为外离，与“单独检查d=0”一致；R&gt;r时，d=R−r&gt;0为内切，0≤d&lt;R−r为内含（含d=0的同心内含）；外切条件d=R+r与相交区间端点均正确。中英文参数、不等号方向、结论及MathML表达式一致，未发现原题条件被偷换、练习在题页泄露答案或关键推理缺失的问题。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
