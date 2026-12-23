@@ -60,3 +60,11 @@ Bilingual bundle hash: 9691b040c11698978fac18e6b5feda2a2695bf032505fb4a22ff3f4ab
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · ALE-S2-C02-02 · xhs-en
+
+- 改动　第6页（答案与纠错）没有 lead，而 takeaway『差的方差仍相加，系数要平方』和『易错』块直接陈述规则却省略了独立前提；若 X、Y 不独立（如 Y=X），Var(X−Y)=0 而 Var(X)+Var(Y)=2Var(X)，规则不成立。本次仅在两处补上『X、Y 独立时』，保留原公式、例题、练习和数值，未改动 MathML。
+- 演算　复核：E(2X−Y)=2×5−3=7，Var(2X−Y)=2²×4+1=17；E(3X+Y)=3×4+1=13，Var(3X−Y)=3²×9+4=85（81+4，不是81−4）。封面图注的 Var(2X)=4×4=16、Var(−Y)=9、合计25 也正确。一般地 Var(X−Y)=Var(X)+Var(Y)−2Cov(X,Y)，仅当独立或协方差为0时等于 Var(X)+Var(Y)；取 Y=X 则 Var(X−X)=0≠2Var(X)，故第6页规则必须保留独立条件。
+- 另一次模型复核　已逐页复核：期望线性关系 E(aX+bY)=aE(X)+bE(Y) 在相应期望存在时无需独立；独立时 Var(X−Y)=Var(X)+Var(Y)。例题代入 E(2X−Y)=2×5−3=7，Var(2X−Y)=2²×4+1=17，均正确。练习未在前页原样解答，条件仍为 X、Y 独立，答案为 E(3X+Y)=3×4+1=13，Var(3X−Y)=3²×9+4=85，与前页公式一致。阅读稿新增算例 Var(2X−Y)=16+9=25、E(X−Y)=5−2=3（无需独立）均正确；末页补充“方差直接相加须独立或零协方差”也准确。修订后的中英文末页及结论已补回“X、Y 独立”条件，未遗失原稿关键条件或推理；MathML 标签与公式表达完整，中英文数学内容一致，无单位问题。图集说明中的数学数值亦已核对，未据此推断图像。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
