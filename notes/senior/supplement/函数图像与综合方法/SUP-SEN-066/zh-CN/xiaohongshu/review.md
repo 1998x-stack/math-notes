@@ -58,3 +58,11 @@ Bilingual bundle hash: 4cdffc3d98470cf69b772609c46b84c9a1ccd827646dd26d26ddf16ef
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-SEN-066 · xhs-zh-cn
+
+- 改动　English page 2 block 2.1.text caused paragraph overflow in the Douyin, WeChat, and Xiaohongshu layouts while the Chinese page and all mathematics were correct. The English explanation was shortened without changing the paired-value condition or the role of the mirrored domain.
+- 演算　Example: f(1+t)=t^3+2 and f(1−t)=−t^3+2, so the paired sum is 4=2·2; the domain is all real numbers, which mirrors about 1. Practice: g(x)=x^2−4x+5=(x−2)^2+1, so g(2+t)=t^2+1=g(2−t); the domain is all real numbers, which mirrors about 2, hence the axis is x=2.
+- 另一次模型复核　逐页核算：轴对称式 f(h+t)=f(h−t) 在定义域关于 h 反射封闭时保证成对点同高，条件完整；中心对称式 f(h+t)+f(h−t)=2k 的中点为 (h,k)，定义域条件同样齐备。例题 f(x)=(x−1)^3+2 中，f(1+t)=t^3+2，f(1−t)=−t^3+2，和为 4=2·2，定义域 R 关于 1 反射封闭，故中心 (1,2) 正确。练习 g(x)=x^2−4x+5 配成 (x−2)^2+1；答案页 g(2+t)=t^2+1=g(2−t)，定义域 R 关于 2 反射封闭，故对称轴 x=2 正确。练习未在前页原样解答，原题条件未被偷换，关键验证步骤均保留。中英文含义一致，MathML 的幂、括号、减号及公式结构正确，无图形或单位参数需核对，也未发现缺失条件或实质缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
