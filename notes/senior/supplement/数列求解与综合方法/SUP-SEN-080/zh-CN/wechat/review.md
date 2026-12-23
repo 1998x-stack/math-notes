@@ -59,3 +59,11 @@ Bilingual bundle hash: 54aadb444d32cec56279e407ef504ac38640155f87ac0d69e37fadf57
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-SEN-080 · wechat-zh-cn
+
+- 改动　英文第4页 lead 的 “Sum for k=1 to n−1” 介词搭配不自然，已改为 “Summing from k=1 to n−1 gives…”，数字与运算符序列保持不变。其余例题、练习、答案及检查清单核算无误；六版 text_only_cover 仅提示封面无图，封面文案独立可读，不构成需要修改的数学或可读性缺陷。
+- 演算　示例中 Σ_{k=1}^{n−1}(2k+1)=2·n(n−1)/2+(n−1)=(n−1)(n+1)=n²−1，所以 aₙ=2+n²−1=n²+1；验证：a₁=2，且 aₙ₊₁−aₙ=(n+1)²+1−(n²+1)=2n+1。练习中 aₙ=3+Σ_{k=1}^{n−1}2k=3+n(n−1)=n²−n+3，验证：a₁=3，且 aₙ₊₁−aₙ=2n。所有公式、首项与下标范围均一致。
+- 另一次模型复核　核心公式 aₙ=a₁+∑_{k=1}^{n−1}(a_{k+1}−a_k) 在 n≥1 时成立，n=1 为空和即 a₁。例题：∑_{k=1}^{n−1}(2k+1)=(n−1)n+(n−1)=n²−1，故 aₙ=2+n²−1=n²+1；边界 n=1 得 2，n=2 得 5，差分分别为 3、5，符合 2n+1。练习：∑_{k=1}^{n−1}2k=n(n−1)，故 aₙ=3+n(n−1)=n²−n+3；n=1 得 3，n=2 得 5，n=3 得 9，差分分别为 2、4，符合 2n。中英文条件、下标范围、首项和结论一致；练习未在前页被原样解答，答案页给出了累加、化简及首项核验，学生仍能读到关键推理。未发现实质数学缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
