@@ -57,3 +57,11 @@ Bilingual bundle hash: dcbfd5e841d55f952980011157ce8b2cfbf0685e364104d90943f935e
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · OLY-M12-04 · xhs-zh-cn
+
+- 改动　六版第1页英文 lead 与 takeaway 原为同一句，中文区块标题与 cue 同为“看边界”，英文 cue 又与后页重复；已分别改为可执行的边界提示与补集方法提示。第2页“个数 ≥ k”把对象取值误写成“个数”，英文“Count ≥ k”也有计数歧义；中英文均改为“取值 ≥ k 的对象／补集取值至多 k−1”。第3页英文“1 to 6 has 6”缺中心词且不自然，已补为“contains 6 numbers”。第4页英文“Do total minus complement”生硬，改为“Subtract the complement from the total”。第5页英文错例标题漏译“补集”，补为“as the complement”。未改公式、图示数值、题目条件或结构。
+- 演算　独立核验：1 到 10 中至少 7 的数为 7、8、9、10，共 4 个；其补集为 1 到 6，共 6 个，故 10−6=4。练习中 1 到 12 至少 9 的数为 9、10、11、12，共 4 个；恰好 9 的仅有 9，共 1 个，12−8=4 正确。若把补集误取为至多 9，则得到 9 个数并算成 12−9=3，恰好把 9 本身漏掉一个。
+- 另一次模型复核　已独立核算：1到10中至少7的数为7、8、9、10，共4个；补集1到6共6个，故10−6=4，边界6与7处理正确。练习1到12中至少9的数为9、10、11、12，共4个；12−8=4；恰好9只有1个。若误把补集取为至多9，会得到12−9=3，确实少数1个。中英文均保留“对象取整数值且k为整数”的适用条件，范围词对应≥、≤、=无偷换；MathML等式与数值均正确，单位均为“个/numbers”且一致。练习未在更早页面原样解答，答案页给出了补集与边界的关键推理，讲解条件无遗漏。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
