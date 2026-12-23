@@ -59,3 +59,11 @@ Bilingual bundle hash: aabbadce06f6e56165251e035c61577c4f98a314ebc67f6765aeb20f3
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-SEN-121 · douyin-zh-cn
+
+- 改动　第1页封面只写“基线 40 m”，未写出端点 AB，A、B、C 与基线的位置关系不完整；中英文 lead 均补为基线 AB。第2、3页中文“对应 C”“对 B=60°”容易被理解为一般对应，未明确对边关系，改为“是……的对边”。第4页 takeaway 的“越接近 180°”和“Near 180°”没有明确是 A+B 接近 180°，可能被误读为角 C 接近 180°；中英文均明确为 A+B，并保留误差被放大的结论。
+- 演算　独立计算：C=180°−50°−60°=70°，AC=40 sin60°/sin70°≈36.864 m，保留一位小数为 36.9 m。练习核验：C=180°−45°−75°=60°，AC=50 sin75°/sin60°≈55.768 m，保留一位小数为 55.8 m，与反馈一致。退化核验：当 A+B→180° 时 C→0°，sin C→0，故 b=c sinB/sinC 对角度误差的敏感度增大；A+B=180° 时 sin C=0，正弦定理表达式无定义。
+- 另一次模型复核　例题核算：C=180°−50°−60°=70°；AC=b 对 B=60°，AB=c=40 m 对 C=70°，故 b=40sin60°/sin70°≈36.864 m，取约值 36.9 m 正确。练习核算：C=180°−45°−75°=60°；AC=50sin75°/sin60°≈55.768 m，保留 1 位小数为 55.8 m，正确；练习页未提前给出答案，解答位于其后的反馈页。退化条件 A&gt;0、B&gt;0、A+B&lt;180° 能保证 C&gt;0，从而避免正弦定理分母 sinC=0；A+B=180° 时 C=0°，不可用正弦定理， erroneous 示例与正确结论一致。A+B 趋近 180° 时 C 趋近 0°，sinC 导致结果及测量误差敏感性增大，表述成立。中英文的题设、角度、边角对应、单位、保留位数和结论一致；MathML 中公式结构、角标含义及单位 m 正确。对照原题，将“基线 40 m”明确为“AB=40 m”、将“越接近 180°”明确为“A+B 越接近 180°”属于澄清，未丢失条件；卡片保留了求 C、对应边角、代入正弦定理及退化检查的关键推理。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
