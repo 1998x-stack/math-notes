@@ -12,3 +12,11 @@ Edition: zh-CN/wechat
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
 - Publication remains reviewing; math and visual pending.
+
+
+## Pi 双语修订记录 · PRI-G01-S1-C03-003 · wechat-zh-cn
+
+- 改动　第2页英文 lead 用 equal circles 表达“同样大的圆”含混，改为 circles of the same size；中英文第2页图注的“投影/elliptical”超出一年级表述，改为从斜上方看像椭圆/oval。第4页与第6页原文只写“从弯弯的侧面轻推”，未说明横向，可能误导为从轴向推也能滚；补充“横向/sideways”，与横放滚动的条件一致。练习答案和题设未改。
+- 演算　独立核验：圆柱立在平圆面上时，水平轻推不会产生绕接触圆的滚动，只可能滑动或倾倒，所以练习答案“不滚，可能滑动或倾倒；倒下后可能再滚”成立。圆柱横放时，只有沿垂直于罐身轴线的横向推曲面，才会产生绕接触线的力矩而滚动；沿轴线推向圆形底面只会滑动。
+- 另一次模型复核　逐项核算：圆柱有2个全等圆形底面和1个曲面侧面；MathML“1个曲面侧面”/“1 curved side surface”与正文一致，数量及术语正确，无单位问题。例：圆柱横放、曲面贴桌时，垂直于轴线的水平推力使接触点产生绕轴力矩，有足够摩擦时滚动，摩擦不足时滑动，故“可能滚动，也可能滑动”成立。练习：圆柱直立于圆形底面时，沿桌面的侧向力只能使其滑动或绕底面边缘倾倒，不能像横放时持续滚动；倾倒至曲面后若受力方向合适才可能滚动。后页答案区分站立、倾倒及倒后横放，条件未被偷换，也未在例题页提前原样解答该练习。中英文结论一致；原题“轻推弯弯的侧面，可以滚动”改为“从弯弯的侧面横向轻推”更明确，不改变数学含义。阅读稿新增“站着和躺着有什么不同”“曲面连接两个底面”等讲解均正确，未遗失原题关键条件。gallery_alt仅说明斜视时圆形底面呈椭圆，数学表述正确；未据此判断图像像素或几何。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
