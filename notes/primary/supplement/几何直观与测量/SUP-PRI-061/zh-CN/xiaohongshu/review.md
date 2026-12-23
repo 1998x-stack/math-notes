@@ -58,3 +58,11 @@ Bilingual bundle hash: 0bc42bda421ed61f63f5247c18b3b6249b8f0de91a4652f4d44a9e653
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-PRI-061 · xhs-zh-cn
+
+- 改动　实际第1页英文封面标题“Same perimeter &amp; area?”在缩略图中触发标题字号/行数预算失败（重试信息指向英文三平台第1页）。将其改为更紧凑的“Perimeter vs. area”，保留周长与面积对比主题且不改变数学内容；其余例题、练习、答案、单位及中英文对应均核验无缺陷。
+- 演算　独立核验：1×5 长方形周长 P=2×(1+5)=12 cm，面积 A=1×5=5 cm²；2×4 长方形周长 P=2×(2+4)=12 cm，面积 A=2×4=8 cm²。练习中 1×6 长方形周长 P=2×(1+6)=14 cm，面积 A=1×6=6 cm²；2×3 长方形周长 P=2×(2+3)=10 cm，面积 A=2×3=6 cm²。因此周长同为12 cm时面积可不同，面积同为6 cm²时周长可不同，单位也分别正确使用 cm 与 cm²。
+- 另一次模型复核　逐页核算：1×5 的周长为 2×(1+5)=12 cm，面积为 1×5=5 cm²；2×4 的周长为 2×(2+4)=12 cm，面积为 2×4=8 cm²，故周长同为 12 cm 而面积分别为 5 cm²、8 cm²。练习组 1×6 的周长为 2×(1+6)=14 cm、面积为 6 cm²；2×3 的周长为 2×(2+3)=10 cm、面积为 6 cm²，答案页数据、比较结论及 cm、cm² 单位均正确，且该练习在前页未被解答。总结中“等周长不必然等面积、等面积不必然等周长”两个方向均有上述实例支撑，命题与适用条件正确。中英文的公式、数值、单位、任务与结论一致；英文标题由原稿疑问句改为“Perimeter vs. area”未改变题意或条件，无关键信息遗失。阅读稿与图集说明为空，无额外条件可核对，也无数学缺项。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
