@@ -668,7 +668,7 @@ def journal_entries(journal):
 def resolve_entries(journal, head):
     """Bind journal entries to their exact commits before anything is pushed again."""
     entries = journal_entries(journal)
-    if entries and not entries[-1].get("commit"):
+    if journal.get("entries") and entries and not entries[-1].get("commit"):
         entries = entries[:-1]
     if not entries:
         raise RuntimeError("pending journal has no committed topic")

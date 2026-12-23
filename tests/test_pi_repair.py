@@ -320,3 +320,25 @@ class RepairTests(unittest.TestCase):
     def test_error_state_counts_as_needs_review(self):
         stats = runner.summary(range(2), {"a": {"state": "error"}, "b": {"state": "pushed"}})
         self.assertEqual((stats["complete"], stats["needs_review"], stats["remaining"]), (1, 1, 0))
+
+    def test_legacy_single_entry_journal_still_resolves(self):
+        row = runner.queue()[0]
+        topic = row["topic"]
+        rel = str(runner.note_dir(runner.ROWS[topic]).relative_to(runner.ROOT))
+        title = f"notes({topic}): reconcile bilingual explanations and regenerate six verified exports"
+
+        def fake_git(*args):
+            if args == ("rev-list", "b0..head"):
+                return "c1"
+            if args == ("rev-list", "--reverse", "b0..head"):
+                return "c1"
+            if args[:3] == ("log", "-1", "--format=%s"):
+                return title
+            if args == ("-c", "core.quotepath=false", "diff", "--name-only", "c1^", "c1"):
+                return f"{rel}/en/wechat/content.json"
+            raise AssertionError(args)
+
+        journal = dict(topic=topic, path="/tmp/ready", base="b0")
+        with patch.object(runner, "git", side_effect=fake_git):
+            entries = runner.resolve_entries(journal, "head")
+        self.assertEqual(entries, [dict(topic=topic, path="/tmp/ready", commit="c1")])
