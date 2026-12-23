@@ -58,3 +58,11 @@ Bilingual bundle hash: bab52c1a118e1068cfa19bbf5c0462011ad1fe2ff8a865edba34b6673
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · PRI-G05-S2-C03-002 · xhs-en
+
+- 改动　第2页概念页的中英文导语把“两个数相除，商可以写成分数”写成无条件陈述，遗漏了除数不为0这一必要前提；公式b≠0与下方“条件”块虽已说明，但导语本身也应写明。中文改为“除数非零时”，英文同步为“When the divisor is nonzero”。其余第1、3、4、5页的例题、配图、练习与答案核验一致，未改公式和区块。
+- 演算　核验：a÷b=a/b仅当b≠0；除数对应分母，b=0时分母为0，分数无意义。1÷3=1/3：把1个整体平均分成3份，每份为1/3，与阴影占1/3的配图一致。练习7÷8=7/8，其中被除数7为分子、除数8为分母；第4页只给出7÷8和提示，没有提前写出7/8，第5页才给出答案。原稿公式、图注和答案数值一致。
+- 另一次模型复核　逐页核算：①“分数也是商”：a÷b=a/b（b≠0）正确；中英文均明确除数非零，且分母非零条件保留。边界b=0不适用，a=0时0÷b=0/b=0仍成立。②例题1÷3=1/3正确；figure_spec为fraction-circle，numerator=1、denominator=3，与“整体平均分3份取1份”一致；gallery_alt数学说明也为此，不据此确认像素或几何。③练习7÷8，答案页给出7÷8=7/8、分子7、分母8，正确；练习页在前，答案仅在后一页，未在前页原样解答，提示未泄露答案。④中英文术语对应准确：dividend/被除数、divisor/除数、numerator/分子、denominator/分母、quotient/商。MathML等式及不等号结构正确，无单位问题。⑤各阅读稿独有讲解（如1÷3是三分之一、最终“被除数作分子、非零除数作分母”的概括）未丢失原题关键条件，反而补足了除数非零的适用条件；各平台版本数学结论一致。未发现需改题、重画或补充关键推理的实质缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
