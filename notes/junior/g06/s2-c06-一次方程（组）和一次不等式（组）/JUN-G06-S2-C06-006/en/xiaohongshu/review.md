@@ -59,3 +59,11 @@ Bilingual bundle hash: 1850eaad0bfc71a98015640f0138e671cf0028d98381e2b2586ca9ed5
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · JUN-G06-S2-C06-006 · xhs-en
+
+- 改动　第2页中文 lead 用“每个方程都是一次”且未明说方程组由两个方程组成，定义不够准确；改为“由两个一次方程组成、含两个未知数”。同页英文 lead 的“the pair”指代不清，改为明确写出两个线性方程和两个变量。同页英文反例“xy is quadratic, not a linear system”语法上易被理解为 xy 本身不是线性方程组，改为“xy is a quadratic term, so this is not a linear system”。公式、练习、答案与检验均未改。
+- 演算　独立核验：例 x+y=5 与 x−y=1 相加得 2x=6，x=3，代回 x+y=5 得 y=2；检验 3+2=5、3−2=1，解为 (3,2)。练习 2x+y=10 与 x−y=2 相加得 3x=12，x=4，代回 x−y=2 得 y=2；检验 2×4+2=10、4−2=2，解为 (4,2)。反例 x+y=5、xy=1 中 xy 是二次项，第二个方程不是一次方程，因此不是二元一次方程组。
+- 另一次模型复核　逐页核算：第2页例组 x+y=5、x−y=1，代入得 3+2=5、3−2=1；两式相加确为 2x=6，故 x=3，回代得 y=2；例题系数行列式为 −2，解唯一。反例 x+y=5、xy=1 中 xy 为二次项，确实不属于二元一次方程组。第4页练习 2x+y=10、x−y=2，两式相加得 3x=12，x=4；回代得 y=2；代入检验 2×4+2=10、4−2=2，且系数行列式为 −3，解唯一。第5页答案与检验、两处 MathML（3x=12、x=4）均与推导一致。中英文定义、反例、步骤、提示和结论一致；英文 reading 中 y 与 −y 相消、末尾“求一个未知数—回代求另一个—检验两个原方程”等补充均正确，未改变原题条件。练习的完整解答位于其后而非前页，前页例题使用不同方程组，未提前泄露练习答案；卡片正文保留了“两式相加消去 y”“回代”“检验”等关键推理。gallery_alt 的数学说明与例题推导一致。本题无图形参数和单位。未发现实质数学缺陷或无法确认之处。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
