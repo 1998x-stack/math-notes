@@ -245,3 +245,55 @@ class RepairTests(unittest.TestCase):
             runner.write(path, {"prior_concerns": ["missed boundary"], "state": "paused"})
             runner.prepare(row, Path(d), 1)
             self.assertEqual(runner.read(path)["state"], "blocked")
+
+    def test_generic_error_is_recorded_and_skipped(self):
+        row = runner.queue()[0]
+        with tempfile.TemporaryDirectory() as d, patch.object(runner, "STATE", Path(d)), \
+                patch.object(runner, "diagnose", return_value={}), \
+                patch.object(runner, "propose", side_effect=RuntimeError("export crashed")):
+            self.assertIsNone(runner.prepare(row, Path(d), 1))
+            status = runner.read(Path(d) / "progress" / (row["topic"] + ".json"))
+            self.assertEqual(status["state"], "error")
+            log = (Path(d) / "errors.jsonl").read_text(encoding="utf-8").splitlines()
+            record = json.loads(log[0])
+            self.assertEqual((record["topic"], record["stage"]), (row["topic"], "prepare"))
+            self.assertIn("export crashed", record["error"])
+
+    def test_global_pi_outage_still_pauses(self):
+        row = runner.queue()[0]
+        with tempfile.TemporaryDirectory() as d, patch.object(runner, "STATE", Path(d)), \
+                patch.object(runner, "diagnose", return_value={}), \
+                patch.object(runner, "propose",
+                             side_effect=RuntimeError("Pi temporarily unavailable; resume from checkpoint")):
+            with self.assertRaisesRegex(RuntimeError, "temporarily unavailable"):
+                runner.prepare(row, Path(d), 1)
+            status = runner.read(Path(d) / "progress" / (row["topic"] + ".json"))
+            self.assertEqual(status["state"], "paused")
+
+    def test_confirm_marks_every_journaled_topic_pushed(self):
+        row = runner.queue()[0]
+        topic = row["topic"]
+        rel = str(runner.note_dir(runner.ROWS[topic]).relative_to(runner.ROOT))
+        title = f"notes({topic}): reconcile bilingual explanations and regenerate six verified exports"
+
+        def fake_git(*args):
+            if args == ("rev-list", "--reverse", "b0..c1"):
+                return "c1"
+            if args == ("log", "-1", "--format=%s", "c1"):
+                return title
+            if args == ("-c", "core.quotepath=false", "diff", "--name-only", "c1^", "c1"):
+                return f"{rel}/en/wechat/content.json"
+            raise AssertionError(args)
+
+        with tempfile.TemporaryDirectory() as d, patch.object(runner, "STATE", Path(d)), \
+                patch.object(runner, "PROGRESS", Path(d) / "progress"), \
+                patch.object(runner, "push", return_value="c1"), patch.object(runner, "git", side_effect=fake_git):
+            journal = Path(d) / "pending.json"
+            journal.write_text(json.dumps(dict(base="b0", entries=[dict(topic=topic, path=None, commit="c1")])))
+            runner.confirm(topic)
+            self.assertFalse(journal.exists())
+            self.assertEqual(runner.read(Path(d) / "progress" / (topic + ".json"))["state"], "pushed")
+
+    def test_error_state_counts_as_needs_review(self):
+        stats = runner.summary(range(2), {"a": {"state": "error"}, "b": {"state": "pushed"}})
+        self.assertEqual((stats["complete"], stats["needs_review"], stats["remaining"]), (1, 1, 0))

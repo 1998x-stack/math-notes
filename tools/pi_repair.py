@@ -426,6 +426,30 @@ def second_opinion(topic, decks, work, concerns=()):
 
 BRANCH = "main"
 PROGRESS = STATE / "progress"
+GLOBAL_FAILURES = ("Pi temporarily unavailable", "stopped during Pi retry", "less than 10 GB free",
+                   "cannot reach origin")
+
+
+def fatal(exc):
+    """Global conditions stop the controller; every other error is recorded and skipped."""
+    return any(text in str(exc) for text in GLOBAL_FAILURES)
+
+
+def record_error(topic, stage, exc, attempt=None):
+    """Append a redacted failure record so one bad topic never blocks the queue."""
+    text = " ".join(f"{type(exc).__name__}: {exc}".split())
+    text = re.sub(r"(?:igw_|sk-|ghp_)[A-Za-z0-9_-]{18,}", "[redacted]", text)[:600]
+    entry = dict(topic=topic, stage=stage, error=text, updated=int(time.time()))
+    if attempt is not None:
+        entry["attempt"] = attempt
+    try:
+        STATE.mkdir(parents=True, exist_ok=True)
+        with (STATE / "errors.jsonl").open("a", encoding="utf-8") as log:
+            log.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    except OSError:
+        pass
+    print(time.strftime("%F %T"), topic, "error", stage, text, flush=True)
+    return text
 
 
 def event(topic, state, *, progress=None, **info):
@@ -464,8 +488,12 @@ def prepare(task, pilot_root=None, attempts=3):
         record("blocked", error=str(exc)[:600], attempt=0)
         return None
     except Exception as exc:
-        record("paused", error=type(exc).__name__, attempt=0)
-        raise
+        message = record_error(topic, "baseline", exc, 0)
+        if fatal(exc):
+            record("paused", error=str(exc) if isinstance(exc, RuntimeError) else type(exc).__name__, attempt=0)
+            raise
+        record("error", error=message, attempt=0)
+        return None
     task = dict(task, baseline=baseline)
     for attempt in range(1, attempts + 1):
         record("editing", attempt=attempt)
@@ -526,8 +554,13 @@ def prepare(task, pilot_root=None, attempts=3):
                 record("blocked", error=error, attempt=attempt)
                 return None
         except Exception as exc:
-            record("paused", error=str(exc) if isinstance(exc, RuntimeError) else type(exc).__name__, attempt=attempt)
-            raise
+            message = record_error(topic, "prepare", exc, attempt)
+            if fatal(exc):
+                record("paused", error=str(exc) if isinstance(exc, RuntimeError) else type(exc).__name__,
+                       attempt=attempt)
+                raise
+            record("error", error=message, attempt=attempt)
+            return None
 
 
 def git(*args):
@@ -536,17 +569,22 @@ def git(*args):
 
 def push():
     commit = git("rev-parse", "HEAD")
-    for attempt in range(3):
+    detail = ""
+    delays = (5, 15, 45, 90)
+    for attempt in range(len(delays) + 1):
         try:
             git("push", "origin", f"{commit}:refs/heads/{BRANCH}")
             if git("ls-remote", "--heads", "origin", BRANCH).split()[0] == commit:
                 if git("rev-parse", "HEAD") != commit:
                     raise RuntimeError("main advanced during push")
                 return commit
-        except (subprocess.SubprocessError, IndexError):
-            pass
-        time.sleep(5 * (attempt+1))
-    raise RuntimeError("push not confirmed; pending journal retained")
+            detail = "remote head differs"
+        except (subprocess.SubprocessError, IndexError) as exc:
+            detail = " ".join(str(exc).split())[-200:]
+        if (STATE / "STOP").exists() or attempt == len(delays):
+            break
+        time.sleep(delays[attempt])
+    raise RuntimeError("push not confirmed; pending journal retained" + (f" ({detail})" if detail else ""))
 
 
 def validate_ready(topic, ready):
@@ -581,7 +619,7 @@ def validate_ready(topic, ready):
 
 
 def publish(topic, ready):
-    """One durable commit per topic. A push failure stops both workers."""
+    """One durable commit per topic. A push failure is recorded; the journal keeps it for retry."""
     if git("branch", "--show-current") != BRANCH or git("status", "--porcelain"):
         raise RuntimeError("expected clean main")
     folder = note_dir(ROWS[topic])
@@ -591,7 +629,15 @@ def publish(topic, ready):
         raise RuntimeError("stale or unverified staging data; recheck topic")
     validate_ready(topic, ready)
     rel = str(folder.relative_to(ROOT))
-    write(STATE / "pending.json", dict(topic=topic, path=str(ready), base=git("rev-parse", "HEAD")))
+    journal_path = STATE / "pending.json"
+    base = git("rev-parse", "HEAD")
+    entries = []
+    if journal_path.exists():
+        journal = read(journal_path)
+        base = journal["base"]
+        entries = list(journal.get("entries") or [])
+    entries.append(dict(topic=topic, path=str(ready)))
+    write(journal_path, dict(base=base, entries=entries))
     for src in ready.glob("*/*/content.json"):
         dest = folder / src.parent.relative_to(ready)
         for name in ("content.json", "review.md", "note.html", "illustrations.json"):
@@ -604,13 +650,57 @@ def publish(topic, ready):
     if not changed or any(not p.startswith(rel + "/") for p in changed):
         raise RuntimeError("unexpected staged diff")
     git("commit", "-m", f"notes({topic}): reconcile bilingual explanations and regenerate six verified exports", "--", rel)
-    confirm(topic)
+    entries[-1]["commit"] = git("rev-parse", "HEAD")
+    write(journal_path, dict(base=base, entries=entries))
+    try:
+        confirm(topic)
+    except Exception as exc:
+        message = record_error(topic, "push", exc)
+        event(topic, "error", error=message, path=str(ready), commit=entries[-1]["commit"])
+
+
+def journal_entries(journal):
+    if journal.get("entries"):
+        return [dict(entry) for entry in journal["entries"]]
+    return [dict(topic=journal["topic"], path=journal.get("path"))]
+
+
+def resolve_entries(journal, head):
+    """Bind journal entries to their exact commits before anything is pushed again."""
+    entries = journal_entries(journal)
+    commits = git("rev-list", "--reverse", f"{journal['base']}..{head}").split()
+    if len(entries) == len(commits) + 1 and not entries[-1].get("commit"):
+        entries = entries[:-1]
+    if len(commits) != len(entries) or not entries:
+        raise RuntimeError("pending commits differ from journal")
+    for entry, commit in zip(entries, commits):
+        if entry.get("commit") and entry["commit"] != commit:
+            raise RuntimeError("pending commits differ from journal")
+        if git("log", "-1", "--format=%s", commit) != (
+                f"notes({entry['topic']}): reconcile bilingual explanations and regenerate six verified exports"):
+            raise RuntimeError("pending commit message differs")
+        rel = str(note_dir(ROWS[entry["topic"]]).relative_to(ROOT))
+        paths = git("-c", "core.quotepath=false", "diff", "--name-only", f"{commit}^", commit).splitlines()
+        if not paths or any(not p.startswith(rel + "/") for p in paths):
+            raise RuntimeError("pending commit contains unrelated files")
+        entry["commit"] = commit
+    return entries
 
 
 def confirm(topic):
     commit = push()
-    event(topic, "pushed", commit=commit)
-    (STATE / "pending.json").unlink()
+    journal_path = STATE / "pending.json"
+    journal = read(journal_path) if journal_path.exists() else dict(base=commit, entries=[dict(topic=topic)])
+    entries = resolve_entries(journal, commit)
+    for entry in entries:
+        event(entry["topic"], "pushed", commit=entry["commit"])
+        path = entry.get("path")
+        if path:
+            parent = Path(path).parent
+            if (parent.parent == STATE and parent.name.startswith(entry["topic"] + "-")
+                    and Path(path).name == "ready" and parent.exists()):
+                shutil.rmtree(parent, ignore_errors=True)
+    journal_path.unlink(missing_ok=True)
 
 
 def queue():
@@ -623,7 +713,7 @@ def queue():
 
 
 DONE = {"pushed", "unchanged"}
-HELD = {"partial", "blocked"}
+HELD = {"partial", "blocked", "error"}
 
 
 def progress(jobs):
@@ -688,7 +778,14 @@ def scheduled(jobs, records, rounds):
             completed, _ = wait(pending, return_when=FIRST_COMPLETED)
             for future in completed:
                 job = pending.pop(future)
-                ready = future.result()
+                try:
+                    ready = future.result()
+                except Exception as exc:
+                    if fatal(exc):
+                        raise
+                    message = record_error(job["topic"], "worker", exc)
+                    event(job["topic"], "error", error=message)
+                    ready = None
                 yield job["topic"], ready
                 submit(job["worker"])
 
@@ -696,26 +793,29 @@ def scheduled(jobs, records, rounds):
 def run(rounds):
     if git("branch", "--show-current") != BRANCH:
         raise RuntimeError("run only from main")
-    remote = git("ls-remote", "--heads", "origin", BRANCH).split()
-    expected = git("rev-parse", "HEAD")
-    journal = STATE / "pending.json"
-    if not remote or remote[0] not in ({expected, read(journal)["base"]} if journal.exists() else {expected}):
+    journal_path = STATE / "pending.json"
+    journal = read(journal_path) if journal_path.exists() else None
+    try:
+        remote = git("ls-remote", "--heads", "origin", BRANCH).split()
+    except subprocess.SubprocessError as exc:
+        record_error("-", "startup", exc)
+        raise RuntimeError("cannot reach origin; resume when network is available") from None
+    head = git("rev-parse", "HEAD")
+    allowed = {head} | ({journal["base"]} if journal else set())
+    if not remote or remote[0] not in allowed:
         raise RuntimeError("sync main first; refusing to push unrelated commits")
     if git("status", "--porcelain"):
         raise RuntimeError("worktree dirty; inspect journal before resuming")
-    if journal.exists():
-        task = read(journal)
-        if git("rev-parse", "HEAD") == task["base"]:
-            publish(task["topic"], Path(task["path"]))
-        elif (git("rev-parse", "HEAD^") == task["base"] and
-              git("log", "-1", "--format=%s").startswith("notes(" + task["topic"] + "):")):
-            rel = str(note_dir(ROWS[task["topic"]]).relative_to(ROOT))
-            paths = git("-c", "core.quotepath=false", "diff", "--name-only", "HEAD^", "HEAD").splitlines()
-            if not paths or any(not name.startswith(rel + "/") for name in paths):
-                raise RuntimeError("pending commit contains unrelated files")
-            confirm(task["topic"])
+    if journal:
+        entries = resolve_entries(journal, head)
+        write(journal_path, dict(base=journal["base"], entries=entries))
+        if head == journal["base"]:
+            path = entries[-1].get("path")
+            if not path:
+                raise RuntimeError("pending journal missing staged path")
+            publish(entries[-1]["topic"], Path(path))
         else:
-            raise RuntimeError("pending commit differs from HEAD")
+            confirm(entries[-1]["topic"])
     expected = git("rev-parse", "HEAD")
     jobs = queue()
     if rounds is None:
@@ -725,10 +825,14 @@ def run(rounds):
         if ready:
             if git("rev-parse", "HEAD") != expected:
                 raise RuntimeError("main advanced during repair")
-            publish(topic, ready)
+            try:
+                publish(topic, ready)
+            except Exception as exc:
+                message = record_error(topic, "publish", exc)
+                event(topic, "error", error=message)
+                if fatal(exc):
+                    raise
             expected = git("rev-parse", "HEAD")
-            if ready.parent.parent == STATE and ready.parent.name.startswith(topic + "-"):
-                shutil.rmtree(ready.parent)
     print("queue stopped" if (STATE / "STOP").exists() else "pass finished", summary(jobs), flush=True)
 
 
