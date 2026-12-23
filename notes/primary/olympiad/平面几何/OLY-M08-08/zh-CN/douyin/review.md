@@ -59,3 +59,11 @@ Bilingual bundle hash: 15822deb863cc99a844f34c49f2fbd8d3a62c356ae9371ee399ebb0fd
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · OLY-M08-08 · douyin-zh-cn
+
+- 改动　第2页中文标题用“两双”作三角形的量词不合规范，改为“两对”；英文“Two same-height pairs”易误解为两对之间同高，改为“Two pairs, each sharing a height”，明确每一对内部共高。第4页英文区块标题“Find △AEP/△BDP”字面成了“找三角形”，未说明求面积，改为“Area of △AEP/△BDP”。例题、练习、反馈计算及配图比例均正确；第1页纯文字封面告警不属数学文案缺陷，未改。
+- 演算　同高三角形面积比等于对应底边比。例题：S△ABP:S△AEP=BP:PE=2:1，故 S△AEP=20÷2=10；S△ABP:S△BDP=AP:PD=2:3，故 S△BDP=20÷2×3=30。练习：S△AEP=60÷4=15；S△BDP=60÷3×2=40。核对两图交点后，第2页 AP:PD=2:3、BP:PE=2:1，第5页 AP:PD=3:2、BP:PE=4:1，均与题干一致。
+- 另一次模型复核　逐卡核算：第2卡主图中AD的方程为y=20-4x，BE的方程为y=6x，所以P=(2,12)，由此得AP:PD=2:3、BP:PE=2:1，与D在BC上、E在AC上的条件一致。第3卡指出△ABP与△AEP共高、底边分别为BP和PE，△ABP与△BDP共高、底边分别为AP和PD；MathML公式表示S△ABP/S△AEP=BP/PE，结构正确。第4卡例题代入：S△AEP=20÷2=10，S△BDP=20÷2×3=30。第5卡练习图中AD的方程为y=10-x，BE的方程为y=(2/3)x，所以P=(6,4)，由此得AP:PD=3:2、BP:PE=4:1，与题设一致；第6卡答案核算为S△AEP=60÷4=15，S△BDP=60÷3×2=40，正确。两图点位均在边内且P为内部交点，比例为正，无退化或边界反例。中英文关键条件、共高关系和计算结论一致，原稿中的条件与讲解未遗失；练习的数字和比例是例题的改换，不是前页原样解答，卡片仍保留“先找共高、再按底边比求面积”的关键推理。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
