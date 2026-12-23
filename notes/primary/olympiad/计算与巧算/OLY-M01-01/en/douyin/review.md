@@ -60,3 +60,11 @@ Bilingual bundle hash: bf3bc138dd3cf31916b063f799345cfd18434991fbbc3f22ac5222df8
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · OLY-M01-01 · douyin-en
+
+- 改动　第1页的导语只说“把计算变简单”，任务也只要求试算，没有引导学生观察结构；现已用中英文说明要先看数的特点、再调整运算顺序，并让学生思考怎样改变计算顺序。第2页英文只写“Swap and group.”，把定律名称改成了“Commutative and associative laws.”，与中文“交换律和结合律”一致。第4页英文“make 1000”容易误解为相加，改成“multiply to 1000”。第6页英文“round multiples of ten, a hundred or a thousand”表达生硬，改成“round tens, hundreds, or thousands”，并把“rules”改成“laws”。所有原题、公式、数值和练习答案均未改动。
+- 演算　25×17×4=(25×4)×17=100×17=1700；125×23×8=(125×8)×23=1000×23=23000。第3页的1700和第5页的23000都正确；第4页练习先算125×8=1000，再乘23，也得23000，没有隐含条件或反例。
+- 另一次模型复核　已逐页核算：25×17×4=25×4×17=100×17=1700；练习125×23×8，利用交换律、结合律得125×8×23=1000×23=23000，答案页的125×8=1000和1000×23=23000均正确。练习q1与此前例题分别采用不同数值，未被前页原样解答；练习页与答案页保留了“先找数对、再算剩余部分”的关键推理。中英文标题、引导语、步骤与结论一致，术语“交换律、结合律”对应准确；MathML中的数字、运算符、括号、乘号及等号结构完整，无漏项或错式。对照原题，仅将任务和提示表述得更明确，未增加或偷换适用条件，也未丢失原题条件；总结中的“整十、整百、整千”与英文“round tens, hundreds, or thousands”对应。reading与gallery_alt为空，无另行需核对的独有数学条件或说明。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
