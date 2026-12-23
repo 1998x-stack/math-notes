@@ -60,3 +60,11 @@ Bilingual bundle hash: 345b5ca020c557570167e268ccce3d2f702ce168f511a13017ac44730
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-SEN-124 · xhs-en
+
+- 改动　中文版第1页在抖音、微信、小红书均被标记；该页区块1.1正文“分清证明与反驳。”只重复目标，没有说明证明与反驳的关键差别。改为“证明须覆盖全部情形；反驳只需一个反例。”并同步英文“Proof covers all cases; one counterexample refutes.”；未改公式、题设、数字或图示。中文由8字增至19字，净增11字，未超该页13字余量；英文非空格字符加权约由13.75增至24.75，净增约11.0，未超该页14.9余量。
+- 演算　独立核验：第4–5页设√2=m/n（m,n为互素正整数），平方得m²=2n²，故m=2k，代回得n²=2k²，n也为偶数，与m,n互素矛盾，推导成立。第6页x=−2满足x²=4&gt;1但−2不大于1，确为反例。第7–8页若a≤1且b≤1，则a+b≤2，与a+b&gt;2矛盾，否定“或”为“且”正确，练习未提前泄露矛盾。第1页无数学错误，但“分清证明与反驳”未说明两种任务的实际判别标准，是空泛口号。
+- 另一次模型复核　核算：√2 例题设 √2=m/n，(m,n)=1 且 m,n 为正整数；平方得 m²=2n²，故 2|m²，因 2 为素数得 2|m；令 m=2k 代回得 4k²=2n²，即 n²=2k²，故 2|n，与 (m,n)=1 矛盾，结论成立。反例卡：x=−2 时 x²=4&gt;1，但 −2&gt;1 为假，确为反例；x=±1、0 不满足前提，不能作反例。练习题：否定 a&gt;1∨b&gt;1 得 a≤1∧b≤1，相加得 a+b≤2，与 a+b&gt;2 矛盾；边界 a=b=1 不满足练习前提。答案页 answer_to=practice-1，练习卡未提前原样给出解答。中英文条件与结论一致；MathML 与正文（¬∀/∃、√2=m/n、n²=2k²、x²&gt;1⇒x&gt;1、a+b&gt;2⇒a&gt;1∨b&gt;1）一致。original 与当前仅封面目标文本改写，未改变数学条件；reading 与 gallery_alt 为空，无额外条件或图片说明可核。无单位或图形参数需核。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
