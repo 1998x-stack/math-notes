@@ -59,3 +59,11 @@ Bilingual bundle hash: 6f53448c03019a1c434dc54d06bd82b6577f8f2c94b92b211cb3110e9
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · JUN-G07-S1-C09-011 · xhs-zh-cn
+
+- 改动　第4页“准备提取”原只称 x−y 为公因式，未说明它等于 1·(x−y)，使第5页结果 x+y+1 中的 1 缺少来源。中英文均补出 1·(x−y) 及提取后另一括号留下 1 的关键理由；其余例题与练习经核验无误，无需改动。
+- 演算　例题：x²−y²+x−y=(x+y)(x−y)+(x−y)=(x+y)(x−y)+1·(x−y)=(x−y)(x+y+1)。展开检验：(x−y)(x+y+1)=(x−y)(x+y)+(x−y)=x²−y²+x−y，恒成立。练习：3x+3y+ax+ay=3(x+y)+a(x+y)=(x+y)(3+a)，展开得3x+3y+ax+ay；两种分组均得同一结果，变量无额外限制。
+- 另一次模型复核　逐式核算：① ax+ay+bx+by=a(x+y)+b(x+y)=(a+b)(x+y)，成立。② x²−y²+x−y=(x+y)(x−y)+(x−y)=(x−y)(x+y+1)，展开为 x²−y²+x−y；取 x=y、x=0 或 y=0 等边界值仍恒等，无额外适用条件。③ 练习 3x+3y+ax+ay=3(x+y)+a(x+y)=(x+y)(3+a)，未在前页原样解答，答案页步骤与展开一致。中英文公式、结论、术语及 MathML 结构对应；卡片保留了“把单独的 x−y 看作 1·(x−y)，提取后另一括号留下 1”这一关键推理。阅读稿中“按系数分组”等提示在卡片中虽较简略，但练习分组仍直接可辨，不构成关键信息遗失。gallery_alt 的数学说明 a(x+y) 与 b(x+y) 合并为 (a+b)(x+y) 正确；仅核对说明中的数学，不据此判断图像。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
