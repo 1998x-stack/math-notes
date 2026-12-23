@@ -59,3 +59,11 @@ Bilingual bundle hash: 2310aee23551eef737ab71aabb158ca646554f0c7f3c21beb53f51c57
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · PRI-G03-S1-C05-003 · xhs-en
+
+- 改动　第2页英文标题“Perimeter is four sides added”是生硬直译，改为“Perimeter is the sum of the four sides”，意思更清楚。第4页练习提示“Think four sides”不够自然，改为“All four sides count”，仍只提示四条边都要计入，不泄露答案；数学条件、数值、算式和答案均无误。
+- 演算　正方形四边相等。例题：5+5+5+5=20（厘米），即4×5=20（厘米）。练习：4×6=24（厘米）；答案页4×6=24（厘米），与练习一致，单位均为厘米。
+- 另一次模型复核　逐页核算：正方形四边相等，故周长 C=a+a+a+a=4a；例中 a=5 厘米，5+5+5+5=20 厘米，且 4×5=20，结论为 20 厘米；练习中 a=6 厘米，4×6=24 厘米，答案页给出 C=4×6=24、周长 24 厘米，单位正确。练习的 6 厘米未在前页用原题解答，答案仅在后一页；边长、公式、结论在中英文卡片中一致。中英文标题与练习提示的措辞调整不改变数学条件。阅读稿补充的“四条边都要计入”“不要把周长当面积”等讲解与卡片推理一致，关键理由保留；gallery_alt 的 5×4=20 厘米亦与边长 5 厘米的例子相符。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
