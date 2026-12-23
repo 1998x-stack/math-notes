@@ -59,3 +59,11 @@ Bilingual bundle hash: c8c4ee2af4a5380c25010973088017e8c3005b538bfc5f9ff22d1e09b
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SEN-G10-S2-C05-008 · douyin-zh-cn
+
+- 改动　第1页封面标题在缩略图中超出字号或行数预算，英文三个平台均因此重试失败，中文同页也有告警。原英文标题“Oblique triangle rules”较长，中文标题“解斜三角形：先判型”含副标题。本次仅将第1页标题收紧为“Triangle rules”和“解斜三角形”，保留“先判型”的提示于导语及后续页，不改公式、题设或结构。
+- 演算　例题核验：a²=5²+7²−2·5·7·cos60°=25+49−35=39，取正根得 a=√39。练习核验：由正弦定理 sin B=b·sin A/a=10·(1/2)/6=5/6，故 B≈56.4° 或 B≈180°−56.4°=123.6°；与 A=30° 相加分别得 86.4° 和 153.6°，均小于 180°，所以两解都成立。
+- 另一次模型复核　核对结果：SAS 例题中 a²=5²+7²−2·5·7·cos60°=25+49−35=39，故 a=√39≈6.245；并且 5+√39&gt;7、5+7&gt;√39，因此三角形成立。SSA 练习中，由正弦定理得 sinB=b·sinA/a=10·sin30°/6=5/6；B≈56.44° 或 123.56°。分别代入 A+B，得到 86.44° 和 153.56°，两者都小于 180°（所以 C&gt;0），因此两解都成立；并且 b·sinA=5&lt;a=6&lt;b=10，也符合 SSA 有两解的条件。面积公式 S=½ab sinC 中，C 确实是 a、b 的夹角；中文和英文均明确要求使用夹角并统一单位。选定理的规则（AAS/ASA、SSA 用正弦定理，SAS/SSS 用余弦定理）、检验内角和及正根均正确。MathML 与文字结论一致，角度单位均有标明；中文和英文在数学条件、公式及答案上一致。对照原稿，数学条件、公式和关键推理均保留；英文标题删去“Oblique”仅为非实质性标题缩减，不影响定理适用或计算。未提供图形或图集说明，因此不依赖图形参数。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
