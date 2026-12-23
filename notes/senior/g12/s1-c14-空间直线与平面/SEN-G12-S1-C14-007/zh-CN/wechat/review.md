@@ -58,3 +58,11 @@ Bilingual bundle hash: a06784a56d2b028fb8c3e3f9291faa2e1df38a7a948ce5fb181a44552
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SEN-G12-S1-C14-007 · wechat-zh-cn
+
+- 改动　第1页英文封面 takeaway 的 “between 0° and 90°” 在英文数学语境中可能被理解为不含端点，与本课强调的 0°、90° 边界以及第2、6页的闭区间范围不一致。改为 “ranges from 0° to 90°, inclusive” 明确包含两端；其余公式、例题和练习经核算无误，text_only_cover 仅为版式提示，不构成文案缺陷。
+- 演算　例题：n=(0,0,1)，d=(1,1,√2)。d·n=√2，|d|=√(1²+1²+(√2)²)=2，|n|=1，故 sinθ=√2/(2×1)=√2/2，θ=45°。练习：n=(0,0,1)，d=(√3,0,1)。d·n=1，|d|=√(3+0+1)=2，|n|=1，故 sinθ=1/(2×1)=1/2，θ=30°。边界核验：d·n=0 时 sinθ=0，得 θ=0°；d 与 n 平行时 |d·n|=|d||n|，得 sinθ=1，θ=90°。因此范围应为闭区间 [0°,90°]。
+- 另一次模型复核　公式 sinθ=|d·n|/(|d||n|)、θ∈[0,π/2] 在 d、n 非零时成立，并取绝对值以消除方向向量与法向量正负号的影响。边界验证：d·n=0 时 sinθ=0，θ=0°，对应直线在平面内或与平面平行；d 与 n 平行时 sinθ=1，θ=90°，对应直线垂直于平面。例题：n=(0,0,1)，d=(1,1,√2)，|d·n|=√2，|d|=2，|n|=1，sinθ=√2/2，故 θ=45°，计算正确。练习：n=(0,0,1)，d=(√3,0,1)，|d·n|=1，|d|=2，|n|=1，sinθ=1/2，故 θ=30°；d 与 n 的夹角为 60°，θ 确为其余角，后续答案卡与练习向量一致，且练习未在前页被原样解答。中英文条件、结论、角度单位及 MathML 分式、根式、区间结构一致；原题条件未被偷换。阅读稿与 gallery_alt 为空，无额外条件或数学说明遗失。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
