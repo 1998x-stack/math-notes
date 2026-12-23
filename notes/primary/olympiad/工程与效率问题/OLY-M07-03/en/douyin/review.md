@@ -56,3 +56,11 @@ Bilingual bundle hash: de9b8a416271b2d2d2467fafb4edf8ff47e1a5e0e6361ba060060936d
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · OLY-M07-03 · douyin-en
+
+- 改动　第1页英文封面 takeaway 原为“Full cycles first, then rest.”，缺少冠词，易被读成动词“休息”，且与第2页“then the remainder”不一致。仅改为“Full cycles first, then the remainder.”；中文及其他页面无实质缺陷。
+- 演算　独立核验：例题中一个完整周期为5+4=9份，50=9×5+5，5个周期完成45份需10天，余下5份由甲1天完成，共11天。练习中一个完整周期为6+4=10份，46=10×4+6，4个周期完成40份需8天，余下6份由甲1天完成，共9天，与答案页一致。
+- 另一次模型复核　已逐页核对中英文卡片及 MathML。概念页周期量 5+4=9 正确。例题 50=9×5+5，5 个完整周期为 45 份、10 天，余 5 份由先手甲 1 天完成，共 11 天，正确。练习 46=10×4+6，4 个周期完成 40 份、用 8 天，余 6 份由甲 1 天完成，共 9 天；答案页的 6+4=10、40 份/8 天、余 6 份/甲 1 天、总 9 天均与题意和计算一致。中英文条件、轮流顺序、周期及单位一致，未发现前页原样解答、条件偷换、关键推理缺失或 MathML 错误。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
