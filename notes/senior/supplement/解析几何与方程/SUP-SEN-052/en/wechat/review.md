@@ -58,3 +58,11 @@ Bilingual bundle hash: 0f6fa061b30c2e627a6f5ad0366e6e709a82c5bc21db76bf5e20c38f4
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-SEN-052 · wechat-en
+
+- 改动　第1页英文封面 lead 写作 check the coefficient、takeaway 写作 nonzero coefficient，未说明是 A、B、C 中的二次项系数，与中文“二次项系数”不完全同义，可能让读者误以为是任意系数。仅将这两处明确为 quadratic coefficient；中文原文、公式、例题、练习及答案均无数学错误，无需改动。text_only_cover 是版式提示，封面文案本身已独立可读。
+- 演算　例题 y=x+1、x²+y²=5：代入得 x²+(x+1)²=5，即 2x²+2x−4=0，Δ=2²−4×2×(−4)=36&gt;0，根为 x=1、x=−2，交点为 (1,2)、(−2,−1)。练习 y=x+2、x²+y²=2：代入得 x²+(x+2)²=2，即 2x²+4x+2=0，Δ=4²−4×2×2=0，重根 x=−1，y=1，切点为 (−1,1)。两题中二次项系数分别为 2、2，均非零，圆半径平方为正，判别式结论与答案正确。
+- 另一次模型复核　对照六张中英文卡片与原稿，正文中的数学条件和推理均未缺失；reading 与 gallery_alt 为空，没有额外专属条件可核。例题核算：将 y=x+1 代入 x²+y²=5，得 2x²+2x−4=0，即 x²+x−2=0，Δ=1+8=9&gt;0，解得 x=−2 或 1，回代得 (−2,−1)、(1,2)，两点同时满足直线与圆方程。练习核算：将 y=x+2 代入 x²+y²=2，得 2x²+4x+2=0，即 x²+2x+1=0，Δ=4−4=0，x=−1，y=1，(−1,1) 同时满足两方程，确为相切；答案卡位于练习之后，未在前页原样解答。中英文均保留 A≠0、r&gt;0、竖直直线另行代入、实系数及复数交点不在范围内、Δ=0 判断相切需 A≠0 等适用条件；MathML 的平方、括号、运算符与等号结构完整，并与所写方程一致；判别式、相切、切点等术语与英文对应，题目无单位。未发现实质缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
