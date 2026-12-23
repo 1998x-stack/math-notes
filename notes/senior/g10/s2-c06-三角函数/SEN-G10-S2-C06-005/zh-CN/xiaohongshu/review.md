@@ -61,3 +61,11 @@ Bilingual bundle hash: 2ca498b151b8d87881e6c0b99856465212bf9cb6d635b141c684e2a01
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SEN-G10-S2-C06-005 · xhs-zh-cn
+
+- 改动　第5页练习提示“先找 [0,2π) 内的一个解”只强调单支；cos x=1/2 在[0,2π)内实际有 π/3、5π/3 两支，学生按提示易只写 x=π/3+2kπ 而漏解。改为“先找…一个解，再用 ± 写出另一支”，中英文同步，不泄题。
+- 演算　cos x=1/2：arccos(1/2)=π/3；在[0,2π)内 cos x=1/2 的解为 π/3 与 5π/3=2π−π/3，即 ±π/3 模 2π，故通解 x=±π/3+2kπ（k∈Z）。代回检验：cos(±π/3+2kπ)=cos(π/3)=1/2。练习 q-cos-half 的答案与此一致；原提示只说在[0,2π)内找一个解，会让人忽略另一支。
+- 另一次模型复核　逐页复核：sin x=a 在 |a|≤1 时的通解为 x=kπ+(−1)^k arcsin a。取 a=1、−1、0 验证均成立；|a|&gt;1 时无解。例 sin x=1/2 得 α=π/6，x=kπ+(−1)^kπ/6；偶数 k 与奇数 k 分别给出 π/6+2nπ 与 5π/6+2nπ，代回 sin x=1/2 成立，且周期确为 2π。余弦公式 x=±arccos a+2kπ（|a|≤1）和正切公式 x=arctan a+kπ（a∈R）均正确。练习 cos x=1/2 的解为 x=±π/3+2kπ（k∈Z）；代回 cos(±π/3)=1/2，且两族解不遗漏，反馈中的“漏写 2kπ 会丢解”正确。边界 sin x=0 为 x=kπ、cos x=0 为 x=π/2+kπ，均正确。中英文内容及 MathML 公式一致；相对原稿仅练习提示补充“再用 ± 写出另一支”，未提前给出 π/3 或最终答案，未丢失原条件或关键步骤。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
