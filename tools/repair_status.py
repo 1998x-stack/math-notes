@@ -8,7 +8,7 @@ import pi_repair as repair
 
 
 LABELS = {"editing": "编辑", "checking": "复核", "exporting": "导出", "ready": "等待提交",
-          "paused": "暂停", "blocked": "阻塞", "partial": "部分修复", "pushed": "已推送",
+          "paused": "暂停", "blocked": "阻塞", "partial": "部分修复", "pushed": "已提交",
           "unchanged": "无需改动", "error": "错误跳过"}
 ACTIVE = {"editing", "checking", "exporting", "ready"}
 
@@ -68,10 +68,10 @@ progress{width:100%;accent-color:#167566}b{color:#006252}a{color:inherit}</style
             + f"<h1>修订队列 · {status}</h1><b>已完成 {stats['complete']} / {stats['total']}</b>"
             + f"　待复核 {stats['needs_review']}　余下 {stats['remaining']}"
             + f"<progress value='{stats['complete']}' max='{stats['total']}'></progress>"
-            + f"<small>已推送 {stats['states'].get('pushed', 0)}　无需改动 {stats['states'].get('unchanged', 0)}"
+            + f"<small>已提交 {stats['states'].get('pushed', 0)}　无需改动 {stats['states'].get('unchanged', 0)}"
             + (". 错误跳过 " + str(stats['states'].get('error', 0)) if stats['states'].get('error') else "")
             + "　完成数不含待复核项。每 20 秒刷新，未代表出版审批。</small>"
-            + ("<p>提交或推送正在等待确认。</p>" if stats["pending_push"] else "")
+            + ("<p>本地提交正在写入。</p>" if stats["pending_push"] else "")
             + table("当前任务" if running else "上次未结束", [r for r in recent if r["state"] in ACTIVE])
             + table("最近处理", recent[:12])
             + table("需要复核", [r for r in recent if r["state"] in repair.HELD | {"paused"}])

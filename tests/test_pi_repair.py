@@ -48,14 +48,30 @@ class RepairTests(unittest.TestCase):
         self.assertEqual(len(jobs), len(set(x["topic"] for x in jobs)))
         self.assertTrue(all(worker(x["topic"]) == x["worker"] for x in jobs))
 
-    def test_failed_push_retains_pending(self):
+    def test_confirm_never_pushes_to_remote(self):
+        row = runner.queue()[0]
+        topic = row["topic"]
+        rel = str(runner.note_dir(runner.ROWS[topic]).relative_to(runner.ROOT))
+        title = f"notes({topic}): reconcile bilingual explanations and regenerate six verified exports"
+
+        def fake_git(*args):
+            if args == ("rev-parse", "HEAD"):
+                return "c1"
+            if args == ("rev-list", "b1..c1"):
+                return "c1"
+            if args[:3] == ("log", "-1", "--format=%s"):
+                return title
+            if args == ("-c", "core.quotepath=false", "diff", "--name-only", "c1^", "c1"):
+                return f"{rel}/en/wechat/content.json"
+            raise AssertionError(args)
+
         with tempfile.TemporaryDirectory() as d, patch.object(runner, "STATE", Path(d)), \
-                patch.object(runner, "push", side_effect=RuntimeError("offline")):
+                patch.object(runner, "PROGRESS", Path(d) / "progress"), \
+                patch.object(runner, "git", side_effect=fake_git):
             journal = Path(d) / "pending.json"
-            journal.write_text(json.dumps({"topic": "one"}))
-            with self.assertRaises(RuntimeError):
-                runner.confirm("one")
-            self.assertTrue(journal.exists())
+            journal.write_text(json.dumps(dict(base="b1", entries=[dict(topic=topic, path=None, commit="c1")])))
+            runner.confirm(topic)
+            self.assertFalse(journal.exists())
 
     def test_prose_token_gate_after_skill_check(self):
         decks = {(lang, "xiaohongshu"): {"cards": [{"lead": lead}]}
@@ -144,8 +160,8 @@ class RepairTests(unittest.TestCase):
         from contextlib import redirect_stderr
         from io import StringIO
         with patch.object(runner, "run") as run, redirect_stderr(StringIO()):
-            for args in (["run"], ["run", "--rounds", "1"], ["run", "--push"],
-                         ["pilot", "--topics", "X", "--push"]):
+            for args in (["run"], ["run", "--push"],
+                         ["pilot", "--topics", "X", "--push"], ["status", "--push"]):
                 with patch.object(sys, "argv", ["pi_repair.py", *args]), self.assertRaises(SystemExit):
                     runner.main()
             run.assert_not_called()
@@ -277,11 +293,11 @@ class RepairTests(unittest.TestCase):
         title = f"notes({topic}): reconcile bilingual explanations and regenerate six verified exports"
 
         def fake_git(*args):
-            if args == ("rev-list", "--reverse", "b0..c1"):
+            if args == ("rev-parse", "HEAD"):
                 return "c1"
             if args == ("rev-list", "b0..c1"):
                 return "c1"
-            if args == ("log", "-1", "--format=%s", "c1"):
+            if args[:3] == ("log", "-1", "--format=%s"):
                 return title
             if args == ("-c", "core.quotepath=false", "diff", "--name-only", "c1^", "c1"):
                 return f"{rel}/en/wechat/content.json"
@@ -289,7 +305,7 @@ class RepairTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as d, patch.object(runner, "STATE", Path(d)), \
                 patch.object(runner, "PROGRESS", Path(d) / "progress"), \
-                patch.object(runner, "push", return_value="c1"), patch.object(runner, "git", side_effect=fake_git):
+                patch.object(runner, "git", side_effect=fake_git):
             journal = Path(d) / "pending.json"
             journal.write_text(json.dumps(dict(base="b0", entries=[dict(topic=topic, path=None, commit="c1")])))
             runner.confirm(topic)

@@ -426,8 +426,7 @@ def second_opinion(topic, decks, work, concerns=()):
 
 BRANCH = "main"
 PROGRESS = STATE / "progress"
-GLOBAL_FAILURES = ("Pi temporarily unavailable", "stopped during Pi retry", "less than 10 GB free",
-                   "cannot reach origin")
+GLOBAL_FAILURES = ("Pi temporarily unavailable", "stopped during Pi retry", "less than 10 GB free")
 
 
 def fatal(exc):
@@ -586,26 +585,6 @@ def git(*args):
                                             output=done.stdout, stderr=detail)
 
 
-def push():
-    commit = git("rev-parse", "HEAD")
-    detail = ""
-    delays = (5, 15, 45, 90)
-    for attempt in range(len(delays) + 1):
-        try:
-            git("push", "origin", f"{commit}:refs/heads/{BRANCH}")
-            if git("ls-remote", "--heads", "origin", BRANCH).split()[0] == commit:
-                if git("rev-parse", "HEAD") != commit:
-                    raise RuntimeError("main advanced during push")
-                return commit
-            detail = "remote head differs"
-        except (subprocess.SubprocessError, IndexError) as exc:
-            detail = " ".join(str(exc).split())[-200:]
-        if (STATE / "STOP").exists() or attempt == len(delays):
-            break
-        time.sleep(delays[attempt])
-    raise RuntimeError("push not confirmed; pending journal retained" + (f" ({detail})" if detail else ""))
-
-
 def validate_ready(topic, ready):
     from build_site import read_cards
     original = note_dir(ROWS[topic])
@@ -647,7 +626,7 @@ def rollback(rel, base):
 
 
 def publish(topic, ready):
-    """One durable commit per topic. A push failure is recorded; the journal keeps it for retry."""
+    """One durable local commit per topic; nothing is pushed to any remote."""
     if git("branch", "--show-current") != BRANCH or git("status", "--porcelain"):
         raise RuntimeError("expected clean main")
     folder = note_dir(ROWS[topic])
@@ -691,7 +670,7 @@ def publish(topic, ready):
     try:
         confirm(topic)
     except Exception as exc:
-        message = record_error(topic, "push", exc)
+        message = record_error(topic, "commit", exc)
         event(topic, "error", error=message, path=str(ready), commit=entry["commit"])
 
 
@@ -702,7 +681,7 @@ def journal_entries(journal):
 
 
 def resolve_entries(journal, head):
-    """Bind journal entries to their exact commits before anything is pushed again."""
+    """Bind journal entries to their exact local commits before accepting them."""
     entries = journal_entries(journal)
     if journal.get("entries") and entries and not entries[-1].get("commit"):
         entries = entries[:-1]
@@ -736,7 +715,7 @@ def resolve_entries(journal, head):
 
 
 def confirm(topic):
-    commit = push()
+    commit = git("rev-parse", "HEAD")
     journal_path = STATE / "pending.json"
     journal = read(journal_path) if journal_path.exists() else dict(base=commit, entries=[dict(topic=topic)])
     entries = resolve_entries(journal, commit)
@@ -850,15 +829,7 @@ def run(rounds):
         raise RuntimeError("run only from main")
     journal_path = STATE / "pending.json"
     journal = read(journal_path) if journal_path.exists() else None
-    try:
-        remote = git("ls-remote", "--heads", "origin", BRANCH).split()
-    except subprocess.SubprocessError as exc:
-        record_error("-", "startup", exc)
-        raise RuntimeError("cannot reach origin; resume when network is available") from None
     head = git("rev-parse", "HEAD")
-    allowed = {head} | ({journal["base"]} if journal else set())
-    if not remote or remote[0] not in allowed:
-        raise RuntimeError("sync main first; refusing to push unrelated commits")
     if git("status", "--porcelain"):
         raise RuntimeError("worktree dirty; inspect journal before resuming")
     if journal:
@@ -934,7 +905,8 @@ def main():
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument("--rounds", type=int)
     scope.add_argument("--all-existing", action="store_true", help="verify coverage and drain the snapshot")
-    parser.add_argument("--push", action="store_true", help="allow run to commit and push to main")
+    parser.add_argument("--push", action="store_true",
+                        help="accepted for compatibility; topics are only committed locally")
     parser.add_argument("--topics", nargs="+")
     parser.add_argument("--attempts", type=int, choices=(1, 2, 3))
     args = parser.parse_args()
@@ -943,10 +915,10 @@ def main():
     if bool(args.topics) != (args.action == "pilot"):
         parser.error("--topics required for pilot only")
     if args.action == "run":
-        if not args.push or (not args.all_existing and (not args.rounds or args.rounds < 1)):
-            parser.error("run requires --push and either --all-existing or positive --rounds")
+        if not args.all_existing and (not args.rounds or args.rounds < 1):
+            parser.error("run requires either --all-existing or positive --rounds")
     elif args.push or args.rounds is not None or args.all_existing:
-        parser.error("--push and --rounds apply only to run")
+        parser.error("--push, --rounds and --all-existing apply only to run")
     STATE.mkdir(parents=True, exist_ok=True)
     if args.action == "status":
         print(json.dumps(summary(queue()), ensure_ascii=False))
