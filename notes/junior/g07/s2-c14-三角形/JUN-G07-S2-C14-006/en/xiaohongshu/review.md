@@ -57,3 +57,11 @@ Bilingual bundle hash: eeed024295b068e2c67a6b62aab6551e8fc05b77fc89152775c5417e7
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · JUN-G07-S2-C14-006 · xhs-en
+
+- 改动　第3页例题的“配对”区块只列出 A↔D、B↔E、C↔F，没有说明这些对应为何成立；这是七年级用 SSS 时的关键步骤。已将中英文该区块改为用 AB=DE、BC=EF 的公共端点推出 B↔E，再得 A↔D、C↔F，并用 CA=FD 核对。其余页面的条件、结论、练习及答案均经独立核验，未发现数学错误或提前泄题。
+- 演算　例题三边 5、6、7 满足 5+6&gt;7，非退化；AB=DE=5 与 BC=EF=6 的公共端点给出 B↔E，故 A↔D、C↔F，且 CA=FD=7 相符，三对对应边相等，由 SSS 得 △ABC≌△DEF。练习三边 4、5、6 满足 4+5&gt;6；PQ=XY=4、QR=YZ=5、RP=ZX=6，公共端点 Q↔Y，故 P↔X、R↔Z，△PQR≌△XYZ，依据 SSS，顶点顺序与对应关系一致。
+- 另一次模型复核　逐页核对：判定条件中，△ABC≌△DEF 对应 AB=DE、BC=EF、CA=FD，三组对应边齐全，MathML 标签闭合且对应关系正确。例题的三边长度为 5、6、7，满足三角形不等式 5+6&gt;7；AB=DE、BC=EF 的公共端点分别为 B、E，因此 B↔E，其余顶点为 A↔D、C↔F，CA=FD 成立，结论 △ABC≌△DEF（SSS）正确。练习题的三边长度为 4、5、6，满足 4+5&gt;6；三边长度互异，因此配对 PQ↔XY（4）、QR↔YZ（5）、RP↔ZX（6），公共端点给出 P↔X、Q↔Y、R↔Z，答案 △PQR≌△XYZ 及 SSS 依据正确。中英文条件、公式、结论和易错点一致；原稿的对应顶点条件未丢失，现稿仅补充“公共端点”推理；阅读稿中的“不需证角”“三组边配对”“顶点顺序一致”等关键讲解均保留，各渠道差异仅为提示语措辞。图集说明将一、二、三道刻痕分别对应 AB=DE、BC=EF、CA=FD，其数学对应正确，但不能据此确认图像像素或几何；本题长度无量纲，无单位问题。未发现实质缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
