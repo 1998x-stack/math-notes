@@ -59,3 +59,11 @@ Bilingual bundle hash: fd5caadb5dbd3d9ba0577605d32ec0dc07691bb62aac0bbbda948f3d1
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · PRI-G06-S1-C03-002 · wechat-zh-cn
+
+- 改动　英文第3页阅读稿加权文本实测143.6超过135。该页 Ratio 原句 compares two numbers of the same or different kinds 未体现前项、后项可为任意两个数，且 Division and fraction 句重复 denominator。改为 links any two numbers, same or different kinds 并用 integer numerator and denominator, denominator not 0 保留全部条件；标题压为 Division, fraction，使该页字符数回到预算内。中文与其他页无缺陷，未改动。
+- 演算　独立核验：6:3=6÷3=6/3=2，与例题页一致；练习8:4=8÷4=8/4=2，与答案页一致。三种写法的后项、除数、分母均须非0；分数形式要求分子、分母为整数且分母非0，未删除任何条件。
+- 另一次模型复核　复核例题：6:3=6÷3=6/3=6÷3=2，其中6/3=2（6÷3=2），故结果2，与中英文卡片一致。练习：8:4=8÷4=8/4=8÷4=2（8/4=2），答案页推导正确。笔误核查显示无错误。MathML分子分母、运算符及b≠0条件均正确；比的后项、除法的除数、分数的分母不能为0的条件在公式、讲解和对比页可读到，阅读稿“后项、除数、分母均不能为0”未遗失关键条件。中英文在比是关系、除法是运算、分数是数，以及“a/b此处为商、小学分数分子分母为整数”的限定上对应一致。8:4练习未在前页原样解答，答案位于下一页且保留改写与求值推理；无单位或适用条件被偷换。gallery_alt中“6个点每3个一组，共2组”与6÷3=2相符，仅核对说明中的数学，不据此确认图像。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
