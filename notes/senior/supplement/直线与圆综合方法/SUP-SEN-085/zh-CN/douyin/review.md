@@ -62,3 +62,11 @@ Bilingual bundle hash: aa5d217e49328293d50da9b643a3eb9e07b31fb6edf5b4b45461198ae
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-SEN-085 · douyin-zh-cn
+
+- 改动　第1页封面在两版中均先用 P 却未说明 P 是圆上一点，英文条件句“Only when P is on the circle.”还是残句；中文条件句也缺少主语“该公式”。因此仅将该页导语补明 P 的位置，并把条件改为完整的“该公式只适用于 P 在圆上”/“The formula applies only when P lies on the circle.”。其余例题、练习、反馈及公式经核验无数学错误，未改。
+- 演算　设圆心 C(a,b)、半径 r，P(x₀,y₀) 在圆上，u=x₀−a，v=y₀−b。由 CP⊥PX 得 u(x−x₀)+v(y−y₀)=0；又因 P 在圆上，u²+v²=r²，故 u(x−a)+v(y−b)=u[(x−x₀)+u]+v[(y−y₀)+v]=0+r²，推导式正确。例 P(3,4)：3x+4y=25，且 3·3+4·4=25，原点到直线距离 25/5=5=r，正确。练习 P(4,3) 满足 (4−1)²+(3−2)²=10；代入得 3(x−1)+(y−2)=10，即 3x+y=15，且 3·4+3=15，圆心(1,2)到直线距离 10/√10=√10=r，反馈正确。
+- 另一次模型复核　逐项核算：设 u=x₀−a、v=y₀−b，P 在圆上给出 u²+v²=r²；由 CP⊥PX 得 u(x−x₀)+v(y−y₀)=0，代入 x₀=a+u、y₀=b+v 即得 u(x−a)+v(y−b)=u²+v²=r²，推导正确。例题圆 x²+y²=25、P(3,4)：9+16=25，切线 3x+4y=25 过 P，法向量 (3,4) 与半径同向，正确。练习圆 (x−1)²+(y−2)²=10、P(4,3)：(4−1)²+(3−2)²=10，u=3、v=1，故 3(x−1)+(y−2)=10，即 3x+y=15；P 满足 3·4+3=15，圆心(1,2)到直线距离为 |3+2−15|/√(3²+1²)=10/√10=√10=r，正确。圆上一点一条切线且垂直半径、圆外两条、圆内无实切线均正确。练习页未提前给出答案，反馈页位于其后且给出代入、过点与距离检查；中英文条件与关键推理一致，原稿到交付稿未遗失条件，个别英文措辞仅作同义展开。MathML 的公式结构、上下标及符号匹配；本题无单位。reading 与 gallery_alt 均为空，无额外图文条件可核对，不据此确认像素或几何。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
