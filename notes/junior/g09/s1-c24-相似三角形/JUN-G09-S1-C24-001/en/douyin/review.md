@@ -58,3 +58,11 @@ Bilingual bundle hash: bd0757c2e6158695a77c0b46b057a30f0f0a2722766de666885d26e98
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · JUN-G09-S1-C24-001 · douyin-en
+
+- 改动　第1页英文 takeaway 中“means”同时作动词和名词（Proportional means ... product of means），造成歧义，且漏译“不只比大小”；改为“Proportionality is not just about size: product of means = product of extremes.”，中文及公式无需改动。
+- 演算　2/3=4/d 交叉相乘得 2d=3×4=12，故 d=6；检验 2/3=4/6 且 2×6=3×4。练习 3/x=5/10 交叉相乘得 3×10=5x，即 5x=30，x=6；检验 3/6=1/2=5/10，且 x=6&gt;0，分母 b、d、x 均非零。
+- 另一次模型复核　逐页核算：概念页 a/b=c/d ⇔ ad=bc 在 b、d 非零时成立；四条均为正长度时条件更充分，中英文一致。例题 2/3=4/d，交叉相乘得 2d=12，d=6；验证 2/3=4/6 且 2×6=3×4=12。练习 3/x=5/10，x&gt;0，交叉相乘得 3×10=5x，即 5x=30，x=6；回代 3/6=1/2、5/10=1/2，成立。练习未在前页原样解答，且答案与理由页保留交叉相乘、求解及回代检验的关键步骤。总结页的互逆关系、外项 a、d、内项 b、c、正长度及分母非零条件完整，中英文一致。阅读稿补充的 2/3=4/6、2∶3=4∶6 及“两组比相等”等说明数学上正确，未丢失原卡片关键条件；图集说明中的 2、3、4、6 与两组比相等仅作数学一致性核对，不据此确认图形像素或几何绘制。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
