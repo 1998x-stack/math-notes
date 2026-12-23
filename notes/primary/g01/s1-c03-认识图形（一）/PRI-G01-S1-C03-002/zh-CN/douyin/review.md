@@ -12,3 +12,11 @@ Edition: zh-CN/douyin
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
 - Publication remains reviewing; math and visual pending.
+
+
+## Pi 双语修订记录 · PRI-G01-S1-C03-002 · douyin-zh-cn
+
+- 改动　第3页takeaway原句只作抽象否定，未说明展开为何能数全，改为说明平铺后可数到被挡住的面；第4页lead与cue、takeaway重复“先作答/先判断”，改为比较面数和形状的操作指令且不泄题；第5页检查句缺少因果连接，补“所以/so”说明B因只有5个面而不是正方体。英文同步修改，保留原数字、条件与答案。
+- 演算　正方体有6个面，每个面都是同样大的正方形；立体图中可见3个面，另外3个面被遮住。沿棱剪开并展开后，6个正方形面全部平铺，因此展开图能数全6个面。练习中A有6个面且都是同样大的正方形，符合正方体特征；B只有5个面，其中4个是三角形、1个是正方形，面数和形状都不符合，所以唯一答案是A。
+- 另一次模型复核　已逐页核算：正方体有6个正方形面，且这6个面大小相同；展开正方形纸盒时，展开图平铺全部6个面，因此被遮挡的3个面也能计入；B有4个三角形面和1个正方形面，共5个面，不符合正方体有6个面的条件，A的6个面都是同样大的正方形，故判断成立。练习页未在前页原样给出答案；拆开纸盒和展开图等关键推理仍保留在卡片中。中英文在面数、形状、单位、结论及适用条件上对应一致；图注的数学内容与6面结构一致，但未据此确认像素或实际图形几何。阅读稿中拿起积木和比较形状属于导入活动，并非解题所需的关键条件，因此未发现实质缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
