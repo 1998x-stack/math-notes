@@ -64,3 +64,11 @@ Bilingual bundle hash: b41316fc62dc1cc8087a477a21277a29881d755244ec20e4f5ab4023a
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SEN-G11-S2-C13-003 · douyin-en
+
+- 改动　第1页六版共同警告对应的导语只报“8 张卡片”这一目录信息，未点明本课运算主线；改为直接给出 a+bi、i²=−1 与共轭，使封面具备数学信息量。第4页英文标题 Division by conjugate 易被理解为除以共轭，改为 Division using the conjugate；同页英文 takeaway 的双 by 句法改为明确的 To divide by z₂…，中文无需改动。
+- 演算　独立核验一般式：z₁=a+bi、z₂=c+di 时，(a+bi)(c+di)=ac+adi+bci+bdi²=(ac−bd)+(ad+bc)i；除法先乘共轭得 z₁z̄₂=(ac+bd)+(bc−ad)i，故 Re=(ac+bd)/(c²+d²)、Im=(bc−ad)/(c²+d²)，且 c²+d²&gt;0 当且仅当 z₂≠0。例题 z₁=2+3i、z₂=1−2i：和为 3+i；积为 2−4i+3i−6i²=2−i+6=8−i。练习 z₁=3+i、z₂=1−2i：(3+i)(1+2i)/(1²+2²)=(3+6i+i+2i²)/5=(1+7i)/5=1/5+7/5 i，与答案卡一致；分母 5≠0，解唯一。
+- 另一次模型复核　已逐项核算：设 z₁=a+bi、z₂=c+di，则加减法与乘法公式正确；除法同乘 c−di 后，分母为 c²+d²，且 c²+d²&gt;0 等价于 z₂≠0；展开 z₁(c−di)=ac+bd+(bc−ad)i，故 Re=(ac+bd)/(c²+d²)、Im=(bc−ad)/(c²+d²) 无误。例题 z₁=2+3i、z₂=1−2i：和=3+i；积=2−4i+3i−6i²=8−i，与卡片一致。练习 z₁=3+i、z₂=1−2i：分子分母同乘 1+2i，得 (3+i)(1+2i)/5=(1+7i)/5=1/5+7/5 i；提示、验算和答案均正确，且该题未在前页原样解答。中英文公式、条件、术语及结论一致，MathML 结构与公式对应且标签闭合；无图形参数或单位需核。阅读稿及 gallery_alt 为空，无独有数学条件遗失；原稿与现稿仅有封面提示等非数学措辞调整，未发现实质缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
