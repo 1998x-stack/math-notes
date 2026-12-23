@@ -60,3 +60,11 @@ Bilingual bundle hash: 86aa7fbbfcdeef778feca7f7eac85e7b54528f264e89da0efd0f69b11
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · PRI-G05-S1-C05-005 · douyin-zh-cn
+
+- 改动　第1页封面 lead 使用未定义的 AB，并未说明面积 9 cm² 对应的底 6 cm、高 3 cm，改为直接给出底和高，使封面独立可读。第2页 lead 的“顶点到 AB 的距离”若 AB 指线段，顶点沿平行线移到端点外时垂足可能不在线段上；改为“到 AB 所在直线的垂直距离”，明确高的定义。第3页 lead 只写“两个三角形”，图中可能涉及多个三角形，改为明确 △ABC 与 △ABD 同底 AB、高都是 3 cm。英文同步作对应修订，保留原有数字、单位与数学条件。
+- 演算　示例中 AB=6 cm，C、D 在距 AB 所在直线 3 cm 的平行线上，所以 S(△ABC)=S(△ABD)=6×3÷2=9 cm²；即使垂足落在 AB 的延长线上，顶点到 AB 所在直线的垂直距离仍是 3 cm，高不变。练习中 AB=8 cm，C、D 在 AB 上方 4 cm 的平行线上，S(△ABC)=S(△ABD)=8×4÷2=16 cm²；第5页只提问，第6页才给出答案，未提前泄题。
+- 另一次模型复核　核算：△ABC、△ABD 均以 AB=6 cm 为底；C(1,3)、D(4,3) 到 AB 所在直线 y=0 的垂直距离均为 3 cm，故面积均为 6×3÷2=9 cm²，与 MathML 中的 6×3/2=9 一致。取边界情况验证：顶点移到 A、B 正上方，或平移到 AB 延长线外如 (10,3) 时，高仍为 3 cm，面积仍为 9 cm²。若只有公共底而高分别为 3、4，面积是 9、12 cm²，说明“只共底不够”。练习中 AB=8 cm，C、D 在 AB 上方 4 cm 的同一平行线上，垂直高均为 4 cm，面积均为 8×4÷2=16 cm²；即使顶点位于 A、B 正上方或线段外，高度仍为 4 cm，面积仍为 16 cm²。前页没有提前解答 8×4÷2。中英文的条件、结论和 MathML 一致。概念稿将“高”明确为顶点到 AB 所在直线的垂直距离，避免垂足落在线段外时的歧义；图形参数给出的 AB 与 CD 平行、CF⊥AB、DG⊥AB 及两高均为 3，与文字相符。阅读稿中的同一平行线、垂直距离、分别求两面积、对应高等等价条件在卡片中均有体现，关键推理没有遗失。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
