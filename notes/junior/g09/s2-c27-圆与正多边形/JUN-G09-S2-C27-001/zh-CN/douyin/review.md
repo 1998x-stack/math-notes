@@ -63,3 +63,11 @@ Bilingual bundle hash: 21777e0f557d8a65c2ffdb07ab7abc4fcc1c19151052ac559012ee315
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · JUN-G09-S2-C27-001 · douyin-zh-cn
+
+- 改动　第6页英文例题卡片在三个英文平台均报 block child overflow: P。原第二区块正文较长，窄屏换行后超出区块高度；现将其压缩为一行“AB: chord; OA, OB: radii.”，保留 AB 为弦、OA 与 OB 为半径的完整含义，未改公式、题设或数字。
+- 演算　例题：r=3，d=2r=2×3=6；A、B 为圆上不同点，所以 AB 是弦（若过圆心则同时是直径），OA=OB=3 均为半径。练习：r=4 cm，d=2×4=8 cm；OA=OB=4 cm，因为同圆半径相等。核验无误。
+- 另一次模型复核　复核例题：r=3 时 d=2×3=6（原题无单位）；A、B 为圆上不同点，AB 必为弦（若为对径点则同时是直径，仍不改变其为弦），且 OA=OB=3。复核练习：r=4 cm 时 d=2×4=8 cm，OA=OB=4 cm，因为二者都是同一圆的半径；A、B 不同只保证 AB 为弦，对径情形下半径相等仍成立。答案页结论与 cm 单位中英一致。图形参数为 O=(0,0)、半径 2、A=(2,0)、B=(0,2)，两点均在圆上，OA=OB=2，AB=2√2 为弦，∠AOB=90° 为圆心角，参数自洽。MathML 的 d=2r、2×3=6、2×4=8 结构正确。中英文对圆心角、圆周角、优弧、劣弧、半圆及直径的条件一致；直径端点对应两个半圆，不套用优弧或劣弧，适用条件正确。阅读稿的 r=3→d=6 已由例题保留；∠ACB 是圆周角的补充示例，需 A、B、C 为不同点，通常标号约定下成立，卡片正文的圆周角定义本身不依赖该示例。gallery_alt 中“C 在圆上”在数学上可成立，但未据此确认图像像素或几何。练习未在前页原样解答，答案页给出了 OA=OB 的关键理由，原题条件未被偷换，无实质缺失。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
