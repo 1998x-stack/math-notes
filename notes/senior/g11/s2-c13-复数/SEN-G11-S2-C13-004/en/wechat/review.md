@@ -64,3 +64,11 @@ Bilingual bundle hash: de509375f4748a55baa51cfa5bef248b87fd2a184e228292754567cbd
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SEN-G11-S2-C13-004 · wechat-en
+
+- 改动　六版 baseline 无漂移、无硬错误；唯一实质缺陷是第 3 页（非零复数的立方根）的 takeaway 在六版中都以裸文本 r^{1/3} 书写（plain_scripts 警告），属于正文裸露 LaTeX/脱字符写法，非公式区。已将该字段改为 Unicode ∛r，中英文保持相同的数字与数学运算符序列（3、∛r、2π/3），其余文案未动。cover 页的 text_only_cover 只是封面无图的提示，封面文字本身完整可读，不属于内容缺陷，故不改动。
+- 演算　独立核验：w²=3+4i 时设 w=x+yi，得 x²−y²=3、2xy=4，又 |w²|=5 给出 x²+y²=5，故 x²=4、y²=1，再由 xy=2&gt;0 取同号，得 w=±(2+i)；代回 (2+i)²=3+4i 成立。w²=−9 得 w=±3i，而主值 √(−9)=3i。8 的立方根由 2·cis(2kπ/3) 得 2、−1+√3i、−1−√3i，三者立方均为 8（如 (−1+√3i)²=−2−2√3i，再乘 (−1+√3i) 得 8）。ω=(−1+√3i)/2 满足 ω³=1。各页题目、公式、单位、上标与答案均无数学错误。
+- 另一次模型复核　逐页核算：a&gt;0 时主值 √(−a)=i√a，而 w²=−a 的两解为 ±i√a，个数区分正确；z=r cis θ（r&gt;0）时，由棣莫弗公式，(r^(1/3) cis(θ/3+2kπ/3))³=r cis(θ+2kπ)=z，k=0,1,2 给出 3 个不同根；z=0 时 w³=0 仅有 w=0。例题中 x²−y²=3、x²+y²=|3+4i|=5、2xy=4，解得 x²=4、y²=1，且 xy=2&gt;0，故 w=±(2+i)，代回平方均为 3+4i。练习答案 √(−9)=3i、w²=−9 的解为 ±3i、8 的立方根为 2 与 −1±√3 i 均正确，后两根模为 2、辐角为 ±2π/3，立方均为 8。1 的立方根 1、ω、ω² 及 ω 的表达式正确。中英文条件、结论、单位与题设一致；MathML 结构完整且与文字式等价；原稿中的 r^(1/3) 改写为 ∛r 不改变含义；阅读稿无额外条件或讲解遗失。未发现实质数学缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
