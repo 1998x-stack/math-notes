@@ -59,3 +59,11 @@ Bilingual bundle hash: 383d5e5fb3d8262863acc0d95174187118338eebbdbe381ad7c871da7
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-PRI-064 · xhs-zh-cn
+
+- 改动　第2页英文在三平台均报 block child overflow（P），对应区块正文过长；将两段英文压缩为“AA′ is perpendicular to axis l.”和“AM=MA′; axis points stay fixed.”，保留 AA′、l、AM=MA′ 及垂直、平分、轴上点不动条件，中文未改。第1页六版仅报 text_only_cover 警告，属封面无图，允许的正文键不能增补图形，故未以文字硬修。其余例题、练习及反馈计算无误。
+- 演算　对称轴 x=3：A(1,2) 对应 A′(2·3−1,2)=A′(5,2)，B(1,4) 对应 B′(6−1,4)=B′(5,4)，C(3,1) 在轴上，故 C′=C(3,1)。练习轴 x=2：P(0,3) 对应 P′(2·2−0,3)=P′(4,3)，Q(1,1) 对应 Q′(4−1,1)=Q′(3,1)，R(2,4) 在轴上，故 R′=R(2,4)。核验：PP′ 中点为 (2,3)，QQ′ 中点为 (2,1)，均在 x=2 上，且 PP′、QQ′ 水平，故 x=2 垂直平分这两条线段；答案与反馈一致。
+- 另一次模型复核　已逐页复核中英文卡片、公式与答案。关于直线 x=a 的对称变换为 (x,y)↦(2a−x,y)。例题 a=3：A(1,2)→A′(5,2)，B(1,4)→B′(5,4)，C(3,1) 在轴上保持不变；AA′、BB′ 的中点横坐标均为 3，分别位于 y=2、y=4，故都被 x=3 垂直平分。练习 a=2：P(0,3)→P′(4,3)，Q(1,1)→Q′(3,1)，R(2,4) 在轴上不变；PP′、QQ′ 的中点分别为 (2,3)、(2,1)，答案与公式一致。概念中的垂直、平分条件及轴上点不动均已说明，回顾页还明确限定“非轴上的点”，边界情形无矛盾。中英文条件、坐标、结论一致；英文正文将“连接对应点的线段垂直于轴”具体表述为“AA′ 垂直于轴 l”，结合本页对象和公式不构成实质条件遗失。MathML 结构与数值均正确，坐标无单位要求。未发现需修复的数学缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
