@@ -60,3 +60,11 @@ Bilingual bundle hash: 9301f0240bc287576b18612f02ef401f88258fec2841ef70397df70a4
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-PRI-066 · wechat-zh-cn
+
+- 改动　第4页英文第2区块原句“Unrolls to a rectangle: 2πrh.”可能被误读为长方形本身而非其面积，与中文“面积 2πrh”不一致，补为“of area 2πrh”。第6页英文 takeaway“overlap and thickness extra”缺少谓语，语法残缺且易生歧义，补为“are extra”。中文稿、公式、数值、单位与练习均核对无误；六版封面纯文字是版式警告，不涉及正文数学内容，本次不改结构。
+- 演算　例题：底面 4×3=12（dm²），侧面 2×(4×2)+2×(3×2)=16+12=28（dm²），合计 12+28=40（dm²），与第3页一致。无盖圆柱只需 1 个底圆 πr² 加侧面展开长方形面积 2πrh，不能加第二个底。练习核验：底面 5×4=20（dm²），侧面 2×(5×3)+2×(4×3)=30+24=54（dm²），合计 20+54=74（dm²）；第5页未提前给出答案，第6页答案正确。
+- 另一次模型复核　复核各页：概念页无盖长方体公式 S=lw+2lh+2wh 正确。例题 4×3+2×4×2+2×3×2=12+16+12=28，合计40 dm²，确为5个面。无盖圆柱公式 S=πr²+2πrh 正确，侧面展开长方形长为圆周长2πr、宽为h，且说明只保留一个圆底。练习水箱 5×4+2×5×3+2×4×3=20+30+24=74 dm²；答案页分面与单位dm²正确，未在前页求解，且明确上面不计。中英文参数、结论、单位及“搭接与厚度另计”的适用条件一致。与original相比，中英文均未丢失数学条件；英文圆柱侧面仅将“of area 2πrh”改为“: 2πrh”，含义未变。阅读稿及gallery_alt为空，无额外数学条件或图片说明可核。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
