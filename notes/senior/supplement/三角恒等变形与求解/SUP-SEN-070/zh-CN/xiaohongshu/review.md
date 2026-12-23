@@ -60,3 +60,11 @@ Bilingual bundle hash: 22fa289bfcc613ed587eed1a35eb7fee961bdbf0db783086b2bc696c9
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-SEN-070 · xhs-zh-cn
+
+- 改动　Page 3: in English, the lead/takeaway used &#x27;x&#x27; both for the angle and for the horizontal coordinate, and the caption &#x27;mirror in y-axis&#x27; was awkward; the longer lead also pushed the cue/takeaway row outside the editorial frame. I shortened the lead, clarified the cue/takeaway as the x-coordinate flipping sign, and made the caption idiomatic. In Chinese, &#x27;x 取反&#x27; was ambiguous with the angle x, so I changed it to &#x27;横坐标取反&#x27;. No formulas, figures, exercises, or answers were changed.
+- 演算　At x=π/6, the point is (cos π/6, sin π/6)=(√3/2,1/2). Adding π gives 7π/6 with point (−√3/2,−1/2), so sin(π+π/6)=−1/2=−sin(π/6). Replacing x by π−x gives 5π/6 with point (−√3/2,1/2), so cos(π−π/6)=−√3/2=−cos(π/6). For the practice, π+π/9=10π/9 lies in quadrant III, so sin(π+π/9)&lt;0; π−π/9=8π/9 lies in quadrant II, so cos(π−π/9)&lt;0.
+- 另一次模型复核　逐项核算：设单位圆上 P(cos x, sin x)。绕原点旋转 π 得 (−cos x, −sin x)，故 sin(π+x)=−sin x；关于 y 轴反射得 (−cos x, sin x)，故 cos(π−x)=−cos x。两式对任意实数 x 成立，无额外适用条件。取 x=π/6：sin(7π/6)=−sin(π/6)=−1/2，在第三象限；cos(5π/6)=−cos(π/6)=−√3/2，在第二象限，均正确。练习中 π+π/9=10π/9 位于第三象限，故 sin(10π/9)&lt;0；π−π/9=8π/9 位于第二象限，故 cos(8π/9)&lt;0，答案与象限理由一致；练习角为 π/9，未在前页用 π/6 的例中原样解答。图中 A、B、C 的坐标满足单位圆方程，分别对应 30°、210°、150°，与关于原点或 y 轴对称的说明一致，界限参数足够容纳单位圆和标注。MathML 的标签、分数、根式、负号及不等式实体完整；中英文公式、结论、象限说明一致。英文个别提示语如“x-coord”及“flips sign.”较简略，但结合公式、图注和上下文无歧义。阅读稿与 gallery_alt 为空，无独有条件或关键讲解遗失；总公式覆盖全部所教结论。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
