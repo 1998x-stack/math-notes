@@ -61,3 +61,11 @@ Bilingual bundle hash: a13cefbd343a228fba802b547cfb9f99cd20433bd271455ad6988f4fa
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-SEN-053 · douyin-en
+
+- 改动　第1页英文封面 lead 把中文“非圆椭圆”写成 ellipses，与 circles 并列时分类重叠；改为 non-circular ellipses。其余例题、练习与答案核验一致，未改数学条件、公式或图示。
+- 演算　椭圆例：e=c/a=3/5，严格介于0与1之间，确为非圆椭圆；练习：e=5/3，大于1，故为双曲线；反馈与计算一致。
+- 另一次模型复核　逐页核算：椭圆/双曲线定义 e=c/a，其中 a&gt;0；圆 c=0 时 e=0；非圆椭圆 c&gt;0 且 c&lt;a，故 0&lt;e&lt;1；双曲线 c&gt;a，故 e&gt;1；抛物线按焦点—准线定义 e=1，分类范围正确。例 a=5、c=3 得 e=3/5，满足 0&lt;3/5&lt;1，判为非圆椭圆；练习仅在前页给出 a=3、c=5、a&gt;0，未提前解答，隔页得 e=5/3&gt;1，且 a&gt;0，故为双曲线（相应 b=√(5²−3²)=4，参数可行），未偷换条件。练习答案页的 e&gt;1 与 a&gt;0 足以在椭圆/双曲线参数语境下判定双曲线，学生仍可从前页读到公式、参数约束和范围。中英文定义、例子、练习、答案与总结一致；英文封面补上 non-circular 与中文一致，未遗失原稿条件。各 MathML 的 mi、mo、mfrac 标签配对且分式分子分母正确；离心率为无量纲比值，无需单位。未发现实质缺陷或需换题、重画之处。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
