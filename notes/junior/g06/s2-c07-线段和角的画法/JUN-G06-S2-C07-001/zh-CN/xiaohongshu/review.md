@@ -57,3 +57,11 @@ Bilingual bundle hash: 08063c4585bd331ec2d4a34d340631d5d4c70e9fbcec68fdc04286b49
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · JUN-G06-S2-C07-001 · xhs-zh-cn
+
+- 改动　第3页中文图注原为“AB=8，M 为中点，所以 AM=MB=4。”其中“M 为中点”未明说中点属于哪条线段，且8与4未交代采用同一长度单位，读者可能误解数值含义。现改为“M 是 AB 的中点”并补充“同一长度单位”，与图中A、M、B的位置及数值一致；其余例题、练习与答案计算正确，未改动。
+- 演算　第3页：A、M、B 的横坐标依次为0、4、8，AB=8，M为AB中点，故AM=MB=4，且4+4=8。第4页：AB=10，M为AB中点，AM=MB=10÷2=5；第5页练习：CD=12，N为CD中点，CN=ND=12÷2=6，6+6=12，条件充分且解唯一，答案页未提前泄题。
+- 另一次模型复核　未发现实质数学缺陷。线段定义、记号|AB|、有限可度量及“两点之间线段最短”表述正确，中英文一致。中点关系AM=MB=AB÷2；图形参数A(0,0)、B(8,0)对应AB=8，中点应为(4,0)，故AM=MB=4，与图注及图集说明中的数学一致（不据此确认像素或外观）。例题AB=10得AM=10/2=5，且AM=MB=5；练习题CD=12、N为中点，得CN=ND=12/2=6，前页仅用AB=10作同类示例，未原样解答练习。答案页CN=6并以6+6=12检验，推理完整。MathML分别表示|AB|及CN=12÷2=6，结构正确。阅读稿补充的“AB=8 cm，则AM=MB=4 cm”与此前“同一长度单位”无冲突，属于具体单位示例；独有提示“先找端点、再检查长度相等”是补充识别方法，卡片中中点条件和分半推理仍可读到，未遗失原题条件，也未偷换数值或单位。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
