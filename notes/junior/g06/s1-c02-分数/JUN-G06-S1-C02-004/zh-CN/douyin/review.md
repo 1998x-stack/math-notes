@@ -61,3 +61,11 @@ Bilingual bundle hash: f6fd4af0673f0c631cb2859ddc20d249853f5a0e53187a11c62534d6b
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · JUN-G06-S1-C02-004 · douyin-zh-cn
+
+- 改动　第2页英文概念页阅读稿在 wechat、xiaohongshu、douyin 仍出现 block child overflow: P，且源稿 lead 仅写“Match denominators before adding.”，没有说明异分母对应每份大小不同这一关键原因。将 lead 改为说明不同分母对应不等份大小，并把第二块改为更紧凑且明确指代分子、分母的 Multiply top and bottom by the same nonzero number.，既保留原数学条件又减少该页英文段落占用。中文第2页表达完整、无溢出，未改。
+- 演算　独立计算：1/3+1/4=4/12+3/12=7/12；练习：5/6+3/8=20/24+9/24=29/24，且 29 与 24 互质，已是最简分数。两题均以分母最小公倍数作公分母，通分时分子、分母同乘非零数，分数值不变，例题与反馈答案正确。
+- 另一次模型复核　逐页核算：公分母 lcm(3,4)=12，例题 1/3+1/4=4/12+3/12=7/12 正确；练习 5/6+3/8，lcm(6,8)=24，5/6=20/24、3/8=9/24，相加得 29/24，且 gcd(29,24)=1，所以 29/24 已是最简分数；练习页未提前给出答案，后页才给出解题过程。通分原理“分子、分母同乘相同的非零数”、同分母相加“只加分子、分母不变”及最终方法总结均与算式一致，中英文关键条件、术语和结论对应，MathML 分式与运算符结构完整。阅读稿补充的“公分母可取任意正公倍数，通常取最小公倍数”与卡片中“常用最小公倍数”不冲突，卡片仍保留“每份大小不同、因此不能直接相加”和“改写法不改分数值”的关键解释。gallery_alt 中“四份加三份得七份”对应 4/12+3/12=7/12，数学关系正确。未发现需修复的实质缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
