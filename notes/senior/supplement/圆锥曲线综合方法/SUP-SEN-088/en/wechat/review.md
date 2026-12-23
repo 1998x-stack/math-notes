@@ -58,3 +58,11 @@ Bilingual bundle hash: 220e6b1a49bcf0ef55db0b0b580894be8a3795b30121d26e0cdf6fd13
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-SEN-088 · wechat-en
+
+- 改动　第2页和第6页在 A≠0 的判别式结论中只写“两个/一个二重/无”及“two/one double/none”，未说明所计对象是交点，英文“one double”也不完整，易与根的重数或其他对象混淆。本次在第2页与第6页同步补出“交点/intersection”，保留原有的 Δ 符号、数值和结论不变。
+- 演算　例：联立 y²=4x 与 y=x+1，得 (x+1)²=4x，即 x²−2x+1=0；A=1，Δ=(−2)²−4·1·1=0，唯一根 x=1，代回得 y=2，交点为 (1,2)。练习：联立 x²−y²=1 与 y=x+1，得 x²−(x+1)²=1，化简为 −2x−2=0；A=0、B=−2，是一次方程，解得 x=−1、y=0，代回 (−1)²−0²=1 成立，只有一个公共点，不能用 Δ。
+- 另一次模型复核　逐页核算：方法页对 At²+Bt+C=0 分类正确：A≠0 时 Δ=B²−4AC，Δ&gt;0、=0、&lt;0 分别对应两个实交点、一个二重交点、无实交点；A=0 时退化为一次方程，B=0 时须另查恒等或矛盾。例题代入 y=x+1 到 y²=4x，得 (x+1)²=4x，即 x²−2x+1=0；A=1、Δ=0，根 x=1、y=2，点 (1,2) 同时满足两式，确为一个二重交点。练习 x²−y²=1 与 y=x+1 代入得 x²−(x+1)²=1，即 −2x−2=0，A=0，为一次方程；x=−1、y=0，点 (−1,0) 满足 x²−y²=1 且 y=x+1，故只有一个公共点，不能套二次判别式。答案页与练习、总结页结论一致。中英文数学内容、MathML 上下标与符号对应，术语“二重交点/one double intersection”及适用条件准确；无单位。对照原题与讲解，阅读稿仅将简述展开，未遗失条件或关键推理；无独有阅读条件或 gallery_alt 数学说明需要核对。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
