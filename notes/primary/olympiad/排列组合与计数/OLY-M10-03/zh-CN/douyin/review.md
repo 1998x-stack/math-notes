@@ -61,3 +61,11 @@ Bilingual bundle hash: 3093621f96efda5909d1b16aa7a482c32b56543f87f372dd37427a298
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · OLY-M10-03 · douyin-zh-cn
+
+- 改动　第 5 页练习提示只说固定第一个字母，未限定只与后面的字母配对；按此提示依次固定 A、B、C 会重复列出 BA、CA、CB 等反向配对，虽答案页正确，但方法提示有误导。中英文均补充按字母顺序固定首项并只配后项，以避免漏项和重复。其余例题计数与练习答案核验无误。
+- 演算　独立核算：从 A、B、C 中不重复取 2 个，排列为 3×2=6（AB、AC、BA、BC、CA、CB），组合为 6÷2=3（AB、AC、BC）；从 A、B 中取 2 个且计顺序，不重复为 2×1=2（AB、BA），允许重复为 2×2=4（AA、AB、BA、BB）。练习从 A、B、C、D 中不重复取 2 个且不计顺序，应有 C(4,2)=4×3÷2=6 种，所列 AB、AC、AD、BC、BD、CD 完整且无重复。第 5 页提示若只固定首字母而不限制只配后项，会先列 AB 再列 BA，产生重复，故需补足该条件。
+- 另一次模型复核　逐卡复核：从 A、B、C 中不重复选 2 个，考虑顺序为 AB、AC、BA、BC、CA、CB 共 6 种，不考虑顺序为 AB、AC、BC 共 3 种；从 A、B 中选 2 个且考虑顺序，不重复为 AB、BA 共 2 种，允许重复为 AA、AB、BA、BB 共 4 种，均正确。练习从 A、B、C、D 中不重复选 2 个且不考虑顺序，按固定首字母并与后续字母配对得 AB、AC、AD、BC、BD、CD 共 6 种，答案卡与之一致；前一页仅枚举 A、B、C 的 3 个组合，未原样给出本题答案。中英文的条件、计数、答案及“按字母顺序固定首字母并只配后续字母”的方法提示一致，较原稿补充了避免漏项或重复的关键操作且未改变题意。材料无图形参数、MathML 或单位可核，reading 与 gallery_alt 为空，无遗漏的独有阅读条件。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
