@@ -63,3 +63,11 @@ Bilingual bundle hash: e65717511fc40571bdb6b1854d54141395cd99c35e95ae591766a6c7e
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SEN-G11-S1-C07-001 · douyin-en
+
+- 改动　第1页英文三种版式均触发加权文本 122.0 超过 105 的版式失败；原因在封面英文提示重复且偏长，如“Start with n”与正文“Fix n”重复、“Index first”再次提示。本轮仅压缩第1页英文 eyebrow、lead、区块标题、区块正文和 cue，保留主题、n 的含义及原有结构，不改公式与其余页面。
+- 演算　例题 aₙ=2n−1：a₁=2×1−1=1，a₃=2×3−1=5。前n项和关系：n≥2 时 Sₙ−Sₙ₋₁=(a₁+…+aₙ)−(a₁+…+aₙ₋₁)=aₙ；n=1 时无 S₀，故 a₁=S₁。练习 a₁=2、aₙ₊₁=3aₙ−1：a₂=3×2−1=5，a₃=3×5−1=14，答案唯一，且 n 为正整数条件充分。
+- 另一次模型复核　核验通过。通项例题 aₙ=2n−1：a₁=2×1−1=1，a₃=2×3−1=5。前 n 项和关系：当 n≥2 时，Sₙ−Sₙ₋₁=aₙ；当 n=1 时 S₀ 未定义，不能套用该式，而应取 a₁=S₁，卡片已明确这两个条件。递推练习 a₁=2、a_{n+1}=3aₙ−1：a₂=3×2−1=5，a₃=3×5−1=14；前页只提示先求 a₂，未原样给出数值答案；次页答案与题目 question_id/answer_to 一致，且保留逐项代入依据，未偷换首项或递推关系。中英文的条件、结论和术语对应，英文压缩封面措辞未造成数学信息丢失；所有 MathML 标签配对、公式结构完整。阅读稿与 gallery_alt 为空，无额外条件或讲解遗漏。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
