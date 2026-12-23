@@ -61,3 +61,11 @@ Bilingual bundle hash: 44b156d97e9cf99cd52854e4580eef0519926c900d0d3d8493ff5e155
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SEN-G10-S1-C04-003 · wechat-zh-cn
+
+- 改动　第2页 lead、第3/4页 lead 与 caption、第5/6页 title 中的幂使用裸 ^ 记法（y=a^x、2^x、(1/2)^x、3^x、5^x），已改为上标 ˣ。第5页例题区块只写“3&gt;1，所以递增”，未说明关键步骤为何成立，中英文均补充“x 越大，3 的 x 次幂越大”。未改题目、数学条件、数值、单位或 MathML。第7页练习答案核验无误；第1页纯文字封面为版式告警，文字本身无数学缺陷。
+- 演算　任取 x₂&gt;x₁，则 x₂−x₁&gt;0；因 3&gt;1，3 的 (x₂−x₁) 次幂大于 1，故 3 的 x₂ 次幂大于 3 的 x₁ 次幂，y=3ˣ 在 R 上递增。x=0 时 3⁰=1；底数 3&gt;1 保证函数值恒正且取遍正数，值域为 (0,+∞)，过 (0,1)。练习 y=5ˣ 同理：5&gt;1，定义域 R，值域 (0,+∞)，过 (0,1)，在 R 上递增；第7页反馈正确。
+- 另一次模型复核　逐页核算：定义式 y=aˣ 要求 a&gt;0 且 a≠1；此时定义域为 R，值域为 (0,+∞)，且 a⁰=1，故过 (0,1)。a&gt;1 时对任意 x₁&lt;x₂ 有 a^x₁&lt;a^x₂，单调递增；0&lt;a&lt;1 时单调递减。例题 y=3ˣ 因 3&gt;1 单调递增，定义域、值域和定点均正确；练习 y=5ˣ 的条件未被前页原样解答，答案页由 5&gt;1 推出递增，并正确列出 R、(0,+∞) 与 (0,1)，学生可读到关键推理。边界上 a=1 会退化为常函数、a≤0 不能作为实数域指数函数底数，材料正确排除了这些情形。中英文条件、公式、图形参数 base=2 与 base=0.5、练习编号对应关系及 MathML 表达式一致；阅读稿和 gallery_alt 无额外数学条件可对照。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
