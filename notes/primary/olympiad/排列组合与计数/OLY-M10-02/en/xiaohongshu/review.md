@@ -58,3 +58,11 @@ Bilingual bundle hash: 6c3bacd2909a5e941136935d3d93941a096b160f39175ca14a2ce16b8
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · OLY-M10-02 · xhs-en
+
+- 改动　第1页封面是纯文字卡，原导语“学早餐搭配计数。”/“Learn breakfast counting.”过于笼统，要点“每步选择数相乘。”/“Multiply step choices.”也未说明先分步再相乘，封面不能独立形成有效引入。已改写中英文导语和要点，保留标题、例题、练习、数字与公式；其余页无硬伤。
+- 演算　早餐例：2种主食各配3种饮品，共2×3=6种。练习：第一位3种；每个第一位下第二位均有4种（可重复），共3×4=12种。两题每步的选择数都对每个此前合法选择固定，满足N=∏nᵢ。
+- 另一次模型复核　逐卡核算：p1为引导，不含可误算结论。p2公式 N=n1×n2×⋯×nk 的 MathML 结构完整；分步与相乘表述正确，适用条件为“每个已定前序选择下，本步选择数相同/固定”，中英文均有限定（英文更明确，中文“固定”结合分步语境可成立）。p3：2种主食各配3种饮品，每份各选1种，2×3=6，无重复或遗漏，单位“种搭配/pairings”正确。p4练习：第一位3种、每个第一位对应第二位4种且允许重复，故总数为3×4=12；该练习未在前页原样解答。p5为练习答案，3×4=12与 question_id/answer_to 对应，并解释了“每个第一位配4个第二位”的乘法依据，学生可从卡片获得关键推理。全部 MathML 标签闭合、嵌套合法。对照原稿，阅读稿主要扩写了封面导语与要点，未丢失原题条件；其余公式、数字、答案与 question_id 一致。无 gallery_alt 条目需核对。未据图像确认像素或几何。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
