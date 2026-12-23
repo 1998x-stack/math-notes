@@ -62,3 +62,11 @@ Bilingual bundle hash: 4d53d47f2cb333e163ce1e698801ea6c4fc391f17f88b397680f8654a
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SEN-G12-S2-C18-005 · xhs-en
+
+- 改动　实际缺陷在英文第 3 页：重试记录显示 douyin、wechat、xiaohongshu 的英文第 3 页均出现 block child overflow: P。该页比较区块的条件句偏长。将 en.3.1.text 压缩为 IID; finite variance; n≥2.，保留独立同分布、有限方差与 n≥2 条件；同时将 en.3.lead 缩为 Estimate population variance. 以减少纵向占位。不涉及公式、图示或中文稿。
+- 演算　独立核算：例题 2,4,6 的均值 x̄=(2+4+6)/3=4，平方偏差和 (−2)²+0²+2²=8，故 v=8/3，s²=8/(3−1)=4，s=2；CV=(√(8/3))/4=√6/6。练习 1,3,5,7 的均值 x̄=4，平方偏差和 9+1+1+9=20，故 v=20/4=5，s²=20/(4−1)=20/3，CV=√5/4。两题的分母选择及均值正条件均正确。
+- 另一次模型复核　逐页核算：例题2,4,6的均值为4，平方偏差和为(−2)^2+0^2+2^2=8，故v=8/3、s²=8/(3−1)=4、s=2；CV=√(8/3)/4=√6/6，均正确。练习1,3,5,7的均值为4，平方偏差和为9+1+1+9=20，故v=20/4=5、s²=20/(4−1)=20/3；因x̄=4&gt;0，CV=√5/4，答案页计算正确且未在前页提前给出练习答案。公式分母n与n−1区分正确，n≥2、有限方差、随机/IID样本等关键条件保留；CV的x̄&gt;0和比率尺度条件保留。v与s²为原单位平方、标准差同原单位、CV无量纲，单位一致。中英文结论一致，MathML结构对应公式；英文无偏页导语省略“from a sample”但条件块已写明IID样本，不构成条件遗失。未发现需修复的实质数学缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
