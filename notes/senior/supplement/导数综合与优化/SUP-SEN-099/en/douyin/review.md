@@ -61,3 +61,11 @@ Bilingual bundle hash: 1b760d559b54cddf8591978d1f9bb8554deac7a033fe056598246a22c
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-SEN-099 · douyin-en
+
+- 改动　第 1—4 页的中英文 lead/takeaway 将指数式写为纯文本 e^x，触发 plain_scripts 告警，也不符合英文避免裸露 LaTeX 的要求。已改为文字指代或引用已有差函数 f，保留原题、数学条件、公式块、数值和答案；公式仍由原 MathML 承担。未改动第 5—7 页及汇总中的正确表述。
+- 演算　令 F(x)=e^x−1−x，则 F&#x27;(x)=e^x−1；x&lt;0 时 F&#x27;&lt;0，x&gt;0 时 F&#x27;&gt;0，故最小值 F(0)=0，得 e^x≥1+x，等号仅在 x=0。令 f(x)=e^x−x，则 f&#x27;(x)=e^x−1，同理最小值 f(0)=1，故 f(x)≥1。对 g(x)=ln x−x+1（x&gt;0），g&#x27;(x)=1/x−1；0&lt;x&lt;1 时 g&#x27;&gt;0，x&gt;1 时 g&#x27;&lt;0，故最大值 g(1)=0，得 ln x≤x−1，等号仅在 x=1。练习与答案的推导一致。
+- 另一次模型复核　逐页核算：第2页 e^x 在 (0,1) 处切线斜率为 e^0=1，故切线为 y=1+x；e^x 严格凸且仅在 x=0 处与切线重合，n=0 时等号成立，代数 f(x)=e^x−1−x 给出 f&#x27;=e^x−1：x&lt;0 时 f&#x27;&lt;0，x&gt;0 时 f&#x27;&gt;0，极小值 f(0)=0，故 e^x≥1+x 对 x∈R 成立，等号仅 x=0。第4页例 f(x)=e^x−x 与上一页同一函数的小表示，f&#x27;=e^x−1 符号与上一页相同，f(0)=1 为最小值；取边界值核对：x=−1 时 e^{−1}+1≈1.368≥1，x=1 时 e−1≈1.718≥1，x→±∞ 时 f→+∞，无误；第3页产品页公式 f(x)≥0 与原稿 e^x−1−x≥0 等价。第5、6页练习页：定义域 x&gt;0 前提正确，g(x)=ln x−x+1，g&#x27;(x)=1/x−1=(1−x)/x；0&lt;x&lt;1 时 g&#x27;&gt;0，x&gt;1 时 g&#x27;&lt;0，g(1)=0 为最大值，故 g(x)≤0；核对边界 x→0+ 时 g→−∞，x=e 时 g=2−e≈−0.718≤0，等号仅 x=1，结论与总结页一致。中英文逐条对照：目的、素材、Equal/等号条件、takeaway 一致；MathML 标签均闭合、结构正确（ln 用 &lt;mi&gt;ln&lt;/mi&gt; 渲染为正体，无实质问题）；原稿无图形、无单位、无 gallery_alt/reading 内容需核对。练习题 ln x≤x−1 未在前页原样解答，仅提示作差法，答案页次序合理。两处小瑕疵不影响实质：例4的 takeaway 改为“故 f(x)≥1，即得所证不等式”（英文“giving the claimed inequality”），而该页题设仅为求最小值、并无“所证”命题，措辞略失指代；但紧邻结论块已写出 e^x−x≥1（等价于原稿 e^x≥x+1），关键推理完整，学生仍可读懂，不构成实质缺陷。另正文纯文本中的“&lt;”符号建议转义，但不影响数学正确性。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
