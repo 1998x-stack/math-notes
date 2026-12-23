@@ -57,3 +57,11 @@ Bilingual bundle hash: 37479e2c86581925f8748d0640563a67abf197a8a055da1dbade5a3a8
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · ALE-P1-C01-04 · wechat-en
+
+- 改动　第3页英文视觉页的标题“Example: line and parabola”偏长，且与上方 eyebrow“Example”重复，易在窄卡片中换行并挤压图下 cue/takeaway 的“Pairs / Both hold.”区域，导致重测报 outside editorial frame。改为“Line and parabola”，保留“直线与抛物线”例题含义，去掉重复提示并降低标题行高占用；不改公式、数值或中文页。
+- 演算　例题独立求解：令 x²−2x+1=x+1，得 x²−3x=x(x−3)=0，故 x=0 或 x=3；代回 y=x+1 得 (0,1)、(3,4)，两式均满足。判别式复核：x²−2x+1=x+k 化为 x²−3x+(1−k)=0，Δ=9−4(1−k)=5+4k，因此 Δ&gt;0、=0、&lt;0 分别对应 2、1、0 个实交点。练习复核：x²−2x+2=2x−1 化为 x²−4x+3=(x−1)(x−3)=0，得 x=1 或 3，代回得 (1,1)、(3,5)，均满足原两式。
+- 另一次模型复核　例题：由 x²−2x+1=x+1 得 x²−3x=0，故 x=0 或 3，回代得 (0,1)、(3,4)，两式均成立。判别式：代入 y=x+k 得 x²−3x+(1−k)=0，Δ=9−4(1−k)=5+4k；边界 k=1 得 (0,1)、(3,4)，k=−5/4 得唯一交点 (3/2,1/4)，k=−2 时 Δ=−3&lt;0 无实交点，与分类一致。练习：y=x²−2x+2 与 y=2x−1 联立得 x²−4x+3=0，即 (x−1)(x−3)=0；x=1 得 y=1，x=3 得 y=5，故全部解为 (1,1)、(3,5)，答案卡与回代检验正确。图形参数核算：P 为 a=1,b=−2,c=1，L 为 a=1,b=1,c=0，标注点 (0,1)、(3,4) 同时满足两式，定义域与范围涵盖相关交点。中英文的条件、代入与回代、有序对要求以及 Δ 的三种情形均一致；MathML 三式及 Δ 符号正确；练习未在前页原样解答，原题条件未被偷换，关键讲解仍可从卡片读到。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
