@@ -60,3 +60,11 @@ Bilingual bundle hash: 9c9e733476c9ded48d19c161e5031f253bc5364a352b5a02b8dfb39be
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-PRI-078 · xhs-zh-cn
+
+- 改动　第5页练习提示有缺陷：中文“先算前10度，再把超过10度的部分按3元/度算”在10度时超出部分为0，却仍要求算3元档；英文“First 10 units, then units beyond 10 at 3 yuan per unit”同样缺动词并暗示还有额外分段。改为条件式提示：“先看用量是否超过10度；只有超出的部分才按3元/度算。”英文对应“Check whether there are more than 10 units; only the extra units use 3 yuan per unit.”保留10度、3元/度，不给出25元答案；第6页仍以5+10×2=25收束。其余内容核算无误。六版仅有text_only_cover警告，属封面无配图提示，封面文字本身独立可读，不需要文字修复，也未据此新增图形或改动结构。
+- 演算　独立核算：固定5元，14度费用为5+10×2+(14−10)×3=5+20+12=37元；若全部按3元则5+14×3=47元，多算10×(3−2)=10元。练习10度费用为5+10×2=25元，10−10=0，无超出部分；临界点复核：11度费用为5+10×2+1×3=28元。例题、错例、练习与答案一致。
+- 另一次模型复核　逐页核算：规则为固定费5元只加一次，前10度按2元/度，超过10度部分按3元/度。例14度：14-10=4，5+10×2+4×3=5+20+12=37元，正确；错误对照5+14×3=47元，确实误把3元用于全部14度，且正确式37元无误。练习10度：处于临界点，超出部分为0，费用5+10×2=25元，总结页公式与答案一致。中英文条件、单位和结论对应一致：两版练习都沿用同一规则，要求求10度总费用；答案页的answer_to均指向q10units。中文练习提示改为“先看是否超过10度，只有超出部分按3元/度”，英文相应改为“Check whether there are more than 10 units; only the extra units use 3 yuan per unit”，虽与原稿措辞不同，但前页及本题lead已明确前10度2元/度，关键推理仍可由卡片读到，未造成条件遗失或偷换。练习题未在前页原样解答，前页例题为14度，练习为10度；概括页只在练习后给出解答。各MathML表达式标签闭合、运算符与数值正确。阅读稿与图集说明为空，无额外独有数学条件可核对。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
