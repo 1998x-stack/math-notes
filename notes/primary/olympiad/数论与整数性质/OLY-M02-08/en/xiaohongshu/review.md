@@ -58,3 +58,11 @@ Bilingual bundle hash: 02361916c1d7ae16bca95d46fea923c13c3ea1f1725600a73fd70dc16
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · OLY-M02-08 · xhs-en
+
+- 改动　Page 5 English still reported a block-child P overflow in the Douyin, WeChat, and Xiaohongshu layouts. I shortened the answer card&#x27;s lead, both block texts, and takeaway while keeping 20, 4, 5, 0, and D unchanged. All checked computations are already correct, so no Chinese or other-page edits were needed.
+- 演算　Cycle A, B, C has length 3: 14 = 3×4 + 2, so remainder 2 selects position 2, B. The practice cycle A, B, C, D has length 4: 20 = 4×5 + 0, so remainder 0 selects the last position, D. Both satisfy 0 ≤ r &lt; b.
+- 另一次模型复核　逐卡核算：①带余除法 a=bq+r（a、b、q、r 为整数，b&gt;0，0≤r&lt;b）条件完整；把同余解释为“除以同一正除数 b 后余数相同”，与 b|(a−c) 等价，无误。②例题：14=3×4+2，r=2；周期 A、B、C 中第 ((14−1) mod 3)+1=2 位为 B，与卡片一致。③练习：20=4×5+0，r=0；第 ((20−1) mod 4)+1=4 位为 D，与答案卡及“r=0 取最后”边界处理一致；练习卡只给“求商和余数”的提示，未提前给出答案，答案在后一卡，无前页原样解答。④总结卡“r 取第 r 个，r=0 取最后一个”“检查 0≤r&lt;b”正确，适用条件未被偷换。⑤中英文各卡一一对应；en 答案卡与 original 仅措辞差异（“so the remainder is 0”→“remainder 0”；“gives quotient 5 and remainder 0”→“quotient 5, remainder 0”），数学内容等价。⑥MathML 标记配对正确，a=bq+r、14=3×4+2、20=4×5+0 数值无误，无单位问题。⑦reading 与 gallery_alt 均为空，无独有条件或讲解遗失。仅一处非实质性措辞偏宽：封面 lead 作“判断下一个数 / predict the next term”，正文实际求第 n 个项，不影响数学正确性。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
