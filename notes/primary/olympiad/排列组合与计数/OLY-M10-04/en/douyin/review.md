@@ -57,3 +57,11 @@ Bilingual bundle hash: 8b4e6ef10522e6aea8b6b05f5f888edf41c2a54a5d17af4d6d7cbdc0a
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · OLY-M10-04 · douyin-en
+
+- 改动　第2页树状图说明只写“A后接1、2、3；B后接1、2、3”，未交代1–3是裤子，单卡阅读时第二步对象不明。本次中英文同步改为“先选上衣A或B，每件都可配裤子1、2、3”，明确分支含义并保留全部组合。第1页 text_only_cover 为封面无图的结构告警，并非正文数学或翻译缺陷，未用空泛文案硬凑。
+- 演算　例题：选上衣A时有裤子1、2、3共3种，选B时同样有3种，且不同上衣的组合不重合，所以共3+3=6=2×3种。练习：上衣A、B、C各有裤子1–4四种搭配，组合为A1–A4、B1–B4、C1–C4，互不重复，共4+4+4=12=3×4种，答案页12项列全。
+- 另一次模型复核　逐项核算：例中2件上衣各配3条裤子，列出A1、A2、A3、B1、B2、B3共6种，无重复或遗漏，且2×3=6正确；练习中3件上衣各配4条裤子，列出A1–A4、B1–B4、C1–C4共12种，且3×4=12正确。练习卡未提前给出12种这一答案，前一页仅讲解2×3的示例；答案卡通过answer_to与q1正确对应。中英文均保留先选上衣、每件分别搭配裤子1、2、3这一关键分支条件；树状图文字虽较原稿简练，但数学条件等价，未偷换。MathML中的数字与运算符正确，页标题、列表和检查结论一致，无单位问题。阅读稿及gallery_alt为空，无额外数学条件可对照。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
