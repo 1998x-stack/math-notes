@@ -58,3 +58,11 @@ Bilingual bundle hash: b99c3272211c81daec30b38f9b119d99649354f91576bc57dae3b370f
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · JUN-G09-S1-C26-006 · wechat-en
+
+- 改动　英文第1页标题“Quadratics and x-axis”与中文“与x轴交点”不完全对应且表述生硬；英文第2页标题“Roots are x-intercepts”和 takeaway“An x-intercept is a real root.”把根（数）与 x 截距（点）等同，而中文“交点横坐标就是方程的实根”准确。仅改这三处英文，改为“Quadratics and x-intercepts”“Roots and x-intercepts”“The x-coordinate of an x-intercept is a real root.”；中文及其余数学内容经核算无缺陷。
+- 演算　例题：解 x²−2x−3=0，因式分解为 (x−3)(x+1)=0，根为 3 与 −1；Δ=(−2)²−4·1·(−3)=4+12=16&gt;0，交点为 (3,0)、(−1,0)，与源稿一致。练习：y=x²−4x+4=(x−2)²，Δ=(−4)²−4·1·4=16−16=0，只有一个不同实根 2，故图像与 x 轴只有一个交点 (2,0)，答案与理由页正确。
+- 另一次模型复核　逐页核算：令 y=0 得 ax²+bx+c=0（a≠0），交点的横坐标就是该方程的实根。判别式 Δ=b²−4ac：Δ&gt;0 时有两个不等实根，对应两个交点；Δ=0 时有两个相等实根，对应一个切点；Δ&lt;0 时没有实根，对应没有交点；上述分类正确。例题 y=x²−2x−3：Δ=(−2)²−4×1×(−3)=16&gt;0，x²−2x−3=(x−3)(x+1)=0，根为 −1、3，交点为 (−1,0)、(3,0)，中英文均正确。练习 y=x²−4x+4：Δ=(−4)²−4×1×4=0，x²−4x+4=(x−2)²，根为 2，只有一个交点 (2,0)；该题没有在前页原样解答，答案页的数值和理由完整。总结中的 Δ=b²−4ac 以及三种符号情形均正确。中英文的条件、术语、坐标和结论一致；MathML 中的公式、上标、减号、关系符及等号均正确；无单位问题。阅读稿中独有的“Δ=b²−4ac”“只统计不同的实根”以及“每个不同实根对应一个交点”等说明已在方法、判别式分类和总结中得到语义保留；各页都没有偷换原题条件，学生仍能从卡片读到关键推理。图集说明中的三个函数 y=x²−1、y=x²、y=x²+1 分别有 2、1、0 个实数横轴交点，数学陈述正确；这里只核对说明文字，不据此确认图像像素或几何呈现。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
