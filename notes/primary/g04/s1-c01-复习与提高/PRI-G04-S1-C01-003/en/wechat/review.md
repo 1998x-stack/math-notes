@@ -59,3 +59,11 @@ Bilingual bundle hash: 781f462cf6559af6edc8ac3a02fd13cf9fa27c18c2d5b0f9111d3a8b5
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · PRI-G04-S1-C01-003 · wechat-en
+
+- 改动　第1页英文封面文案加权超出页面上限（107.2&gt;105），原 lead 中 Find 与省略动词的句式均可压缩；将 en.1.lead 改为更紧凑的“Outputs forward; inputs backward.”，减少5个非空格字符，保留正推求输出、逆推求输入的原意与全部数学信息，未改动其余页面。
+- 演算　独立复算：第2页 6×4=24，24+3=27；第3页 27−3=24，24÷4=6；第4页 31−3=28，28÷4=7，且 7×4=28，28+3=31；第5、6页练习 23−3=20，20÷4=5，且 5×4=20，20+3=23，题目、答案与反馈一致，无数学缺陷。
+- 另一次模型复核　逐页核算：正推 6×4=24，24+3=27；逆推 27−3=24，24÷4=6，逆运算与倒序均正确。例题 ?→×4→+3→31：31−3=28，28÷4=7，代入检查 7×4+3=31，成立。练习 ?→×4→+3→23：23−3=20，20÷4=5，且 20÷4 为整数、计算合法；代入检查 5×4+3=23，成立且输入唯一。练习页未提前泄露解答，前页例题输出为31、输入为7，与练习输出23、输入5不同；答案页通过 answer_to 对应练习，并给出完整倒推与正推检验。中英文各页数学式、运算顺序、数值、标题和讲解一致；修订稿相对原题英文仅将封面 lead 的 “Find outputs forward; inputs backward.” 简化为 “Outputs forward; inputs backward.”，未遗失运算顺序、求输入/输出目标或检查要求，属措辞压缩而非条件偷换。各 MathML 标签闭合、运算符和数值使用正确；题目为纯数计算盒，无单位；中间量均为非负整数且除法均整除，无反例。reading 与 gallery_alt 均为空，无额外说明需核对。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
