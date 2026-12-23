@@ -58,3 +58,11 @@ Bilingual bundle hash: 89d20e0a26ce51c10ffe3c5a8f51bd1d2fdb67d8c2362276209e7512e
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-JUN-047 · xhs-en
+
+- 改动　第5页练习反馈只复述解集和答案，未说明 −1 与 3 两个端点为何一舍一取；同一阅读稿已有严格/非严格端点的说明，源稿缺失。本次仅补齐该反馈导语的端点理由，保留原不等式、数字、运算符顺序和答案，英文同步改为自然表述。
+- 演算　独立核验练习 −1&lt;x≤3：整数 0、1、2、3 均满足；−1 不满足 −1&lt;−1，故不取；3 满足 3≤3，故取到。答案 0,1,2,3 正确，无漏解或多解。例题 −2&lt;x≤2 的整数解 −1,0,1,2 亦正确。
+- 另一次模型复核　已逐页复核：由 −2&lt;x≤2，−2 不满足严格不等式，2 满足非严格不等式，区间内整数为 −1、0、1、2，例题答案正确；由 −1&lt;x≤3，−1 不满足、3 满足，整数解为 0、1、2、3，练习反馈正确。练习为不同区间，未在前页原样解答，题目条件未被偷换。中文、英文卡片与 MathML 一致；figure_spec 的 lo=-2、hi=2、left_closed=false、right_closed=true 与不等式相符。讲解保留“先求实数解集，再与整数集取交集，端点单独核对”的关键推理；gallery_alt 中关于 −1、0、1、2 为可取整数的数学说明正确，未据此判断像素或几何。未发现实质缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
