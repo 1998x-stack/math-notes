@@ -58,3 +58,11 @@ Bilingual bundle hash: 660393413c506413322c320bb5b08076ea8f91e9c77f47b729c789018
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-SEN-102 · douyin-zh-cn
+
+- 改动　Page 3 English still failed all three layouts with block child overflow of math. Its cover-to-example text is longer than the Chinese source, and the second block title and takeaway add avoidable vertical demand. I shortened only English page 3 text: the lead keeps all coordinates, equilateral condition and side √2; the second block title is now compact; the takeaway keeps the same V and d=3V/S_ABC relation. No formulas, numbers, answer, exercise or Chinese text changed.
+- 演算　Example: OAB has area 1/2 and height 1, so V=1/3·1/2·1·1=1/6. Since ABC is equilateral with side √2, S_ABC=√3/4·(√2)²=√3/2, hence d=3V/S_ABC=(1/2)/(√3/2)=1/√3=√3/3. Practice: OAB has area (1/2)·1·2=1 and height 2, so V=(1/3)·1·2=2/3. AB=AC=√5 and BC=2√2; the altitude from A to BC is √(5-(√2)²)=√3, so S_ABC=(1/2)·2√2·√3=√6 and d=3·(2/3)/√6=2/√6=√6/3. Both given answers and feedback checks are correct.
+- 另一次模型复核　已逐项核算：例题中 V=(1/3)(1/2)(1)=1/6；S_ABC=√3/2，因此 d=3V/S_ABC=(1/2)/(√3/2)=√3/3，正确。练习中 V=(1/3)(1/2)(1)(2)(2)=2/3；AB=AC=√5、BC=2√2，BC 边上的高为√3，故 S_ABC=(1/2)(2√2)(√3)=√6，d=(2)/√6=√6/3，与答案卡一致。也可由平面 ABC：2x+y+z=2，点 O 到该平面的距离为 2/√6=√6/3，独立验证一致。两个底面 OAB、ABC 均非退化，变量单位未指定故无需补单位；中文、英文与原稿在条件、公式、答案和关键提示上无实质差异。练习未在前页原样给出解答，答案页保留了体积、面积和距离的关键推理。未据图集说明推断像素或几何。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
