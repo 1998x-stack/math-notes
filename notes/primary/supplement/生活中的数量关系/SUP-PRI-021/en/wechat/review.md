@@ -58,3 +58,11 @@ Bilingual bundle hash: 318164561c8e21c931014928e042e9796da888131d7245084ba9eb02f
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-PRI-021 · wechat-en
+
+- 改动　第1页封面导语先写“先算总价”又写“额外费用先拆分”，顺序自相矛盾，且中文过于电报式、英文“Find total; split fees first.”同样歧义。改为明确“单价固定时用乘法；额外费用先拆分”，中英文均保留原有等号与乘号序列及无新增数字。其余页与练习未发现需改动的问题。
+- 演算　例：每本3元买4本，3×4=12元；练习：每支2元买5支，2×5=10元。两题单价固定且无额外费用，总价单位为元。
+- 另一次模型复核　逐页核算：封面及概念页写明“单价固定、无额外费用”时总价=单价×数量，条件与公式一致；例题3元/本×4本=12元，数量、单位正确；练习2元/支×5支=10元，练习页只给提示、未提前泄露答案，答案页给出2×5=10及单位“元”，并把“2元与5支相加得7元”作为量纲错误说明，逻辑成立；总结页再次限定无折扣、运费或阶梯费用，并沿用同一公式。中英文条件、例子、答案和常见错误逐项对应；各公式MathML的math/mrow/mn/mo标签结构完整，运算符号为×，中文用mtext、英文用mtext均无遗漏。对照original，现有稿仅将封面导语补充为“单价固定时，总价=单价×数量”，未丢失原条件；reading与gallery_alt为空，无额外条件或可核说明。未发现实质数学缺陷或需换题、重画的情形。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
