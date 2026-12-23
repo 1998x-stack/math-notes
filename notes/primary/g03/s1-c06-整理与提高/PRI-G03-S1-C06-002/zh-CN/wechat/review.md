@@ -12,3 +12,11 @@ Edition: zh-CN/wechat
 - Independent math agent on revised assets: NOT_RUN. Editorial findings above are not human approval.
 - Human visual and cross-edition visual review: NOT_RUN.
 - Publication remains reviewing; math and visual pending.
+
+
+## Pi 双语修订记录 · PRI-G03-S1-C06-002 · wechat-zh-cn
+
+- 改动　第2页英文源稿的分数圆图与图注在重建页发生溢出，中文页同图正常，主要差异是英文引导语比中文多占行。将 en.2.lead 缩为“Each of five equal parts is one fifth.”，保留五等份与五分之一的核心含义，减少图区纵向挤压；未改动MathML、题目条件、练习答案及图注数值。
+- 演算　独立计算：1/5+2/5=(1+2)/5=3/5；4/5−2/5=(4−2)/5=2/5；练习3/7+2/7=(3+2)/7=5/7；5/8−3/8=(5−3)/8=2/8。各题分母相同且不为0，公式结果与图示数值一致；2/8保留同分母形式，符合本学段同分母运算设定。
+- 另一次模型复核　逐卡核算：第2卡 1/5+2/5=(1+2)/5=3/5，图参3/5与“涂色：3/5”一致；第3卡 4/5−2/5=(4−2)/5=2/5，图参2/5一致；第4卡q1 3/7+2/7未在前卡原样解答，第5卡答案5/7=(3+2)/7正确；第6卡q2 5/8−3/8未提前解答，第7卡答案2/8=(5−3)/8正确，图参2/8一致，保留分母8而未约分与本题强化同分母的意图一致；第8卡规则在分母相同且非零的条件下成立，所给减法题的分子差不小于0。中英文含义一致，英文 like fractions、common denominator、unit fraction 等术语使用正确；第2卡英文将“同一整体等分”改写为“Each of five equal parts…”，结合单一圆图及阅读稿“同一整体分成5等份”的保留，未改变分数单位相同的条件。各数学式MathML的分子、分母、运算符及问号结构完整，减号使用正确，无单位问题。阅读稿独有的“1份五分之一加2份五分之一得3份”和“4份减2份剩2份”的算理，在卡片中由lead、公式、图注及takeaway保留了关键推理；gallery_alt“五等份的长条：1份加2份等于3份”数学上即1/5+2/5=3/5，只能核对说明中的数学，不能据此确认像素或实际几何。未发现原题条件偷换、练习在前页原样解答或关键解释缺失。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
