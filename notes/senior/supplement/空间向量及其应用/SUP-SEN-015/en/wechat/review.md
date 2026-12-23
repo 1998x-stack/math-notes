@@ -58,3 +58,11 @@ Bilingual bundle hash: f8f80f6e9e6a68bc09f405a972d699048c3a90f1fd80a79b85689ce2a
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-SEN-015 · wechat-en
+
+- 改动　第1页英文封面标题“Space dot product”与眉题“Space vectors”搭配生硬，不是自然的高中数学英文；改为“Dot product of vectors in space”和“High school · Vectors in space”。中文封面及第2–6页公式、例题、练习、答案核验无数学缺陷。系统提示的 text_only_cover 是六版共有的版式告警，需新增图形或公式，不属于正文短文可修范围，未改结构。
+- 演算　例4：a·b=1·2+2·(−1)+2·0=0，|a|=√(1²+2²+2²)=3，|b|=√(2²+(−1)²+0²)=√5，cosθ=0/(3√5)=0，故θ=π/2。练习：a·b=1·1+0·1+0·0=1，|a|=1，|b|=√2，cosθ=1/(1·√2)=√2/2，在θ∈[0,π]下θ=π/4；第6页答案一致。
+- 另一次模型复核　逐卡核算：在正交单位坐标系中，数量积公式 a·b=a1b1+a2b2+a3b3 正确；夹角余弦公式 cosθ=a·b/(|a||b|) 及 |a|、|b| 的根式展开均正确，并且以两个向量非零、θ∈[0,π] 为前提。例 a=(1,2,2)、b=(2,−1,0)：a·b=1·2+2·(−1)+2·0=0，|a|=3、|b|=√5 均非零，故 cosθ=0，θ=π/2，结论成立。练习 a=(1,0,0)、b=(1,1,0)：a·b=1，|a|=1，|b|=√2，cosθ=1/√2=√2/2，结合 θ∈[0,π] 得 θ=π/4；答案卡的计算与结论均正确，练习卡未提前给出该题解答。中英文各卡公式、条件、数值和结论一致；英文封面标题与眉题的改写仅调整措辞，未改变数学条件。MathML 的下标、平方、根式和分式结构完整，未发现影响数学含义的标记错误。reading 与 gallery_alt 为空，original 与输出除英文封面措辞外无实质差异，未发现遗漏的独有讲解或条件。材料无图，不作像素或几何视觉确认。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
