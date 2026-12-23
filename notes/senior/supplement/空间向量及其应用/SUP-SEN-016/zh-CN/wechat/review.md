@@ -60,3 +60,11 @@ Bilingual bundle hash: f278fc4f9aaf3ea6ffe800163df66a9d858e4fb39fc1cb8e3e9aa9bca
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-SEN-016 · wechat-zh-cn
+
+- 改动　第3页英文的导语和要点段落较长，触发 block child overflow: P，影响三个英文平台。将 en.3.lead 与 en.3.takeaway 压缩为短句，保留 P₀、r₀、t d 的含义和原有数学条件，不改公式、区块或其他语言。
+- 演算　例题中 r=(1,2,3)+t(2,−1,1)，故 x=1+2t，y=2−t，z=3+t；t=2 得 (5,0,5)。练习中 r=(2,−1,0)+t(1,3,−2)，故 x=2+t，y=−1+3t，z=−2t；t=2 得 (4,5,−4)。两题方向向量均非零，t∈ℝ 给出整条直线，指定 t 只给出一点；原题条件与答案一致。
+- 另一次模型复核　核算：方向向量定义已排除零向量；若 d=0，则 r=r₀ 对所有 t 均为同一点，不能确定直线，因此 d≠0 是必要条件。由 r=r₀+t d 可知 t=0 得 P₀，t∈ℝ 扫过整条直线。例题中 x=1+2t、y=2−t、z=3+t；t=2 得 (1+4,2−2,3+2)=(5,0,5)，正确。练习参数式为 x=2+t、y=−1+3t、z=−2t；t=2 得 (4,5,−4)，且该点减 A 为 (2,6,−4)=2(1,3,−2)=2d，验算一致。答案页与练习条件一致。练习前的例题使用不同点和方向向量，未原样解答本题；答案紧随练习属正常安排，且保留 r_A 定位、t d 缩放及 t∈ℝ 的关键推理。中英文逐页对应，英文将“加上标量倍数 t d”简写为“add t d”，公式和解释未丢失条件。各 MathML 标签配对、变量与不等号表达正确。reading 与 gallery_alt 均为空，无额外独有条件可遗漏；本题无图形参数和单位。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
