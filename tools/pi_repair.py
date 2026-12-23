@@ -674,29 +674,28 @@ def resolve_entries(journal, head):
         raise RuntimeError("pending journal has no committed topic")
     base = journal["base"]
     reachable = git("rev-list", f"{base}..{head}").split()
-    if all(entry.get("commit") for entry in entries):
-        commits = [entry["commit"] for entry in entries]
-        if any(commit not in reachable for commit in commits):
-            raise RuntimeError("pending commit differs from journal")
-    else:
-        commits = git("rev-list", "--reverse", f"{base}..{head}").split()
-        if len(commits) != len(entries):
-            raise RuntimeError("pending commits differ from journal")
-    for entry, commit in zip(entries, commits):
-        if entry.get("commit") and entry["commit"] != commit:
-            raise RuntimeError("pending commits differ from journal")
-        if git("log", "-1", "--format=%s", commit) != (
-                f"notes({entry['topic']}): reconcile bilingual explanations and regenerate six verified exports"):
-            raise RuntimeError("pending commit message differs")
+    titles = {commit: git("log", "-1", "--format=%s", commit) for commit in reachable}
+    notes = {commit: title for commit, title in titles.items() if title.startswith("notes(")}
+    claimed = set()
+    for entry in entries:
+        title = (f"notes({entry['topic']}): reconcile bilingual explanations and regenerate six verified exports")
+        commit = entry.get("commit")
+        if commit:
+            if commit not in reachable or notes.get(commit) != title:
+                raise RuntimeError("pending commit differs from journal")
+        else:
+            matches = [found for found, message in notes.items() if message == title and found not in claimed]
+            if len(matches) != 1:
+                raise RuntimeError("pending commits differ from journal")
+            commit = matches[0]
         rel = str(note_dir(ROWS[entry["topic"]]).relative_to(ROOT))
         paths = git("-c", "core.quotepath=false", "diff", "--name-only", f"{commit}^", commit).splitlines()
         if not paths or any(not p.startswith(rel + "/") for p in paths):
             raise RuntimeError("pending commit contains unrelated files")
         entry["commit"] = commit
-    for commit in reachable:
-        if (commit not in commits
-                and git("log", "-1", "--format=%s", commit).startswith("notes(")):
-            raise RuntimeError("pending commit differs from journal")
+        claimed.add(commit)
+    if set(notes) - claimed:
+        raise RuntimeError("pending commit differs from journal")
     return entries
 
 
