@@ -57,3 +57,11 @@ Bilingual bundle hash: 4bb844294548eeccaeba6c0ec47edea42322d63d33fd0c44a1e995924
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-JUN-043 · douyin-zh-cn
+
+- 改动　第2页概念页的 lead 只写“先看已知值与另一个方程”/“Look at the known value and the other equation”，没有说明消元是什么、为何先代入 z=2，提示空泛；现有平台阅读稿已有更完整的讲解。将中英文 lead 改为先定义代入/加减消元，再说明已知 z=2 时代入含 z 的方程，未改动原题、公式、区块或图示数值。
+- 演算　例题：由 z=2，x+y+z=6 化为 x+y=4；与 x−y=0 相加得 2x=4，故 x=2，再由 x−y=0 得 y=2，所以 (x,y,z)=(2,2,2)。检验：2+2+2=6，2−2=0，z=2。练习：由 z=4，x+y+z=9 化为 x+y=5；与 x−y=1 相加得 2x=6，故 x=3，y=2，z=4。检验：3+2+4=9，3−2=1，z=4。两题解均唯一。
+- 另一次模型复核　核对第2—6张卡片及中英文阅读稿：例中代入 z=2 得 x+y=4，与 x−y=0 相加得 2x=4，故 x=2、y=2、z=2，三式检验成立；练习中代入 z=4 得 x+y=5，与 x−y=1 相加得 2x=6，故 x=3、y=2、z=4，3+2+4=9、3−2=1、z=4 均成立。两处均为 +y 与 −y 相加消元，运算和符号正确。中英文标题、任务、答案、q1/answer_to 对应；MathML 的运算符、括号、数值和标签配对正常。阅读稿新增的消元定义、回代求 y 及检验三个原方程的说明与卡片一致，未丢失原题条件；gallery_alt 仅在 z=2 的前提下说明 x=y=2，数学上成立。未发现需换题、重画或补充关键推理的实质缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
