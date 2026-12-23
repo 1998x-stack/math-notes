@@ -61,3 +61,11 @@ Bilingual bundle hash: b54b6c064e7d7a02d6b859bcab325865297db1a46a228651fff12905f
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · JUN-G06-S2-C07-007 · wechat-en
+
+- 改动　第2页定义页的配图容器在英文基准中报 figure child overflow（svg、FIGCAPTION），复测时中英文六版第2页均报同类溢出。该页标题和导语在英文中偏长，易挤占纵向空间；将中英文标题与导语改为更短表述，保留“对顶角/vertically opposite”术语、原公式、图形、图注和练习数值不变，删去冗余的 straight 等词。
+- 演算　设两直线 AB、CD 交于 O。∠AOC 与 ∠AOD 组成邻补角，所以 ∠AOC+∠AOD=180°；∠BOD 与 ∠AOD 也组成邻补角，所以 ∠BOD+∠AOD=180°。两式同减 ∠AOD 得 ∠AOC=∠BOD。例题中 ∠AOC=70°，故 ∠BOD=70°，∠AOD=180°−70°=110°。练习中 ∠AOC=65°，故 ∠BOD=65°；邻补角为 180°−65°=115°，不能当作 ∠BOD。
+- 另一次模型复核　核对证明：∠AOC+∠AOD=180°且∠BOD+∠AOD=180°，两式相减得∠AOC=∠BOD；其中OA与OB互为反向射线，OC与OD互为反向射线，因此∠AOD是同一个角，推导成立。例题中∠AOC=70°时，∠BOD=70°，∠AOD=180°−70°=110°；练习中∠AOC=65°时，∠BOD=65°，常见错误115°=180°−65°正确，且练习未在前页原样解答。按图中坐标，A、B关于O对称，C、D关于O对称，两直线方向约为30°和145°，所以∠AOC=∠BOD=65°，与练习参数一致。MathML标签配对完整，度数单位齐全，中英文条件、结论一致。阅读稿中“边分别互为反向射线”的定义及同角补角证明，在封面提示、证明和小结中仍可读到；gallery_alt的70°作为独立示例在数学上成立，且不能据此确认图像几何。未发现需修复的实质缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
