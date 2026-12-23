@@ -58,3 +58,11 @@ Bilingual bundle hash: cede60d4079cd7ff7d8a192e61b4e803982c0414a5d0669e816e71845
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · ALE-S2-C01-02 · douyin-en
+
+- 改动　第 2 页英文 lead 用 “events are independent, single” 翻译“单个发生”，single 易被误读为“只有一个事件”，也未清楚表达泊松过程“逐个发生、不同时发生”的条件；改为 “events occur independently, singly, and at a constant mean rate.”。其余页面的公式、缩放比例、例题和练习答案均核验正确，未作多余改动。
+- 演算　独立核验：X~Po(λ) 时 E(X)=λ、Var(X)=λ；区间同率缩放时 λ&#x27; = λ × L&#x27;/L，均值和方差同乘该比例。5 分钟均值 2 对应 15 分钟 λ=2×(15/5)=6；4 分钟均值 3 对应 12 分钟 λ=3×(12/4)=9；2 分钟均值 5 对应 6 分钟 λ=5×(6/2)=15，方差同为 15。练习题面未泄露 15，答案页与计算一致。
+- 另一次模型复核　核心结论与全部题例核算：Po(λ) 下 E(X)=Var(X)=λ，中英文题卡一致；在平均率恒定、事件独立且单个发生的条件下，区间缩放 λ′=λ×L′/L 成立。规则例：5 分钟均值 2 换算到 15 分钟，λ′=2×15/5=6；例题：4 分钟均值 3 换算到 12 分钟，λ′=3×12/4=9，故均值、方差均为 9；练习：2 分钟均值 5 换算到 6 分钟，λ′=5×6/2=15，故均值、方差均为 15，且该练习未在前页原样解答。各 MathML 结构完整，符号对应正确；中英文的独立、单个发生、平均率恒定等适用条件及缩放公式无缺失或偷换。阅读稿额外的 Po(3) 示例正确；图集说明“每 5 分钟均值 2，连续三个区间合计均值 6”核算为 2×3=6，数学正确；该说明未混入卡片正文，卡片中的关键缩放规则、例题和答案仍完整可读。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
