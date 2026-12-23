@@ -59,3 +59,11 @@ Bilingual bundle hash: 942a59c1a6dd5e75359f29548af82a9a013d06a12c1ce27aa159abf95
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-PRI-040 · xhs-zh-cn
+
+- 改动　六版基线无漂移、无硬性问题；警告 text_only_cover 仅提示封面为纯文字，封面已有标题、导语、提示与要点，无需配图，不构成缺陷。实际缺陷在英文措辞：第1页 lead 把“23÷5 在装车、装箱、分组中答案可能不同”写成 “may need different answers”，主语含糊，改为 “can give different answers”；第4页 lead 与 takeaway 的 “Everyone must leave/leaves” 与第5页 takeaway 的 “Everyone leaves…need a place” 直译“全部的人都要出发/余下的人也要安排”，易被误读为“离开某地”，也未点明余下的人仍须运送，故改为 travel 并明确“余下的人也须一并安排”。其余中文与英文各页与数学事实一致，保持不动。
+- 演算　独立核验：23=5×4+3，余数3&lt;5；全部装走时4箱只装20件，余3件需再1箱，5×5=25≥23且4×5=20&lt;23，故最少5箱；只数完整组则取4组。练习核验：26=6×4+2，4车至多载24人，余2人仍需1车，4+1=5；因5×6=30≥26而4×6=24&lt;26，故最少且唯一为5辆车，条件“每车最多6人”与“全部出发”足以定解，取整方向为向上。原文第2、3、5、6页算式、单位与取整方向均无误。
+- 另一次模型复核　核算：23=5×4+3，且0&lt;3&lt;5；全部装走需⌈23/5⌉=5箱，只数完整组为⌊23/5⌋=4组。练习26=6×4+2，且0&lt;2&lt;6；4辆车最多坐24人&lt;26，5辆车可坐30人≥26，因此至少需5辆，答案及4+1=5的推理正确。中英文均保留“每车最多6人”“所有人必须出发”等关键条件，练习页未提前给出答案，答案页结论、单位和MathML均正确。对照原稿未发现影响数学结论的增删；“reading”与“gallery_alt”均为空，无独有条件或图集说明需核对。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
