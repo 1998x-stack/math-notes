@@ -61,3 +61,11 @@ Bilingual bundle hash: 9f447e698dc7c9562b255b748dd9a0145138b218d4eb97364cd0ebec5
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-JUN-011 · douyin-en
+
+- 改动　第2页英文「Algebraic split」块的 &#x27;remove |·| on each side&#x27; 中 side 可误读为方程两边或零点两侧，未明确是在每个分段情形中去绝对值，构成翻译歧义。改为 &#x27;in each case&#x27;，与中文「按非负与负两段」一致；未改公式、数值、练习与答案。
+- 演算　独立核验：|x−2|=3 的零点为 2；x≥2 时 x−2=3 得 x=5≥2，x&lt;2 时 −(x−2)=3 得 x=−1&lt;2。练习 |x+1|=4 的零点为 −1；x≥−1 时 x+1=4 得 x=3≥−1，x&lt;−1 时 −(x+1)=4 得 x=−5&lt;−1。例题与练习均恰有两解且都满足各自分段条件；|x−2|≤3 等价于 −1≤x≤5。
+- 另一次模型复核　逐页核算：概念页 r≥0 时 |x−a|≤r 等价于 a−r≤x≤a+r；取 a=2,r=3 得 [−1,5]，与阅读稿补充例一致。例 |x−2|=3 的零点为 2：x≥2 时 x−2=3 得 x=5，满足 5≥2；x&lt;2 时 −(x−2)=3 得 x=−1，满足 −1&lt;2；代入 |5−2|=3、|−1−2|=3，正确。练习 |x+1|=4 的零点为 −1：x≥−1 时 x+1=4 得 x=3，满足 3≥−1；x&lt;−1 时 −(x+1)=4 得 x=−5，满足 −5&lt;−1；代入 |3+1|=4、|−5+1|=4，答案页与 answer_to 对应正确。中英文公式、条件、结论一致；MathML 公式标签闭合、符号为减号和≤，无适用条件遗漏。练习不是前页原样解答：前页例题为 |x−2|=3、解 −1 和 5，练习为 |x+1|=4、解 3 和 −5，零点与解均不同。原稿与修订的英文仅将“each side”改为“each case”，更准确，未偷换条件；阅读稿新增的 |x−2|≤3 例子和距离检验均为正确补充，卡片正文仍保留零点、分段、验条件的关键推理。gallery_alt“数轴上 −1 与 5 到 2 的距离都是 3”数学说明正确，未据此推断图形像素。未发现实质数学缺陷或无法确认项。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
