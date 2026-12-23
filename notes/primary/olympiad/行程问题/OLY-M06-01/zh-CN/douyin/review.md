@@ -59,3 +59,11 @@ Bilingual bundle hash: 07d42851c9ada4b7bbcc489e56116094c2cbd2656013b3751eb3398a7
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · OLY-M06-01 · douyin-zh-cn
+
+- 改动　第2页 takeaway“已知两个量，可求第三个量。”在 v=0（s=0）求 t 或 t=0（s=0）求 v 时解不唯一，与同页 v&gt;0、t&gt;0 的条件不一致；中英文均补充相除时除数非零的必要条件。其余例题、练习数值、单位与公式核验一致。
+- 演算　由 s=vt 得 t=s/v（v&gt;0）、v=s/t（t&gt;0）。例题：120÷40=3 小时，且 40×3=120 千米；练习：180÷60=3 小时，且 60×3=180 千米，答案 t=3 小时正确。但当 v=0 且 s=0 时 t 不确定，当 t=0 且 s=0 时 v 不确定，故第2页 takeaway 需补充除数不能为零。
+- 另一次模型复核　已逐页核算：由 s=vt（t≥0）在 v&gt;0 时得 t=s/v，在 t&gt;0 时得 v=s/t；两处除法都要求除数非零，并且都限定在匀速且单位一致的条件下。例题 s=120 千米、v=40 千米/时，t=120/40=3 小时；代回 40×3=120，单位正确。练习 q1 中 s=180 千米、v=60 千米/时，t=180/60=3 小时；代回 60×3=180，单位正确，数值和单位与中英文反馈一致。练习与例题的参数不同，并非在前页原样解答；虽然答案同为 3，但解题仍需代入并检查。中英文在公式、条件、数值和结论上等价；“时”与“小时”及“km/h”的对应没有数学歧义。MathML 结构及符号正确。与原题相比，独有讲解只补充了“除数不能为零”和乘法检查这两点，没有遗失条件。reading 与 gallery_alt 都没有给出图片说明，因此不存在可供核对的说明中的数学。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
