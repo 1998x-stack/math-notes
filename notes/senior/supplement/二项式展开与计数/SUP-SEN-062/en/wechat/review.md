@@ -58,3 +58,11 @@ Bilingual bundle hash: cd88a3ede80baacf0706aa3078ed056734fca40fafd8a1220112bd6bc
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-SEN-062 · wechat-en
+
+- 改动　第4页练习题的中英文 lead 使用裸露的 ^，触发 plain_scripts，并在阅读稿中显示为普通字符；把它们改为 Unicode 上标，以保留原式、数字和含义。其余例题、练习与答案经核算均正确，因此未作改动。
+- 演算　独立核算：在 (2x−1/x)^6 中，通项为 C(6,r)2^(6−r)(−1)^r x^(6−2r)；令 6−2r=0，得 r=3；系数为 C(6,3)·2³·(−1)³=20·8·(−1)=−160，与第3页一致。对于练习 (x−2)^5，通项为 C(5,r)x^(5−r)(−2)^r；令 5−r=3，得 r=2；系数为 C(5,2)·(−2)²=10·4=40，与第5页一致。练习题干本身没有数学错误，只是中英文 lead 字段都用 ^ 表示幂。
+- 另一次模型复核　已核对中英文、原题与全部公式。通项 T_{r+1}=C(n,r)A^{n−r}B^r，且 n 为非负整数、0≤r≤n，条件正确。例题在 x≠0 时展开 (2x−1/x)^6，通项为 C(6,r)2^{6−r}(−1)^r x^{6−2r}；令 6−2r=0 得 r=3，系数 C(6,3)·2^3·(−1)^3=20·8·(−1)=−160，正确。练习 (x−2)^5 中 x^3 项对应 5−r=3，即 r=2；系数 C(5,2)(−2)^2=10·4=40，正确，且该题此前仅给出提示，未在原页提前解答，答案页保留通项、指数方程和系数计算。中英文表述、MathML 参数及结果一致；阅读稿与 gallery_alt 无额外条件或说明可遗漏。未发现实质数学缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
