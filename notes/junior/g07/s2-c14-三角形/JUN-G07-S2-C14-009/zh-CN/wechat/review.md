@@ -62,3 +62,11 @@ Bilingual bundle hash: f126bf2245adac3a096e11e5eb59eaab32152ed3cab356a5f7fb9aac4
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · JUN-G07-S2-C14-009 · wechat-zh-cn
+
+- 改动　第1页导语和第3页要点把三线合一写成“高线/altitude”而未限定为底边上的高，容易被理解为任意一条高；三线合一中的高必须是从顶角向底边所作的高。已分别改为“底边上的高”和“底边上的中线、高线”，英文第1页同步限定为 altitude to the base，并压缩措辞以不超过该页字数预算。未改动题目、数据、公式、MathML或练习答案。
+- 演算　例题：AB=AC，故∠B=∠C；由∠A+∠B+∠C=180°且∠A=40°，得2∠B=140°，所以∠B=70°。练习：AB=AC，故∠C=∠B=65°；∠A=180°−65°−65°=50°，检验65°+65°+50°=180°。
+- 另一次模型复核　例题：AB=AC，则∠B=∠C；∠A=40°，所以∠B=∠C=(180°−40°)÷2=70°，与公式及文字一致。练习：AB=AC，∠B=65°，则∠C=65°，∠A=180°−65°−65°=50°；答案页依据“等边对等角”和三角形内角和得出，练习页只给提示，未提前原样解答。三线合一与对称轴的条件均为AB=AC且D为BC中点，结论AD⊥BC、AD平分∠BAC、AD为BC的垂直平分线均正确；等边三角形、直角或钝角等腰三角形等边界情形也不破坏结论。中英文的四组卡片与原稿条件、结论、例题和练习一致；阅读稿中新增的举例和总结未改变原题条件或引入冲突，en的apex bisector、base median、altitude to the base表述与中文对应。MathML标签闭合、分式与角度数值对应正确；gallery_alt的数学说明与三线合一条件一致。未发现实质数学缺陷、条件偷换、关键推理缺失或无法确认的数学内容。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
