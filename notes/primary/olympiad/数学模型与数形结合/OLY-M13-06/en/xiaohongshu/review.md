@@ -60,3 +60,11 @@ Bilingual bundle hash: 5a3698841d6c21b4a199be29061459c25887a1321173c9f6e7c3a9b0a
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · OLY-M13-06 · xhs-en
+
+- 改动　六版第1页被标警告；检查共同的封面文案，区块“任务/Task”只写“设未知数，消元，检验/Set unknowns, eliminate, check”，与提示“先设未知数/Set unknowns first”及导语重复，且未说明相加能消元；takeaway 又复述导语“两个条件写成等式/Two clues give two equations”。将区块标题改为“关键一步/Key move”，正文改为“两式相加，y 就抵消了。/Adding the two equations cancels y.”，并把 takeaway 改为“两个条件缺一不可。/Both clues are needed.”，删去空泛重复，点明两个条件共同确定解；未改公式、条件、练习与答案，未提前泄题。
+- 演算　独立计算：x+y=10 与 x−y=2 相加得 2x=12，故 x=6；代回 x+y=10 得 y=4，检验 6+4=10、6−4=2。练习：设大数 x、小数 y，则 x+y=14、x−y=4；相加得 2x=18，x=9，故 y=5；检验 9+5=14、9−5=4。相加消去 y，相减得 2y=10 也可消去 x，结果一致；和与差共同确定唯一一对数。
+- 另一次模型复核　已逐式核算：例中 x+y=10、x−y=2，相加得 2x=12、x=6，代回得 y=4，且 6+4=10、6−4=2，符合“甲比乙多2颗”和总数为10颗；练习中 x+y=14、x−y=4，相加得 2x=18、x=9，代回得 y=5，且 9+5=14、9−5=4，答案正确。中英文的条件、设元、运算和检验一致；MathML 的标签、运算符及等式结构完整；原稿中的“设未知数、消元、检验”和结论均被保留或等价改写，无关键推理遗失。阅读稿与图集说明为空，无额外条件或数学说明可遗失。未发现实质缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
