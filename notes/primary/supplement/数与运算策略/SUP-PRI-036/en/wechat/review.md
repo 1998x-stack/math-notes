@@ -59,3 +59,11 @@ Bilingual bundle hash: bbcd27b47296abc7249ca50a06a81ea1b3027f195961c68167d5f629c
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-PRI-036 · wechat-en
+
+- 改动　第1页封面块“多算一份、舍去或保留”与英文“Add another group, discard, or keep”没有说清加的是商、舍去的是余数，英文“Add another group”还可能被理解为再加6人。改为明确对应后文的三种处理：商加一、只取商、报告余数。
+- 演算　38÷6=6余2；6×6=36&lt;38≤42=7×6，所以至少7辆车。45÷6=7余3；7×6+3=45，且8×6=48&gt;45，所以最多装满7盒，剩3块。
+- 另一次模型复核　已独立复核：38=6×6+2，且2&lt;6，说明6辆车坐满后仍有2人无座；因此6辆车不够（6×6=36&lt;38），至少需6+1=7辆，7×6=42≥38，乘加检验6×6+2=38成立。练习45÷6=7余3，3&lt;6；7个满盒用42块，剩3块，故“7盒，剩3块”，检验6×7+3=45，符合题目同时询问满盒数和剩余数的要求，单位正确，且该题未在前页原样解答。中英文的条件、结论及“进一仅用于至少需要”“装满取商”“最终答案仅在问剩余时写余数、过程中可保留余数”等适用条件一致，MathML公式与算术均正确；未发现原题条件被替换、关键推理缺失或对照阅读稿中另有条件被遗失。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
