@@ -60,3 +60,11 @@ Bilingual bundle hash: 777dcf739cd6da2537c5a612051545595335feb38a9b6b79d6db108f1
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-SEN-005 · douyin-en
+
+- 改动　第5页“分子化简”和第7页“中间步骤”的中英文正文把平方写成裸露的 x^2，属于 plain_scripts 告警；仅将两处改为 x²，保留原式、数字与运算符顺序。第1页 text_only_cover 是封面无公式的版式告警，封面文案完整，未作无必要改写。其余例题、条件与练习答案核验无误。
+- 演算　第4—5页例题：f(x)=(x²+1)/(x+2)，u′=2x，v′=1，故 f′(x)=[2x(x+2)−(x²+1)]/(x+2)²=(x²+4x−1)/(x+2)²，且 x≠−2；分子计算正确。第6—7页练习：h(x)=(x²+1)(x+2)，h′(x)=2x(x+2)+(x²+1)=3x²+4x+1；展开为 x³+2x²+x+2 后求导同样得 3x²+4x+1，答案正确且未提前泄露。
+- 另一次模型复核　已重新解答并核对中英文各页：乘积法则卡公式为(uv)′=u′v+uv′，和差公式及可导条件正确；商法则给出(u/v)′=(u′v−uv′)/v²，并明确v≠0。例题f=(x²+1)/(x+2)，取u′=2x、v′=1，分子2x(x+2)−(x²+1)=x²+4x−1，故f′=(x²+4x−1)/(x+2)²，定义域与导数定义域均为x≠−2，正确。练习h=(x²+1)(x+2)，h′=2x(x+2)+(x²+1)=3x²+4x+1；或先展开为x³+2x²+x+2后求导，亦得3x²+4x+1。答案页与练习页分卡，前页未原样解答，中间步骤与展开核对均可读。中英文术语、适用条件、MathML标签与公式一致；无阅读稿独有补充条件或gallery_alt数学说明需核对，未发现实质缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
