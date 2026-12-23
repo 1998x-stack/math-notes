@@ -59,3 +59,11 @@ Bilingual bundle hash: 85f98478b4ce14619dcc7ff5678cf3e0b9c7a2427622e81b52fe9ae6a
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-SEN-073 · wechat-en
+
+- 改动　第2页英文标题“Two candidates for sin B”把候选对象说成了 sin B；但 sin B 由正弦定理只得到一个值，真正有两个候选的是角 B 及其补角。中文标题“先求 sin B 的两个候选角”没有此问题，因此只改为“Two candidate angles from sin B”。
+- 演算　由正弦定理 sinB=b sinA/a。例题中 sinB=10·sin30°/8=5/8，得 B≈38.7°或141.3°；两种情况下 A+B 分别约为68.7°和171.3°，均小于180°，故 C≈111.3°或8.7°，确有两解。练习题中 sinB=1·sin45°/√2=1/2，得 B=30°或150°；因45°+150°=195°&gt;180°，150°应舍去，所以仅 B=30°、C=105°，与答案一致。
+- 另一次模型复核　已逐页独立核算中英文稿。正弦定理公式 sinB=b·sinA/a 及 MathML、根号与角度符号均正确。例题 A=30°、a=8、b=10：sinB=10sin30°/8=5/8，故 B≈38.682° 或 141.318°，对应 C=180°−A−B≈111.318° 或 8.682°；两解均满足 A+B&lt;180°，且 b·sinA=5&lt;8&lt;10，确有两解，四舍五入至一位小数也一致。练习 A=45°、a=√2、b=1：sinB=1·sin45°/√2=1/2，候选 B=30°或150°；150°时 A+B=195°&gt;180°，应舍去，唯一有效解 B=30°、C=180°−45°−30°=105°，与答案页一致，且题目条件未改动。总结页的“求 sinB—列候选—用内角和及边角对应筛选”与两例推导一致；中英文对应内容无数学条件差异或遗漏。阅读稿与图集说明未提供额外条件，故无独有讲解遗失需要核对。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
