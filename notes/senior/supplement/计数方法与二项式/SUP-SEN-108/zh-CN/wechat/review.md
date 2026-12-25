@@ -59,3 +59,11 @@ Bilingual bundle hash: fe00b37e7d49d75d715cf08b6533eae8914d540b75655084e4ab70da5
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-SEN-108 · wechat-zh-cn
+
+- 改动　复测报告指出英文第 2 页在 wechat、xiaohongshu、douyin 均出现 block child overflow: P，对应区块 2.2 的英文说明偏长而在卡片内溢出。将该句压缩为更短的英文说明，保留相同的 a^(n−k)b^k、指数 0 与运算顺序，不改中文及其他页面；其余 baseline 无硬错误。
+- 演算　例题 (x+2/x)^6 的一般项为 C(6,k)(2/x)^k x^(6−k)=C(6,k)2^k x^(6−2k)。令 6−2k=0 得 k=3，落在 0≤k≤6 内，常数项为 C(6,3)·2^3=20·8=160。练习 (2x+1)^5 的一般项为 C(5,k)(2x)^(5−k)=C(5,k)2^(5−k)x^(5−k)。令 5−k=3 得 k=2，x 的三次项系数为 C(5,2)·2^3=10·8=80，与答案页一致。
+- 另一次模型复核　已逐页复核。一般项 T_{k+1}=C(n,k)a^{n−k}b^k，k∈{0,…,n}，中英文及 MathML 一致。例题 (x+2/x)^6 在 x≠0 下，一般项为 C(6,k)x^{6−k}(2/x)^k=C(6,k)2^k x^{6−2k}；令 6−2k=0 得 k=3，满足 0≤k≤6，故常数项为 C(6,3)·2^3=20·8=160。练习 (2x+1)^5 中，一般项为 C(5,k)(2x)^{5−k}=C(5,k)2^{5−k}x^{5−k}；令 5−k=3 得 k=2，在范围内，x^3 系数为 C(5,2)·2^3=10·8=80；答案卡省略 1^k 不影响结果。练习未在前页原样解答，答案与提示分卡呈现，关键推理（列一般项、列指数方程、检验整数范围）均可从卡片读到。中英文术语、结论、适用条件一致，无单位问题；阅读稿独有内容为空，未见遗失条件或偷换原题。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
