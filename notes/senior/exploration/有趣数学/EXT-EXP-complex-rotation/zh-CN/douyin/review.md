@@ -59,3 +59,11 @@ Bilingual bundle hash: e1986f5323149256b04551fbd4792f6fe771a09adcf3f28072564491b
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · EXT-EXP-complex-rotation · douyin-zh-cn
+
+- 改动　第3页英文 methods 卡片的两个区块正文在抖音、微信、小红书版均出现 block child overflow: P，属于英文正文过长导致的区块文本溢出。仅压缩英文字段：将“Stays √2; argument increases by 90°.”改为“Stays √2; angle adds 90°.”，将“Turns 90°; length is unchanged.”改为“Turns 90°; length unchanged.”，保留 √2、90° 等数值与原有数学含义；中文同页及公式无需改动。
+- 演算　独立核验：1+i 的模为 √2、辐角为45°；i(1+i)=−1+i 的模仍为√2、辐角为135°，说明乘以 i 保持模不变并使辐角增加90°。练习中 z=√3+i 的模为2、辐角为30°；iz=i(√3+i)=−1+√3 i 的模为2、辐角为120°，故模不变且方向增加90°，第5页答案正确且未提前泄题。乘零时 0·z=0，辐角无定义，与第6、7页边界说明一致。
+- 另一次模型复核　各卡片数学内容均可核实。例：1+i=√2e^{iπ/4}，故 i(1+i)=√2e^{i3π/4}=−1+i，模为√2，辐角增加π/2（90°）。练习：√3+i=2e^{iπ/6}，故 iz=2e^{i2π/3}=−1+√3i，模仍为2，辐角为30°+90°=120°；练习页未提前给出该解，答案页给出了乘积、模不变及“加上90°而非令辐角等于90°”的关键说明。边界：任意 z 均有0·z=0，零的辐角无定义；非零乘数 w 的映射 z↦wz 可逆，逆为除以 w，模相乘且辐角模2π相加，公式 z1z2=r1r2e^{i(θ1+θ2)} 的非零条件充分。中英文术语、结论和条件一致；对照原稿未见条件或讲解遗失；MathML结构配对且语义与显示公式一致；无图形或gallery说明需核验。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
