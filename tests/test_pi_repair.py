@@ -286,7 +286,7 @@ class RepairTests(unittest.TestCase):
             status = runner.read(Path(d) / "progress" / (row["topic"] + ".json"))
             self.assertEqual(status["state"], "paused")
 
-    def test_confirm_marks_every_journaled_topic_pushed(self):
+    def test_confirm_marks_every_journaled_topic_committed(self):
         row = runner.queue()[0]
         topic = row["topic"]
         rel = str(runner.note_dir(runner.ROWS[topic]).relative_to(runner.ROOT))
@@ -310,7 +310,14 @@ class RepairTests(unittest.TestCase):
             journal.write_text(json.dumps(dict(base="b0", entries=[dict(topic=topic, path=None, commit="c1")])))
             runner.confirm(topic)
             self.assertFalse(journal.exists())
-            self.assertEqual(runner.read(Path(d) / "progress" / (topic + ".json"))["state"], "pushed")
+            self.assertEqual(runner.read(Path(d) / "progress" / (topic + ".json"))["state"], "committed")
+
+    def test_legacy_pushed_records_migrate_to_local_commit_semantics(self):
+        self.assertEqual(runner.normalize({"state": "pushed"}), {"state": "committed"})
+        self.assertIn("committed", runner.DONE)
+        self.assertNotIn("pushed", runner.DONE)
+        stats = runner.summary(range(1), {"a": {"state": "pushed"}})
+        self.assertEqual((stats["complete"], stats["remaining"]), (1, 0))
 
     def test_journal_tolerates_controller_commits_above_it(self):
         row = runner.queue()[0]

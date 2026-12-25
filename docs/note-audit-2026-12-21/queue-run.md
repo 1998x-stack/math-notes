@@ -1,3 +1,7 @@
+> **2026-12-25 更新**：逐题 push 已移除，控制器改为持久队列 + 两 worker + 串行本地提交，
+> 并新增结构化整页重写与浏览器存证。本文以下内容保留为 2026-12-22 的历史记录；
+> 现行机制见 [repair-pipeline-2026-12-25.md](../repair-pipeline-2026-12-25.md)。
+
 # 逐篇修订控制器
 
 自 2026-12-22 起在 main 上开发。历史分支 repair/pi-20261221 已并入 main，不要在旧工作树运行旧版启动脚本。主线使用固定 [队列快照](queue.jsonl)，和新稿生产 SQLite 队列分开。先在仓库根目录配置 Python 3.12、Playwright Chromium、Pillow、jsonschema、SymPy 及已登录的 Pi CLI。
