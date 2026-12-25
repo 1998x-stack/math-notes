@@ -60,3 +60,11 @@ Bilingual bundle hash: 88d990fc713807fc8e4780eac8edfcc9aa2252b19a66998a86a54a3a7
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · JUN-G08-S1-C18-003 · douyin-en
+
+- 改动　重试报错显示第 4 页英文在 douyin、wechat、xiaohongshu 三版均出现 block child overflow: P，原因是英文 derivation 卡的 takeaway 比中文长并折成额外行，挤压区块高度。将 en.4.takeaway 精简为 &#x27;Compute, then compare.&#x27;，保留先求值再比较的关键步骤，并删去与第 5、6 页重复的分支提示，以消除溢出。第 4 页区块与公式不变。
+- 演算　独立计算：对 y=6/x，x=2 时 y=6/2=3，x=3 时 y=6/3=2；x 由 2 增到 3，y 由 3 减到 2，且两点都在 k=6&gt;0 的第一象限同一支上，故该支上 y 随 x 增大而减小。练习 y=−4/x：x=2 时 y=−4/2=−2；k=−4&lt;0，所以图像在第二、四象限，每一支上 y 随 x 增大而增大，不能跨两支比较。答案 y=−2、第二和第四象限、每支递增均核验正确。
+- 另一次模型复核　逐页核对中英文卡片、原题与阅读稿：定义 y=k/x（k≠0）给出 x≠0、y≠0，故双曲线不与坐标轴相交；k&gt;0 位于第1、3象限且每一支上递减，k&lt;0 位于第2、4象限且每一支上递增，均符合 y&#x27;=-k/x² 在各自支上的符号。例题 y=6/x：x=2 得 y=3，x=3 得 y=2，2&lt;3 且两点同在第1象限的一支上，结论正确；英文步骤虽简写为“Compute, then compare”，但“quadrant 1”及前页“each branch”仍保留同一支内比较的关键条件。练习 y=−4/x 未在前页解答：x=2 得 y=−4/2=−2；k=−4&lt;0，故为第2、4象限；每支上 y&#x27;=4/x²&gt;0，递增，答案页正确并明确禁止跨支比较。阅读稿额外例“y=6/x 时 x=2 得 y=3；x=0 无意义”正确。代数式与比较符号的 MathML 均完整；gallery_alt 中“y=6/x、y=−4/x 均不与坐标轴相交”的数学说明正确（仅核说明，未据此确认图线）。未发现条件被偷换、关键推理缺失或须换题、重画之处。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
