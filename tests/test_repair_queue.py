@@ -351,6 +351,33 @@ class ControllerTests(unittest.TestCase):
             self.assertEqual(rq.stats(db)["queued"], 1, "the topic stays claimable")
             db.close()
 
+    def test_gc_keeps_referenced_and_recent_workspaces(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            old = root / "KEEP-aaaaaaaa"
+            stale = root / "KEEP-bbbbbbbb"
+            recent = root / "KEEP-cccccccc"
+            for folder in (old, stale, recent):
+                (folder / "ready").mkdir(parents=True)
+                (folder / "before.json").write_text("{}")
+            os_time = 10 ** 9
+            for folder in (old, stale):
+                for path in [folder, *folder.rglob("*")]:
+                    path.touch()
+                    __import__("os").utime(path, (os_time, os_time))
+            (root / "progress").mkdir()
+            (root / "progress" / "KEEP.json").write_text(json.dumps(
+                dict(topic="KEEP", state="ready", path=str(old / "ready"))))
+            with patch.object(runner, "STATE", root), patch.object(runner, "PROGRESS", root / "progress"), \
+                    patch.object(runner, "queue", return_value=[
+                        {"topic": "KEEP", "worker": 0, "priority": 0}]), \
+                    patch.object(runner, "resumable", return_value=True):
+                result = runner.prune_workspaces()
+            self.assertEqual(result["removed"], 1)
+            self.assertTrue(old.is_dir(), "a workspace a progress record still points at is kept")
+            self.assertFalse(stale.is_dir(), "an abandoned workspace is removed")
+            self.assertTrue(recent.is_dir(), "a recent workspace is never touched")
+
     def test_stop_file_ends_the_run_without_losing_claims(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

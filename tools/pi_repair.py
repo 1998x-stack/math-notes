@@ -1214,6 +1214,31 @@ def run(rounds=None, limit=None, workers=2, topics=None):
               json.dumps(stats, ensure_ascii=False), flush=True)
 
 
+def prune_workspaces(older_than=6 * 3600):
+    """Drop abandoned per-topic workspaces that no progress record still points at."""
+    referenced = set()
+    for job in queue():
+        record = record_of(job["topic"])
+        path = record.get("path")
+        if path and (resumable(record) or record.get("state") == "ready"):
+            referenced.add(Path(path).parent)
+    freed = 0
+    removed = 0
+    cutoff = time.time() - older_than
+    for folder in STATE.iterdir():
+        if not folder.is_dir() or folder.is_symlink() or folder.name == "evidence":
+            continue
+        if folder in referenced or folder.stat().st_mtime > cutoff:
+            continue
+        if not any(folder.name.startswith(job["topic"] + "-") for job in queue()):
+            continue
+        size = sum(p.stat().st_size for p in folder.rglob("*") if p.is_file() and not p.is_symlink())
+        shutil.rmtree(folder, ignore_errors=True)
+        freed += size
+        removed += 1
+    return {"removed": removed, "freed_mb": round(freed / 1e6, 1)}
+
+
 def pilot(topics, attempts=3):
     """Run only named topics. Never update production progress, checkout or remote."""
     jobs = {j["topic"]: j for j in queue()}
@@ -1251,7 +1276,7 @@ def pilot(topics, attempts=3):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("run", "status", "pilot", "requeue", "ledger"))
+    parser.add_argument("action", choices=("run", "status", "pilot", "requeue", "ledger", "gc"))
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument("--rounds", type=int)
     scope.add_argument("--all-existing", action="store_true", help="verify coverage and drain the snapshot")
@@ -1278,6 +1303,9 @@ def main():
     STATE.mkdir(parents=True, exist_ok=True)
     if args.action == "status":
         print(json.dumps(queue_stats(), ensure_ascii=False))
+        return
+    if args.action == "gc":
+        print(json.dumps(prune_workspaces(), ensure_ascii=False))
         return
     if args.action == "ledger":
         db = open_queue()
