@@ -58,3 +58,11 @@ Bilingual bundle hash: 9c592811052ff8f4e30deb7bf82012534a61a4251c6b9f0c6088c3309
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · PRI-G06-S2-C02-002 · wechat-en
+
+- 改动　实测 douyin-en、wechat-en、xhs-en 阅读稿第1页出现 IMG 与额外 FIGCAPTION 溢出，并把 Learning goal 区挤出编辑框；源稿英文第1页也有 takeaway 越界。原因是该 cover/hook 页同时承载 Goal 区块、cue、takeaway 与旧辅助图注，英文文案较长。现用 pages 将 en.1 与对应 zh-CN.1 重建为同结构的紧凑封面：保留 cover/hook、标题、lead、cue 与 takeaway，删除区块及图注结构（正文不依赖图，原图仍在画廊），并把学习目标并入 lead。未改公式、数字、单位与练习。
+- 演算　独立核验：由 xy=k（k≠0）得 y=k/x（x≠0）；例如 2×12=3×8=4×6=24，乘积固定，单价上升时数量下降。练习核验：l×w=18，l=6 cm 时 w=18÷6=3 cm，l=9 cm 时 w=18÷9=2 cm；6×3=18、9×2=18，且长宽均为正。仅一个量增、另一个量减不足以判断反比例，必须验证乘积恒定。
+- 另一次模型复核　已逐页复核：第2页定义 xy=k（k≠0）及等价式 y=k/x（x≠0）成立；边界上 x=0 或 y=0 均不可能满足 k≠0，第6页“k≠0；x、y都不为0”与此一致。第3页三组 2×12=3×8=4×6=24，乘积固定，故总价与单价×数量的模型为反比例，计算和结论正确。第4页练习由 l×w=18 得 18÷6=3 cm、18÷9=2 cm；第5页答案与检查 6×3=18、9×2=18 均正确，单位 cm 与面积单位 cm²一致，且练习在答案前未先给出解答。中英文的条件、术语、数字、答案和结论相互对应；关键判据“乘积为非零常数”及答案推理仍可从卡片读到，阅读稿中的三组乘积说明与 gallery_alt 的数学内容 3×8、4×6、6×4 乘积均为24一致（仅核对说明中的数学）。各公式 MathML 标签闭合、结构正常，未发现影响结论的遗失、条件偷换或单位错误。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
