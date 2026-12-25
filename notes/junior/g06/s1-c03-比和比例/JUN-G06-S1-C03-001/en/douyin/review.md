@@ -69,3 +69,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　比 a:b 表示 a÷b，因此 b 作为除数必须非零。例题 3:4 的比值为 3÷4=3/4=0.75；练习 5:8 的比值为 5÷8=5/8=0.625，改写为除法是 5÷8。若把 3:4 倒置为 4:3，比值为 4÷3=4/3，与 3/4 不同，可见前项与后项的顺序不能交换。
 - 另一次模型复核　重新核算：3:4=3÷4=3/4=0.75，且4≠0；倒置为4:3≈1.333，说明不能反算。练习5:8=5÷8=5/8=0.625，8≠0；练习页只给任务和前、后项提示，未提前解出5:8，答案在下一页。边界情形b=0时除数为0，无意义，卡片已明确后项不能为0；a=0未被误排除，0:b=0（b≠0）仍成立。中英文的前项、后项、比值分别对应antecedent、consequent、ratio value；公式与MathML结构、数值一致，比值无量纲、无单位。对照原稿和阅读稿，“比—除法—分数”的联系、检查后项非零及勿反算等关键推理仍可从卡片读到。gallery_alt中“上排3格、下排4格、每格等大”的数量比为3:4；这里只核对说明中的数学，不据此确认图形。未发现实质缺陷或需换题、重画之处。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Pi 双语修订记录 · JUN-G06-S1-C03-001 · douyin-en
+
+- 改动　The retry reports en page 6 block child overflow on all English platforms. The summary card had three blocks plus the formula; merging Check and Common error into one block on both zh-CN.6 and en.6 reduces block count while keeping layout, purpose, formula, numeric values, and operator order aligned. English block text was shortened without changing 5:8, 5/8, 0.625, 8, 0, or ÷.
+- 演算　3:4 = 3÷4 = 3/4 = 0.75, and 0.75×4 = 3; 5:8 = 5÷8 = 5/8 = 0.625, and 0.625×8 = 5. Both consequents 4 and 8 are nonzero. The page 6 answer formula matches the practice result.
+- 另一次模型复核　中英文逐页核对：概念页 a:b=a÷b=a/b 且明确 b≠0，正确；例题 3:4：3÷4=3/4=0.75，前项、后项识别及非零检查均正确；练习 5:8 仅给出任务和提示，未在前页原样解答，总结页给出 5÷8=5/8=0.625，运算、检查与“勿反除”易错点均正确，比值无单位。英文 anticocedent/consequent 与中文前项/后项对应，MathML 的分子、分母、运算符和数值均无错位。原稿总结页的“检查”和“易错”合并为“检查与易错”后两项信息均保留，无独有条件或关键推理遗失。gallery_alt 中“3 格、4 格、每格等大、数量比 3:4”的数学表述自洽；未据此确认像素或几何。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
