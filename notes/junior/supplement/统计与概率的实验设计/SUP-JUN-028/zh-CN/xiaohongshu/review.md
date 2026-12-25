@@ -61,3 +61,11 @@ Bilingual bundle hash: fad544a1b01d5ac4dea8e11511385860ae0d0d6a658bcef59d6763bb2
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-JUN-028 · xhs-zh-cn
+
+- 改动　英文第7页区块1正文在 douyin、wechat、xiaohongshu 三版均报 block child overflow: P；原句与 takeaway 重复且较长。将其压缩为“Mean 10, median 5; new mean 20, median 5.”，保留原数值与平均数、中位数的对应关系，减少一行换行以消除溢出；其余数学内容、练习与答案均核对无误。
+- 演算　独立核算：7+8+9+10+16=50，平均数为50÷5=10，中位数为9；把16改成100后，7+8+9+10+100=134，平均数为134÷5=26.8，中位数仍为9。练习原数据4+5+5+6+30=50，平均数为10、中位数为5；把30改成80后总和为100，平均数为20、中位数仍为5，与第7页公式及结果一致。
+- 另一次模型复核　逐项核算正确：7、8、9、10、16 的和为 50，平均数为 50÷5=10，排序后中位数为 9；将 16 改为 100 后，和为 134，平均数为 134÷5=26.8，中位数仍为 9。练习数据 4、5、5、6、30 的和为 50，平均数为 10，中位数为 5；将 30 改为 80 后，和为 100，平均数为 20，排序后中位数仍为 5。中英文卡片结论一致，平均数公式限制 n≥1，奇数个和偶数个数据的中位数规则正确，没有遗漏原题条件。阅读稿新增的示例和总结性解释均与卡片一致且数学正确；gallery_alt 仅核对数学说明，未据此确认像素或几何。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
