@@ -61,3 +61,11 @@ Bilingual bundle hash: 01dbd3bbabe221ebc40679ec7c202947ceaa79f5891a55fdc11d6d508
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · PRI-G04-S2-C04-002 · douyin-en
+
+- 改动　Page 2 English reading稿 rendered the bottom cue/takeaway DIV outside the editorial frame in WeChat, Xiaohongshu and Douyin while the source baseline and Chinese pages were clean. The English lead, caption and takeaway were wordier than the Chinese page and pushed the bottom block beyond the frame. I shortened only those English fields, preserving AH, BC, H, the vertex-to-foot definition, perpendicularity and all mathematical relations; Chinese page 2 and all other pages were left unchanged.
+- 演算　Independent check: example area S=6×4÷2=12 cm²; practice S=8×4÷2=16 cm². In the obtuse-triangle figure A(2,1), B(0,0), C(6,0): AB²=5, AC²=17, BC²=36, and 36&gt;5+17, so angle A is obtuse; the altitude from A meets BC inside, while the feet from B and C lie on extensions of AC and AB. In the right-triangle figure A(0,4), B(0,0), C(6,0), AB and BC are perpendicular legs, and BH is perpendicular to AC.
+- 另一次模型复核　逐页复核第1–7页中英文及MathML：高的定义一致，AH⊥BC且H为垂足；钝角三角形取A(2,1)、B(0,0)、C(6,0)，由BC²=36&gt;AB²+AC²=5+17知∠A为钝角，A到BC的高在形内，B、C到对边所在直线的高垂足在形外，P、Q位置与说明相符；直角三角形直角在B，AB、BC为两条高，BH⊥AC且H在AC内。例题S=6×4÷2=12 cm²，练习S=8×4÷2=16 cm²，答案页与题号area-8-4对应，单位均为cm²。公式MathML表达正确，中英文结论一致；阅读稿及gallery_alt无额外数学条件可供核对或遗失。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
