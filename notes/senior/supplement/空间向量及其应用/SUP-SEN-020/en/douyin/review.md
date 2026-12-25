@@ -67,3 +67,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　独立核验：M(1,2,3) 到 x+2y+2z−6=0，分子为 |1+4+6−6|=5，分母为 √(1+4+4)=3，故 d=5/3。练习 N(0,1,0) 到 2x−y+2z−3=0，分子为 |0−1+0−3|=4，分母为 √(4+1+4)=3，故 d=4/3；有向投影为 −4/3，取绝对值得 4/3，反馈正确。条件 A²+B²+C²&gt;0 保证法向量非零。
 - 另一次模型复核　独立核算：例题中 x+2y+2z−6 在 M(1,2,3) 处取值为 1+2×2+2×3−6=5，法向量模为 √(1²+2²+2²)=3，故 d=5/3，与卡片一致。练习中 2x−y+2z−3 在 N(0,1,0) 处取值为 −4，法向量模为 √(2²+(−1)²+2²)=3，故有向投影为 −4/3、距离为 |−4|/3=4/3；反馈页的绝对值式、易错项和正确答案均正确，且练习未在前页提前解答。边界核算：点若在平面上则分子为 0、距离为 0；平面方程整体乘以非零常数时分子与分母同乘该常数绝对值，结果不变；条件 A²+B²+C²&gt;0 正确排除了零法向量。公式的 MathML 结构正确；中英文在条件、公式、例子、练习、答案与三步总结上一致；原稿中的法向量非零条件、垂线段含义、单位法向量投影及取绝对值说明均未遗失。reading 与 gallery_alt 为空，无额外独有条件可核对。未发现实质缺陷或无法确认项。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Pi 双语修订记录 · SUP-SEN-020 · douyin-en
+
+- 改动　On English page 5, the comparison feedback blocks overflowed their block containers in the WeChat, Xiaohongshu, and Douyin exports (&#x27;block child overflow: P&#x27;). The two English feedback sentences were shortened while preserving the same −4/3 value and the distinction between the signed projection and the nonnegative distance. Only the two overflowing English block texts were changed.
+- 演算　Example: for M(1,2,3) and x+2y+2z−6=0, the numerator is |1+4+6−6|=5 and the normal length is √(1+4+4)=3, so d=5/3. Practice: for N(0,1,0) and 2x−y+2z−3=0, the signed numerator is 0−1+0−3=−4, the normal length is √(4+1+4)=3, and the distance is |−4|/3=4/3; using −4/3 as the distance is the error identified on page 5.
+- 另一次模型复核　公式 d=|Ax0+By0+Cz0+D|/√(A²+B²+C²) 正确，且已注明 A²+B²+C²&gt;0；绝对值保证距离非负，点落在平面上时得到 0。例题：M(1,2,3) 代入 x+2y+2z−6 得 |1+4+6−6|=5，法向量 (1,2,2) 的模为 3，故 d=5/3，与文字和 MathML 一致。练习：N(0,1,0) 代入 2x−y+2z−3 得 |0−1+0−3|=4，法向量 (2,−1,2) 的模为 3，故 d=4/3；有向投影为 −4/3，反馈中将其判为错误并强调取绝对值的推理正确。三步总结、条件、术语及中英文内容相互对应，未发现原题条件遗失、偷换、前页提前解答、MathML 错误或需重画、换题之处；reading 与 gallery_alt 均为空，无额外独有条件可遗失。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
