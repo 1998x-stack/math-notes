@@ -60,3 +60,11 @@ Bilingual bundle hash: acd888ba63d1058f71d2ae54c124d113a3e3e8f617d73cce96a19e98b
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · JUN-G07-S2-C14-003 · douyin-en
+
+- 改动　baseline 显示六版均存在 drift，issues 标出 source_diff 及 douyin/wechat 的 platform_text。第1页源稿 lead 只写“求角、读懂外角关系”，未点明求第三角，也未说明外角关系由内角和推出；第2页源稿 lead 未吸收阅读稿中 50°+60°+70°=180° 的具体例证，讲解弱于网页。本次仅改这两页的中英 lead：第1页改为求第三角并推出外角关系，英文用等长改写（49 个非空格字符），不增加第1页英文预算；第2页补入同一数值例证，中英数字与运算符序列一致。公式、图示、区块和练习均未改动。
+- 演算　独立核验：三角形内角和为 ∠A+∠B+∠C=180°，所以 ∠C=180°−50°−60°=70°；直角三角形中 ∠C=90°，两锐角之和为 90°，另一锐角为 90°−35°=55°；外角 ∠ACD=180°−∠ACB=∠A+∠B，且 ∠A、∠B 均为正角，所以它大于任一个不相邻内角。第5页练习条件充分、答案唯一，提示未泄露 55°。
+- 另一次模型复核　已逐页复核中英文卡片、MathML 和原题。内角和公式为 ∠A+∠B+∠C=180°，所以 ∠C=180°−50°−60°=70°；若 ∠C=90°，则 ∠A+∠B=90°，两个锐角均为正角且互余。延长 BC 至 D 时，∠ACD=180°−∠ACB=∠A+∠B；因 ∠A、∠B 都是正角，所以严格有 ∠ACD&gt;∠A、∠ACD&gt;∠B，不存在取等号的边界情况。练习中，直角三角形的另一个锐角为 90°−35°=55°，结论和理由一致。中英文在题设、等式、角度单位、结论和术语方面都一致，question_id 与 answer_to 的配对正确；MathML 的角记号、运算符、度数单位及不等式都没有错误。阅读稿新增的说明（如 50°+60°+70°=180°、先写关系再核对）不改变条件；卡片仍保留了解题所需的关键推理，没有实质遗漏。gallery_alt 只核对其中数学说明，不据此确认图形像素或几何实现。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
