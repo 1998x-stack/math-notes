@@ -68,3 +68,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　独立计算：∫sin²x dx=1/2∫(1−cos2x)dx=x/2−sin2x/4+C，求导得 1/2−(1/2)cos2x=sin²x；练习 ∫cos²x dx=1/2∫(1+cos2x)dx=x/2+sin2x/4+C，求导得 1/2+(1/2)cos2x=cos²x。两式对任意实数 x 成立，C 为任意常数，答案页与练习一致，无额外隐含条件。
 - 另一次模型复核　逐页核算均成立：sin²x=(1−cos2x)/2、cos²x=(1+cos2x)/2；对 x/2−sin2x/4+C 求导得 1/2−(2cos2x)/4=sin²x，对 x/2+sin2x/4+C 求导得 1/2+(2cos2x)/4=cos²x。代入 x=0、π/6、π/4 亦分别得到 0 与 1、1/4 与 3/4、1/2 与 1/2，符号和 1/4 系数正确，且两处不定积分均保留 +C。中英文各卡片、例题步骤、练习答案和速查结果一致，术语对应，MathML 与文字公式一致，无适用条件遗漏或单位问题。练习 ∫cos²x dx 的前页没有原样解答，答案仅在标注 answer_to 的下一页出现，提示中的降次、逐项积分和 +C 足以支持学生推导。阅读稿独有的“常数项与二倍角项”及系数、正负号核对说明数学上正确，卡片中已有相应公式与检查步骤；gallery_alt 中 sin²x 与 cos²x 关于 y=1/2 对称的说明可由 sin²x+cos²x=1 验证，仅核对说明中的数学，不据此判断图像像素或颜色。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Pi 双语修订记录 · ALE-P3-C05-04 · douyin-en
+
+- 改动　第4页与第6页的推导卡片中，区块段落过长，六版均报 block child overflow: P。仅精简这两页的区块正文：第4页保留求导核对与 +C，第6页保留 cos2x 项正号与求导核对，公式与题设未改。
+- 演算　独立计算：d/dx(x/2−sin2x/4)=1/2−(2cos2x)/4=(1−cos2x)/2=sin²x；练习 ∫cos²x dx=x/2+sin2x/4+C，因为 d/dx(x/2+sin2x/4)=1/2+cos2x/2=(1+cos2x)/2=cos²x，故 +C 正确。
+- 另一次模型复核　核对两页公式：sin²x=(1−cos2x)/2，故 ∫sin²x dx=1/2∫(1−cos2x)dx=x/2−sin2x/4+C；求导得 1/2−cos2x/2=sin²x。练习 ∫cos²x dx 用 cos²x=(1+cos2x)/2，得 x/2+sin2x/4+C；求导得 1/2+cos2x/2=cos²x。在 x=0 边界核对：前者导数为 0=sin²0，后者为 1=cos²0；两结果仅 sin2x 项符号相反，常数 C 均保留。中英文结论、符号、MathML 与题设一致。对照原稿，最终稿虽压缩了检查句，但公式、恒等式及正号解释仍完整可见，练习未在答案页前原样解答，关键推理未丢失。gallery_alt 中 sin²x 与 cos²x 关于 y=1/2 对称的数学说明成立；仅据此核对说明，未据其确认像素或几何。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
