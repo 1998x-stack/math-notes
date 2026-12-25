@@ -67,3 +67,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　圆的例子：A=πr² ⇒ dA/dt=2πr·dr/dt。代入 r=2 cm、dr/dt=0.5 cm/s，得 2π·2·0.5=2π cm²/s，量纲为 cm²/s，正确。练习：V=s³ ⇒ dV/dt=3s²·ds/dt。代入 s=3 cm、ds/dt=2 cm/s，得 3·3²·2=54 cm³/s，量纲为 cm³/s，s&gt;0 时边长条件充分。
 - 另一次模型复核　逐页核算：例中 A=πr²，链式法则 dA/dt=2πr·dr/dt；代入 r=2 cm、dr/dt=0.5 cm/s，得 2π·2·0.5=2π cm²/s，量纲与数值均正确。练习中 V=s³，s&gt;0 且可导，dV/dt=3s²·ds/dt；代入 s=3 cm、ds/dt=2 cm/s，得 3·3²·2=54 cm³/s，正确。练习前页只有圆面积例题，未提前原样解答该题；反馈页保留求导、代入及单位。中英文的条件、术语、MathML 公式与结论一致；阅读稿仅将“不能直接相加”简化为“不能相加”，对“不同量纲”而言不改变含义，也未遗失关键条件或推理。未发现需要修复的实质缺陷。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Pi 双语修订记录 · SUP-SEN-054 · douyin-zh-cn
+
+- 改动　实际检查发现两处缺陷：英文第3页第1区块标题“Differentiate in t”不是规范的英文数学表达，改为“Differentiate with respect to t”；第6页练习反馈的 takeaway 在中文和英文中都重复第1页的泛化规则，未回应本题体积变化率的单位，故改为结合 cm³/s 与 cm/s 的具体量纲说明。其余例题与练习的数值和单位经独立核算无误，未改公式、图形或区块结构。
+- 演算　独立计算：dA/dt=dA/dr·dr/dt=2πr·dr/dt，量纲为 cm²/s；r=2 cm、dr/dt=0.5 cm/s 时，dA/dt=2π·2·0.5=2π cm²/s。练习核验：V=s³，dV/dt=3s²·ds/dt；s=3 cm、ds/dt=2 cm/s 时，dV/dt=3·3²·2=54 cm³/s，量纲为 cm³/s。体积变化率与边长变化率的量纲不同，不能相加。
+- 另一次模型复核　核对圆面积：A=πr²，对 t 求导得 dA/dt=2πr·dr/dt；代入 r=2 cm、dr/dt=0.5 cm/s，得 2π·2·0.5=2π cm²/s，正确。核对练习：V=s³，dV/dt=3s²·ds/dt；代入 s=3 cm、ds/dt=2 cm/s，得 3·9·2=54 cm³/s，正确；s&gt;0 与可导条件足够，反馈未改变条件。dy/dx 的单位为 m/s，以及“不同量纲的导数不能相加”均正确。中英文公式、数值、单位和关键链式法则推理一致；练习未在前页原样解答，虽前页出现圆面积模型但题目不同。MathML 结构与单位标注未见实质问题。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
