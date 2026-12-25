@@ -68,3 +68,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　独立核验：AD∥BC，AD=3，BC=7，作DE∥AB交BC于E。因AD∥BE且AB∥DE，ABED为平行四边形，故BE=AD=3，EC=BC−BE=7−3=4。练习中AD=5，BC=11，同理BE=5，EC=11−5=6。另核验对角线方法：AC、BD交于O，△ABD与△ACD同底AD且等高，面积相等；同时减去△AOD，得S△AOB=S△COD，即两腰旁三角形等积。中位线公式m=(a+b)/2与两底平均一致。
 - 另一次模型复核　例题：AD∥BC，E在BC上，且DE∥AB，因此AD∥BE、AB∥DE，四边形ABED为平行四边形，BE=AD=3，故EC=BC−BE=7−3=4。图示坐标为A(−0.5,3.9686)、D(2.5,3.9686)、B(0,0)、C(7,0)、E(3,0)，数学上AD=3、BC=7，E在线段BC上，且向量AB=DE，满足作图条件。练习：AD=5、BC=11，同理ABED为平行四边形，BE=AD=5，EC=11−5=6，且BE&lt;BC，E位于BC内；前页只给出平移一腰的方法提示，未原样给出答案。中位线公式m=(a+b)/2中的a、b为两底长，中英文与MathML一致。五种辅助线的结论成立：两腰延长可构造相似三角形；两条对角线交点使两腰旁的两个三角形等积，可由同底BC的两个等面积三角形减去公共三角形得到。阅读稿中“用平移腰时，把底差转成线段”在前文例题和答案中已有同义说明，不属于关键条件遗失；gallery_alt的说明与例题条件一致，但仅核对文字中的数学，不据此确认像素或几何呈现。未发现需修复的实质缺陷。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Pi 双语修订记录 · JUN-G08-S2-C22-008 · wechat-en
+
+- 改动　第4页中文稿在 douyin、wechat、xiaohongshu 三种版式中均报 figure child overflow: svg，原 derivation 版式的自定义梯形图缩放超出图框。改用受支持的 visual 版式以扩大图区，并让中英文第4页保持相同 layout、figure_scene、purpose、区块数量和顺序；保留原题、MathML、图形点坐标和数值不变。
+- 演算　例题中DE∥AB且AD∥BE，所以ABED为平行四边形，BE=AD=3，故EC=BC−BE=7−3=4。练习中BE=AD=5，故EC=11−5=6，与答案一致。中位线公式m=(a+b)/2保持不变。
+- 另一次模型复核　已逐题复核：例题中 AD=3、BC=7，作 DE∥AB 交 BC 于 E；因 AD∥BE 且 AB∥DE，四边形 ABED 是平行四边形，故 BE=AD=3，EC=BC−BE=7−3=4。图形参数 A(−0.5,3.9686)、B(0,0)、D(2.5,3.9686)、E(3,0) 满足 AD=3、BE=3，且 AB 与 DE 的方向向量均为 (0.5,−3.9686)，因此 DE∥AB；BC=7，故 EC=4，图形坐标与题意一致。练习中 AD=5、BC=11，DE∥AB，且 AD∥BC、E 在 BC 上，因此 ABED 为平行四边形，BE=5，EC=11−5=6；因 5&lt;11，E 位于线段 BC 上，答案正确。两处 MathML 及中位线公式 m=(a+b)/2 均正确，无单位问题。五种辅助线的结论正确，尤其两条对角线所成的两腰旁三角形等积。中英文题意、数值、结论一致；gallery_alt 中的 AD=3、BC=7、DE∥AB、E 在 BC 上等数学信息与例题一致；未发现原题条件被偷换、关键推理缺失，或练习在前页被原样解答。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
