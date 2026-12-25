@@ -62,3 +62,11 @@ Bilingual bundle hash: 6cf1e816588ed23e8518f569635458a024cd66a36b864446c16c8341e
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · ALE-P2-C05-02 · douyin-en
+
+- 改动　pages[5,8] 的 retry 报 block child overflow: P（六版均出现），而页面 lead、formula、takeaway 的内容与数学均无误，问题集中在区块正文 P 过长。已将第5页两个区块与第8页两个区块的中英文 text 压缩为更短的同义表述，保留 cos²x 的平方记号、C、正负号含义及所有数字与运算符序列，未改动公式、MathML、结构或页数。
+- 演算　独立计算：∫cos²x dx=∫(1+cos2x)/2 dx=x/2+sin2x/4+C，求导得 1/2+cos2x/2=cos²x。练习核验：∫₀^{π/4}sin²x dx=∫₀^{π/4}(1−cos2x)/2 dx=[x/2−sin2x/4]₀^{π/4}=π/8−1/4；若误用加号则得 π/8+1/4，确能暴露符号错误。
+- 另一次模型复核　已逐页核算中英文共 8 页。降幂式在弧度制下均正确：由 cos(2x)=2cos²x−1 得 cos²x=(1+cos2x)/2；由 sin²x=1−cos²x 得 sin²x=(1−cos2x)/2。取 x=0、π/6、π/4 核对两式均成立，且 sin²x+cos²x=1。例 ∫cos²x dx：对 x/2+sin(2x)/4+C 求导得 1/2+cos(2x)/2=cos²x，正确。练习 ∫₀^{π/4}sin²x dx：原函数为 x/2−sin(2x)/4，代入上限得 π/8−1/4，代入下限得 0，故定积分为 π/8−1/4≈0.1427，结果为正且与区间上非负被积函数相容；若误用加号则确为 π/8+1/4。练习未在前页原样解答，答案页保留降幂、逐项积分、代入上下限及符号纠错的关键推理。中英文数学内容、术语、符号与单位条件一致；MathML 中平方作用于 cos(x)、sin(x) 整体，分式、上下限及减号均表达正确。阅读稿补充的 x=π/6 核算为 cos²x=3/4、sin²x=1/4，正确且非卡片的必要遗失条件；图集说明中“围绕 1/2、两者之和恒为 1”的数学陈述成立，未据此确认图像颜色或几何。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
