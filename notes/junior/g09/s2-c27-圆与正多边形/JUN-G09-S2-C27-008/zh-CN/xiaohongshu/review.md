@@ -60,3 +60,11 @@ Bilingual bundle hash: a2b14be9112a1c3725433d7163fcb292cfc5ec9f08874d0491933c71e
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · JUN-G09-S2-C27-008 · xhs-zh-cn
+
+- 改动　第 4 页原 takeaway 把“斜边”与半径、切线并列为组成直角三角形的边，且“切线”未明确为“切线长”，表述不准确；英文同样把 hypotenuse 当作独立边。改为明确半径与切线长是直角边、OP 是斜边，与例题及阅读稿中的正确讲解一致。
+- 演算　切线性质给出 OA⊥PA、OT⊥PT。例题中 OA=3、OP=5，故 PA=√(5²−3²)=√16=4；同一点 P 的两条切线长相等，所以 PB=4。练习中 OT=5、OP=13，故 PT=√(13²−5²)=√144=12；再由同点切线长相等得 PS=12。两题均以 OP 为斜边、以半径和切线长为直角边，数值与公式一致。
+- 另一次模型复核　逐卡核算：例题中 P 在圆外（OP=5&gt;OA=3），OA⊥PA，故 PA=√(5²−3²)=4，同点两条切线长相等得 PB=4；练习中 OP=13&gt;OT=5，P 在圆外且第二条切线存在，PT=√(13²−5²)=12，故 PS=PT=12，答案卡的推导与易错提示一致，且练习题未在前页原样解答。性质、两个判定及圆外点条件完整，边界条件（P 在圆外）均满足。中英文结论一致，术语无实质偏差；MathML 结构与数值均正确，长度无单位。阅读稿中的“一个公共点”“过半径外端垂直”等条件在卡片中有对应，水平半径对应竖直切线仅为非关键示例，未遗失关键推理。gallery_alt 条件下 PA=PB=4 的数学结论成立。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
