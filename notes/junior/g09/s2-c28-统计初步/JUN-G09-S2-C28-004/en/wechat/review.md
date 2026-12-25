@@ -69,3 +69,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　例题：2, 7, 5, 3, 9, 5 排序为 2, 3, 5, 5, 7, 9，共 6 个数，中位数 =(5+5)/2=5；5 出现 2 次，其余各 1 次，众数为 5。练习：6, 2, 9, 4, 9 排序为 2, 4, 6, 9, 9，共 5 个数，中位数为第 3 个数 6；9 出现 2 次，其余各 1 次，众数为 9。对比：2, 4, 6, 8, 10 的中位数为 6；将 10 换成 100 后排序为 2, 4, 6, 8, 100，中位数仍为 6。概念例 2, 3, 3 的中位数为 3，众数也为 3。
 - 另一次模型复核　已逐页核算。概念页：2、3、3 排序后中位数为 3，众数频数为 2 故为 3；奇数/偶数规则及并列众数、各数同频时约定无众数的边界说明一致。例题：2、7、5、3、9、5 排序为 2、3、5、5、7、9，中位数 (5+5)/2=5，5 出现 2 次而其余各 1 次，众数为 5；MathML 结构与等式正确。练习：6、2、9、4、9 排序为 2、4、6、9、9，中位数 6，众数 9，出现 2 次；后页答案、频数和理由完整，且未在前页原样解答。极端值对比：2、4、6、8、10 中位数 6；将 10 换为 100 后为 2、4、6、8、100，中位数仍为 6，结论与“影响较小”表述相符。中英文条件、术语、结论、MathML 及阅读稿/gallery_alt 中的数学说明一致，未发现原题条件偷换、关键推理遗失或需重画、换题的实质缺陷。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Pi 双语修订记录 · JUN-G09-S2-C28-004 · wechat-en
+
+- 改动　Page 7 English summary block 2 overflows its paragraph box on all three English exports (block child overflow: P), while the Chinese page fits. The English mode recap is longer than needed: shorten it to state highest frequency, tied top counts, and the convention for all-equal counts without changing the mathematics. Only English page 7 block 2 is edited.
+- 演算　Page 3 example: sorting 2, 7, 5, 3, 9, 5 gives 2, 3, 5, 5, 7, 9; n=6 so median=(5+5)/2=5; 5 occurs 2 times, others 1, so mode=5. Page 4 practice sorted 2, 4, 6, 9, 9: n=5 median=6; mode=9 with frequency 2, matching page 5. Page 6: 2, 4, 6, 8, 10 has median 6; replacing 10 by 100 gives 2, 4, 6, 8, 100 with median still 6. Page 2 check 2, 3, 3 gives median 3 and mode 3.
+- 另一次模型复核　核对第2页：2,3,3 排序后中位数为3，3出现2次，众数为3，与说明一致。第3页例题排序为2,3,5,5,7,9，中位数(5+5)/2=5，众数5出现2次；MathML的mfrac、mrow、mn及等式结构正确。第4—5页练习数据6,2,9,4,9排序为2,4,6,9,9，共5个数，中位数为第3个数6，众数为9、频数2；答案给出排序、奇数个取中间数及众数频数理由，且练习未在第3页原样解答。第6页原数据2,4,6,8,10中位数为6，将10换为100后为2,4,6,8,100，中位数仍为6；“影响较小”未作绝对化断言。第7页总结与前述规则一致。边界核算：最高频数部分并列时可有多众数，全部不同取值等频时按约定无众数；单个不同取值的常数数据如3,3,3仍以3为众数，不与“并列/所有取值等频”的约定冲突。中英文各页数学结论、排序、频数、MathML和适用条件一致，无单位问题。gallery_alt中的排序2,3,5,5,7,9及两个中间值均为5，与例题数学一致；阅读稿无额外数学条件遗失。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
