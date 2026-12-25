@@ -69,3 +69,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　侧面展开后，长方形的长等于底面圆周长 2πr、宽等于高 h，所以 S侧=2πrh；封闭圆柱的总表面积再加两个底面，即 S表=2πrh+2πr²。例题 r=2 cm、h=5 cm：S侧=2π×2×5=20π cm²；每个底面 π×2²=4π cm²，两个底面合计 8π cm²，故 S表=20π+8π=28π cm²。练习 r=3 cm、h=4 cm：S侧=2π×3×4=24π cm²；两个底面合计 2π×3²=18π cm²，故 S表=24π+18π=42π cm²，与第7页答案一致；第6页仅给出条件和任务，未提前泄露答案。
 - 另一次模型复核　中英文逐卡一致，术语“侧面积/总表面积”分别对应 lateral/total surface area，单位均为 cm²；MathML 中 S侧/S表 的下标、乘号、上标 r² 与公式一致。核对：例题 r=2 cm、h=5 cm，侧面积 2π×2×5=20π cm²，每底 π×2²=4π cm²，两底 8π cm²，总表面积 20π+8π=28π cm²；练习 r=3 cm、h=4 cm，侧面积 2π×3×4=24π cm²，两底 2π×3²=18π cm²，总表面积 24π+18π=42π cm²，答案页正确。练习未在前页给出解答，原题条件未改变，学生可从公式卡和展开对应关系读到关键推理。最终稿仅在例题补充了每底面积及两底合计的中间说明，未遗失原稿条件；阅读稿为空，无独有讲解或条件需要比对。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Pi 双语修订记录 · SUP-PRI-028 · wechat-zh-cn
+
+- 改动　例题与练习数值全部正确，无需改页或改版式。缺陷仅在两处表述：第1页图注“先看这个圆柱。”/“Start with a cylinder.” 只是重复 cue，没有描述图上对象，改为点明侧面为曲面、上下为圆形底面；英文第2页 lead “Cut parallel to the height” 省略剪开方向，易误读为沿高度方向任意切，补为“Cut along a line parallel to the height”；英文第3页 takeaway “two bases” 应为两个底面面积“two base areas”；英文第6页 takeaway “Find r and h” 易被理解为求未知量，r、h 已给定，改为“Identify r and h”；英文第7页 lead “units are cm²” 语法生硬，改为“Substitute r and h into the formulas; the unit is cm².”。中文字段除图注外无缺陷，未作改动。
+- 演算　独立核算：例 r=2、h=5，侧面积 2π×2×5=20π cm²，单底面积 π×2²=4π，两底 8π，总表面积 20π+8π=28π cm²；练习 r=3、h=4，侧面积 2π×3×4=24π，两底 2π×3²=18π，总表面积 24π+18π=42π cm²。第7页答案 24π 与 42π 与例题参数一致，练习未泄题，公式与 MathML 保持不动。
+- 另一次模型复核　核对通过。中文与英文各卡片一一对应，公式、参数、单位及结论一致。侧面积公式 S侧=2πrh；例题 r=2 cm、h=5 cm 得 2π×2×5=20π cm²，两底面合计 2π×2²=8π cm²，总表面积 20π+8π=28π cm²。练习 r=3 cm、h=4 cm：侧面积 2π×3×4=24π cm²，总表面积 24π+2π×3²=24π+18π=42π cm²，答案页推导与结论正确，且答案位于练习之后，未提前原样给出。各 MathML 结构与数值对应无误，cm² 单位正确；“沿与高平行的线剪开”与英文“along a line parallel to the height”均准确表达母线展开条件。与原稿相比仅补强封面说明、剪切措辞及总表面积表述，未丢失原条件或关键推理；图注说明与正文数学一致。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
