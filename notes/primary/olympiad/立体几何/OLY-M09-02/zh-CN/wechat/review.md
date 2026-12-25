@@ -61,3 +61,11 @@ Bilingual bundle hash: a8782a920c806eeb97d31db4f09775960c180997e4298dc24bec556fe
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · OLY-M09-02 · wechat-zh-cn
+
+- 改动　实际缺陷位于英文第 4 页及中英文第 6 页：六版阅读稿与源稿的 figure 容器内 svg 和 FIGCAPTION 越界。第 4 页英文与第 6 页中英文图形均无法仅靠缩短图注消除溢出，且原图另附画廊、正文可独立成立，因此用 pages 删除第 4 页和第 6 页中英文正文中的 figure_scene 与 caption，保留 derivation 布局、原题、公式、数值与接面说明；第 4 页中文同步删除同结构图以保持中英结构一致。
+- 演算　5×4×3 长方体：三组面面积为 20、12、15，S=2(20+12+15)=94，V=5×4×3=60。2 个 2 cm 正方体拼成 4×2×2：S=2(8+8+4)=40，V=4×2×2=16。练习 2 个 3 cm 正方体拼成 6×3×3：S=2(18+9+18)=90，V=6×3×3=54；接面隐藏 2 个 3×3 面。
+- 另一次模型复核　逐页核算：5×4×3 长方体三组面为 20、15、12 cm²，S=2×(20+15+12)=94 cm²，V=5×4×3=60 cm³；两个棱长 2 cm 正方体拼成 4×2×2 长方体，S=2×(8+8+4)=40 cm²，V=16 cm³，拼接隐藏 2 个 2×2 面（或 48−8=40）；练习中两个棱长 3 cm 正方体拼成 6×3×3 长方体，S=2×(18+9+18)=90 cm²，V=6×3×3=54 cm³（或 108−2×9=90），隐藏 2 个 3×3 面。中英文条件、结论及 cm²/cm³ 单位一致，MathML 数值正确；练习页未提前原样给出 90/54，答案页保留了长方体尺寸、三组面面积和隐藏面等关键推理。阅读稿较原稿仅省去两处示意 figure_scene/caption，文字仍完整给出尺寸与拼接条件，未遗失关键数学条件。未发现实质缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
