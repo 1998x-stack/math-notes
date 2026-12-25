@@ -58,3 +58,11 @@ Bilingual bundle hash: f8d929df42c96f9112c50f48de42665a16ca472f64b0f49ac2ba89355
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-SEN-125 · xhs-zh-cn
+
+- 改动　第 4 页第 3 区块的解答串 “−√(−1/a)&lt;x&lt;√(−1/a)” 无空格断点，作为单个不可换行长串导致六版导出均报 block child overflow: P（中英文同页）。仅在第 4 页第 3 区块中英文文本的不等号处加空格以允许换行，数学表达式、根式、数字与运算符序列均未改变；此前改动第 2 区块和 takeaway 并未触及该溢出来源。
+- 演算　例 ax²+1&gt;0：a=0 时 1&gt;0，解集 R；a&gt;0 时 ax²+1≥1&gt;0，解集 R；a&lt;0 时 ax²&gt;−1，除以负数得 x²&lt;−1/a，故 −√(−1/a)&lt;x&lt;√(−1/a)。练习 ax²−1&lt;0：a=0 时 −1&lt;0，解集 R；a&gt;0 时 x²&lt;1/a，解集 (−1/√a,1/√a)；a&lt;0 时两边除以负数得 x²&gt;1/a，而 1/a&lt;0，x²≥0&gt;1/a 恒成立，解集 R。
+- 另一次模型复核　逐项复核：例 ax²+1&gt;0：a=0 得 1&gt;0，解集为 R；a&gt;0 时 ax²≥0，故 ax²+1≥1&gt;0，解集为 R；a&lt;0 时同除以负数 a 得 x²&lt;−1/a，等价于 −√(−1/a)&lt;x&lt;√(−1/a)，端点因严格不等式取开，正确。练习 ax²−1&lt;0：a=0 得 −1&lt;0，解集为 R；a&gt;0 得 x²&lt;1/a，解集为 (−1/√a,1/√a)，分母非零且端点为开；a&lt;0 时 ax²≤0，故 ax²−1≤−1&lt;0 恒成立，解集为 R，正确。一般判别式结论 Δ=b²−4ac 及 Δ&lt;0、Δ=0、Δ&gt;0（x1&lt;x2）时 a&gt;0、a&lt;0 的符号区间均正确；a=0 时须降次、不能套二次判别式，正确。中英文各卡片逐项一致；原稿与稿件无实质差异，reading 与 gallery_alt 为空，无额外条件或关键讲解遗漏。各 MathML 根元素、上下标、运算符与不等号配对正确，公式与正文一致；练习答案与题干 question_id/answer_to 对应，且练习后给答案，未发现前页原样泄露解答。结论及适用条件完整。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
