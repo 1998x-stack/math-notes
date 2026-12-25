@@ -66,3 +66,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　独立计算：因 ln 严格递增，且 a&gt;0、b&gt;0，故 aˣ&gt;b ⇔ x ln a&gt;ln b。当 0&lt;a&lt;1 时 ln a&lt;0，两边除以 ln a 得 x&lt;ln b/ln a；当 a&gt;1 时 ln a&gt;0，得 x&gt;ln b/ln a。例 (1/2)ˣ&gt;8：x ln(1/2)&gt;3 ln 2，因 ln(1/2)=−ln 2&lt;0，所以 x&lt;−3；检验 x=−4 时值为 16&gt;8，x=−3 时值为 8，不满足严格大于号，x=0 时值为 1&lt;8。练习 0.2ˣ≥25：即 (1/5)ˣ≥5²，取 ln 得 x ln(1/5)≥2 ln 5，因 ln(1/5)&lt;0，所以 x≤−2；检验 x=−2 时值为 25，x=−3 时值为 125，x=0 时值为 1&lt;25，解正确。
 - 另一次模型复核　已独立核算：对 a&gt;0、a≠1、b&gt;0，a^x&gt;b⇔x ln a&gt;ln b；当 0&lt;a&lt;1 时 ln a&lt;0，故 x&lt;ln b/ln a，a&gt;1 时 x&gt;ln b/ln a。例 (1/2)^x&gt;8 得 x ln(1/2)&gt;ln 8，因 ln(1/2)&lt;0，x&lt;ln8/ln(1/2)=3ln2/(−ln2)=−3；边界 x=−3 时为等式不满足严格大于，x=−4 时 16&gt;8，方向正确。练习 0.2^x≥25 得 x ln0.2≥ln25，因 ln0.2&lt;0，x≤ln25/ln0.2=2ln5/(−ln5)=−2；边界 x=−2 时等号成立且应包含，x=−3 时 125≥25，x=0 时 1≥25 不成立。练习答案仅在后续反馈页出现，前页未原样解答，无偷换条件。中英文公式、结论、术语和 MathML 结构一致；卡片仍保留“取 ln 保持方向、除以负的 ln a 才反向”的关键推理。阅读稿新增的递减性说明、已有例题复述及页末检查提示不构成关键条件遗失；gallery_alt 中“在 x=−3 处为 8、上方对应 x&lt;−3”的数学关系正确，但未据此确认图形像素或几何。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Pi 双语修订记录 · ALE-P2-C02-05 · douyin-zh-cn
+
+- 改动　第 1 页中英文 takeaway 原写“除以负的 ln a / dividing by negative ln a”，可被误读为除以 −ln a（正数），与本题“除以负数使不等号反向”的关键规则冲突。改为明确“除以 ln a（它是负数）”及英文对应表达，消除翻译歧义。其余例题、练习与反馈经独立计算均正确，未改公式、图形或版式；baseline 未报硬性错误。
+- 演算　独立推导：当 0&lt;a&lt;1 且 b&gt;0 时，a^x 与 b 均为正。两边取 ln：a^x&gt;b ⇔ x ln a&gt;ln b；因 ln a&lt;0，两边除以 ln a 得 x&lt;ln b/ln a。例：(1/2)^x&gt;8 ⇔ x ln(1/2)&gt;ln 8，而 ln 8=3ln 2、ln(1/2)=−ln 2，故 −x ln 2&gt;3ln 2，即 x&lt;−3；取 x=−4 得 16&gt;8，取 x=−3 得 8=8，符合严格不等号。练习：0.2=1/5、25=5^2，故 0.2^x≥25 ⇔ x ln 0.2≥ln 25，即 x(−ln 5)≥2ln 5，除以 −ln 5&lt;0 得 x≤−2；取 x=−2 得 25≥25，取 x=−1 得 5&lt;25，符合。反馈答案 x≤−2 正确。
+- 另一次模型复核　逐页复核：推导页由 a^x&gt;b（a&gt;0、a≠1、b&gt;0）取 ln 得 x·ln a&gt;ln b；当 0&lt;a&lt;1 时 ln a&lt;0，除以 ln a 后不等号反转，得 x&lt;ln b/ln a，条件完整。例题 (1/2)^x&gt;8：取 ln 得 x·ln(1/2)&gt;ln8，因 ln(1/2)&lt;0，故 x&lt;ln8/ln(1/2)=−3；边界 x=−3 时左边为 8，不满足严格大于，x=−4 时 16&gt;8，符合。练习 0.2^x≥25：取 ln 得 x·ln0.2≥ln25，因 ln0.2&lt;0，故 x≤ln25/ln0.2=−2；边界 x=−2 得 25≥25 成立，x=−3 得 125≥25 成立，x=−1 得 5≥25 不成立。练习卡未先行泄露答案，紧接的反馈卡给出正确方向与等号；总结中 a&gt;1 时 x&gt;ln b/ln a 及 a&gt;0、a≠1、b&gt;0 的条件正确。中英文命题、MathML 中的 ln、不等号、分式与等价关系一致；gallery_alt 中“x=−3 处达到 8、红线上方对应 x&lt;−3”的数学陈述正确。未发现条件偷换、关键推理缺失或单位问题。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
