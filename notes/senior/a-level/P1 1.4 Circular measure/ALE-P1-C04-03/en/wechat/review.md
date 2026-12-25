@@ -61,3 +61,11 @@ Bilingual bundle hash: b18946e5f19fe08f83ef4f1a7e8b1d3835547b3b2cde5e9145e396d54
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · ALE-P1-C04-03 · wechat-en
+
+- 改动　The retry reports block child overflow on page 2 in all three English renders. Page 2&#x27;s explanatory block text was shortened while preserving the same triangle/segment relationship and without adding numbers or operators; the Chinese page already fits and is unchanged.
+- 演算　Check the worked example r=2, θ=π/2: A=4(π/2−1)/2=π−2≈1.1416, matching sector area π minus triangle area 2. Check the practice r=4, θ=π/3: sector area is (1/2)·16·π/3=8π/3, triangle area is (1/2)·16·sin(π/3)=8·√3/2=4√3, so A=8π/3−4√3≈1.4494; 0≤π/3≤π holds, so the answer and feedback are correct.
+- 另一次模型复核　公式 A=r²(θ−sinθ)/2 由扇形面积 r²θ/2 减去三角形面积 r²sinθ/2 得到；在 0≤θ≤π、r&gt;0、θ 用弧度时成立，端点 θ=0 得 0，θ=π 得半圆面积 πr²/2，均正确。例题 r=2、θ=π/2：扇形面积 π，三角形面积 2，A=π−2，正确。练习 r=4、θ=π/3：扇形面积 8π/3，三角形面积 4√3，A=8π/3−4√3，正确且为正；练习未在前页被原样解答，答案页给出关键理由和易错点。中英文表述、条件、公式及 MathML 结构一致，未发现条件偷换或关键推理遗失。阅读稿中的补充例子与适用条件均与卡片一致；gallery_alt 的说明文字“半径2、圆心角π/2、弓形面积π−2”数学上正确，但未据此确认像素或实际几何。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
