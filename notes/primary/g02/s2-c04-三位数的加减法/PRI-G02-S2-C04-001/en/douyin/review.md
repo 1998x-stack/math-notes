@@ -58,3 +58,11 @@ Bilingual bundle hash: df4daf814c8c484410489f1051e3e5cfb631cf19877c45d1b1be707c5
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · PRI-G02-S2-C04-001 · douyin-en
+
+- 改动　第2页“个位先加”仅写“满十进1”，未说明进位的1从何而来；网页微信稿已有“把10个一换成1个十”的有效讲解。仅将该区块中英文改写为解释十进制的进位含义，其余保持不变。
+- 演算　199+103：个位9+3=12，写2进1；十位9+0+1=10，写0进1；百位1+1+1=3，得302。练习286+137：个位6+7=13，写3进1；十位8+3+1=12，写2进1；百位2+1+1=4，得423。进位1即10个一换成1个十。
+- 另一次模型复核　逐题复算：例题199+103，个位9+3=12，写2进1；十位9+0+1=10，写0进1；百位1+1+1=3，得302，连续进位两次。练习286+137，个位6+7=13，写3进1；十位8+3+1=12，写2进1；百位2+1+1=4，得423，连续进位两次。练习未在前页给出答案，答案页与题号q1对应，学生可依据卡片中的按位计算、进位处理和完整分步说明独立完成。中英文步骤、结论及MathML数值一致；英文“carry 1 left”改为“exchange 10 ones for 1 ten and carry 1 to the tens”更明确，无数学条件遗失。gallery_alt仅核对说明，199+103=302及两次进位均正确。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
