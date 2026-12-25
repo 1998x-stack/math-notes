@@ -58,3 +58,11 @@ Bilingual bundle hash: 9aff39ad54392a4a2e710e8642e2e65e3993d545429e284d44335bac8
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · JUN-G08-S1-C16-001 · xhs-zh-cn
+
+- 改动　Page 2 English reading稿 expanded the page-2 lead into a long extra example sentence, causing block child overflow on douyin, wechat and xiaohongshu. The source lead is concise, so I restored the compact lead wording &#x27;A square-root expression has the form √a with a≥0.&#x27; This keeps the radicand condition and removes the redundant long sentence that caused the overflow.
+- 演算　For √(x−3), require x−3≥0, so x≥3. For the practice item √(2x+1), require 2x+1≥0, so 2x≥−1 and x≥−1/2. Check x=0: √1=1 is defined; x=−1: √−1 is not real. The double non-negativity is a≥0 and √a≥0, including a=0 where √0=0.
+- 另一次模型复核　核对了定义、例题、练习、中英文及 MathML。在实数范围内，√a 有意义的充要条件是 a≥0；边界 a=0 时 √0=0 成立，a&lt;0（如 a=−1）没有实数值，双重非负结论成立。例题由 x−3≥0 得 x≥3，边界 x=3 时被开方数为 0，成立；x=2 时为 −1，不成立。练习由 2x+1≥0 得 x≥−1/2，边界 x=−1/2 时为 0，成立；x&lt;−1/2 时为负，不成立；反馈答案一致，且练习题未在前页被解答。中英文 MathML 均正确表示 √a、a≥0，√(x−3)，√(2x+1) 及 x≥−1/2，无单位问题。原题条件、卡片与阅读稿一致；阅读稿补充的实数范围、√9=3、√(−1) 无实数值及图注中的 x≥3（包含端点 3）数学均正确，主卡仍保留了从被开方数非负到解不等式的关键推理。未发现实质数学缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
