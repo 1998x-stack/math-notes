@@ -60,3 +60,11 @@ Bilingual bundle hash: 70a5642d104e6c0de3c5fcb7a7363c22eccea1c8627258c1aad482454
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · PRI-G04-S2-C04-005 · xhs-en
+
+- 改动　English page 2 (concept card) still overflows a block P in the wechat, xiaohongshu and douyin layouts. I shortened en.2.lead, en.2.2.text and en.2.takeaway to reduce wrapped lines while keeping 180°, the two-known-angles condition and the interior-angle reminder. The Chinese text and all MathML are unchanged.
+- 演算　180° - 50° - 70° = 60°, and 60° + 50° + 70° = 180°; 180° - 40° - 65° = 75°, and 75° + 40° + 65° = 180°. The practice data are valid because 40° + 65° &lt; 180°, and the example and practice remain consistent.
+- 另一次模型复核　独立核算：例题50°+70°=120°，180°−120°=60°，且60°+50°+70°=180°；练习40°+65°=105°，180°−105°=75°，且75°+40°+65°=180°。两题已知内角和均小于180°，第三个角为正，适用条件成立。练习答案未在前页原样给出，前页仅有50°、70°的例题；答案页通过“先加已知角，再用180°减”给出推理并可核验。中英文均限定同一三角形的三个内角而非外角，结论、度数单位及MathML表达式一致；原题条件未见偷换，阅读稿无额外条件遗失，无图形参数可核。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
