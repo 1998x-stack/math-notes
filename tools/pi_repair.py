@@ -1100,11 +1100,11 @@ def status_of(record):
     return state if state in DONE | HELD | {"paused"} else "error"
 
 
-def work(index, db, commit_pool, tally, budget):
+def work(index, db, commit_pool, tally, budget, topics=None):
     """Claim one topic at a time, finish it completely, then claim the next one."""
     owner = f"w{index}-{os.getpid()}"
     while not (STATE / "STOP").exists() and tally["claimed"] < budget:
-        job = rq.claim(db, owner, index)
+        job = rq.claim(db, owner, index, topics=topics)
         if job is None:
             return
         tally["claimed"] += 1
@@ -1163,7 +1163,7 @@ def visual_evidence(topic, ready, index):
     return shots
 
 
-def run(rounds=None, limit=None, workers=2):
+def run(rounds=None, limit=None, workers=2, topics=None):
     """Drain the durable queue with two topic workers behind one serialized commit coordinator."""
     if git("branch", "--show-current") != BRANCH:
         raise RuntimeError("run only from main")
@@ -1178,7 +1178,7 @@ def run(rounds=None, limit=None, workers=2):
     pool = ThreadPoolExecutor(max_workers=1)          # single serialized git coordinator
     prune_evidence()
     try:
-        threads = [Thread(target=work, args=(i, db, pool, tally, budget), daemon=True)
+        threads = [Thread(target=work, args=(i, db, pool, tally, budget, topics), daemon=True)
                    for i in range(workers)]
         for thread in threads:
             thread.start()
@@ -1246,8 +1246,8 @@ def main():
         parser.error("--attempts applies only to pilot")
     if args.action == "pilot" and not args.topics:
         parser.error("--topics required for pilot")
-    if args.topics and args.action not in ("pilot", "requeue"):
-        parser.error("--topics applies only to pilot and requeue")
+    if args.topics and args.action not in ("pilot", "requeue", "run"):
+        parser.error("--topics applies only to run, pilot and requeue")
     if args.action == "run":
         if not args.all_existing and not args.limit and (not args.rounds or args.rounds < 1):
             parser.error("run requires --all-existing, --limit or positive --rounds")
@@ -1280,7 +1280,7 @@ def main():
                     model=MODEL, workers=2)
         write(session, dict(info, state="running"))
         try:
-            run(args.rounds, args.limit)
+            run(args.rounds, args.limit, topics=args.topics)
         except BaseException as exc:
             write(session, dict(info, state="paused", error=type(exc).__name__, ended=int(time.time())))
             raise

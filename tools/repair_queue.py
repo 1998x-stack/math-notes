@@ -230,15 +230,20 @@ def next_round(db, tiers=None, topics=None, now=None):
 
 
 @locked
-def claim(db, owner: str, worker: int = 0, now=None):
+def claim(db, owner: str, worker: int = 0, now=None, topics=None):
     """Atomically claim the highest-priority eligible topic; None when the round is drained."""
     now = now or int(time.time())
     with db:
         db.execute("BEGIN IMMEDIATE")
         life = campaign(db)
-        row = db.execute("SELECT * FROM topics WHERE " + ELIGIBLE +
+        scope = ""
+        extra = []
+        if topics:
+            scope = " AND topic IN (%s)" % ",".join("?" * len(topics))
+            extra = list(topics)
+        row = db.execute("SELECT * FROM topics WHERE " + ELIGIBLE + scope +
                          " ORDER BY tier, priority, updated LIMIT 1",
-                         eligible_args(life, now)).fetchone()
+                         eligible_args(life, now) + tuple(extra)).fetchone()
         if row is None:
             return None
         db.execute("UPDATE topics SET state='claimed', lease_owner=?, lease_until=?, heartbeat=?,"
