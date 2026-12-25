@@ -116,9 +116,56 @@ storyboard/caption/blocks/takeaway/purpose/cue/question_id/answer_to`），未�
   两 worker 并发 + 提交串行 + 无重复领取、单题异常不影响其他题、STOP 后无残留租约。
 - `tests/test_pi_repair.py`（28 项，含新增 `committed` 语义与历史 `pushed` 迁移用例）。
 
-## 8. 试点与回归（2026-12-25）
+## 8. 试点与回归（2026-12-25，真实 Pi 调用）
 
-见 §8.1（真实 Pi 调用，隔离试跑目录 `$STATE/pilot-*/`，不写生产正文、不提交）。
+真实调用 `iagent/standard` + thinking high，`--attempts 1`，隔离试跑目录
+`~/.local/share/math-notes-repair/pilot-*/`（不写正文、不提交）。样本覆盖档位 1/2/3/4/5。
+
+### 8.1 第一批：8 题（旧 prompt，无 `page_schema`）
+
+| 知识点 | 档位 | 历史状态 | 本次结果 | 说明 |
+| --- | ---: | --- | --- | --- |
+| SEN-G12-S1-C15-007 | 1 | blocked | blocked | 轴截面图 SVG 与图注在六版溢出，模型判断文本无法修 |
+| ALE-S2-C05-02 | 1 | blocked | blocked | 复核提出数值/条件异议（`review:`） |
+| ALE-S1-C05-03 | 2 | blocked | blocked | 第 2 页 normal-symmetric 图溢出 |
+| EXT-EXP-odd-squares | 2 | blocked | **ready** | 缩短英文第 2 页标题/导语/图注后通过全部校验（历史阻塞项首次可修） |
+| ALE-S2-C04-06 | 1 | blocked | blocked | 候选仍触发 `block child overflow`，按页撤回后无剩余改动 |
+| JUN-G06-S2-C08-003 | 3 | partial | partial | 候选通过导出，但复核仍有异议字段被撤回 |
+| ALE-P1-C05-04 | 4 | committed | partial | 同上，撤回 4 个字段 |
+| ALE-P1-C01-08 | 5 | unchanged | **ready** | 发现第 7 页“重根不是端点”的真实数学表述缺陷并改写 |
+
+8 题：ready 2 · partial 2 · blocked 4。历史 10 题基准（1 次尝试批次）为 ready 3 · partial 1 · blocked 4
+（口径不同：本次含 2 个历史 blocked、1 个 partial，旧样本多为阅读稿版式类）。
+
+### 8.2 第二批：3 个图形/版式阻塞题（加入 `page_schema` 与 pages 升级规则）
+
+| 知识点 | 结果 | 备注 |
+| --- | --- | --- |
+| SEN-G12-S1-C15-007 | blocked | 已产出 `pages: ["zh-CN.3","en.3"]`（derivation→visual），但英文页仍越界，被版式门拒绝 |
+| ALE-S1-C05-03 | blocked | 已产出 `pages: ["zh-CN.2","en.2"]`（concept→visual + 缩短图注），英文页仍溢出 |
+| JUN-G09-S1-C25-004 | partial | 第 3 页导语被撤回（数字/排版门），第 1 页 takeaway 通过 |
+
+结论：结构化重写通道确实被使用并被门禁严格执行（撤回→`blocked`/`partial`），但**渲染器本身的版面容量**
+是这 3 题的真正瓶颈；这属于 Skill 渲染器变更，会令既有导出失效，按仓库约束不在本次改动范围。
+
+### 8.3 端到端提交与背景运行
+
+- 提交链路验证：`EXT-EXP-odd-squares` 的隔离候选被移入生产暂存布局后经 `publish()` 校验并提交
+  `2983bdee7f`（仅该知识点路径、review.md 追加改动/演算/独立复核/NOT_RUN、PNG 重新导出）。
+- 控制器空跑：`run --limit 2`、`run --limit 2 --topics ...` 各验证一轮，租约全部释放、无残留 `claimed`。
+- 背景运行：`tools/repair_background.sh start` 后 6 分钟内处理 16 个知识点，
+  产出本地提交（`ALE-S1-C03-03`（历史 blocked）、`EXT-EXP-monty-hall`、`JUN-G07-S1-C10-005` 等），
+  两 worker 并发、提交串行（`ledger` 中 `claim`/`release` 交错，`publish` 一次一个）。
+- 并发人工提交保护：`publish()` 发现工作区脏时抛可延迟错误，`work()` 用 `hold` 归还租约
+  （不消耗轮次）并在 5 秒后重试，不会把题目误判为 `error`。
+- 监督：`stop` 后 50 秒内控制器与 supervisor 干净退出，`leased = 0`。
+- 控制器输出写入 `$S/production.log`（历史记录保留），supervisor 自身事件写入 `$S/supervisor.log`。
+
+### 8.4 全库测试
+
+`python -m unittest discover -s tests`：140 项，`test_pi_repair` 28 项与 `test_repair_queue` 18 项全部通过。
+存在 1 项失败（`test_gitignore_contract` 要求 `.sh` 后缀护栏）与 13 项 `test_video_pipeline` 错误，
+在 `git stash` 干净基线上同样复现，属既有问题，与本次改动无关。
 
 ## 9. 运行与恢复
 

@@ -1100,6 +1100,13 @@ def status_of(record):
     return state if state in DONE | HELD | {"paused"} else "error"
 
 
+RETRYABLE_COMMIT = ("expected clean main", "worktree dirty", "main advanced during repair")
+
+
+class Deferred(RuntimeError):
+    """A concurrent commit (human or maintenance) dirtied the checkout; retry this topic later."""
+
+
 def work(index, db, commit_pool, tally, budget, topics=None):
     """Claim one topic at a time, finish it completely, then claim the next one."""
     owner = f"w{index}-{os.getpid()}"
@@ -1112,7 +1119,7 @@ def work(index, db, commit_pool, tally, budget, topics=None):
         stop = Event()
         beat = Thread(target=heartbeat_loop, args=(db, topic, owner, stop), daemon=True)
         beat.start()
-        outcome, extra, evidence = "error", {}, {}
+        outcome, extra, evidence, deferred = "error", {}, {}, False
         try:
             ready = prepare(dict(job, worker=index), None, ATTEMPTS)
             record = record_of(topic)
@@ -1124,13 +1131,23 @@ def work(index, db, commit_pool, tally, budget, topics=None):
                 raise RuntimeError(str(record.get("error") or "paused by runtime"))
             if outcome == "ready" and ready:
                 extra["shots"] = visual_evidence(topic, ready, index)
-                commit = commit_pool.submit(publish, topic, ready).result()
+                try:
+                    commit = commit_pool.submit(publish, topic, ready).result()
+                except (RuntimeError, ValueError) as exc:
+                    if any(text in str(exc) for text in RETRYABLE_COMMIT):
+                        raise Deferred(str(exc)) from None
+                    raise
                 outcome = COMMITTED
                 extra["commit"] = commit
                 event(topic, COMMITTED, commit=commit, **extra["shots"])
             elif outcome == "ready":
                 outcome = "error"
                 extra["reason"] = "staging path missing"
+        except Deferred as exc:
+            deferred = True
+            rq.hold(db, topic, owner, index)
+            event(topic, "ready", deferred=str(exc)[:200])
+            print(time.strftime("%F %T"), topic, "publish deferred:", str(exc)[:160], flush=True)
         except Exception as exc:
             if fatal(exc):
                 rq.hold(db, topic, owner, index)
@@ -1141,6 +1158,9 @@ def work(index, db, commit_pool, tally, budget, topics=None):
         finally:
             stop.set()
             beat.join(timeout=1)
+        if deferred:
+            time.sleep(5)
+            continue
         rq.release(db, topic, owner, outcome, worker=index, evidence=evidence,
                    commit=extra.get("commit"), reason=extra.get("reason"),
                    variant_state="committed" if outcome == COMMITTED else None)

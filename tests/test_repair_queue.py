@@ -323,6 +323,34 @@ class ControllerTests(unittest.TestCase):
             self.assertIn("staging exploded", (root / "errors.jsonl").read_text(encoding="utf-8"))
             db.close()
 
+    def test_concurrent_human_commit_defers_instead_of_dropping_the_topic(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            db = rq.connect(root)
+            snap = snapshot(root, ["D1"])
+            rq.seed(db, snap, root / "progress", runner.slots())
+
+            def prepare(job, pilot_root=None, attempts=3):
+                runner.event(job["topic"], "ready", path="/tmp/%s/ready" % job["topic"])
+                return Path("/tmp/%s/ready" % job["topic"])
+
+            with patch.object(runner, "STATE", root), patch.object(runner, "PROGRESS", root / "progress"), \
+                    patch.object(runner, "SNAPSHOT", snap), patch.object(runner, "queue", return_value=[
+                        {"topic": "D1", "worker": 0, "priority": 0}]), \
+                    patch.object(runner, "check_scope"), patch.object(runner, "git", side_effect=fake_git), \
+                    patch.object(runner, "prepare", side_effect=prepare), \
+                    patch.object(runner, "publish", side_effect=RuntimeError("expected clean main")), \
+                    patch.object(runner, "capture", return_value={}), \
+                    patch.object(runner, "open_queue", return_value=db), \
+                    patch.object(runner, "recover", return_value=[]), \
+                    patch.object(runner.time, "sleep"):
+                runner.run(limit=1, workers=1)
+            row = rq.rows(db)[0]
+            self.assertEqual(row["state"], "pending", "a dirty checkout defers the topic instead of failing it")
+            self.assertEqual(row["rounds"], 0, "the round is not consumed")
+            self.assertEqual(rq.stats(db)["queued"], 1, "the topic stays claimable")
+            db.close()
+
     def test_stop_file_ends_the_run_without_losing_claims(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

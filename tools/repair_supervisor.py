@@ -61,7 +61,8 @@ def main():
     while not STOP.exists():
         strays = children()
         started = int(time.time())
-        code = subprocess.call(CONTROLLER, cwd=str(ROOT))
+        with (STATE / "production.log").open("a", encoding="utf-8") as log:
+            code = subprocess.call(CONTROLLER, cwd=str(ROOT), stdout=log, stderr=subprocess.STDOUT)
         duration = int(time.time()) - started
         if STOP.exists():
             note("stopped", code=code, seconds=duration)
