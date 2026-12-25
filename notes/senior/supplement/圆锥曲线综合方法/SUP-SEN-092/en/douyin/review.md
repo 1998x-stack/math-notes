@@ -62,3 +62,11 @@ Bilingual bundle hash: 2790a624c7bd44b3c44fb1c465e5bd0a90abf2bce302fff019ad537ca
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-SEN-092 · douyin-en
+
+- 改动　第3页例题的区块只用“令 y=0”给出候选点，没有说明为何可令 y=0；关键依赖是 t₁+t₂ 有无限多个允许值，方程须恒成立，故 y 与常数项 2x+4 均为 0。中英文同步补足该理由，其余页未改。
+- 演算　独立核验：弦方程 (t₁+t₂)y=2x+2t₁t₂。令 t₁t₂=2，得 (t₁+t₂)y=2x+4；因允许的 s=t₁+t₂ 有无穷多个，恒成立需 y=0、2x+4=0，故定点 (−2,0)。t₁t₂=−2 时得 (t₁+t₂)y=2x−4；同理 y=0、2x−4=0，定点 (2,0)，与练习答案一致。过 F(1,0) 代入 0=2+2t₁t₂ 得 t₁t₂=−1，故 x_A x_B=t₁²t₂²=(−1)²=1。
+- 另一次模型复核　逐页独立核算：弦方程 (t1+t2)y=2x+2t1t2 可由 A(t1²,2t1)、B(t2²,2t2) 代入验证。例中 t1t2=2 化为 (t1+t2)y=2x+4，允许的 t1+t2 有无穷多个值，因此恒成立必须有 y=0、x=−2，点 (−2,0) 代回成立；t1≠t2 排除 t1=t2=±√2 的重合情形。练习 t1t2=−2 化为 (t1+t2)y=2x−4，t1+t2 可取所有实数（包括 0 时弦为 x=2），(2,0) 对所有允许参数成立且为唯一公共点。焦点弦代入 F(1,0) 得 0=2+2t1t2，故 t1t2=−1，x_Ax_B=t1²t2²=(t1t2)²=1；竖直焦点弦 t1=1、t2=−1 亦包含在内。零多项式判定及其对有限个取样点的限制表述正确。中英文条件、公式、结论一致，MathML 内容对应；阅读稿未遗失原题条件，例题反而补充了为何令 y=0 的说明。未涉及单位或图形参数，gallery_alt 为空，无进一步数学内容需核对。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
