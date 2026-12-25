@@ -68,3 +68,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　独立计算：f(x)=1/(x−3) 的分母要求 x−3≠0，故定义域为 x≠3；令 y=1/(x−3)，反解得 x=3+1/y，因分子为 1，故 y≠0，且每个 y≠0 都给出合法的 x=3+1/y，所以值域为 y≠0。练习 g(x)=√(x−2)：x−2≥0 得定义域 x≥2，即 [2,∞)；算术平方根输出非负，且对任意 y≥0 取 x=y²+2≥2 可得到 y，故值域为 [0,∞)。
 - 另一次模型复核　核算无误：f(x)=1/(x−3) 定义域为 x≠3；由 y=1/(x−3) 反解得 x=3+1/y，任取 y≠0 均得到合法 x≠3，而 y=0 无解，故值域为 y≠0。g(x)=√(x−2) 的被开方数须 x−2≥0，得定义域 [2,∞)；主平方根输出非负，且对任意 t≥0 取 x=2+t² 可使 g(x)=t，故值域为 [0,∞)。端点包含关系、常见限制（分母≠0、偶次根号被开方数≥0、对数真数&gt;0）均正确；中英文卡片与阅读稿条件一致，阅读稿补充的 y=√x“从原点出发、输入输出均非负”在数学上正确，未替换原题条件，练习反馈也保留关键推理。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Pi 双语修订记录 · ALE-P1-C02-01 · douyin-en
+
+- 改动　The retry report shows page 4 in all English exports still fails layout with block child overflow P in the derivation layout. The two block texts are already very short, so shortening prose alone would not reliably fix the block box; I switched page 4 in both languages to the supported concept layout while preserving the original formula, problem, two-block order and all mathematical conditions.
+- 演算　Independently, for f(x)=1/(x−3), the denominator condition x−3≠0 gives x≠3, so Dom(f) is all real x except 3. Setting y=1/(x−3) forces y≠0 and gives x=3+1/y; every y≠0 gives such an x≠3, so Range(f) is all real y except 0. For g(x)=√(x−2), x−2≥0 gives x≥2, so Dom(g)=[2,∞). Since √(x−2)≥0 and any y≥0 has x=y²+2≥2, Range(g)=[0,∞). The feedback page correctly includes 2 and 0 and notes nonnegative outputs.
+- 另一次模型复核　例题核算：f(x)=1/(x−3) 要求 x−3≠0，故定义域为 x≠3；由 y=1/(x−3) 得 x=3+1/y，故 y≠0，并且每个 y≠0 都对应 x=3+1/y≠3，值域为 ℝ\{0}。练习核算：g(x)=√(x−2) 要求 x−2≥0，故定义域为 [2,∞)；主平方根输出非负，且任取 t≥0 都有 x=2+t²≥2 使 g(x)=t，故值域为 [0,∞)，端点 2 和 0 均取到；x&lt;2 时不是实数输入。反馈中的常见错误表述准确。中英文公式、练习条件和结论一致；MathML 表达正确；对照原题，仅将例题布局由 derivation 改为 concept，未丢失条件或关键推导。阅读稿为空；gallery_alt 中关于 y=√x 从原点开始且输入、输出非负的数学说明正确，但该说明不用于确认图像像素或几何形状。未发现实质缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
