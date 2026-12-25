@@ -62,3 +62,11 @@ Bilingual bundle hash: ded33f0bb2ee683876220d2deb0dbe5f79deceb32331d898c4656bf1e
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · JUN-G09-S1-C25-003 · wechat-zh-cn
+
+- 改动　第5页中英文 lead 只说明 90°−A 仍为锐角，没有交代互余角的三边对应关系，两个互余公式缺少直观依据。本次仅补充“一个角的对边是另一个角的邻边”，并保留原有锐角条件和公式；其他页未改。
+- 演算　设直角三角形中 a、b 分别为 A、90°−A 的对边，c 为斜边，则 cos(90°−A)=a/c=sin A，sin(90°−A)=b/c=cos A，故 tan(90°−A)=b/a=1/tan A。例题核验：sin A=3/5 且 A 为锐角，cos²A=1−9/25=16/25，故 cos A=4/5，tan A=(3/5)÷(4/5)=3/4。练习核验：cos B=5/13 且 B 为锐角，sin²B=1−25/169=144/169，故 sin B=12/13，tan B=(12/13)÷(5/13)=12/5，与第8页答案一致。
+- 另一次模型复核　逐页复核：第2页定义 sin A=a/c、cos A=b/c、tan A=a/b，与 a 对 A、b 邻 A、c 为斜边及 gallery_alt 的“C 为直角，a、b、c 分别对 A、B、C”数学上一致（不据此确认图像像素）。第3页由 a²+b²=c² 得 (a²+b²)/c²=1，结合定义即 sin²A+cos²A=1；虽未用文字重复“两边除以 c²”，但关键数学步骤可由卡片直接读出。第4页商式成立，且锐角条件保证 cos A&gt;0、分母非零。第5页互余关系及其对边/邻边解释正确，90°−A 仍为锐角，故三个互余式均适用。第6页例题：cos²A=1−9/25=16/25，A 锐角取正得 cos A=4/5，tan A=(3/5)/(4/5)=3/4，正确。第7页练习条件保持 B 为锐角且 cos B=5/13，前页未泄露原题答案；第8页 sin²B=1−25/169=144/169，取正得 sin B=12/13，tan B=(12/13)/(5/13)=12/5，检查 144/169+25/169=1，正确。中英文条件、公式、术语、结论及角度单位一致；阅读稿独有的互余角边关系已在第5页保留。未发现实质缺陷、条件偷换、关键推理缺失或无法确认项。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
