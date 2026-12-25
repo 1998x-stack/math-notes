@@ -58,3 +58,11 @@ Bilingual bundle hash: bbf524d8f0252ea1beb90ddf6776d86f59bcb68577b242b26e5d3756a
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-JUN-025 · douyin-en
+
+- 改动　英文第 2 页在 douyin/wechat/xiaohongshu 三个导出中均报 figure child overflow: svg 与 FIGCAPTION，原因是 concept 布局下英文标题和较长图注使图形区域高度不足。将中英文第 2 页统一改为 visual 布局，保留原 figure_scene、公式、区块数量与顺序；同时把英文标题缩短为 Perpendicular distance，图注改为更短且同义的 Line AB is l; PH⊥l.，以降低纵向占用。未改动任何数学条件或图形数值。
+- 演算　独立核验：P(−2,3)，l: y=1，垂足 H(−2,1)，PH=|3−1|=2；直线上任一点可写为 (x,1)，距离平方为 (x+2)²+4≥4，故最小距离为 2，垂足正确。例题中 P(2,3)、l: y=0、H(2,0)、A(6,0)：PH=3，PA²=(6−2)²+(0−3)²=16+9=25，PA=5，满足 PH&lt;PA；其余公式与练习答案一致。
+- 另一次模型复核　已独立核算：定义中 P∉l、H∈l、PH⊥l，d=|PH| 正确。任取 A∈l 且 A≠H，三角形 PHA 在 H 处为直角，故 PA²=PH²+HA²&gt;PH²，即 PH&lt;PA；A 在 H 两侧均成立，边界 A=H 时取等号且已被排除。图形参数 B(0,0)、A(6,0)、P(2,3)，垂足 H(2,0)，满足 PH⊥BA，PH=3、HA=4、PA=5；图集说明中的 PH=3、HA=4、PA=5 数学上成立。例题中 H=(2,0)、PH=3、PA²=(6−2)²+(0−3)²=25，PA=5，3&lt;5 正确。练习 P(−2,3)、l:y=1 的垂足为 H(−2,1)，PH=|3−1|=2，答案正确；该题未在前页原样解答，条件未被偷换。中英文条件、结论、MathML 符号及无单位坐标运算一致；阅读稿补充的 HA=4、连接 PA 构成直角三角形、垂足与 P 横坐标相同，均与卡片条件一致或可由“H∈l 且 PH⊥l”直接推得，未遗失关键推理。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
