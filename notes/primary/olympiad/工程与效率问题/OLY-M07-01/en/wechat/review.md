@@ -60,3 +60,11 @@ Bilingual bundle hash: 174d11e0e2f3008131eaaa0dca35ead599b8d7a1106750af201d7c905
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · OLY-M07-01 · wechat-en
+
+- 改动　第1页六版封面均为纯文字，触发text_only_cover版式警告；改用受支持的cover布局并加入cube图形预设，配以仅描述图形本身的简短图注，其余正文、公式、数字、单位与练习均未改动。
+- 演算　例题核验：3箱/时×4时=12箱；练习核验：5页/时×6时=30页，回查30页÷6时=5页/时，与题设效率一致。两题均在效率恒定且时间单位一致时使用W=r×t。
+- 另一次模型复核　中英文各页结论、条件与单位一致。第2页例题：3箱/时×4时=12箱，与3×4=12及MathML一致；第3页明确W=r×t，并限定效率恒定且时间单位一致；第4页练习为5页/时×6时，前页未给出该题答案；第5页答案5×6=30页，检查30页÷6时=5页/时，正确；第6页小结与前述条件一致。封面立方体仅作装箱示意，未引入或改变数学参数；练习需先写单位并自行计算，关键推理仍可从卡片读到。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
