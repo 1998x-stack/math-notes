@@ -76,3 +76,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　令 u=cos x，则 y=e^u，dy/dx=e^u·u&#x27;=e^{cos x}·(−sin x)=−sin x·e^{cos x}；u=cos x 与指数函数均在 ℝ 上有定义，所以定义域为全体实数。例 ln(3x+1)：定义域 3x+1&gt;0 ⇒ x&gt;−1/3，导数为 (1/(3x+1))·3=3/(3x+1)。e^{sin x} 的导数为 e^{sin x}cos x，定义域为全体实数；x=0 时为 1。sin&#x27; = cos，cos&#x27; = −sin，tan&#x27; = 1/cos² x（cos x≠0）。第 7 页练习求 y=e^{cos x} 的导数与定义域，与第 8 页答案一致，无数学错误。
 - 另一次模型复核　逐页复核：e^x 的导数为 e^x（全体实数），ln x 的导数为 1/x（严格 x&gt;0）；在 x=1 时分别为 e 和 1。sin x、cos x 的导数分别为 cos x、−sin x，并声明弧度制；在 x=0 时为 1 和 0。tan x 的导数为 1/cos²x=sec²x，条件 cos x≠0，即 x≠π/2+kπ（k∈ℤ）；x=π/4 时导数为 2，边界 x=π/2 处 tan x 无定义。链式法则及 e^{sin x} 的导数为 e^{sin x}cos x（全体实数），x=0 时为 1。ln(3x+1) 的定义域为严格 x&gt;−1/3（x=−1/3 时对数无定义），导数为 1/(3x+1)·3=3/(3x+1)，中间步骤完整。独立练习未在前页给出答案；答案为 d/dx(e^{cos x})=−sin x·e^{cos x}，定义域为全体实数，且“漏乘内层导数 −sin x”的反馈正确。小结公式与条件正确。中英文条件、公式和结论一致；MathML 结构及语义均正确；阅读稿新增的 x=1、x=0、x=π/4、x=0 链式法则示例以及图集说明中的 e^(sin x)·cos x 均核算无误。未发现原题条件偷换、关键推理缺失或需换题、重画的问题。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Pi 双语修订记录 · ALE-P2-C04-01 · douyin-zh-cn
+
+- 改动　第 8 页英文 comparison 卡片中，第 1 个区块的说明段落过长，触发 block child overflow: P。将该段压缩为“All real x, because the exponential and cos x are both defined.”，保留定义域结论和理由，并与中文同页的数学内容一致。
+- 演算　独立核验：d/dx[e^(cos x)] = e^(cos x)·(−sin x) = −sin x·e^(cos x)，定义域为全体实数；d/dx[ln(3x+1)] = [1/(3x+1)]·3 = 3/(3x+1)，需 3x+1&gt;0，即 x&gt;−1/3；d/dx[e^(sin x)] = e^(sin x)·cos x；d/dx[tan x] = 1/cos²x，需 cos x≠0，即 x≠π/2+kπ。第 7 页练习 y=e^(cos x) 的答案与第 8 页公式一致，定义域为全体实数，常见错误确为漏乘内层导数 −sin x。
+- 另一次模型复核　逐项核算：d/dx(e^x)=e^x（全体实数）；d/dx(ln x)=1/x（x&gt;0）；d/dx(sin x)=cos x；d/dx(cos x)=−sin x（弧度制）；d/dx(tan x)=1/cos²x（cos x≠0，即 x≠π/2+kπ，k∈Z）。链式法则示例 (e^{sin x})′=e^{sin x}·cos x，定义域为全体实数；例 (ln(3x+1))′=(1/(3x+1))·3=3/(3x+1)，且 3x+1&gt;0 得 x&gt;−1/3，正确。练习 y=e^{cos x} 的定义域为全体实数，导数为 e^{cos x}·(−sin x)=−sin x·e^{cos x}；答案页公式、定义域及“漏乘 −sin x”错误提示均正确。练习未在前页原样解答，前页 e^{sin x} 为不同复合函数，不存在条件偷换。中英文公式、条件与结论一致；英文答案页“All real x…”与原文“All real numbers…”等价，无关键条件遗失。reading 为空，无需补核；gallery_alt 所述令 u=sin x、y=e^u 并相乘得 e^{sin x}·cos x，数学正确。未发现实质缺陷或无法确认之处。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
