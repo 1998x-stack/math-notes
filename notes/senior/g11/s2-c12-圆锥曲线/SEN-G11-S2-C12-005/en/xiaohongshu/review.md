@@ -61,3 +61,11 @@ Bilingual bundle hash: 735e179fd5ec69de7c4c9132b871b30ad296461e79989b8c9cbe2602d
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SEN-G11-S2-C12-005 · xhs-en
+
+- 改动　The EN page 4 visual card overflowed the editorial frame: its title, lead and takeaway were longer than the Chinese counterparts, and the reported overflowing DIV also included the long EN page 3 block beginning &#x27;The x² term is po...&#x27;. I shortened those EN texts only, kept all figures/layout and all numbers, units and mathematical operators unchanged, and preserved the same teaching content.
+- 演算　Example x²/9−y²/16=1: a²=9, b²=16 so a=3, b=4; c²=a²+b²=9+16=25, c=5. Since x² is positive, foci are (±5,0), vertices (±3,0), and 2a=6&lt;2c=10. Practice y²/25−x²/144=1: a²=25, b²=144 so a=5, b=12; c²=25+144=169, c=13. Since y² is positive, foci are (0,±13), vertices (0,±5), 2a=10&lt;2c=26, and the branches open up and down.
+- 另一次模型复核　中文与英文卡片逐项核算一致：定义中 |PF1−PF2| 的绝对值及 0&lt;2a&lt;2c 条件正确；焦点在 x 轴时 x²/a²−y²/b²=1，焦点为 (±c,0)、顶点为 (±a,0)；交换轴后 y²/a²−x²/b²=1，顶点为 (0,±a)，两式均满足 c²=a²+b²。例题中 a²=9、b²=16，故 a=3、b=4、c=√25=5，焦点 (±5,0)、顶点 (±3,0) 正确。练习中 a²=25、b²=144，故 a=5、b=12、c=√169=13；因 y² 项为正，焦点在 y 轴，顶点 (0,±5)、焦点 (0,±13)，开口向上、向下，答案卡推导与结论正确。a、b 为正半轴长时 c²=a²+b² 确实推出 c 最大。图中 figure_spec 的 a=3、b=2 与焦点在 x 轴的说明在参数上相容；此处只核对参数，不确认像素或实际几何。所有 MathML 标签嵌套完整，公式与正文数学一致；练习题未在前页原样给出答案，答案卡保留了正项定轴、c² 核算及开口方向等关键推理。中英文未发现条件偷换、结论或术语的实质不一致，也无遗失的独有数学条件。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
