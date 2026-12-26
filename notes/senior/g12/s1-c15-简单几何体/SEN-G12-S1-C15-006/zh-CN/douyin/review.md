@@ -67,3 +67,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　Example check: for r=3, h=4, l=√(3²+4²)=√25=5, lateral area = π·3·5=15π, and V=(1/3)π·3²·4=12π. Practice check: for r=5, h=12, l=√(5²+12²)=√169=13, so lateral area = π·5·13=65π; mistakenly using h instead of l gives π·5·12=60π.
 - 另一次模型复核　核算例：l=√(3²+4²)=5，S侧=π·3·5=15π，V=(1/3)π·3²·4=12π。练习：l=√(5²+12²)=13，S侧=π·5·13=65π；误用h确得60π。一般式：对r、h&gt;0的直圆锥，l²=r²+h²，展开扇形弧长2πr、半径l，故S侧=(1/2)·2πr·l=πrl；表面积πrl+πr²=πr(r+l)，体积(1/3)πr²h。中英文内容、术语和MathML对应一致；条件限定为直圆锥且r、h为正，退化情形不属所设范围。练习未在前页原样解答，答案页保留母线及侧面积的关键推导；无图形参数或gallery_alt数学说明需核对，阅读稿无额外内容可遗失。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Pi 双语修订记录 · SEN-G12-S1-C15-006 · douyin-zh-cn
+
+- 改动　英文第 1 页 lead 未保留中文的“直圆锥”条件，只说 Cone；一般斜圆锥的侧面并不展开为半径 l、弧长 2πr 的扇形，因此该条件不能省略。将 lead 改为“right circular cone”，并补出沿母线 l 展开，与中文对应字段同义；其余例题、练习与公式经核验无数学缺陷，baseline 无版本或视觉报错。
+- 演算　独立核验：例 r=3、h=4 时，l=√(3²+4²)=5，S侧=π·3·5=15π，V=(1/3)π·3²·4=12π。练习 r=5、h=12 时，l=√(5²+12²)=13，S侧=π·5·13=65π；误用 h 代替 l 得 π·5·12=60π，故反例检查正确。表面积公式 S=πr(r+l) 与体积公式 V=(1/3)πr²h 均正确，练习未泄露 l=13 或 65π。
+- 另一次模型复核　核对直圆锥条件、r,h&gt;0、l=√(r²+h²)，以及侧面展开图扇形的半径 l、弧长 2πr 均正确；侧面积 1/2·2πr·l=πrl 正确。例题 r=3,h=4：l=5，S侧=15π，V=1/3·π·3²·4=12π；练习 r=5,h=12：l=√169=13，S侧=π·5·13=65π，误用 h 得 60π 的检查也正确，且答案未在练习页提前给出。表面积 πr(r+l) 与体积公式无误。中英文逐项对应，英文封面补充的 right circular cone 和 along a slant height l 与中文及原条件一致，未遗失关键条件或讲解；MathML 结构完整，变量和上下标一致。未发现实质缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
