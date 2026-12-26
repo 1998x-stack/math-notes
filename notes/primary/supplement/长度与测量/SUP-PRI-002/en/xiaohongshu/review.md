@@ -75,3 +75,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　独立核算：例中 7−2=5 cm；练习中 10−4=6 cm。规则 L=b−a 要求 a、b 同单位且 b≥a；若从 0 刻度量起，则 L=终点刻度。6 cm 约等于 6 个 1 cm 单位，估测与测量可互相检查。
 - 另一次模型复核　逐页核算：规则 L=b−a 要求 a、b 同单位且 b≥a；边界 b=a 时长度为 0，b&lt;a 已被排除，公式与适用条件一致。例题起止 2 cm、7 cm，7−2=5 cm，且 figure_spec 的 start=2、length=5 推得终点 7 cm。练习起止 4 cm、10 cm，figure_spec 的 start=4、length=6 推得终点 10 cm，与原题给出的读数一致，未提前给出 6 cm 答案；下一页 10−4=6 cm，算式、结论及单位均正确。总结中“0刻度或任一起点对齐后读两端再相减”与公式规则一致。中英文在条件、例题、练习、答案和单位上对应，MathML 的运算符与 cm 单位正确；练习未在前页原样解答，关键推理仍可由公式、例题和答案页读到。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Pi 双语修订记录 · SUP-PRI-002 · xhs-en
+
+- 改动　基线六版无溢出，仅 en 第3页在 douyin/wechat/xhs 复测报 DIV（cue+takeaway）超出编辑框。保留例题与结论不变，仅压缩该页英文窄卡片字段：lead 改为“Right 7 cm, left 2 cm; 7−2=5 cm.”（数字与运算符序列 7,2,7−2=5 与中文页一致），cue 由“Check both ends”缩为“Both ends”，takeaway 改为“If you do not start at 0, subtract start from end.”（保留关键的0，去掉冗余词），其余页与中文版不动。
+- 演算　独立核算：例3左端2 cm、右端7 cm，7−2=5 cm，与图 ruler(start=2,length=5) 一致；练习左端4 cm、右端10 cm，10−4=6 cm，答案6 cm正确，起止刻度均同单位且终点不小于起点。
+- 另一次模型复核　规则核算：长度L=b−a，前提为a、b同单位且b≥a；b=a时L=0，退化情形成立，b&lt;a不适用且与条件一致。例图参数start=2、length=5对应终点7，7−2=5 cm；练习start=4、length=6对应终点10，前页未原样解答，答案页10−4=6 cm正确，单位均为cm。中英文参数、公式、条件及结论一致；MathML的运算符、数字、单位和标签完整。英文原题与中文仅少量措辞差异，无数学条件改变；阅读稿及gallery_alt为空，无遗漏的独有条件。未据图片像素或几何外观作判断。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
