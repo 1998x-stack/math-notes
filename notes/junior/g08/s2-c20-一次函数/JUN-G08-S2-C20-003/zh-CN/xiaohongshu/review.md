@@ -86,3 +86,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　Verify y=2x−3: x=0 gives y=−3&lt;0, so the y-intercept (0,−3) lies below the origin; x=1 gives y=−1 (QIV); x=3 gives y=3 (QI); x=−1 gives y=−5 (QIII). So the line rises and crosses only QI, QIII, and QIV. Verify y=−3x+2: x=0 gives y=2&gt;0 (QII), x=2/3 gives y=0, x=1 gives y=−1 (QIV), so with k=−3&lt;0 it falls and crosses QI, QII, and QIV; the practice and answer pages match.
 - 另一次模型复核　逐页核算：概念页 y=2x+1 中 k=2&gt;0、b=1&gt;0；figure_spec 的 m=2、b=1 与图注及讲解一致。k=2&gt;0 确为 y 随 x 增大而增大，故直线上升。比较页四种组合核算无误：k&gt;0、b&gt;0 过一、二、三象限；k&gt;0、b&lt;0 过一、三、四象限；k&lt;0、b&gt;0 过一、二、四象限；k&lt;0、b&lt;0 过二、三、四象限。b=0 时，k&gt;0 过一、三象限，k&lt;0 过二、四象限，亦正确。例题 y=2x−3：k=2&gt;0、b=−3&lt;0，x 轴交点为 3/2；x&lt;0 时为第三象限，0&lt;x&lt;3/2 时为第四象限，x&gt;3/2 时为第一象限，所以确定经过第一、三、四象限。练习及其答案 y=−3x+2：k=−3&lt;0、b=2&gt;0，x 轴交点为 2/3；x&lt;0 时为第二象限，0&lt;x&lt;2/3 时为第一象限，x&gt;2/3 时为第四象限，所以直线下降且经过第一、二、四象限；答案没有在前页原样泄露，答题所需的 k、b 符号判断和象限结论仍可从卡片读到。公式 MathML 的变量、数字、运算符和方程式均正确配对；中英文的标题、条件 k≠0、结论、练习与答案对应一致，未发现条件偷换、结论缺失或单位问题。gallery_alt 中的 y=x+2 确有正斜率与正 y 轴截距，这是根据说明文字做的数学核对，不据此确认像素或几何；该说明不含额外必讲条件。未发现实质缺陷或无法确认的数学内容。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Pi 双语修订记录 · JUN-G08-S2-C20-003 · xhs-zh-cn
+
+- 改动　重试报错显示第 2 页的 linear-function 图形在六版导出中均出现 svg 与 FIGCAPTION 越界；该图形不在受支持的 figure 预设中，且其 SMIL 尺寸无法用短文修正。本次为第 2 页中英文同步移除 figure_spec 与 caption，保留 concept 版式、公式、y=2x+1 的数值与原有讲解，使页面独立完整，其余页未改动。
+- 演算　独立核验：y=2x−3 中 k=2&gt;0，b=−3&lt;0，直线上升，与 y 轴交于 (0,−3)，x 轴交于 (1.5,0)，经过第一、三、四象限；练习 y=−3x+2 中 k=−3&lt;0，b=2&gt;0，直线下降，与 y 轴交于 (0,2)，x 轴交于 (2/3,0)，经过第一、二、四象限；b=0 时 y=kx 分别只过一、三或二、四象限，原文结论均成立。
+- 另一次模型复核　逐页复核：概念页 y=kx+b 中 k≠0 时 k&gt;0 递增、k&lt;0 递减正确；例 y=2x+1 中 k=2&gt;0，上升成立。比较页四组：k&gt;0,b&gt;0 过一、二、三；k&gt;0,b&lt;0 过一、三、四；k&lt;0,b&gt;0 过一、二、四；k&lt;0,b&lt;0 过二、三、四，均与截距符号及 x 轴交点位置一致；b=0 时 k&gt;0 过一、三、k&lt;0 过二、四亦正确。例题 y=2x−3：k=2&gt;0 递增，y 轴截距 −3&lt;0，x 轴截距 3/2&gt;0；x&lt;0 时在第三象限，0&lt;x&lt;3/2 时在第四象限，x&gt;3/2 时在第一象限，故过一、三、四，中英文结论一致。练习 y=−3x+2：k=−3&lt;0 递减，b=2&gt;0，x 轴截距 2/3&gt;0；x&lt;0 在第二象限，0&lt;x&lt;2/3 在第一象限，x&gt;2/3 在第四象限，故过一、二、四；答案页结论正确，且练习页未提前给出解答。中英文用语、MathML 中 y=kx+b、y=2x−3、y=−3x+2 及负号均一致。边界条件 k≠0、b=0 已单独说明；无单位问题。gallery_alt 中 y=x+2 的斜率为正、y 轴截距为正，数学表述正确；未据此确认图像像素或几何。原稿的 figure_spec 与 caption 虽未出现在卡片中，但不影响关键推理与结论，阅读稿亦无额外条件遗失。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
