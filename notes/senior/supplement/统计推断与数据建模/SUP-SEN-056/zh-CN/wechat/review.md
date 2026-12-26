@@ -66,3 +66,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　例题：X~B(4,1/3)，P(X=2)=C(4,2)(1/3)^2(2/3)^2=6·1/9·4/9=24/81=8/27，条件与答案一致。练习：有放回抽取使各次独立且红球概率恒为3/5，X~B(4,3/5)，P(X=2)=C(4,2)(3/5)^2(2/5)^2=6·9/25·4/25=216/625，答案与反馈正确，C(4,2)确为成功位置数。
 - 另一次模型复核　逐页核对中英文与 MathML：二项公式 P(X=k)=C(n,k)p^k(1−p)^(n−k) 及“固定 n、成功/失败、独立、p 不变”条件正确；例题 C(4,2)(1/3)^2(2/3)^2=6×1/9×4/9=24/81=8/27，核算一致且未在练习前原样给出练习答案；练习有放回抽取保证独立且 p=3/5 不变，n=4，故 X~B(4,3/5)，P(X=2)=C(4,2)(3/5)^2(2/5)^2=6×9/25×4/25=216/625，与答案页一致，并正确提示遗漏 C(4,2) 会少计成功位置；速查页 E(X)=np、Var(X)=np(1−p) 正确。中英文公式、条件、结论一致，术语和适用条件无缺失，概率为无量纲量，未发现实质缺陷或需修复页。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Pi 双语修订记录 · SUP-SEN-056 · wechat-zh-cn
+
+- 改动　English page 3 examples overflowed in the WeChat, Xiaohongshu, and Douyin reading layouts because both block paragraphs were unnecessarily long. I shortened only the English text in blocks 3.1 and 3.2 while retaining all numbers, parentheses, equals signs, and fraction slashes; the Chinese page was already within the layout limits.
+- 演算　Example: C(4,2)(1/3)^2(2/3)^2 = 6·4/81 = 24/81 = 8/27. Practice: drawing with replacement preserves independence and p=3/5 across 4 draws, so X~B(4,3/5) and P(X=2)=C(4,2)(3/5)^2(2/5)^2 = 6·36/625 = 216/625.
+- 另一次模型复核　逐页核算：二项分布公式 P(X=k)=C_n^k p^k(1-p)^(n-k) 的 MathML 上下标与含义正确，条件为 n 固定、每次仅成功/失败、独立、p 不变。例题 C(4,2)(1/3)^2(2/3)^2=6×1/9×4/9=24/81=8/27；边界 k=0、k=n 也由公式覆盖。练习为 3 红 2 白、有放回抽 4 次，故各次独立且红球概率恒为 3/5，X~B(4,3/5)；P(X=2)=C(4,2)(3/5)^2(2/5)^2=6×9/25×4/25=216/625，答案卡数值、模型与关于 C(4,2) 的解释均正确。练习与前一页例题参数和情境不同，未提前原样解答，答案卡保留了判定模型、独立依据和位置数计算的关键推理。中英文逐项对应，术语和结论一致；概率无单位。阅读稿及 gallery_alt 无额外内容，未见遗失条件或实质缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
