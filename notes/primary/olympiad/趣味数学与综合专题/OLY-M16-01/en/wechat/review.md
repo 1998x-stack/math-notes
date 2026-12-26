@@ -66,3 +66,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　For 6, all unordered positive-integer pairs are 1+5→5, 2+4→8, 3+3→9; swapped pairs give the same products, so 9 at 3 and 3 is maximal, and 8 is only feasible. For 8, all unordered pairs are 1+7→7, 2+6→12, 3+5→15, 4+4→16, so 16 at 4 and 4 is maximal; the answer page matches this and the practice page does not reveal it.
 - 另一次模型复核　核算：6 拆为两个正整数，不计顺序的配对为 (1,5)、(2,4)、(3,3)，乘积 5、8、9，最大值为 9，推导正确。练习 8 的配对为 (1,7)、(2,6)、(3,5)、(4,4)，乘积 7、12、15、16，最大值为 16；练习后的答案与理由完整，且未在练习前原样给出。中英文条件、结论和 MathML 中 a+b=6、a+b=8 一致；未发现条件被偷换、关键推理缺失或需重画、换题的问题。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Pi 双语修订记录 · OLY-M16-01 · wechat-en
+
+- 改动　第 3 页例题和第 5 页答案的“配对已列全/All pairs”实际只列了不计顺序的拆分，例如 1+5 与 5+1 未分别列出；按有序对理解则不完整。因此在这两处各补“不计顺序/unordered”，不改动数值、运算符、题目和结构。其余页面与练习未发现需要修改的数学或教学缺陷。
+- 演算　对 a+b=6，正整数无序拆分只有 1+5→5、2+4→8、3+3→9，故最大积为 9；对练习 a+b=8，无序拆分为 1+7→7、2+6→12、3+5→15、4+4→16，故最大积为 16。第 5 页给出的积与之一致，且练习页未提前泄露答案。两处原文都只列出无序拆分，却写成“配对已列全/所有 pairs”，未说明交换顺序是否另算，表述不够严谨；补充“不计顺序”后，列全的断言才成立。
+- 另一次模型复核　核算：6 拆成两个正整数，不计顺序的配对为 1+5、2+4、3+3，积分别为 5、8、9，最大积为 9，9 可取到；8 拆成两个正整数，配对为 1+7、2+6、3+5、4+4，积分别为 7、12、15、16，最大积为 16，故 4×4=16 正确。两题的全部候选均有限且已列全；因 a+b 与 ab 对 a、b 交换不变，只列不计顺序配对不会漏掉不同乘积，中英文新增的“不计顺序/unordered”是必要说明而非偷换条件。练习页给出独立的 a+b=8，前面例题只讲 a+b=6，未原样解答练习；练习后的答案页保留完整候选、乘积及“已列全，所以最大”的关键理由。中英文内容、两个 MathML 等式和结论一致；无单位。gallery_alt 为空，未据此确认图像；材料中无可据以核对的像素或几何信息。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
