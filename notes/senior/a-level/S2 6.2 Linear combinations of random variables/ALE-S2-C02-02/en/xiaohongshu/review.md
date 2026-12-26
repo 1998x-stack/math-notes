@@ -76,3 +76,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　独立条件下核验全部数值：例页 E(X)=5，Var(X)=4，E(Y)=3，Var(Y)=1，故 E(2X−Y)=2·5−3=7，Var(2X−Y)=2²·4+1=16+1=17；练习页 E(X)=4，Var(X)=9，E(Y)=1，Var(Y)=4，故 E(3X+Y)=3·4+1=13，Var(3X−Y)=3²·9+4=81+4=85，与学生误算的 81−4=77 形成对照；练习页只给未知量、未泄露 13 与 85，答案页数值与之一致。画廊另例 Var(X)=4，Var(Y)=9 得 2²·4+(−1)²·9=16+9=25，与正文不矛盾。
 - 另一次模型复核　例题核算：E(2X−Y)=2×5−3=7；X、Y 独立时 Var(2X−Y)=2²×4+(−1)²×1=16+1=17。练习核算：E(3X+Y)=3×4+1=13；Var(3X−Y)=3²×9+(−1)²×4=81+4=85，答案页均正确。期望拆分式已注明只需期望存在而不要求独立；方差相加式已注明独立前提，条件未被偷换。练习前页未出现同值原样解答。图集说明核算：Var(X)=4、Var(Y)=9 且独立时，Var(2X)=4×4=16，Var(−Y)=9，合计 16+9=25，中英文均正确。中英文及对照稿的数学条件、公式与数值一致，MathML 结构与运算符匹配；本题无单位。未发现实质缺陷。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Pi 双语修订记录 · ALE-S2-C02-02 · xhs-en
+
+- 改动　All six versions are clean in the baseline; the formulas, conditions (independence required for variance, not for expectation), numbers and answers are consistent, and the bilingual versions match. I made only one minimal wording fix: the title on page 6 in the English version, &#x27;Answers and fix&#x27;, was an unnatural calque of &#x27;纠错&#x27;; it is now &#x27;Answers and common errors&#x27;. Structure, figures and all mathematics are unchanged. I did not repeat the earlier redundant page-1 takeaway edit.
+- 演算　Checked the example: E(2X−Y)=2·5−3=7 and, since X and Y are independent, Var(2X−Y)=2²·4+1=17. Checked the practice: E(3X+Y)=3·4+1=13; Var(3X−Y)=3²·9+1²·4=85, matching the answer page; the warning that 81−4=77 is wrong is correct. The gallery note uses Var(2X)=4·4=16 and Var(−Y)=(−1)²·9=9, summing to 25, which is consistent.
+- 另一次模型复核　已逐页核算：E(aX+bY)=aE(X)+bE(Y) 在期望存在时无需独立；X、Y 独立时 Var(X−Y)=Var(X)+Var(Y)，差号不使方差相减。例题 E(2X−Y)=2×5−3=7，Var(2X−Y)=2²×4+1=17，正确。练习给出 E(X)=4、Var(X)=9、E(Y)=1、Var(Y)=4，且 X、Y 独立；其答案 E(3X+Y)=3×4+1=13，Var(3X−Y)=3²×9+4=85，正确；练习前页未原样给出答案或关键推导，后页答案页保留独立条件与勿算成 81−4 的纠错说明。中英文卡片、术语、MathML 表达式及条件一致，未发现原稿条件或讲解遗失。gallery_alt 中独立变量方差为 4、9 时，Var(2X)=2²×4=16、Var(−Y)=9，合计 25，说明中的数学正确；该说明仅在 gallery_alt，不当作卡片正文，也不据此确认图像像素或几何。未发现实质缺陷或无法确认项。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
