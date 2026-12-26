@@ -83,3 +83,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　Page 2 illustrates 3 rows × 4 columns = 12 squares, matching the caption. The example checks 3 × 5 = 15 and 15 ÷ 3 = 5; the practice answer checks 4 × 6 = 24 and 24 ÷ 4 = 6. All are correct and the practice caption does not reveal 24.
 - 另一次模型复核　逐项核算：3×4=12，与“3行4列，共12格”一致；例题3×5=15，且15÷3=5，与每行5格一致；练习为4行6列，前页未给答案，下一页才给出4×6=24，并用24÷4=6复核列数，推理链完整。适用条件“m、n为正整数、每行同样多”在中英文讲解与小结中均保留；练习未偷换为其他行列数。中英文标题、正文、公式、takeaway、cue及数量单位一致，英文稿删去“use rows m and columns n”的直述，但由“rows and columns”、公式N=m×n及“Rows × columns = total”仍可确定m、n分别对应行、列，不构成关键条件遗失。MathML标签配对、运算符及数字均正确；figure_spec参数与正文、题注一致。原题条件与关键讲解未缺失。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Pi 双语修订记录 · OLY-M13-03 · wechat-zh-cn
+
+- 改动　第4页图注“4行6列，求总格数。”把求解任务写进图注，并与题面和标题重复；改为只描述图中排列“4行，每行6格。”，英文同步。第1页为引入页，表述无数学错误；其余例题、答案与公式经核算一致。
+- 演算　独立核算：3×5=15，15÷3=5，与5列一致；练习4×6=24，24÷4=6，与6列一致，24÷6=4，与4行一致。第2页图为3×4=12格，与图注相符。
+- 另一次模型复核　逐卡核算：3×4=12，与3行4列及中英文说明一致；例题3×5=15，15÷3=5，验算正确；练习为4行6列，未在前页给出答案，练习页仅提示按每行格数和行数计数，学生仍可独立列出4×6；答案页4×6=24，24÷4=6，计算和除法检查均正确，单位“格/个小方格”与英文squares对应；小结N=m×n并保留“m、n为正整数、每行同样多”的适用条件。中英文逐项对应，术语“行、列、总数、正整数”及英文rows、columns、total、positive integers无冲突；原稿与阅读稿的条件、公式、例题、练习及验算均保留，当前练习图注虽改为“4行，每行6格”，但题干已明确询问总数，关键条件未遗失。reading与gallery_alt均为空，无额外独有数学说明需核对；未发现偷换原题、提前原样解答或关键推理缺失。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
