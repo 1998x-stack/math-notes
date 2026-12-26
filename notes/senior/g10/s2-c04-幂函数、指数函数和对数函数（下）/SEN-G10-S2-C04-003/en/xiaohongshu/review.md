@@ -60,3 +60,11 @@ Bilingual bundle hash: f78ee8b357e199c2110a92b66b0d346cee67aebe63fadc3cf40f26cb0
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SEN-G10-S2-C04-003 · xhs-en
+
+- 改动　第4–6页正文用 log_2、log_3、2^3 等纯文本上下标重复已由公式或前页给出的等式，形成 plain_scripts 警告；第4页 lead 和第4.2步、第5页 lead、第6页 lead 和第6.2步改用指代或 Unicode 上下标。第1页英文 lead 的并列结构不顺，改为并列的不定式。未改动题目、定义域、答案、公式字段或 MathML。
+- 演算　例：log₂(x−1)=3 的定义域为 x−1&gt;0，即 x&gt;1；化为 x−1=2³=8 得 x=9，且 9&gt;1，回代 log₂8=3。练习：log₃(x+2)=2 的定义域为 x&gt;−2，化为 x+2=3²=9 得 x=7，7&gt;−2 且 log₃9=2，与答案页一致；练习页未泄露 x=7。
+- 另一次模型复核　逐页核算：定义域为(0,+∞)，值域为R，恒过(1,0)，且底数须满足a&gt;0且a≠1；当a&gt;1时函数递增，当0&lt;a&lt;1时函数递减。例题 log₂(x−1)=3：定义域要求x−1&gt;0，即x&gt;1；由x−1=2³=8得x=9，且9&gt;1，代回成立；边界x=1使真数为0，原式无定义。练习 log₃(x+2)=2：定义域要求x+2&gt;0，即x&gt;−2；由x+2=3²=9得x=7，且7&gt;−2，代回log₃9=2成立；边界x=−2使真数为0，原式无定义。练习页未提前给出解答，答案页保留定义域、化简和代回检验的关键推理。中英文方程、数值、条件、结论一致，MathML的msub结构及括号、运算符配对正确；原稿中的方程在正文改为公式呈现，条件未遗失，question_id与answer_to对应一致。reading及gallery_alt为空，无额外独有条件可对照。图形数据中的base=2与说明“2&gt;1、递增、过(1,0)”在数学上相容；未据此确认像素或实际几何渲染。无单位问题。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
