@@ -71,3 +71,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　独立核算：Ω={1,2,3,4,5,6}，A={2,4,6}，B={5,6}，故 P(A)=3/6，P(B)=2/6，P(A∩B)=1/6，P(A∪B)=3/6+2/6−1/6=4/6=2/3；Aᶜ={1,3,5}，P(Aᶜ)=1−3/6=1/2。练习核对：C={1,3,5}，D={5,6}，C∩D={5}，P(C∪D)=3/6+2/6−1/6=2/3，P(Cᶜ)=1−3/6=1/2。例题与反馈结果均正确，公式与练习答案无需改动。
 - 另一次模型复核　中英文各页的数学条件与结论一致。例题：Ω={1,2,3,4,5,6}，A={2,4,6}，B={5,6}，A∩B={6}，所以 P(A∪B)=3/6+2/6−1/6=4/6=2/3；Aᶜ={1,3,5}，P(Aᶜ)=1−3/6=1/2，均与卡片及 MathML 一致。练习：C={1,3,5}，D={5,6}，C∩D={5}，所以 P(C∪D)=3/6+2/6−1/6=2/3；Cᶜ={2,4,6}，P(Cᶜ)=1/2。练习页未提前给出答案，反馈页保留了事件列举、计数及所用公式，且延续公平六面骰条件，未偷换原题。概率界值 0、1，以及对立事件公式和并事件加法公式均适用；中英文对“至少 5”的解释一致，所得概率均无量纲。MathML 中的事件、补集、并集、交集及分式 2/3、1/2 与推导相符；阅读稿未另外给出独有条件或讲解，因此不存在遗漏；未发现实质缺陷。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Pi 双语修订记录 · SEN-G12-S2-C17-001 · xhs-en
+
+- 改动　The baseline retry reports block child overflow on English page 2 across all three formats, so the English concept card was too dense for its blocks. I shortened only the English lead and both block texts while preserving the definitions, sample-space notation, and the distinction between certain and impossible events.
+- 演算　Verified independently: for the fair-die example, A={2,4,6}, B={5,6}, A∩B={6}, so P(A∪B)=3/6+2/6−1/6=4/6=2/3 and P(Aᶜ)=1−3/6=1/2. For practice, C={1,3,5}, D={5,6}, C∩D={5}, so P(C∪D)=3/6+2/6−1/6=2/3 and P(Cᶜ)=1−3/6=1/2. The revised page-2 text introduces no numerical or operator changes.
+- 另一次模型复核　逐页核算：例题中 A∩B={6}，故 P(A∪B)=3/6+2/6−1/6=4/6=2/3，P(Aᶜ)=1−3/6=1/2，均正确。练习沿用同一公平六面骰：C={1,3,5}，D={5,6}，C∩D={5}，故 P(C∪D)=3/6+2/6−1/6=2/3；Cᶜ={2,4,6}，P(Cᶜ)=3/6=1/2。练习页没有提前泄题，下一页给出的集合、分量概率和结果足以核对步骤。概念页的范围公式、对立事件公式及并事件加法公式均正确且适用，特殊事件取 0、1 边界无矛盾。MathML 标签闭合、符号与正文一致；中英文的事件、条件、术语和结论对应，无单位问题，未发现实质缺陷、关键推理缺失或需换题、重画的情况。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
