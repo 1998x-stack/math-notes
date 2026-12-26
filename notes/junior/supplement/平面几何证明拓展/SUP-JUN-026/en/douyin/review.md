@@ -75,3 +75,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　Independent check on the figure&#x27;s coordinates: T=(3,0), A=(-1.5,2.598) (120°), B=(-1.5,-2.598) (240°). Minor arc TA=120°, so ∠TBA=60°. The tangent at T is vertical; TA has direction 150°, so the acute tangent-chord angle is 60°. Practice check: ∠TBA=35° gives minor arc TA=70°, so the acute tangent-chord angle is 35°; the opposite tangent ray gives 145°=180°−35°. All example and practice answers are consistent and unique.
 - 另一次模型复核　按坐标核算：圆为 x²+y²=9，T=(3,0)、P=(3,4)，故 TP⊥OT，PT 确为切线；A、B 的极角分别为 120°、240°，小弧 TA 的圆心角为 120°，且 B 位于另一段弧上。点积计算得 ∠PTA 与 ∠TBA 的余弦均为 1/2，即两角均为 60°，正好等于小弧 TA 的一半。例题由 ∠TBA=60° 得锐弦切角 60°、反向补角 120°；练习中 ∠TBA=35° 时截取弧为 70°，锐角为 35°，反向补角为 145°，所以答案式 ∠PTA=35° 正确。作为条件反例，若 B 取在小弧 TA 上，则 ∠TBA 截取优弧而成为 120°（或与 60° 互补），说明“B 在另一段弧上”不可删；练习已保留该条件，没有偷换，也未在前页原样解答。中英文条件、MathML、角度单位及图形坐标约束彼此一致；答案页保留了同弧依据和补角易错点。gallery_alt 中“两角同截小弧 TA”的说明在数学上成立，但未据此确认图像像素或几何外观。阅读稿没有额外的独有正文讲解被遗失。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Pi 双语修订记录 · SUP-JUN-026 · douyin-en
+
+- 改动　英文第2页 visual 卡片的图注区（cue 为 Read，后接图注）越出编辑框，报错 outside editorial frame: DIV ReadThe tangent-chord angle equa；原图注偏长且含重复说明。将 en.2.caption 精简为同时说明切点、弦、B 所在弧及两角所截小弧 TA 的短句，保留原有图形与数学条件，不改中文及其他字段。
+- 演算　圆心 O 为原点，半径 3；T=(3,0)，A=(-1.5,2.598)。TA 所对圆心角为 120°，B 在另一段弧上，故圆周角 ∠TBA=60°。切线 PT 竖直，射线 TA 方向为 150°，所以切线与 TA 的锐角为 150°-90°=60°，与同弧圆周角相等；取反向切线得补角 120°。练习中 ∠TBA=35°，所对弧 TA 为 70°，故弦切锐角为 35°，反向切线补角为 145°。
+- 另一次模型复核　已独立核算。图中圆为 x²+y²=9，T=(3,0)，P=(3,4)，A=(-1.5,3√3/2)，B=(-1.5,-3√3/2)。半径 OT 水平、TP 竖直，故 TP 确为 T 点切线。由向量 TP 与 TA 可得 cos∠PTA=(3√3/2)/√27=1/2，所以 ∠PTA=60°；由 BT 与 BA 可得 cos∠TBA=13.5/27=1/2，所以 ∠TBA=60°。A、T 的圆心角为120°，高亮的小弧 TA 为120°，两角均为其一半；B 位于不含该小弧的另一段优弧上，适用条件满足。C1 至 C5 均在半径3的圆上，依次对应20°、40°、60°、80°、100°，确实高亮小弧 TA。例题答案为锐角60°，反向切线所成补角120°。练习改给35°，对应小弧70°，锐角为35°，反向切线补角145°，计算正确；未在前页原样给出35°答案，也未偷换原题条件。中英文条件、结论、角度单位、术语及 MathML（∠PTA=∠TBA、60°、35°）一致；gallery_alt 中“截取同一小弧 TA”的数学表述正确，未发现原稿独有条件遗失。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
