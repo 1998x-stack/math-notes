@@ -58,3 +58,11 @@ Bilingual bundle hash: 64a8511061a6ae8b920b1d4bd81ffbf1f10d6add9ece17e888ba70d5a
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-SEN-122 · douyin-en
+
+- 改动　第4页归纳证明的引导句只写“假设 S_{n−1}=(n−1)²”，未限定 n≥2，n=1 时 S_{n−1} 越出归纳步范围；第3页已检验 n=1 的基础情形，本页 takeaway 也说明 n=1 成立。仅在第4页中英文 lead 补上 n≥2，使归纳步范围准确，不改公式。
+- 演算　验证：S_1=1，S_2=1+3=4，S_3=1+3+5=9；当 n≥2 时，S_n=S_{n−1}+(2n−1)=(n−1)²+2n−1=n²。练习核验：n=1,2,3 时 n²+n+41 分别为 43,47,53，均为质数；n=40 时 40²+40+41=1681=41²，不是质数，故原全称命题为假。
+- 另一次模型复核　逐步核算：例中 S_1=1、S_2=1+3=4、S_3=1+3+5=9，符合 S_n=n²；归纳步 n≥2 时 S_n=S_{n−1}+(2n−1)=(n−1)²+2n−1=n²，且 n=1 的奠基成立，故对所有正整数 n 成立。修订稿补充“n≥2”后避免了 n=1 时 S_{0} 不明确的边界问题，中英文一致。练习中 n=1,2,3 分别得 43,47,53，确为质数，但有限检验不能证明全称命题；n=40 时 40²+40+41=1681=41²，为正整数且非质数，是有效反例，故原全称命题为假。答案页未在练习前原样泄露解答；关键推理可从卡片读到。MathML 结构、公式及中英文术语、条件均无实质缺陷，无图形参数需要核对。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
