@@ -175,17 +175,21 @@ def seed(db, snapshot: Path, progress_dir: Path, slots, math_defects=(), votes=N
     with db:
         db.execute("BEGIN IMMEDIATE")
         existing = {row["topic"] for row in db.execute("SELECT topic FROM topics")}
+        if existing - set(topics):
+            raise ValueError("queue contains topics outside snapshot")
         for item in items:
             topic = item["topic"]
-            legacy = {}
-            path = Path(progress_dir) / f"{topic}.json"
-            if path.exists():
-                legacy = json.loads(path.read_text(encoding="utf-8"))
             if topic in existing:
                 # Never downgrade a live or finished row; only backfill missing evidence.
                 db.execute("UPDATE topics SET issues=COALESCE(issues,?) WHERE topic=?",
                            (json.dumps(item.get("issues", {}), ensure_ascii=False), topic))
                 continue
+            legacy = {}
+            path = Path(progress_dir) / f"{topic}.json"
+            if path.exists():
+                legacy = json.loads(path.read_text(encoding="utf-8"))
+                if legacy.get("topic") != topic:
+                    raise ValueError("mismatched progress ID")
             legacy_state = LEGACY.get(legacy.get("state"), legacy.get("state"))
             tier = tier_for(legacy.get("state", "pending"), topic in defects)
             state = legacy_state if legacy_state in {"committed", "unchanged", "partial", "blocked"} else "pending"
@@ -204,7 +208,8 @@ def seed(db, snapshot: Path, progress_dir: Path, slots, math_defects=(), votes=N
             inserted += 1
         if meta(db, "campaign") is None:
             meta(db, "campaign", 1)
-        note(db, "seed", detail={"inserted": inserted, "topics": len(items)}, now=now)
+        if inserted:
+            note(db, "seed", detail={"inserted": inserted, "topics": len(items)}, now=now)
     return inserted
 
 
@@ -225,12 +230,14 @@ def next_round(db, tiers=None, topics=None, states=None, now=None):
                     and (not states or r["state"] in states)]
         if not selected:
             raise ValueError("no topic matches the requested round scope")
+        if db.execute("SELECT 1 FROM topics WHERE state='claimed' LIMIT 1").fetchone():
+            raise ValueError("cannot open a round while topics are leased")
         chosen = set(selected)
         # A round defines exactly what is claimable until the next round: close leftover
         # eligibility from an interrupted or narrower earlier round so already-finished
         # topics are not re-claimed.
         for row in rows:
-            if row["topic"] not in chosen and row["state"] != "pending" and row["max_campaign"] > row["rounds"]:
+            if row["topic"] not in chosen and row["max_campaign"] > row["rounds"]:
                 db.execute("UPDATE topics SET max_campaign=?, updated=? WHERE topic=?",
                            (row["rounds"], now, row["topic"]))
         for topic in selected:
@@ -263,7 +270,7 @@ def claim(db, owner: str, worker: int = 0, now=None, topics=None):
         db.execute("UPDATE topics SET state='claimed', lease_owner=?, lease_until=?, heartbeat=?,"
                    " worker=?, updated=? WHERE topic=? AND lease_until <= ?",
                    (owner, now + LEASE_SECONDS, now, worker, now, row["topic"], now))
-        note(db, "claim", row["topic"], worker, {"tier": row["tier"], "round": row["rounds"] + 1}, now=now)
+        note(db, "claim", row["topic"], worker, {"tier": row["tier"], "round": life}, now=now)
     return dict(row)
 
 
@@ -274,7 +281,7 @@ def beat(db, topic: str, owner: str, now=None) -> bool:
     with db:
         db.execute("BEGIN IMMEDIATE")
         cur = db.execute("UPDATE topics SET lease_until=?, heartbeat=?, updated=? WHERE topic=? AND lease_owner=?"
-                         " AND state='claimed'", (now + LEASE_SECONDS, now, now, topic, owner))
+                         " AND state='claimed' AND lease_until>?", (now + LEASE_SECONDS, now, now, topic, owner, now))
     return cur.rowcount == 1
 
 
@@ -285,9 +292,13 @@ def release(db, topic: str, owner: str, state: str, *, worker=None, commit=None,
     now = now or int(time.time())
     with db:
         db.execute("BEGIN IMMEDIATE")
-        row = db.execute("SELECT rounds, attempts, evidence FROM topics WHERE topic=?", (topic,)).fetchone()
+        row = db.execute("SELECT * FROM topics WHERE topic=?", (topic,)).fetchone()
         if row is None:
             raise KeyError(topic)
+        if row["state"] != "claimed" or row["lease_owner"] != owner or row["lease_until"] <= now:
+            raise RuntimeError(f"{topic}: lost repair lease")
+        if state not in CLAIMABLE - {"pending"}:
+            raise ValueError(f"invalid release state: {state}")
         merged = {}
         if row["evidence"]:
             try:
@@ -302,7 +313,7 @@ def release(db, topic: str, owner: str, state: str, *, worker=None, commit=None,
             " WHERE topic=?",
             (state, commit, (reason or "")[:600] or None,
              json.dumps(merged, ensure_ascii=False) if merged else None,
-             row["rounds"] + 1 if rounds is None else rounds,
+             row["max_campaign"] if rounds is None else rounds,
              row["attempts"] + 1 if attempts is None else attempts,
              now + backoff, now, topic))
         if variant_state:
@@ -312,20 +323,26 @@ def release(db, topic: str, owner: str, state: str, *, worker=None, commit=None,
 
 
 @locked
-def reclaim(db, now=None):
+def reclaim(db, now=None, *, exclusive=False):
     """Return topics whose lease expired without a recorded outcome back to the queue."""
     now = now or int(time.time())
     with db:
         db.execute("BEGIN IMMEDIATE")
+        # Only the startup path holding controller.lock may reclaim unexpired orphans.
         rows = db.execute("SELECT topic,worker,lease_owner,rounds,attempts FROM topics"
-                          " WHERE state='claimed' AND lease_until <= ?", (now,)).fetchall()
+                          " WHERE state='claimed' AND (lease_until <= ? OR ?)", (now, exclusive)).fetchall()
         for row in rows:
-            state = "error" if row["attempts"] + 1 >= max(1, campaign(db)) * MAX_ATTEMPTS else "pending"
+            crashes = db.execute(
+                "SELECT count(*) FROM ledger WHERE topic=? AND kind='lease-reclaimed' AND id>"
+                "(SELECT COALESCE(max(id),0) FROM ledger WHERE kind='round')", (row["topic"],)
+            ).fetchone()[0] + 1
+            state = "error" if crashes >= MAX_ATTEMPTS else "pending"
             db.execute("UPDATE topics SET state=?, lease_owner=NULL, lease_until=0, attempts=attempts+1,"
+                       " rounds=CASE WHEN ?='error' THEN max_campaign ELSE rounds END,"
                        " reason=?, updated=? WHERE topic=?",
-                       (state, "stale lease reclaimed", now, row["topic"]))
+                       (state, state, "stale lease reclaimed", now, row["topic"]))
             note(db, "lease-reclaimed", row["topic"], row["worker"],
-                 {"owner": row["lease_owner"], "next": state}, now=now)
+                 {"owner": row["lease_owner"], "next": state, "crashes": crashes}, now=now)
     return [row["topic"] for row in rows]
 
 
@@ -335,12 +352,12 @@ def hold(db, topic: str, owner: str, worker=None, now=None):
     now = now or int(time.time())
     with db:
         db.execute("BEGIN IMMEDIATE")
-        row = db.execute("SELECT rounds, attempts FROM topics WHERE topic=?", (topic,)).fetchone()
-        if row:
-            db.execute("UPDATE topics SET state='pending', lease_owner=NULL, lease_until=0, rounds=?,"
-                       " attempts=?, updated=? WHERE topic=? AND lease_owner=?",
-                       (max(0, row["rounds"]), max(0, row["attempts"]), now, topic, owner))
-            note(db, "hold", topic, worker, {"rounds": row["rounds"]}, now=now)
+        cur = db.execute("UPDATE topics SET state='pending', lease_owner=NULL, lease_until=0, updated=?"
+                         " WHERE topic=? AND state='claimed' AND lease_owner=? AND lease_until>?",
+                         (now, topic, owner, now))
+        if cur.rowcount:
+            note(db, "hold", topic, worker, {"campaign": campaign(db)}, now=now)
+        return bool(cur.rowcount)
 
 
 @locked

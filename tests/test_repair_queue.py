@@ -131,6 +131,46 @@ class QueueTests(unittest.TestCase):
         self.assertEqual(rq.stats(self.db)["queued"], 5)
         self.assertEqual(rq.claim(self.db, "w1", 1)["topic"], job["topic"])
 
+    def test_stale_owner_cannot_write_or_resurrect_an_expired_lease(self):
+        rq.seed(self.db, self.snap, self.progress, self.slots)
+        job = rq.claim(self.db, "old", now=10)
+        timeout = 10 + rq.LEASE_SECONDS
+        self.assertFalse(rq.beat(self.db, job["topic"], "old", now=timeout))
+        rq.reclaim(self.db, now=timeout)
+        rq.claim(self.db, "new", topics=[job["topic"]], now=timeout)
+        with self.assertRaisesRegex(RuntimeError, "lease"):
+            rq.release(self.db, job["topic"], "old", "committed", now=timeout)
+        self.assertFalse(rq.hold(self.db, job["topic"], "old", now=timeout))
+        self.assertTrue(rq.beat(self.db, job["topic"], "new", now=timeout+1))
+        with self.assertRaisesRegex(ValueError, "leased"):
+            rq.next_round(self.db, topics=["B"])
+
+    def test_skipped_campaign_numbers_do_not_grant_extra_claims_or_crash_retries(self):
+        rq.seed(self.db, self.snap, self.progress, self.slots)
+        for topic in "ABCDE":
+            rq.claim(self.db, "w", topics=[topic])
+            rq.release(self.db, topic, "w", "blocked")
+        for _ in range(3):
+            rq.next_round(self.db, topics=["B"])
+        current, _ = rq.next_round(self.db, states={"blocked"}, topics=["A", "C"])
+        rq.claim(self.db, "w", topics=["A"])
+        rq.release(self.db, "A", "w", "unchanged")
+        self.assertIsNone(rq.claim(self.db, "w", topics=["A"]))
+        self.assertEqual(rq.rows(self.db, states=["unchanged"])[0]["rounds"], current)
+        now = 100
+        for _ in range(rq.MAX_ATTEMPTS):
+            self.assertEqual(rq.claim(self.db, "w", now=now)["topic"], "C")
+            now += rq.LEASE_SECONDS + 1
+            rq.reclaim(self.db, now=now)
+        self.assertEqual(rq.rows(self.db, states=["error"])[0]["topic"], "C")
+        self.assertEqual(rq.stats(self.db)["queued"], 0)
+
+    def test_existing_queue_ignores_corrupt_legacy_progress_and_read_only_ledger(self):
+        rq.seed(self.db, self.snap, self.progress, self.slots)
+        (self.progress / "A.json").write_text("truncated")
+        self.assertEqual(rq.seed(self.db, self.snap, self.progress, self.slots), 0)
+        self.assertEqual(len(rq.recent_ledger(self.db)), 1)
+
     def test_next_round_scopes_and_resets_eligibility(self):
         rq.seed(self.db, self.snap, self.progress, self.slots, ["E"])
         for _ in range(5):
