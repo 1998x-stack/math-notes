@@ -65,3 +65,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　设AB=c、AC=b、BC=a。A的对称中线分BC得BD/DC=AB²/AC²=c²/b²；循环得CE/EA=a²/c²，AF/FB=b²/a²，三比乘积为(c²/b²)(a²/c²)(b²/a²)=1，由塞瓦定理三线共点。例题AB=6、AC=4时BD/DC=6²/4²=36/16=9/4，故D靠近C。练习AB=5、AC=3时BE/EC=5²/3²=25/9，故E靠近C。
 - 另一次模型复核　核对通过。设a=BC、b=CA、c=AB，A的对称中线交BC于D。由对称中线定理，BD/DC=c²/b²=AB²/AC²；同理，B、C的对称中线交AC、AB于E、F时，CE/EA=a²/c²，AF/FB=b²/a²。三比乘积为(c²/b²)(a²/c²)(b²/a²)=1，且D、E、F均在对边内部，塞瓦定理适用，三线共于勒莫恩点。例题AB=6、AC=4得BD/DC=36/16=9/4，D更靠近C；练习AB=5、AC=3得BE/EC=25/9，BE&gt;EC，E更靠近C，推导与结论均正确。练习未在前页原样解答，仅复用平方比方法且换了数据；反馈页完整给出推理和答案。中英文条件、记号、MathML及结论一致；阅读稿保留卡片要点并补充图注和循环相消结论，未丢失关键条件。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Pi 双语修订记录 · EXT-GEO-lemoine-point · douyin-en
+
+- 改动　英文第1页 takeaway 与中文不同义：中文为“它们交于勒莫恩点”，英文只说“They meet at one point”，漏掉交点名称。仅将该英文字段改为“They meet at the Lemoine point.”；其余公式、三线共点推导、例题及练习答案核对无误，未改。
+- 演算　设AB=c、AC=b，A的对称中线AD与A中线关于∠A的平分线对称。由面积比，BD/DC=(AB·sin∠BAD)/(AC·sin∠CAD)。A中线的分边比为1，故其对应正弦比为AC/AB=b/c；对称后得sin∠BAD/sin∠CAD=AB/AC=c/b，所以BD/DC=(AB/AC)·(AB/AC)=c²/b²。例：AB=6、AC=4，BD/DC=36/16=9/4，BD&gt;DC，D更靠近C，正确。练习：AB=5、AC=3，BE/EC=25/9，BE&gt;EC，E更靠近C，反馈正确。三边循环比(c²/b²)(a²/c²)(b²/a²)=1，由Ceva逆定理三线共点，正确。
+- 另一次模型复核　已复核：设BC=a、CA=b、AB=c，且三角形非退化。A的对中线关于∠A平分线反射后交BC于D，由对称中线分边定理有BD/DC=AB²/AC²=c²/b²；同理，CE/EA=BC²/BA²=a²/c²，AF/FB=AC²/BC²=b²/a²，三者乘积为1，满足塞瓦定理，故三线共点，即勒莫恩点。例题AB=6、AC=4时，BD/DC=6²/4²=36/16=9/4，BD&gt;DC，D更靠近C，正确。练习AB=5、AC=3时，BE/EC=5²/3²=25/9，BE&gt;EC，E更靠近C，正确；该练习未在前页原样解答，且反馈给出完整代入与化简。等边或等腰情形下平方比仍适用，退化三角形已排除。中英文条件、公式、结论一致，MathML结构正确。gallery_alt中的“交于K”仅作图集说明且数学上成立；未据此确认图形像素或几何。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
