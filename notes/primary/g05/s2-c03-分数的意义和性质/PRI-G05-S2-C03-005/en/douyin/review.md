@@ -80,3 +80,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　12 和 18 的最大公因数是 6，所以 12/18=(12÷6)/(18÷6)=2/3，且 2 和 3 只有公因数 1，因此 2/3 是最简分数。练习 16/24：16 和 24 的最大公因数是 8，所以 16/24=(16÷8)/(24÷8)=2/3，且 2 和 3 只有公因数 1；提示只说先找最大公因数，没有给出 8 或 2/3，因此没有提前泄露答案。
 - 另一次模型复核　逐页核算：12 与 18 的最大公因数为 6，12÷6=2、18÷6=3，故 12/18=2/3；2 与 3 互质，2/3 为最简分数。练习中 16 与 24 的最大公因数为 8，16÷8=2、24÷8=3，故 16/24=2/3；2 与 3 只有公因数 1，答案与理由正确，且练习页未提前给出该题解答。中英文的定义、方法、检查条件与结论一致；两处公式的 MathML 分式、除号及等式结构正确。gallery_alt 的“18 小份每 6 份一组，12 份为 2 组”对应 18÷6=3 组、12÷6=2 组，即 12/18=2/3，英文说明同义；此处仅核对说明中的数学，不确认图形像素或几何。阅读稿无额外正文条件可遗失，未发现需要修复的实质缺陷。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Pi 双语修订记录 · PRI-G05-S2-C03-005 · douyin-en
+
+- 改动　English page 1: the lead said only &#x27;simplify 12/18&#x27; and omitted the target &#x27;to simplest form&#x27; (zh: 化成最简分数); block 1 said &#x27;Understand and check simplest form,&#x27; which omits &#x27;约分&#x27; and reads awkwardly. Revised en.1.lead and en.1.1.text to match the Chinese meaning. The additions total about 23 weighted characters on English page 1, within the 27.5 room. No other mathematical or bilingual defects found; the page 2 simplest-form definitions are correct and left unchanged.
+- 演算　12/18: gcd(12,18)=6; 12÷6=2, 18÷6=3, so 12/18=2/3, and gcd(2,3)=1. 16/24: gcd(16,24)=8; 16÷8=2, 24÷8=3, so 16/24=2/3, and gcd(2,3)=1. The practice hint names only the method and does not reveal 8 or 2/3.
+- 另一次模型复核　逐页核算：概念页 12/18=2/3，12 与 18 的公因数为 1、2、3、6，最大公因数确为 6，除以 6 得 2/3；2 与 3 互质，只有公因数 1，故为最简分数。例题页过程 (12÷6)/(18÷6)=2/3，正确。练习页要求把 16/24 约成最简分数，未在前页原样解答；答案页 16 与 24 的公因数为 1、2、4、8，最大公因数是 8，(16÷8)/(24÷8)=2/3，且 2、3 只有公因数 1，正确。中英文定义、步骤、提示、结论与题号对应一致；修订稿相对原题仅使英文表述更明确，无数学条件遗失或偷换。图集说明“18 小份每 6 份合成一组，12 份恰好是 2 组”与 18÷6=3 组、12÷6=2 组即 2/3 相符；仅核对说明中的数学，不据此确认图像或几何。未发现需修复的实质缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
