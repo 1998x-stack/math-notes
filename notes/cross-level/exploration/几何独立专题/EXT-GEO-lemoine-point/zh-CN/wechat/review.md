@@ -57,3 +57,11 @@ Bilingual bundle hash: 4018be0bc22b633e0971b8a675ebdaaa317df8f3f63f09ec2d1b932ef
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · EXT-GEO-lemoine-point · wechat-zh-cn
+
+- 改动　重试报告英文第3页在 douyin/wechat/xiaohongshu 均出现 block child overflow: P。保留公式、区块数量和结构，仅压缩英文第3页的 lead、两段区块正文与 takeaway，去除冗余词语并保持平方比、数字1和运算符序列不变；中文页及公式无需改动。
+- 演算　设AB=c、AC=b、BC=a。A的对称中线分BC得BD/DC=AB²/AC²=c²/b²；循环得CE/EA=a²/c²，AF/FB=b²/a²，三比乘积为(c²/b²)(a²/c²)(b²/a²)=1，由塞瓦定理三线共点。例题AB=6、AC=4时BD/DC=6²/4²=36/16=9/4，故D靠近C。练习AB=5、AC=3时BE/EC=5²/3²=25/9，故E靠近C。
+- 另一次模型复核　核对通过。设a=BC、b=CA、c=AB，A的对称中线交BC于D。由对称中线定理，BD/DC=c²/b²=AB²/AC²；同理，B、C的对称中线交AC、AB于E、F时，CE/EA=a²/c²，AF/FB=b²/a²。三比乘积为(c²/b²)(a²/c²)(b²/a²)=1，且D、E、F均在对边内部，塞瓦定理适用，三线共于勒莫恩点。例题AB=6、AC=4得BD/DC=36/16=9/4，D更靠近C；练习AB=5、AC=3得BE/EC=25/9，BE&gt;EC，E更靠近C，推导与结论均正确。练习未在前页原样解答，仅复用平方比方法且换了数据；反馈页完整给出推理和答案。中英文条件、记号、MathML及结论一致；阅读稿保留卡片要点并补充图注和循环相消结论，未丢失关键条件。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
