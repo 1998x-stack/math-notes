@@ -75,3 +75,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　Page 2: 3 rows × 4 columns = 12 squares. Page 3 example: 3 × 5 = 15, checked by 15 ÷ 3 = 5. Page 4 practice: 4 × 6 = 24, checked by 24 ÷ 4 = 6; answer page confirms 24 squares.
 - 另一次模型复核　逐页核对中英文稿：方格模型条件为每行同样多且为完整矩形阵列，m、n为正整数，公式 N=m×n 正确；图形参数3行4列对应12格，4行6列对应24格，练习答案4×6=24且24÷4=6核对列数，3×5=15且15÷3=5核对列数，均正确。各页 MathML 结构完整，中文与英文的引例、练习、答案、条件及公式一致；英文稿仅将标题“Grid model: rows first”简化为“Grid model”、眉题删去“Primary”，不改变数学含义或关键推理。练习题未在前页原样解答，答案页保留乘法与除法检查步骤，学生仍可读到关键推理；未见原题条件偷换、单位错误、适用条件遗失或实质性中英文不一致。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Pi 双语修订记录 · OLY-M13-03 · douyin-zh-cn
+
+- 改动　Baseline and retry show English page 2 overflowing the editorial frame in wechat, xiaohongshu, and douyin at the lower cue/takeaway block (&#x27;See relationTotal = rows × columns.&#x27;), while Chinese page 2 does not. I shortened the English lead to remove the redundant second m/n pair and match the Chinese lead&#x27;s symbol sequence, and shortened the awkward cue to &#x27;Relation&#x27; so the bottom block fits. No mathematical conditions, numbers, operators, or exercise values were changed; Chinese pages remain untouched.
+- 演算　Page 2 illustrates 3 rows × 4 columns = 12 squares, matching the caption. The example checks 3 × 5 = 15 and 15 ÷ 3 = 5; the practice answer checks 4 × 6 = 24 and 24 ÷ 4 = 6. All are correct and the practice caption does not reveal 24.
+- 另一次模型复核　逐项核算：3×4=12，与“3行4列，共12格”一致；例题3×5=15，且15÷3=5，与每行5格一致；练习为4行6列，前页未给答案，下一页才给出4×6=24，并用24÷4=6复核列数，推理链完整。适用条件“m、n为正整数、每行同样多”在中英文讲解与小结中均保留；练习未偷换为其他行列数。中英文标题、正文、公式、takeaway、cue及数量单位一致，英文稿删去“use rows m and columns n”的直述，但由“rows and columns”、公式N=m×n及“Rows × columns = total”仍可确定m、n分别对应行、列，不构成关键条件遗失。MathML标签配对、运算符及数字均正确；figure_spec参数与正文、题注一致。原题条件与关键讲解未缺失。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
