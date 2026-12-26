@@ -76,3 +76,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　对 aₙ=(−1)ⁿ(2n−1)，前 7 项为 −1, 3, −5, 7, −9, 11, −13；三对的和均为 2，故前 6 项和为 6，再加 −13 得 −7。对 bₙ=(−1)ⁿ⁺¹(2n−1)，前 9 项为 1, −3, 5, −7, 9, −11, 13, −15, 17；四对的和均为 −2，前 8 项和为 −8，再加第 9 项 17 得 9。练习反馈正确。
 - 另一次模型复核　逐项核算：例题 a_n=(−1)^n(2n−1)，前7项为 −1,3,−5,7,−9,11,−13；每对 a_{2j−1}+a_{2j}=−(4j−3)+(4j−1)=2，3 对得 6，加第7项 −13 得 −7，与卡片一致。练习 b_n=(−1)^{n+1}(2n−1)，对任意 j，b_{2j−1}+b_{2j}=(4j−3)−(4j−1)=−2；前8项为4对、和为 −8，b₉=(−1)^10·17=17，故 S₉=−8+17=9，反馈页正确。边界上偶数项 2m 恰有 m 个完整组，奇数项留下一个末项，取 m=1 或奇数 2m+1 均与讲解一致。练习卡仅给出题目，解答只出现在其后的反馈卡，未在前页原样解答。中英文数学条件、递推下标、公式及结论一致；英文省略“减少计算”等教学性措辞未丢失数学条件。概念与各推导中的 MathML 标签配对、上下标和运算结构正确；无图形参数或单位需核对。对照 original 与 reading（均为空），原题条件未被偷换，也无独有条件或讲解遗失。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Pi 双语修订记录 · SUP-SEN-084 · douyin-en
+
+- 改动　Page 2 English blocks overflow in the narrow exports because the long block titles and second block text wrap to extra lines. This revision shortens the English lead, both block titles, and block texts while preserving 2m, m, the pair count, and the odd-count remainder rule. The Chinese and English mathematical content remains equivalent.
+- 演算　For a_n=(-1)^n(2n-1): a1=-1, a2=3, so each adjacent pair sums to 2; three pairs give 6, and a7=-13, hence S7=6-13=-7. For b_n=(-1)^(n+1)(2n-1): b1=1, b2=-3, so each pair sums to -2; four pairs give -8, and b9=17, hence S9=-8+17=9. The 2m-term identity therefore has m complete adjacent pairs.
+- 另一次模型复核　核对公式：当 m 为正整数时，∑_{k=1}^{2m} a_k=∑_{j=1}^m(a_{2j−1}+a_{2j}) 成立；项数为奇数时，确实需要另加末项。例题 a_n=(−1)^n(2n−1) 的前 7 项为 −1,3,−5,7,−9,11,−13；三组配对和均为 2，所以 3×2=6，再加末项 −13 得 −7，推导和 MathML 均正确。练习 b_n=(−1)^{n+1}(2n−1) 中，b_{2j−1}+b_{2j}=(4j−3)−(4j−1)=−2；前 9 项为 1,−3,5,−7,9,−11,13,−15,17，前 8 项和为 4×(−2)=−8，b₉=17，S₉=9；练习页没有提前给出解答，反馈页的 −2、−8、17、9 均核算无误。中英文的项数判断、末项处理、组和示例和结论一致；英文把“完整组”改写为“pairs/groups”，并写“If odd: keep it”，虽较简略，但结合“Last term”标题不会造成数学歧义。MathML 结构完整，未发现无依据的单位、条件替换或关键推理缺失；阅读稿和图集说明为空，无遗漏的额外条件可核对。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
