@@ -16,7 +16,7 @@ running() {
 import fcntl, os, sys
 from pathlib import Path
 state = Path(os.path.expanduser("~/.local/share/math-notes-repair"))
-for name in ("supervisor.lock", "controller.lock"):
+for name in ("supervisor.lock", "controller.lock", "watchdog.lock"):
     path = state / name
     if not path.exists():
         continue
@@ -62,9 +62,21 @@ case "${1:-status}" in
     ' _ "$P" "$S"
     echo 'dashboard http://127.0.0.1:8001/'
     ;;
+  watch)
+    if screen -ls | grep -q '[.]math-notes-watchdog[[:space:]]'; then
+      echo 'Watchdog already running'; exit 0
+    fi
+    screen -dmS math-notes-watchdog /bin/bash -c '
+      exec /usr/bin/nohup "$1" -u tools/repair_watchdog.py </dev/null >>"$2/watchdog.out" 2>&1
+    ' _ "$P" "$S"
+    echo "watchdog started; log: $S/watchdog.log"
+    ;;
+  health)
+    "$P" tools/pi_repair.py health
+    ;;
   status)
     "$P" tools/pi_repair.py status
     screen -ls | grep '[.]math-notes-' || true
     ;;
-  *) echo 'Usage: repair_background.sh start|resume|stop|status|monitor'; exit 2 ;;
+  *) echo 'Usage: repair_background.sh start|resume|stop|status|monitor|watch|health'; exit 2 ;;
 esac

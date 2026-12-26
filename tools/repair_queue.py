@@ -25,7 +25,7 @@ def locked(fn):
         with _LOCK:
             return fn(*args, **kwargs)
     return wrapper
-LEASE_SECONDS = 1800
+LEASE_SECONDS = 3600
 HEARTBEAT_SECONDS = 30
 MAX_ATTEMPTS = 3
 
@@ -209,15 +209,20 @@ def seed(db, snapshot: Path, progress_dir: Path, slots, math_defects=(), votes=N
 
 
 @locked
-def next_round(db, tiers=None, topics=None, now=None):
-    """Open the next campaign round so every matching topic is claimable again exactly once."""
+def next_round(db, tiers=None, topics=None, states=None, now=None):
+    """Open the next campaign round so every matching topic is claimable again exactly once.
+
+    Selection uses the *current* state so a round never re-processes topics it already fixed
+    (a legacy tier alone would re-claim topics committed in an earlier round).
+    """
     now = now or int(time.time())
     with db:
         db.execute("BEGIN IMMEDIATE")
         current = campaign(db) + 1
-        rows = db.execute("SELECT topic,tier FROM topics").fetchall()
+        rows = db.execute("SELECT topic,tier,state FROM topics").fetchall()
         selected = [r["topic"] for r in rows
-                    if (not tiers or r["tier"] in tiers) and (not topics or r["topic"] in topics)]
+                    if (not tiers or r["tier"] in tiers) and (not topics or r["topic"] in topics)
+                    and (not states or r["state"] in states)]
         if not selected:
             raise ValueError("no topic matches the requested round scope")
         for topic in selected:
@@ -225,6 +230,7 @@ def next_round(db, tiers=None, topics=None, now=None):
                        (current, now, topic))
         meta(db, "campaign", current)
         note(db, "round", detail={"campaign": current, "tiers": sorted(tiers) if tiers else None,
+                                  "states": sorted(states) if states else None,
                                   "topics": len(selected)}, now=now)
     return current, len(selected)
 
@@ -360,12 +366,16 @@ def stats(db, now=None):
     queued = db.execute("SELECT COUNT(*) n FROM topics WHERE " + ELIGIBLE,
                         eligible_args(life, now)).fetchone()["n"]
     retries = db.execute("SELECT COUNT(*) n FROM topics WHERE attempts > 1").fetchone()["n"]
+    stalled = db.execute("SELECT COUNT(*) n FROM topics WHERE state='claimed' AND heartbeat IS NOT NULL"
+                         " AND heartbeat < ?", (now - 900,)).fetchone()["n"]
+    last = db.execute("SELECT MAX(ts) t FROM ledger").fetchone()["t"] or 0
     recovered = db.execute("SELECT COUNT(*) n FROM ledger WHERE kind='lease-reclaimed'").fetchone()["n"]
     since = now - 3600
     recent = db.execute("SELECT COUNT(*) n FROM ledger WHERE kind='release' AND ts >= ?", (since,)).fetchone()["n"]
     return dict(total=total, states=states, tiers=tiers, complete=done, needs_review=held,
                 queued=queued, unstarted=states.get("pending", 0), campaign=life,
                 retries=retries, recovered=recovered, released_last_hour=recent,
+                stalled_leases=stalled, seconds_since_event=now - last if last else None,
                 leased=states.get("claimed", 0), running=bool(states.get("claimed")),
                 stop=None, pending_commit=None)
 

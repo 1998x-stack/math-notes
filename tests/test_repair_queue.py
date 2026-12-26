@@ -144,6 +144,35 @@ class QueueTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             rq.next_round(self.db, topics=["missing"])
 
+    def test_round_selection_uses_current_state_not_legacy_tier(self):
+        snap = snapshot(self.root, ["A", "B"])
+        self.legacy("A", "partial")
+        self.legacy("B", "partial")
+        rq.seed(self.db, snap, self.progress, self.slots)
+        for _ in range(2):
+            job = rq.claim(self.db, "w0", 0)
+            rq.release(self.db, job["topic"], "w0", "committed", worker=0, commit="sha-" + job["topic"])
+        self.assertEqual(rq.stats(self.db)["states"], {"committed": 2})
+        with self.assertRaises(ValueError):
+            rq.next_round(self.db, tiers={3}, states={"partial", "blocked"})
+        self.assertIsNone(rq.claim(self.db, "w0", 0), "committed topics are not re-claimed by a held-only round")
+
+    def test_round_by_state_repairs_only_held_topics(self):
+        snap = snapshot(self.root, ["A", "B", "C"])
+        self.legacy("A", "partial")
+        self.legacy("B", "blocked")
+        self.legacy("C", "pushed", commit="x")
+        rq.seed(self.db, snap, self.progress, self.slots)
+        outcomes = {"A": "partial", "B": "blocked", "C": "committed"}
+        for _ in range(3):
+            job = rq.claim(self.db, "w0", 0)
+            rq.release(self.db, job["topic"], "w0", outcomes[job["topic"]], worker=0, commit="c")
+        campaign, selected = rq.next_round(self.db, states={"partial", "blocked"})
+        self.assertEqual((campaign, selected), (2, 2))
+        claimed = sorted(rq.claim(self.db, "w%d" % i, i)["topic"] for i in range(2))
+        self.assertEqual(claimed, ["A", "B"])
+        self.assertIsNone(rq.claim(self.db, "w9", 1), "a committed topic stays out of the held round")
+
     def test_readonly_connection_never_creates_or_writes(self):
         rq.seed(self.db, self.snap, self.progress, self.slots)
         self.db.close()
@@ -378,6 +407,56 @@ class ControllerTests(unittest.TestCase):
             self.assertFalse(stale.is_dir(), "an abandoned workspace is removed")
             self.assertTrue(recent.is_dir(), "a recent workspace is never touched")
 
+    def test_fatal_runtime_error_stops_the_controller_loudly(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            db = rq.connect(root)
+            snap = snapshot(root, ["F1", "F2"])
+            rq.seed(db, snap, root / "progress", runner.slots())
+
+            def prepare(job, pilot_root=None, attempts=3):
+                runner.event(job["topic"], "paused", error="Pi temporarily unavailable")
+                raise RuntimeError("Pi temporarily unavailable; resume from checkpoint")
+
+            with patch.object(runner, "STATE", root), patch.object(runner, "PROGRESS", root / "progress"), \
+                    patch.object(runner, "SNAPSHOT", snap), patch.object(runner, "queue", return_value=[
+                        {"topic": "F1", "worker": 0, "priority": 0},
+                        {"topic": "F2", "worker": 1, "priority": 0}]), \
+                    patch.object(runner, "check_scope"), patch.object(runner, "git", side_effect=fake_git), \
+                    patch.object(runner, "prepare", side_effect=prepare), \
+                    patch.object(runner, "publish"), \
+                    patch.object(runner, "open_queue", return_value=db), \
+                    patch.object(runner, "recover", return_value=[]):
+                with self.assertRaises(RuntimeError):
+                    runner.run(limit=2, workers=2)
+            self.assertEqual(rq.stats(db)["leased"], 0, "no lease survives a fatal stop")
+            self.assertEqual(rq.stats(db)["queued"], 2, "the round is not consumed by a runtime outage")
+            db.close()
+
+    def test_blocked_topic_keeps_its_reason_in_the_queue(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            db = rq.connect(root)
+            snap = snapshot(root, ["B1"])
+            rq.seed(db, snap, root / "progress", runner.slots())
+
+            def prepare(job, pilot_root=None, attempts=3):
+                runner.event(job["topic"], "blocked", error="reading card mismatch: zh-CN/douyin")
+                return None
+
+            with patch.object(runner, "STATE", root), patch.object(runner, "PROGRESS", root / "progress"), \
+                    patch.object(runner, "SNAPSHOT", snap), patch.object(runner, "queue", return_value=[
+                        {"topic": "B1", "worker": 0, "priority": 0}]), \
+                    patch.object(runner, "check_scope"), patch.object(runner, "git", side_effect=fake_git), \
+                    patch.object(runner, "prepare", side_effect=prepare), \
+                    patch.object(runner, "publish"), patch.object(runner, "open_queue", return_value=db), \
+                    patch.object(runner, "recover", return_value=[]):
+                runner.run(limit=1, workers=1)
+            row = rq.rows(db)[0]
+            self.assertEqual(row["state"], "blocked")
+            self.assertIn("reading card mismatch", row["reason"])
+            db.close()
+
     def test_stop_file_ends_the_run_without_losing_claims(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
@@ -401,6 +480,44 @@ class ControllerTests(unittest.TestCase):
             self.assertEqual(rq.stats(db)["leased"], 0, "no topic stays leased after a graceful stop")
             self.assertIsNone(db.execute("SELECT 1 FROM topics WHERE lease_owner IS NOT NULL").fetchone())
             db.close()
+
+
+class HealthTests(unittest.TestCase):
+    def test_health_flags_a_silent_leased_queue(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            db = rq.connect(root)
+            snap = snapshot(root, ["H1"])
+            rq.seed(db, snap, root / "progress", runner.slots())
+            rq.claim(db, "w0", 0, now=1000)
+            db.execute("UPDATE topics SET heartbeat=? WHERE topic='H1'", (1000,))
+            db.execute("UPDATE ledger SET ts=?", (1000,))
+            with patch.object(runner, "STATE", root), patch.object(runner, "queue", return_value=[
+                    {"topic": "H1", "worker": 0, "priority": 0}]), \
+                    patch.object(runner, "queue_stats", return_value=rq.stats(db, now=1000 + 1500)):
+                report = runner.health(now=1000 + 1500)
+            self.assertFalse(report["healthy"])
+            self.assertTrue(any("20 minutes" in reason for reason in report["reasons"]))
+            self.assertEqual(report["stalled_leases"], 1)
+            db.execute("UPDATE topics SET heartbeat=? WHERE topic='H1'", (1000 + 1500,))
+            db.execute("UPDATE ledger SET ts=?", (1000 + 1500,))
+            with patch.object(runner, "STATE", root), patch.object(runner, "queue", return_value=[
+                    {"topic": "H1", "worker": 0, "priority": 0}]), \
+                    patch.object(runner, "queue_stats", return_value=rq.stats(db, now=1000 + 1560)):
+                self.assertTrue(runner.health(now=1000 + 1560)["healthy"])
+            db.close()
+
+
+class WatchdogTests(unittest.TestCase):
+    def test_decision_matrix(self):
+        import repair_watchdog as watchdog
+        self.assertEqual(watchdog.decide({"queued": 5, "healthy": True}, True, True), "watch")
+        self.assertEqual(watchdog.decide({"queued": 5, "healthy": False}, True, True), "alert")
+        self.assertEqual(watchdog.decide({"queued": 5, "healthy": True}, False, False), "restart")
+        self.assertEqual(watchdog.decide({"queued": 0, "healthy": True}, False, False), "drained")
+        self.assertEqual(watchdog.decide({"queued": 5, "stop": True}, False, False), "stopped")
+        self.assertEqual(watchdog.decide({"queued": 5, "healthy": True}, False, True), "watch",
+                         "a live controller alone is enough")
 
 
 if __name__ == "__main__":

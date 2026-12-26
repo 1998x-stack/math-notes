@@ -184,7 +184,24 @@ $HOME/.local/share/math-notes-repair/venv/bin/python tools/pi_repair.py requeue 
 - 只有队列耗尽（`run` 返回 0）或 `STOP` 才正常结束。
 - 全部执行只产生**本地提交**：不为 push 做任何校验，也不依赖 GitHub 连通性。
 
-## 10. 已知限制
+## 10. 监督与自动恢复（2026-12-26 增补）
+
+第一轮跑完（19:17→02:44，615 个本地提交）后暴露并修复的问题：
+
+| 问题 | 修复 |
+| --- | --- |
+| `requeue --tiers 3` 按**历史档位**选题目，把已在上一轮 `committed` 的题重新领取并可能降级 | `next_round(..., states=...)` 按**当前状态**选择；`requeue --states partial` 才是精修轮 |
+| 两个 worker 任一致命错误（鉴权/Pi 不可用/磁盘）只让该线程死亡，控制器仍退出 0，supervisor 会误判为“跑完” | `run()` 收集线程异常并重新抛出 → 控制器非 0 退出 → supervisor 退避重启，且不消耗轮次 |
+| 基线阻塞题（`prepare` 早期 ValueError）只有 `error` 字段，队列 `reason` 为空、面板看不到原因 | `summarize()` 生成原因（reason / error / 撤回字段 / 历史异议），并回填 284 条历史记录 |
+| 租约 30 分钟 < 单题最长耗时（3 次 × 900 秒 + 开销） | 租约改为 60 分钟 + 30 秒心跳 |
+| supervisor 只按退出码处理，控制器卡死（无输出）无法发现 | supervisor 轮询 `production.log` 增长，静默 >20 分钟 → `stalled-controller` 终止并重启 |
+| 无人值守时无法判断健康、也无法自愈（重启/注销后） | 新增 `tools/repair_watchdog.py`（screen `math-notes-watchdog`）：每 5 分钟 `health()`，有排队但无 supervisor/controller 时自动拉起，每小时最多 4 次，`STOP` 或队列耗尽即停 |
+| `pi_repair.py ledger 12` 这种位置参数报错 | 接受位置计数 `ledger 12` |
+
+健康检查（`tools/repair_background.sh health`，退出码 1 表示不健康）：20 分钟无队列事件却仍有租约、
+15 分钟无心跳的租约、可用磁盘 <10 GB、最近 1 小时错误 >20 条、supervisor/controller 是否存活。
+
+## 11. 已知限制
 
 - 326 个历史 `needs_review` 需要独立轮次与人工复核；`blocked` 中需要新图形的仍会保持 `blocked`。
 - `partial` 按设计不自动提交（复核有异议或字段被撤回）。

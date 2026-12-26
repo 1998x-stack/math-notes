@@ -1093,6 +1093,24 @@ def heartbeat_loop(db, topic, owner, stop):
             return
 
 
+def summarize(record):
+    """One-line reason for the ledger when a progress record carries only structured detail."""
+    for key in ("reason", "error"):
+        if record.get(key):
+            return str(record[key])[:600]
+    state = record.get("state")
+    if state == "partial":
+        bits = []
+        if record.get("discarded"):
+            bits.append("撤回字段 " + ", ".join(record["discarded"][:6]))
+        if record.get("prior_concerns"):
+            bits.append("未消除的历史异议: " + str(record["prior_concerns"][-1])[:140])
+        return "; ".join(bits)[:600] or "partial"
+    if state == "unchanged":
+        return str(record.get("math") or "独立复核通过")[:300]
+    return ""
+
+
 def status_of(record):
     state = LEGACY_STATES.get(record.get("state"), record.get("state"))
     if state == "ready":
@@ -1126,6 +1144,8 @@ def work(index, db, commit_pool, tally, budget, topics=None):
             outcome = status_of(record)
             evidence = {k: record[k] for k in ("reason", "math", "verification", "discarded",
                                                "prior_concerns", "error", "edits", "attempt") if k in record}
+            if not extra.get("reason"):
+                extra["reason"] = summarize(record)
             if outcome == "paused":
                 rq.hold(db, topic, owner, index)
                 raise RuntimeError(str(record.get("error") or "paused by runtime"))
@@ -1198,8 +1218,15 @@ def run(rounds=None, limit=None, workers=2, topics=None):
     pool = ThreadPoolExecutor(max_workers=1)          # single serialized git coordinator
     prune_evidence()
     try:
-        threads = [Thread(target=work, args=(i, db, pool, tally, budget, topics), daemon=True)
-                   for i in range(workers)]
+        failures = []
+
+        def spawn(index):
+            try:
+                work(index, db, pool, tally, budget, topics)
+            except BaseException as exc:          # a fatal runtime error ends the whole run
+                failures.append(exc)
+
+        threads = [Thread(target=spawn, args=(i,), daemon=True) for i in range(workers)]
         for thread in threads:
             thread.start()
         while any(thread.is_alive() for thread in threads):
@@ -1207,11 +1234,53 @@ def run(rounds=None, limit=None, workers=2, topics=None):
                 thread.join(timeout=5)
             if (STATE / "STOP").exists() and not any(t.is_alive() for t in threads):
                 break
+        if failures:
+            raise failures[0]
     finally:
         pool.shutdown(wait=True)
         stats = queue_stats()
         print("queue stopped" if (STATE / "STOP").exists() else "queue drained",
               json.dumps(stats, ensure_ascii=False), flush=True)
+
+
+def health(now=None):
+    """Report whether the pipeline is progressing; unhealthy conditions fail loudly."""
+    now = now or int(time.time())
+    stats = queue_stats()
+    reasons = []
+    if stats.get("leased") and (stats.get("seconds_since_event") or 0) > 1200:
+        reasons.append("no queue event for 20 minutes while topics are leased")
+    if stats.get("stalled_leases"):
+        reasons.append(f"{stats['stalled_leases']} lease(s) without a heartbeat for 15 minutes")
+    free = shutil.disk_usage(STATE).free
+    if free < 10_000_000_000:
+        reasons.append(f"less than 10 GB free ({free // 10**9} GB)")
+    log = STATE / "errors.jsonl"
+    recent = 0
+    if log.exists():
+        cutoff = now - 3600
+        for line in log.read_text(encoding="utf-8").splitlines()[-400:]:
+            try:
+                if json.loads(line).get("updated", 0) >= cutoff:
+                    recent += 1
+            except ValueError:
+                continue
+    if recent > 20:
+        reasons.append(f"{recent} recorded errors in the last hour")
+    supervisor = False
+    lock = STATE / "supervisor.lock"
+    if lock.exists():
+        with lock.open("a") as handle:
+            try:
+                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                supervisor = True
+    return dict(healthy=not reasons, reasons=reasons, supervisor=supervisor,
+                queued=stats.get("queued"), leased=stats.get("leased"), campaign=stats.get("campaign"),
+                states=stats.get("states"), recovered=stats.get("recovered"),
+                stalled_leases=stats.get("stalled_leases"), retries=stats.get("retries"),
+                seconds_since_event=stats.get("seconds_since_event"),
+                free_gb=round(free / 10**9, 1), errors_last_hour=recent)
 
 
 def prune_workspaces(older_than=6 * 3600):
@@ -1276,12 +1345,14 @@ def pilot(topics, attempts=3):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("run", "status", "pilot", "requeue", "ledger", "gc"))
+    parser.add_argument("action", choices=("run", "status", "pilot", "requeue", "ledger", "gc", "health"))
+    parser.add_argument("count", nargs="?", type=int, help="row count for ledger")
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument("--rounds", type=int)
     scope.add_argument("--all-existing", action="store_true", help="verify coverage and drain the snapshot")
     scope.add_argument("--limit", type=int)
     parser.add_argument("--tiers", nargs="+", type=int, choices=tuple(rq.TIERS))
+    parser.add_argument("--states", nargs="+", choices=sorted(rq.CLAIMABLE | rq.TERMINAL_HOLD))
     parser.add_argument("--topics", nargs="+")
     parser.add_argument("--attempts", type=int, choices=(1, 2, 3))
     args = parser.parse_args()
@@ -1298,24 +1369,31 @@ def main():
             parser.error("run requires --all-existing, --limit or positive --rounds")
     elif args.limit is not None or args.rounds is not None or args.all_existing:
         parser.error("--rounds, --limit and --all-existing apply only to run")
-    if args.action == "requeue" and not (args.tiers or args.topics):
-        parser.error("requeue requires --tiers or --topics")
+    if args.action == "requeue" and not (args.tiers or args.topics or args.states):
+        parser.error("requeue requires --tiers, --states or --topics")
+    if args.states and args.action != "requeue":
+        parser.error("--states applies only to requeue")
     STATE.mkdir(parents=True, exist_ok=True)
     if args.action == "status":
         print(json.dumps(queue_stats(), ensure_ascii=False))
         return
+    if args.action == "health":
+        report = health()
+        print(json.dumps(report, ensure_ascii=False))
+        raise SystemExit(0 if report["healthy"] else 1)
     if args.action == "gc":
         print(json.dumps(prune_workspaces(), ensure_ascii=False))
         return
     if args.action == "ledger":
         db = open_queue()
-        for row in rq.recent_ledger(db, args.limit or 40):
+        for row in rq.recent_ledger(db, args.count or args.limit or 40):
             print(row["ts"], row["kind"], row["topic"] or "-", row["worker"] if row["worker"] is not None else "-",
                   (row["detail"] or "")[:160])
         return
     if args.action == "requeue":
         db = open_queue()
-        campaign, selected = rq.next_round(db, set(args.tiers) if args.tiers else None, args.topics)
+        campaign, selected = rq.next_round(db, set(args.tiers) if args.tiers else None, args.topics,
+                                           set(args.states) if args.states else None)
         print(f"campaign {campaign}: {selected} topics eligible", flush=True)
         return
     with (STATE / "controller.lock").open("a") as lock:

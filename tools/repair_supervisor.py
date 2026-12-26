@@ -21,6 +21,7 @@ STOP = STATE / "STOP"
 CONTROLLER = [sys.executable, str(ROOT / "tools/pi_repair.py"), "run", "--all-existing"]
 MAX_RESTARTS = 5
 WINDOW = 600
+STALL_SECONDS = 1200
 BASE_DELAY = 15
 CAP_DELAY = 300
 LOG_LIMIT = 1_000_000
@@ -62,7 +63,22 @@ def main():
         strays = children()
         started = int(time.time())
         with (STATE / "production.log").open("a", encoding="utf-8") as log:
-            code = subprocess.call(CONTROLLER, cwd=str(ROOT), stdout=log, stderr=subprocess.STDOUT)
+            process = subprocess.Popen(CONTROLLER, cwd=str(ROOT), stdout=log, stderr=subprocess.STDOUT)
+            quiet_since, mark = time.time(), _progress_size()
+            while process.poll() is None:
+                time.sleep(30)
+                current = _progress_size()
+                if current != mark:
+                    mark, quiet_since = current, time.time()
+                elif time.time() - quiet_since > STALL_SECONDS:
+                    note("stalled-controller", silent=int(time.time() - quiet_since), pid=process.pid)
+                    process.terminate()
+                    try:
+                        process.wait(30)
+                    except subprocess.TimeoutExpired:
+                        process.kill()
+                    break
+            code = process.wait()
         duration = int(time.time()) - started
         if STOP.exists():
             note("stopped", code=code, seconds=duration)
@@ -82,6 +98,11 @@ def main():
             delay -= 1
         delay = min(CAP_DELAY, delay * 2)
     note("supervisor-end", pid=os.getpid())
+
+
+def _progress_size():
+    log = STATE / "production.log"
+    return log.stat().st_size if log.exists() else 0
 
 
 def _head():
