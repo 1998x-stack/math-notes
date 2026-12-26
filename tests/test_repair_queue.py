@@ -144,6 +144,22 @@ class QueueTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             rq.next_round(self.db, topics=["missing"])
 
+    def test_new_round_closes_leftover_eligibility(self):
+        snap = snapshot(self.root, ["A", "B", "C"])
+        for topic in ("A", "B", "C"):
+            self.legacy(topic, "partial")
+        rq.seed(self.db, snap, self.progress, self.slots)
+        for topic, outcome in (("A", "committed"), ("B", "committed"), ("C", "blocked")):
+            job = rq.claim(self.db, "w0", 0)
+            self.assertEqual(job["topic"], topic)
+            rq.release(self.db, job["topic"], "w0", outcome, worker=0, commit="c")
+        self.assertEqual(rq.stats(self.db)["queued"], 0)
+        rq.next_round(self.db, tiers={1, 2, 3, 4, 5})          # interrupted round
+        self.assertEqual(rq.stats(self.db)["queued"], 3)
+        rq.next_round(self.db, states={"blocked"})              # narrower round closes the leftovers
+        self.assertEqual(rq.claim(self.db, "w0", 0)["topic"], "C", "only the newly selected topic is claimable")
+        self.assertIsNone(rq.claim(self.db, "w1", 1))
+
     def test_round_selection_uses_current_state_not_legacy_tier(self):
         snap = snapshot(self.root, ["A", "B"])
         self.legacy("A", "partial")

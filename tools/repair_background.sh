@@ -16,7 +16,7 @@ running() {
 import fcntl, os, sys
 from pathlib import Path
 state = Path(os.path.expanduser("~/.local/share/math-notes-repair"))
-for name in ("supervisor.lock", "controller.lock", "watchdog.lock"):
+for name in ("supervisor.lock", "controller.lock"):
     path = state / name
     if not path.exists():
         continue

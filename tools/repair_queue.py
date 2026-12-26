@@ -219,12 +219,20 @@ def next_round(db, tiers=None, topics=None, states=None, now=None):
     with db:
         db.execute("BEGIN IMMEDIATE")
         current = campaign(db) + 1
-        rows = db.execute("SELECT topic,tier,state FROM topics").fetchall()
+        rows = db.execute("SELECT topic,tier,state,rounds,max_campaign FROM topics").fetchall()
         selected = [r["topic"] for r in rows
                     if (not tiers or r["tier"] in tiers) and (not topics or r["topic"] in topics)
                     and (not states or r["state"] in states)]
         if not selected:
             raise ValueError("no topic matches the requested round scope")
+        chosen = set(selected)
+        # A round defines exactly what is claimable until the next round: close leftover
+        # eligibility from an interrupted or narrower earlier round so already-finished
+        # topics are not re-claimed.
+        for row in rows:
+            if row["topic"] not in chosen and row["state"] != "pending" and row["max_campaign"] > row["rounds"]:
+                db.execute("UPDATE topics SET max_campaign=?, updated=? WHERE topic=?",
+                           (row["rounds"], now, row["topic"]))
         for topic in selected:
             db.execute("UPDATE topics SET next_eligible=0, max_campaign=?, updated=? WHERE topic=?",
                        (current, now, topic))
