@@ -84,3 +84,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　Checked the example: E(2X−Y)=2·5−3=7 and, since X and Y are independent, Var(2X−Y)=2²·4+1=17. Checked the practice: E(3X+Y)=3·4+1=13; Var(3X−Y)=3²·9+1²·4=85, matching the answer page; the warning that 81−4=77 is wrong is correct. The gallery note uses Var(2X)=4·4=16 and Var(−Y)=(−1)²·9=9, summing to 25, which is consistent.
 - 另一次模型复核　已逐页核算：E(aX+bY)=aE(X)+bE(Y) 在期望存在时无需独立；X、Y 独立时 Var(X−Y)=Var(X)+Var(Y)，差号不使方差相减。例题 E(2X−Y)=2×5−3=7，Var(2X−Y)=2²×4+1=17，正确。练习给出 E(X)=4、Var(X)=9、E(Y)=1、Var(Y)=4，且 X、Y 独立；其答案 E(3X+Y)=3×4+1=13，Var(3X−Y)=3²×9+4=85，正确；练习前页未原样给出答案或关键推导，后页答案页保留独立条件与勿算成 81−4 的纠错说明。中英文卡片、术语、MathML 表达式及条件一致，未发现原稿条件或讲解遗失。gallery_alt 中独立变量方差为 4、9 时，Var(2X)=2²×4=16、Var(−Y)=9，合计 25，说明中的数学正确；该说明仅在 gallery_alt，不当作卡片正文，也不据此确认图像像素或几何。未发现实质缺陷或无法确认项。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Pi 双语修订记录 · ALE-S2-C02-02 · xhs-zh-cn
+
+- 改动　第3页“注意”仅以“差号不改方差符号”作记忆口号，没有说明为什么差的方差仍相加；改为 Var(−Y)=Var(Y)，明确指出差的方差不是方差之差。其余页面公式、练习与答案核验一致，无图形或版式错误，未作改动。
+- 演算　期望线性：E(aX+bY)=aE(X)+bE(Y)。独立时 Var(aX±bY)=a²Var(X)+b²Var(Y)，因为 Var(−Y)=Var(Y)，且独立时交叉协方差项消失。例题：E(2X−Y)=2×5−3=7，Var(2X−Y)=2²×4+1=17。练习：E(3X+Y)=3×4+1=13，Var(3X−Y)=3²×9+4=85；81−4 的错误在于漏加 Var(Y)。
+- 另一次模型复核　核对无误。期望线性：E(aX+bY)=aE(X)+bE(Y)，仅需相关期望存在，不要求独立。独立时 Var(X−Y)=Var(X)+Var(Y)，因 Cov(X,Y)=0 且 Var(−Y)=Var(Y)。例题：E(2X−Y)=2×5−3=7；Var(2X−Y)=2²×4+1=17。练习：E(3X+Y)=3×4+1=13；Var(3X−Y)=3²×9+4=81+4=85，答案页正确，且未在前页原样解答。中英文公式、条件、数值及 MathML 结构一致；原稿的独立条件与“差号只改期望符号，不改方差符号”结论仍保留在讲解或 takeaway 中。gallery_alt 说明中的 Var(X)=4、Var(Y)=9、Var(2X)=16、Var(−Y)=9、合计 25 均正确；仅核对说明数学，不据此确认图像像素或几何。无单位问题，未发现需换题、重画或补充关键推理的缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
