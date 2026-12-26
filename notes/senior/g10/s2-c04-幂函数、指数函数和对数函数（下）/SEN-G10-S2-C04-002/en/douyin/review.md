@@ -62,3 +62,11 @@ Bilingual bundle hash: ceb968cf23929a57d19f8246bcbe464fe3044e24c90e37d8fec520c9f
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SEN-G10-S2-C04-002 · douyin-en
+
+- 改动　第7页英文区块1把中文“每个输出 y 对应唯一输入 x”写成“Each output y has one input x”，遗漏“唯一”，弱化了反函数所需的一一对应条件；仅补回 unique。其余例题、练习、答案、图示与总结的核心数学条件未见缺陷。
+- 演算　独立核验：对 f(x)=2x+1，设 y=2x+1，得 x=(y−1)/2，交换变量得 f⁻¹(x)=(x−1)/2；f(f⁻¹(x))=2·(x−1)/2+1=x，f⁻¹(f(x))=((2x+1)−1)/2=x。图像页中 f 在 [-2,2] 上端点 (-2,-3)、(2,5) 关于 y=x 的对称点为 (-3,-2)、(5,2)，恰为 g(x)=(x−1)/2 在 [-3,5] 上的端点。练习 f(x)=3x−2 解得 x=(y+2)/3，故 f⁻¹(x)=(x+2)/3；f(f⁻¹(x))=3·(x+2)/3−2=x，f⁻¹(f(x))=((3x−2)+2)/3=x，答案正确。
+- 另一次模型复核　已逐页复核中英文内容与 MathML：例 f(x)=2x+1，令 y=2x+1 得 x=(y−1)/2，交换变量得 f⁻¹(x)=(x−1)/2；代回验算 f(f⁻¹(x))=2·(x−1)/2+1=x，且 f⁻¹(f(x))=((2x+1)−1)/2=x。练习 f(x)=3x−2 与例题不同，未被前页原样解答；由 y=3x−2 得 x=(y+2)/3，故 f⁻¹(x)=(x+2)/3，复核 f(f⁻¹(x))=3·(x+2)/3−2=x，f⁻¹(f(x))=((3x−2)+2)/3=x，答案与中文一致。图像参数正确：f 为 y=2x+1、定义域[−2,2]，端点(−2,−3)、(2,5)；g 为 y=0.5x−0.5、定义域[−3,5]，恰好分别为其关于 y=x 的反射（(−3,−2)、(5,2)），引导线为 y=x，与题述和说明一致。定义域与值域互换、一一对应前提、复合检验均在卡片中保留；英文“unique input”较原稿更准确。阅读稿与 gallery_alt 无额外数学条件可遗失，未发现实质错误或需重画、换题的问题。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
