@@ -60,3 +60,11 @@ Bilingual bundle hash: 8fa55444cc1c333588fe49d7a5fbc36d8db78bd6bda3f0f6b17895f51
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SUP-SEN-042 · douyin-en
+
+- 改动　baseline 六版 reading/source/visual 均为空，无图形或版式阻塞。第3页仅在公式中给出展开结果，文字块只报出参数，未说明乘积变和、指数落下的关键理由；第6页答案依据块重复了带裸露 e^{2x} 的已知式。已分别改为说明取对数理由与直接引用已知式，中英文同步，保留原条件、公式与练习。
+- 演算　独立核验：由 y=2e^{0.5x} 得 ln y=ln2+0.5x；x=0 时 ln y=ln2，x=2 时 ln y=ln2+1，故纵向差 1、横向差 2，斜率 1/2=0.5，截距 ln2。练习 y=3e^{2x} 且 C=3&gt;0，故 y&gt;0，取对数得 ln y=ln3+2x，斜率 2、截距 ln3，与答案一致。
+- 另一次模型复核　逐页核算：模型 y=Ce^{kx}（C&gt;0，x∈R）恒有 y&gt;0，因此可取自然对数；ln y=ln(Ce^{kx})=ln C+kx，故对 x 的斜率为 k、截距为 ln C，k 可正可负，无额外限制。例题 y=2e^{0.5x}：x=0 得 y=2，x=2 得 y=2e¹=2e；取对数后为 ln2 与 ln2+1，纵向差1、横向差2，斜率1/2=0.5，截距ln2，与公式一致。练习 y=3e^{2x}、y&gt;0 时只能取 ln y=ln3+2x（精确式），斜率2、截距ln3；答案正确，前页例题系数和指数均不同，未原样泄露答案。建模总结“数据全为正、绘制(x,ln y)、近似线性才选指数模型，否则换模型”与理论一致。中英文逐卡对应，条件、公式、练习、答案和常见错因均一致；MathML 标签、上下标、乘号及数值(0.5、0、2、2e、1/2)结构完整。对照原稿，草稿在“读出参数”补充了乘积变和、指数项落下的理由，答案依据改为“两边取ln”，数学上等价且更完整，无独有条件遗失或偷换。未涉及需单位换算的物理量；无实质缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
