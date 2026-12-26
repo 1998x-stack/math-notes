@@ -77,3 +77,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　设直线 AB 与 CD 相交于 O，则 OA、OB 互为反向延长线，OC、OD 互为反向延长线。因为 ∠AOC + ∠AOD = 180°，且 ∠BOD + ∠AOD = 180°，两式相减得 ∠AOC = ∠BOD。例题中 ∠AOC = 70°，所以 ∠BOD = 70°，∠AOD = 180° − 70° = 110°；练习中 ∠AOC = 65°，所以 ∠BOD = 65°，反馈所说的 115° 是邻补角而不是对顶角。
 - 另一次模型复核　核算通过：两直线AB、CD交于O，OA与OB、OC与OD分别互为反向射线，故∠AOC与∠BOD为对顶角。证明由∠AOC+∠AOD=180°、∠BOD+∠AOD=180°，同减∠AOD得∠AOC=∠BOD，推理完整。例题∠AOC=70°时，∠BOD=70°、∠AOD=110°；练习∠AOC=65°时，∠BOD=65°，答案页未提前原样解答，所列常见错误115°=180°−65°亦正确。中英文条件、术语（对顶角/vertically opposite angles、邻补角/linear pair）及度数单位一致，MathML运算与度数标记正确；图形仅作示意且题面已注明角度以题面为准。图集说明中的70°满足对顶角相等的数学关系，且不在卡片正文，不能据此判断像素或几何。英文小结块较原稿省略了“opposite rays”，但lead仍明确要求检查“sides are opposite rays”，关键推理仍可从卡片读到；无实质条件遗失或需换题、重画的问题。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Pi 双语修订记录 · JUN-G06-S2-C07-007 · wechat-en
+
+- 改动　英文第 2 页为带图概念页，复测报底部提示 DIV（cue 与 takeaway）越出编辑框；英文提示占行较多，导致该页纵向超框。本次仅压缩英文第 2 页 eyebrow、lead、cue、takeaway，保留“四条角”、对顶角术语、图形、公式及图注；未改动其他页或中文稿。
+- 演算　设直线 AB、CD 交于 O。因为 OC、OD 互为反向射线，∠AOC+∠AOD=180°；因为 OA、OB 互为反向射线，∠BOD+∠AOD=180°。两式同减 ∠AOD 得 ∠AOC=∠BOD。例题中 ∠AOC=70°，故 ∠BOD=70°，邻补角 ∠AOD=180°−70°=110°。练习中 ∠AOC=65°，故对顶角 ∠BOD=65°；其邻补角为 180°−65°=115°，反馈页指出把 115° 当成 ∠BOD 是常见错误。
+- 另一次模型复核　例题核算：∠AOC=70°，由对顶角相等得∠BOD=70°；由邻补角互补得∠AOD=180°−70°=110°，单位均为度。练习核算：∠AOC=65°，故∠BOD=65°；115°是与∠AOC邻补的角，答案页将其列为常见错误且未在前页提前给出65°答案。证明核算：两直线相交使OA与OB、OC与OD分别互为反向射线，因此∠AOC+∠AOD=180°且∠BOD+∠AOD=180°，两边同减∠AOD得∠AOC=∠BOD；推理完整。按图形坐标计算O=(0,0)，∠AOC=∠BOD=65°、∠AOD=115°，与练习及“角度以题面为准”不矛盾。中英文的条件、结论、术语、MathML及角度单位一致；阅读稿未提供额外条件或讲解遗失。gallery_alt所述“反向射线且两对对顶角均为70°”作为独立数学陈述自洽，不据此确认图像。未发现须换题、重画或补充关键解释的实质缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
