@@ -62,3 +62,11 @@ Bilingual bundle hash: 588523a0bc34e5ca1cbfba36978f1b3337eab2adbfc9afe7344a84362
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · SEN-G10-S2-C04-004 · douyin-en
+
+- 改动　第4页例2的两个 takeaway 中 log_2 为裸露下标，改为 log₂；第8页答案核对块中的 log_2 同样改为 log₂；第9页换元块的 a^x 改为 aˣ；第5页 lead 的 2^x 属同类裸露上标，一并改为 2ˣ。中文第1页 cover 的提示与正文反复使用“先看结构/先识别结构”，且原区块未点明未知数位置，改为具体的指数、真数、底数位置判断，并将空泛口号改为“位置决定方法，解后必须验根”。未改动任何公式 MathML、原题、条件、单位或图。
+- 演算　例3：令 t=2ˣ&gt;0，则 t²−t−2=0，得 t=2 或 t=−1；因 t&gt;0 舍去 −1，故 2ˣ=2，x=1。例4：定义域 x&gt;2，合并得 x(x−2)=8，即 x=4 或 x=−2；由 x&gt;2 只取 x=4。练习：log₂(x−1)=3 化为 x−1=8，得 x=9；定义域 x&gt;1 满足，且 log₂8=3，检验成立。
+- 另一次模型复核　逐页复核：互化公式 a^x=b⇔x=log_a b 在 a&gt;0、a≠1、b&gt;0 时成立；例1由 2^{x+1}=8=2^3 得 x=2，代回 2^3=8；例2由 2^x=10 两边取以2为底的对数得 x=log_2 10，代回成立；例3令 t=2^x&gt;0，则 4^x−2^x−2=t^2−t−2=(t−2)(t+1)=0，得 t=2（t=−1舍去），故 x=1，代回 4−2−2=0；例4定义域 x&gt;2，x(x−2)=8 得 x=4 或 x=−2，仅取 x=4，代回 log_2 4+log_2 2=2+1=3；练习 log_2(x−1)=3 定义域 x&gt;1，由 x−1=2^3=8 得 x=9，代回 log_2 8=3。中英文的数学条件、公式、结论一致；练习未在前页原样解答，答案页给出定义域与检验；对照原稿未遗失关键条件，阅读稿与 gallery_alt 为空，无额外内容需核。英文总结页“t&gt;0。”中的句号是非实质性标点瑕疵，不影响数学正确性。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
