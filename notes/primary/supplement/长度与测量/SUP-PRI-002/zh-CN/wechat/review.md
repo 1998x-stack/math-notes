@@ -67,3 +67,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　独立计算：7−2=5 cm，10−4=6 cm；两例单位相同且终点刻度不小于起点刻度。例题从2 cm到7 cm对应长5 cm，练习从4 cm到10 cm对应长6 cm，与图示数值一致；练习未提前给出答案6 cm。
 - 另一次模型复核　逐页复核：规则 L=b−a 在 a、b 同单位且 b≥a 时成立；边界 a=b 得 0，b&lt;a 已排除，避免负长度。例图参数 start=2、length=5，终点为 2+5=7，7−2=5 cm，与中英文、MathML、caption 及结论一致。练习图 start=4、length=6，终点为 10，题面只给出两端刻度及“终点减起点”的方法，未提前写出 6 cm；下一页 10−4=6 cm 正确，且单位 cm 一致。总结页“长度=终点−起点”和先估后测的检查方式与规则相符。中英文条件、术语、数值和结论一致；相对原稿仅把示例 takeaway 改为更明确的“终点刻度减起点刻度”，未丢失条件或改变题意。reading 与 gallery_alt 均为空，无额外条件可核，也不据此确认图形像素。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Pi 双语修订记录 · SUP-PRI-002 · wechat-zh-cn
+
+- 改动　英文第 6 页（summary）在 wechat/xiaohongshu/douyin 版式中的加权文本为 136.4，超过 135 上限。缺陷集中在模板化且冗余的 cue “Take the method”。仅将该英文 cue 改为 “Method”，减少 7 个非空格字符（约 3.85 加权单位），预计降至约 132.55，低于上限；未删除任何数学条件、公式或练习信息，也未改动中文或其他页。
+- 演算　独立核算：例中 7−2=5 cm；练习中 10−4=6 cm。规则 L=b−a 要求 a、b 同单位且 b≥a；若从 0 刻度量起，则 L=终点刻度。6 cm 约等于 6 个 1 cm 单位，估测与测量可互相检查。
+- 另一次模型复核　逐页核算：规则 L=b−a 要求 a、b 同单位且 b≥a；边界 b=a 时长度为 0，b&lt;a 已被排除，公式与适用条件一致。例题起止 2 cm、7 cm，7−2=5 cm，且 figure_spec 的 start=2、length=5 推得终点 7 cm。练习起止 4 cm、10 cm，figure_spec 的 start=4、length=6 推得终点 10 cm，与原题给出的读数一致，未提前给出 6 cm 答案；下一页 10−4=6 cm，算式、结论及单位均正确。总结中“0刻度或任一起点对齐后读两端再相减”与公式规则一致。中英文在条件、例题、练习、答案和单位上对应，MathML 的运算符与 cm 单位正确；练习未在前页原样解答，关键推理仍可由公式、例题和答案页读到。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
