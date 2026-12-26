@@ -64,3 +64,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　例：x&gt;1 且 x≤3。x&gt;1 的解集是 (1,+∞)，x≤3 的解集是 (−∞,3]，交集为 (1,3]；x=1 不满足 x&gt;1，x=3 同时满足两个不等式，所以左端空心、右端实心。练习：x≥−2 且 x&lt;2。x≥−2 的解集是 [−2,+∞)，x&lt;2 的解集是 (−∞,2)，交集为 [−2,2)。取 x=−2 时，−2≥−2 与 −2&lt;2 都成立，故包含 −2；取 x=2 时，2&lt;2 不成立，故不包含 2；取 x=0 时，−2≤0&lt;2 成立。
 - 另一次模型复核　例 x&gt;1 且 x≤3：x=1 不满足 x&gt;1，x=3 同时满足 3&gt;1、3≤3，交集为 (1,3]，即 1&lt;x≤3；figure_spec 的 lo=1、hi=3、left_closed=false、right_closed=true 与文字一致。练习 x≥−2 且 x&lt;2：x=−2 满足两条故包含，x=2 不满足 x&lt;2 故排除，解集为 [−2,2)，即 −2≤x&lt;2；答案参数 lo=−2、hi=2、left_closed=true、right_closed=false 正确，取 x=0 核验 −2≤0&lt;2 成立。边界规则复核：同向取更严格边界（同界时严格不等式优先）；反向下界小于上界取中间并按原端点开闭，下界大于上界为空集；上下界相等时仅 x≥a 与 x≤a 同时出现得单点 {a}，任一为严格不等式则无解，中英文表述一致。两处 MathML 分别正确表示 x&gt;1,x&lt;4⇒1&lt;x&lt;4 与 x≥−2,x&lt;2，无单位问题。相对原稿，删去“同大取大、同小取小、大大小小”等属等价压缩，未改变条件；阅读稿中的“端点须同时满足、两条不等式须同时成立”等关键意思已由“同时满足所有不等式”、例图开闭说明及答案核验承载。练习在答案页前未被原样解答；gallery_alt 的数学说明与例题区间一致。未发现实质缺陷或需换题、改参数之处。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Pi 双语修订记录 · JUN-G06-S2-C06-005 · douyin-en
+
+- 改动　第2页英文区块2.2“Solve each, then find the overlap.”漏译中文“在数轴上”，方法表述与中文不同义，故补为“on a number line”。该页英文可用预算仅2.9加权字，因此同页英文规则2.1删去两处冗余“bound”，并把“under/over”改为更清晰的“below/above”，规则含义及运算符序列不变；中文、公式、图形、页码与结构均未改动。baseline 的 reading/source/visual 均无报错。
+- 演算　独立核验：第2页 x&gt;1 且 x&lt;4 的交集为 1&lt;x&lt;4；同向不等式取更紧边界，反向时设下界为 a、上界为 b，a&lt;b 得 a&lt;x&lt;b，a&gt;b 无解，a=b 仅当两端都包含时得单点 a。第3页 x&gt;1 且 x≤3 的交集为 1&lt;x≤3，对应左开右闭图。第4页练习 x≥−2 且 x&lt;2 在第5页得 −2≤x&lt;2；取 x=0 验证 −2≤0&lt;2 成立，端点 −2 实心、2 空心。练习页未出现答案。
+- 另一次模型复核　逐题复核：概念式 x&gt;1 且 x&lt;4 的解集为 1&lt;x&lt;4，正确；口诀中同向、反向、下界大于上界无解及相等时仅两端均包含才有单点解均成立，例如 x&gt;2 与 x&lt;1 无解，x≥3 与 x≤3 仅解 x=3。例 x&gt;1 且 x≤3 的交集为 1&lt;x≤3：x=1 不满足前者，x=3 同时满足，图形规格 lo=1、hi=3、left_closed=false、right_closed=true 与结论一致。练习 x≥−2 且 x&lt;2 的交集为 −2≤x&lt;2：x=−2 同时满足，x=2 不满足后者，取 x=0 核验成立；答案页图形规格 lo=−2、hi=2、left_closed=true、right_closed=false 与答案一致。q1 未在前页原样解答，答案页正确对应；卡片保留了分别求集合并取公共部分、在数轴上比较的关键推理。中英文条件、结论与 MathML 运算符一致；gallery_alt 中的交集及左右开闭描述与例题参数相符。未发现实质缺陷或无法确认的数学条件。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
