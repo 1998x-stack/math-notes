@@ -66,3 +66,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　例3：匀速时 v=60 千米/时且恒定，s=vt=60t，k=60；t=2 时 s=60×2=120 千米。练4：v=80 千米/时恒定，s=80t；t=3 时 s=80×3=240 千米，且 t&gt;0 时 s/t=80，t=0 时 s=0。图2取 y=2x（x≥0）：x=0 时 y=0；x≠0 时 y/x=2。判断正比例须检查 x≠0 时 y/x=k（k≠0）恒定；若定义域含 0，还须 y=0。
 - 另一次模型复核　核算通过：图像 y=2x 在定义域 [0,5] 上对应 y∈[0,10]，落在边界 [-1,5,-1,11] 内，且经过原点；原稿 [0,10] 会超出横轴及纵轴显示范围，改为 [0,5] 后一致。例题 s=60t，t=2 得 s=120 千米；练习 s=80t，t=3 得 s=240 千米，单位与中英文陈述一致。判断条件“x≠0 时 y/x=k（k≠0）固定；定义域含 0 时 y=0”与阅读稿中的 t&gt;0 比值说明不冲突，也无关键条件遗失。MathML 结构完整，公式、图形参数及术语中英文对应。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Pi 双语修订记录 · PRI-G06-S2-C02-001 · wechat-en
+
+- 改动　Page 2 in both zh-CN and en failed layout/communication with an out-of-frame text DIV (抓条件… / Check…) on douyin, wechat and xiaohongshu. Replaced the page 2 visual card in both languages with the same figure_scene, formula and purpose, but removed the extra block and shortened lead, caption, cue and takeaway while preserving x≥0, (0,0), x=0, x≠0 and y/x=k=2.
+- 演算　Page 3: at constant 60 km/h, s=60t; at t=2, s=60×2=120 km. Pages 4–5: at constant 80 km/h, s=80t; at t=3, s=80×3=240 km, and s/t=80 for t≠0. Page 2: the graph is y=2x on x∈[0,5]; (0,0) lies on it, and for x≠0, y/x=2=k.
+- 另一次模型复核　例：s=60t；t=2 时 s=60×2=120 千米，正确。练习：v=80 保持不变，故 s=80t；t=3 时 s=80×3=240 千米，单位及“先写关系式再代入”的推理均完整；练习页未提前给出该题答案。图像参数 a=2、b=0、c=0、domain=[0,5] 对应 y=2x（0≤x≤5），端点 (0,0)、x=5 时 y=10 均在边界 [-1,5]×[-1,11] 内；边界 x=0 时 y=0，比值只在 x≠0 时为 2，未把 y/x 用于 x=0。k≠0、x≠0 的适用条件、定义域含 0 时 y=0 的补充均一致。三处 MathML 均正确表达 y=kx（k≠0）、s=60t、s=80×3=240。中英文条件、公式、结论与单位对应准确；修订稿虽精简了图像页 lead，但 x=0 与 x≠0 的结论分别保留在该卡 takeaway 及总结页，关键讲解未遗失。gallery_alt 中的 y=2x（x≥0）、y/x=2 数学说明与参数一致。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
