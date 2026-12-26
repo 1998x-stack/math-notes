@@ -60,3 +60,11 @@ Bilingual bundle hash: 3ecde275ebca178812e54dad010e86f2fdbd9f00e1af0b658ef37e86e
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · JUN-G06-S1-C01-006 · douyin-zh-cn
+
+- 改动　Page 5 (highest-powers example) failed on all English platforms with block child overflow: P. The only block paragraph is the Check text; shortening it from “24 is a multiple of both 8 and 12.” to “24 is a multiple of 8 and 12.” removes the overflow without changing the mathematics or the Chinese counterpart’s number sequence.
+- 演算　lcm(8,12)=2^3×3=24; lcm(10,15)=2×3×5=30; gcd(10,15)=5 and 5×30=150=10×15. Shortening the English page 5 check text preserves 24, 8, and 12 and their relation while reducing the overflowing paragraph.
+- 另一次模型复核　逐页核算：第2页4的倍数列举正确，6的倍数中12、24均与4的倍数重合；第3页 lcm(4,6)=12 为最小正公倍数，24确非最小。第4页8=2^3、12=2^2×3均正确；第5页按素因数最高次幂得 2^3×3=24，且24同时被8、12整除，推导成立。第6页练习 lcm(10,15) 未在前页原样解答，前页只处理(4,6)与(8,12)，未偷换条件；第7页10=2×5、15=3×5，故 lcm=2×3×5=30，且30是10、15的最小公倍数，公有素因数5只计一次的解释正确。第8页在产品关系限定的两个正整数条件下，gcd(10,15)=5、lcm(10,15)=30，10×15=150=5×30，公式与验算正确；若引入0或负数该关系不适用，但正文已明确限定正整数。中文、英文陈述及对应MathML中的数、等号、乘号、幂次和结论一致；讲解稿补充的“正整数范围”“正公倍数”等条件与卡片一致，无关键条件或推理遗失；gallery_alt仅含4与6的公共倍数说明，数学表述正确。未发现需换题、重画或补关键解释的实质缺陷。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
