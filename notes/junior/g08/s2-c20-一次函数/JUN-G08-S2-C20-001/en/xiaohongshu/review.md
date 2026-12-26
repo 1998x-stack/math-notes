@@ -57,3 +57,11 @@ Bilingual bundle hash: d30acdbe7a092af27a27cecf75689940d73e98e2526b8dea845addf0c
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+
+## Pi 双语修订记录 · JUN-G08-S2-C20-001 · xhs-en
+
+- 改动　重试反馈显示第 2 页英文稿在 concept 布局下出现区块段落溢出（block child overflow: P），且三种英文版均复现。第 2 页有公式和两个说明区块，改用 derivation 布局可给英文段落更多纵向空间；中英文同页同步改为 derivation，保持公式、区块数量、顺序、条件 k≠0 与全部数学内容不变。未改动第 3 页或其他无缺陷字段，也未把阅读稿溢出归咎于源稿文案。
+- 演算　独立核验：y=2x−1 中 k=2、b=−1，x=0 时 y=−1，故 y 轴截距为 (0,−1)，且横向增加 1 时纵向增加 2。例题 y=3x−2 中 k=3、b=−2，是一次函数；y=−4x 中 k=−4、b=0，是一次函数且为正比例函数；y=2/x 中 x 在分母，不是 y=kx+b 形式。练习 y=5x+1 中 k=5、b=1；y=−2x 中 k=−2、b=0；y=6/x 中 x 在分母，不是一次函数。均满足 k≠0 或明确说明不满足形式。
+- 另一次模型复核　核算：定义 y=kx+b（k、b 为常数，k≠0）正确；b=0 时退化为正比例函数 y=kx（k≠0），边界 k=0 时如 y=3 为常函数，不属于本课定义，阅读稿已用该反例。figure_spec 为 m=2、b=-1，故 y=2x−1，x=0 时 y=−1，交点为 (0,−1)；横向增加 1、纵向增加 2，且 k=2&gt;0 时上升，图注与 gallery_alt 的数学说明一致（未据此核对像素或实际几何）。例题：y=3x−2 的 k=3、b=−2；y=−4x 的 k=−4、b=0，为一次函数及正比例函数；y=2/x 的分母含 x，不能在整个定义域写成 y=kx+b，故不是一次函数。练习：y=5x+1 的 k=5、b=1；y=−2x 的 k=−2、b=0；y=6/x 不是一次函数，反馈全部正确。练习题与例题数值及分母均不同，未在前页原样解答。中英文 MathML 均为 y=kx+b, k≠0，结论、条件及 b=0 特例一致。阅读稿额外的 y=3 反例和“用 k、b 解释图像”等讲解，在卡片定义、图像说明和结论中已有 k≠0、b 为纵截距、k&gt;0 对应上升等核心内容，未构成关键推理遗失；未发现需换题、重画或实质修复之处。
+- Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
