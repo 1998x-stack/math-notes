@@ -376,6 +376,55 @@ class RepairTests(unittest.TestCase):
         self.assertEqual(run.call_count, 2)
         sleep.assert_called_once()
 
+    def test_failure_preserves_checkout_and_pending_receipt(self):
+        topic = "ALE-P3-C01-06"
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            state = root / "state"
+            ready = state / (topic + "-work") / "ready"
+            folder = root / "notes" / topic
+            ready.mkdir(parents=True)
+            folder.mkdir(parents=True)
+            runner.write(state / "progress" / (topic + ".json"), {
+                "state": "ready", "path": str(ready), "source_hash": runner.fingerprint(folder),
+                "ready_hash": runner.fingerprint(ready)})
+            calls = []
+
+            def fail(*args):
+                calls.append(args)
+                if args[0] == "branch":
+                    return "main"
+                if args[0] == "status":
+                    return ""
+                if args[0] == "rev-parse":
+                    return "base"
+                if args[0] == "add":
+                    (root / "human").write_text("unrelated change")
+                    raise RuntimeError("staging interrupted")
+                self.fail(args)
+
+            with patch.object(runner, "ROOT", root), patch.object(runner, "STATE", state), \
+                    patch.object(runner, "PROGRESS", state / "progress"), \
+                    patch.object(runner, "note_dir", return_value=folder), patch.object(runner, "validate_ready"), \
+                    patch.object(runner, "git", side_effect=fail):
+                with self.assertRaisesRegex(RuntimeError, "pending local commit"):
+                    runner.publish(topic, ready)
+                self.assertEqual((root / "human").read_text(), "unrelated change")
+                self.assertTrue((state / "STOP").exists())
+                self.assertEqual(runner.read(state / "pending.json")["entries"][0]["topic"], topic)
+                self.assertEqual(calls[-1][0], "add")
+
+    def test_crash_before_sha_recorded_resolves_only_exact_local_commit(self):
+        topic = "ALE-P3-C01-06"
+        rel = runner.note_dir(runner.ROWS[topic]).relative_to(runner.ROOT)
+        title = f"notes({topic}): reconcile bilingual explanations and regenerate six verified exports"
+        journal = {"base": "b0", "entries": [{"topic": topic, "path": None}]}
+        with patch.object(runner, "git", side_effect=["c1", title, f"{rel}/en/wechat/review.md"]):
+            self.assertEqual(runner.resolve_entries(journal, "c1")[0]["commit"], "c1")
+        with patch.object(runner, "git", side_effect=["c1", title, "README.md"]):
+            with self.assertRaisesRegex(RuntimeError, "unrelated"):
+                runner.resolve_entries(journal, "c1")
+
     def test_error_with_staging_is_retryable_on_resume(self):
         jobs = [{"topic": "one", "worker": 0}, {"topic": "two", "worker": 1}]
         records = {"one": {"state": "error", "retryable": True, "path": "/tmp/one/ready"},

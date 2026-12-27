@@ -3,7 +3,7 @@ import argparse
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from collections import Counter, deque
 import os
-from threading import Event, Thread
+from threading import Event, Lock, Thread
 import fcntl
 from hashlib import sha256
 import html
@@ -621,7 +621,8 @@ def second_opinion(topic, decks, work, concerns=()):
 
 BRANCH = "main"
 PROGRESS = STATE / "progress"
-GLOBAL_FAILURES = ("Pi temporarily unavailable", "stopped during Pi retry", "less than 10 GB free")
+GLOBAL_FAILURES = ("Pi temporarily unavailable", "Pi auth failure", "stopped during Pi retry",
+                   "less than 10 GB free", "pending local commit", "lost repair lease")
 
 
 def fatal(exc):
@@ -816,17 +817,8 @@ def validate_ready(topic, ready):
     parity(decks)
 
 
-def rollback(rel, base):
-    """Undo a partially staged topic so the next publish still sees a clean checkout."""
-    try:
-        git("reset", "--hard", base)
-        git("clean", "-fd", "--", rel)
-    except Exception as exc:
-        record_error("-", "rollback", exc)
-
-
 def publish(topic, ready):
-    """One durable local commit per topic; the pipeline never pushes to any remote."""
+    """Create one local commit. Keep its journal until SQLite also has the receipt."""
     if git("branch", "--show-current") != BRANCH or git("status", "--porcelain"):
         raise RuntimeError("expected clean main")
     folder = note_dir(ROWS[topic])
@@ -838,13 +830,10 @@ def publish(topic, ready):
     rel = str(folder.relative_to(ROOT))
     journal_path = STATE / "pending.json"
     base = git("rev-parse", "HEAD")
-    entries = []
     if journal_path.exists():
-        journal = read(journal_path)
-        base = journal["base"]
-        entries = list(journal.get("entries") or [])
-    entry = dict(topic=topic, path=str(ready))
-    write(journal_path, dict(base=base, entries=entries + [entry]))
+        raise RuntimeError("pending local commit needs reconciliation")
+    entry = dict(topic=topic, path=str(ready), ready_hash=record["ready_hash"])
+    write(journal_path, dict(base=base, entries=[entry]))
     try:
         for src in ready.glob("*/*/content.json"):
             dest = folder / src.parent.relative_to(ready)
@@ -857,21 +846,23 @@ def publish(topic, ready):
         changed = git("-c", "core.quotepath=false", "diff", "--cached", "--name-only").splitlines()
         if not changed or any(not p.startswith(rel + "/") for p in changed):
             raise RuntimeError("unexpected staged diff")
+        if (git("rev-parse", "HEAD") != base or git("branch", "--show-current") != BRANCH
+                or fingerprint(folder) != record["ready_hash"]):
+            raise RuntimeError("checkout changed during staging")
+        # Re-read the entire status, including untracked files, directly before committing.
+        status = git("-c", "core.quotepath=false", "status", "--porcelain", "-uall", "-z")
+        if not status or any(not line.startswith(("M  " + rel + "/", "A  " + rel + "/"))
+                             for line in status.split("\0") if line):
+            raise RuntimeError("concurrent checkout edits during staging")
         git("commit", "-m", f"notes({topic}): reconcile bilingual explanations and regenerate six verified exports", "--", rel)
-    except Exception:
-        rollback(rel, base)
-        if entries:
-            write(journal_path, dict(base=base, entries=entries))
-        else:
-            journal_path.unlink(missing_ok=True)
-        raise
-    entry["commit"] = git("rev-parse", "HEAD")
-    write(journal_path, dict(base=base, entries=entries + [entry]))
-    try:
-        confirm(topic)
+        entry["commit"] = git("rev-parse", "HEAD")
+        write(journal_path, dict(base=base, entries=[entry]))
+        resolve_entries(read(journal_path), entry["commit"])
     except Exception as exc:
-        message = record_error(topic, "commit", exc)
-        event(topic, "error", error=message, path=str(ready), commit=entry["commit"])
+        # Never undo a concurrent edit or discard the only crash recovery record.
+        (STATE / "STOP").touch()
+        record_error(topic, "commit", exc)
+        raise RuntimeError("pending local commit; inspect status and pending.json") from exc
     return entry["commit"]
 
 
@@ -884,8 +875,6 @@ def journal_entries(journal):
 def resolve_entries(journal, head):
     """Bind journal entries to their exact local commits before accepting them."""
     entries = journal_entries(journal)
-    if journal.get("entries") and entries and not entries[-1].get("commit"):
-        entries = entries[:-1]
     if not entries:
         raise RuntimeError("pending journal has no committed topic")
     base = journal["base"]
@@ -908,6 +897,9 @@ def resolve_entries(journal, head):
         paths = git("-c", "core.quotepath=false", "diff", "--name-only", f"{commit}^", commit).splitlines()
         if not paths or any(not p.startswith(rel + "/") for p in paths):
             raise RuntimeError("pending commit contains unrelated files")
+        if entry.get("ready_hash") and (git("diff", "--name-only", commit, head, "--", rel)
+                or fingerprint(ROOT / rel) != entry["ready_hash"]):
+            raise RuntimeError("pending commit differs from verified staging data")
         entry["commit"] = commit
         claimed.add(commit)
     if set(notes) - claimed:
@@ -979,10 +971,17 @@ def check_scope(jobs):
     actual = set((ROOT / "notes").rglob("content.json"))
     if expected != actual:
         raise RuntimeError(f"queue coverage mismatch: missing {len(expected-actual)}, extra {len(actual-expected)}")
-    for topic, record in progress(jobs).items():
-        if record["state"] == COMMITTED:
-            git("merge-base", "--is-ancestor", record["commit"], "HEAD")
-            git("diff", "--quiet", record["commit"], "HEAD", "--", str(note_dir(ROWS[topic])))
+    if queue_path().exists():
+        db = rq.readonly(STATE)
+        try:
+            commits = {row["topic"]: row["commit_sha"] for row in rq.rows(db, states=[COMMITTED])}
+        finally:
+            db.close()
+    else:
+        commits = {t: r["commit"] for t, r in progress(jobs).items() if r["state"] == COMMITTED}
+    for topic, sha in commits.items():
+        git("merge-base", "--is-ancestor", sha, "HEAD")
+        git("diff", "--quiet", sha, "HEAD", "--", str(note_dir(ROWS[topic])))
 
 
 def resumable(prior):
@@ -1058,7 +1057,13 @@ def queue_stats():
     path = queue_path()
     if not path.exists():
         return summary(queue())
-    return rq.stats(rq.readonly(STATE))
+    db = rq.readonly(STATE)
+    try:
+        result = rq.stats(db)
+        result.update(stop=(STATE / "STOP").exists(), pending_commit=(STATE / "pending.json").exists())
+        return result
+    finally:
+        db.close()
 
 
 def recover(db):
@@ -1069,18 +1074,25 @@ def recover(db):
         raise RuntimeError("worktree dirty; inspect journal before resuming")
     if journal_path.exists():
         journal = read(journal_path)
-        entries = resolve_entries(journal, head)
-        write(journal_path, dict(base=journal["base"], entries=entries))
         if head == journal["base"]:
-            path = entries[-1].get("path")
-            if not path:
-                raise RuntimeError("pending journal missing staged path")
-            publish(entries[-1]["topic"], Path(path))
+            entries = journal_entries(journal)
+            if len(entries) != 1 or entries[0].get("commit"):
+                raise RuntimeError("pending local commit has unexpected base")
+            entry = entries[0]
+            prior = record_of(entry["topic"])
+            if (prior.get("state") != "ready" or prior.get("path") != entry.get("path")
+                    or fingerprint(Path(prior["path"])) != prior.get("ready_hash")):
+                raise RuntimeError("pending local commit missing verified staging data")
+            # No files copied yet. The normal worker will revalidate and resume the candidate.
+            journal_path.unlink()
         else:
+            entries = resolve_entries(journal, head)
+            for entry in entries:
+                rq.reconcile_commit(db, entry["topic"], entry["commit"], record_of(entry["topic"]))
             confirm(entries[-1]["topic"])
-    stale = rq.reclaim(db)
+    stale = rq.reclaim(db, exclusive=True)
     for topic in stale:
-        rq.note(db, "recovered-topic", topic, detail={"source": "expired lease at startup"})
+        rq.note(db, "recovered-topic", topic, detail={"source": "orphaned lease at exclusive startup"})
     return stale
 
 
@@ -1125,21 +1137,44 @@ class Deferred(RuntimeError):
     """A concurrent commit (human or maintenance) dirtied the checkout; retry this topic later."""
 
 
+def commit_claim(db, topic, owner, index, ready, evidence, reason):
+    """Serialize the complete Git → SQLite → journal acknowledgement sequence."""
+    if not rq.beat(db, topic, owner):
+        raise RuntimeError(f"{topic}: lost repair lease")
+    commit = publish(topic, ready)
+    try:
+        rq.release(db, topic, owner, COMMITTED, worker=index, evidence=evidence,
+                   commit=commit, reason=reason, variant_state=COMMITTED)
+        if (STATE / "pending.json").exists():
+            confirm(topic)
+    except Exception as exc:
+        (STATE / "STOP").touch()
+        raise RuntimeError("pending local commit needs reconciliation") from exc
+    return commit
+
+
 def work(index, db, commit_pool, tally, budget, topics=None):
     """Claim one topic at a time, finish it completely, then claim the next one."""
     owner = f"w{index}-{os.getpid()}"
-    while not (STATE / "STOP").exists() and tally["claimed"] < budget:
-        job = rq.claim(db, owner, index, topics=topics)
-        if job is None:
-            return
-        tally["claimed"] += 1
+    while not (STATE / "STOP").exists():
+        with tally["lock"]:
+            if tally["claimed"] >= budget or tally["halt"].is_set():
+                return
+            job = rq.claim(db, owner, index, topics=topics)
+            if job is None:
+                return
+            tally["claimed"] += 1
         topic = job["topic"]
         stop = Event()
         beat = Thread(target=heartbeat_loop, args=(db, topic, owner, stop), daemon=True)
         beat.start()
         outcome, extra, evidence, deferred = "error", {}, {}, False
         try:
-            ready = prepare(dict(job, worker=index), None, ATTEMPTS)
+            prior = record_of(topic)
+            if resumable(prior) and prior.get("path") and prior.get("ready_hash") and prior.get("source_hash"):
+                ready = Path(prior["path"])
+            else:
+                ready = prepare(dict(job, worker=index), None, ATTEMPTS)
             record = record_of(topic)
             outcome = status_of(record)
             evidence = {k: record[k] for k in ("reason", "math", "verification", "discarded",
@@ -1152,25 +1187,27 @@ def work(index, db, commit_pool, tally, budget, topics=None):
             if outcome == "ready" and ready:
                 extra["shots"] = visual_evidence(topic, ready, index)
                 try:
-                    commit = commit_pool.submit(publish, topic, ready).result()
+                    commit = commit_pool.submit(commit_claim, db, topic, owner, index, ready,
+                                                evidence, extra["reason"]).result()
                 except (RuntimeError, ValueError) as exc:
                     if any(text in str(exc) for text in RETRYABLE_COMMIT):
                         raise Deferred(str(exc)) from None
                     raise
                 outcome = COMMITTED
                 extra["commit"] = commit
-                event(topic, COMMITTED, commit=commit, **extra["shots"])
             elif outcome == "ready":
                 outcome = "error"
                 extra["reason"] = "staging path missing"
         except Deferred as exc:
             deferred = True
             rq.hold(db, topic, owner, index)
-            event(topic, "ready", deferred=str(exc)[:200])
+            write(PROGRESS / f"{topic}.json", dict(record, deferred=str(exc)[:200]))
             print(time.strftime("%F %T"), topic, "publish deferred:", str(exc)[:160], flush=True)
         except Exception as exc:
             if fatal(exc):
-                rq.hold(db, topic, owner, index)
+                tally["halt"].set()
+                if not (STATE / "pending.json").exists():
+                    rq.hold(db, topic, owner, index)
                 raise
             message = record_error(topic, "worker", exc, job.get("attempts", 0) + 1)
             outcome, extra = "error", {"reason": message}
@@ -1181,10 +1218,11 @@ def work(index, db, commit_pool, tally, budget, topics=None):
         if deferred:
             time.sleep(5)
             continue
-        rq.release(db, topic, owner, outcome, worker=index, evidence=evidence,
-                   commit=extra.get("commit"), reason=extra.get("reason"),
-                   variant_state="committed" if outcome == COMMITTED else None)
-        tally["released"] += 1
+        if outcome != COMMITTED:
+            rq.release(db, topic, owner, outcome, worker=index, evidence=evidence, reason=extra.get("reason"),
+                       variant_state=outcome)
+        with tally["lock"]:
+            tally["released"] += 1
 
 
 def visual_evidence(topic, ready, index):
@@ -1205,6 +1243,8 @@ def visual_evidence(topic, ready, index):
 
 def run(rounds=None, limit=None, workers=2, topics=None):
     """Drain the durable queue with two topic workers behind one serialized commit coordinator."""
+    if workers not in (1, 2) or (limit is not None and limit < 1):
+        raise ValueError("expected one or two workers and a positive limit")
     if git("branch", "--show-current") != BRANCH:
         raise RuntimeError("run only from main")
     jobs = queue()
@@ -1213,7 +1253,7 @@ def run(rounds=None, limit=None, workers=2, topics=None):
     recover(db)
     budget = limit if limit is not None else (rounds * workers if rounds else None)
     budget = budget or 10 ** 9
-    tally = {"claimed": 0, "released": 0}
+    tally = {"claimed": 0, "released": 0, "lock": Lock(), "halt": Event()}
     print("start", json.dumps(queue_stats(), ensure_ascii=False), flush=True)
     pool = ThreadPoolExecutor(max_workers=1)          # single serialized git coordinator
     prune_evidence()
@@ -1239,7 +1279,8 @@ def run(rounds=None, limit=None, workers=2, topics=None):
     finally:
         pool.shutdown(wait=True)
         stats = queue_stats()
-        print("queue stopped" if (STATE / "STOP").exists() else "queue drained",
+        print("queue stopped" if (STATE / "STOP").exists() else
+              "queue interrupted" if failures or stats.get("queued") or stats.get("leased") else "queue drained",
               json.dumps(stats, ensure_ascii=False), flush=True)
 
 
@@ -1275,7 +1316,11 @@ def health(now=None):
                 fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError:
                 supervisor = True
+    pending = (STATE / "pending.json").exists()
+    if pending and not supervisor:
+        reasons.append("unconfirmed local commit; inspect pending.json")
     return dict(healthy=not reasons, reasons=reasons, supervisor=supervisor,
+                stop=(STATE / "STOP").exists(), pending_commit=pending,
                 queued=stats.get("queued"), leased=stats.get("leased"), campaign=stats.get("campaign"),
                 states=stats.get("states"), recovered=stats.get("recovered"),
                 stalled_leases=stats.get("stalled_leases"), retries=stats.get("retries"),
@@ -1286,7 +1331,12 @@ def health(now=None):
 def prune_workspaces(older_than=6 * 3600):
     """Drop abandoned per-topic workspaces that no progress record still points at."""
     referenced = set()
-    for job in queue():
+    jobs = queue()
+    prefixes = tuple(job["topic"] + "-" for job in jobs)
+    journal = STATE / "pending.json"
+    if journal.exists():
+        referenced.update(Path(e["path"]).parent for e in journal_entries(read(journal)) if e.get("path"))
+    for job in jobs:
         record = record_of(job["topic"])
         path = record.get("path")
         if path and (resumable(record) or record.get("state") == "ready"):
@@ -1299,7 +1349,7 @@ def prune_workspaces(older_than=6 * 3600):
             continue
         if folder in referenced or folder.stat().st_mtime > cutoff:
             continue
-        if not any(folder.name.startswith(job["topic"] + "-") for job in queue()):
+        if not folder.name.startswith(prefixes) or not (folder / "before.json").is_file():
             continue
         size = sum(p.stat().st_size for p in folder.rglob("*") if p.is_file() and not p.is_symlink())
         shutil.rmtree(folder, ignore_errors=True)
@@ -1385,19 +1435,19 @@ def main():
         print(json.dumps(prune_workspaces(), ensure_ascii=False))
         return
     if args.action == "ledger":
-        db = open_queue()
+        db = rq.readonly(STATE)
         for row in rq.recent_ledger(db, args.count or args.limit or 40):
             print(row["ts"], row["kind"], row["topic"] or "-", row["worker"] if row["worker"] is not None else "-",
                   (row["detail"] or "")[:160])
         return
-    if args.action == "requeue":
-        db = open_queue()
-        campaign, selected = rq.next_round(db, set(args.tiers) if args.tiers else None, args.topics,
-                                           set(args.states) if args.states else None)
-        print(f"campaign {campaign}: {selected} topics eligible", flush=True)
-        return
     with (STATE / "controller.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if args.action == "requeue":
+            db = open_queue()
+            campaign, selected = rq.next_round(db, set(args.tiers) if args.tiers else None, args.topics,
+                                               set(args.states) if args.states else None)
+            print(f"campaign {campaign}: {selected} topics eligible", flush=True)
+            return
         if args.action == "pilot":
             pilot(args.topics, args.attempts or ATTEMPTS)
             return

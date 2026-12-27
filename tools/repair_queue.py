@@ -323,6 +323,28 @@ def release(db, topic: str, owner: str, state: str, *, worker=None, commit=None,
 
 
 @locked
+def reconcile_commit(db, topic, commit, record):
+    """Only for a Git-verified journal during exclusive controller startup."""
+    now = int(time.time())
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        row = db.execute("SELECT * FROM topics WHERE topic=?", (topic,)).fetchone()
+        if row and row["state"] == "committed" and row["commit_sha"] == commit:
+            return
+        if not row or row["state"] != "claimed":
+            raise RuntimeError(f"{topic}: journal contradicts queue state")
+        evidence = json.loads(row["evidence"] or "{}")
+        evidence.update({k: v for k, v in record.items() if k not in ("path", "state", "topic")})
+        db.execute("UPDATE topics SET state='committed', lease_owner=NULL, lease_until=0,"
+                   " commit_sha=?, rounds=max_campaign, attempts=attempts+1, updated=?,"
+                   " reason='recovered verified local commit', evidence=? WHERE topic=?",
+                   (commit, now, json.dumps(evidence, ensure_ascii=False), topic))
+        db.execute("UPDATE variants SET state='committed', updated=? WHERE topic=?", (now, topic))
+        note(db, "release", topic, row["worker"],
+             {"state": "committed", "commit": commit, "recovered": True}, now=now)
+
+
+@locked
 def reclaim(db, now=None, *, exclusive=False):
     """Return topics whose lease expired without a recorded outcome back to the queue."""
     now = now or int(time.time())

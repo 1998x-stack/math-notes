@@ -131,6 +131,22 @@ class QueueTests(unittest.TestCase):
         self.assertEqual(rq.stats(self.db)["queued"], 5)
         self.assertEqual(rq.claim(self.db, "w1", 1)["topic"], job["topic"])
 
+    def test_confirmed_git_commit_survives_process_death_before_release(self):
+        rq.seed(self.db, self.snap, self.progress, self.slots)
+        job = rq.claim(self.db, "old")
+        for _ in range(2):
+            rq.reconcile_commit(self.db, job["topic"], "abc", {"verification": "proof"})
+        row = rq.rows(self.db, states=["committed"])[0]
+        self.assertEqual((row["commit_sha"], row["attempts"], row["lease_owner"]), ("abc", 1, None))
+        self.assertEqual(json.loads(row["evidence"])["verification"], "proof")
+        self.assertEqual(rq.stats(self.db)["queued"], 4)
+        with self.assertRaisesRegex(RuntimeError, "contradicts"):
+            rq.reconcile_commit(self.db, job["topic"], "different", {})
+
+    def test_worker_count_bound_is_enforced_in_python_api(self):
+        with self.assertRaisesRegex(ValueError, "workers"):
+            runner.run(limit=1, workers=3)
+
     def test_stale_owner_cannot_write_or_resurrect_an_expired_lease(self):
         rq.seed(self.db, self.snap, self.progress, self.slots)
         job = rq.claim(self.db, "old", now=10)
