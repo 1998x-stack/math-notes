@@ -78,6 +78,9 @@ def copy_reading_figures(html_file, original, target):
         for item in illustrations:
             require(re.fullmatch(r"fig-[0-9]{2}\.png", item["name"]) and item["alt"].strip(),
                     f"{extra}: invalid illustration")
+            if "reading_only" in item:
+                from repair_reading import validate_insert
+                validate_insert(item["reading_only"], len(jsread(html_file.with_name("content.json"))["cards"]))
             refs.append("figures/" + item["name"])
         require(len(set(refs)) == len(refs), f"{extra}: duplicate illustration")
     expected = {Path(ref).name for ref in refs}
@@ -247,7 +250,10 @@ def assets_gallery(page,asset):
     for image in asset.get("illustrations", []):
         url = esc(relative(page, route + "/figures/" + image["name"]))
         alt = esc(image["alt"])
-        notice += (f'<details><summary>查看辅助图解</summary><figure><a href="{url}">'
+        reading = image.get("reading_only")
+        heading = esc(reading["title"]) if reading else "查看辅助图解"
+        explanation = f'<p>{esc(reading["lead"])}</p>' if reading else ""
+        notice += (f'<details><summary>{heading}</summary>{explanation}<figure><a href="{url}">'
                    f'<img loading="lazy" style="max-width:100%;height:auto" src="{url}" alt="{alt}">'
                    f'</a><figcaption>{alt}</figcaption></figure></details>')
     return f'<section class="deck" data-note-deck data-language="{esc(language_slot(asset["language"]) if asset.get("language") else "")}" data-platform="{esc(asset.get("platform") or "")}"><div class="section-head"><div><p class="eyebrow">{esc("Skill 既有示例 · 不计入发布统计" if asset["status"]=="demo" else PLATFORM.get(asset["platform"],"")+" · "+asset["language"]+(" · 自动上线 / 审核未完成" if asset["status"]!="published" else " · 已审核"))}</p><h2>{esc(name)}</h2><p>{len(gallery)} 张 · {asset["width"]} × {asset["height"]} PNG</p>{notice}</div><div class="actions">{link(page,route+"/note.html","阅读 HTML","secondary")}<a class="button" href="{z}" download="{esc(download_prefix+chr(45)+'images.zip')}">全部 PNG · ZIP ↓</a></div></div><div class="image-grid">{"".join(gallery)}</div></section>'

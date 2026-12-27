@@ -21,10 +21,11 @@ sys.path.insert(0, str(ROOT))
 from scripts.bundle import structural, mismatch_diagnostics
 from scripts.semantic_parity import conflicts, measurement_advisories, claim_advisories
 from note_audit import SKILL
-from note_queue import CONTENT, worker
+from note_queue import worker
 from check_variants import check
 from build import build
 import repair_queue as rq
+import repair_reading as reading
 
 GUIDE = ROOT / ".pi/skills/math-note-repair/SKILL.md"
 SNAPSHOT = ROOT / "docs/note-audit-2026-12-21/queue.jsonl"
@@ -131,30 +132,36 @@ def evidence(topic):
 def inputs(topic):
     """Give Pi the exact source plus prose added only in reading revisions."""
     base = note_dir(ROWS[topic])
-    context = {}
+    context, mapped = {}, {}
     for lang in LANGS:
         cards = read(base / lang / "xiaohongshu/content.json")["cards"]
         context[lang] = cards
-        variants = {}
-        figures = {}
-        for p in sorted((base / lang).glob("*/note.html")):
-            body = p.read_text(encoding="utf-8")
-            captions = [html.unescape(alt) for alt in re.findall(r'<img\b[^>]*\balt="([^"]+)"', body)]
-            extra = p.with_name("illustrations.json")
-            if extra.exists():
-                captions.extend(item["alt"] for item in read(extra))
-            if captions:
-                figures[p.parent.name] = captions
-            if 'name="reading-edition"' in body:
-                prose = CONTENT.findall(body)
-                visible = [html.unescape(re.sub(r"<[^>]+>", " ", re.sub(
-                    r"<(svg|math)\b.*?</\1>", " ", c, flags=re.S))).strip() for c in prose]
-                if len(visible) != len(cards):
-                    raise ValueError(f"reading card mismatch: {lang}/{p.parent.name}")
+        variants, figures, maps, inserts = {}, {}, {}, {}
+        for platform in sorted(PLATFORM_SLOTS):
+            folder = base / lang / platform
+            try:
+                indices, visible, gallery = reading.collect(folder, cards)
+            except ValueError as exc:
+                raise ValueError(f"{lang}/{platform}: {exc}") from exc
+            if gallery:
+                figures[platform] = [item["alt"] for item in gallery]
+            if indices:
+                maps[platform] = indices
                 same = next((key for key, value in variants.items() if value == visible), None)
-                variants[p.parent.name] = {"same_as": same} if same else visible
+                variants[platform] = {"same_as": same} if same else visible
+            for item in gallery:
+                if "reading_only" in item:
+                    mapped[lang, platform] = (item["name"], item["sha256"],
+                                              item["reading_only"]["source_to_reading"])
+                    if inserts and inserts.get(item["name"]) != item["reading_only"]:
+                        raise ValueError("reading-only prose differs across platforms")
+                    inserts[item["name"]] = item["reading_only"]
         context[lang + "_reading"] = variants
+        context[lang + "_source_to_reading"] = maps
+        context[lang + "_reading_only"] = inserts
         context[lang + "_gallery_alt"] = figures
+    if mapped and (len(mapped) != len(slots()) or any(v != next(iter(mapped.values())) for v in mapped.values())):
+        raise ValueError("inconsistent bilingual reading-only page map or image")
     return context
 
 
@@ -330,16 +337,13 @@ def filter_pages(topic, plan):
 
 
 def preserve_figures(folder):
-    assets = []
-    for tag in re.findall(r"<img\b[^>]+>", (folder / "note.html").read_text()):
-        name = re.search(r'src="figures/(fig-[0-9]{2}\.png)"', tag)
-        alt = re.search(r'alt="([^"]+)"', tag)
-        if not name or not alt:
-            raise ValueError("missing illustration or alt")
-        src = folder / "figures" / name[1]
-        assets.append(dict(name=src.name, alt=html.unescape(alt[1]), sha256=sha256(src.read_bytes()).hexdigest()))
+    if (folder / "content.json").exists():
+        _, _, assets = reading.collect(folder, read(folder / "content.json")["cards"])
+    else:
+        assets = reading.gallery(folder)
     if assets:
         write(folder / "illustrations.json", assets)
+    return assets
 
 
 def parity(decks):
@@ -805,6 +809,9 @@ def validate_ready(topic, ready):
         if before != read(d / "publication.json") or before["topic_id"] != topic or before["status"] != "reviewing":
             raise ValueError("publication drift")
         deck = read(d / "content.json")
+        _, _, original_gallery = reading.collect(src.parent, read(src)["cards"])
+        if reading.gallery(d) != original_gallery:
+            raise ValueError("gallery hash, caption or reading evidence drift")
         if build(deck) != (d / "note.html").read_text():
             raise ValueError("render drift")
         decks[lang, platform] = deck

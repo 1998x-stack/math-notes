@@ -434,3 +434,67 @@ class RepairTests(unittest.TestCase):
             results = dict(runner.scheduled(jobs, records, None))
         self.assertEqual(results, {"one": Path("/tmp/one/ready")})
         prepare.assert_not_called()
+
+
+class ReadingMapTests(unittest.TestCase):
+    TOPICS = ["ALE-P3-C" + suffix for suffix in (
+        "01-06", "01-07", "02-01", "02-03", "03-01", "03-02", "03-03", "04-01", "04-02", "04-03")]
+
+    def test_ten_p3_mappings_survive_reconciliation_in_all_slots(self):
+        import shutil
+        for topic in self.TOPICS:
+            ctx = runner.inputs(topic)
+            for lang in runner.LANGS:
+                for platform in runner.PLATFORM_SLOTS:
+                    with self.subTest(topic=topic, lang=lang, platform=platform), tempfile.TemporaryDirectory() as temp:
+                        folder = runner.note_dir(runner.ROWS[topic]) / lang / platform
+                        cards = runner.read(folder / "content.json")["cards"]
+                        mapped, aligned, gallery = runner.reading.collect(folder, cards)
+                        expected = [1, 2, *range(4, len(cards)+2)]
+                        extra = ctx[lang + "_reading_only"]["fig-01.png"]
+                        self.assertEqual(extra["page"], 3)
+                        self.assertEqual(extra["source_to_reading"], expected)
+                        self.assertTrue(extra["lead"] and extra["title"] and extra["caption"])
+                        if mapped:
+                            self.assertEqual(mapped, expected)
+                            self.assertEqual(len(aligned), len(cards))
+                            self.assertIn(cards[2]["title"], aligned[2])
+                            self.assertNotIn(extra["title"], aligned[2])
+                        stage = Path(temp)
+                        for name in ("note.html", "content.json", "illustrations.json"):
+                            if (folder / name).exists():
+                                shutil.copyfile(folder / name, stage / name)
+                        shutil.copytree(folder / "figures", stage / "figures")
+                        runner.preserve_figures(stage)
+                        (stage / "note.html").write_text(runner.build(runner.read(stage / "content.json")))
+                        self.assertEqual(runner.reading.gallery(stage), gallery)
+                        self.assertEqual(gallery[0]["reading_only"], extra)
+
+    def test_ambiguous_unsupported_or_moved_source_pages_fail_closed(self):
+        def card(title, layout="concept", body=""):
+            return (f'<article data-layout="{layout}" data-purpose="explain"><div class="content">'
+                    f'<h1>{title}</h1>{body}</div><footer></footer></article>')
+        cards = [dict(title=t, layout="concept", purpose="explain") for t in ("A", "B")]
+        a, b = card("A"), card("B")
+        extra = card("C", "visual", '<p class="lead">x &lt; y</p><figure class="figure">'
+                     '<img src="figures/fig-01.png" width="10" height="20" alt="OK">'
+                     '<figcaption>OK</figcaption></figure>')
+        indices, detail = runner.reading.page_map(cards, a + extra + b)
+        self.assertEqual(indices, [1, 3])
+        self.assertEqual(detail["fig-01.png"]["lead"], "x < y")
+        for body in (a + a + b, b + extra + a, a + extra + extra + b, a, a + card("C") + b,
+                     a + extra.replace("</p>", "</p><p>unmapped text</p>") + b,
+                     a + extra.replace('alt="OK"', 'alt="different"') + b):
+            with self.assertRaisesRegex(ValueError, "reading card mismatch"):
+                runner.reading.page_map(cards, body)
+
+    def test_gallery_renders_the_preserved_explanation_as_escaped_text(self):
+        from build_site import assets_gallery
+        asset = dict(route="downloads/ID/douyin-en", title="Lesson", status="reviewing", language="en",
+                     platform="douyin", files=[], width=1080, height=1440,
+                     illustrations=[dict(name="fig-01.png", alt="x < y",
+                                         reading_only=dict(title="A & B", lead="x < y <script>"))])
+        markup = assets_gallery("topics/ID/index.html", asset)
+        self.assertIn("<summary>A &amp; B</summary>", markup)
+        self.assertIn("<p>x &lt; y &lt;script&gt;</p>", markup)
+        self.assertIn("<figcaption>x &lt; y</figcaption>", markup)
