@@ -60,3 +60,9 @@ Bilingual bundle hash: 4af068832618fc3cf14f32fda57143f915095303a8f08a5bb5d59e03b
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · PRI-G04-S1-C06-002 · xhs-zh-cn
+
+- 改动　解除“缺少平行线与垂线图形预设、SVG 子元素溢出需重画”的阻塞（既有 figure_scene 中 parallel-mark、right-angle、intersection、parallel/perpendicular 约束均受支持，无需重画）：通过压缩第2—3页文案消除 svg 溢出：中文第3页 lead 改为“相交成直角（90°）就是互相垂直，其中一条是另一条的垂线，交点叫垂足。”、takeaway“夹角90°；交点叫垂足。”；英文第2页 takeaway“Same plane, never meet.”，第3页 lead“At 90°, two lines are perpendicular to each other; the intersection is the foot.”、takeaway“Angle 90°; intersection is the foot.”；封面与第7页吸收阅读稿（封面 lead“同一平面内，不相交就平行，相交成直角就垂直。”、第7页 takeaway“同一平面内，不相交的两条直线平行，相交成直角的两条直线垂直。”），并归档阅读稿图 illustrations.json（sha256 3012db3d…）。六版重新导出，布局、通信、parity、audit、PNG 清单与 ZIP 校验通过。
+- 演算　同一平面内，两条直线不相交则平行（图中 AB：y=1，CD：y=-1，方向向量均为水平，无交点，AB∥CD）；两条直线相交成 90° 则互相垂直，交点 O 为垂足（图中 AB：y=0，CD：x=0，交于 O(0,0)，OA·OC=0）。例：AB∥CD 且 EF⊥AB（图中 EF：x=0 与 AB 交于 O1(0,1)，O1E 与 O1B 垂直），由于同平面内两平行线同向，EF 与 CD 也成90°，故 EF⊥CD。练习 a∥b、c⊥a，则 c 与 b 也互相垂直，符号 c⊥b；答案页在练习后，未提前给出。符号 ∥、⊥ 与 MathML 对应。
+- 独立复核　中英文六版结构、数值、公式与图形坐标/约束一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py PRI-G04-S1-C06-002 输出 `"ok": true`；DOM 布局、communication、parity、audit、PNG 清单与 ZIP 校验通过；illustrations.json 哈希与 figures/fig-01.png 一致；未改动 publication.json（保持 reviewing）；人工视觉审查 NOT_RUN，现有 PNG 来自 Skill export.py。
