@@ -61,3 +61,9 @@ Bilingual bundle hash: 5db75a8a176ff82c30c4e208f4c10a75b9497df75d6ad7f7dacb6fe8a
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 复核确认 · OLY-M06-05 · douyin-zh-cn
+
+- 现状核对　队列仍标 blocked（unresolved review disagreement），但历史异议指出的第2页英文“Point object”误写“From the front entering the bridge to the tail leaving it, add the train length.”已在当前 HEAD（855fc2d403 六版审阅提交）恢复为“Distance is the bridge length.”，与中文“路程只算桥长。”及本页结论一致；build(content.json)==note.html，六版同步，无 reading-edition 残留，tools/verify_repair_topic.py --allow-noop 输出 `"ok": true`，属陈旧标签，无需改内容。
+- 演算　点状物体过桥：路程只算桥长。有长度火车完全过桥：从车头上桥到车尾离桥，路程=车长+桥长，t=(L车+L桥)/v。例题：L车=20 m、L桥=100 m、v=5 m/s，总路程 20+100=120 m，t=120/5=24 s。相向错车：总路程为两车长之和，相对速度为速度和；40+20=60 m，6+4=10 m/s，t=60/10=6 s。练习隧道：车长30 m、隧道150 m、速度6 m/s，总路程 30+150=180 m，t=180/6=30 s；练习页只给范围条件，未提前给答案。第7页总结与各例题、条件一致。
+- 独立复核　中英文六版公式、数值、单位、MathML 与练习答案链接一致；无阅读稿漂移；不修改 publication.json（保持 reviewing）；人工视觉审查 NOT_RUN，现有 PNG 来自 Skill export.py。非阻塞 audit 提醒封面为纯文字（text_only_cover），既有历史审阅已确认内容并通过验证。
