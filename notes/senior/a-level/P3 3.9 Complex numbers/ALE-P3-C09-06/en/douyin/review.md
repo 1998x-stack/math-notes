@@ -84,3 +84,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　对 5−12i，设 w=a+bi，则 a²−b²=5、2ab=−12，且 a²+b²=|z|=13。两式相加得 2a²=18，故 a²=9；相减得 2b²=8，故 b²=4。由 ab&lt;0 知 a、b 异号，所以 w=±(3−2i)。核验：(3−2i)²=9−12i−4=5−12i。对练习 3+4i，a²−b²=3、2ab=4、a²+b²=5，解得 a²=4、b²=1；ab=2&gt;0，故 w=±(2+i)。核验：(2+i)²=4+4i−1=3+4i。z=0 时仅 w=0，其余 z≠0 时两根互为相反数。
 - 另一次模型复核　核算无误。例：5−12i 时 |z|=13，故 a²+b²=13；与 a²−b²=5 相加、相减得 a²=9、b²=4，再由 2ab=−12&lt;0，得 w=±(3−2i)，且 (3−2i)²=5−12i。练习：3+4i 时 a²+b²=5、a²−b²=3，得 a²=4、b²=1，由 2ab=4&gt;0，得 w=±(2+i)，且 (2+i)²=3+4i。边界 z=0 只有 w=0；z≠0 时两根恰为 ±w，陈述正确。中英文正文、公式、MathML、提示、答案与图片说明的数学内容一致；练习未在前页原样解答，反馈保留了求解与代回核对的关键推理，图片说明中的 3−2i 与 −3+2i 也与例题两根相符（不据此确认图形像素）。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+## Pi 双语修订记录 · ALE-P3-C09-06 · douyin-en
+
+- 改动　补足第4页“根成对出现，零除外”的存在性与唯一性论证：原卡片只说明“若 w 是根，则 −w 是另一根”，无法推出 z≠0 时确有复平方根。中英文同步改为“由代数基本定理，z≠0 时 w²=z 有复根 w；若 u²=w²，则 (u−w)(u+w)=0，故 u=±w；w≠0 使两根不同；z=0 时仅 w=0。”及对应英文完整表述，从而支撑封面“两根互为相反数”和卡片“恰有两个根”的结论。其余页面、MathML、illustrations.json（fig-01.png sha256 bc293a5f…）与出版状态不变。
+- 演算　独立核算：代数基本定理保证非零常数 z 的二次方程 w²−z=0 在复数域至少有一根 w。若 u 也满足 u²=z=w²，则 (u−w)(u+w)=0；复数域无零因子，故 u=w 或 u=−w。因 z≠0，w²=z≠0 得 w≠0，于是 w≠−w（否则 2w=0），两根互异且恰为 ±w。z=0 时 w²=0 只有 w=0。例 z=5−12i：|z|=13，联立 a²−b²=5、a²+b²=13 得 a²=9、b²=4；2ab=−12<0 故 w=±(3−2i)，代回 (3−2i)²=9−12i−4=5−12i。练习 z=3+4i：|z|=5，得 a²=4、b²=1；2ab=4>0 故 w=±(2+i)，代回 (2+i)²=3+4i。
+- 独立复核　中英文六版数字与运算符序列、MathML 与结论一致；build(content.json)==note.html；parity/check_variants、DOM 布局、MathML 与 PNG 清单通过；verify_repair_topic.py 输出 `"ok": true`；无阅读稿漂移，illustrations.json 哈希核对一致。
+- NOT_RUN visual　未做人工视觉审查；PNG 由 Skill export.py 重建，视觉验收仍为 NOT_RUN。
+- 保留 reviewing　publication.json 未改动，状态保持 reviewing。
