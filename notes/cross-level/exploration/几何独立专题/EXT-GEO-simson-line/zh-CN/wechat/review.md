@@ -58,3 +58,11 @@ Bilingual bundle hash: a2f2022bef7c5341b5702dd7640c156c206de722f5e09099dfda3da93
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · EXT-GEO-simson-line · wechat-zh-cn
+
+- 改动　消除练习答案泄漏：第2页“用词与退化”删去“P 为某顶点的对径点时西姆松线是该顶点所对的边”这一直接结论，改为“对径点及与 B、C 重合等退化情形需另行处理”，英文同步；练习答案仅保留在第6页反馈（同时保留 P≠B、C 条件与顶点重合的退化处理）。第6页总结吸收阅读稿结论“P 在外接圆上时垂足共线；对径点给 B、C；重合时另处理”。阅读稿独有 cover 附图移入 illustrations.json（sha256 02ea1adf…），六版重新导出，无阅读稿漂移；布局、通信与 parity 均通过。
+- 演算　坐标例：A(0,5)、B(−4,−3)、C(4,−3)、P(5,0) 满足 x²+y²=25；BC: y=−3 得 D=(5,−3)，CA: y=−2x+5 得 E=(3,−1)，AB: y=2x+5 得 F=(−1,3)；三点均满足 x+y−2=0，D 在 BC 越过 C 的延长线上。练习：P 为 A 的对径点且 P≠B、C 时，AP 为直径，∠ABP=∠ACP=90°，故 P 到 AB、AC 的垂足为 B、C；第三个垂足在 BC 上，西姆松线为 BC。若 P=B 或 C，需另行作顶点退化处理，故 P≠B、C 条件必要。第2页已不再提前给出 BC 结论，练习可独立作答。
+- 独立复核　中英文六版结构、数值、公式与 MathML 一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py EXT-GEO-simson-line 输出 `"ok": true`；communication、parity、DOM 布局、audit、PNG 清单与 ZIP 校验通过；illustrations.json 哈希与 figures/fig-01.png 一致。
+- NOT_RUN visual　人工视觉审查未执行，现有 PNG 来自 Skill export.py，视觉验收保持 NOT_RUN。
+- 保留 reviewing　publication.json 未改动，生产状态保持 reviewing。
