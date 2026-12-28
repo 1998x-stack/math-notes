@@ -59,3 +59,10 @@ Bilingual bundle hash: b3b9178158a078bb290b297c40986a18d24eb105ae97500f7549e4f09
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · PRI-G01-S2-C06-002 · douyin-zh-CN
+
+- 改动　图集图注（gallery alt）与画面不符：原标题让“圆没有角”与“标出的点是顶点”混淆。已把 alt 改为“多边形中标出的点是顶点；圆中标出的是圆心，圆没有角。”/英文对应句，图形与哈希未改；note.html 由源稿 content.json 重建（原图保留为图集证据 illustrations.json）。（新 alt：多边形中标出的点是顶点；圆中标出的是圆心，圆没有角。；图片 sha256 0036869100a6… 未变）。
+- 演算　第 1 页正文“看边和角，说出 4 种图形的特点”与图集说明一致：三角形/四边形/五边形标出的点是顶点，圆标出的是圆心，圆没有角。图集说明与卡片正文不冲突，数值 4 与图形数量一致。
+- 独立复核　reading.gallery 校验图集哈希与文件名通过；build(content.json) 与 note.html 逐字节一致；communication 预检、Chromium DOM（measure）与 probe、PNG 清单、双语结构/数字序列（parity、check_variants）通过（verify_repair_topic.py ok）；publication.json 未改动，保持 reviewing。
+- NOT_RUN　人工视觉验收未执行（本环境无视觉模型）。保留 reviewing。
