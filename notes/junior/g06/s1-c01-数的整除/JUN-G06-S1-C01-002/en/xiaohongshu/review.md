@@ -58,3 +58,11 @@ Bilingual bundle hash: 76b9d7b9cd61d70348e77d867a763f7e4161c4f3c0d4ee90f8e5e9755
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · JUN-G06-S1-C01-002 · xhs-en
+
+- 改动　修复历史异议中的错误乘法式：第5页公式由“24=6×8”改为“24=6×4；24=8×3”（中英文同构 MathML），lead 改为“6、8 都是 24 的因数，但它们来自不同的因数对”，核对块说明 24=6×4、24=8×3 分别给出因数对 (6,4)、(8,3)，并用 24÷6=4、24÷8=3 为整数而 6÷24 非整数说明方向不能交换。第4页按要求改为“分别写出两个乘法式”，第2页补入“例如 12=3×4”，第6页总结补入“正整数因数有限、正倍数无限；说关系要明确是谁的因数或倍数”。阅读稿独有附图（12 个点排成 3 行每行 4 个）移入 illustrations.json（sha256 1503ee8b…），封面补“图 1｜3、4 是 12 的因数，12 是它们的倍数”块以保留图示结论并消除 text_only_cover；六版重新导出，无阅读稿漂移，布局与通信预算通过。
+- 演算　24=6×4=24 且 24=8×3=24，故 6 与 4 构成因数对、8 与 3 构成因数对；6 和 8 都是 24 的因数，但 6×8=48≠24，二者不是同一因数对。24÷6=4、24÷8=3 为整数，6÷24=1/4 非整数，故方向不能交换。12=3×4 给出 3、4 是 12 的因数、12 是 3 和 4 的倍数。边界：1 是每个正整数因数；0 是每个非零整数倍数；正整数因数有限、正倍数无限。
+- 独立复核　中英文六版结构、数值、公式与 MathML 一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py JUN-G06-S1-C01-002 输出 `"ok": true`；communication、parity、DOM 布局、audit（无 text_only_cover）、PNG 清单与 ZIP 校验通过；illustrations.json 哈希与 figures/fig-01.png 一致；源稿与 note.html 已无“24=6×8”公式（仅 review.md 保留历史自动评审原文）。
+- NOT_RUN visual　人工视觉审查未执行，现有 PNG 来自 Skill export.py，视觉验收保持 NOT_RUN。
+- 保留 reviewing　publication.json 未改动，生产状态保持 reviewing。
