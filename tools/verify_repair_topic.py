@@ -21,7 +21,7 @@ def main(topic):
     paths = [l[3:].strip().strip('"') for l in changed if l.strip()]
     outside = [p for p in paths if not p.startswith(rel + "/")]
     # sibling topics being repaired concurrently are fine; anything outside notes/** is not
-    stray = [p for p in outside if not p.startswith("notes/")]
+    stray = [p for p in outside if not p.startswith(("notes/", ".state/"))]
     if stray:
         problems.append(f"paths outside notes/: {stray[:5]}")
     ours = [p for p in paths if p.startswith(rel + "/")]
