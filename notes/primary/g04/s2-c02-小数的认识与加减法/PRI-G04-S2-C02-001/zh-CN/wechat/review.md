@@ -60,3 +60,9 @@ Bilingual bundle hash: 81dcc7579287bbead7d6dd6312dee25ff48982ea4348e5a1aa344266f
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · PRI-G04-S2-C02-001 · wechat-zh-cn
+
+- 改动　解决第2页 fraction-circle 图与图注在英文版溢出阻塞（既有受支持 fraction-circle figure_spec 无需重画）：英文第2页标题压为“One decimal place”、lead 压为“1 split into 10 parts: 3 are 3 tenths.”；封面 block 压为“Denominators 10, 100, 1000 give decimals.”以控制英文封面 communication 权重；同时吸收阅读稿：封面 lead“0.3还是0.03？先看分母，分清十分与百分。”、第2页 lead“1平均分成10份，取3份是3个十分之一。”、第3页 lead“把1平均分成100份，取25份就是25个百分之一。”、第4页 lead“3/100：写成小数，并指出3所在的数位。”、第6页 takeaway“小数是十进制分数的另一种写法，每个数位有对应的十进分数单位。”；归档阅读稿图 illustrations.json（sha256 b12c73ae…）。六版重新导出，布局、通信、parity、audit、PNG 清单与 ZIP 校验通过。
+- 演算　十分之几表示分母10：3/10=0.3，3个十分之一，0.3中3在十分位。百分之几表示分母100：25/100=0.25，25个百分之一，0.25中2在十分位、5在百分位。练习3/100=0.03，3在百分位（3个百分之一）；0.3=3/10≠3/100，正确与易错对照成立。总结：分母10/100/1000分别对应一位/两位/三位小数；小数点右边依次是十分位、百分位、千分位；每个数位有对应十进分数单位，练习答案在后续页，未提前给答案。
+- 独立复核　中英文六版结构、数值、公式与 MathML 一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py PRI-G04-S2-C02-001 输出 `"ok": true`；DOM 布局、communication、parity、audit、PNG 清单与 ZIP 校验通过；illustrations.json 哈希与 figures/fig-01.png 一致；未改动 publication.json（保持 reviewing）；人工视觉审查 NOT_RUN，现有 PNG 来自 Skill export.py。
