@@ -66,3 +66,9 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　例题：A={1,2,3}, B={2,3,4}, 则 A∩B={2,3}，A∪B={1,2,3,4}；在 U={1,2,3,4,5} 中，∁_U(A∪B)={5}。练习：A={1,2,4}, B={2,3,5}，则 A∩B={2}，A∪B={1,2,3,4,5}；在 U={1,2,3,4,5,6} 中，∁_U(A∪B)={6}，与答案页一致。
 - 另一次模型复核　逐项核算：例题 A={1,2,3}、B={2,3,4}、U={1,2,3,4,5}，A∩B={2,3}，A∪B={1,2,3,4}，∁_U(A∪B)={5}，均正确。练习 A={1,2,4}、B={2,3,5}、U={1,2,3,4,5,6}，A∩B={2}，A∪B={1,2,3,4,5}，∁_U(A∪B)={6}，答案正确且未在前页原样泄露。中英文的集合参数、运算、答案与关键推理一致；MathML 中 ∩、∪、∁_U 及 ∧、∨、∉ 与文字定义相符。对照原稿，封面导语改写未遗失条件或讲解。未发现实质缺陷。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+## Pi 双语复核记录 · SEN-G10-S1-C01-003 · xhs-en
+
+- 复核　队列历史异议称英文第4页 comparison 错误项改成“It adds elements from one set.”丢失 only；核对当前 HEAD d126180b52 六版 content.json 与 note.html：英文第4页错误项已为“It includes elements from only one set.”，中文为“这样会把只属于一个集合的元素也算进来。”，六版 build(content.json)==note.html，无 reading-edition 残留；无需改内容。
+- 演算　例题 A={1,2,3},B={2,3,4},U={1,2,3,4,5}：A∩B={2,3}，A∪B={1,2,3,4}，∁_U(A∪B)={5}；练习 A={1,2,4},B={2,3,5},U={1,2,3,4,5,6}：A∩B={2}，A∪B={1,2,3,4,5}，∁_U(A∪B)={6}，答案仅在第6页给出。交集要求同时属于两个集合；若把交集误作合并，就会把只属于一个集合的元素纳入，故英文“only one set”条件保留正确；补集限定 x∈U 且 x∉A，与MathML的∩、∪、∁_U、∧、∨、∉一致。
+- 校验　tools/verify_repair_topic.py SEN-G10-S1-C01-003 --allow-noop 输出 `"ok": true`；DOM 布局、communication、parity、audit、PNG 清单与 ZIP 校验通过；内容无需改动，仅追加六版复核记录；未改动 publication.json（保持 reviewing）；人工视觉审查 NOT_RUN。
