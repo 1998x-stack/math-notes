@@ -67,3 +67,9 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　304=3×100+0×10+4=304，读作三百零四；580=5×100+8×10+0=580，读作五百八十；256=2×100+5×10+6=25×10+6=256；练习407=4×100+0×10+7，由4个百、0个十、7个一组成，读作四百零七，答案唯一，练习页未泄露答案。
 - 另一次模型复核　逐页核算：第1—2页，304=3×100+0×10+4=300+4，580=5×100+8×10+0=500+80，组成分别为3个百、0个十、4个一和5个百、8个十、0个一；读作“三百零四/three hundred and four”“五百八十/five hundred and eighty”，中英文一致，中间0与末尾0的位置判断正确。第3页，256=2×100+5×10+6=200+50+6，2个百、5个十、6个一和25个十、6个一均等于256，读法正确。第4页练习407未在前页原样解答，只给出组成与读法问题；第5页答案407=4×100+0×10+7=400+7，4个百、0个十、7个一，读作“四百零七/four hundred and seven”，正确且说明0占十位不能漏写。第6页小结与前述例子一致。三处MathML的数值、等号、乘号及加法结构均与文字推导一致；术语“hundreds/tens/ones、middle 0、final 0”使用正确。gallery_alt中的H、T、O分别表示百位、十位、个位，数学含义正确，但不据此确认图像像素或几何。阅读稿新增的“中间0和末尾0的读法不同”“写数要保留占位0”“先按百、十、一拆分”等均与卡片讲授一致，未发现关键条件或讲解遗失，也未发现需要换题、重画或修复的实质缺陷。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+## Pi 复核确认 · PRI-G02-S2-C02-002 · douyin-en
+
+- 现状核对　队列仍标 blocked，理由为英文封面 weighted text 107.7 超过 105；历史异议另指封面曾把“Middle 0 is read as zero: 304, three hundred and four”错误直译。当前 HEAD（e2bb6e7e83）封面英文 block 已改为“304: three hundred and four; 580: five hundred and eighty.”，不再声称中间0读作zero；实测 six 版 communication 通过（英文封面加权 84.1≤105），build(content.json)==note.html，无 reading-edition 残留，布局、parity、PNG 清单与 ZIP 校验通过；tools/verify_repair_topic.py --allow-noop 输出 `"ok": true`，属陈旧 blocked 标签，无需改内容。
+- 演算　304=3×100+0×10+4，3个百、0个十、4个一，英文读 three hundred and four（中间0只占十位，不读 zero），中文读三百零四。580=5×100+8×10+0=500+80，5个百、8个十、0个一，中文五百八十、英文 five hundred and eighty。256=2×100+5×10+6=256=25×10+6，中文二百五十六、英文 two hundred and fifty-six。练习407=4×100+0×10+7，4个百、0个十、7个一，中文四百零七、英文 four hundred and seven；第5页未提前给出407答案，答案页给出0占十位推理。插图 alt 中 H、T、O 对应百位、十位、个位正确。
+- 独立复核　中英文六版结构、数值、公式、MathML 与文本一致；无阅读稿漂移；不修改 publication.json（保持 reviewing）；人工视觉审查 NOT_RUN，现有 PNG 来自 Skill export.py。
