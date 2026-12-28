@@ -72,3 +72,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　独立核验：f(0.5)=0.125+0.5−1=−0.375&lt;0，f(0.75)=0.421875+0.75−1=0.171875&gt;0；多项式连续，故(0.5,0.75)内有根；f′(x)=3x²+1&gt;0，故严格递增且根唯一。x³−x在−2处为−6&lt;0、在2处为6&gt;0，而x³−x=x(x−1)(x+1)，根为−1,0,1，说明变号不保证唯一。g(x)=(x−1)²满足g(0)=g(2)=1&gt;0且g(1)=0，说明同号不能排除根。练习g(x)=x³−2x−5：g(2)=8−4−5=−1&lt;0，g(3)=27−6−5=16&gt;0；多项式在[2,3]连续，故(2,3)内至少有一根；且在[2,3]上g′(x)=3x²−2≥10&gt;0，根唯一，但题目只问存在性。阅读稿图注的x³−x在±1.5处函数值为∓1.875，异号且三根为−1,0,1，数值正确。
 - 另一次模型复核　复核无误。变号判据的条件与结论正确：f 在 [a,b] 上连续且 f(a)f(b)&lt;0 只保证 (a,b) 内至少有一根，不保证唯一。例题 f(x)=x³+x−1：f(0.5)=0.125+0.5−1=−0.375，f(0.75)=0.421875+0.75−1=0.171875，端点异号；又 f′(x)=3x²+1&gt;0，故在 [0.5,0.75] 上严格递增，根唯一。反例 f(x)=x³−x：f(−2)=−6&lt;0&lt;f(2)=6，而 x(x−1)(x+1)=0 给出根 −1、0、1，说明变号不保证唯一。同号反例 g(x)=(x−1)²：g(0)=g(2)=1、g(1)=0，说明没有变号仍可能有根。练习 g(x)=x³−2x−5 在 (2,3) 内求解：g(2)=8−4−5=−1，g(3)=27−6−5=16；多项式连续且端点异号，故 (2,3) 内至少有一根，且此前页面未原样解答该题。总结的连续性、存在性与唯一性条件正确；中英文结论及 MathML 表达一致，未发现条件偷换、关键推理缺失或单位问题。gallery_alt 的数学陈述可核：x³−x 在 −1.5 与 1.5 处分别为 −1.875、1.875，三个根为 −1、0、1；该核对不涉及像素、颜色或几何确认。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+## Pi 双语修订记录 · ALE-P3-C06-01 · wechat-zh-cn
+
+- 改动　队列历史异议要求英文第4页 takeaway 保留“导数恒正⇒严格递增⇒至多一根”，第5页 takeaway 概括“端点变号却有三个根”。核对当前仓库（commit b600a35377 及现有六版 content.json/note.html）：第4页英文 takeaway 为“Positive derivative ⇒ strictly increasing ⇒ at most one root.”，第5页为“A sign change may correspond to several roots.”，无“Lack of a sign change does not rule out a root”错置；`build(content.json)==note.html` 且无独立阅读稿，fig-01.png 保留于 illustrations.json（sha256 1253d714…）。本次无需修改内容，仅记录复核证据。
+- 演算　独立核算：f(x)=x³+x−1，f(0.5)=0.125+0.5−1=−0.375，f(0.75)=0.421875+0.75−1=0.171875，异号且 f′(x)=3x²+1>0，故 [0.5,0.75] 严格递增、根唯一。x³−x=x(x−1)(x+1)，根 −1,0,1；f(−2)=−6<0<6=f(2)，说明变号不保证唯一；在 ±1.5 处函数值为 −1.875 与 1.875，图注数值正确。g=(x−1)² 得 g(0)=g(2)=1、g(1)=0，说明同号不能排除根。练习 g(x)=x³−2x−5：g(2)=8−4−5=−1、g(3)=27−6−5=16，多项式连续且乘积 −16<0，故 (2,3) 内至少有一根；题目只要求存在性，未冒称唯一。
+- 独立复核　中英文六版 MathML、数字与运算符序列一致；parity/check_variants、DOM 布局、MathML 与 PNG 清单通过；`verify_repair_topic.py ALE-P3-C06-01 --allow-noop` 输出 `"ok": true`；illustrations.json 哈希核对一致。
+- NOT_RUN visual　未做人工视觉审查；现有 PNG 由 Skill export.py 生成，视觉验收仍为 NOT_RUN。
+- 保留 reviewing　publication.json 未改动，状态保持 reviewing。
