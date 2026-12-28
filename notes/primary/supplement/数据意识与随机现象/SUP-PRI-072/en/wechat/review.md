@@ -58,3 +58,9 @@ Bilingual bundle hash: 6ebe5103a3e08ce0266bcbda0009138a3ca8d784ca26026972b4beb9a
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · SUP-PRI-072 · wechat-en
+
+- 改动　解决历史阻塞“renderer 缺少 fraction-circle 预设”：当前渲染器已支持 figure_spec fraction-circle（按 numerator/denominator 绘制等分圆），第2页 4/10 圆形占比图可正常生成；剩余问题为第2页 figure svg/FIGCAPTION 溢出，本次通过压缩内容解除——zh lead 收紧为“总次数>0；先记频数，再除以总次数。”、takeaway 收紧为“频数是次数；频率=频数÷总次数。”；en lead“Total >0; count, then divide.”、takeaway“Count is occurrences; frequency = count ÷ total.”；保留公式、figure_spec 与 caption。六版重新导出，布局、通信、parity、audit、PNG 清单与 ZIP 校验通过。
+- 演算　频率定义：总次数>0，频率=频数÷总次数。第2页圆形图 4/10 表示 10 次试验中 4 次出现指定结果。例题：同一转盘各转10次，A组红色6次→6/10，B组红色4次→4/10，6/10≠4/10。练习：转8次红色2次，频率=2÷8=1/4，答案仅在第5页。有限次试验频率会波动，转盘设计红色占1/4时实际8次不一定正好2次，频率可能不等于1/4。中英文数值、运算符、公式与MathML一致。
+- 独立复核　中英文六版结构、数值、公式与MathML一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py SUP-PRI-072 输出 `"ok": true`；DOM 布局、communication、parity、audit、PNG 清单与 ZIP 校验通过；无图集文件需归档；未改动 publication.json（保持 reviewing）；text_only_cover 警告保持诚实未造图；人工视觉审查 NOT_RUN，现有 PNG 来自 Skill export.py。
