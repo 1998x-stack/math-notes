@@ -63,3 +63,9 @@ Bilingual bundle hash: 732a5f890dc06ac36a89ef1dc5b033c3c04ec7f4dd8f4ef50260a146a
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · PRI-G05-S2-C05-004 · xhs-zh-cn
+
+- 改动　解决历史异议：第2页“用单位正方体想体积”新增“对应”block：“4个→长a，3行→宽b，2层→高h；每个单位正方体是1个体积单位。/ 4 per row→length a, 3 rows→width b, 2 layers→height h; each unit cube has volume 1 cubic unit.”，补上从计数到公式的映射及单位正方体为单位体积的说明，其余页与公式保持；六版重新导出，布局、通信、parity、audit、PNG 清单与 ZIP 校验通过。队列提示的封面 text_only_cover 仍为无插图的外观类告警，不伪造图形或图注，保持真实。
+- 演算　每行4个、3行、2层：每层4×3=12个，共12×2=24个单位正方体，故4×3×2=24；每个单位正方体体积为1个体积单位，共24个体积单位；长a对应每行个数4、宽b对应行数3、高h对应层数2，故V=a×b×h=4×3×2=24。第4页底面积S=a×b，V=S底×h=a×b×h。第5页长度进率10，立方进率10³=1000，故1m³=1000dm³、1dm³=1000cm³。第6页长方体5×4×3=60 cm³；第7页正方体2×2×2=2³=8 cm³；第8页练习棱长3 cm，第9页才答3×3×3=3³=27 cm³，未提前泄露。
+- 独立复核　中英文六版结构、数值、单位与MathML一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py PRI-G05-S2-C05-004 输出 `"ok": true`；DOM 布局、communication、parity、audit、PNG 清单与 ZIP 校验通过；未改动 publication.json（保持 reviewing）；人工视觉审查 NOT_RUN，现有 PNG 来自 Skill export.py。
