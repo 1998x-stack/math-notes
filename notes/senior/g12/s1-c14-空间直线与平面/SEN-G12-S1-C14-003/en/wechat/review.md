@@ -68,3 +68,9 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　定义：l∩α=∅⇔l∥α。判定：m⊂α、l∥m、l⊄α时，若l与α有公共点P，设l与m确定平面γ，则γ∩α=m，故P∈m，与l∥m矛盾，所以l∥α；若l⊂α，则l∥m也不能得l∥α。性质：l∥α、l⊂β、α∩β=m时，l,m⊂β且不相交（否则交点在l∩α），故l∥m。例5先得l∥α，再由性质得l∥n；练习6所缺条件正是l⊄α，且不可省。
 - 另一次模型复核　逐卡复核：定义式 l∩α=∅⇔l∥α 与线面位置关系分类一致；判定式 l⊄α、m⊂α、l∥m⇒l∥α 三条件齐备，反例是 l⊂α 且 l∥m 时 l 与 α 有公共点，不能称平行；性质式 l∥α、l⊂β、α∩β=m⇒l∥m，可由 l,m 均在 β 内且若相交则交点在 m⊂α 上并与 l∩α=∅ 矛盾得出。例题中先由 l∥m、m⊂α、l⊄α 得 l∥α，再由 l⊂β、α∩β=n 得 l∥n，因为 l 与 n 同在 β 内且不能在 α 内相交，推导成立。练习唯一缺失的核心条件是 l⊄α，取边界 l⊂α 且 l∥m 即反例；答案位于后续 summary，未在前页原样给出。中英文公式、术语和 MathML 标签对应一致，没有单位或图形参数可核。与 original 对照未发现独有条件或讲解遗失；reading 与 gallery_alt 均为空，无须额外核对。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+## Pi 双语修订记录 · SEN-G12-S1-C14-003 · wechat-en
+
+- 改动　解决历史异议“练习与答案错配”：第6页改为长方体位置判断题“在长方体 ABCD-A₁B₁C₁D₁ 中，判断 A₁B₁ 与平面 ABCD、AB 与平面 ABCD 的位置关系，并说明理由。/ In cuboid ABCD-A₁B₁C₁D₁, decide the position of A₁B₁ with plane ABCD, and of AB with plane ABCD; explain.”，要求用判定定理或定义说明；第7页答案卡同步改为对应结论与依据：“A₁B₁∥平面ABCD；AB 在平面ABCD内。”并分别给出 A₁B₁∥AB、AB⊂平面ABCD、A₁B₁⊄平面ABCD ⇒ A₁B₁∥平面ABCD，以及 AB⊂平面ABCD 属于面内而非平行；保留 answer_to q1。六版重新导出，布局、通信、parity、audit、PNG 清单与 ZIP 校验通过。封面 text_only_cover 为无插图外观告警，不伪造图形。
+- 演算　长方体 ABCD-A₁B₁C₁D₁ 中 A₁B₁∥AB；AB 在平面 ABCD 内（AB⊂平面ABCD）；A₁B₁ 在平面 ABCD 外（A₁B₁⊄平面ABCD）；由线面平行判定定理（l⊄α，m⊂α，l∥m⇒l∥α），取 l=A₁B₁、m=AB、α=平面ABCD，得 A₁B₁∥平面ABCD。对 AB：AB⊂平面ABCD，直线在平面内，不是线面平行（无公共点定义不成立）。第2页定义 l∩α=∅⇔l∥α、第3页判定三条件、第4页性质 l∥α,l⊂β,α∩β=m⇒l∥m、第5页例题先判定后性质均正确；练习答案仅在第7页，未提前泄露。
+- 独立复核　中英文六版结构、数值、公式与MathML一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py SEN-G12-S1-C14-003 输出 `"ok": true`；DOM 布局、communication、parity、audit、PNG 清单与 ZIP 校验通过；未改动 publication.json（保持 reviewing）；人工视觉审查 NOT_RUN，现有 PNG 来自 Skill export.py。
