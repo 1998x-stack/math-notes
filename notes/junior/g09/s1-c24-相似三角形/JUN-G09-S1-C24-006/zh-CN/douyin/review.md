@@ -60,3 +60,11 @@ Bilingual bundle hash: 529c2d4c1aff4d55eda2c2954881055a7f70f2702ac5f4aa6be251d67
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · JUN-G09-S1-C24-006 · douyin-zh-cn
+
+- 改动　补回历史异议要求的关键前提“同一水平地面（影子水平、垂直于竖直物体且互相平行）”：第2页“为什么相似”块改为“同一水平地面使影子水平、互相平行且与竖直边垂直；同一时刻太阳光线平行，故对应角相等，两个直角三角形相似。/ Same horizontal ground: shadows are horizontal, parallel and perpendicular to vertical sides; parallel rays give equal angles, so the right triangles are similar.”，lead 同步改“同一水平地面、同一时刻，竖直物体与影子构成相似直角三角形。/ Same ground and time: objects and shadows form similar right triangles.”（英文标题压缩为 Height/shadow ratio 解决 block overflow）；第4页练习 lead 与条件补“同一水平地面、同一时刻……标杆和楼都竖直，立在同一水平地面上，影子都落在这块地面上；太阳光线平行。/ On the same horizontal ground at the same time…Pole and building are vertical on the same horizontal ground; both shadows lie on it; sun rays are parallel.”；第6页 lead 改“影长测量先检查同一时刻、水平地面和竖直物体。/ Check same time, horizontal ground and vertical objects first.”、判相似块改“查同一时刻、水平地面、竖直与平行光。/ Same time, horizontal ground, vertical.”、takeaway 改“同一时刻、水平地面、物体竖直是前提；确认相似后列比例并检查单位。/ Same time, horizontal ground, vertical objects, parallel rays; ratios and units.”；封面 lead/takeaway、第5页 lead 同步补同一水平地面与确认直角/光线角相等；归档阅读稿附图（illustrations.json，sha256 361f1572…）。六版重新导出，无阅读稿漂移，布局/通信/一致性通过。
+- 演算　同一水平地面、同一时刻，竖直物体与光线、影子构成直角三角形：竖直边与水平地面垂直，影子水平且互相平行；太阳光线平行，故两三角形对应锐角相等，加上直角相等，两直角三角形相似（AA），于是 h₁/s₁=h₂/s₂。例题：学生 1.6 m、影长 2 m，比 1.6/2=0.8；树影 6 m ⇒ h/6=0.8 ⇒ h=4.8 m。练习：标杆 1.5 m、影长 2.4 m，比 1.5/2.4=0.625；楼影 19.2 m ⇒ h/19.2=0.625 ⇒ h=12 m；核对 12/19.2=0.625 成立。图形参数 AB=4.8、AC=6、DE=1.6、DF=2，BC 斜率 (0−4.8)/(6−0)=−0.8，EF 斜率 (0−1.6)/(10−8)=−0.8，BC∥EF，A、D 为直角，单位 m。若地面倾斜程度不同或影子落在斜面上，影边可不平行、三角形未必是直角三角形，高与影长之比不必相等，故前提不可省略。
+- 独立复核　中英文六版结构、数值、公式与 MathML 一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py JUN-G09-S1-C24-006 输出 `"ok": true`；communication、parity、DOM 布局（含 en 第2、6页）、audit、PNG 清单与 ZIP 校验通过；illustrations.json 哈希与 figures/fig-01.png 一致。
+- NOT_RUN visual　人工视觉审查未执行，现有 PNG 来自 Skill export.py，视觉验收保持 NOT_RUN。
+- 保留 reviewing　publication.json 未改动，生产状态保持 reviewing。
