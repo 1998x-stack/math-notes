@@ -60,3 +60,11 @@ Bilingual bundle hash: 67613efa344a3213ab0ad1feda40e451f4ecc011ad270a48ba1ed7c51
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · JUN-G06-S1-C04-001 · douyin-en
+
+- 改动　修复英文第3页图形区溢出：第3页标题缩短为“Chords, arcs, angles”以单行显示，英文图注压缩为“Minor arc PQ is a quarter-circle.”以单行显示（保留 lead 中 P、Q 非同一直径端点的条件），图形 svg 与 FIGCAPTION 均在 figure 容器内。吸收阅读稿正确语句：封面补“图 1｜O 是圆心，AB 是直径，OA、OB、OP 都是半径”块并归档原图；第3页 takeaway 补“圆心角顶点在圆心，两边为半径；劣弧小于半圆”；第6页 takeaway 补“圆上各点到圆心等距；直径经过圆心且是半径的两倍”。阅读稿独有 cover 附图移入 illustrations.json（sha256 63b3eb22…），六版重新导出，无阅读稿漂移，布局与通信预算通过。
+- 演算　图 1（第2页）：O(0,0)，A(2,0)，B(−2,0)，圆半径 2，故 OA=OB=2、AB=4=2r，A、O、B 共线，AB 为直径。图 2（第3页）：P(2,0)，Q(0,2)，OP=OQ=2，∠POQ=90°，P、Q 不是同一直径端点，PQ 为弦，劣弧 PQ 为 90°/360°=1/4 圆；∠POQ 两边为半径。例 d=10 cm 得 r=10÷2=5 cm，验算 2×5=10；练习 d=14 cm 得 r=14÷2=7 cm，验算 2×7=14，答案页未在前页泄露。
+- 独立复核　中英文六版结构、数值、公式与 MathML 一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py JUN-G06-S1-C04-001 输出 `"ok": true`；communication、parity、DOM 布局、audit（无 text_only_cover）、PNG 清单与 ZIP 校验通过；illustrations.json 哈希与 figures/fig-01.png 一致。
+- NOT_RUN visual　人工视觉审查未执行，现有 PNG/SVG 来自 Skill export.py，视觉验收保持 NOT_RUN。
+- 保留 reviewing　publication.json 未改动，生产状态保持 reviewing。
