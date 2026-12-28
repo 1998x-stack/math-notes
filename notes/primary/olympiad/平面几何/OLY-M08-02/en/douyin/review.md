@@ -66,3 +66,9 @@ Bilingual bundle hash: dd0398a9641a772cb38b488ac8f47bcc674a33741f4bcdec44279f66e
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · OLY-M08-02 · douyin-en
+
+- 改动　解决第6页对称轴历史异议：中文 lead 改为“非正方形长方形有2条对称轴，均为过对边中点的直线；正方形有4条。”，blocks 改为说明“正方形：2条过对边中点，另2条为两条对角线所在直线。”，takeaway 改为“非正方形长方形有2条；正方形有4条，含对角线。”；英文同步为“A non-square rectangle has 2 axes through opposite-side midpoints; a square has 4.”、“Square: 2 through opposite-side midpoints, 2 along the diagonals.”、“Non-square rectangle: 2; square: 4, including diagonals.”，明确排除“所有长方形都只有2条中线对称轴”的误表述并补全正方形两条对角线对称轴。六版重新导出，布局、通信、parity、audit、PNG 清单与 ZIP 校验通过。
+- 演算　三角形内角和：50°+60°+70°=180°。四边形内角和：80°+90°+100°=270°，360°−270°=90°，所以 ∠D=90°。平行四边形 EFGH：对边相等，FG=EH=6 cm、GH=EF=10 cm；邻角互补，∠F=180°−∠E=180°−55°=125°。练习平行四边形 ABCD：BC=AD=5 cm，CD=AB=8 cm；∠B=180°−∠A=180°−70°=110°，练习页未提前给答案。对称轴：非正方形长方形（长≠宽）只有2条对称轴，分别过两组对边中点；正方形有4条对称轴：2条过对边中点，另2条为两条对角线所在直线（对角线互相垂直平分且相等，沿对角线翻折保持重合）。
+- 独立复核　中英文六版结构、数值、公式与 MathML 一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py OLY-M08-02 输出 `"ok": true`；DOM 布局、communication、parity、audit、PNG 清单与 ZIP 校验通过；未改动 publication.json（保持 reviewing）；人工视觉审查 NOT_RUN，现有 PNG 来自 Skill export.py。
