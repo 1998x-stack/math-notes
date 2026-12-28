@@ -59,3 +59,10 @@ Bilingual bundle hash: 8fcdb5f017cfd4017f8606c9ee0ce03c42ec111ad0d2a54636a6982e1
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · SUP-JUN-063 · wechat-en
+
+- 改动　图集图注误称 D 是中点（BD=DC）。已把 alt 改为“AD 连接 A 与 BC 上的 D；两个三角形同高，D 不是中点。”/英文对应句，不改图示数值，图形与哈希未改；note.html 由源稿 content.json 重建（原图保留为图集证据）。（新 alt：AD joins A to D on BC; the two triangles share the same height and D is not the midpoint.；图片 sha256 5ee9596ba5cf… 未变）。
+- 演算　中线性质不依赖 D 为中点：△ABD 与 △ACD 同高（A 到 BC 的距离），面积比 = BD:DC，故当且仅当 D 为中点时面积相等；图注只说同高且 D 不是中点，与例题“中线平分面积”的前提一致。
+- 独立复核　reading.gallery 校验图集哈希与文件名通过；build(content.json) 与 note.html 逐字节一致；communication 预检、Chromium DOM（measure）与 probe、PNG 清单、双语结构/数字序列（parity、check_variants）通过（verify_repair_topic.py ok）；publication.json 未改动，保持 reviewing。
+- NOT_RUN　人工视觉验收未执行（本环境无视觉模型）。保留 reviewing。
