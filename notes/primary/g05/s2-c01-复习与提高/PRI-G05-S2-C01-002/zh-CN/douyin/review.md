@@ -57,3 +57,9 @@ Bilingual bundle hash: 06cec19317df59b2719fcc00284eea83335e51603998eba76d506564d
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · PRI-G05-S2-C01-002 · douyin-zh-cn
+
+- 改动　队列原阻塞称 topic 描述合数定义“两个以上”需改元数据；核对当前卡片正文第2页已准确写“大于1且至少三个正因数 / Above 1, at least three positive factors”，第6页写“至少3个 / At least 3”，无需改动卡片定义；阻塞实为阅读稿漂移未吸收。吸收阅读稿：封面 lead 改为“7、9都是奇数。谁是质数？数正因数！/ 7 and 9 are odd. Which is prime? Count the positive factors!”并新增“图 1｜7只能排成1×7；9还可以排成3×3。/ Fig. 1 | 7 makes a 1×7 array; 9 also makes a 3×3 array.”block（清除 text_only_cover）；第2页质数/合数 block 补入7、9因数示例；第6页质数 block 补入“2是唯一的偶质数 / 2 is the only even prime”，takeaway 改为“质数恰有两个正因数，合数至少三个，1两者都不是。/ A prime has exactly two positive factors; a composite at least three; 1 is neither.”；归档 reading 图 illustrations.json（sha256 a3a75c45…）。六版重新导出，布局、通信、parity、audit、PNG 清单与 ZIP 校验通过。
+- 演算　7的正因数：1、7，共2个，故为质数；9的正因数：1、3、9，共3个，故为合数；练习11的正因数：1、11，共2个，质数；15的正因数：1、3、5、15，共4个，合数，均未在答案页前泄露。分类边界：只讨论正整数，0不在内；1只有1个正因数，既非质数也非合数；合数为大于1且至少有3个正因数；2是唯一偶质数。原“两个以上”若被字面理解为≥2确实会把7误判，现卡片正文已为“至少3个”，与数学定义一致。
+- 独立复核　中英文六版结构、数值与结论一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py PRI-G05-S2-C01-002 输出 `"ok": true`；DOM 布局、communication、parity、audit（无 text_only_cover）、PNG 清单与 ZIP 校验通过；illustrations.json 哈希与 figures/fig-01.png 一致；未改动 publication.json（保持 reviewing）；人工视觉审查 NOT_RUN，现有 PNG 来自 Skill export.py。
