@@ -59,3 +59,9 @@ Bilingual bundle hash: f0644c416c82ac5b221cefeee2f7ab4f5a5334f34bd5876da0b8355e1
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · PRI-G06-S2-C05-002 · douyin-zh-cn
+
+- 改动　解决历史异议与 en 第3页溢出阻塞：第2页标题改为“齿轮比与模型条件 / Gear ratio and assumptions”，lead 完整写明模型条件“持续踩踏，链条不打滑，后齿轮与后轮同步，车轮不打滑。/ Keep pedalling; no chain slip; rear gear and wheel turn together; no wheel slip.”；第3页例题 lead 补“踏板转10圈，车轮不打滑。/ 10 pedal turns, no wheel slip.”并把标题改为“例：齿轮比换算路程 / Example: gears to distance”；第4页练习明确继承“相同模型条件 / Same assumptions”，该条件已包含车轮不打滑；第6页 takeaway 汇总“持续踩踏、不打滑的模型下，路程=齿轮比×踏板圈数×车轮周长。/ Continuous pedalling, no slip: distance = ratio × pedal turns × circumference.”；同时吸收阅读稿封面导入/目标、第2页、第3页、第4页、第6页并新增封面“图 1｜48 齿与 16 齿的比为 3:1；图为齿轮关系示意。/ Fig. 1 | 48 teeth to 16 teeth gives 3:1; gear schematic.”block（清除 text_only_cover、归档 illustrations.json sha256 2698c273…）；移除中英第2/3页 eyebrow 并压缩英文文案修复布局。六版重新导出，布局、通信、parity、audit、PNG 清单与 ZIP 校验通过。
+- 演算　例：齿轮比=前齿数÷后齿数=48÷16=3，后轮每踏板一圈转3圈；踏板10圈→车轮3×10=30圈；车轮不打滑时前进路程=车轮周长×车轮圈数=2×30=60米。练习：42÷14=3；12圈→车轮3×12=36圈；2×36=72米，第5页才给出答案。模型条件必要性：若车轮打滑，车轮转数×周长大于/不等于实际前进路程；若链条打滑或后齿轮与后轮不同步，踏板圈数也不能按齿轮比直接换算成车轮圈数；故明确持续踩踏、链条不打滑、后齿轮与后轮同步、车轮不打滑四项条件。
+- 独立复核　中英文六版结构、数值、公式与MathML一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py PRI-G06-S2-C05-002 输出 `"ok": true`；DOM 布局、communication、parity、audit（无 text_only_cover）、PNG 清单与 ZIP 校验通过；illustrations.json 哈希与 figures/fig-01.png 一致；未改动 publication.json（保持 reviewing）；人工视觉审查 NOT_RUN，现有 PNG 来自 Skill export.py。
