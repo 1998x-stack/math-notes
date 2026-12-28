@@ -73,3 +73,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　√2×√3=√(2×3)=√6，且 |−√2|=√2。练习：√12×√3=√36=6；也可先化简 √12=2√3，再算 2√3×√3=2×3=6。
 - 另一次模型复核　逐页复核：√8=√(4×2)=√4×√2=2√2；在 a≥0、b≥0 下，√2×√3=√6；−√2&lt;0，所以 |−√2|=√2。练习 q1 为 √12×√3，反馈中 √12=√(4×3)=2√3，继而 2√3×√3=2×3=6，或直接 √12×√3=√36=6，结果及理由均正确。前页仅演算 √8、√2×√3 和 |−√2|，未原样解答 q1；练习反馈与原题一致，没有偷换条件。中英文术语、MathML 中的根号、乘号、绝对值符号和等式均一致。阅读稿独有的“分母不得为0”及“面积8的正方形分成4个面积2的小正方形，边长√8=2√2”数学上成立；后者仅在图集说明中，卡片已保留平方因数化简这一关键推理，未造成实质遗失。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+## Pi 双语修订记录 · JUN-G07-S2-C12-005 · wechat-en
+
+- 改动　复核仓库状态：队列标签“unresolved review disagreement”已过期——提交 4873662799 之后的最终内容中，中文第5页“判断”块为“负数的绝对值是它的相反数。”，英文第5页“Rule”块已恢复为“The absolute value of a negative number is its opposite.”（六版一致），不再出现练习要求“Show each step and give a reason.”；卡片无阅读稿残留（readingmeta 为 false），本阶段仅补充验证证据，未改动内容。
+- 演算　√2×√3=√(2×3)=√6；√8=√(4×2)=2√2；因为 −√2<0，负数的绝对值是其相反数，所以 |−√2|=√2；练习 √12×√3=√36=6，或先化简 √12=2√3 再算 2√3×√3=2×3=6；条件 a≥0、b≥0 及最简形式均成立，练习页未提前给出 6。
+- 独立复核　中英文六版结构、数值、公式与 MathML 一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py JUN-G07-S2-C12-005 --allow-noop 输出 `"ok": true`；communication、parity、DOM 布局、PNG 清单与 ZIP 校验通过；illustrations.json 哈希 39f76f1c… 与 figures/fig-01.png 一致。
+- NOT_RUN visual　人工视觉审查未执行，现有 PNG 来自 Skill export.py，视觉验收保持 NOT_RUN。
+- 保留 reviewing　publication.json 未改动，生产状态保持 reviewing。
