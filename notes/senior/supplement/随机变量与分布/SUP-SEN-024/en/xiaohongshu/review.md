@@ -56,3 +56,10 @@ Bilingual bundle hash: 767b4755829c265905a84757d36e724ca57305a3e3902bfb42eab3c45
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · SUP-SEN-024 · xiaohongshu-en
+
+- 改动　第 2 页英文 Conditions 修正实质表述错误：原文 “…the outcomes are mutually exclusive and exhaustive, so they sum to 1” 把“结果”本身说成和为 1；改为 “…mutually exclusive, exhaustive outcomes give probabilities that sum to 1.”。中文页同步写清“各结果互斥且穷尽，所以它们的概率总和为 1”。
+- 演算　设样本空间划分 {X=x_i} 互斥且穷尽，则 ∑P(X=x_i)=1 是概率的可加性（有限可加）+ 规范性 P(Ω)=1 的直接结果；结果本身 x_i 不可加（如 x_i=1,2 相加无意义），可加的是概率 p_i。同页 E(X)=∑x_i p_i 的“加权”含义依赖 ∑p_i=1，故条件表述必须准确。
+- 独立复核　中英文卡片页序、layout、purpose、MathML 与数字/运算符序列一致（parity、check_variants 通过）；communication 预检、Chromium DOM（measure，英文第 2 页曾因加长溢出，已按实测版心定稿）与 probe、5 张 PNG 清单通过（verify_repair_topic.py ok）；错因来自上一轮“未消除的历史异议”，已逐条对照修正；publication.json 未改动，保持 reviewing。
+- NOT_RUN　人工视觉验收未执行（本环境无视觉模型）。保留 reviewing。
