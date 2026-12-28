@@ -59,3 +59,9 @@ Bilingual bundle hash: d7cbf448f8cc785efd97c59df0ee6d2c546b6f3b634abacb7d71b0bfb
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · OLY-M08-04 · douyin-zh-cn
+
+- 改动　解除“缺少固定底边、平行线与垂足图形预设”的阻塞：既有受支持的 figure_scene（A/B 底边、C/D 在平行线上、foot 垂足 E、CE⊥AB、right-angle 标记）本身无需重画，真正的问题是第2页图形区 svg/FIGCAPTION 溢出。通过压缩第2页中英文 lead 与 caption 修复：中文 lead“底 b、高 h 不变，沿平行线平移面积不变。”、caption“底 AB 固定，C、D 在其平行线上。”；英文 lead“Base b, h fixed; parallel shift keeps area.”、caption“C and D lie on a line parallel to fixed AB.”；不改变 figure_scene 坐标、约束、公式、题目或数值。六版重新导出，布局、通信、parity、audit、PNG 清单与 ZIP 校验通过。
+- 演算　三角形面积 S=bh/2。例：底 6 cm、高 3 cm，S=6×3/2=9 cm²。练习：同底 AB=8 cm、高均为 4 cm 的两个三角形，S=8×4/2=16 cm²，面积相等；练习页未提前给出答案。图形参数：第2页 A(0,0)、B(6,0)、C(2,3)、D(5,3)，AB=6，CD=3 且 CD∥AB（y=3），垂足 E=(2,0)，CE=3 垂直于 AB；第4页 A(0,0)、B(8,0)、C(2,4)、D(6,4)，AB=8，CD=4 且 CD∥AB，高同为 4。顶点沿 y=3（或 y=4）的平行线移动时，到 AB 所在直线的垂直距离不变，故面积不变。
+- 独立复核　中英文六版结构、数值、公式与 MathML 一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py OLY-M08-04 输出 `"ok": true`；DOM 布局、communication、parity、audit、PNG 清单与 ZIP 校验通过；未改动 publication.json（保持 reviewing）；人工视觉审查 NOT_RUN，现有 PNG 来自 Skill export.py。
