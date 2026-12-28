@@ -62,3 +62,9 @@ Bilingual bundle hash: 5347be98fec7688109d7781596cfe12dc5f03c2b67b64ee3d8740bdd5
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · SUP-SEN-032 · wechat-zh-cn
+
+- 改动　核实历史阻塞“第4页 block child overflow: P”：当前 HEAD 六版 content.json 与 note.html 同步（build 一致），实测 zh/en 第4页两个 block 的 H2/P 均位于 block 边界内、无溢出，DOM 布局、通信、parity、audit 全部通过，无需改动字段；本次仅补记复核记录。
+- 演算　周期定义：存在 T>0，使 D+T=D（且反向平移 D−T=D）并对所有 x∈D 有 f(x+T)=f(x)。常值函数 f(x)=c 在 R 上对任意 T>0 都有 f(x+T)=f(x)，故任意正数都是周期，无最小正周期（错误说法“最小正周期 0”被否定）。例题 f(x)=sin x：R+2π=R，sin(x+2π)=sin x·cos2π+cos x·sin2π=sin x·1+cos x·0=sin x，故 2π 是正周期；最小性需另证。练习 f(x)=cos(2x)：取 T=π，cos(2(x+π))=cos(2x+2π)=cos(2x)；若 0<s<π 为周期，则 2s∈(0,2π) 是 cos 的周期，与 cos 最小正周期 2π 矛盾；答案仅在第6页。中英文数值、运算符、公式与MathML一致。
+- 独立复核　中英文六版结构、数值、公式与MathML一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py SUP-SEN-032 --allow-noop 输出 `"ok": true`；DOM 布局、communication、parity、audit、PNG 清单与 ZIP 校验通过；无图集文件需归档；未改动 publication.json（保持 reviewing）；text_only_cover 警告保持诚实未造图；人工视觉审查 NOT_RUN，现有 PNG 来自 Skill export.py。
