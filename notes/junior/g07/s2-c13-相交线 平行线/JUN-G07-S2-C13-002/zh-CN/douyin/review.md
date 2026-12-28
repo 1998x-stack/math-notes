@@ -58,3 +58,11 @@ Bilingual bundle hash: d53d0793014a381eccd6bf9575884962da7db92aa78a63fc87f7ecb85
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · JUN-G07-S2-C13-002 · douyin-zh-cn
+
+- 改动　补回历史异议的“同一平面内/In a plane”条件：英文第2页唯一性块改为“In a plane, through a point there is exactly one line perpendicular to a given line.”，与中文“同一平面内，过一点有且只有一条直线与已知直线垂直。”及英文 lead“in a plane”一致；同时吸收阅读稿：封面 lead 改为“点到直线怎么量？先作垂线，垂线段最短。/ How do you measure to a line? Draw the perpendicular; it is shortest.”，补“图 1｜PH⊥l，PH=4，HQ=3，PQ=5；垂线段 PH 更短 / PH⊥l, PH=4, HQ=3, PQ=5; PH is shorter.”块并归档阅读稿附图（sha256 94ac424d…），消除 text_only_cover；第5页 takeaway 改“距离是垂线段长度；点在直线上时为 0。/ Distance is the perpendicular length; 0 for a point on the line.”。六版重新导出，无阅读稿漂移，布局、通信与一致性通过。
+- 演算　PH⊥l 于 H，Q≠H 在 l 上，则 △PHQ 在 H 为直角，PQ 为斜边：PQ²=PH²+HQ²，因 HQ>0 得 PQ²>PH²，故 PQ>PH。例题 PH=4，取 HQ=3 时 PQ=√(4²+3²)=5，满足 4<5；练习 PH=3，P 到 l 的距离为垂线段长度 3；又 PQ>3，而 2.8<3，故 PQ=2.8 不可能。图形坐标：例题 H(3,0)、P(3,4) 得 PH=4 且 PH 垂直 l（l 上 A(0,0)、B(6,0)）；练习 H(−2,0)、P(−2,3) 得 PH=3 且垂直 l（A(−4,0)、B(2,0)）；点 P 在 l 上时距离为 0。空间中过直线上一点可作无穷多条与该直线垂直的直线，故“唯一”必须在同一平面内成立。
+- 独立复核　中英文六版结构、数值、公式与 MathML 一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py JUN-G07-S2-C13-002 输出 `"ok": true`；communication、parity、DOM 布局、audit（无 text_only_cover）、PNG 清单与 ZIP 校验通过；illustrations.json 哈希与 figures/fig-01.png 一致。
+- NOT_RUN visual　人工视觉审查未执行，现有 PNG 来自 Skill export.py，视觉验收保持 NOT_RUN。
+- 保留 reviewing　publication.json 未改动，生产状态保持 reviewing。
