@@ -63,3 +63,9 @@ Bilingual bundle hash: 76ec804a8c573505f465003b87610422a18aea529235ed083369de22b
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · SUP-JUN-019 · xhs-en
+
+- 改动　解决历史异议：末页第9页第一个 block 标题由“一般三角形 / General triangle”同步改为“非等边三角形 / Non-equilateral triangle”，与同页“等边三角形三心重合”不再条件矛盾（等边三角形三心重合是“一般三角形两两不同”的直接反例）；六版重新导出后 zh/en 三平台阅读稿末页均为“非等边三角形 / Non-equilateral triangle”。同时吸收阅读稿其余内容：封面 lead（三心怎么分？先认线。再认交点。/ Name the lines, then intersections.）、新增封面“图 1｜重心 G 的例子：三条中线交于 G，AG:GM=2:1。/ Fig. 1 | Centroid G: medians meet; AG:GM=2:1.”block 并归档 illustrations.json（sha256 b43cb504…，清除 text_only_cover）、第2页 lead（中垂线、角平分线、中线；各有一个交点。中线 AM 上，AG:GM=2:1./ One intersection each; median AM: AG:GM=2:1.）、第9页 takeaway（先辨认三组线再找对应三心；三心重合当且仅当等边。/ Identify three line families then find each centre; coincide iff equilateral.）；压缩 en 第2页中垂线/角平分线 block 文案解除 block P 溢出。六版重新导出，布局、通信、parity、audit、PNG 清单与 ZIP 校验通过。
+- 演算　取 A(0,0)、B(4,0)、C(0,3)：外心 O(2,3/2)，到三点距离均 5/2，三条中垂线交于 O；内心 I(1,1)，到两直角边及斜边 3x+4y=12 距离均为 1，内切圆半径 1 且与三边相切；重心 G=(4/3,1)，BC 中点 M=(2,3/2)，AG=5/3、GM=5/6，AG:GM=2:1。例 AM=9：AG=6、GM=3（6+3=9，6:3=2:1）；练习 AM=6：AG=4、GM=2（3k=6⇒k=2；4+2=6，4:2=2:1），答案仅在第8页。三心重合当且仅当等边；非等边时三心两两不同。中英文数值、运算符序列与MathML一致。
+- 独立复核　中英文六版结构、数值、公式与MathML一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py SUP-JUN-019 输出 `"ok": true`；DOM 布局、communication、parity、audit、PNG 清单与 ZIP 校验通过；illustrations.json 哈希与 figures/fig-01.png 一致；未改动 publication.json（保持 reviewing）；人工视觉审查 NOT_RUN，现有 PNG 来自 Skill export.py。
