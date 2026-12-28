@@ -66,3 +66,9 @@ Bilingual bundle hash: bcdb4d69d16ad6ac31e029c96a6f52fa957eceb805b7ef744396e07e6
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · SEN-G12-S1-C15-007 · wechat-en
+
+- 改动　解决第3页轴截面 figure_scene 溢出阻塞（无需更换预设，现有受支持自定义 figure_scene 保留）：删除第3页独立 lead，将变量定义与条件合并入图注“r₂>r₁>0，h>0；CE=h，EB=r₂−r₁，BC=l。/ r₂>r₁>0, h>0; CE=h, EB=r₂−r₁, BC=l.”，takeaway 补“CE⊥AB；先求 l。/ CE⊥AB; find l first.”，使图注与 SVG 回到容器内；同时修复 plain_scripts：第6页 takeaway、第7页 lead 等“S_L”统一改为 Unicode 下标“Sₗ”。六版重新导出，布局、通信、parity、audit（无 plain_scripts）、PNG 清单与 ZIP 校验通过。封面 text_only_cover 为无插图外观告警，不伪造图形。
+- 演算　轴截面图 A(-5,0)、B(5,0)、C(2,4)、D(-2,4)、E(2,0)：AB=10=2r₂、DC=4=2r₁（示例 r₁=2,r₂=5）、CE=4=h、EB=3=r₂−r₁、BC=5=l，CE⊥AB；母线 l=√((r₂−r₁)²+h²)。例 r₁=2,r₂=5,h=4：l=√(9+16)=5，V=⅓πh(r₁²+r₂²+r₁r₂)=⅓π·4·(4+25+10)=52π，Sₗ=π(r₁+r₂)l=π·7·5=35π，S=35π+π(4+25)=64π。练习 r₁=3,r₂=6,h=4：l=√(9+16)=5，V=⅓π·4·(9+36+18)=84π，Sₗ=π·9·5=45π，S=45π+π(9+36)=90π，答案仅在第9页，未提前泄露。
+- 独立复核　中英文六版结构、数值、公式与MathML一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py SEN-G12-S1-C15-007 输出 `"ok": true`；DOM 布局、communication、parity、audit、PNG 清单与 ZIP 校验通过；未改动 publication.json（保持 reviewing）；人工视觉审查 NOT_RUN，现有 PNG 来自 Skill export.py。
