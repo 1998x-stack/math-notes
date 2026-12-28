@@ -61,3 +61,11 @@ Bilingual bundle hash: b2764595b643f5f799d11e3e4654b12bf00ae795e04a175fb7dff47be
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · JUN-G07-S1-C09-004 · douyin-zh-cn
+
+- 改动　补回历史异议要求的第2页关键计数解释：条件块改为“m,n 为正整数，底数相同；a²·a³=a⁵（共5个a因式）/ m,n positive integers, same base; a²·a³=a⁵ (5 a factors)”，把指数相加与因式个数直接连接。同时吸收阅读稿：封面 lead 改“同底数幂相乘，为什么指数相加？/ Why add exponents when multiplying powers?”、takeaway 改“指数记录相同因式重复出现的次数。/ Exponents count repeated factors.”并补“图 1｜2个a因式乘3个a因式，共5个a因式，得a⁵”块（归档阅读稿附图，sha256 9e93627b…），消除 text_only_cover；第8页标题改为“答案：9a⁶ / Answer: 9a⁶”消除 plain_scripts 的 ASCII 脱字符，lead 吸收速记“先认幂的结构和适用条件，再按法则运算”。六版重新导出，无阅读稿漂移，布局/通信/一致性通过。
+- 演算　例题 (2x²)³·x⁵/x² = 2³·x⁶·x⁵/x² = 8x⁶·x⁵/x² = 8x¹¹/x² = 8x⁹（x≠0，指数 2×3+5−2=9）；取 x=1 得 8，x=−1 得 −8，与 8x⁹ 一致。练习 (3a²)²·a⁵/a³ = 3²·a⁴·a⁵/a³ = 9a⁴·a⁵/a³ = 9a⁹/a³ = 9a⁶（a≠0，指数 2×2+5−3=6）；取 a=1、a=−1 均得 9，a=0 使分母 a³=0 无意义，故 a≠0。同底数幂计数：a²·a³ 有 2+3=5 个 a 因式，即 a⁵；m,n 为正整数，除法需 m>n 且 a≠0。
+- 独立复核　中英文六版结构、数值、公式与 MathML 一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py JUN-G07-S1-C09-004 输出 `"ok": true`；communication、parity、DOM 布局、audit（无 text_only_cover/plain_scripts）、PNG 清单与 ZIP 校验通过；illustrations.json 哈希与 figures/fig-01.png 一致。
+- NOT_RUN visual　人工视觉审查未执行，现有 PNG 来自 Skill export.py，视觉验收保持 NOT_RUN。
+- 保留 reviewing　publication.json 未改动，生产状态保持 reviewing。
