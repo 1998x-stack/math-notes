@@ -57,3 +57,11 @@ Bilingual bundle hash: cb6439edc83561eb957fc8edc9a528d9a7a9e10bb45d212ec3b4a014f
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · JUN-G06-S1-C02-007 · xhs-en
+
+- 改动　修复历史异议中的练习提示：第4页“提示”由“找分子和分母的公因数/Look for common factors in numerators and denominators”改为“在分子与另一个分数的分母之间找公因数，不要约同分母/Look for common factors between a numerator and the other fraction's denominator; do not cancel two denominators”，明确交叉约分限定；阅读稿移除后不再保留旧提示。第3页“先约分”块补充“分子 3 与分母 3 约去，得 2/4=1/2”（英文用单行短句避免第3页块溢出），第6页总结补入“能交叉约分时先约分，结果最简”。第2页整数情形公式 a/b×n=(a×n)/b 保留于卡片 MathML（重新导出后阅读稿不再遗漏）。阅读稿独有附图（12 格中 2 列与 3 行交叠 6 格）移入 illustrations.json（sha256 14073884…），六版重新导出，无阅读稿漂移，布局与通信预算通过。
+- 演算　2/3×3/4=(2×3)/(3×4)=6/12=1/2；分子 3 与分母 3 约去得 2/4=1/2。练习 5/6×3/10：5 与 10 同除以 5 得 (1×3)/(6×2)=3/12=1/4（15/60 亦为 1/4），最简；6 与 10 虽有公因数 2，但不能把两个分母互相约分。法则 a/b×c/d=(a×c)/(b×d) 需 b≠0、d≠0；a/b×n=(a×n)/b 需 b≠0。练习页未泄露 1/4，答案紧随其后。
+- 独立复核　中英文六版结构、数值、公式与 MathML 一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py JUN-G06-S1-C02-007 输出 `"ok": true`；communication、parity、DOM 布局、audit、PNG 清单与 ZIP 校验通过；源稿与 note.html 已无旧提示；illustrations.json 哈希与 figures/fig-01.png 一致。
+- NOT_RUN visual　人工视觉审查未执行，现有 PNG 来自 Skill export.py，视觉验收保持 NOT_RUN。
+- 保留 reviewing　publication.json 未改动，生产状态保持 reviewing。
