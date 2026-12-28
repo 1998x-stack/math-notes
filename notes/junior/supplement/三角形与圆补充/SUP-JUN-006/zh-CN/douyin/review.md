@@ -60,3 +60,9 @@ Bilingual bundle hash: 7466bb75db1a5046b2742cfb61647c7d522a59f72b53781fdd6ae4fa4
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · SUP-JUN-006 · douyin-zh-cn
+
+- 改动　解决历史异议“阅读稿第2页预答圆内练习”：第2页 lead 明确“弦 AB、CD 交于圆内点 P；此处使用无向长度。/ Chords AB and CD meet at P inside; use unsigned lengths.”，保留条件 block，不保留“PA=2、PB=6、PC=3 则 PD=4”预答例；重新导出后六版阅读稿不再含该预答例，与第5页练习数据不重合。吸收阅读稿其余内容：封面 lead/takeaway（先固定P、圆内点幂绝对值/圆外点幂）、第6页 takeaway（两题 PD 分别4和12，先辨P位置再列同点乘积等式）；归档阅读稿图 illustrations.json（sha256 a51b769b…，左圆内相交弦/右圆外割线PAB与切线PT）。六版重新导出，布局、通信、parity、audit、PNG 清单与 ZIP 校验通过。
+- 演算　圆内相交弦：PA·PB=PC·PD，练习 2×6=3×PD ⇒ PD=4；圆外割线：PA·PB=PC·PD，练习 3×8=2×PD ⇒ PD=12；切线—割线：PT²=PA·PB，例题 6²=4·PB ⇒ PB=9，AB=PB−PA=9−4=5。各配置满足 PA<PB、PC<PD（例题4<9；圆内2<6、3<4；圆外3<8、2<12）且使用无向长度；练习两问答案仅在第6页给出，未在前页提前泄露；中英文数值、公式与MathML一致。
+- 独立复核　中英文六版结构、数值、公式与MathML一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py SUP-JUN-006 输出 `"ok": true`；DOM 布局、communication、parity、audit、PNG 清单与 ZIP 校验通过；illustrations.json 哈希与 figures/fig-01.png 一致；未改动 publication.json（保持 reviewing）；人工视觉审查 NOT_RUN，现有 PNG 来自 Skill export.py。
