@@ -60,3 +60,11 @@ Bilingual bundle hash: ac8adf095605710e6a98040fd3a190d46f2b107f0ba32dd9d688d80c3
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · JUN-G09-S1-C24-004 · douyin-en
+
+- 改动　解决第6页例题与第7页 q2 完全相同条件的泄题阻塞：第7页 q2 换成另一组三角形与另一组对应边/角——lead 改为“两个直角三角形中，∠Q=∠T=90°，且两斜边的比等于一组对应直角边的比。选哪条？/ In right triangles PQR and STU, ∠Q=∠T=90°, and the hypotenuse ratio equals a pair of corresponding legs. Which test?”，公式改为对应 PQR 与 STU 的 ∠Q=∠T=90°、PR/SU=PQ/ST；第8页答案同步改为“△PQR 与 △STU 满足 HL 条件，因此相似。/ Right triangles PQR and STU meet HL, so they are similar.”及公式 △PQR∽△STU，答案页理由仍为直角对应且斜边比等于一组对应直角边比。同时吸收阅读稿：封面 lead 改“一般三角形用 AA、SAS、SSS；直角三角形加 HL。/ General triangles: AA, SAS, SSS; right triangles also HL.”、补“图 1｜∠A=∠D、∠B=∠E，满足 AA / Fig. 1 | ∠A=∠D, ∠B=∠E: AA.”块并归档附图（illustrations.json sha256 47ba78e3…），消除 text_only_cover；第2页 lead 改“只知道两个角也能判相似；图中两组对应角相等，用 AA。/ General: AA, SAS, SSS; figure: AA.”；第5页 takeaway 补“SAS 的关键是夹角：角必须夹在成比例两边之间。/ SAS needs the included angle.”（英文压缩以消除 block overflow）；六版重新导出，无阅读稿残留，布局/通信/一致性通过。
+- 演算　AA 例题：∠A=∠D、∠B=∠E，三角形内角和 180° 得 ∠C=∠F，故两角对应相等，△ABC∽△DEF。q1：AB/DE=AC/DF 且夹角 ∠A=∠D，夹角相等且夹在成比例两组边之间，符合 SAS；仅两组边成比例不满足 SSS。HL 例题：∠C=∠F=90°，AB/DE=AC/DF 为斜边与一组直角边成比例，由勾股定理第三组直角边比 BC/EF=√(AB²−AC²)/√(DE²−DF²)=AB/DE=AC/DF，故 △ABC∽△DEF。新 q2：Rt△PQR 与 Rt△STU，∠Q=∠T=90°，PR/SU=PQ/ST，PR、SU 为两斜边，PQ、ST 为一组对应直角边，满足 HL，故 △PQR∽△STU，对应 P↔S、Q↔T、R↔U；条件与第6页例题（∠C=∠F=90°，AB/DE=AC/DF，△ABC∽△DEF）不同，练习不能照搬前页解答。
+- 独立复核　中英文六版结构、数值、公式与 MathML 一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py JUN-G09-S1-C24-004 输出 `"ok": true`；communication、parity、DOM 布局、audit（无 text_only_cover）、PNG 清单与 ZIP 校验通过；illustrations.json 哈希与 figures/fig-01.png 一致。
+- NOT_RUN visual　人工视觉审查未执行，现有 PNG 来自 Skill export.py，视觉验收保持 NOT_RUN。
+- 保留 reviewing　publication.json 未改动，生产状态保持 reviewing。
