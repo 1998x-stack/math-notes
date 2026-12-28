@@ -68,3 +68,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　例题：E(2X−Y)=2×10−4=16，Var(2X−Y)=2²×3²+(−1)²×2²=36+4=40，故 2X−Y~N(16,40)。练习：E(3X+Y)=3×5+1=16，Var(3X+Y)=3²×2²+1²×1²=36+1=37，故 3X+Y~N(16,37)，反馈正确。第2页例子：N(10,4) 与 N(5,9) 的第二参数为方差，独立和的均值为 10+5=15、方差为 4+9=13，得 N(15,13)。
 - 另一次模型复核　逐页核算通过。正态组合：E(aX+bY)=aμ_X+bμ_Y，独立时 Var(aX+bY)=a²σ_X²+b²σ_Y²；示例 N(10,4)+N(5,9)=N(15,13) 正确。例题 X~N(10,3²)、Y~N(4,2²) 独立：E(2X−Y)=2×10−4=16，Var(2X−Y)=2²×3²+(−1)²×2²=36+4=40，故 N(16,40) 正确。练习 X~N(5,2²)、Y~N(1,1²) 独立：E(3X+Y)=3×5+1=16，Var(3X+Y)=3²×2²+1²×1²=36+1=37，反馈 N(16,37) 正确，且练习未在前页原样给出答案。泊松结论仅限独立变量之和，X+Y~Po(λ+μ) 正确，并明确不推广到 aX+bY；若缺少独立性，方差会出现协方差项，泊松相加结论也不成立。中英文数学条件、术语和数值一致；原稿独有条件均已保留或得到更精确表述；MathML 结构与变量对应无误。图像说明中 Po(2)+Po(3)=Po(5) 的数学内容正确；未据此判断像素或几何。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+## Pi 双语修订记录 · ALE-S2-C02-03 · douyin-zh-cn
+
+- 改动　队列记录的“第5页 en block child overflow: P”在当前仓库 commit 868a84919b 已消除：现行 content.json 与 note.html 六版一致（build==note.html，无阅读稿漂移），英文第5页两个区块实测均在容器内、communication 权重 125.0≤195；历史异议所指的第8页总结也已正确区分“独立正态：均值按系数相加、方差用系数平方相加”和“独立泊松：仅 X+Y~Po(λ+μ)”，中英文同步。fig-01.png 保留于 illustrations.json（sha256 debc56e5…）。本次核对后无需内容修改，仅记录复核证据。
+- 演算　独立核算：独立正态组合 E(aX+bY)=aμ_X+bμ_Y，Var(aX+bY)=a²σ_X²+b²σ_Y²；N(10,4)+N(5,9)=N(15,13)，第二参数是方差。例 X~N(10,3²)、Y~N(4,2²) 独立：E(2X−Y)=2×10−4=16，Var(2X−Y)=2²×3²+(−1)²×2²=36+4=40，故 2X−Y~N(16,40)。练习 X~N(5,2²)、Y~N(1,1²) 独立：E(3X+Y)=3×5+1=16，Var(3X+Y)=3²×2²+1²×1²=36+1=37，反馈 N(16,37) 正确。独立泊松 X+Y~Po(λ+μ)，不推广到一般 aX+bY；缺乏独立性时方差需加协方差项，以上条件均保留。
+- 独立复核　中英文六版数字、运算符、MathML 与结构一致；build(content.json)==note.html；communication、parity/check_variants、DOM 布局、MathML 与 PNG 清单通过；verify_repair_topic.py ALE-S2-C02-03 --allow-noop 输出 `"ok": true`；illustrations.json 哈希核对一致。
+- NOT_RUN visual　未做人工视觉审查；现有 PNG 由 Skill export.py 生成，视觉验收仍为 NOT_RUN。
+- 保留 reviewing　publication.json 未改动，状态保持 reviewing。
