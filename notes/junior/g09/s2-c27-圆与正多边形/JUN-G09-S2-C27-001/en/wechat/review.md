@@ -87,3 +87,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　独立核验：r=3 时 d=2r=2×3=6；A、B 为圆上不同点，故 AB 是弦（若 AB 过圆心则同时是直径），OA=OB=3，均为半径。练习 r=4 cm 时 d=2×4=8 cm，OA=OB=4 cm；直径两端点确将圆分为两个半圆，大于半圆为优弧、小于半圆为劣弧。
 - 另一次模型复核　复核：例题 r=3，d=2r=6，AB 为弦、OA/OB 为半径，正确；练习 r=4 cm，d=8 cm，OA=OB=4 cm，依据同圆半径相等，未在例题中提前原样解答。圆、弦、弧、直径、圆心角和圆周角的定义及中英文表述一致；圆周角强调两边再次与圆相交，排除切线边。MathML 结构正确，数值与单位一致；练习答案保留了直径公式及 OA=OB 的关键理由。图集说明中的数学陈述无矛盾，但不据此确认像素或几何位置。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+## Pi 双语修订记录 · JUN-G09-S2-C27-001 · wechat-en
+
+- 改动　修复历史异议2：第2张 figure_scene 只定义 O、A、B 与圆，caption 已不含 C，但六版 illustrations.json 的 gallery_alt 仍写“C 在圆上 / C is on the circle”；现改为与图形参数和 caption 一致的“O 为圆心，OA、OB 为半径，AB 为弦，∠AOB 为圆心角。/ O is the centre, OA and OB are radii, AB is a chord, and ∠AOB is a central angle.”，删除未定义的点 C。历史异议1复核确认已在第7张练习 takeaway 保持“先找半径，再用直径与半径的关系 / Find the radius first, then use the diameter–radius relation”，不泄露 OA=OB。其余卡片内容未改动。
+- 演算　图示：O=(0,0)，A=(2,0)，B=(0,2)，圆半径 r=2；OA=OB=2 为半径，AB 为连接圆上不同点的弦，长 AB=√((2−0)²+(0−2)²)=2√2；∠AOB 顶点在圆心 O，两边为半径，是圆心角（90°）。d=2r：例题 r=3 ⇒ d=2×3=6，A、B 为圆上不同点 ⇒ AB 是弦、OA、OB 是半径；练习 r=4 cm ⇒ d=2×4=8 cm，OA=OB=4 cm（同圆半径相等），直径是半径两倍而不是半径；答案页 d=8 cm、OA=OB=4 cm 及理由正确，练习页未提前给出 OA=OB。
+- 独立复核　中英文六版结构、数值、公式与 MathML 一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py JUN-G09-S2-C27-001 --allow-noop 输出 `"ok": true`；communication、parity、DOM 布局、PNG 清单与 ZIP 校验通过；illustrations.json 哈希 81cc1b6f… 与 figures/fig-01.png 一致且 alt 仅描述已定义的 O、A、B、圆、半径、弦与圆心角。
+- NOT_RUN visual　人工视觉审查未执行，现有 PNG 来自 Skill export.py，视觉验收保持 NOT_RUN。
+- 保留 reviewing　publication.json 未改动，生产状态保持 reviewing。
