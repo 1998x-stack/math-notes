@@ -57,3 +57,9 @@ Bilingual bundle hash: 6d7da38d4a6a4714ceed07ddfa8f8a6d5e51d9ea5588a3b57b35e1617
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · PRI-G03-S1-C04-003 · wechat-en
+
+- 改动　解决第6页总结卡遗漏“余数非负”的历史异议：条件 block 改为“0≤余数<除数（余数非负且小于除数）。/ 0 ≤ R < D (remainder nonnegative and less than divisor).”，takeaway 改为“商×除数+余数=被除数，且0≤余数<除数，验算才有效。/ Quotient × divisor + remainder = dividend, with 0 ≤ R < D, validates the check.”；第2页补“两个条件”block“结果等于被除数；余数非负且小于除数。”。同时吸收阅读稿并清除漂移：封面 lead 吸收57÷4商14余1问题、新增“图 1｜4组各14个点，再加1个剩余点。”block（归档 illustrations.json，sha256 08eb6554…，清除 text_only_cover）、takeaway“先乘，再加，再查余数。”；英文封面压缩以控制 communication 权重不超过105。六版重新导出，布局、通信、parity、audit、PNG 清单与 ZIP 校验通过。
+- 演算　有余数除法验算：被除数 = 商×除数 + 余数，且必须满足 0 ≤ 余数 < 除数。例：57÷4=14余1，14×4+1=56+1=57，且 0≤1<4；练习：74÷6=12余2，12×6+2=72+2=74，且 0≤2<6，均正确。反例警示：15×4+(−3)=57，但余数 −3<0（不满足非负）且|−3|<4仅满足下界，57÷4实际商14余1，故验算必须同时检查余数非负且小于除数；卡片条件与结论已补全。跨页未提前给出74÷6答案，答案卡紧随练习。
+- 独立复核　中英文六版结构、数值、公式与 MathML 一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py PRI-G03-S1-C04-003 输出 `"ok": true`；DOM 布局、communication、parity、audit（无 text_only_cover）、PNG 清单与 ZIP 校验通过；illustrations.json 哈希与 figures/fig-01.png 一致；未改动 publication.json（保持 reviewing）；人工视觉审查 NOT_RUN，现有 PNG 来自 Skill export.py。
