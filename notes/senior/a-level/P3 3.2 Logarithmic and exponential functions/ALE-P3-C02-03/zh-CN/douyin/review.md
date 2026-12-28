@@ -60,3 +60,10 @@ Bilingual bundle hash: 5c8db19d4537a137bb556225ab6ef4c2e3d91fb8b6c71631f15594df4
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · ALE-P3-C02-03 · douyin-zh-CN
+
+- 改动　历史阅读稿比源稿多出一页插图讲解（第 3 页「双对数坐标图」），导致 inputs() 的 reading card mismatch。现按源稿 content.json 重建该版本 note.html 与 PNG（6 卡），并把那一页原封不动保留为图集证据：fig-01.png（sha256 ffc92fa17ca3…）+ illustrations.json 的 reading_only 记录（page/source_to_reading/title/lead/caption），未删除阅读稿独有文字与图形。页面地图 source_to_reading = [1, 2, 4, 5, 6, 7]。publication.json 未改动，保持 reviewing。
+- 演算　逐页复核本版本 6 张卡片的中英文题目、公式与答案：与原稿一致且数学表述正确；阅读稿独占页只作辅助图集，不承载题目条件，源码与卡片不受影响。
+- 独立复核　build(content.json) 与 note.html 逐字节一致；communication 预检、Chromium DOM 边界、probe 探测、6 版 PNG 清单与中英文结构/数字序列校验通过（verify_repair_topic.py ok）。reading.gallery 校验图集哈希与 reading_only 地图通过。
+- NOT_RUN　人工视觉验收未执行（本环境无视觉模型）。Skill 构建、DOM 与清单校验通过；保留 reviewing。
