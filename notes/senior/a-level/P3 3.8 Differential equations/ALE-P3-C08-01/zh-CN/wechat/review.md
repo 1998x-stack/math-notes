@@ -61,3 +61,11 @@ Bilingual bundle hash: 0dca3b944d48646d73a70b702445a6df08e595aeda08bf934991ce82b
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · ALE-P3-C08-01 · wechat-zh-cn
+
+- 改动　补回历史异议缺失的适用条件：第2页“适用条件”改为“在 g(y)≠0 且原方程有定义时分离。/Separate where g(y)≠0 and the ODE is defined.”，第2页“积分常数”改为“两边积分，用一个任意常数 C。/Integrate; use one arbitrary constant C.”。第7页“查漏”改为“解 g(c)=0；原方程有定义处检验 y≡c，再用初值筛选。/Solve g(c)=0; check y≡c where the ODE is defined, then use the initial value.”，takeaway 改为“g(y)≠0 时分离，积分后查常数解与初值。/Separate where g(y)≠0; check constant solutions and the initial value.”。同时消除阅读稿漂移：阅读图 fig-01.png 移入 illustrations.json（name/alt/sha256 d8756e5d…）作为 gallery 证据；第2页阅读稿的 dy/dx=xy 例子与第3页公式/设项/常数解完全相同，已在第3页保留，未重复添加以免卡片版式溢出。
+- 演算　独立核算：例 dy/dx=xy、y(0)=2，分离 dy/y=x dx（y≠0）得 ln|y|=x²/2+C，代入 y(0)=2 得 C=ln2，结合初值 y>0 得 y=2e^(x²/2)；求导 y′=2x e^(x²/2)=xy，y(0)=2；常数解 y=0 满足原方程但被初值排除。练习 dy/dx=y sin x、y(0)=1，分离得 ln|y|=−cos x+C，y(0)=1 得 0=−1+C 即 C=1，故 y=e^(1−cos x)；求导 y′=sin x·e^(1−cos x)=y sin x，y(0)=e^0=1；y=0 被初值排除。条件 g(y)≠0 仅用于除法步骤，原方程须在所述区间有定义（尤其 f(x) 有定义域限制时）；常数解 y≡c 须在原方程有定义处检验。
+- 独立复核　中英文六版 MathML、数字与运算符序列一致；build(content.json)==note.html；parity/check_variants、DOM 布局、MathML 与 PNG 清单通过；verify_repair_topic.py 输出 `"ok": true`；illustrations.json 哈希核对一致。
+- NOT_RUN visual　未做人工视觉审查；PNG 由 Skill export.py 重建，视觉验收仍为 NOT_RUN。
+- 保留 reviewing　publication.json 未改动，状态保持 reviewing。
