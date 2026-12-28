@@ -58,3 +58,9 @@ Bilingual bundle hash: 4c01bcf6c2f70426a664dec9de9f894286c8fefb4d4e459b2ee0dfad5
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · SUP-JUN-079 · xhs-en
+
+- 改动　解决历史异议：第2页 concept 补入并前置限定“按最近值舍入时”——lead 改为“按最近值舍入时，误差≤h/2；如 h=0.01 时上限 0.005。/ Nearest error ≤h/2; h=0.01 bound 0.005.”，两类误差 block 明确“舍入误差=R−A；按最近值舍入时 |R−A|≤h/2。/ Rounding error = R−A; nearest: |R−A|≤h/2.”，takeaway 改为“测量误差=测量值−真值；按最近值舍入误差≤h/2。/ Measurement error = measured − true; nearest rounding error ≤h/2.”；第4页两块 math 统一为绝对值符号 |R−A|=0.004≤0.005 与 |R−A|=0.046≤0.05，lead 改为“3.746 保留两位小数为 3.75，保留两位有效数字为 3.7。/ 3.746 to two decimal places is 3.75; to two significant figures is 3.7.”；第6页检查 block 改为“绝对误差 |R−A|=0.004≤0.005。/ Absolute error |R−A|=0.004≤0.005.”，lead/takeaway 同步“按最近值舍入时先定精度，舍入误差的绝对值不超过步长的一半。/ When rounding to nearest, choose precision first; absolute rounding error at most half the step.”；同时吸收封面导入、第3页“小数位从小数点数起，有效数字从首个非零数字数起”、第5页定位步骤等阅读稿内容；压缩 en 第2页 block 解除 block P 溢出。六版重新导出，布局、通信、parity、audit、PNG 清单与 ZIP 校验通过。
+- 演算　按最近值舍入：步长 h=0.01（百分位）时最大绝对误差 h/2=0.005。3.746→3.75：|R−A|=|3.75−3.746|=0.004≤0.005；3.746→3.7：|R−A|=|3.7−3.746|=0.046≤0.05；6.284→6.28：|R−A|=|6.28−6.284|=0.004≤0.005。反例说明条件必要：对 3.746 截断到百分位得 3.74，|3.74−3.746|=0.006>0.005，故 |R−A|≤h/2 仅在按最近值舍入时成立。答案仅在第6页。中英文数值、运算符、公式与MathML一致。
+- 独立复核　中英文六版结构、数值、公式与MathML一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py SUP-JUN-079 输出 `"ok": true`；DOM 布局、communication、parity、audit、PNG 清单与 ZIP 校验通过；illustrations.json 哈希与 figures/fig-01.png 一致；未改动 publication.json（保持 reviewing）；人工视觉审查 NOT_RUN，现有 PNG 来自 Skill export.py。
