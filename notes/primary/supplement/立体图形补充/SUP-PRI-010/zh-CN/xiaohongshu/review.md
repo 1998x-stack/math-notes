@@ -59,3 +59,9 @@ Bilingual bundle hash: 8ac2cd312594e5c7cd5249b13748c5550763b67129f8c331bfc4e1557
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · SUP-PRI-010 · xhs-zh-cn
+
+- 改动　解决历史异议“未说明 cube-net 排布与标签顺序，无法核对相对面”：核对 cube-net 图形参数（1-4-1 型，中间一行四格从左到右为左面、前面、右面、后面，前面上方为上面、下方为下面；top↔bottom、front↔back、left↔right）。第2页 caption 补入“标准1-4-1展开图：中间一行左→右为左、前、右、后；前上/下为上和下。/ 1-4-1 row: left, front, right, back; top/bottom at front.”；第4页 caption 与“找法”block 明确“中间一行：左、前、右、后；前上方上，前下方下。/ Row: left, front, right, back; top/bottom at front.”及“中间一行从左到右为左、前、右、后；隔一个面是相对面。/ From front, cross one face to back: they are opposite.”；第5页 caption 同样写明排布；第6页答案 block 补入“中间一行左、前、右、后；左与右隔前面，折起相对。/ Middle row: left, front, right, back; left and right have front between them, so they fold opposite.”。六版重新导出，布局、通信、parity、audit、PNG 清单与 ZIP 校验通过。
+- 演算　正方体展开图条件：6个一样大的正方形沿边连成整体，折起覆盖6个面且不重叠。该 cube-net 为 1-4-1 型：中间一行四格依次左、前、右、后，前面上、下方分别为上、下面。折叠后 top↔bottom、front↔back、left↔right 各为相对面；左面与右面在中间一行中隔着一个“前面”，故左面的对面是右面，答案仅在第6页。长方体展开图同样6个面、3对相对面，相对面形状大小相同。中英文数值、符号与图形标签一致。
+- 独立复核　中英文六版结构、数值、公式与MathML一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py SUP-PRI-010 输出 `"ok": true`；DOM 布局、communication、parity、audit、PNG 清单与 ZIP 校验通过；无图集文件需归档；未改动 publication.json（保持 reviewing）；text_only_cover 保持诚实未造图；人工视觉审查 NOT_RUN，现有 PNG 来自 Skill export.py。
