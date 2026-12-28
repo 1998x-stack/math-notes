@@ -14,29 +14,30 @@
       "layout": "cover",
       "purpose": "hook",
       "eyebrow": "A-Level S2 · 单尾检验",
-      "lead": "为离散检验选整数边界，并重算实际显著性。",
+      "lead": "为什么不是恰好 5%？计数按整数跳变，找出允许的最大尾部。",
       "cue": "先看边界",
-      "takeaway": "临界域是整数集合，实际 α 要重算。"
+      "takeaway": "名义水平是上限；实际水平是 H0 下拒绝域概率。",
+      "formula": "<math display='block'><msub><mi>P</mi><mn>0</mn></msub><mo>(</mo><mi>X</mi><mo>∈</mo><mi>C</mi><mo>)</mo><mo>≤</mo><mi>α</mi></math>"
     },
     {
       "title": "名义 α 与实际 α",
       "layout": "concept",
       "purpose": "explain",
       "eyebrow": "核心区别",
-      "lead": "二项计数 X~Bin(n,p) 取 0,1,...,n，因此临界域要逐个试整数边界。",
+      "lead": "X~Bin(n,p) 取整数 0,...,n；拒绝域 C 要逐个试整数边界。",
       "formula": "<math display='block'><msub><mi>α</mi><mtext>实际</mtext></msub><mo>=</mo><msub><mi>P</mi><mn>0</mn></msub><mo>(</mo><mi>X</mi><mo>∈</mo><mi>C</mi><mo>)</mo><mo>≤</mo><mi>α</mi></math>",
       "blocks": [
         {
           "title": "拒绝域",
-          "text": "C 是整数集合；不同 c 给出不同尾概率。"
+          "text": "C 为整数集；右尾取最小 c，左尾取最大 c；可空。"
         },
         {
           "title": "实际水平",
-          "text": "α_actual 由 H0 分布直接计算。"
+          "text": "实际水平按 H0 计算，不一定等于 α。"
         }
       ],
       "cue": "区分两者",
-      "takeaway": "先定整数域，再用 H0 算尾概率。"
+      "takeaway": "先定整数域，再按 H0 算尾概率。"
     },
     {
       "title": "例：右尾 α=0.05",
@@ -56,7 +57,7 @@
         }
       ],
       "cue": "从边界试起",
-      "takeaway": "X≥10 时，实际显著性 ≈0.0480≤0.05。"
+      "takeaway": "X≥10 时，实际显著性 ≈0.0480（4.80%），不是恰好 5%。"
     },
     {
       "title": "练习：左尾 c",
@@ -68,12 +69,12 @@
       "blocks": [
         {
           "title": "任务",
-          "text": "求最大整数 c，使 X ≤ c 且 P₀(X ≤ c) ≤ 0.05。"
+          "text": "求最大整数 c，使 P₀(X≤c)≤0.05，并写出拒绝域与实际水平。"
         }
       ],
       "question_id": "practice-1",
       "cue": "先试整数",
-      "takeaway": "把候选 c 的尾概率与原假设水平比较。"
+      "takeaway": "左尾 c 越大，尾概率越大；先试 c 再比较。"
     },
     {
       "title": "答案：X≤2",
@@ -94,7 +95,7 @@
         }
       ],
       "cue": "核对实际 α",
-      "takeaway": "临界域 X≤2；实际显著性 ≈0.0271。"
+      "takeaway": "临界域 X≤2；实际显著性 ≈0.0271（2.71%）。"
     },
     {
       "title": "检查流程",
@@ -108,16 +109,16 @@
           "text": "由 H1 的方向决定右尾或左尾。"
         },
         {
-          "title": "试整数",
-          "text": "离散变量只能取整数，边界 c 要逐个核对。"
+          "title": "核对相邻边界",
+          "text": "右尾最小 c，左尾最大 c；允许空集。"
         },
         {
           "title": "算实际",
-          "text": "在原假设下比较尾概率与 α。"
+          "text": "在 H0 下算拒绝域概率，不能超过 α。"
         }
       ],
       "cue": "按序检查",
-      "takeaway": "拒绝域是整数集合，实际显著性必须重算。"
+      "takeaway": "选允许的最大尾部，核对相邻边界，再报告实际水平。"
     }
   ]
 }

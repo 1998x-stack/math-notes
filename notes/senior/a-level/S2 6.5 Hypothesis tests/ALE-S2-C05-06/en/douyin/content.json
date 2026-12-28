@@ -14,29 +14,30 @@
       "layout": "cover",
       "purpose": "hook",
       "eyebrow": "A-Level S2 · one tail",
-      "lead": "Choose integer bounds and recompute actual significance.",
+      "lead": "Why not exactly 5%? Counts jump by integers; find the largest permitted tail.",
       "cue": "Bounds first",
-      "takeaway": "Critical regions are integer sets; recompute actual α."
+      "takeaway": "Nominal level is a cap; actual level is P(C) under H0.",
+      "formula": "<math display='block'><msub><mi>P</mi><mn>0</mn></msub><mo>(</mo><mi>X</mi><mo>∈</mo><mi>C</mi><mo>)</mo><mo>≤</mo><mi>α</mi></math>"
     },
     {
       "title": "Nominal and actual α",
       "layout": "concept",
       "purpose": "explain",
       "eyebrow": "Key distinction",
-      "lead": "The binomial count X~Bin(n,p) takes 0,1,...,n, so test integer boundaries one by one.",
+      "lead": "X~Bin(n,p) takes integers 0,...,n; test integer boundaries one by one.",
       "formula": "<math display='block'><msub><mi>α</mi><mtext>actual</mtext></msub><mo>=</mo><msub><mi>P</mi><mn>0</mn></msub><mo>(</mo><mi>X</mi><mo>∈</mo><mi>C</mi><mo>)</mo><mo>≤</mo><mi>α</mi></math>",
       "blocks": [
         {
           "title": "Rejection region",
-          "text": "C is an integer set; each c gives its own tail."
+          "text": "C is an integer set; upper: smallest c; lower: largest c; empty allowed."
         },
         {
           "title": "Actual level",
-          "text": "Compute α_actual under H0."
+          "text": "Actual level is computed under H0, not equal to α."
         }
       ],
       "cue": "Distinguish",
-      "takeaway": "Set the integer region first, then compute the tail probability under H0."
+      "takeaway": "Set integer region; tail under H0."
     },
     {
       "title": "Upper-tail example: α=0.05",
@@ -56,7 +57,7 @@
         }
       ],
       "cue": "Test boundaries",
-      "takeaway": "For X≥10, actual significance ≈0.0480≤0.05."
+      "takeaway": "For X≥10, actual significance ≈0.0480 (4.80%), not exactly 5%."
     },
     {
       "title": "Practice: lower tail c",
@@ -68,12 +69,12 @@
       "blocks": [
         {
           "title": "Task",
-          "text": "Find the largest integer c such that X ≤ c and P₀(X ≤ c) ≤ 0.05."
+          "text": "Find the largest integer c with P₀(X≤c)≤0.05; state the region and actual level."
         }
       ],
       "question_id": "practice-1",
       "cue": "Try integers",
-      "takeaway": "Compare the candidate c's tail probability with the null level."
+      "takeaway": "For a lower tail, increasing c increases the probability."
     },
     {
       "title": "Answer: X≤2",
@@ -94,7 +95,7 @@
         }
       ],
       "cue": "Check actual α",
-      "takeaway": "Critical region X≤2; actual significance ≈0.0271."
+      "takeaway": "Critical region X≤2; actual significance ≈0.0271 (2.71%)."
     },
     {
       "title": "Checklist",
@@ -108,16 +109,16 @@
           "text": "Use H1's direction to choose the tail."
         },
         {
-          "title": "Test integers",
-          "text": "X is discrete: check each integer c."
+          "title": "Check neighbours",
+          "text": "Upper: smallest feasible c; lower: largest feasible c; empty allowed."
         },
         {
           "title": "Actual level",
-          "text": "Under the null distribution, compare the tail probability with α."
+          "text": "Under H0, P(C) must not exceed α."
         }
       ],
       "cue": "Review order",
-      "takeaway": "A rejection region is an integer set; actual significance must be recomputed."
+      "takeaway": "Choose the largest permitted tail; check neighbours; report actual level."
     }
   ]
 }
