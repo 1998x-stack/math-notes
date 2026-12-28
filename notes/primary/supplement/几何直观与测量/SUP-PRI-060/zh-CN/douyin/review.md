@@ -74,3 +74,9 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　例题：整格为x∈[1,5]、y∈[0,2]的4×2=8格；覆盖格按行数为4、6、4，共14格，故8≤S≤14。练习：整格为x∈[1,3]、y∈[0,3]的2×3=6格；覆盖格按行数为2、4、3、2，共11格，其中第三行最左格由左侧斜边穿过，故6≤S≤11。两题计数与答案一致。
 - 另一次模型复核　逐格按图坐标核算：例题整格位于 y∈[0,1]、[1,2] 与 x∈[1,5] 的 4 列交集中，共 2×4=8 格；覆盖格按行计为 y∈[0,1] 的 4 格、[1,2] 的 6 格（左右凸出各增 1 格）、[2,3] 的 4 格，共 14 格，故 8≤S≤14 平方厘米正确。练习题整格为 x∈[1,3]、y∈[0,3]，共 2×3=6 格；覆盖格按行计为 [0,1] 的 2 格、[1,2] 的 4 格、[2,3] 的 3 格（左边界从(0.6,1.5)斜到(1,3)，使 x∈[0,1] 行内与内部相交）、[3,4] 的 2 格，共 11 格，故 6≤S≤11 平方厘米正确。整格完全包含于图形、覆盖格须与内部相交且仅碰边或点不计，支持 L≤S≤U 的两侧界。中英文对整格、覆盖格、单位及 MathML 的 L≤S≤U、8≤S≤14、6≤S≤11 表述一致；练习不为例题原样重复，答案保留计数与相乘得到上下界的关键推理，且把部分格按半格处理只称为估算而非精确面积。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+## Pi 双语修订记录 · SUP-PRI-060 · douyin-zh-cn
+
+- 改动　核实历史“unresolved review disagreement”：当前 HEAD（558e9e6620）第6页答案卡已为“整格6个，覆盖格11个；每格1平方厘米。/ 6 full and 11 covering cells; 1 square cm per cell.”，blocks 与 MathML 均为 6≤S≤11，与历史复核的 11 格一致；六版 build(content.json)==note.html，DOM 布局、通信、parity、audit 均通过。本次未改动内容字段，仅补记复核记录。
+- 演算　例题图形：每格1平方厘米，整格8个、覆盖格14个，故 8≤S≤14 平方厘米。练习图形按行统计覆盖格：y=0–1 有2格；y=1–2 有4格（含左右凸出部分）；y=2–3 有3格（含左侧 y>2 至3 部分）；y=3–4 有2格；共 2+4+3+2=11 格，整格6格，故 6≤S≤11 平方厘米，答案仅在第6页。中英文数值、运算符、图形参数与MathML一致。
+- 独立复核　中英文六版结构、数值、公式与MathML一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py SUP-PRI-060 --allow-noop 输出 `"ok": true`；DOM 布局、communication、parity、audit、PNG 清单与 ZIP 校验通过；无图集文件需归档；未改动 publication.json（保持 reviewing）；text_only_cover 警告保持诚实未造图；人工视觉审查 NOT_RUN，现有 PNG 来自 Skill export.py。
