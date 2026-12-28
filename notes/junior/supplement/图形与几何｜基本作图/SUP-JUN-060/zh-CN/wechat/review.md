@@ -59,3 +59,9 @@ Bilingual bundle hash: e72c64870be7f26144d50b1eb4e3221b834a3beeec5b8e7bdab46ae44
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · SUP-JUN-060 · wechat-zh-cn
+
+- 改动　解决历史阻塞“第5页答案图 svg/FIGCAPTION 溢出，需重画或调整布局”：未改图形几何，压缩内容解除溢出——移除第5页 eyebrow，将 zh/en lead 收紧为“作∠A、∠B 的角平分线交于 I=(2,2)；三边垂线长均为 r=2，以 I 为圆心、2 为半径作圆。/ Bisect ∠A, ∠B: I=(2,2); perpendiculars have r=2; draw circle radius 2.”并收紧 en takeaway，使第5页 svg 与 FIGCAPTION 不再溢出；保留图形对象、约束与坐标。同时吸收阅读稿正确讲解：封面 lead“圆要贴住三边？两条内角平分线定内心，垂线定半径。/ Circle touches all sides? Two bisectors find I; perpendicular gives r.”并新增“图 1｜3-4-5 三角形的内切圆与三条半径。/ Fig. 1 | 3–4–5 triangle: incircle and three radii.”block（清除 text_only_cover）；第2页 lead 收紧为“内心 I 到三边 AB、BC、CA 距离 d1、d2、d3，故 d1=d2=d3=r，三边均相切。”，takeaway 吸收例子“等距使三边相切；3-4-5 内心 (1,1)，半径 1。/ Equal distances make all sides tangent; e.g. 3–4–5 has I(1,1) and radius 1.”；第6页 takeaway 吸收“两条内角平分线定内心，内心到任一边的垂距定半径。/ Two internal angle bisectors locate I; perpendicular distance to any side gives r.”；图集说明归档 illustrations.json（sha256 585c4b60…）。六版重新导出，布局、通信、parity、audit、PNG 清单与 ZIP 校验通过。
+- 演算　例题 3-4-5：A(0,0)、B(3,0)、C(0,4)，∠A=90°，BC=5；内心 I(1,1)，r=(3+4−5)/2=1；I 到 AB、AC 距离均为 1，到 BC（4x+3y=12）距离 |4+3−12|/5=1，圆与三边相切。练习 6-8-10：A(0,0)、B(6,0)、C(0,8)，∠A=90°，BC=10；内心 I(2,2)，r=(6+8−10)/2=2；I 到 AB、AC 距离 2，到 BC（4x+3y=24）距离 |8+6−24|/5=2；以 I 为圆心、2 为半径作圆即内切圆，答案仅在第5页。中英文数值、运算符、公式与MathML一致。
+- 独立复核　中英文六版结构、数值、公式与MathML一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py SUP-JUN-060 输出 `"ok": true`；DOM 布局、communication、parity、audit、PNG 清单与 ZIP 校验通过；illustrations.json 哈希与 figures/fig-01.png 一致；未改动 publication.json（保持 reviewing）；人工视觉审查 NOT_RUN，现有 PNG 来自 Skill export.py。
