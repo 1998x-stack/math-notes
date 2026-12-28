@@ -74,3 +74,11 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　设正方体顶点为 (x,y,z)∈{0,1}³，前下边为 L:y=0,z=0，沿 x 方向。前右竖边为 x=1,y=0，沿 z 方向：与 L 同在 y=0 前面，交于 (1,0,0)，故相交。后下边为 y=1,z=0，沿 x 方向：与 L 同向、同在 z=0 底面且无公共点，故平行。后右竖边为 x=1,y=1，沿 z 方向：与 L 的 y 坐标分别为 1 和 0，不相交；含 x、z 两个方向的平面必须固定 y，不能同时含 y=0 与 y=1，故不共面，为异面。练习中前左竖边为 x=0,y=0，沿 z 方向；上右深边为 x=1,z=1，沿 y 方向：二者不相交，且含 z、y 方向的平面须固定 x，但 x 分别为 0 和 1，故不共面，答案页判为异面正确。
 - 另一次模型复核　设正方体坐标中左右为x轴、前后为y轴、上下为z轴：前下边为x向直线(y=0,z=0)。例题中，前右竖边为z向且过前右下顶点，故与基准边共面于前面并恰交于一点；后下边为x向(y=后,z=0)，与基准边共面于底面、方向相同且无公共点，故平行；后右竖边为z向(x=右,y=后)，与基准边不共面且不相交，故异面。练习中，前左竖边为z向(x=左,y=前)，上右深边为y向(x=右,z=上)，前者所在直线与深度边不共面，方向也不相同，且无公共点，故为异面；答案页用前左竖边与前右上顶点确定前面，并指出深度边后端点不在该平面，推理成立。分类定义在“两条不同直线”前提下穷尽且互斥：共面无公共点为平行，共面惟一点为相交，不共面为异面。中英文条件、例题结论、练习结论及图集说明中的三类关系一致；材料无单位或公式MathML项目需额外核对，未发现关键条件遗失、前页原样解答或偷换条件。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+## Pi 双语修订记录 · JUN-G06-S2-C08-003 · xhs-zh-cn
+
+- 改动　按历史异议补全英文第4页例题的棱名与交点：三块标题改为“Meet: front-right vertical edge / Parallel: back-bottom edge / Skew: back-right vertical edge”，相交块写明“Front face; meets at front-right-bottom vertex.”，平行块写明“Same base; no common point.”，异面块写明“Not coplanar; not parallel.”；英文引导语改为“Base: front-bottom edge.”。封面中英文各补图 1 讲解块并归档阅读稿附图（sha256 cb9c7af5…），消除 text_only_cover；图集英文 alt 补足三组具体棱对（front-bottom/back-bottom、front-bottom/front-right vertical、front-bottom/back-right vertical），中文 alt 保留对应棱对。六版重新导出，无阅读稿漂移，布局与通信预算通过（en 第4页加权 138.1<170，无 block child overflow）。
+- 演算　设正方体顶点为 (x,y,z)∈{0,1}³。前下边 L0={(x,0,0)}；前右竖边 L1={(1,0,z)} 与 L0 同在 y=0 前面，交于 (1,0,0)，即前右下顶点，故相交；后下边 L2={(x,1,0)} 与 L0 同在 z=0 底面、方向相同且无公共点，故平行；后右竖边 L3={(1,1,z)} 与 L0 不相交，若共面则需同时含 y=0 与 y=1，矛盾，故不共面且不平行，为异面。练习：前左竖边 L4={(0,0,z)} 与上右深边 L5={(1,t,1)}，方向分别为 z 轴和 y 轴，不平行，且 x 坐标分别为 0 与 1 故不相交；若共面，由 L4 与前右上顶点 (1,0,1) 确定的平面为 y=0，但 L5 后端点 (1,1,1) 不在 y=0，矛盾，故不共面，判为异面正确。
+- 独立复核　中英文六版结构、数值、公式与 MathML 一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py JUN-G06-S2-C08-003 输出 `"ok": true`；communication、parity、DOM 布局、audit、PNG 清单与 ZIP 校验通过；illustrations.json 哈希与 figures/fig-01.png 一致。
+- NOT_RUN visual　人工视觉审查未执行，现有 PNG 来自 Skill export.py，视觉验收保持 NOT_RUN。
+- 保留 reviewing　publication.json 未改动，生产状态保持 reviewing。
