@@ -62,3 +62,9 @@ Bilingual bundle hash: 0f95673ca23793a9405ffa2fe0022dbdca0006b8c58adaea3c61e472b
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · SEN-G10-S2-C06-001 · douyin-en
+
+- 改动　解决历史异议：第5页“余弦曲线：轴对称”原 takeaway 直接给出“在 [0,π] 递减；最大值 1 在 x=2kπ”，泄露第7页练习两问答案；现改为不泄露结论的读图提示“看图先看对称轴，再核对周期与值域。/ Check symmetry, period and range from the graph.”，练习答案仅保留在第8页，其余页数学内容与公式不变；六版重新导出，布局、通信、parity、audit、PNG 清单与 ZIP 校验通过。封面 text_only_cover 为无插图外观告警，不伪造图形。
+- 演算　sin、cos 定义域 ℝ、值域 [−1,1]、周期 2π；sin 奇（关于原点对称），cos 偶（关于 y 轴对称）；cos x=sin(x+π/2)（左移 π/2），取 x=0 核对 cos0=1=sin(π/2)。五点法：x=0,π/2,π,3π/2,2π 对应 y=0,1,0,−1,0；正弦在 [−π/2,π/2] 递增，最大值1在 x=π/2+2kπ。练习 y=cos x,x∈[0,π]：cos 在 [0,π] 严格递减，最大值1在 x=0 取得，x=π 时取 −1，第8页才给答案与理由；第5页修改后不再提前给出该两问答案。
+- 独立复核　中英文六版结构、数值、公式与MathML一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py SEN-G10-S2-C06-001 输出 `"ok": true`；DOM 布局、communication、parity、audit、PNG 清单与 ZIP 校验通过；未改动 publication.json（保持 reviewing）；人工视觉审查 NOT_RUN，现有 PNG 来自 Skill export.py。
