@@ -60,3 +60,9 @@ Bilingual bundle hash: 37c60f6805f17b7bb9648b6a86a98c032a4a3446aee658ab8674cbb90
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语复核记录 · PRI-G04-S2-C03-002 · wechat-zh-cn
+
+- 复核　队列原阻塞理由为英文例题页缺少“Compare the amounts: which chart?”，核对当前 content.json 与 note.html：英文第5页 lead 已为“4 kinds of books borrowed: 30, 20, 45, 35. Compare the amounts: which chart?”，任务条件完整，无需改动内容；六版 build(content.json)==note.html 且无 reading-edition 残留。
+- 演算　第2页条形图直条中心x=1,2,3,4，高8,10,9,12桶；第3页折线点(1,8),(2,10),(3,9),(4,12)，按时间顺序连S1–S3，相邻变化+2,−1,+3；第5页四类图书借出30,20,45,35本为分类数量，比多少选条形图；第6页周一至周五气温18,20,19,22,21℃，观察5天变化选折线图，第7页才给答案与理由，未提前泄露；两语言数值、图型及术语一致。
+- 校验　tools/verify_repair_topic.py PRI-G04-S2-C03-002 --allow-noop 输出 `"ok": true`；内容未改，仅追加六版复核记录；未改动 publication.json（保持 reviewing）；人工视觉审查 NOT_RUN。
