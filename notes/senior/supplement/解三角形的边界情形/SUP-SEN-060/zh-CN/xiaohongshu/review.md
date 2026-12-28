@@ -68,3 +68,9 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　例题：a=2，b=2√2，A=30°，由正弦定理 sin B=b sin A/a=(2√2·1/2)/2=√2/2，故 B=45° 或 135°；A+B 分别为 75°、165°，均小于 180°，所以 C=105° 或 15°，两个三角形都合法。练习：a=2√3，b=2，A=60°，sin B=2·(√3/2)/(2√3)=1/2，故 B=30° 或 150°；当 B=150° 时 A+B=210°&gt;180°，舍去，于是 B=30°，C=90°，仅一个解。另 sin B=1 时 B=90°，仅当 A&lt;90° 时保留；sin B&gt;1 无解。
 - 另一次模型复核　逐项核算：概念卡由正弦定理得 sin B=b sin A/a；因 a,b&gt;0、0&lt;A&lt;180°，故 sin B&gt;0。0&lt;sin B&lt;1 时补角候选均需用 A+B&lt;180°筛选；sin B&gt;1 无解；sin B=1 时 B=90°，仅当 A&lt;90°才保留，边界条件正确。例题 a=2、b=2√2、A=30°，sin B=(2√2·1/2)/2=√2/2，候选 B=45°或135°；与 A 相加分别为75°和165°，均小于180°，故 C 分别为105°和15°，确有两解。练习 a=2√3、b=2、A=60°，sin B=(2·√3/2)/(2√3)=1/2，候选 B=30°或150°；后者使 A+B=210°，舍去，前者得 C=90°，仅一解，与后续答案卡一致。练习未在更早卡片中原样解答，提示仅给出方法；原稿与成稿的已知条件、公式和推理均未改变，仅封面标题措辞略有调整。中英文数学内容、角度单位、MathML 结构及术语一致；阅读稿与图集说明为空，无额外条件遗失。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+## Pi 双语修订记录 · SUP-SEN-060 · xhs-zh-cn
+
+- 改动　核实历史阻塞“en 第2、7页 block child overflow: P”：当前 HEAD（e6f6a60046）六版 content.json 与 note.html 同步，实测 zh/en 全页 DOM 布局、规范化与通信权重均无失败，第2页与第7页 block 无溢出，无需改动字段；本次仅补记复核记录。
+- 演算　正弦定理 sin B = b sin A / a。例题 a=2、b=2√2、A=30°：sin B=(2√2·1/2)/2=√2/2，候选 B=45° 或135°；A+B=75°<180° 与 A+B=165°<180° 均合法，故 C=105° 或15°，两解。练习 a=2√3、b=2、A=60°：sin B=(2·√3/2)/(2√3)=1/2，候选 B=30° 或150°；B=30° 时 A+B=90°<180° 合法，C=90°；B=150° 时 A+B=210°>180° 舍去，故仅一个解，答案仅在第6页。筛选规则：0<sin B<1 两候选检验；sin B>1 无解；sin B=1 时 B=90°，仅当 A<90° 保留；一切以 A+B<180° 为准。中英文数值、运算符、公式与MathML一致。
+- 独立复核　中英文六版结构、数值、公式与MathML一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py SUP-SEN-060 --allow-noop 输出 `"ok": true`；DOM 布局、communication、parity、audit、PNG 清单与 ZIP 校验通过；无图集文件需归档；未改动 publication.json（保持 reviewing）；text_only_cover 警告保持诚实未造图；人工视觉审查 NOT_RUN，现有 PNG 来自 Skill export.py。
