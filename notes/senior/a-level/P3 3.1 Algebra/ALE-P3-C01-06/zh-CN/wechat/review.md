@@ -59,3 +59,10 @@ Bilingual bundle hash: 01033183fb00583b4cc626bc4b2c4d8e19925a76cfa991c29accefe2a
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## 双语校对与重建记录 · ALE-P3-C01-06 · wechat-zh-cn
+
+- 改动　content.json 经独立求解与双语核对无需改动（unchanged）。重建 note.html 与 png/ 使其与 content.json 完全一致（7 卡），消除阅读稿与源稿的 source_diff；阅读稿独有的图示页（第 3 页「没有实根的二次因子」）保留为图集证据 illustrations.json 与 figures/fig-01.png，未并入正卡。publication.json 未改动，保持 reviewing。
+- 演算　例题：去分母得 3x²+4x+5=A(x²+1)+(Bx+C)(x−1)=(A+B)x²+(C−B)x+(A−C)，故 A+B=3、C−B=4、A−C=5，解得 A=6、B=−3、C=1；回代 6(x²+1)+(−3x+1)(x−1)=3x²+4x+5。练习：去分母得 2x²+5x+7=A(x²+1)+(Bx+C)(x+2)=(A+B)x²+(2B+C)x+(A+2C)，故 A+B=2、2B+C=5、A+2C=7，解得 A=1、B=1、C=3；回代 (x²+1)+(x+3)(x+2)=2x²+5x+7。条件 b≠0 保证 x²+b² 无实根；真分式 deg P<3；二次因子的余式次数至多 1，故分子为 Bx+C。
+- 独立复核　复核中英文六版：页序、layout、purpose、题目与公式 MathML 一致，数字与运算符序列一致，语义等价；练习参数（x+2、2x²+5x+7）与例题不同，且答案仅在第 6 题答页出现，前页未泄题；第 7 页条件与步骤和 4 步方法一致。
+- NOT_RUN　视觉人工验收未执行（无视觉模型目检）；Skill 构建、communication 预检、DOM 边界与 7 张 PNG 清单校验通过。保留 reviewing。
