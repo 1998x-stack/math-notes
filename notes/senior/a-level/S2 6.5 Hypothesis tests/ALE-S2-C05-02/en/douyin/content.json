@@ -13,12 +13,12 @@
       "layout": "cover",
       "title": "Binomial/\nPoisson test",
       "eyebrow": "A-Level S2 · Tests",
-      "lead": "Exact tails for one-tailed tests.",
+      "lead": "Unusual count? Compute the exact tail; compare with α.",
       "purpose": "hook",
       "blocks": [
         {
-          "title": "Start with p",
-          "text": "Critical region and p-value give the same conclusion.",
+          "title": "Equivalent methods",
+          "text": "Compare p-value with α, or check the critical region.",
           "tone": "accent"
         }
       ],
@@ -28,13 +28,13 @@
     {
       "layout": "concept",
       "title": "One-tailed logic",
-      "lead": "The direction of H1 fixes the tail; all probabilities are calculated under H0.",
+      "lead": "H1 fixes tail: right P(T≥t|H0), left P(T≤t|H0); all under H0.",
       "formula": "<math display=\"block\"><mi>p</mi><mo>=</mo><mi>P</mi><mo>(</mo><mi>T</mi><mo>≥</mo><msub><mi>t</mi><mtext>obs</mtext></msub><mo>∣</mo><msub><mi>H</mi><mn>0</mn></msub><mo>)</mo></math>",
       "purpose": "explain",
       "blocks": [
         {
           "title": "Decision rule",
-          "text": "If p≤α, reject H0; otherwise do not reject H0."
+          "text": "If p≤α reject H0; p is the p-value, not a binomial parameter."
         },
         {
           "title": "Exact first",
@@ -42,7 +42,7 @@
         }
       ],
       "cue": "Choose the tail",
-      "takeaway": "A one-tailed test uses only the tail indicated by H1; all probabilities are under H0."
+      "takeaway": "Fix the tail before seeing data; use only H1's tail."
     },
     {
       "layout": "derivation",
@@ -57,11 +57,11 @@
         },
         {
           "title": "Critical region",
-          "text": "At 5%, the critical region is X≥5; observed 5 lies in it, so reject H0."
+          "text": "At 5%, critical region X≥5; observed 5 rejects H0: evidence the defect rate exceeds 0.2."
         }
       ],
       "cue": "Compare with α",
-      "takeaway": "The critical region starts at the smallest integer c with P(X≥c)≤α; here c=5."
+      "takeaway": "Smallest c with P(X≥c)≤α; c=5."
     },
     {
       "layout": "concept",
@@ -72,11 +72,11 @@
       "blocks": [
         {
           "title": "Task",
-          "text": "Compute P(X≥8), compare it with 0.05, and decide whether to reject H0."
+          "text": "Find P(X≥8)=1−P(X≤7), compare with 0.05, and decide whether to reject H0."
         }
       ],
       "cue": "Try independently",
-      "takeaway": "Compute P(X≥8), then compare it with 0.05.",
+      "takeaway": "The tail includes the observed count; compute P(X≥8), then compare with 0.05.",
       "question_id": "poisson-tail-1"
     },
     {
@@ -91,7 +91,7 @@
         },
         {
           "title": "Decision",
-          "text": "Observed 8 is outside the critical region; at 5%, do not reject H0."
+          "text": "Observed 8 is outside the critical region; at 5%, do not reject H0: insufficient evidence that the mean exceeds 4."
         }
       ],
       "cue": "Check the reason",
@@ -101,7 +101,7 @@
     {
       "layout": "summary",
       "title": "Quick recap",
-      "lead": "Fix the tail, then compute its probability.",
+      "lead": "Fix model and direction before the tail.",
       "purpose": "recap",
       "blocks": [
         {
@@ -114,11 +114,11 @@
         },
         {
           "title": "Reminder",
-          "text": "Critical region and p-value agree; state conditions for approximations."
+          "text": "Region and p-value agree; non-rejection does not prove H0; justify approximations."
         }
       ],
       "cue": "Take this card",
-      "takeaway": "Discrete tests compare an exact tail probability with α."
+      "takeaway": "Exact tail vs α decides."
     }
   ]
 }

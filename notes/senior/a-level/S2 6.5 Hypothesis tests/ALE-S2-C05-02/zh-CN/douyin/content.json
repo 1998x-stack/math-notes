@@ -13,12 +13,12 @@
       "layout": "cover",
       "title": "二项与泊松检验",
       "eyebrow": "A-Level S2 · 检验",
-      "lead": "用精确尾概率做单侧检验。",
+      "lead": "次数异常？先算精确尾概率，再与 α 比较。",
       "purpose": "hook",
       "blocks": [
         {
-          "title": "先看 p 值",
-          "text": "临界域与 p 值给出同一结论。",
+          "title": "两种等价方法",
+          "text": "比较 p 值与 α，或检查是否落入拒绝域。",
           "tone": "accent"
         }
       ],
@@ -28,13 +28,13 @@
     {
       "layout": "concept",
       "title": "单侧检验的逻辑",
-      "lead": "H1 的方向决定取哪一尾；所有概率均在 H0 下计算。",
+      "lead": "H1 定尾侧：右尾 P(T≥t|H0)，左尾 P(T≤t|H0)，均在 H0 下算。",
       "formula": "<math display=\"block\"><mi>p</mi><mo>=</mo><mi>P</mi><mo>(</mo><mi>T</mi><mo>≥</mo><msub><mi>t</mi><mtext>obs</mtext></msub><mo>∣</mo><msub><mi>H</mi><mn>0</mn></msub><mo>)</mo></math>",
       "purpose": "explain",
       "blocks": [
         {
           "title": "决策规则",
-          "text": "若 p≤α 拒绝 H0，否则不拒绝 H0。"
+          "text": "p≤α 拒绝 H0；p 是 p 值，不是二项参数。"
         },
         {
           "title": "精确优先",
@@ -42,7 +42,7 @@
         }
       ],
       "cue": "先看尾侧",
-      "takeaway": "单侧检验只取 H1 指向的一尾；所有概率均在 H0 下计算。"
+      "takeaway": "先定尾侧，不能看完数据再选；只取 H1 一尾。"
     },
     {
       "layout": "derivation",
@@ -57,7 +57,7 @@
         },
         {
           "title": "临界域",
-          "text": "5%下临界域为 X≥5；观测5落入临界域，拒绝H0。"
+          "text": "5%下临界域为 X≥5；观测5拒绝 H0，有证据表明次品率超过 0.2。"
         }
       ],
       "cue": "比较 α",
@@ -72,11 +72,11 @@
       "blocks": [
         {
           "title": "任务",
-          "text": "计算 P(X≥8)，再与 0.05 比较，并判断是否拒绝 H0。"
+          "text": "计算 P(X≥8)=1−P(X≤7)，再与 0.05 比较，并判断是否拒绝 H0。"
         }
       ],
       "cue": "独立试做",
-      "takeaway": "先算 P(X≥8)，再与0.05比较。",
+      "takeaway": "尾概率包含观测值本身；先算 P(X≥8)，再与 0.05 比较。",
       "question_id": "poisson-tail-1"
     },
     {
@@ -91,7 +91,7 @@
         },
         {
           "title": "决策",
-          "text": "观测8不在临界域；5%下不拒绝H0，证据不足。"
+          "text": "观测8不在临界域；5%下不拒绝 H0：证据不足以表明平均次数超过 4。"
         }
       ],
       "cue": "核对理由",
@@ -101,7 +101,7 @@
     {
       "layout": "summary",
       "title": "一页速查",
-      "lead": "先定尾侧，再算尾概率。",
+      "lead": "计算前确定模型与检验方向，再算尾概率。",
       "purpose": "recap",
       "blocks": [
         {
@@ -114,7 +114,7 @@
         },
         {
           "title": "提醒",
-          "text": "临界域与 p 值结论一致；近似须说明条件。"
+          "text": "临界域与 p 值结论一致；不拒绝不等于证明 H0；近似须说明条件。"
         }
       ],
       "cue": "带走这张卡",
