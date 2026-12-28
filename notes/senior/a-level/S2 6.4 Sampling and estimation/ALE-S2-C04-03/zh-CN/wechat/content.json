@@ -13,11 +13,11 @@
       "layout": "cover",
       "title": "为什么是 n−1？",
       "eyebrow": "A-Level S2 · 无偏估计",
-      "lead": "看方差为何用 n−1。",
+      "lead": "样本方差为什么除以 n−1？用样本均值后，离差受到一个约束。",
       "blocks": [
         {
           "title": "焦点",
-          "text": "无偏方差"
+          "text": "修正分母得到无偏方差估计。"
         }
       ],
       "takeaway": "偏差看期望，不看单样本。",
@@ -33,7 +33,7 @@
       "blocks": [
         {
           "title": "总体参数",
-          "text": "μ 是均值，σ² 是方差。"
+          "text": "μ 是均值，σ² 是方差。例如独立同分布抽取 3 个观测值，样本均值仍无偏。"
         }
       ],
       "takeaway": "样本均值是 μ 的无偏估计。",
@@ -64,12 +64,12 @@
       "formula": "<math display=\"block\"><mi>E</mi><mo>(</mo><mi>S</mi><mo>)</mo><mo>=</mo><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo><msup><mi>σ</mi><mn>2</mn></msup></math>",
       "blocks": [
         {
-          "title": "标准步骤",
-          "math": "<math display=\"block\"><mi>E</mi><mo>(</mo><mi>S</mi><mo>)</mo><mo>=</mo><mi>n</mi><msup><mi>σ</mi><mn>2</mn></msup><mo>−</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo><msup><mi>σ</mi><mn>2</mn></msup></math>"
+          "title": "展开并取期望",
+          "text": "S=Σ(Xᵢ−x̄)²=ΣXᵢ²−n x̄²; E(ΣXᵢ²)=n(μ²+σ²), E(n x̄²)=σ²+nμ²."
         },
         {
-          "title": "结论",
-          "text": "展开并合并后得 E(S)=(n−1)σ²；再除以 n−1。"
+          "title": "合并",
+          "text": "E(S)=n(μ²+σ²)−(σ²+nμ²)=nσ²−σ²=(n−1)σ²；E(s²)=E(S)/(n−1)=σ²。"
         }
       ],
       "takeaway": "无偏性的来源：分母取 n−1。",
@@ -135,7 +135,7 @@
           "text": "σ² 的无偏估计用 n−1；分母 n 有偏。"
         }
       ],
-      "takeaway": "总体方差的无偏估计：分母取 n−1。",
+      "takeaway": "均值用 n；未知总体方差 σ² 用 n−1（独立同分布，n>1）。",
       "purpose": "recap",
       "cue": "带走"
     }
