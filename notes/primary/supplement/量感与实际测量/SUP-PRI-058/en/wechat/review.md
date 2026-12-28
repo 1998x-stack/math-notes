@@ -62,3 +62,9 @@ Bilingual bundle hash: c7387f182165869720ee00bfc4b421ca75b8c168a40be21ad76c287f9
 ## Limits
 
 Agent review is not human proof or platform testing. Publication review fields remain pending until an editor confirms them.
+
+## Pi 双语修订记录 · SUP-PRI-058 · wechat-en
+
+- 改动　解决历史阻塞“六版第1页封面纯文字 text_only_cover、无日历类图形预设”：不伪造图形，改为在封面新增规则 block（渲染为 section）——“规则｜非整百年÷4；整百年÷400。/ Rule | Non-century ÷4; century ÷400.”，使封面具备结构化正文并直接点出本课判别规则；editorial_checks 的 text_only_cover 警告消除，中英文权重与 DOM 布局均通过（en 封面 102.6≤105）。其余页数学与文字未改动。六版重新导出，布局、通信、parity、audit、PNG 清单与 ZIP 校验通过。
+- 演算　闰年规则：非整百年份能被4整除为闰年；整百年份能被400整除才是闰年。2024不是整百年，2024÷4=506无余数⇒闰年；2000÷400=5无余数⇒闰年；1900=400×4+300有余数⇒平年；2008不是整百年，2008÷4=502无余数⇒闰年。天数：第1天到第5天，经过天数5−1=4天，含首尾4+1=5天；练习第2天到第6天，经过6−2=4天，含首尾4+1=5天，答案仅在第8页。中英文数值、运算符与MathML一致。
+- 独立复核　中英文六版结构、数值、公式与MathML一致；build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py SUP-PRI-058 输出 `"ok": true`；DOM 布局、communication、parity、audit、PNG 清单与 ZIP 校验通过；无图集文件需归档；未改动 publication.json（保持 reviewing）；人工视觉审查 NOT_RUN，现有 PNG 来自 Skill export.py。
