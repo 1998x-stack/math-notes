@@ -40,9 +40,9 @@ Only `completed` and `verified_no_change` are terminal.
      English cards are the tightest — measure, do not guess).
    - Reading-only figures become `.json` gallery evidence (`illustrations.json`), never deleted art.
    - `publication.json` stays `reviewing`; visual review stays `NOT_RUN`. Never fabricate evidence.
-4. **Verify before recording.** `python /tmp/reexport_topic.py <ID>` then
-   `python /tmp/verify_repair_topic.py <ID>` must print `"ok": true` (both live in the repo's
-   repair harness; rebuild + measure + parity + PNG manifest). Then append the
+4. **Verify before recording.** `python tools/reexport_topic.py <ID>` then
+   `python tools/verify_repair_topic.py <ID>` must print `"ok": true` (project-local: rebuild from
+   content.json + measure + parity + PNG manifest). Then append the
    `## Pi 双语修订记录 · <ID> · <slot>` block to each variant's `review.md`.
 5. **Commit (local only).** `git add <topic dir> && git commit -m "notes(<ID>): …"` — one focused
    commit per topic. Never `git push`, never rewrite history, never touch `data/topics/**`, `_site`.

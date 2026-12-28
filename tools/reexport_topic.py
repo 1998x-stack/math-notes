@@ -1,0 +1,38 @@
+"""Rebuild note.html and png/ for all six variants of one topic from content.json."""
+import json, shutil, subprocess, sys, tempfile
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools")); sys.path.insert(0, str(ROOT / ".pi/skills/math-note-design/scripts"))
+import pi_repair as r
+from build import build
+from communication import review
+
+SKILL = ROOT / ".pi/skills/math-note-design/scripts"
+topic = sys.argv[1]
+base = r.note_dir(r.ROWS[topic])
+py = sys.executable
+for lang in r.LANGS:
+    for platform in r.PLATFORM_SLOTS:
+        folder = base / lang / platform
+        deck = r.read(folder / "content.json")
+        comm = review(deck)
+        if comm.get("status") == "FAIL":
+            print("communication FAIL", lang, platform, comm["errors"][:3]); sys.exit(1)
+        doc = build(deck)
+        (folder / "note.html").write_text(doc, encoding="utf-8")
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "png"
+            done = subprocess.run([py, str(SKILL / "export.py"), str(folder / "note.html"), "--out", str(out)],
+                                  capture_output=True, text=True)
+            if done.returncode:
+                print("export failed", lang, platform, done.stdout[-300:], done.stderr[-300:]); sys.exit(1)
+            manifest = json.loads((out / "manifest.json").read_text())
+            if len(manifest["files"]) != len(deck["cards"]):
+                print("card count mismatch", lang, platform); sys.exit(1)
+            target = folder / "png"
+            for old in target.iterdir():
+                if old.name != ".gitkeep":
+                    old.unlink()
+            for new in out.iterdir():
+                shutil.copyfile(new, target / new.name)
+        print("rebuilt", lang, platform, len(deck["cards"]), "cards")
