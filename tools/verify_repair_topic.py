@@ -20,10 +20,15 @@ def main(topic):
     changed = subprocess.run(["git", "-c", "core.quotepath=false", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout.splitlines()
     paths = [l[3:].strip().strip('"') for l in changed if l.strip()]
     outside = [p for p in paths if not p.startswith(rel + "/")]
-    # sibling topics being repaired concurrently are fine; anything outside notes/** is not
-    stray = [p for p in outside if not p.startswith(("notes/", ".state/"))]
+    # sibling topics being repaired concurrently are fine; anything outside notes/** is not,
+    # except the .state/ snapshot, and — only with --allow-catalog-paths — a catalog metadata
+    # fix (data/topics/**, data/views/**), which is never allowed during an ordinary topic repair.
+    allowed = ("notes/", ".state/")
+    if "--allow-catalog-paths" in sys.argv:
+        allowed += ("data/topics/", "data/views/")
+    stray = [p for p in outside if not p.startswith(allowed)]
     if stray:
-        problems.append(f"paths outside notes/: {stray[:5]}")
+        problems.append(f"paths outside allowed roots: {stray[:5]}")
     ours = [p for p in paths if p.startswith(rel + "/")]
     if not ours and "--allow-noop" not in sys.argv:
         problems.append("no change under this topic")
