@@ -66,3 +66,8 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　独立验算：tan(π/4)=sin(π/4)/cos(π/4)=(√2/2)/(√2/2)=1；5π/4 = π/4 + π，tan 的最小正周期为 π，故 tan(5π/4)=tan(π/4)=1；再由权威定义 tan(5π/4)=sin(5π/4)/cos(5π/4)=(−√2/2)/(−√2/2)=1，且 5π/4 ≠ π/2 + kπ（k∈Z）落在定义域内，答案唯一。第 5 页例题 sin(13π/6)=sin(13π/6 − 2π)=sin(π/6)=1/2 亦核验通过；第 2–4 页周期 2π/2π/π、值域 [−1, 1]、定义域 x ≠ π/2 + kπ 与渐近线 cos x=0 均与图参数 amplitude 1、frequency 1 一致。
 - 独立复核　build(content.json) 与本版本 note.html 逐字节一致；communication 预检通过；Chromium DOM 越界/重叠（measure）与 probe（MathML 未渲染、截断、小字）通过；png/manifest.json 与实际卡片 7 张一致；中英文结构、数字与运算符序列（parity）与 check_variants 通过（verify_repair_topic.py 打印 "ok": true）。第 4 页与第 6 页已无 tan(π/4)=1 或 =1 的出现，答案只在第 7 页。
 - NOT_RUN　人工视觉验收（手机尺寸与全尺寸逐卡读图）未执行；本环境无视觉模型。构建、DOM 与清单校验通过；保留 reviewing。
+
+## Pi 双语修订记录 · ALE-P1-C05-01 · xiaohongshu-en（插图证据补记）
+
+- 改动　阅读稿阶段的三角函数周期图（蓝线正弦、红线余弦）此前只保留了 figures/fig-01.png 文件而未被引用，导致 tools/build_site.py 的插图门禁报 “stale or missing figure”；现按阅读稿原图注写入 illustrations.json（alt 「蓝线为正弦、红线为余弦：一个完整周期均为2π。」/「Sine (blue) and cosine (red) each repeat after 2π.」，sha256 与实际 PNG 一致），note.html 仍由 content.json 重建，不再有孤立插图。
+- 独立复核　illustrations.json（fig-01.png，sha256 0b9ff91b8caa…）与 figures/ 实际文件一致；build(content.json)==note.html；tools/build_site.py 插图门禁通过；tools/verify_repair_topic.py ALE-P1-C05-01 输出 "ok": true；publication.json 未改动，保持 reviewing；视觉 NOT_RUN。
