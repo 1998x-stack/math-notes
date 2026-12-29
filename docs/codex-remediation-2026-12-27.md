@@ -1,5 +1,9 @@
 # Math Notes repair campaign · 2026-12-27
 
+> **Retired 2026-12-29.** The harness scripts, its durable state and the launchd plist were
+> archived at `~/.local/share/math-notes-repair/archive/2026-12-29/{codex-harness,launchd}/`.
+> Commands and paths below are historical (nothing is installed or loaded any more).
+
 ## Checkpoint at resumption
 
 The original clean main was `25057685ac`, 1,237 commits ahead of origin/main. The SQLite backup in

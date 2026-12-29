@@ -13,7 +13,7 @@
 ## 安装及预检（Linux/macOS/WSL；Python 3.11+、Docker、Chromium）
 
 ```bash
-python -m venv scripts/.venv
+python -m venv scripts/.venv   # 2026-12-29 已清理；需要时按此重建，或用 ~/.local/share/math-notes-repair/venv/bin/python
 source scripts/.venv/bin/activate
 pip install -r scripts/requirements.txt
 pip install -r .pi/skills/math-note-design/requirements.txt

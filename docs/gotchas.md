@@ -293,7 +293,10 @@
 
 - **实测**：`lsof -p 47903` 显示 site-packages 是 `scripts/.venv/lib/python3.12/site-packages`（jsonschema 4.26 / Pillow / playwright 都在这里）；`/opt/homebrew/bin/python3.9|3.12` 缺 jsonschema/playwright。
 - **另有 0.1 的坑**：`communication.py:weight()` 对 ASCII 逐字加 `0.55`，CPython 3.12 的 `sum()` 用补偿求和、3.9 不用 → 同一文本加权值差 0.1（C06-001 en p2 = 139.2 vs 139.1）。
-- **处置**：一律 `scripts/.venv/bin/python`，否则会得出"checkpoint 与现在不一致"的假结论。
+- **处置**：一律用项目 venv 的 python，否则会得出"checkpoint 与现在不一致"的假结论。
+  `scripts/.venv` 已于 2026-12-29 清理删除；现用 `~/.local/share/math-notes-repair/venv/bin/python`
+  （playwright + jsonschema + Pillow + sympy 已装）。需要旧 venv 时重建：
+  `python -m venv scripts/.venv && scripts/.venv/bin/pip install -r scripts/requirements.txt`。
 
 ### G-026 patch 只能改**已有字段**，不能新增 block/card
 

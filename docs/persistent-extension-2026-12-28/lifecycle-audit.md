@@ -19,9 +19,9 @@ extension was written against.
 
 | Contract | Source |
 |---|---|
-| Event = `BoundaryState & {type:"agent_before_settle"}` where `BoundaryState = {entries: SessionBoundaryDraft[]; continue: boolean; context: BoundaryContextPreview; outcome: "completed"\|"aborted"\|"error"}` | `dist/core/extensions/types.d.ts:824-849` |
-| Handler result `BoundaryResult = {entries?: SessionBoundaryDraft[]; continue?: boolean}`; omitted fields keep the current proposal | `dist/core/extensions/types.d.ts:842-846`, docs/extensions.md §turn_end / agent_before_settle |
-| Draft kinds allowed: `custom`, `custom_message`, `context_edit`, `compaction` | `dist/core/extensions/types.d.ts:805-833` |
+| Event = `BoundaryState & {type:"agent_before_settle"}` where `BoundaryState = {entries: SessionBoundaryDraft[]; continue: boolean; context: BoundaryContextPreview; outcome: "completed"\|"aborted"\|"error"}` | `dist/core/extensions/types.d.ts:837-850` (`BoundaryState` 837-842, `AgentBeforeSettleEvent` 848-850) |
+| Handler result `BoundaryResult = {entries?: SessionBoundaryDraft[]; continue?: boolean}`; omitted fields keep the current proposal | `dist/core/extensions/types.d.ts:843-846`, docs/extensions.md §turn_end / agent_before_settle |
+| Draft kinds allowed: `custom`, `custom_message`, `context_edit`, `compaction` | `dist/core/extensions/types.d.ts:804-829` (draft interfaces 804-829, union 829) |
 | Registration `pi.on("agent_before_settle", …)` | `dist/core/extensions/types.d.ts:1283` |
 | Dispatched through `emitBoundary(...)`, not plain `emit()` | `dist/core/agent-session.js:1713`, docs/extensions.md:750 |
 | Emitted only when at least one handler exists (`hasHandlers`) | `dist/core/agent-session.js:1708` |
@@ -62,7 +62,7 @@ finally { …; await this._emitAgentSettled() }
 | Name asked for | Finding in Pi 1.11.0 |
 |---|---|
 | `agent_end` | `dist/core/agent-session.js` (`_handlePostAgentRun` entry); not final idle — retry/compaction/follow-up follow. Not used by the extension. |
-| `agent_settled` | `dist/core/agent-session.js:786-800`, `types.d.ts:851-856`; notification only; work requested here is deferred until all settled handlers finish (`:2060-2064`). Extension uses it only to record `settled` / disable on `aborted`. |
+| `agent_settled` | `dist/core/agent-session.js:783-800`, `types.d.ts:852-856`; notification only; work requested here is deferred until all settled handlers finish (`:2060-2064`). Extension uses it only to record `settled` / disable on `aborted`. |
 | `finishRun` | exists on the low-level agent: `node_modules/@earendil-works/pi-agent-core/dist/agent.js:369,389` (`finishRun()` clears runtime state); not a hook. |
 | `finishTurn` | `AgentSession` wraps `this.agent.finishTurn` (`dist/core/agent-session.js:624-635`) to dispatch the `turn_end` boundary; extension does not use `turn_end`. |
 | `prepareNextTurn` / `prepareNextTurnWithContext` | `dist/core/agent-session.js:636-652` — wraps `_compactBeforeNextAssistantResponse` before the next assistant response (compaction compatibility). |

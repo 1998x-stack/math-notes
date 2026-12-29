@@ -68,11 +68,15 @@ extension).
 
 ```
 ~/.local/share/math-notes-repair/venv/bin/python -m unittest \
-    tests.test_persistent_state tests.test_state_persistent_extension tests.test_gitignore_contract
+    tests.test_persistent_state tests.test_state_persistent_extension tests.test_topic_tools \
+    tests.test_gitignore_contract
 node --test tests/state_persistent_extension.test.mjs
 ```
 
-Isolated suites: 13 Python bridge tests + 13 Node extension tests, all passing.
+Isolated suites: 15 Python bridge tests + 14 Node extension tests, plus the 3-test wrapper
+(`tests.test_state_persistent_extension`, which also feeds the bridge's real `status --json`
+through the TS `parseStatus`), 4 tool tests (`tests.test_topic_tools`) and 5 gitignore-contract
+tests — 27 Python tests in the command above, all passing.
 
 Real `iagent/standard` integration evidence (see `continuation-*.json*` and `abort-summary.json`):
 
@@ -101,7 +105,8 @@ rm -rf .pi/extensions/state-persistent.ts .pi/skills/state-persistent \
        tools/persistent_state.py .state \
        tests/test_persistent_state.py tests/test_state_persistent_extension.py \
        tests/state_persistent_extension.test.mjs
-# then revert the .gitignore guard lines (!*.ts, !*.mjs, !*.sh) and the /# .state/ block
+# then revert the .gitignore guard lines (!*.ts, !*.mjs, !*.sh) and the trailing /.state/ block
+# (tracked .state/manifest.json would remain unless removed from git as well)
 ```
 
 No other repository file is touched: `data/topics/**`, `notes/**`, `publication.json`,

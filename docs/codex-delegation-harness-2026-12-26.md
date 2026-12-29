@@ -1,5 +1,9 @@
 # Delayed Codex delegation harness (registered 2026-12-26)
 
+> **Retired 2026-12-29.** The harness scripts, its durable state and the launchd plist were
+> archived at `~/.local/share/math-notes-repair/archive/2026-12-29/{codex-harness,launchd}/`.
+> Commands and paths below are historical (nothing is installed or loaded any more).
+
 Scheduler/harness — **not** part of the note pipeline. It waits 10.5 h and then runs Codex CLI
 unattended with full access on this repository.
 
