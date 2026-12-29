@@ -8,8 +8,9 @@
 #   site/ schemas/ tools/ tests/  site shell, contracts, build logic, regression tests
 #
 # Only derived build output, caches, logs, local configuration and OS junk belong
-# here. git applies the LAST matching pattern, so the "core asset guard" block at
-# the bottom re-asserts canonical file types after every broad rule.
+# here. git applies the LAST matching pattern, so the "core asset guard" block
+# re-asserts canonical file types after every broad rule; only the narrow .state
+# runtime rules follow that guard, because they must win over !*.json/.jsonl.
 # Enforced by tests/test_gitignore_contract.py.
 # ---------------------------------------------------------------------------
 
@@ -59,15 +60,19 @@ Thumbs.db
 .idea/
 .vscode/
 
+# Local agent scratch state (superpowers SDD notes ignore themselves; pin it here too)
+/.superpowers/
+
 # ---------------------------------------------------------------------------
-# Core asset guard — deliberately last.
+# Core asset guard — everything below may only be a narrow local-runtime ignore.
 #
 # These negations return canonical file types to version control even if a broad
 # rule above (or one added later, such as "*.png" or "*.jsonl") would otherwise
 # swallow the catalog or a rendered note. They cannot resurrect build output:
 # git never re-includes a file whose parent directory is excluded, and every
-# generated tree (_site/, _p0_audit/, browser-artifacts/, __pycache__/, .venv/,
-# scripts/state/) is excluded as a directory.
+# generated tree (_site/, _p0_audit/, browser-artifacts/, __pycache__/, .venv/)
+# is excluded as a directory; scripts/state/ and scripts/.venv/ are excluded by
+# scripts/.gitignore.
 #
 # Keep this list equal to the set of extensions tracked under the core trees;
 # tests/test_gitignore_contract.py fails when a new asset type is unguarded.
@@ -92,9 +97,11 @@ Thumbs.db
 !*.gitignore
 !*.dockerignore
 
-# state-persistent runtime files: the enabled toggle and the lifecycle log are
-# per-session local control, not canonical content. .state/manifest.json and
-# .state/task-*.json stay tracked (they are the validated task snapshot).
+# state-persistent runtime files. These rules must follow the guard above: a
+# narrow ignore only wins over !*.json / !*.jsonl when it is the last match.
+# The toggle, config and lifecycle log are per-session local control, not
+# canonical content (atomic-write *.tmp files are already covered by *.tmp);
+# .state/manifest.json and .state/task-*.json stay tracked (validated snapshot).
 /.state/control.json
 /.state/config.json
 /.state/lifecycle.jsonl
