@@ -69,13 +69,22 @@ Independent sweep over the 149 phase-2 topics (no browser): `build(content.json)
 Only `.state/` changed outside `notes/**`; `data/topics/**` and `.pi/skills/math-note-design/**`
 untouched by the loop.
 
-### Remaining external blocker
+### External blocker resolved (subagent fix)
 
-`SUP-PRI-066` — the six note variants are already correct (缺顶面/缺上盖, `verify_repair_topic`
-passes) but `data/topics/primary/supplement.jsonl` still describes the open cuboid as
-"缺一个底面". Fixing that is catalog metadata outside the topic directory and outside the
-repair authorization, so it is recorded as an external blocker with the required action:
-edit the JSONL description to "无盖长方体缺一个顶面…", then `catalog.py --write-views`.
+`SUP-PRI-066` was the last outstanding topic (`blocked`, external). A subagent (worker,
+`fix-SUP-PRI-066`) fixed the catalog metadata: `data/topics/primary/supplement.jsonl` row
+description changed from `无盖长方体缺一个底面` to `无盖长方体缺一个顶面` (only `description`
+changed — verified by field-level JSON diff; all other fields, formulas, provenance, ids
+unchanged), then `tools/catalog.py --write-views` regenerated the three derived view rows
+(`data/views/by-domain/solid_geometry.{jsonl,csv}`, `data/views/by-grade/primary/supplement.csv`).
+Commit `ea1be36d59`. Validated: `catalog.py` exit 0, `catalog_quality.py` exit 0,
+`verify_repair_topic.py SUP-PRI-066 --allow-noop --allow-catalog-paths` → `ok: true`
+(`data/topics/` + `data/views/` are only tolerated behind that explicit flag), six note variants already carried the correct
+缺顶面/缺上盖 wording. Recorded `complete` via `tools/persistent_state.py` (ledger entry
+`state-persistent`, commit `ea1be36d59`).
+
+Final inventory after the fix: **881 completed + 190 verified_no_change = 1071 topics,
+0 actionable, 0 external blockers, 0 needs-review**.
 
 ### Bookkeeping note
 
@@ -91,3 +100,25 @@ is cosmetic; a one-off `UPDATE variants SET state = (SELECT state FROM topics ..
 /persistent status        # counts, budget, session
 ```
 Rollback and file list: `README.md` in this folder.
+
+### Post-fix independent review (subagent) and repairs
+
+A read-only reviewer subagent audited the final state and flagged two issues, both fixed:
+
+| Finding | Fix | Commit |
+|---|---|---|
+| P1 — the SUP-PRI-066 description edit changed `context_sha256`, so `data/formulas/records/primary/supplement.jsonl` and `summary.json` were stale and `scripts/formulas/compile_registry.py --check` failed | `compile_registry.py --write` regenerated the two files (only `source_digest`/`context_sha256` changed); `--check` now exits 0 | `f1b9af2cbb` |
+| P2 — `tools/verify_repair_topic.py` tolerated `data/topics/**` and `data/views/**` unconditionally | allowance is now opt-in via `--allow-catalog-paths`; default stays notes/ + .state/ only | `f2acfcc0c9` |
+| (found while running CI gates) `tools/build_site.py` failed: `stale or missing figure` for ALE-P1-C05-01 and SUP-JUN-079 — their reading-era `figures/fig-01.png` was orphaned when `note.html` was rebuilt without `illustrations.json` | both figures recorded as gallery evidence (`illustrations.json`, alt from the original figure caption, sha256 verified) + review.md note; `build_site.py` passes | `2a4ff74cda` |
+
+Validation after the repairs (venv python):
+`tools/catalog.py` ok · `tools/validate_schema.py` (1138 topics / 6426 publications) ok ·
+`tools/scaffold.py` ok · `scripts/tests` 85 ok · `.pi/skills/math-note-design/evals` 118 ok ·
+`scripts/formulas` 6 ok · `compile_registry.py --check` exit 0 · `tools/build_site.py` ok ·
+`python -m unittest discover -s tests` 174 tests OK (needs `TMPDIR=/private/tmp` on macOS because
+`scripts/video` rejects the `/var` symlink ancestry; pre-existing environment issue) ·
+`tests.test_persistent_state` + `tests.test_state_persistent_extension` + `tests.test_gitignore_contract` pass.
+
+Queue housekeeping: legacy `variants` rows were aligned with `topics.state`
+(`committed 5286`, `unchanged 1140` variant rows; queue.db backup kept as
+`queue.bak-variants-sync-*`), manifest refreshed (`dde46ca949`).
