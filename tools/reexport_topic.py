@@ -1,5 +1,5 @@
 """Rebuild note.html and png/ for all six variants of one topic from content.json."""
-import json, shutil, subprocess, sys, tempfile
+import argparse, json, shutil, subprocess, sys, tempfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools")); sys.path.insert(0, str(ROOT / ".pi/skills/math-note-design/scripts"))
@@ -8,8 +8,15 @@ from build import build
 from communication import review
 
 SKILL = ROOT / ".pi/skills/math-note-design/scripts"
-topic = sys.argv[1]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("topic")
+args = parser.parse_args()
+topic = args.topic
+if topic not in r.ROWS:
+    print("unknown topic:", topic); sys.exit(1)
 base = r.note_dir(r.ROWS[topic])
+if base.is_symlink() or any(p.is_symlink() for p in base.rglob("*")):
+    print("refusing linked path in topic", base); sys.exit(1)
 py = sys.executable
 for lang in r.LANGS:
     for platform in r.PLATFORM_SLOTS:
@@ -30,9 +37,14 @@ for lang in r.LANGS:
             if len(manifest["files"]) != len(deck["cards"]):
                 print("card count mismatch", lang, platform); sys.exit(1)
             target = folder / "png"
+            if target.is_symlink():
+                print("refusing symlinked png directory", lang, platform, target); sys.exit(1)
+            target.mkdir(parents=True, exist_ok=True)
             for old in target.iterdir():
-                if old.name != ".gitkeep":
-                    old.unlink()
+                if old.is_symlink() or old.is_file():
+                    if old.name != ".gitkeep":
+                        old.unlink()
             for new in out.iterdir():
-                shutil.copyfile(new, target / new.name)
+                if new.name != ".gitkeep":
+                    shutil.copyfile(new, target / new.name)
         print("rebuilt", lang, platform, len(deck["cards"]), "cards")
