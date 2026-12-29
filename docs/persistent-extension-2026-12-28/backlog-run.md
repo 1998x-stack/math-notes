@@ -45,16 +45,49 @@ All seven topics: six exports rebuilt, `build(content.json) == note.html`, bilin
 `check_variants` pass, PNG manifests match, `publication.json` unchanged (`reviewing`), visual
 review `NOT_RUN`.
 
-## What remains (honest status)
+## Phase 2 — resumed until no actionable topic was left (same session)
 
-150 actionable topics remain in `.state/manifest.json` (`actionable`): mostly renderer/layout
-capacity limits, figure-preset requests, and unresolved review disagreements that need content
-work or human arbitration. None was marked complete. Continue with:
+After the first budget-bounded batch the loop was resumed 21 times with `/persistent resume`
+inside the same session `01a2bc6f-0626-7745-baf3-5fccad7fde88` (2026-12-28T12:41Z → 23:36Z):
+
+| Metric | Value |
+|---|---|
+| `/persistent resume` rounds | 21 |
+| automatic continuations | 127 (`continue` events, one unchanged-digest/stale continuation) |
+| settle events | 22 `budget-exhausted` (max_continuations 6) + 1 final `no-actionable-tasks` |
+| topics completed in phase 2 | 149 (151 `notes(...)` commits, 149 distinct topics; 2 topics have a follow-up evidence commit) |
+| external blockers recorded | 1 (`SUP-PRI-066`) |
+| actionable outstanding | 150 → **0** |
+
+Final inventory: `completed 880 · verified_no_change 190 · blocked 1 (external) · needs-review 0`
+= 1071 topics. All 6 426 `publication.json` files remain `reviewing`.
+
+Independent sweep over the 149 phase-2 topics (no browser): `build(content.json) == note.html`,
+`communication.review` pass, PNG manifest card count, bilingual `parity`, `check_variants`,
+`publication.json == reviewing` → 0 problems; 5 topics spot-checked with
+`tools/verify_repair_topic.py --allow-noop` (Chromium DOM/probe/PNG) → all `ok: true`.
+Only `.state/` changed outside `notes/**`; `data/topics/**` and `.pi/skills/math-note-design/**`
+untouched by the loop.
+
+### Remaining external blocker
+
+`SUP-PRI-066` — the six note variants are already correct (缺顶面/缺上盖, `verify_repair_topic`
+passes) but `data/topics/primary/supplement.jsonl` still describes the open cuboid as
+"缺一个底面". Fixing that is catalog metadata outside the topic directory and outside the
+repair authorization, so it is recorded as an external blocker with the required action:
+edit the JSONL description to "无盖长方体缺一个顶面…", then `catalog.py --write-views`.
+
+### Bookkeeping note
+
+The legacy `variants` table in `queue.db` was not kept in sync for older rows (145 topics have
+`topics.state='committed'/'unchanged'` with `variants.state='pending'`; 45 unchanged topics show
+`variants.state='committed'`). Statistics and the extension read `topics.state` only, so this
+is cosmetic; a one-off `UPDATE variants SET state = (SELECT state FROM topics ...)` would align it.
+
+## Resume / rollback
 
 ```
-/persistent resume        # in Pi (or: set .state/control.json {"enabled": true} and prompt)
+/persistent resume        # in Pi: continues while actionable > 0
+/persistent status        # counts, budget, session
 ```
-
-The next reconciler run picks the first actionable topic and records `complete` or `blocker`
-with a precise cause; a genuine external blocker becomes reported, not actionable, and the loop
-settles when no actionable topic is left.
+Rollback and file list: `README.md` in this folder.
