@@ -179,11 +179,20 @@ test("missing or corrupted state files fail closed", async () => {
   assert.equal(h2.control().enabled, false);
 
   // malformed payloads never pass validation
+  const noBlockers = makeStatus();
+  delete noBlockers.external_blockers;
   for (const bad of [
     makeStatus({ expected_topics: 0 }),
     makeStatus({ digest: "short" }),
     makeStatus({ actionable: ["A", "B", "C"], outstanding: ["A"] }),
     makeStatus({ ok: false, problems: ["task records missing: 2"] }),
+    noBlockers,
+    makeStatus({ external_blockers: null }),
+    makeStatus({ external_blockers: "T9" }),
+    makeStatus({ external_blockers: [1, 2] }),
+    makeStatus({ actionable: [], external_blockers: ["T9"] }),
+    makeStatus({ counts: { completed: 8, blocked: 1 } }),
+    makeStatus({ counts: { completed: "8", blocked: 2 } }),
   ]) {
     assert.throws(() => mod.parseStatus(JSON.stringify(bad)));
   }
@@ -272,7 +281,9 @@ test("API errors settle without continuing and retries re-enter the boundary", a
 
 test("compaction entries are preserved and prompts stay bounded", async () => {
   const many = Array.from({ length: 180 }, (_, i) => `TOPIC-${String(i).padStart(3, "0")}`);
-  const cwd = project(makeStatus({ outstanding: many, actionable: many, counts: { completed: 0, blocked: 180 } }), {
+  const cwd = project(makeStatus({
+    expected_topics: 180, outstanding: many, actionable: many, counts: { completed: 0, blocked: 180 },
+  }), {
     config: { prompt_topics: 4 },
   });
   const h = mount(cwd);
@@ -286,6 +297,16 @@ test("compaction entries are preserved and prompts stay bounded", async () => {
   assert.doesNotMatch(prompt, /TOPIC-004/);
   assert.match(prompt, /\(\+176 more\)/);
   assert.ok(prompt.length < 4000);
+});
+
+test("resume refuses invalid state and leaves the toggle off", async () => {
+  const cwd = project(makeStatus(), { enabled: false });
+  const h = mount(cwd);
+  writeStatus(cwd, makeStatus({ ok: false, problems: ["digest mismatch (snapshot stale)"] }));
+  await h.command("resume");
+  assert.equal(h.control().enabled, false, "invalid state must not arm the loop");
+  assert.equal(h.pi.sent.length, 0);
+  assert.ok(h.notes.some(([, text, level]) => level === "error" && /cannot resume, state invalid/.test(text)));
 });
 
 test("commands: on / off / status / resume", async () => {
@@ -310,7 +331,7 @@ test("commands: on / off / status / resume", async () => {
   assert.equal(h.control().enabled, true);
   assert.equal(h.pi.sent.length, 1);
   assert.equal(h.pi.sent[0].options.triggerTurn, true);
-  assert.match(h.pi.sent[0].message.content, /Persistent state reconciliation/);
+  assert.match(h.pi.sent[0].message.content, /Persistent state reconciliation \(continuation 1\/5\)/);
 
   writeStatus(cwd, makeStatus({ outstanding: [], actionable: [], digest: "7".repeat(64) }));
   await h.command("resume");

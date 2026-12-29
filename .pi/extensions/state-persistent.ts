@@ -117,10 +117,27 @@ export function parseStatus(raw: string): TaskStatus {
   if (!Array.isArray(data.outstanding) || !Array.isArray(data.actionable)) {
     throw new Error("status lacks task lists");
   }
+  if (!Array.isArray(data.external_blockers)) throw new Error("status lacks external blockers list");
   if (!data.counts || typeof data.counts !== "object") throw new Error("status lacks counts");
   if (!Array.isArray(data.problems)) throw new Error("status lacks problems list");
-  if (data.ok !== true) throw new Error(`state invalid: ${data.problems.join("; ") || "unknown"}`);
+  const lists = [data.outstanding, data.actionable, data.external_blockers];
+  if (!lists.every((list) => list.every((id: unknown) => typeof id === "string" && id.length > 0))) {
+    throw new Error("status lists must contain topic ids");
+  }
+  if (Object.values(data.counts).some((n) => typeof n !== "number" || !Number.isFinite(n))) {
+    throw new Error("status counts must be numbers");
+  }
+  const counted = Object.values(data.counts as Record<string, number>).reduce((a, b) => a + b, 0);
+  if (counted !== data.expected_topics) {
+    throw new Error(`status counts sum ${counted} does not match expected ${data.expected_topics}`);
+  }
+  const known = new Set<string>(data.outstanding);
+  if (!data.actionable.every((id: string) => known.has(id))) throw new Error("actionable is not a subset of outstanding");
+  if (!data.external_blockers.every((id: string) => known.has(id))) {
+    throw new Error("external blockers are not a subset of outstanding");
+  }
   if (data.actionable.length > data.outstanding.length) throw new Error("actionable exceeds outstanding");
+  if (data.ok !== true) throw new Error(`state invalid: ${data.problems.join("; ") || "unknown"}`);
   return data as TaskStatus;
 }
 
@@ -371,11 +388,11 @@ export default function statePersistent(pi: ExtensionAPI): void {
         return;
       }
       if (sub === "resume") {
-        saveControl(ctx.cwd, true);
         runtime = freshRuntime(sessionIdOf(ctx));
         const { status, error } = refresh(ctx, cfg);
         logEvent(ctx.cwd, "command-resume", { session: runtime.sessionId, ok: !!status, error });
         if (!status) {
+          saveControl(ctx.cwd, false);
           ctx.ui?.notify?.(`state-persistent: cannot resume, state invalid: ${error}`, "error");
           return;
         }
@@ -384,7 +401,8 @@ export default function statePersistent(pi: ExtensionAPI): void {
           saveControl(ctx.cwd, false);
           return;
         }
-        const prompt = buildPrompt(status, runtime, cfg);
+        saveControl(ctx.cwd, true);
+        const prompt = buildPrompt(status, { ...runtime, continuations: runtime.continuations + 1 }, cfg);
         ctx.ui?.notify?.(`state-persistent resume · ${summaryLine(status)}`, "info");
         setFooter(ctx, `persistent: ${status.actionable.length} actionable`);
         pi.sendMessage(

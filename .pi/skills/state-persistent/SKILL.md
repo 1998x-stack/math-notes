@@ -23,7 +23,7 @@ task inventory and hands back one reconciliation prompt while actionable work re
 Use the venv interpreter: `~/.local/share/math-notes-repair/venv/bin/python tools/persistent_state.py …`
 
 Status mapping (queue → extension): `committed`→`completed`, `unchanged`→`verified_no_change`,
-`partial`→`needs-review`, `blocked`→`blocked`, `error`→`failed`, `claimed/ready/editing/checking/exporting`→`in_progress`.
+`partial`→`needs-review`, `blocked`→`blocked`, `error`→`failed`, `claimed/ready/editing/checking/exporting/publishing`→`in_progress`.
 Only `completed` and `verified_no_change` are terminal.
 
 ## Reconciliation procedure (one topic at a time)
@@ -40,9 +40,11 @@ Only `completed` and `verified_no_change` are terminal.
      English cards are the tightest — measure, do not guess).
    - Reading-only figures become `.json` gallery evidence (`illustrations.json`), never deleted art.
    - `publication.json` stays `reviewing`; visual review stays `NOT_RUN`. Never fabricate evidence.
-4. **Verify before recording.** `python tools/reexport_topic.py <ID>` then
-   `python tools/verify_repair_topic.py <ID>` must print `"ok": true` (project-local: rebuild from
-   content.json + measure + parity + PNG manifest). Then append the
+4. **Verify before recording.** `$PY tools/reexport_topic.py <ID>` then
+   `$PY tools/verify_repair_topic.py <ID>` must print `"ok": true` (project-local: rebuild from
+   content.json + measure + parity + PNG manifest; `--allow-noop` accepts a clean working tree,
+   `--allow-catalog-paths` additionally tolerates `data/topics/**` + `data/views/**` for catalog
+   metadata fixes only). Both need the venv interpreter (`playwright`). Then append the
    `## Pi 双语修订记录 · <ID> · <slot>` block to each variant's `review.md`.
 5. **Commit (local only).** `git add <topic dir> && git commit -m "notes(<ID>): …"` — one focused
    commit per topic. Never `git push`, never rewrite history, never touch `data/topics/**`, `_site`.
@@ -61,8 +63,9 @@ Only `completed` and `verified_no_change` are terminal.
 - **Stop**: when `actionable == 0` (all remaining are recorded external blockers), the extension
   settles, disables itself and reports the external blockers. External blockers are reported, never
   claimed as fixed.
-- **No-progress protection**: the queue `digest` is compared across continuations; after
-  `stale_limit` unchanged continuations the loop stops instead of spinning.
+- **No-progress protection**: the queue `digest` is compared across continuations; the loop
+  stops before issuing the `stale_limit`-th unchanged continuation (with `stale_limit: 2`, one
+  unchanged continuation is allowed, the second consecutive unchanged digest settles).
 - **Budget**: `max_continuations` (default 12) and `max_wall_ms` per session; `/persistent resume`
   resets the budget after an intentional stop.
 - **Abort**: an aborted run skips `agent_before_settle`; `agent_settled{aborted:true}` disables the

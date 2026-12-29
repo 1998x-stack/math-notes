@@ -61,6 +61,14 @@ class PersistentStateCase(unittest.TestCase):
         self.env = dict(os.environ, MATH_NOTES_PERSISTENT_STATE=str(self.state),
                         MATH_NOTES_REPAIR_STATE=str(self.repair))
 
+    @staticmethod
+    def head_sha():
+        proc = subprocess.run(["git", "rev-parse", "HEAD"], cwd=str(ROOT),
+                              capture_output=True, text=True)
+        if proc.returncode != 0:
+            raise unittest.SkipTest("requires a git checkout")
+        return proc.stdout.strip()
+
     def run_tool(self, *args, expect=0):
         proc = subprocess.run([sys.executable, str(TOOL), *args], cwd=str(ROOT),
                               capture_output=True, text=True, env=self.env)
@@ -180,16 +188,17 @@ class PersistentStateCase(unittest.TestCase):
         self.assertNotIn("T3", result["external_blockers"])
 
     def test_complete_updates_queue_ledger_and_snapshot(self):
+        sha = self.head_sha()
         self.run_tool("snapshot")
-        out = json.loads(self.run_tool("complete", "T3", "--commit", "cafe01", "--reason", "verified ok"))
+        out = json.loads(self.run_tool("complete", "T3", "--commit", sha[:10], "--reason", "verified ok"))
         self.assertEqual(out["status"], "completed")
         self.assertEqual(out["outstanding"], 2)
         db = sqlite3.connect(self.db)
-        state, sha = db.execute("SELECT state, commit_sha FROM topics WHERE topic='T3'").fetchone()
+        state, stored = db.execute("SELECT state, commit_sha FROM topics WHERE topic='T3'").fetchone()
         kinds = [r[0] for r in db.execute("SELECT kind FROM ledger WHERE topic='T3'")]
         db.close()
         self.assertEqual(state, "committed")
-        self.assertEqual(sha, "cafe01")
+        self.assertEqual(stored, sha[:10])
         self.assertIn("state-persistent", kinds)
         self.assertFalse((self.state / "task-T3.json").exists())
         self.assertTrue(self.status()["ok"])
@@ -206,7 +215,30 @@ class PersistentStateCase(unittest.TestCase):
 
     def test_unknown_topic_rejected(self):
         self.run_tool("snapshot")
-        self.run_tool("complete", "NOPE", "--commit", "x", "--reason", "y", expect=1)
+        self.run_tool("complete", "NOPE", "--commit", self.head_sha()[:10], "--reason", "y", expect=1)
+
+    def test_complete_rejects_unverifiable_commit(self):
+        sha = self.head_sha()
+        self.run_tool("snapshot")
+        for bad in ("", "not-a-sha", "deadbeefdeadbeef", sha + "ff"):
+            out = json.loads(self.run_tool("complete", "T3", "--commit", bad, "--reason", "x", expect=2))
+            self.assertEqual(out["status"], "rejected", bad)
+        db = sqlite3.connect(self.db)
+        state = db.execute("SELECT state FROM topics WHERE topic='T3'").fetchone()[0]
+        db.close()
+        self.assertEqual(state, "partial", "rejected complete must not change the queue")
+        self.assertEqual(self.status()["outstanding"], ["T3", "T4", "T5"])
+
+    def test_wrong_type_task_records_fail_closed_and_snapshot_recovers(self):
+        self.run_tool("snapshot")
+        for garbage in ("null", "[]", "17"):
+            (self.state / "task-T4.json").write_text(garbage, encoding="utf-8")
+            result = self.status()
+            self.assertFalse(result["ok"], garbage)
+            self.assertTrue(any("task record" in p for p in result["problems"]), result["problems"])
+        self.run_tool("snapshot")  # recovery rewrites the corrupt record
+        self.assertTrue(self.status()["ok"])
+        self.assertEqual(json.loads((self.state / "task-T4.json").read_text())["id"], "T4")
 
     def test_missing_queue_db_fails_loudly(self):
         self.db.unlink()

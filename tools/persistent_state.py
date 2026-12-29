@@ -11,7 +11,7 @@ tools/repair_queue.py) stays the single source of truth. This module only
 Usage
   python tools/persistent_state.py snapshot
   python tools/persistent_state.py status --json
-  python tools/persistent_state.py complete  TOPIC --commit SHA --reason TEXT
+  python tools/persistent_state.py complete  TOPIC --commit SHA --reason TEXT  (SHA must exist in git)
   python tools/persistent_state.py blocker   TOPIC --cause TEXT --action TEXT [--kind external]
   python tools/persistent_state.py reopen    TOPIC --reason TEXT
 
@@ -21,7 +21,7 @@ Canonical task statuses exposed to the extension (queue state in parentheses):
   needs-review         partial
   blocked              blocked
   failed               error
-  in_progress          claimed / ready / editing / checking / exporting
+  in_progress          claimed / ready / editing / checking / exporting / publishing
   pending              pending / anything unknown
 
 `committed` and `unchanged` are the only terminal statuses. `blocked` stays
@@ -35,6 +35,8 @@ import argparse
 import hashlib
 import json
 import os
+import re
+import subprocess
 import sys
 import tempfile
 import time
@@ -118,9 +120,11 @@ def load_blockers() -> dict[str, dict]:
             rec = json.loads(path.read_text(encoding="utf-8"))
         except Exception:
             continue
+        if not isinstance(rec, dict):
+            continue
         blocker = rec.get("blocker")
-        if isinstance(blocker, dict) and rec.get("id"):
-            out[str(rec["id"])] = blocker
+        if isinstance(blocker, dict) and isinstance(rec.get("id"), str) and rec["id"]:
+            out[rec["id"]] = blocker
     return out
 
 
@@ -221,7 +225,7 @@ def validate(live: list[dict] | None = None) -> dict:
             except Exception:
                 problems.append(f"task record unreadable: {tid}")
                 continue
-            if rec.get("id") != tid or rec.get("status") != status:
+            if not isinstance(rec, dict) or rec.get("id") != tid or rec.get("status") != status:
                 problems.append(f"task record stale: {tid}")
     if records_missing:
         problems.append(f"task records missing: {len(records_missing)} ({records_missing[:3]})")
@@ -290,7 +294,15 @@ def _record_queue(topic: str, state: str, *, commit: str | None, reason: str | N
 
 def _write_task(topic: str, extra: dict | None) -> None:
     path = STATE_DIR / f"task-{topic}.json"
-    rec = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"id": topic}
+    rec: dict = {"id": topic}
+    if path.exists():
+        try:
+            loaded = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                rec = loaded
+                rec.setdefault("id", topic)
+        except Exception:
+            pass
     if extra:
         rec.update(extra)
     _atomic(path, json.dumps(rec, ensure_ascii=False, indent=1) + "\n")
@@ -317,8 +329,23 @@ def cmd_status(args) -> int:
     return 0 if result["ok"] or args.json else 1
 
 
+def check_commit(sha: str) -> str | None:
+    """Return an error message unless sha names a commit that exists in this repository."""
+    if not isinstance(sha, str) or not re.fullmatch(r"[0-9a-fA-F]{7,40}", sha.strip()):
+        return "commit must be a 7-40 character hex git sha"
+    proc = subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", f"{sha.strip()}^{{commit}}"],
+                          capture_output=True, text=True)
+    if proc.returncode != 0:
+        return f"commit {sha} does not exist in {ROOT} (verify the sha with git log)"
+    return None
+
+
 def cmd_complete(args) -> int:
-    _record_queue(args.topic, "committed", commit=args.commit, reason=args.reason)
+    error = check_commit(args.commit)
+    if error:
+        print(json.dumps({"error": error, "topic": args.topic, "status": "rejected"}))
+        return 2
+    _record_queue(args.topic, "committed", commit=args.commit.strip(), reason=args.reason)
     manifest = snapshot()
     print(json.dumps({"topic": args.topic, "status": "completed", "commit": args.commit,
                       "counts": manifest["counts"], "outstanding": len(manifest["outstanding"])}))
