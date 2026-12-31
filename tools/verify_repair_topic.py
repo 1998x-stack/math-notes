@@ -14,7 +14,6 @@ from communication import review  # noqa: E402
 from note_audit import measure, failures, inline_images  # noqa: E402
 from check_variants import check  # noqa: E402
 from build_site import read_cards  # noqa: E402
-from playwright.sync_api import sync_playwright  # noqa: E402
 
 
 def changed_paths():
@@ -77,6 +76,7 @@ def main(argv=None, *, candidate=None):
     if candidate is not None:
         base = candidate
     decks = {}
+    from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         page = browser.new_page(viewport={"width": 1150, "height": 1500})
