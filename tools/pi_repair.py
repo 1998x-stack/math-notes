@@ -346,10 +346,31 @@ def preserve_figures(folder):
     return assets
 
 
+def dot_groups(deck: dict) -> list[tuple[int, int, tuple[int, ...]]]:
+    """Lengths of solid-dot runs in MathML mtext by card and formula (0 = main).
+
+    These marks survive translation even though surrounding prose is localized.
+    Other marks, SVG and images need separate review. Malformed XML raises.
+    """
+    import xml.etree.ElementTree as ET
+    groups = []
+    for page, card in enumerate(deck["cards"], 1):
+        sources = [card.get("formula"), *(b.get("math") for b in card.get("blocks", []))]
+        for field, source in enumerate(sources):
+            if source is not None:
+                for node in ET.fromstring(source).iter("mtext"):
+                    runs = tuple(map(len, re.findall("●+", node.text or "")))
+                    if runs:
+                        groups.append((page, field, runs))
+    return groups
+
+
 def parity(decks):
     """Enforce both Skill formula parity and repository prose-token parity."""
     check(list(decks.values()))
     pair = {lang: decks[lang, "xiaohongshu"] for lang in LANGS}
+    if dot_groups(pair["zh-CN"]) != dot_groups(pair["en"]):
+        raise ValueError("different solid-dot groups in localized MathML")
     left, right = map(structural, pair.values())
     if left != right:
         raise ValueError(str(mismatch_diagnostics(left, right)))
