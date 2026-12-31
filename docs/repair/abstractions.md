@@ -16,3 +16,21 @@ prose, regrouping and malformed XML. Compare the test outcome before and after
 the validator commit. Exact runs are required for these matched editions.
 A legitimate regrouping needs separate review. This check cannot infer meaning
 from other glyphs, SVG, prose or images, or detect two equally incorrect editions.
+
+## SB-003 · Review evidence after a later export · v1
+
+Each of the six editions of PRI-G01-S1-C01-001 and PRI-G01-S1-C01-002 had three
+review hashes different from the current assets. The previous checks validated
+each PNG against its manifest but did not date the review. All 18 earlier hashes
+for the first topic match 678289d337ec130411ff9f640e1b9464a6d7a684. The second
+topic's 18 match 9792f49067d4d69b70b7de158d539fa34c271afd. A more recent commit
+matched only 12 of 18 in each case. Accepting partial matches would hide HTML drift.
+
+For an existing editorial snapshot, find the manifest hash in review history
+with Git pickaxe and verify all three blobs at a single commit. After candidate gates,
+append the old commit and current SHA-256 values when needed. Keep previous reviews
+intact. Read back the appended triple before independent review. No export is
+required for an evidence-only update. Repeating the transformation on identical
+assets must produce no changes. No hash claim means this check is inapplicable.
+Incomplete, ambiguous or untraceable evidence fails closed. A hash alone cannot
+establish mathematical correctness, visual acceptance or human approval.
