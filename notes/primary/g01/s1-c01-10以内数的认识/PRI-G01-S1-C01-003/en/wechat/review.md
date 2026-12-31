@@ -28,3 +28,22 @@ Edition: en/wechat
 - 演算　Card 2: 5 objects, so the second from the left is at right position 5−2+1=4. Card 3: the queue has 5 people; counting from the front gives 1 Yun, 2 Fang, 3 Hua, so Hua is 3rd from the front. Card 4: the queue has 4 people; counting from the front gives 1 Yun, 2 Fang, so Fang is 2nd from the front and the total is 4. This matches the answer key, and the practice itself does not state the answer.
 - 另一次模型复核　逐页核算：1）“①—⑤”共5个，②从左数第2；5个中从左第2即从右第5−2+1=4，英文“2nd from the left, 4th from the right”一致。2）例题队伍为小云、小方、小华、小安、小乐，共5人；按从前到后计数小华为第3，修订稿补明“从前数”，英文“3rd from the front”一致。3）练习队伍为小云、小方、小安、小乐，共4人；从前数小方为第2，问的是位置而非人数；答案“共4人、第2个是小方”及英文“4 children, Fang is 2nd from the front”均正确。4）练习与前一页例题人物及所问位置不同，未在前页原样解答；理由卡仍说明“4”是总数、“第2”是位置，关键推理未缺失。5）中英文条件、计数方向、数量单位一致；相较原题仅补足“从前数/from the front”，无数学条件遗失。gallery_alt所称5个编号圆点、第二个突出及从左到右箭头与正文“5个、②从左数第2”在数学说明上不冲突，但不能据此确认像素或几何。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · 681ae8535e924d898773c8719208aa19
+
+The preceding asset hashes identify historical revision `a9ade6102403fbe507791acd740bdea78e9b71d8`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: a1e35a1f1f01cae6c29439ba9ed18d15c04a1d7a7cd729c576bf3e3af7178b9d
+- HTML SHA-256: 68236583afe2b6f871662a13901e88e9ab36a64ca716c0085d455114a348aec8
+- PNG manifest SHA-256: 267fc1f8be3a5bfebcd6ad06e4464891de2978b619287fbeceacd02d75d2b7d8
+
+## Snowball · PRI-G01-S1-C01-003 · 681ae8535e924d898773c8719208aa19
+
+Number the five apples from right to left as ⑤ ④ ③ ② ①. The second apple from the left is fourth from the right. Counting the names preceding Hua gives two, so Hua is third among five. Removing Hua leaves Yun, Fang, An and Le. Fang has one person ahead, hence is second among four. Counting from the back would give An instead. Explicit reversal agreed with n + 1 − k for all 55 positions with 1 ≤ k ≤ n ≤ 10, including both ends and a singleton.
+
+The English answer now says four people, matching 共4人 without assuming ages. The two problems retain their original lists and ask for the front direction. The independent practice changes the total and asks for a person given a position. Card 5 answers card 4 immediately. The illustrated arrow runs left to right over five numbered dots with dot 2 highlighted.
+
+Inspected all six preview sheets at 180 and 360 px and the gallery. At native resolution the first 1320 rows are pixel-identical across platforms for each language. Reviewed the ten distinct card bodies at original scale with blank space collapsed, plus all 30 footer strips. Card 1 retains its title in the central square. The five circled numbers on card 2 are distinct. Card 3 now keeps 小乐 and 5 people together. Card 4 leaves room for the learner to count. Card 5 keeps the quantities and units together. Portrait text is intact and the three localized account labels and page numbers are clear.
+
+Human approval remains pending.
