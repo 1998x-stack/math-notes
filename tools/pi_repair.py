@@ -481,7 +481,6 @@ def filter_changes(topic, plan):
     from copy import deepcopy
     from communication import review
     from note_audit import measure, failures
-    from playwright.sync_api import sync_playwright
     source = originals(topic)
     parity(source)
     if not isinstance(plan.get("changes"), dict):
@@ -508,6 +507,7 @@ def filter_changes(topic, plan):
     if not changes:
         raise ValueError(f"no aligned edits: {rejected}")
     bad = set()
+    from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         page = browser.new_page(viewport={"width": 1150, "height": 1500})
