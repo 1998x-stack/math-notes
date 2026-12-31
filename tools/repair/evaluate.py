@@ -38,7 +38,7 @@ Check definitions, domains, assumptions, logical directions, lost/extraneous sol
 degeneracies, counterexamples, units and exact geometry. Independently derive examples and feedback,
 test boundaries and give reproducible exact evidence. Check language meaning, diagram labels,
 stage, platform, example, practice, next answer and leakage. Empty prerequisite list means unknown.
-A checker pass is not proof. Distinguish inconclusive results, do not invent defects. Use concise
+A checker pass is not proof. Distinguish inconclusive results, do not invent defects. Apply the documented mobile-art-direction criteria for the central square simulation. Inspect all content for clipping on each actual 3:4 card. Use concise
 public mathematical explanations. Answer with ONE JSON object, no fences or surrounding commentary.
 """
 AUDIT = """Independently audit the original. The candidate folder is a copy. Identify any missing editions.
@@ -287,10 +287,14 @@ class Evaluator:
                     "content-contract",
                     "teaching-and-assessment",
                     "quality-gates",
+                    "mobile-art-direction",
+                    "communication-eval",
                 )
             ),
         ]
         (area / "guidance.md").write_text("\n\n".join(p.read_text() for p in guidance))
+        last = json.loads(history[0]) if history else {}
+        prior_review = (last.get("diagnostics") or {}).get("review", {})
         info = dict(
             historical_hashes=archive,
             row=row,
@@ -299,7 +303,12 @@ class Evaluator:
             p0=[x for x in reviews if x["id"] == topic],
             edges=[x for x in links if x["topic"] == topic],
             knowledge=related[-12:],
-            prior=json.loads(history[0]).get("reason") if history else None,
+            prior=last.get("reason"),
+            unresolved_observations={
+                k: prior_review[k]
+                for k in ("semantics", "limitations")
+                if k in prior_review
+            },
             profiles=json.loads(
                 (ROOT / ".pi/skills/math-note-design/assets/profiles.json").read_text()
             ),
@@ -307,6 +316,7 @@ class Evaluator:
         project(area / "context.json", info)
         with j.tx():
             j.event("LOAD", d["op"], context=digest(info))
+        j.snapshot()
         a = ask(area, AUDIT, [], j, d["op"])
         fields(a, "outcome math semantics limitations")
         require(isinstance(a.get("findings"), list), "findings required")
@@ -372,6 +382,7 @@ class Evaluator:
         images = previews(stage)
         with j.tx():
             j.event("GATES", d["op"], result=result, images=len(images))
+        j.snapshot()
         # Independent pass receives the candidate and context, never the proposal.
         v = ask(
             area,

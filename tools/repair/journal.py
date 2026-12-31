@@ -273,6 +273,16 @@ class Journal:
                 "BLOCKED", old["op"], topic=old["topic"], reason=reason, retry=retry
             )
 
+    def defer_preflight(self, topic, reason, retry):
+        """Preserve an uncommitted topic without delaying other inspections."""
+        with self.tx():
+            require(not self.active() and self.next() == topic, "not an idle preflight")
+            self.db.execute(
+                "UPDATE sb_tasks SET state='blocked',reason=?,retry=?,attempts=attempts+1 WHERE topic=?",
+                (reason, retry, topic),
+            )
+            self.event("preflight-blocked", topic=topic, reason=reason, retry=retry)
+
     def invalidate(self, topic, reason):
         with self.tx():
             require(
@@ -306,13 +316,33 @@ class Journal:
         stale = [r for r in rows if r["receipt"] and r["state"] != "verified"]
         current = {d["topic"]: d for d in receipts}
         findings = {}
-        for d in receipts:
-            for g in d["evidence"]["audit"]["findings"]:
+        for row in self.db.execute(
+            "SELECT data FROM sb_operations WHERE phase IN ('FINALIZE','BLOCKED') ORDER BY rowid"
+        ):
+            d = json.loads(row[0])
+            evidence = d.get("evidence") or d.get("diagnostics") or {}
+            status = (
+                "current"
+                if current.get(d["topic"], {}).get("op") == d["op"]
+                else "historical"
+                if d.get("sha")
+                else "unverified"
+            )
+            if status == "unverified":
+                project(out / "evidence" / d["topic"] / (d["op"] + ".json"), d)
+            for g in evidence.get("audit", {}).get("findings", []):
                 key = digest(
                     [g[k].casefold().strip() for k in ("cause", "invariant", "scope")]
                 )
                 findings.setdefault(key, []).append(
-                    dict(**g, topic=d["topic"], sha=d["sha"], op=d["op"])
+                    dict(
+                        g,
+                        topic=d["topic"],
+                        sha=d.get("sha"),
+                        op=d["op"],
+                        status=status,
+                        id=g.get("id") or ("SB-" + key[:16]),
+                    )
                 )
         counts = Counter(r["state"] for r in rows)
         report = dict(
@@ -334,6 +364,27 @@ class Journal:
             unresolved=len(blocked),
             regression=counts["regression"],
             unique_findings=len(findings),
+            current_findings=sum(
+                any(g["status"] == "current" for g in group)
+                for group in findings.values()
+            ),
+            verified_regressions=sum(d["lane"] == "regression" for d in receipts),
+            evidence_only=sum(
+                d["evidence"]["audit"].get("lesson_outcome") == "clean"
+                for d in receipts
+            ),
+            needs_decision=[
+                r["topic"] for r in rows if r["state"] != "verified" and r["reason"]
+            ],
+            next_action=(
+                active["phase"] + " " + active["topic"]
+                if active
+                else "PREPARE " + self.next()
+                if self.next()
+                else "review blockers"
+                if blocked
+                else "independent final audit"
+            ),
             duplicates=sum(len(v) - 1 for v in findings.values()),
             failures=sum(e["kind"] == "failure" for e in events),
             last_event=events[-1],

@@ -118,6 +118,12 @@ def failure(exc):
     return kind, digest([kind, normalized]), message
 
 
+def history_attempts(j, topic):
+    return j.db.execute(
+        "SELECT attempts FROM sb_tasks WHERE topic=?", (topic,)
+    ).fetchone()[0]
+
+
 def step(j, action, topic=None):
     rows = {r["id"]: r for r in catalog.load()}
     branch = git(ROOT, "branch", "--show-current")
@@ -163,11 +169,21 @@ def step(j, action, topic=None):
         ).fetchone()[0]
         print(t, kind, message, flush=True)
         if (
+            not d
+            and kind == "ValueError"
+            and message in ("uncommitted topic", "uncommitted report")
+        ):
+            j.defer_preflight(t, message, int(time.time()) + 3600 if count == 1 else 0)
+        elif (
             d
             and d["phase"] in ("PREPARE", "STAGE", "VERIFY")
             and kind not in ("git-lock", "provider")
         ):
-            retry = int(time.time()) + 3600 if count == 1 else 0
+            retry = (
+                int(time.time()) + 3600
+                if count == 1 and history_attempts(j, t) < 3
+                else 0
+            )
             j.block(d, message, retry, evaluator.diagnostics)
             shutil.rmtree(j.out / "work" / d["op"], ignore_errors=True)
         else:
@@ -235,6 +251,11 @@ def main():
         with Journal(QUEUE, OUT) as j:
             result = step(j, args.action, args.topic)
     except BlockingIOError:
+        if args.action == "once":
+            print(
+                "Controller lock held. Deferring without a second writer.", flush=True
+            )
+            return 75
         if args.action == "status" and (OUT / "checkpoint.json").exists():
             print((OUT / "checkpoint.json").read_text())
             return 0

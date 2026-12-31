@@ -190,3 +190,30 @@ run(root, '' if (root/'.state/snowball/backoff.json').exists() else 'GIT')
         )
         (out / "STOP").touch()
         self.assertEqual(supervise(["must-not-run"], out), 2)
+
+    def test_preflight_and_blocked_provenance(self):
+        root = self.sandbox()
+        with seed(root) as j:
+            j.seed(["A", "B"], "work", "base", 2)
+            j.defer_preflight("A", "uncommitted topic", 0)
+            self.assertEqual(j.next(), "B")
+            finding = dict(cause="cause", invariant="rule", scope="lesson", id="test")
+            attempt = j.start("B")
+            j.block(attempt, "no proof", evidence={"audit": {"findings": [finding]}})
+            snap = j.snapshot()
+            self.assertEqual(
+                (snap["current_findings"], snap["unique_findings"]), (0, 1)
+            )
+            registry = json.loads((j.out / "gotchas.json").read_text())
+            self.assertEqual(next(iter(registry.values()))[0]["status"], "unverified")
+            self.assertEqual(
+                json.loads(
+                    (j.out / "evidence/B" / (attempt["op"] + ".json")).read_text()
+                )["reason"],
+                "no proof",
+            )
+            j.invalidate("B", "new evidence")
+            j.block(
+                j.start("B"), "still open", evidence={"audit": {"findings": [finding]}}
+            )
+            self.assertEqual(j.snapshot()["duplicates"], 1)
