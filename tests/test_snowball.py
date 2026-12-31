@@ -1,0 +1,192 @@
+"""Exercise the real Git, SQLite and filesystem boundary in disposable repositories."""
+
+import json
+import os
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from tools import repair_queue
+from tools.repair.journal import Journal, PHASES, migrate
+from tools.repair.transaction import Operation, git
+
+FILE = "zh-CN/wechat/content.json"
+
+
+def seed(root):
+    j = Journal(root / "queue", root / ".state/snowball")
+    return j
+
+
+def run(root, point="", evaluator=None):
+    def crash(name):
+        if name == point:
+            os._exit(72)
+
+    def evaluate(stage, d):
+        (stage / FILE).write_text("partial")
+        crash("EXPORT")
+        (stage / FILE).write_text("new")
+        return {
+            "audit": {"outcome": "repair", "math": "fixture", "findings": []},
+            "review": {
+                "verdict": "pass",
+                "independent": "fixture",
+                "visual": "fixture",
+                "strength": "test",
+            },
+            "gates": {"ok": True},
+        }
+
+    with seed(root) as j:
+        j.seed(["A", "B"], "work", git(root, "rev-parse", "HEAD"), 2)
+        if not list(j.receipts()):
+            Operation(
+                j, root, "notes/A", lambda: {"rule": 1}, evaluator or evaluate, crash
+            ).run("A")
+        return j.snapshot()
+
+
+class Recovery(unittest.TestCase):
+    def sandbox(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name).resolve()
+        git(root, "init", "-q", "-b", "work")
+        git(root, "config", "user.name", "Fixture")
+        git(root, "config", "user.email", "fixture@example.invalid")
+        git(root, "config", "commit.gpgsign", "false")
+        p = root / "notes/A" / FILE
+        p.parent.mkdir(parents=True)
+        p.write_text("old")
+        (p.parent / "publication.json").write_text("reviewing")
+        (root / "user").write_text("unrelated")
+        git(root, "add", ".")
+        git(root, "commit", "-qm", "initial")
+        (root / "user").write_text("untouched")
+        git(root, "add", "user")
+        repair_queue.connect(root / "queue").close()
+        return root
+
+    def crash(self, root, point):
+        code = "import sys;sys.path.insert(0,'tests');from test_snowball import run,Path;run(Path(sys.argv[1]),sys.argv[2])"
+        p = subprocess.run(
+            [sys.executable, "-c", code, str(root), point],
+            cwd=Path(__file__).resolve().parents[1],
+        )
+        self.assertEqual(p.returncode, 72)
+
+    def test_process_death(self):
+        for point in (*PHASES, "EXPORT", "COPY", "INDEX", "GIT"):
+            with self.subTest(point=point):
+                root = self.sandbox()
+                self.crash(root, point)
+                with seed(root) as j:
+                    j.out.mkdir(parents=True, exist_ok=True)
+                    for name in ("manifest.json", "checkpoint.json", "events.jsonl"):
+                        (j.out / name).write_text("broken")
+                self.assertEqual(run(root)["verified"], 1)
+                self.assertEqual(run(root)["next"], "B")
+                self.assertEqual(git(root, "rev-list", "--count", "HEAD"), "2")
+                self.assertEqual(git(root, "diff", "--cached", "--name-only"), "user")
+                self.assertEqual((root / "notes/A" / FILE).read_text(), "new")
+                self.assertEqual(
+                    json.loads((root / ".state/snowball/manifest.json").read_text())[
+                        "ids"
+                    ],
+                    ["A", "B"],
+                )
+
+    def test_conflicts(self):
+        for point in ("VERIFY", "APPLY", "COPY", "COMMIT", "GIT"):
+            with self.subTest(point=point):
+                root = self.sandbox()
+                self.crash(root, point)
+                p = root / "notes/A" / FILE
+                p.write_text("human")
+                with self.assertRaises(ValueError):
+                    run(root)
+                self.assertEqual(p.read_text(), "human")
+                with seed(root) as j:
+                    self.assertFalse(list(j.receipts()))
+
+    def test_locks(self):
+        root = self.sandbox()
+        with seed(root) as j:
+            with self.assertRaises(BlockingIOError), seed(root):
+                pass
+            repair_queue.meta(j.db, "snowball.owner", "stale")
+            with self.assertRaises(ValueError), j.tx():
+                pass
+        self.crash(root, "COMMIT")
+        lock = root / ".git/index.lock"
+        lock.touch()
+        with self.assertRaises(RuntimeError):
+            run(root)
+        self.assertTrue(lock.exists())
+        lock.unlink()
+        self.assertEqual(run(root)["verified"], 1)
+
+    def test_unauthorized(self):
+        def bad(stage, d):
+            (stage / FILE).with_name("publication.json").write_text("published")
+            return {}
+
+        root = self.sandbox()
+        with self.assertRaisesRegex(ValueError, "out of scope"):
+            run(root, evaluator=bad)
+        self.assertEqual(
+            (root / "notes/A" / FILE).with_name("publication.json").read_text(),
+            "reviewing",
+        )
+
+    def test_migration_order_and_regression(self):
+        root = self.sandbox()
+        with seed(root) as j:
+            migrate(j.db)
+            with self.assertRaises(ValueError):
+                j.seed(["A", "A"], "work", "base", 2)
+            j.seed(["A", "B"], "work", "base", 2)
+            with self.assertRaises(sqlite3.IntegrityError):
+                j.db.execute("DELETE FROM sb_events")
+            with self.assertRaises(ValueError):
+                j.seed(["A", "C"], "work", "base", 2)
+        run(root)
+        with seed(root) as j:
+            j.seed(["A", "B"], "work", "base", 2)
+            j.invalidate("A", "rules")
+            self.assertEqual(j.next(), "A")
+            self.assertEqual(j.snapshot()["stale"], 1)
+            j.block(j.start("A"), "no proof")
+            self.assertEqual(j.next(), "B")
+            self.assertEqual(j.snapshot()["verified"], 0)
+            repair_queue.meta(j.db, "snowball.schema", "99")
+            with self.assertRaises(ValueError):
+                migrate(j.db)
+
+    def test_supervisor_resumes_real_worker_after_git_success(self):
+        from tools.repair.snowball import supervise
+
+        root = self.sandbox()
+        out = root / ".state/snowball"
+        out.mkdir(parents=True)
+        code = """import sys
+sys.path.insert(0,'tests')
+from test_snowball import run,Path
+root=Path(sys.argv[1])
+run(root, '' if (root/'.state/snowball/backoff.json').exists() else 'GIT')
+"""
+        delays = []
+        self.assertEqual(
+            supervise([sys.executable, "-c", code, str(root)], out, delays.append), 0
+        )
+        self.assertEqual(delays, [30])
+        self.assertEqual(git(root, "rev-list", "--count", "HEAD"), "2")
+        self.assertEqual(
+            json.loads((out / "checkpoint.json").read_text())["verified"], 1
+        )
+        (out / "STOP").touch()
+        self.assertEqual(supervise(["must-not-run"], out), 2)
