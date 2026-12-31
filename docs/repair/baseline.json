@@ -1,0 +1,104 @@
+{
+  "sha": "4cf0e9852860ad7cfb8ba4700038edf96d3c43b9",
+  "platform": "macOS-27.4-arm64-arm-64bit",
+  "python": "3.12.16",
+  "sqlite": "3.55.0",
+  "git": "2.56.1",
+  "node": "26.15.0",
+  "codex": "0.180.0",
+  "model": "gpt-6.3-astra (connectivity probe)",
+  "skill": "4.0.0",
+  "chromium": "161.0.8219.4",
+  "packages": {
+    "pillow": "12.3.0",
+    "playwright": "1.66.1",
+    "jsonschema": "4.26.0",
+    "sympy": "1.14.0"
+  },
+  "runs": [
+    {
+      "command": "python tools/catalog.py",
+      "exit": 0,
+      "sha256": "d6e62ae4ba8f6c08172a8b461342b08b7c9f91ad664c6a21ba914e174bcc01d3",
+      "summary": "{\"topics\": 1138, \"grade_groups\": 22, \"domains\": 21, \"edges\": 169, \"candidates\": 70}"
+    },
+    {
+      "command": "python tools/catalog_quality.py",
+      "exit": 0,
+      "sha256": "06d85187f9d45d0f546f50be4866570749e130dc7106badd3fcb40c96a070264",
+      "summary": "ish_titles\": [],\n    \"related_terms\": []\n  },\n  \"independent_mathematical_review_complete\": false,\n  \"scope\": \"Completeness and candidate triage only; an isolated node or repeated title is not automatically an error.\"\n}"
+    },
+    {
+      "command": "python tools/persistent_state.py status --json",
+      "exit": 0,
+      "sha256": "24d0cbc8fcccab4f048d1b62d7c64445b21b624cacde63a43a7ad80202a47135",
+      "summary": "xpected_topics\": 1071, \"counts\": {\"completed\": 881, \"verified_no_change\": 190}, \"digest\": \"fad48c680dd65bcf7b613b14c75e877193fc648f0de6a4e92dc9d05a6a1fdf21\", \"outstanding\": [], \"actionable\": [], \"external_blockers\": []}"
+    },
+    {
+      "command": "python tools/build_site.py",
+      "exit": 0,
+      "sha256": "1df128f8abd89fe283ef6eb0d38d28b54170393a8a5137e54160c4de4cf9fd94",
+      "summary": "\"snapshot_blocked_topics\": 2, \"asset_complete_snapshot_topics\": 2, \"is_live_queue\": false, \"produced_topics\": 1071, \"complete_topics\": 1071, \"automated_asset_validated_variants\": 6426, \"editorial_approved_variants\": 0}"
+    },
+    {
+      "command": "python -m unittest discover -s tests -v",
+      "exit": 0,
+      "sha256": "69dc4300c78029ac1e3a8a2c2bb90c46046e8a3d1700e4b0d4a522c06659186f",
+      "summary": "ref (test_workflows.RecoveryWorkflowTests.test_write_recovery_is_manual_and_pinned_to_trusted_ref) ... ok\n\n----------------------------------------------------------------------\nRan 181 tests in 317.021s\n\nOK (skipped=1)"
+    },
+    {
+      "command": "python tests/browser_smoke.py",
+      "exit": 0,
+      "sha256": "381901bcba431017872a134a594c09681921deaa67e26ea35b698ee530c7275e",
+      "summary": "n3.12/socketserver.py\", line 845, in write\n    self._sock.sendall(b)\nBrokenPipeError: [Errno 32] Broken pipe\n----------------------------------------\nDesktop + mobile: navigation, layout widths, search, PNG, ZIP passed."
+    },
+    {
+      "command": "python tools/validate_schema.py",
+      "exit": 0,
+      "sha256": "b4098faf19081846fee4a0e90bab802de69384f60b421432d6063c4d97fa1792",
+      "summary": "JSON Schema 2020-12: 1138 topics and 6426 publications validated, no errors."
+    },
+    {
+      "command": "python tools/scaffold.py",
+      "exit": 0,
+      "sha256": "849f332e345b6b377663a165734e4e53f56d86e414aa524b94e6783fcaabe69c",
+      "summary": "1138 topic workspaces / 6828 edition slots"
+    },
+    {
+      "command": "python -m unittest discover -s scripts/tests -v",
+      "exit": 0,
+      "sha256": "2cc9e1616965cf546a05882cc67a07d5bb425d7fb883e73d3cba0178f7fda762",
+      "summary": "_readonly_report_never_exports_raw_errors (test_triage.TriageTests.test_readonly_report_never_exports_raw_errors) ... ok\n\n----------------------------------------------------------------------\nRan 85 tests in 6.031s\n\nOK"
+    },
+    {
+      "command": "python -m unittest discover -s .pi/skills/math-note-design/evals -v",
+      "exit": 0,
+      "sha256": "7ed1df0216d22d3938e83d02b7ea5dca15e722720831165bb7998dd7ef28b4c6",
+      "summary": "_schema_alignment) ... ok\ntest_unknown_and_invalid (test_symbolic_checks.SymbolicTests.test_unknown_and_invalid) ... ok\n\n----------------------------------------------------------------------\nRan 118 tests in 2.478s\n\nOK"
+    },
+    {
+      "command": "python -m unittest discover -s scripts/formulas -v",
+      "exit": 0,
+      "sha256": "e4d797e88ca402f1ac7878bed783ab1c0f97ca0eeb49ab205bc25dad52fc55ef",
+      "summary": "test_reject_invalid_numeric_relations (test_registry.FormulaRegistryTests.test_reject_invalid_numeric_relations) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 22.468s\n\nOK"
+    },
+    {
+      "command": "python scripts/formulas/compile_registry.py --check",
+      "exit": 0,
+      "sha256": "7b1724ad2fffb018d07d28d69af7ac5d899ecc07fcada64d4898ea91c3f11382",
+      "summary": "6,\"statuses\":{\"REVIEW_REQUIRED\":650,\"VERIFIED_SYMBOLIC\":26},\"verified_statements\":32}},\"scope\":\"All source strings indexed; only explicit numeric relations and curated CAS statements verified. Not topic certification.\"}"
+    },
+    {
+      "command": "python tools/p0_audit.py --output _p0_audit",
+      "exit": 0,
+      "sha256": "49d0161be303e901329bd82dc3b5db9e4398cf3703233fa36d4f123819a24f48",
+      "summary": "ence_edges\": 68,\n  \"new_evidence_edges_present\": 68,\n  \"isolated_topics\": 918,\n  \"dag_layers\": 7,\n  \"independent_review_status\": \"pending; machine inventory and targeted corrections are not full mathematical approval\"\n}"
+    },
+    {
+      "command": "python -m unittest tests.test_repair_queue tests.test_pi_repair tests.test_persistent_state tests.test_state_persistent_extension tests.test_topic_tools tests.test_gitignore_contract -v",
+      "exit": 0,
+      "sha256": "d322d879d387c0e902644252a5af93cb6a5e8a46e111aa15840ebcae267e878f",
+      "summary": "tract.test_no_tracked_file_is_ignored)\nThe invariant behind every AGENTS.md data rule: nothing tracked is hidden. ... ok\n\n----------------------------------------------------------------------\nRan 91 tests in 5.851s\n\nOK"
+    }
+  ]
+}
