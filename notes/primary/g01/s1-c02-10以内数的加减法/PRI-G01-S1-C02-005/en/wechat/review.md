@@ -39,3 +39,12 @@ The opening question now gives the empty-nest condition in both languages. The e
 Inspected phone previews, native-scale content with blank rows collapsed and the six sets of footers. The first 1320 rows agree across platforms by language. The example shows each intermediate number, and the practice shows no final value before the next card. The revised English cover keeps 3 more together. Both final prompts fit on a single line. The gallery progresses from two counters to five and then crosses one out.
 
 Human approval remains pending.
+
+
+## Snowball asset binding · 2ba4f058bef146c0978e8bd75dec104b
+
+The preceding asset hashes identify historical revision `0c636b1deb2baa1e29a92662e9bb7fc4f3132e22`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 63da53ba71ded2cb9008fdc9ee1c423f33cee919befc0a1637abdee87ab43737
+- HTML SHA-256: a78a979fedf56ad8ad549eecf4237fc492a3718a1679fc20d4ae4c861fc3a72c
+- PNG manifest SHA-256: ccba9f0a453217c918ff10d9687bcb7c1a434adcfd3eba12f0f303ecee8d5ccb
