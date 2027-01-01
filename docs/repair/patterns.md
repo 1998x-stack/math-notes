@@ -32,3 +32,28 @@ disk loss, an unavailable provider, abandoned native Git locks or a machine rebo
 * Changes to the watched tools, tests, Skill, scripts, schemas and dependency versions
   conservatively invalidate prior receipts. Alternate primary and regression work
   when both are available. All old evidence remains available by operation ID.
+
+## SB-011 · Interrupted independent review
+
+Operation faa4355335bf4c989b46f8115779a40f on PRI-G01-S1-C02-002 recorded the
+proposal in SQLite event 182 and passed asset checks at 183. The review hit
+a usage limit at 184. Four further audit requests then hit the same limit.
+Rebuilding the saved proposal reproduced all six recorded manifest digests.
+
+Only reuse a proposal for the same active STAGE operation, base, pristine
+candidate, source and validator fingerprints, reviewer context, guidance and
+audit prompt. Compare the saved proposal digest. Missing or incompatible
+bindings require a fresh audit. A damaged bound proposal is an error.
+Reconstruct and check the candidate, and always require a separate review.
+The recovery fixture interrupts a staged write during the first verification
+attempt. After reopening the same SQLite database, one audit and two candidate
+evaluations yield one Git commit. No approval is cached.
+
+## SB-012 · Attachment boundary
+
+The review of PRI-G01-S1-C02-001 reported a nonexistent image named `-`
+in addition to the 37 real attachments. PRI-G01-S1-C02-002 had a similar
+diagnostic with 43 images. Codex accepts multiple files per image option.
+Terminate option parsing before the stdin marker. The argument fixture checks
+this exact boundary. Keep the image-count and visual-verdict requirements.
+Recheck earlier receipts and the affected blocked review individually.

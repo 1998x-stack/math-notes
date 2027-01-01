@@ -217,3 +217,104 @@ run(root, '' if (root/'.state/snowball/backoff.json').exists() else 'GIT')
                 j.start("B"), "still open", evidence={"audit": {"findings": [finding]}}
             )
             self.assertEqual(j.snapshot()["duplicates"], 1)
+
+    def test_review_outage_replays_proposal_only(self):
+        from unittest.mock import patch
+        from tools.repair import evaluate
+
+        root = self.sandbox()
+        calls = []
+        verdict_attempts = []
+
+        def propose(*args):
+            calls.append(args[-1])
+            return dict(
+                outcome="clean",
+                math="fixture",
+                semantics="fixture",
+                limitations="fixture",
+                findings=[],
+            )
+
+        def evaluate_candidate(stage, operation):
+            (stage.parent / "guidance.md").write_text("fixture v1")
+            a = evaluate.audit_proposal(j, operation, stage.parent, {"row": "A"})
+            verdict_attempts.append(a["outcome"])
+            if len(verdict_attempts) == 1:
+                (stage / FILE).write_text("interrupted export")
+                raise ConnectionError("review usage limit")
+            return dict(
+                audit=a,
+                gates={"ok": True},
+                review=dict(
+                    verdict="pass",
+                    independent="fixture",
+                    visual="fixture",
+                    strength="fixture",
+                ),
+            )
+
+        with patch.object(evaluate, "ask", side_effect=propose):
+            with seed(root) as j:
+                j.seed(["A", "B"], "work", git(root, "rev-parse", "HEAD"), 2)
+                with self.assertRaises(ConnectionError):
+                    Operation(j, root, "notes/A", lambda: 1, evaluate_candidate).run(
+                        "A"
+                    )
+                op = j.active()["op"]
+                self.assertEqual(list(j.receipts()), [])
+            with seed(root) as j:
+                j.seed(["A", "B"], "work", git(root, "rev-parse", "HEAD"), 2)
+                result = Operation(
+                    j, root, "notes/A", lambda: 1, evaluate_candidate
+                ).run("A")
+                self.assertEqual((calls, verdict_attempts), ([op], ["clean", "clean"]))
+                self.assertEqual(result["op"], op)
+                self.assertEqual((root / "notes/A" / FILE).read_text(), "old")
+                self.assertEqual(j.snapshot()["verified"], 1)
+                self.assertEqual(git(root, "rev-list", "--count", "HEAD"), "2")
+
+    def test_proposal_scope_and_attachment_separator(self):
+        from unittest.mock import patch
+        from tools.repair import evaluate
+        from tools.repair.transaction import hashes
+
+        root = self.sandbox()
+        area = root / "area"
+        area.mkdir()
+        stage = area / "candidate"
+        stage.mkdir()
+        guide = area / "guidance.md"
+        guide.write_text("before")
+        with seed(root) as j:
+            j.seed(["A", "B"], "work", "base", 2)
+            op = j.start("A", before=hashes(stage))
+            op = j.advance(op, "STAGE")
+            good = dict(
+                outcome="clean",
+                math="fixture",
+                semantics="fixture",
+                limitations="fixture",
+                findings=[],
+            )
+            with patch.object(evaluate, "ask", return_value=good) as ask:
+                for info in (1, 1, 2):
+                    evaluate.audit_proposal(j, op, area, info)
+                self.assertEqual(ask.call_count, 2)
+                guide.write_text("after")
+                evaluate.audit_proposal(j, op, area, 2)
+                self.assertEqual(ask.call_count, 3)
+                (stage / "changed").touch()
+                with self.assertRaisesRegex(ValueError, "pristine"):
+                    evaluate.audit_proposal(j, op, area, 2)
+                with self.assertRaisesRegex(ValueError, "stale"):
+                    evaluate.audit_proposal(j, dict(op, op="stale"), area, 2)
+            with patch.object(evaluate.subprocess, "Popen") as start:
+                start.return_value.poll.return_value = 1
+                start.return_value.returncode = 1
+                with self.assertRaises(ConnectionError):
+                    evaluate.ask(area, "fixture", [area / "card.png"], j, op["op"])
+                self.assertEqual(
+                    start.call_args.args[0][-4:],
+                    ["-i", str(area / "card.png"), "--", "-"],
+                )

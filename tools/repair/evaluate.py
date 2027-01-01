@@ -89,7 +89,9 @@ def ask(area, prompt, images, journal, op, timeout=1500):
         stdin.write((RULES + prompt).encode())
         stdin.seek(0)
         p = subprocess.Popen(
-            args + ["-"],
+            # The image flag accepts multiple values. End option parsing before
+            # the stdin marker so it cannot become a phantom image named "-".
+            args + ["--", "-"],
             cwd=area,
             stdin=stdin,
             stdout=log,
@@ -251,6 +253,58 @@ def gates(stage, row):
     )
 
 
+def audit_proposal(journal, operation, area, info):
+    """Replay a completed proposal only for this exact STAGE input.
+
+    Never reuse an independent verdict. The transaction reconstructs the
+    candidate, runs all asset gates and requests a new review on every retry.
+    """
+    op = operation["op"]
+    journal.fence()
+    require(
+        operation["phase"] == "STAGE" and journal.active() == operation,
+        "stale proposal request",
+    )
+    require(hashes(area / "candidate") == operation["before"], "candidate not pristine")
+    binding = digest(
+        {
+            "operation": operation,
+            "info": info,
+            "guidance": digest((area / "guidance.md").read_bytes()),
+            "request": RULES + AUDIT,
+        }
+    )
+    row = journal.db.execute(
+        "SELECT seq,detail FROM sb_events WHERE op=? AND kind='AUDIT' ORDER BY seq DESC LIMIT 1",
+        (op,),
+    ).fetchone()
+    cached = json.loads(row["detail"]) if row else {}
+    if cached.get("binding") == binding:
+        proposal = cached["audit"]
+        require(digest(proposal) == cached["proposal_hash"], "corrupt proposal")
+        with journal.tx():
+            journal.event("audit-replayed", op, source_seq=row["seq"], binding=binding)
+    else:
+        proposal = ask(area, AUDIT, [], journal, op)
+        fields(proposal, "outcome math semantics limitations")
+        require(isinstance(proposal.get("findings"), list), "findings required")
+        for finding in proposal["findings"]:
+            fields(
+                finding,
+                "cause invariant scope severity path symptom reproduction correction exceptions failed_attempts",
+            )
+        with journal.tx():
+            require(journal.active() == operation, "stale proposal writer")
+            journal.event(
+                "AUDIT",
+                op,
+                audit=proposal,
+                binding=binding,
+                proposal_hash=digest(proposal),
+            )
+    return proposal
+
+
 class Evaluator:
     def __init__(self, j, rows):
         self.j, self.rows, self.diagnostics = j, rows, {}
@@ -317,17 +371,8 @@ class Evaluator:
         with j.tx():
             j.event("LOAD", d["op"], context=digest(info))
         j.snapshot()
-        a = ask(area, AUDIT, [], j, d["op"])
-        fields(a, "outcome math semantics limitations")
-        require(isinstance(a.get("findings"), list), "findings required")
-        for finding in a["findings"]:
-            fields(
-                finding,
-                "cause invariant scope severity path symptom reproduction correction exceptions failed_attempts",
-            )
+        a = audit_proposal(j, d, area, info)
         self.diagnostics.update(audit=a)
-        with j.tx():
-            j.event("AUDIT", d["op"], audit=a)
         require(
             a["outcome"] in ("clean", "repair")
             and len(list(stage.glob("*/*/content.json"))) == 6,
@@ -381,7 +426,13 @@ class Evaluator:
         before = hashes(stage)
         images = previews(stage)
         with j.tx():
-            j.event("GATES", d["op"], result=result, images=len(images))
+            j.event(
+                "GATES",
+                d["op"],
+                result=result,
+                images=len(images),
+                candidate=digest(before),
+            )
         j.snapshot()
         # Independent pass receives the candidate and context, never the proposal.
         v = ask(
