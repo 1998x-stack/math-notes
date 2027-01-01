@@ -28,3 +28,12 @@ Edition: zh-CN/xiaohongshu
 - 演算　独立核验：正方体是6个面都为同样大正方形的立体图形。A给出6个同样大的正方形面，满足条件；B是四棱锥，共5个面，其中4个是三角形、1个是正方形，面数和面形都不符合，故B不是正方体。练习核验：第4页只给出A、B特征并设问，未提前给出答案；第5页答案为A，并补充B的面数和三角形面两条排除理由。
 - 另一次模型复核　逐页核对：封面与讲解均准确表述正方体有6个同样大的正方形面；正方体图中“可见3个面、其余3个被挡住”的说明数学上成立，但不据此确认像素或具体图形；展开图说明强调可将全部6个面平铺计数，与例题一致。练习中A为6个同样大的正方形面，符合正方体特征；B仅有5个面且含4个三角形，不可能是正方体，故答案A及检查理由正确，练习未在前页原样解答，也不存在偷换条件。中文答案相较原题补充了“有三角形面”，仍正确且更充分；英文与中文条件、结论一致。gallery_alt中“3个面可见、另3个隐藏”的数学说明与正文一致，未据其确认图像。未发现实质缺陷或关键推理缺失。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · 43fc830d4b24483baca044f6d243ac99
+
+The preceding asset hashes identify historical revision `2c1311bfbfd61ea040f5c79f5de0b849ea21bda1`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 3794959a14e51d8f0d6e918f9e619e2d6c428a5687c1251fe846619190d84dec
+- HTML SHA-256: d1ae58a477a1dbf63e7066b383f64e201a3d9ea61d37c748650cea4781833275
+- PNG manifest SHA-256: f40b691d76bfe9e4e214cda19c43c898e6df15f6397abc96a51fbc1e18d0e190
