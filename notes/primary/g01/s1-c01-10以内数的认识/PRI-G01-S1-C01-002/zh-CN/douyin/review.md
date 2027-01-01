@@ -40,3 +40,12 @@ Preserve the historical review and append verified current hashes with the prior
 Split image records cover every card at full and phone scales plus preview sheets and the gallery figure. Card 01 across platforms shows clear headers, title 'Numbers 0–10'/'认识0–10', lead and quantities block, green Goal/学习目标 rule, and correct footer/counter 01/08 with no collision or clipping. Card 02 shows all eleven numerals 0–10 in two rows, 'Meaning of 0'/'0的含义', 'Counting'/'数物体', Notice/观察, and 02/08 cleanly. Cards 03–05 show centered 0–3, 4–7, and 8,9,10 digit bands respectively, writing-practice text, Notice/观察, and counters 03/08–05/08 without overlap. Card 06 shows exactly three dark dots matching the written 3, with Try the method/跟着做 and 06/08. Card 07 shows four evenly spaced dark squares in a 2×2 panel, dashed divider, prompt and Try first/先自己做, with generous blank space and 07/08. Card 08 shows '4  9' and the stated 4 squares/9 answers, Check/核对 text and 08/08. On all platforms the footers are fully present and legible, including the Chinese account names; dark-green text on cream and pale-green panels has strong contrast; no card record reports collisions, clipping, cut glyphs, or counter errors. The gallery figure shows empty, three-dot, and two-row ten-dot boxes labelled 0, 3, 10 with legible labels and no clipping. Contact-sheet thumbnails are small by composite layout only; the full-size cards and phone-scale renders are clean. Per-image records support no defect on either of the two contested points; I did not perform direct pixel measurements.
 
 Human visual review NOT_RUN. Publication unchanged.
+
+
+## Snowball asset binding · 29ce2f4841d9407591377cdd4f7aa3f4
+
+The preceding asset hashes identify historical revision `bde0170f073568f3e823124983414c4685dbf8d3`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: cc3b90e5fab963c72589a718eb1cbd7fe17d88fb09150ffcb3b0b15d0dba38a6
+- HTML SHA-256: 9d8b18bd6716f1415f813370a53b3368f3ed5fb71af80f9a358372862b5c58f4
+- PNG manifest SHA-256: 0ddb63ae018c7332d8c54fbd6680cee68edad72ca4fd22576e996d711b10e1bd
