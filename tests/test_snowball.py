@@ -79,6 +79,24 @@ class Recovery(unittest.TestCase):
         )
         self.assertEqual(p.returncode, 72)
 
+    def test_stale_render_detection(self):
+        from unittest.mock import patch
+        from tools.repair import evaluate
+
+        root = self.sandbox()
+        stage = root / "stage"
+        for slot in ("en/wechat", "zh-CN/wechat"):
+            folder = stage / slot
+            folder.mkdir(parents=True)
+            (folder / "content.json").write_text('{"cards":[]}')
+            (folder / "note.html").write_text("old")
+        with patch.object(evaluate, "build", return_value="new"):
+            self.assertEqual(
+                evaluate.stale_renders(stage), ["en/wechat", "zh-CN/wechat"]
+            )
+        with patch.object(evaluate, "build", return_value="old"):
+            self.assertEqual(evaluate.stale_renders(stage), [])
+
     def test_split_visual_batches_for_image_limit(self):
         from unittest.mock import patch
         from tools.repair import evaluate

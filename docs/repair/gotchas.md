@@ -16,3 +16,4 @@ Exact normalized triples share a key. Similar wording alone does not establish e
 | SB-014 | Mobile matcha/lavender takeaway keeps desktop left border after padding reset | [CSS cascade](abstractions.md#sb-014), [probe fixture](../../tests/test_pi_repair.py) |
 | SB-015 | Split image passes disagree in wording and lose attachment evidence | [Visual batches](patterns.md#sb-015), [batch fixture](../../tests/test_snowball.py) |
 | SB-016 | External systemic commit moves HEAD during an active operation | [Base discipline](patterns.md#sb-016) |
+| SB-017 | Shared Skill renderer change leaves committed note.html/PNG stale | [Stale re-export](patterns.md#sb-017), [sync fixture](../../tests/test_snowball.py) |

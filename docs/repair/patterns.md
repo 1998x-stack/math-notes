@@ -114,3 +114,15 @@ the prior evidence stays in SQLite. Always check that no active operation exists
 before committing outside the controller, or reconcile and retry the affected
 topic after a systemic change. Never rewrite the operation base or delete the
 lock to force recovery.
+
+## SB-017 · Stale rendered editions after a shared Skill change · v1
+
+Changing `assets/card.css` changes `build(content.json)` for every existing
+edition. A clean topic audit that returns no content changes would otherwise
+run gates against an old `note.html`, fail or hide stale renderings, and block
+without a repair path. The evaluator now compares every `note.html` with the
+current `build(content.json)`. When content is unchanged but any edition is
+stale, it records an evidence-only SB-017 finding and re-exports the six editions
+with the current Skill before gates and independent review. Content, practice
+linkage and publication stay unchanged. The fixture patches the builder to check
+stale detection; real re-exports are verified by the browser and ZIP gates.
