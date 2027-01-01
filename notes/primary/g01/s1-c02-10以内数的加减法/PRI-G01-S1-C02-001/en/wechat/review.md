@@ -38,3 +38,24 @@ The preceding asset hashes identify historical revision `7fad4637d6fd47980ecb1f4
 - Content SHA-256: ed5f902997f844e6e464a738c92704d0609d0fe5187d2298917eb5adb2ffc72d
 - HTML SHA-256: ccf8a4cacfe13dc6cbece0f006392856b59af0b4766f5cac39e0c4c1f76bdc63
 - PNG manifest SHA-256: feed15d071539a81735fd0c3d15031a59ab703f6f4432245e1e2f52ace56abdc
+
+
+## Snowball asset binding · 116ac21e440e4f20a9810c65916d458e
+
+The preceding asset hashes identify historical revision `02a9ecb22fdf158f6aa750c4f7e272a61375ceb3`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 9cd86c64af2cb770263ad966a69e7c396bd731357f88a9b8c027dab7ee3e6bbb
+- HTML SHA-256: 2a25fa144b2f0b604854a2f3a6ad945a90557d96664da4186c50c55a027a8be3
+- PNG manifest SHA-256: 13dc329c2faae80c7463df752cf8f92487b9bfd966240873ab245080e06d9161
+
+
+## Snowball · PRI-G01-S1-C02-001 · 116ac21e440e4f20a9810c65916d458e
+
+Independent arithmetic check: 2+1=3 by joining two and one, equivalently count on one from 2 to 3; 3+2=5 by counting all five or counting on two from 3 through 4,5. The answer card's check uses exactly two count-on steps and matches 3+2=5. The concept statement 'both sides of = have the same value' and 'addend + addend = sum' / '加数 + 加数 = 和' hold for the nonnegative integers used at this primary stage; substituting the visible examples gives 2+1=3 and 3+2=5. Example diagrams contain exactly 2 circles plus 1 circle; practice diagrams contain exactly 3 circles plus 2 squares, with no extra shapes. The practice page asks 'How many altogether?' without printing 5 or 3+2=5, and card 5 is explicitly linked by question_id/answer_to PRI-G01-S1-C02-001-q1. No fractions, geometry, negative values or hidden conditions arise; the topic's source description and formulas are preserved.
+
+Replace only the English card 5 cue 'Check' with 'Remember' using changes key en.5.cue; keep the card eyebrow/title, block heading 'Check', takeaway text, formula, answer linkage, and all Chinese text unchanged.
+Preserve the historical review and append verified current hashes with the prior commit.
+
+Per the 37 split image records, all 30 full-resolution cards are sharp and readable at full and phone scales. Card 1: header, eyebrow, title, lead, Goal block and Remember takeaway fit; English title wraps to two lines, Chinese to one line; no collisions or clipping. Card 2: 'Meet the plus sign'/'认识加号', plus-sign explanation and addend+addend=sum line fit; English body wraps cleanly after '=', Chinese remains legible. Card 3: 2+1=3 is centered between rules; two left circles and one right circle match the labels; all text and dots are unclipped. Card 4: English prompt wraps cleanly, Chinese prompt fits; exactly 3 circles and 2 squares are shown; the dashed practice divider and Try block are intact and no answer 5 is printed. Card 5: 3+2=5, Why/Check/Remember blocks fit; WeChat English has generous whitespace but no omission; arithmetic labels and text do not collide. Footer accounts and counters are correct on every card: Douyin 'Douyin/抖音 上海初高中数学直通车 @emptyandbetter'; WeChat 'WeChat/微信 上海初高中数学直通车 ID: emptyandbetter'; Xiaohongshu 'Xiaohongshu/小红书 初高中数学 ID: 575281238'; counters 01/05 through 05/05. One Xiaohongshu card-5 OCR record reads '初高中教学', but candidate HTML and the other four card records confirm '初高中数学', so this is a transcription discrepancy, not a rendered defect. Dark-green text on cream has strong contrast; Chinese footer glyphs and math symbols render cleanly. No card-edge crop, overlap or glyph cutoff is reported. CSS geometry places cover titles below the header and well inside y=180..1260; bottom footers sit outside the central-square simulation and may be cropped there as documented. Six preview sheets show correct ordering and content and contribute no standalone-card defect. Gallery-only fig-01 shows two circles plus one square equals the three combined shapes, with legible labels 2, 1 and 3 and no overlap or clipping, but it has no card heading, footer account or counter.
+
+Human visual review NOT_RUN. Publication unchanged.
