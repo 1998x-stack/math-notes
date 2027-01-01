@@ -1,6 +1,11 @@
 # Rule-change backlog (freeze #2 active from 2027-01-01 22:20 GMT+8)
 
-**Freeze #2 declared by monitor at 2027-01-01 22:20 GMT+8.** The previous freeze
+**Freeze #2 declared by monitor at 2027-01-01 22:20 GMT+8.**
+Status at 2027-01-02 00:14 GMT+8: under unchanged rules since `bb53af9ab7` and
+`06eab8d3f3`, `checkpoint.json` reports `verified=38, regression=10,
+unresolved=19, pending=1071, audited=67`; multiple consecutive batches had no
+rollback and new backlog entries BD-009..BD-011 exist. Freeze #2 remains in
+force pending monitor release; no further rules-digest change has been made. The previous freeze
 was released too early (only two batches; no three-batch no-rollback window), and
 the coordinated release `bb53af9ab7` (BD-001..BD-008) invalidated the verified
 receipt set (`verified 35->1`, `regression 0->35`, `stale 41`). Effective now:
@@ -172,7 +177,11 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
   `直角是90°；符号∟表示直角。`
 - **Estimated affected topics:** at least 1 observed; any unique glyph misread in
   one of the two-image batches can trigger the same noise. `PRI-G02-S1-C04-002`
-  re-blocked on the same conflict again at 2027-01-01 21:27 GMT+8.
+  re-blocked on the same conflict again at 2027-01-01 21:27 GMT+8 and again in
+  freeze #2 at 00:00 GMT+8 (⊥ vs ∟); `PRI-G01-S2-C07-001` also blocked at
+  00:03 GMT+8 on a rendered Xiaohongshu English footer transcription conflict.
+  Current aggregate prompt guidance did not fully prevent these outliers; keep
+  as frozen backlog item.
 - **Current disposition under freeze (released):** topic `PRI-G02-S1-C04-002`
   blocked; leave prompt unchanged until the coordinated post-freeze fix.
 - **Post-freeze resolution:** aggregate review prompt now allows resolving a single-glyph transcription outlier against candidate text/HTML and other full-resolution records; corroborated defects still block. Repro pixel-identity check recorded above.
@@ -341,6 +350,8 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
   platform label onto a second line; `export.py` manifest reports
   `status: FAIL` for all 6 pages with error `header metadata overflow`.
   Reproduced in a temp copy: 6-page manifest `errors:["header metadata overflow"]`.
+  A second regression topic, `PRI-G01-S2-C05-002`, blocked with the same
+  `export failed en xiaohongshu` at 2027-01-01 23:45 GMT+8.
 - **Cause:** The shared export probe treats a header with the right metadata
   span on a second line/row as overflow, while the wrap fix intentionally moved
   the right label below long series text to avoid interleaving. The probe and
@@ -354,10 +365,10 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
   Skill CSS/build and run `export.py`; manifest status FAIL, all pages
   `header metadata overflow`. Loop log `/private/tmp/snowball-loop12.log`
   iteration 17 shows `export failed en xiaohongshu`.
-- **Estimated affected topics:** observed 1 blocked (`PRI-G01-S2-C05-001`);
-  any produced topic whose header right span wraps due long series (English
-  series strings up to 69 chars; threshold/widths affect many) will fail the
-  same probe until CSS/probe alignment is fixed post-freeze.
+- **Estimated affected topics:** 2 observed blocked (`PRI-G01-S2-C05-001`,
+  `PRI-G01-S2-C05-002`); any produced topic whose header right span wraps due
+  long series (English series strings up to 69 chars; threshold/widths affect
+  many) will fail the same probe until CSS/probe alignment is fixed post-freeze.
 - **Current disposition under freeze #2:** `PRI-G01-S2-C05-001` blocked; leave
   Skill/probe unchanged during freeze #2; record and continue other topics.
 
