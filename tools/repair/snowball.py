@@ -39,7 +39,7 @@ def versions():
         rules=digest({name: digest((ROOT / name).read_bytes()) for name in names}),
         python=sys.version.split()[0],
         pi=subprocess.check_output(["pi", "--version"], text=True).strip(),
-        evaluator=f"{PROVIDER}/{MODEL}",
+        evaluator=MODEL,
         **{
             n: importlib.metadata.version(n)
             for n in ("playwright", "jsonschema", "pillow", "sympy")

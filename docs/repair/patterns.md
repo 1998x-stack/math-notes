@@ -153,3 +153,14 @@ within the square, allow header/footer and bottom-takeaway cropping, and fail on
 on actual clipping, overlap or cut-off text. The audit must return `unresolved`
 with the shared fix when a defect requires a Skill/controller change; `repair`
 requires actual `changes` or `pages`.
+
+## SB-022 · Parallel review batches · v1
+
+Sequential two-image batches for a five-card six-platform topic needed 19 calls
+and roughly four minutes. The gateway handled four concurrent small probe calls
+(with distinct image batches) without error. Batch calls now run in a bounded
+pool of up to four workers, keep one transient-free retry for exit-0/rate-limit/
+connection/timeout replies, validate each global index, and concatenate records
+in index order before the aggregate review. Workers skip SQLite journal writes
+and write atomic heartbeat files only; the controller thread still owns SQLite.
+Evaluator receipts now record the bare fixed model id.

@@ -128,7 +128,7 @@ class Recovery(unittest.TestCase):
 
         def fake_invoke(
             area_, prompt, images, journal, op, role, timeout=1500,
-            tools=evaluate.READ_ONLY_TOOLS,
+            tools=evaluate.READ_ONLY_TOOLS, sqlite_heartbeat=True,
         ):
             calls.append((role, [Path(p).name for p in images], tools, prompt))
             if role == "review-image":
@@ -156,7 +156,9 @@ class Recovery(unittest.TestCase):
             )
 
         paths = [area / name for name in ("a.png", "b.png", "c.png")]
-        with patch.object(evaluate, "invoke", side_effect=fake_invoke):
+        with patch.object(evaluate, "BATCH_WORKERS", 1), patch.object(
+            evaluate, "invoke", side_effect=fake_invoke
+        ):
             result = evaluate.ask(area, "VERIFY", paths, None, "op")
         self.assertEqual(result["images"], 3)
         self.assertEqual(

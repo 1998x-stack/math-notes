@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import contextlib
+from concurrent.futures import ThreadPoolExecutor
 import io
 import json
 import os
@@ -87,6 +88,7 @@ MODEL = "iagent/standard"
 THINKING = "high"
 READ_ONLY_TOOLS = "read,grep,find,ls"
 AGENT_CONFIG = Path(__file__).with_name("pi-models.json")
+BATCH_WORKERS = 4
 
 
 def pi_agent_dir(path):
@@ -129,7 +131,17 @@ def pi_args(images, agent, tools=READ_ONLY_TOOLS):
     ]
 
 
-def invoke(area, prompt, images, journal, op, role, timeout=1500, tools=READ_ONLY_TOOLS):
+def invoke(
+    area,
+    prompt,
+    images,
+    journal,
+    op,
+    role,
+    timeout=1500,
+    tools=READ_ONLY_TOOLS,
+    sqlite_heartbeat=True,
+):
     with tempfile.TemporaryDirectory(
         prefix="pi-snowball-"
     ) as agent, tempfile.TemporaryFile() as log, tempfile.TemporaryFile() as out:
@@ -148,23 +160,24 @@ def invoke(area, prompt, images, journal, op, role, timeout=1500, tools=READ_ONL
                 try:
                     p.wait(15)
                 except subprocess.TimeoutExpired:
-                    if (
-                        time.monotonic() - start > timeout
-                        or (journal.out / "STOP").exists()
+                    if time.monotonic() - start > timeout or (
+                        journal is not None and (journal.out / "STOP").exists()
                     ):
                         raise TimeoutError(f"{role} stopped or timed out")
-                    with journal.tx():
-                        pass
-                    project(
-                        journal.out / "heartbeat.json",
-                        dict(
-                            op=op,
-                            role=role,
-                            model=MODEL,
-                            ts=int(time.time()),
-                            pid=p.pid,
-                        ),
-                    )
+                    if journal is not None:
+                        if sqlite_heartbeat:
+                            with journal.tx():
+                                pass
+                        project(
+                            journal.out / "heartbeat.json",
+                            dict(
+                                op=op,
+                                role=role,
+                                model=MODEL,
+                                ts=int(time.time()),
+                                pid=p.pid,
+                            ),
+                        )
         finally:
             if p.poll() is None:
                 os.killpg(p.pid, signal.SIGTERM)
@@ -212,19 +225,52 @@ def invoke(area, prompt, images, journal, op, role, timeout=1500, tools=READ_ONL
     response = json.loads(payload)
     require(isinstance(response, dict), "malformed evaluator response")
     # The provider and model are fixed by the invocation above, not inferred from logs.
-    response["model"] = f"{PROVIDER}/{MODEL}"
+    response["model"] = MODEL
     return response
 
 
-def invoke_reply(area, prompt, images, journal, op, role, timeout=1500, tools=READ_ONLY_TOOLS):
+def invoke_reply(
+    area,
+    prompt,
+    images,
+    journal,
+    op,
+    role,
+    timeout=1500,
+    tools=READ_ONLY_TOOLS,
+    sqlite_heartbeat=True,
+):
     for attempt in range(2):
         try:
             return invoke(
-                area, prompt, images, journal, op, role, timeout, tools=tools
+                area,
+                prompt,
+                images,
+                journal,
+                op,
+                role,
+                timeout,
+                tools=tools,
+                sqlite_heartbeat=sqlite_heartbeat,
             )
         except ConnectionError as exc:
-            if attempt or "exit 0" not in str(exc):
+            message = str(exc)
+            transient = any(
+                key in message
+                for key in (
+                    "exit 0",
+                    "rate limit",
+                    "connection",
+                    "timeout",
+                    "fetch failed",
+                    "enotfound",
+                    "econn",
+                )
+            )
+            if attempt or not transient:
                 raise
+            if "exit 0" not in message:
+                time.sleep(2)
 
 
 def ask(area, prompt, images, journal, op, timeout=1500):
@@ -240,15 +286,14 @@ def ask(area, prompt, images, journal, op, timeout=1500):
             role,
             timeout,
         )
-    observations = []
-    for start in range(0, len(images), 2):
-        group = images[start : start + 2]
+    def batch(start, group):
         header = encode(
             dict(
                 first_index=start,
                 total=len(images),
                 attachments=[
-                    dict(index=start + n, path=str(path)) for n, path in enumerate(group)
+                    dict(index=start + n, path=str(path))
+                    for n, path in enumerate(group)
                 ],
             )
         )
@@ -261,12 +306,14 @@ def ask(area, prompt, images, journal, op, timeout=1500):
             "review-image",
             timeout,
             tools=None,
+            sqlite_heartbeat=False,
         )
         rows = result.get("images")
         require(
             isinstance(rows, list) and len(rows) == len(group),
             "incomplete visual batch",
         )
+        records = []
         for n, row in enumerate(rows):
             require(isinstance(row, dict), "malformed visual batch row")
             fields(row, "observations")
@@ -276,7 +323,7 @@ def ask(area, prompt, images, journal, op, timeout=1500):
                 and isinstance(row.get("conclusive"), bool),
                 "visual batch fields",
             )
-            observations.append(
+            records.append(
                 dict(
                     index=start + n,
                     path=str(group[n]),
@@ -285,6 +332,15 @@ def ask(area, prompt, images, journal, op, timeout=1500):
                     conclusive=row["conclusive"],
                 )
             )
+        return records
+
+    groups = [
+        (start, images[start : start + 2]) for start in range(0, len(images), 2)
+    ]
+    with ThreadPoolExecutor(max_workers=min(BATCH_WORKERS, len(groups))) as pool:
+        observations = [
+            row for rows in pool.map(lambda item: batch(*item), groups) for row in rows
+        ]
     if journal is not None:
         with journal.tx():
             journal.event(
