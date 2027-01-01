@@ -314,7 +314,24 @@ run(root, '' if (root/'.state/snowball/backoff.json').exists() else 'GIT')
                 start.return_value.returncode = 1
                 with self.assertRaises(ConnectionError):
                     evaluate.ask(area, "fixture", [area / "card.png"], j, op["op"])
+                cmd = start.call_args.args[0]
                 self.assertEqual(
-                    start.call_args.args[0][-4:],
-                    ["-i", str(area / "card.png"), "--", "-"],
+                    cmd[:5],
+                    ["pi", "--provider", "iagent", "--model", "iagent/standard"],
                 )
+                self.assertIn("--thinking", cmd)
+                self.assertIn("--print", cmd)
+                self.assertIn("--offline", cmd)
+                self.assertEqual(
+                    cmd[cmd.index("--tools") + 1], evaluate.READ_ONLY_TOOLS
+                )
+                self.assertEqual(
+                    cmd[-3:],
+                    [
+                        "--",
+                        "@" + str(area / "card.png"),
+                        evaluate.RULES + "fixture",
+                    ],
+                )
+                self.assertNotIn("codex", cmd)
+                self.assertIs(start.call_args.kwargs["stdin"], evaluate.subprocess.DEVNULL)

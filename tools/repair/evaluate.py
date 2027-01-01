@@ -66,35 +66,47 @@ rendering or condition cannot be checked or has a defect, verdict must be unreso
 Visual model review is not human approval. Do not silently fix problems in your explanation."""
 
 
+PROVIDER = "iagent"
+MODEL = "iagent/standard"
+THINKING = "high"
+READ_ONLY_TOOLS = "read,grep,find,ls"
+
+
+def pi_args(images):
+    """Fresh read-only Pi process per audit or review; images stay explicit attachments."""
+    return [
+        "pi",
+        "--provider",
+        PROVIDER,
+        "--model",
+        MODEL,
+        "--thinking",
+        THINKING,
+        "--print",
+        "--no-session",
+        "--no-extensions",
+        "--no-skills",
+        "--no-prompt-templates",
+        "--no-context-files",
+        "--no-mcp",
+        "--offline",
+        "--tools",
+        READ_ONLY_TOOLS,
+        "--",
+        *("@" + str(path) for path in images),
+    ]
+
+
 def ask(area, prompt, images, journal, op, timeout=1500):
     role = "review" if images else "audit"
     target = area.parent / (op + "-" + role + ".out")
     target.unlink(missing_ok=True)
-    args = [
-        "codex",
-        "exec",
-        "--sandbox",
-        "read-only",
-        "--ephemeral",
-        "--no-subagents",
-        "--web-search",
-        "disabled",
-        "--skip-git-repo-check",
-        "-o",
-        str(target),
-    ]
-    for path in images:
-        args.extend(["-i", str(path)])
-    with tempfile.TemporaryFile() as log, tempfile.TemporaryFile() as stdin:
-        stdin.write((RULES + prompt).encode())
-        stdin.seek(0)
+    with tempfile.TemporaryFile() as log, tempfile.TemporaryFile() as out:
         p = subprocess.Popen(
-            # The image flag accepts multiple values. End option parsing before
-            # the stdin marker so it cannot become a phantom image named "-".
-            args + ["--", "-"],
+            pi_args(images) + [RULES + prompt],
             cwd=area,
-            stdin=stdin,
-            stdout=log,
+            stdin=subprocess.DEVNULL,
+            stdout=out,
             stderr=log,
             start_new_session=True,
         )
@@ -113,7 +125,13 @@ def ask(area, prompt, images, journal, op, timeout=1500):
                         pass
                     project(
                         journal.out / "heartbeat.json",
-                        dict(op=op, role=role, ts=int(time.time()), pid=p.pid),
+                        dict(
+                            op=op,
+                            role=role,
+                            model=MODEL,
+                            ts=int(time.time()),
+                            pid=p.pid,
+                        ),
                     )
         finally:
             if p.poll() is None:
@@ -125,7 +143,10 @@ def ask(area, prompt, images, journal, op, timeout=1500):
                     p.wait()
         log.seek(0)
         raw = log.read().decode(errors="replace")
-        if p.returncode or not target.exists():
+        out.seek(0)
+        reply = out.read().decode(errors="replace").strip()
+        if p.returncode:
+            text = (raw + "\n" + reply).lower()
             kind = next(
                 (
                     x
@@ -137,22 +158,28 @@ def ask(area, prompt, images, journal, op, timeout=1500):
                         "connection",
                         "timeout",
                         "stream disconnected",
-                        "image",
                         "context window",
+                        "fetch failed",
+                        "enotfound",
+                        "econn",
+                        "api key",
+                        "401",
+                        "403",
+                        "429",
+                        "image",
                     )
-                    if x in raw.lower()
+                    if x in text
                 ),
                 "cli",
             )
             raise ConnectionError(f"{role} {kind} exit {p.returncode}")
-        models = re.findall(r"^model: ([\w.-]+)", raw, re.M)
-    try:
-        response = json.loads(target.read_text())
-        require(isinstance(response, dict), "malformed evaluator response")
-        response["model"] = models[0] if models else "CLI default (not reported)"
-        return response
-    finally:
-        target.unlink(missing_ok=True)
+    require(reply, "empty evaluator response")
+    payload = re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", reply)
+    response = json.loads(payload)
+    require(isinstance(response, dict), "malformed evaluator response")
+    # The provider and model are fixed by the invocation above, not inferred from logs.
+    response["model"] = f"{PROVIDER}/{MODEL}"
+    return response
 
 
 def fields(row, needed):

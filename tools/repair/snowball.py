@@ -14,7 +14,7 @@ import time
 
 from .journal import Journal, digest, encode, project, require
 from .transaction import Operation, git
-from .evaluate import Evaluator, ROOT, catalog, pi_repair
+from .evaluate import Evaluator, MODEL, PROVIDER, ROOT, catalog, pi_repair
 
 OUT = ROOT / ".state/snowball"
 QUEUE = pi_repair.STATE
@@ -38,7 +38,8 @@ def versions():
     return dict(
         rules=digest({name: digest((ROOT / name).read_bytes()) for name in names}),
         python=sys.version.split()[0],
-        codex=subprocess.check_output(["codex", "--version"], text=True).strip(),
+        pi=subprocess.check_output(["pi", "--version"], text=True).strip(),
+        evaluator=f"{PROVIDER}/{MODEL}",
         **{
             n: importlib.metadata.version(n)
             for n in ("playwright", "jsonschema", "pillow", "sympy")
