@@ -41,3 +41,6 @@ Exact normalized triples share a key. Similar wording alone does not establish e
 | SB-039 | Shared place-value/clock figure presets emit English SVG title/aria-label in zh-CN decks | [Backlog BD-009](rule-change-backlog.md#bd-009--place-value-figure-preset-emits-english-svg-titlearia-label-in-zh-cn-decks) |
 | SB-040 | Audit proposed formula edit through unsupported `changes` key, discarding valid prose repairs | [Backlog BD-010](rule-change-backlog.md#bd-010--audit-proposes-formula-edits-through-unsupported-changes-key) |
 | SB-041 | Header wrap fix conflicts with export probe `header metadata overflow` | [Backlog BD-011](rule-change-backlog.md#bd-011--shared-header-flex-wrap-change-causes-header-metadata-overflow-export-gate-failures) |
+| SB-042 | Placeholder-only catalog topics cannot be audited without missing editions | [Backlog BD-012](rule-change-backlog.md#bd-012--catalog-topics-with-placeholder-only-workspaces-block-as-missing-editions) |
+| SB-043 | Non-JSON Pi review reply escapes as raw JSONDecodeError block | [Backlog BD-013](rule-change-backlog.md#bd-013--pi-review-returned-non-json-reply-causing-unclassified-jsondecodeerror-block) |
+| SB-044 | Audit page rewrite dropped explicit labelled takeaway/action gate | [Backlog BD-014](rule-change-backlog.md#bd-014--audit-page-replacement-can-fail-the-communication-takeawayaction-gate) |

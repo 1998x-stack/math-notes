@@ -1,10 +1,10 @@
 # Rule-change backlog (freeze #2 active from 2027-01-01 22:20 GMT+8)
 
 **Freeze #2 declared by monitor at 2027-01-01 22:20 GMT+8.**
-Status at 2027-01-02 00:14 GMT+8: under unchanged rules since `bb53af9ab7` and
-`06eab8d3f3`, `checkpoint.json` reports `verified=38, regression=10,
-unresolved=19, pending=1071, audited=67`; multiple consecutive batches had no
-rollback and new backlog entries BD-009..BD-011 exist. Freeze #2 remains in
+Status at 2027-01-02 01:09 GMT+8: under unchanged rules since `bb53af9ab7` and
+`06eab8d3f3`, `checkpoint.json` reports `verified=56, regression=0,
+unresolved=28, pending=1054, audited=82`; multiple consecutive batches had no
+rollback and new backlog entries BD-009..BD-014 exist. Freeze #2 remains in
 force pending monitor release; no further rules-digest change has been made. The previous freeze
 was released too early (only two batches; no three-batch no-rollback window), and
 the coordinated release `bb53af9ab7` (BD-001..BD-008) invalidated the verified
@@ -371,4 +371,79 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
   many) will fail the same probe until CSS/probe alignment is fixed post-freeze.
 - **Current disposition under freeze #2:** `PRI-G01-S2-C05-001` blocked; leave
   Skill/probe unchanged during freeze #2; record and continue other topics.
+
+## BD-012 · Catalog topics with placeholder-only workspaces block as missing editions
+
+- **Observed:** 2027-01-01 00:52 GMT+8, `PRI-G03-S2-C02-002` and
+  `PRI-G03-S2-C03-001` blocked with `unresolved math or missing editions`:
+  candidate folders contain only README.md and .gitkeep platform directories;
+  there is no content.json, note.html, review.md, publication.json, PNG manifest,
+  card PNGs, illustrations, or any edition to audit. Audit correctly refuses to
+  create missing decks or publication.
+- **Cause:** 1,138 catalog records include 67 topics without note editions
+  (placeholder workspaces or uncreated directories); the snowball engine treats
+  all 1,138 as audit tasks and stages placeholders. The repair contract allows
+  editing existing candidate content/pages but forbids creating missing decks
+  in an audit operation, so these can never pass audit without an authoring
+  workflow.
+- **Invariant:** Queue tasks with no materialized six-edition deck must either
+  be routed to a separate authorized topical authoring workflow or explicitly
+  classified before audit; audit operations must not fabricate missing decks.
+- **Repro:** Count catalog records whose `note_dir` has no `*/*/content.json`:
+  67 missing out of 1,138 (sample `PRI-G03-S2-C02-002`, `PRI-G03-S2-C03-001`,
+  `PRI-G04-S1-C05-001`, `OLY-M04-01`, `SUP-PRI-032`, `JUN-G06-S2-C07-003`).
+  Latest `AUDIT`/`BLOCKED` events for `PRI-G03-S2-C03-001` show README-only
+  placeholder evidence.
+- **Estimated affected topics:** 67 topics without materialized decks.
+- **Current disposition under freeze #2:** blocked as missing editions; do not
+  create decks or change queue rules during freeze.
+
+## BD-013 · Pi review returned non-JSON reply causing unclassified JSONDecodeError block
+
+- **Observed:** 2027-01-02 00:51 GMT+8, `PRI-G03-S2-C02-001` passed AUDIT and
+  GATES (`ok: true`, 55 images) but the review call logged
+  `JSONDecodeError: Expecting value: line 1 column 1 (char 0)` and blocked with
+  that raw reason (retry scheduled). The operation had already recorded a clean
+  audit and full candidate gates, so the failure is an evaluator response parsing
+  issue rather than a topic defect.
+- **Cause:** `evaluate.invoke()` parses stripped stdout with `json.loads`
+  without catching `JSONDecodeError`; `invoke_reply()` retries only
+  `ConnectionError` categories such as empty exit-0 replies. A non-JSON/empty
+  provider reply escapes as a raw `JSONDecodeError` and blocks the topic;
+  failure classification reports it as JSONDecodeError rather than transient
+  evaluator output.
+- **Invariant:** Malformed/non-JSON model output must be classified as a
+  transient evaluator failure with bounded retry (and durable evidence), not
+  treated as a topic blocker; successful gates/audit must remain replayable.
+- **Repro:** Read `sb_operations` latest op for `PRI-G03-S2-C02-001` and its
+  `failure`/`BLOCKED` events; `detail` shows `kind_name: JSONDecodeError,
+  reason: Expecting value: line 1 column 1`. Loop log
+  `/private/tmp/snowball-loop14.log` iteration 19 shows the raw error.
+- **Estimated affected topics:** any topic whose Pi review returns empty or
+  non-JSON output; 1 observed in freeze #2. No rule change made during freeze.
+- **Current disposition under freeze #2:** blocked/retry scheduled; record only.
+
+## BD-014 · Audit page replacement can fail the communication takeaway/action gate
+
+- **Observed:** 2027-01-02 01:06 GMT+8, `PRI-G03-S2-C06-003` audit proposed
+  replacement pages adding an area-grid cover figure, then `reexport` failed
+  with `communication FAIL zh-CN xiaohongshu ['1: explicit labelled
+  takeaway/action required']` and blocked with `export failed`.
+- **Cause:** The communication gate requires an explicit labelled
+  takeaway/action on page 1; the audit's complete replacement card/page did not
+  preserve or provide the required labelled takeaway/cue, so the deterministic
+  gate rejected the candidate before review. This is a candidate construction
+  defect (audit page replacement), not a rule weakening opportunity.
+- **Invariant:** Complete `pages` replacements must preserve required
+  communication structure (labelled takeaway/action) and pass `communication.py`
+  before commit; audit repair proposals should be rejected/retried with gate
+  feedback rather than blocking without an actionable reason.
+- **Repro:** `AUDIT` event for `PRI-G03-S2-C06-003` has `pages` adding cover
+  figure and shortened lead; loop log iteration 29 shows `communication FAIL
+  zh-CN xiaohongshu ['1: explicit labelled takeaway/action required']` during
+  `reexport_topic` before export.
+- **Estimated affected topics:** 1 observed during freeze #2; any topic where an
+  audit page rewrite drops the explicit labelled takeaway/action.
+- **Current disposition under freeze #2:** topic blocked; do not modify
+  evaluator/audit prompt during freeze; record and re-verify later.
 
