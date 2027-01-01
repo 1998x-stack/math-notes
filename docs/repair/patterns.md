@@ -164,3 +164,16 @@ connection/timeout replies, validate each global index, and concatenate records
 in index order before the aggregate review. Workers skip SQLite journal writes
 and write atomic heartbeat files only; the controller thread still owns SQLite.
 Evaluator receipts now record the bare fixed model id.
+
+## SB-026 · Audit outcome scope versus delegated checks · v1
+
+Several re-audits returned `unresolved` without a candidate math defect:
+PRI-G01-S1-C01-005 flagged a historical review rationale, PRI-G01-S2-C02-001
+flagged a shared figure label, and PRI-G01-S1-C02-002 listed only delegated
+pixel/hash limitations. The audit now returns `unresolved` only for an
+unresolved mathematical/condition/translation/semantics/lesson defect or a
+proven shared-component defect requiring a Skill/controller change. Deterministic
+gates and the independent review own pixel rendering; the controller owns Git
+and hash binding. Historical review claims and optional enrichment are recorded
+in limitations, not as blocking findings. `repair` still requires real candidate
+`changes` or `pages`.

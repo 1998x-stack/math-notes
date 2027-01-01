@@ -60,7 +60,12 @@ figure or layout issues. All three platforms get the same change. Preserve bilin
 operator tokens, practice linkage, number of cards, layout constraints, original mathematical task.
 Use outcome repair only when changes or pages supply the minimal candidate edit; if a proven defect
 requires a shared Skill or controller change outside the candidate, return unresolved with the exact
-required shared fix. Do not change publication or create missing decks. Mark unsupported or uncertain cases unresolved."""
+required shared fix. Return unresolved only for an unresolved mathematical, condition, translation,
+semantics or lesson defect that cannot be minimally repaired in candidate content/pages, or for a
+proven shared-component defect outside candidate paths. Pixel rendering is verified by deterministic
+gates and the separate review pass; Git/hash resolution belongs to the controller. Put those delegated
+checks, unsupported historical review claims, and optional enrichment notes in limitations, not in
+blocking findings. Do not change publication or create missing decks. Mark unsupported or uncertain cases unresolved."""
 REVIEW = """You are the independent verifier. Solve again without trusting previous opinions.
 Inspect every supplied image at original and phone scales including gallery images. List concrete
 page-specific visual observations, footer accounts, label legibility, contrast, collisions and crops.

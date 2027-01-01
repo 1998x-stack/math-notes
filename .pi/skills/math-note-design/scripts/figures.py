@@ -453,7 +453,8 @@ def _base_ten_sticks(uid, value):
     for i in range(ones):
         x=80+i*18
         body+=f'<line data-stick="one" x1="{x}" y1="250" x2="{x}" y2="362" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>'
-    return _svg(body,'Counting sticks grouped in bundles of ten, with separate single sticks.',uid,"0 0 760 440")
+    label = '计数小棒全部捆成十根一捆，没有单根。' if ones == 0 else '计数小棒按十根捆成几捆，另有几根单根。'
+    return _svg(body,label,uid,"0 0 760 440")
 
 
 def _place_value(uid, value):
@@ -499,3 +500,7 @@ FIGURES.update({
     'normal-symmetric':normal_symmetric,
 })
 _EN.update({'百位':'Hundreds','十位':'Tens','个位':'Ones'})
+_EN.update({
+    '计数小棒全部捆成十根一捆，没有单根。': 'Counting sticks grouped only into bundles of ten, with no single sticks.',
+    '计数小棒按十根捆成几捆，另有几根单根。': 'Counting sticks grouped in bundles of ten, with separate single sticks.',
+})

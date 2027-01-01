@@ -60,13 +60,14 @@ mobile `.content` padding-top of 32px beneath the 124px header, those h1 boxes
 started at y=156 and lost their top 24px in the simulated crop; eyebrow cards
 started at y=232.
 
-`assets/card.css` now adds 56px top padding for
-`.card:not([data-mode=editorial]) .content:not(:has(.eyebrow))`, preserving
-eyebrow layouts and editorial mode. A built sample of 103 topics (43 evenly
-spaced plus the 60 largest decks, 4,680 cards across both languages and all
-three platforms) had zero `pi_repair.probe` errors and minimum h1 top y=180.
-Real per-topic gates still verify each edition after re-export; shared CSS
-changes trigger re-audit rather than a blanket pass.
+`assets/card.css` now gives no-eyebrow mobile content `padding-top:56px;
+padding-bottom:8px`, keeping the same 64px inner padding sum so dense cards do
+not lose content height while h1 starts at y=180. A dense sample of 65 topics
+(the 60 largest decks plus 11 previously failing decks, 3,132 cards across all
+six editions) passed the real `audit.py` JS with zero errors and minimum h1 top
+y=180; SPEC C05-002 now re-exports. A trial top-only increase with block padding
+reduction broke 27 English variants and was replaced by the height-preserving
+rule. Real per-topic gates still verify each edition after re-export.
 
 ## SB-019 · Contradictory note in the flat-net figure · v1
 
@@ -110,3 +111,15 @@ y=426..450 for both languages, clear of the silhouette bottom y=370; the English
 label spans x=324..435 inside the viewBox. The shape fixture asserts the label
 anchor, position and leader clearance. Existing sphere notes re-render on their
 next audited repair via stale-render detection.
+
+## SB-025 · Localized, accurate sticks-100 label · v1
+
+`_base_ten_sticks` emitted one fixed English aria/title for every language and
+always said `with separate single sticks`, even for sticks-100 which has ten
+bundles of ten and no singles. PRI-G01-S2-C02-001 audit traced the inaccessible
+schema override and blocked on the shared preset.
+
+Both mirrors now emit a Chinese label chosen by value: all-bundled wording for
+100, bundle-plus-singles wording otherwise, with exact `_EN` translations.
+Production fixtures require Chinese in zh-CN and English in en, reject the
+"separate single" clause for 100, and keep it for 23/45.

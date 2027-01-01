@@ -27,6 +27,19 @@ class ProductionFigures(unittest.TestCase):
             self.assertEqual(len(groups),v//10)
             for g in groups:self.assertEqual(len(g.findall('s:line',NS)),10)
             self.assertEqual(sum(e.get('data-stick')=='one' for e in root.findall('.//s:line',NS)),v%10)
+    def test_stick_labels_localized_and_accurate(self):
+        for v in (23, 45, 100):
+            zh = self.svg(f'sticks-{v}', 'zh-CN')
+            en = self.svg(f'sticks-{v}', 'en')
+            zl = zh.get('aria-label'); el = en.get('aria-label')
+            self.assertIn('计数小棒', zl)
+            self.assertNotIn('Counting', zl)
+            if v == 100:
+                self.assertNotIn('separate single', el)
+                self.assertIn('bundles of ten', el)
+            else:
+                self.assertIn('separate single sticks', el)
+
     def test_place_value(self):
         for v in (23,32,45,100):
             root=self.svg(f'place-value-{v}')

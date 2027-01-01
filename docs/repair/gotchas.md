@@ -24,3 +24,5 @@ Exact normalized triples share a key. Similar wording alone does not establish e
 | SB-022 | Sequential 19 image batches took minutes and transient batches aborted review | [Parallel batches](patterns.md#sb-022) |
 | SB-023 | MathML mtext leading spaces collapse, joining numbers and units | [MathML space](abstractions.md#sb-023), [fixture](../../tests/test_pi_repair.py) |
 | SB-024 | Sphere English label overlapped its leader and sphere silhouette | [Sphere label](abstractions.md#sb-024), [shape fixture](../../.pi/skills/math-note-design/evals/test_solid_figures.py) |
+| SB-025 | sticks-100 shared aria/title said "separate single sticks" in every language | [Sticks label](abstractions.md#sb-025), [fixture](../../.pi/skills/math-note-design/evals/test_production_figures.py) |
+| SB-026 | Audit returned unresolved for delegated visual/hash checks and historical review claims | [Audit scope](patterns.md#sb-026) |
