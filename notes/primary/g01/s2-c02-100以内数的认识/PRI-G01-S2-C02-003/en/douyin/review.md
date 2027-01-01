@@ -28,3 +28,24 @@ Edition: en/douyin
 - 演算　独立核对：35左34、右36（十位都是3），上25、下45（个位都是5）；12→23→34各加11，20→29→38各加9；47的邻格为46、48、37、57，向右下为47→58→69各加11，全部成立。
 - 另一次模型复核　核对百数表每行10格：35的左、右、上、下分别为34、36、25、45，十位或个位判断均成立。斜向真实相邻格中，向右下每次加11（12→23→34），向左下每次加9（20→29→38），且不跨行绕接。练习47的四个邻格为46、48、37、57；向右下为47→58→69，每次加11；答案页结论与推导一致，且练习前页未原样给出47的答案。中英文条件、方向限定（仅在邻格存在时加1、加10或沿斜向移动）及结论一致；原稿斜线“不跨行接到另一边”的限定在阅读稿中保留。gallery_alt所述35周围3×3局部表横向差1、竖向差10在数学上成立。未发现实质缺陷。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · 1ff83032ad3045ac904e0cb962fa61f5
+
+The preceding asset hashes identify historical revision `19ab503b6990448534115f66361a56c2ce06be79`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: f6dfb188941ecf20ff2a89fd0d0405ba9012238405c950343f23c9537c1ab5a8
+- HTML SHA-256: bc2c7a0570d5372c86d58be519b3a48d2ac2dd6f4e2eea222464ce1c039bd3c1
+- PNG manifest SHA-256: 255f991b37bfff7fcd39a6b21f95c02def6c43f97e1f4b3080d72c87915c0769
+
+
+## Snowball · PRI-G01-S2-C02-003 · 1ff83032ad3045ac904e0cb962fa61f5
+
+Model the hundred chart by n=10(r-1)+c with 1<=r,c<=10: right n+1 if c<=9, left n-1 if c>=2, down n+10 if r<=9, up n-10 if r>=2, down-right n+11 if c<=9 and r<=9, down-left n+9 if c>=2 and r<=9. Check: 18/19/20;28/29/30;38/39/40 has +1 across and +10 down; 20 has tens 2 vs 19 tens 1, and 19/29/39 share column 9 with ones digit 9. 35 is at (r4,c5): left 34, right 36, above 25, below 45; 34/35/36 have tens digit 3 and 25/35/45 ones digit 5. 12(r2,c2)->23(r3,c3)->34(r4,c4) adds 11 each step; 20(r2,c10)->29(r3,c9)->38(r4,c8) adds 9 each step. 47(r5,c7): neighbours 46,48,37,57; down-right sequence 47(r5,c7)->58(r6,c8)->69(r7,c9), each +11; 46/48 have tens digit 4 and 37/57 ones digit 7. Boundary checks: 20 down-right would require c=11, so wrapping to 21 is not a down-right neighbour; 100 right/down and 91 down-left likewise fail the existence condition, matching 'check the neighbouring cell exists' and 'do not wrap'. Every value is within 1..100, all neighbours are unique, and there are no lost/extraneous solutions, units, or equality cases. Practice q1 is on card 5 and answered immediately on card 6 via answer_to q1; cards 1-5 do not display the answer values 46,48,37,57,58,69.
+
+Set en.title and en.1.title to 'Hundred chart' using changes en.title and en.1.title in all three English editions; rebuild HTML from the repaired content. Leave all Chinese text, numbers, notation, card structure and lesson content unchanged, and do not edit frozen publication.json.
+Preserve the historical review and append verified current hashes with the prior commit.
+
+From the 43 supplied per-image records: all 36 full-resolution 1080x1440 cards show dark green text on cream, strong contrast, legible labels at full and phone scale, and no reported clipping, overlap, collision, garbled glyphs, or cut-off text. Card 01: header, eyebrow, title, subtitle and bottom Check direction/先看方向 takeaway are visible; the cover has a large intentional mid-section gap (manifest warning maxGap 536 English/658 Chinese) without collision. Card 02: rounded pale-green 3x3 grid 18 19 20 / 28 29 30 / 38 39 40 and Observe/观察 text are aligned and unclipped. Card 03: Across/横看 34-36 and Down/竖看 25-45 blocks are legible; accent rule/bar do not collide, and Chinese 反向减。 wraps cleanly. Card 04: both arrow rows 12↘23↘34 and 20↙29↙38 render clearly with +11/+9 sections and no collision. Card 05: Neighbours/Diagonal blocks, dashed divider and answer-next-page cue are fully visible; the down-/right. hyphen wrap is normal and no answer is shown. Card 06: answer lines 46,48,37,57 and 47→58→69, sections and Check directions/核对方向 takeaway are uncropped. Footers are fully visible and platform-exact on every card (Douyin @emptyandbetter, WeChat ID: emptyandbetter, Xiaohongshu ID: 575281238, plus Chinese 抖音/微信/小红书 equivalents), with matching 01/06-06/06 counters. CSS geometry: 1080x1440; title top is about y=180 on internal cards and y=254 on covers, within y=180..1260; bottom takeaways may extend outside the center-square simulation but are fully visible on the cards, so there is no clip or overlap. The six preview sheets are orientation-only downscaled aids and add no corroborated card defect. Gallery fig-01 is a clean 3x3 grid 24 25 26 / 34 35 36 / 44 45 46 with centered 35 in dark-green fill and light digits, reported readable; it is absent from every note.html/card (no img/svg/figure) and is optional archive enrichment.
+
+Human visual review NOT_RUN. Publication unchanged.
