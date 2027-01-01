@@ -80,3 +80,12 @@ Preserve the historical review and append verified current hashes with the prior
 From the 37 supplied image-only records (30 card PNGs, 6 preview sheets, 1 gallery image): all 30 full cards at 1080x1440 show sharp dark-green/cream type and shapes with strong contrast and no reported clipping, overlap, garbled characters, or missing footer; reduced phone/thumbnail views in the preview sheets remain legible. Pages 1-2 in every edition show three apples above two pears, exactly two vertical connectors and the third apple labelled Unmatched/未配对; page 2 body text fits without collision. Page 3 shows '3 > 2, 2 < 3, 2 = 2' clearly, with tight but unbroken comma spacing, plus readable Open/Equal/Read or Chinese equivalents. Page 4 shows four aligned circles above four aligned squares, no pre-printed sign, and clear prompt/block/takeaway text. Page 5 shows centered '4 = 4', four circles over four squares, and clear Match/Sign/Check sections. The six preview sheets (en-douyin-0, en-wechat-0, en-xiaohongshu-0, zh-CN-douyin-0, zh-CN-wechat-0, zh-CN-xiaohongshu-0) show all five cards and reduced repeats without cut-off text; sheet whitespace/gaps are composition, not card crop. Gallery fig-01 shows three circles in a row (left and middle green, right reddish-brown), two downward green arrows to two green squares, and no square under the third circle; shapes are clean and high-contrast with no text or footer. Footer accounts and sequential counters are visible and correct on every card and preview sheet. The center-square simulation checks only core-title retention; the supplied records/HTML manifest report one headline line and empty error/warning lists, and rendered-pixel inspection beyond the supplied records is not claimed.
 
 Human visual review NOT_RUN. Publication unchanged.
+
+
+## Snowball asset binding · c908d6ffcecc46e989a1256de629b9a4
+
+The preceding asset hashes identify historical revision `0b5161b8ae5d3e609b2893d64a7c4fb284afecc4`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: f644119fca8fc76ad7d62c654ea8d83b07adca0d7068bb6f504cd83bfebcf8a7
+- HTML SHA-256: 3299412715769d7a5aadfb0429cc70a70e80123c86224280fe3ae32189865642
+- PNG manifest SHA-256: aead39f93f224415cc9794f4da231d7616aabbbb600ac6cb8c3fc55f17968181
