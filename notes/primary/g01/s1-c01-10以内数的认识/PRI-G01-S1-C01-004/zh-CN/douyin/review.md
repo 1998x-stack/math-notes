@@ -26,3 +26,27 @@ Edition: zh-CN/douyin
 - 现状核对　队列仍标需要复核（历史异议：配对页 figure 号 object-pairing-3-2 原为苹果/梨，而正文与 gallery_alt 改成圆点/方块，图文对象无法确认一致）。当前 HEAD（80bff39621）已恢复卡片正文为苹果/梨：第2页 lead“3个苹果和2个梨先配对。”、caption“3个苹果，2个梨。”、block“有1个苹果没有配对，所以苹果多。”；note.html 内联 figure SVG 的 aria-label 明确为“3 个苹果与 2 个梨，2 条一对一连线，1 个苹果未配对”，与正文一致；插图归档 illustrations.json 的 fig-01.png 实际像素为 3 个圆点 + 2 个方块 + 2 条连线，其 alt 描述归档图自身，与卡片内联图分离。六版 build(content.json)==note.html，布局、通信、parity、PNG 清单与 ZIP 校验通过；tools/verify_repair_topic.py --allow-noop 输出 `"ok": true`，属待复核标签下的已修复项，无需再改内容。
 - 演算　第2页：3 个苹果与 2 个梨一一配对，2 对成功，剩下 1 个苹果未配对，所以 3>2、苹果比梨多。第3页：3>2，2<3，2=2；开口朝大数，尖头朝小数，一样多用等号。第4/5页：两行各 4 个图形（4 个圆与 4 个正方形）一一配对无剩余，所以 4=4，填等号；练习页未提前给出答案。阅读稿仅保留配对与符号选择相关说明，无额外独有条件遗失。
 - 独立复核　中英文六版结构、数值、MathML 与练习/答案链接一致；无 reading-edition 残留；不修改 publication.json（保持 reviewing）；人工视觉审查 NOT_RUN，现有 PNG 来自 Skill export.py。
+
+
+## Snowball asset binding · f65476a642424fb8a925169162be4523
+
+The preceding asset hashes identify historical revision `21bff2254b626bffcb78b72e0261e6b508e4464e`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 58172f1ff31df5fb1523ec75996d479f41441611ca24839b789a9d9d7aecf500
+- HTML SHA-256: ba79a5280a722d2bbb4f2bdf70bf19ec3e05c8e9058a7d4ee79aea140d522667
+- PNG manifest SHA-256: dca41c08f364989197c8f8eb220a90b02a3057afe253740ef17348dbcadf51f0
+
+
+## Snowball · PRI-G01-S1-C01-004 · f65476a642424fb8a925169162be4523
+
+For finite groups of sizes a and b, pair distinct objects across groups until one group is exhausted. Exactly min(a,b) pairs form. The remainders are a−min(a,b) and b−min(a,b). Thus the first group has extras exactly when a>b, the second exactly when a<b, and neither exactly when a=b. The fruit example gives two pairs and remainders (1,0), confirming 3>2 and 2<3. Two against two gives 2=2. Practice gives four pairs and remainders (0,0), so the unique correct sign is =. Independently checked all 121 ordered pairs of counts from 0 through 10 by repeated removal of one object from each group, obtaining 55 greater, 55 less and 11 equal cases. Boundary cases include (0,0), (0,10), (10,0) and (10,10). Stopping early would invalidate the inference from leftovers, and both languages explicitly require completing all possible pairs. Counts concern individual objects, independently of their physical size. No algebraic transformations or extraneous solutions arise.
+
+Use the supported object-pairing-3-2 preset on the cover, ask which fruit is more numerous and state that pairing helps select the comparison sign. Preserve the original fruit example and independent four-versus-four practice.
+Add short localized eyebrows to cards 2–5. On card 2 move the repeated numerical caption into the eyebrow to accommodate the extra heading line. Retain the diagram labels, original counts, practice linkage and mathematical displays.
+Name one-to-one matching in the instructional heading and instruct learners to make all possible pairs before inspecting the extras. Preserve the three apples, two pears and one unmatched apple.
+Use “More or less?” and “Try it” in the replacement cards.
+Preserve the historical review and append verified current hashes with the prior commit.
+
+Inspected all 30 original 1080×1440 portraits, six preview sheets containing 360×480 and 180×240 versions, and the standalone 720×160 gallery image at original and reduced scales. Page 1 has a recognizable headline, fruit diagram and comparison takeaway in every edition. Pages 1–2 show three apples, two pears and exactly two vertical connectors at SVG x=250 and 435, running from y=133 to 243. The third apple at x=620 has no connector. Its localized Unmatched/未配对 label is clear. The fruit outlines, row labels and connectors remain distinguishable at phone scale. Page 2's explanation fits on one line in both languages. Page 3's three relations, commas, inequality directions and equality bars are distinct. The English explanation wraps cleanly over two lines. Page 4 has four aligned columns centred near x=353,477,602,727. Page 5 repeats four complete columns near x=405,495,585,675 and displays an unobstructed 4=4. The takeaway rules sit close to the text but no obscured characters or collisions were observed. Ink-to-paper contrast is approximately 9.83:1, muted text 5.71:1 and green accent 5.31:1. The central square y=180–1259 retains every core heading. English heading ink spans y=269–355,244–302,244–317,244–317,248–302 respectively. Chinese spans y=272–381,245–316,245–316,245–316,244–316. The simulation excludes some supplementary text as expected under the title-only criterion. All original portraits retain their instructional content, headers, footers and counters without clipping. Every page shows the correct localized platform label and account: Douyin/抖音 上海初高中数学直通车 @emptyandbetter, WeChat/微信 上海初高中数学直通车 ID: emptyandbetter, Xiaohongshu/小红书 初高中数学 ID: 575281238. Counters run 01 / 05 through 05 / 05. The gallery shows three dots centred near x=200,360,520 above two squares, two short connectors and one unmatched dot. Its six archived copies are byte-identical.
+
+Human visual review NOT_RUN. Publication unchanged.
