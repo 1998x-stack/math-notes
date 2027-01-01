@@ -30,3 +30,4 @@ Exact normalized triples share a key. Similar wording alone does not establish e
 | SB-028 | Audit could not express a deck-level title edit and blocked on `en.title` | [Deck title](patterns.md#sb-028), [fixture](../../tests/test_pi_repair.py) |
 | SB-029 | Downscaled preview sheets produced false glyph and footer defects in split review | [Sheet artifacts](patterns.md#sb-029) |
 | SB-030 | Audit did not see review-only visual observations on retry | [Review handoff](patterns.md#sb-030) |
+| SB-031 | Audit proposed an immutable publication.json title fix as a no-op `en.title` change | [Backlog BD-001](rule-change-backlog.md#bd-001--publication-title-metadata-cannot-be-repaired-through-the-candidate-interface) |
