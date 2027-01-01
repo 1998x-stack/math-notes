@@ -1,10 +1,14 @@
 # Rule-change backlog (freeze #2 active from 2027-01-01 22:20 GMT+8)
 
 **Freeze #2 declared by monitor at 2027-01-01 22:20 GMT+8.**
-Status at 2027-01-02 01:59 GMT+8: under unchanged rules since `bb53af9ab7` and
-`06eab8d3f3`, `checkpoint.json` reports `verified=68, regression=0,
-unresolved=38, pending=1032, audited=100`; multiple consecutive batches had no
+Status at 2027-01-02 02:37 GMT+8: under unchanged rules since `bb53af9ab7` and
+`06eab8d3f3`, `checkpoint.json` reports `verified=78, regression=1,
+unresolved=28, pending=1031, audited=101`; multiple consecutive batches had no
 rollback and new backlog entries BD-009..BD-016 exist. Freeze #2 remains in
+force pending monitor release; no rules-digest change has been made. Old
+blocked topics retried under current rules (`snowball retry`) raised verified
+68->78 and cleared 10 of 11 retried topics, with honest re-blocks for current
+defects (e.g., card-05 practice leakage, cover-title wrap, export failures). Freeze #2 remains in
 force pending monitor release; no further rules-digest change has been made. The previous freeze
 was released too early (only two batches; no three-batch no-rollback window), and
 the coordinated release `bb53af9ab7` (BD-001..BD-008) invalidated the verified
@@ -453,6 +457,9 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
   147.8 exceeds 135; split, not shrink', '5: weighted text 146.0 exceeds 135;
   split, not shrink']`. Audit changes increased weighted text past the
   communication budget; export refused before review.
+- **Additional retry observation:** after retrying old block
+  `PRI-G04-S1-C02-002` under current rules, its audit changes again failed
+  export with weighted text `162.1`, `165.2`, `137.2` over 135 on pages 4/5/7.
 - **Estimated affected topics:** 2 observed during freeze #2
   (`PRI-G03-S2-C06-003` missing takeaway/action; `PRI-G04-S1-C02-002` weighted
   text over budget); any topic where audit `changes`/`pages` violate
@@ -513,8 +520,16 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
 - **Repro:** Latest `AUDIT`/`GATES`/`BLOCKED` events for
   `PRI-G04-S1-C06-002`; build/read its `en/xiaohongshu/note.html` card 1 title
   and compare `publication.json` title vs deck title.
-- **Estimated affected topics:** observed 1 (`PRI-G04-S1-C06-002`); any topic
-  with slash-separated English deck titles or publication metadata differing
-  from deck display title, plus titles wrapped at `text-wrap:pretty`.
+- **Additional observation (same cover-title wrap class):** 2027-01-02 02:09
+  GMT+8, `PRI-G03-S2-C06-003` blocked in review because English cover title
+  `Rectangle/square area` splits mid-word (`Rectangle/squa` / `re area`) on
+  card 01 of all three English editions; three full-resolution visual records
+  corroborate the split and CSS geometry confirms no hyphenation/break
+  opportunity. This is a shared title typography/CSS capacity issue alongside
+  G04-S1-C06-002.
+- **Estimated affected topics:** 2 observed (`PRI-G04-S1-C06-002`,
+  `PRI-G03-S2-C06-003`); any topic with slash-separated/long English deck titles
+  or publication metadata differing from deck display title, plus titles wrapped
+  at `text-wrap:pretty`.
 - **Current disposition under freeze #2:** topic blocked/unresolved; record only.
 
