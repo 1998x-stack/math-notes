@@ -70,3 +70,12 @@ Preserve the historical review and append verified current hashes with the prior
 Visual evidence is the 37 supplied per-image records from separate image-only passes. For all six editions, cards 01–05 are reported sharp and high-contrast on cream backgrounds with no overlaps, clipped glyphs, missing glyphs, or card-edge crops. Page-specific observations: card 01 titles and Goal/Check blocks fit cleanly at full and phone scales, with title retained near the top; card 02 shows five distinct circled numerals ①–⑤ and legible total/position labels with no count or label error; card 03 keeps the five-name queue, numbered solution, and takeaway fully visible, with English title wrapping to two lines without cutting text; card 04 has intentional blank workspace, a complete prompt with no answer leakage, and a complete Check queue takeaway; card 05 contains complete Answer, Why, and Check sections with matching four-person queue. Header labels and Chinese glyphs render correctly in every edition. Footer observations: all cards show the localized platform/account/ID strings and correct page counters; the longer Douyin/WeChat account names remain legible and uncut, and Xiaohongshu uses its distinct account and ID. All six preview sheets show the five complete cards plus reduced thumbnails with no card-text clipping or overlap; thumbnail smallness is sheet scaling. Gallery fig-01 shows a fully visible right-pointing arrow above five evenly spaced circles with digits 1–5 correctly aligned below; circle 2 is the rust ring-and-center-dot highlight, circles 1,3,4,5 are solid green, with no clipping or mislabeling and no footer text. HTML/CSS geometry is consistent with the records: the cover title lies well inside the y=180–1260 central-square simulation, and no footer or takeaway clipping is reported on the cards.
 
 Human visual review NOT_RUN. Publication unchanged.
+
+
+## Snowball asset binding · efe44f1d373e4c9c8f254aafea96ea57
+
+The preceding asset hashes identify historical revision `ea131e8bdf1b85fee4c8192587217f6208dca159`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 00d2d4387e98b9cd472f9e6604153a9852db6b3f9d272bf17ed655dcb2dc8f1c
+- HTML SHA-256: d2ca36cb73b2981b7a0a7279d65c3af4210d49aad72e92b688e9fb043264159b
+- PNG manifest SHA-256: 043db5b0c8eeea52d81c6c567a7af1a8b8a1b36d995df96bf4db5254b618ff15
