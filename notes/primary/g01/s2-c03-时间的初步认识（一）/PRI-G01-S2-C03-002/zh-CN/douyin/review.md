@@ -28,3 +28,12 @@ Edition: zh-CN/douyin
 - 演算　分针指向12表示0分，此时时针指向整数刻度，可读作整时。钟面3:00分针指12、时针指3；8:00分针指12、时针指8；练习钟面12:00两针都指12并重合，故读12时、写12:00，与答案页一致。8:00钟面只能显示8:00，不能区分上午8时与晚上8时。
 - 另一次模型复核　依据 figure_spec 核算：讲解页 hour=3、minute=0，即分针指12、时针指3，读作3时/3:00；例页 hour=8、minute=0，读作8时/8:00；练习页 hour=12、minute=0，两针同指12并重合，答案12时/12 o&#x27;clock 正确，答案卡也正确注明钟面不能区分上午/晚上或中午/午夜。中英文的读数、写法、单位及术语（分针 minute hand、时针 hour hand、整时 whole hour/o&#x27;clock）一致。练习 q1 在前页未原样解答，前页仅讲3时和8时；讲解卡保留“先确认分针指12，再读时针所指数字”的关键推理。gallery_alt 仅为“分针指12，时针指3：3:00”及其英文对应，数学说明正确。改写稿未丢失原稿条件或讲解。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · 4532270bf3a24c38ac08e09bfbcee240
+
+The preceding asset hashes identify historical revision `f95081e48d4175a418ce992af10185e93e621c9e`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: d5fee57eb04ddd9a891a9407661acc8113e9010e193a83111e0e0ec2d42abead
+- HTML SHA-256: c8367a175ed5d94239d610d5104801b3317ec06ddb1c53c3f5ca9ba65294d25e
+- PNG manifest SHA-256: 86065a66f0646260c3bb2c35995207d1309d8a638d9556a8442ea2aa911bd156
