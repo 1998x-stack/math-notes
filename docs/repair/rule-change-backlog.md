@@ -1,9 +1,9 @@
 # Rule-change backlog (freeze #2 active from 2027-01-01 22:20 GMT+8)
 
 **Freeze #2 declared by monitor at 2027-01-01 22:20 GMT+8.**
-Status at 2027-01-02 04:23 GMT+8: under unchanged rules since `bb53af9ab7` and
-`06eab8d3f3`, `checkpoint.json` reports `verified=100, regression=0,
-unresolved=41, pending=997, audited=130`; multiple consecutive batches had no
+Status at 2027-01-02 04:49 GMT+8: under unchanged rules since `bb53af9ab7` and
+`06eab8d3f3`, `checkpoint.json` reports `verified=106, regression=0,
+unresolved=40, pending=992, audited=135`; multiple consecutive batches had no
 rollback and new backlog entries BD-009..BD-020 exist. Freeze #2 remains in
 force pending monitor release; no rules-digest change has been made. Freeze #2 remains in
 force pending monitor release; no rules-digest change has been made. Old
@@ -473,10 +473,15 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
   proposed caption tokens expected `['1','10',...]` but actual
   `['1','=','10',...]` on cards 1 and 4; token parity rejected the audit edit
   and surfaced the raw dict as block reason.
-- **Estimated affected topics:** 3 observed during freeze #2
+- **Additional observation:** 2027-01-02 04:44 GMT+8, `PRI-G05-S1-C05-002`
+  blocked with parity mismatch `{'mismatches': [{'path': '/cards/0/lead',
+  'expected': [], 'actual': ['÷','2']}]}`: audit inserted extra `÷ 2` tokens
+  into a lead and token parity rejected it.
+- **Estimated affected topics:** 4 observed during freeze #2
   (`PRI-G03-S2-C06-003` missing takeaway/action; `PRI-G04-S1-C02-002` weighted
-  text over budget; `PRI-G04-S2-C03-001` caption token parity mismatch); any
-  topic where audit `changes`/`pages` violate deterministic validators.
+  text over budget; `PRI-G04-S2-C03-001` caption token parity mismatch;
+  `PRI-G05-S1-C05-002` lead token parity mismatch); any topic where audit
+  `changes`/`pages` violate deterministic validators.
 - **Current disposition under freeze #2:** topic blocked; do not modify
   evaluator/audit prompt during freeze; record and re-verify later.
 
@@ -620,8 +625,12 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
 - **Repro:** Loop log `/private/tmp/snowball-loop18.log` iteration 11 shows
   `PRI-G04-S2-C04-004 ValueError figure_scene: invalid scene.objects item`;
   latest `AUDIT` event contains proposed `pages` with the offending scene item.
-- **Estimated affected topics:** 1 observed (`PRI-G04-S2-C04-004`); any topic
-  where audit rewrites a page with a `figure_scene`.
+- **Additional observation:** 2027-01-02 04:45 GMT+8, `PRI-G05-S1-C05-003`
+  blocked with the same raw `figure_scene: invalid scene.objects item` after
+  audit replacement page; scene schema validation again rejected candidate.
+- **Estimated affected topics:** 2 observed (`PRI-G04-S2-C04-004`,
+  `PRI-G05-S1-C05-003`); any topic where audit rewrites a page with a
+  `figure_scene`.
 - **Current disposition under freeze #2:** topic blocked; leave validator/prompt
   untouched during freeze.
 
