@@ -1,15 +1,23 @@
-# Rule-change backlog (freeze released 2027-01-01 21:45 GMT+8)
+# Rule-change backlog (freeze #2 active from 2027-01-01 22:20 GMT+8)
 
-Freeze declared by monitor at 2027-01-01 19:45 GMT+8 and released at 2027-01-01
-21:45 GMT+8: `checkpoint.json` then reported `verified=31, regression=5,
-unresolved=16, pending=1086, audited=52` with no shared-rule invalidation in the
-freeze-period batches. The entries below were recorded during the freeze without touching rules digest
-paths or invalidating receipts. At 2027-01-01 22:15 GMT+8 one coordinated
-post-freeze rules release (BD-001..BD-008) was implemented: evaluate prompts,
-`pi_repair.apply_changes` goal support, shared Skill header wrapping and cylinder
-geometry/wording. That rules-digest change intentionally invalidates existing
-verified receipts; affected topics must be re-audited individually through the
-regression queue.
+**Freeze #2 declared by monitor at 2027-01-01 22:20 GMT+8.** The previous freeze
+was released too early (only two batches; no three-batch no-rollback window), and
+the coordinated release `bb53af9ab7` (BD-001..BD-008) invalidated the verified
+receipt set (`verified 35->1`, `regression 0->35`, `stale 41`). Effective now:
+no edits to any rules-digest path (`tools/`, `tests/`, `.pi/skills/math-note-*`,
+`schemas/`, `scripts/*.py`, `data/taxonomy.json`,
+`data/research/p0-2026-12-03`, `.claude/skills/**`) or prompt text. New systemic
+defects are recorded here and in gotchas only. The only goal is to re-verify the
+35 regression topics back to `verified >= 30` under current rules, with honest
+blocked/unresolved outcomes where current rules fail. Release requires
+`verified >= 30` AND three consecutive batches with no rollback AND a new backlog
+entry; any release rule change must be one commit followed immediately by
+regression-only re-verification.
+
+Historical note: the 19:45 freeze was declared released at 21:45 when
+`verified=31`; that release was premature per the tightened condition above.
+The entries below were recorded during the freeze without touching rules digest
+paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2.
 
 - Do not edit files under `tools/`, `tests/`, `.pi/skills/math-note-design`,
   `.pi/skills/math-note-repair`, `schemas/`, `scripts/*.py`, `data/taxonomy.json`,
@@ -265,4 +273,91 @@ regression queue.
   `header.series-long{font-size:26px}`; `build.py` marks series longer than 64 chars with
   `class="series-long"`. `tests/test_pi_repair.py` renders normal/long headers and asserts no
   horizontal overflow and platform label positioned after the series block.
+
+## BD-009 · Place-value figure preset emits English SVG title/aria-label in zh-CN decks
+
+- **Observed:** 2027-01-01 22:22 GMT+8, `PRI-G01-S2-C02-002` audit returned
+  `outcome: unresolved`: the shared place-value figure presets emit the English
+  SVG `<title>` and `aria-label` `"Place value counter: hundreds, tens and ones;
+  each bead represents one unit of its column."` in zh-CN decks
+  (`place-value-23`, `place-value-100`, `place-value-45` on cards 2, 5, 7 of
+  all three zh-CN editions), although visible column labels are Chinese and
+  English editions are correct.
+- **Cause:** The shared Skill figure preset (`scripts/figures.py` place-value
+  renderer) hardcodes English accessible title/ARIA independent of language;
+  candidate content/card edits cannot change generated SVG accessible text.
+- **Invariant:** All generated diagram visible labels, `<title>` and
+  `aria-label` must follow the deck language; zh-CN decks must not contain
+  untranslated English diagram accessible text.
+- **Repro:** Search `notes/**/zh-CN/*/note.html` for `Place value counter`;
+  cards 2, 5, 7 contain the English `<title>`/`aria-label` in all three
+  platforms. `AUDIT` event for `PRI-G01-S2-C02-002` records exact paths and
+  strings.
+- **Additional observation (same root cause):** 2027-01-01 22:39 GMT+8,
+  `PRI-G02-S1-C04-001` audit returned unresolved because the shared `clock-3-00`
+  figure generator also emits an English SVG `<title>` and `aria-label` in
+  zh-CN decks; candidate card content cannot override generated accessible text.
+  Same invariant/cause as place-value; do not split into a separate gotcha.
+- **Estimated affected topics:** 2 observed (`PRI-G01-S2-C02-002` place-value;
+  `PRI-G02-S1-C04-001` clock-3-00). Produced `note.html` scan currently finds
+  `Place value counter` in 1 topic (6 files) and `Clock`/clock-3-00 preset
+  generation in the observed second topic; extend scan post-freeze to all
+  generated figure presets for hidden English aria/title in zh-CN decks.
+- **Current disposition under freeze #2:** both topics blocked/unresolved;
+  leave shared Skill untouched until a single post-freeze release is authorized.
+
+## BD-010 · Audit proposes formula edits through unsupported `changes` key
+
+- **Observed:** 2027-01-01 22:56 GMT+8, `PRI-G02-S2-C03-003` audit returned
+  `outcome: repair` with `changes` including `en.2.formula` (a MathML string)
+  plus `en.2.title`, `en.2.lead`, `en.2.cue`, `en.2.takeaway`, `en.1.lead`,
+  `en.3.lead`, `en.goal`; `pi_repair.apply_changes` rejected
+  `invalid text field en.2.formula`, blocking the topic. The same topic was
+  previously blocked on `en.goal` (BD-007), which is now accepted.
+- **Cause:** `apply_changes` intentionally accepts only existing prose fields
+  listed in `CARD_LIMITS`/`BLOCK_LIMITS` plus deck title/goal; formulas must be
+  changed through `pages` with complete replacement cards. The audit prompt
+  does not explicitly forbid a `formula` change key, so the auditor supplied one
+  and caused the whole repair batch (including valid prose edits) to fail.
+- **Invariant:** Audit `changes` keys must be restricted to `apply_changes`
+  prose fields; any formula/figure/layout change must use a valid `pages`
+  replacement, and an unsupported key must never discard valid minimal repairs.
+- **Repro:** Extract latest `AUDIT` event for `PRI-G02-S2-C03-003`; `changes`
+  contains `en.2.formula`; running `pi_repair.apply_changes` raises
+  `ValueError: invalid text field en.2.formula`.
+- **Estimated affected topics:** observed 1 (`PRI-G02-S2-C03-003`); any audit
+  that edits a formula while repairing terminology can emit `en.N.formula` or
+  `zh-CN.N.formula` (formula-bearing cards are common).
+- **Current disposition under freeze #2:** topic blocked; do not change
+  `pi_repair.py`/prompt during freeze. Post-freeze options: reject/trap formula
+  change keys in audit schema with retry guidance, or convert prose+formula
+  proposals to valid pages; then re-verify affected topics.
+
+## BD-011 · Shared header flex-wrap change causes `header metadata overflow` export gate failures
+
+- **Observed:** 2027-01-01 22:53 GMT+8, `PRI-G01-S2-C05-001` blocked with
+  `export failed`: shared header fix BD-007/BD-008 (`flex-wrap:wrap;row-gap:4px`
+  and `series-long` class) made the `en/xiaohongshu` card headers wrap the
+  platform label onto a second line; `export.py` manifest reports
+  `status: FAIL` for all 6 pages with error `header metadata overflow`.
+  Reproduced in a temp copy: 6-page manifest `errors:["header metadata overflow"]`.
+- **Cause:** The shared export probe treats a header with the right metadata
+  span on a second line/row as overflow, while the wrap fix intentionally moved
+  the right label below long series text to avoid interleaving. The probe and
+  CSS fix are inconsistent; C05-001's English series (59 chars, 30px) now wraps
+  its right label despite being under the `series-long` 64-char threshold.
+- **Invariant:** Any shared header wrapping/layout change must pass the
+  deterministic export probe on all affected cards; avoiding interleaving must
+  not create a gate failure. Gate and CSS must agree on valid two-line header
+  geometry and document the expected box/overflow rule.
+- **Repro:** Build `PRI-G01-S2-C05-001` en/xiaohongshu with current shared
+  Skill CSS/build and run `export.py`; manifest status FAIL, all pages
+  `header metadata overflow`. Loop log `/private/tmp/snowball-loop12.log`
+  iteration 17 shows `export failed en xiaohongshu`.
+- **Estimated affected topics:** observed 1 blocked (`PRI-G01-S2-C05-001`);
+  any produced topic whose header right span wraps due long series (English
+  series strings up to 69 chars; threshold/widths affect many) will fail the
+  same probe until CSS/probe alignment is fixed post-freeze.
+- **Current disposition under freeze #2:** `PRI-G01-S2-C05-001` blocked; leave
+  Skill/probe unchanged during freeze #2; record and continue other topics.
 
