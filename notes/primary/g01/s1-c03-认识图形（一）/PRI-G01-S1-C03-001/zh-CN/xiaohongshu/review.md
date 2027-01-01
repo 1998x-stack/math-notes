@@ -44,3 +44,12 @@ Edition: zh-CN/xiaohongshu
 - 演算　长方体有6个面，按相对关系两两配成3对：上面与下面、前面与后面、左面与右面；每对相对面不共边，且形状、大小相同。练习要求在自己的纸盒上指出3对相对面，与第5页列出的3对一致。
 - 另一次模型复核　第2页“6个面、每个面都是平的、相对面形状和大小相同”符合长方体性质，三组对面分别全等；按角部视角可见3面、隐藏3面，数量也相符。第3页展开图有6个面，沿折痕折回后，相邻面构成棱、相隔的面构成3组对面，讲解能支持“展开图帮助找相对面”。第4页练习q1要求指认3对对面，前页没有直接给出“上—下、前—后、左—右”这一答案；第5页答案中的三组恰好覆盖6个面且每对不共棱，“相对面不共用一条边”是正确判据；盒子的摆放方向只会改变“上/前/左”的称呼，不改变三组配对。英文与中文的6面、3组对面、折回配对和核验条件一致；英文例页标题虽简作“Pencil case net”，正文仍保留数面与配对步骤，未丢失必要条件。图集说明只陈述长方体6面中可见3面、隐藏3面，数学上成立；gallery_alt不用于推断图中实际像素或几何。本题无单位、无数值边界，也无MathML公式需要核算。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · b16345ac4ae64e6ea8d8a44542a2f66e
+
+The preceding asset hashes identify historical revision `4b4c2e8674d54e5463fc9e69ad63d970360db354`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 49df9c169b2457e960b6c5056a132cc9934a04447365d40b4876b08e767d3a00
+- HTML SHA-256: e0001cb54beadac452dc3d885782abc6654c6e3f946b759e4ec899b745f30fa7
+- PNG manifest SHA-256: 6c769cf81f54cbce2b2bb54a9d7fdad6fb77d861f2464859e5e65ac5f4eae3c3
