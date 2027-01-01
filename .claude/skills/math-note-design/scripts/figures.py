@@ -383,8 +383,8 @@ def _sphere(uid, aria):
             f'fill="url(#{uid}-sphere)"/>')
     body += (f'<ellipse data-helper="true" cx="{_num(cx)}" cy="{_num(cy)}" rx="{_num(r)}" ry="42" '
              f'fill="none" class="leader" opacity=".55"/>')
-    body += f'<text x="740" y="{_num(cy)}" text-anchor="end" class="primary">曲面</text>'
-    body += f'<path class="guide" d="M660 {_num(cy)} H{_num(cx + r - 20)}"/>'
+    body += f'<text x="{_num(cx)}" y="445" text-anchor="middle" class="primary">曲面</text>'
+    body += f'<path class="guide" d="M{_num(cx)} {_num(cy + r + 2)} V408"/>'
     body += '<text x="22" y="38" class="tiny">球面是曲面，不是平面圆盘</text>'
     body += '<text x="22" y="78" class="tiny">轮廓与辅助线不是棱</text>'
     root = (f'<g data-figure="sphere" data-kind="solid" data-cx="{_num(cx)}" data-cy="{_num(cy)}" '

@@ -310,6 +310,13 @@ class SolidTests(unittest.TestCase):
         labels = visible_text(zh)
         for label in ('曲面', '球面', '轮廓', '平面圆盘', '不是棱'):
             self.assertIn(label, labels)
+        surface = next(e for e in g.iter() if local(e) == 'text' and e.text == '曲面')
+        guide = next(e for e in g.iter() if e.get('class') == 'guide')
+        self.assertEqual((surface.get('x'), surface.get('y'), surface.get('text-anchor')), (f'{cx:g}', '445', 'middle'))
+        sx, sy1, sy2 = (x for x in re.findall(r'[\d.]+', guide.get('d')))
+        self.assertEqual(float(sx), cx)
+        self.assertGreater(float(sy1), cy + r)
+        self.assertLess(float(sy2), float(surface.get('y')))
         self.assertIsNone(re.search(r'\d', root(zh).get('aria-label')))
         en = render_figure('sphere', 'test', 'en')
         self.assertIsNone(re.search(r'[\u3400-\u9fff]', en))

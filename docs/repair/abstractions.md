@@ -94,3 +94,19 @@ browser fixture builds `<mn>7</mn><mtext> cm</mtext>` and asserts it is wider
 than the no-space control. This preserves the original MathML strings without
 rewriting lesson content; long mathematical prose in mtext should still be
 checked by the existing formula width and gate checks.
+
+## SB-024 · Sphere label clearance · v1
+
+The sphere preset placed `曲面` right-aligned at x=740, y=230 with a horizontal
+leader from x=660 to x=500. Chinese "曲面" starts near x=668, but the English
+translation `Curved surface` is wider and extends left past the leader and over
+the sphere silhouette (circle centre 380,230 radius 140). PRI-G01-S1-C03-004
+blocked in audit on that shared geometry defect; the historical cube edge claim
+was flagged separately as preserved evidence.
+
+Both mirrors now centre the label below the sphere at x=380, y=445 with a short
+vertical leader M380 372 V408. Browser measurement shows label boxes at
+y=426..450 for both languages, clear of the silhouette bottom y=370; the English
+label spans x=324..435 inside the viewBox. The shape fixture asserts the label
+anchor, position and leader clearance. Existing sphere notes re-render on their
+next audited repair via stale-render detection.
