@@ -28,3 +28,22 @@ Edition: en/wechat
 - 演算　独立核验：5+0=5，0+5=5；5−0=5；5−5=0，因为拿走的5个与原有的5个同样多，一个也不剩。练习 7+0=7，7−0=7，7−7=0，与答案页一致。
 - 另一次模型复核　逐页核算：5+0=5、0+5=5、5−0=5、5−5=0均成立；练习7+0=7、7−0=7、7−7=0，答案页三式及“加0或减0后数不变、一个数减去它本身得0”的理由正确，且练习未在前页原样给出答案。中英文卡片的条件、算式与结论一致；MathML中的mn、mo、mrow、mtable、mtr、mtd层级及三行答案完整，运算符为+、−、=，无单位或数值参数冲突。原稿“算”和“Work”改为“想”和“Think”后，补充了“拿走5个与原有5个同样多”的关键推理，未偷换原题条件，学生可从卡片读到该推理。gallery_alt中“5个圆片，添0个，仍是5个”与“5 counters + no counters = 5 counters”在数学上都对应5+0=5，未发现阅读稿独有的条件遗失。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · cd19372abe824c168870186ad4f1c4e4
+
+The preceding asset hashes identify historical revision `143a155f6324ec10ce01018dc522a5a952102bc2`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: a39af71a7294d11321c1534f6b52433aae794d566cde699f216dd84d237a5f54
+- HTML SHA-256: 9c163911a014455bc7d0c06fccb0d9898050628a7eeea6b82ed81dbb297a1950
+- PNG manifest SHA-256: f6cdb72b3394e2ad78aa61bbcbebe6767902643082dac8dd797f838e2a30875c
+
+## Snowball · PRI-G01-S1-C02-004 · cd19372abe824c168870186ad4f1c4e4
+
+For a collection S, joining an empty collection to either end gives the same count. Removing the empty set leaves S. Removing S from itself leaves nothing. Thus 5 + 0 and 5 − 0 both give 5, whereas 5 − 5 gives 0. Independent checks on counts 0 through 10 include the empty case where all three answers coincide. The three practice results in order are 7, 7 and 0.
+
+The original problems are unchanged. Both languages distinguish taking nothing away from removing the whole collection. The three practice expressions now use separate MathML rows with question marks. The next page answers the same rows in order.
+
+Reviewed the six-card sequence at thumbnail and phone size, distinct native-scale content with blank rows collapsed and the six account identities. All 36 card bodies matched across platforms within language. The cover now keeps subtract and 0 together and shows five counters. Cards 2 and 3 keep five full counters. Card 4 crosses out all five. Card 5 keeps the three rows distinct. The Chinese explanation on card 6 now ends on the same line as its result. The separate gallery shows five counters on both sides of the arrow.
+
+Human approval remains pending.
