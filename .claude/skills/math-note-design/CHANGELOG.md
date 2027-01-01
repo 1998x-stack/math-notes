@@ -105,3 +105,10 @@
 
 - Integrate primary pairing/bonds and six solid/net presets; add 15 clock, base-ten, place-value, interval, trigonometry and normal-density presets.
 - Align audience hard page ceiling to schema 30; above 9 warn rather than reject. Add deterministic geometry tests.
+
+## Snowball V2 audit follow-up (post-freeze rules release)
+
+- Mobile takeaway left border removed; mobile title safe area height-preserving.
+- Shared cylinder wording simplified for primary stages; bottom/side label guides moved clear of localized labels (35px/36px text boxes).
+- Long header series (`>64` chars) marked `series-long` with flex-wrap so platform label wraps below instead of interleaving; header remains within card width.
+- Both `.pi` and `.claude` mirrors must remain byte-identical.

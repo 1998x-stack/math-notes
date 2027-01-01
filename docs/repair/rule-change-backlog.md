@@ -3,9 +3,13 @@
 Freeze declared by monitor at 2027-01-01 19:45 GMT+8 and released at 2027-01-01
 21:45 GMT+8: `checkpoint.json` then reported `verified=31, regression=5,
 unresolved=16, pending=1086, audited=52` with no shared-rule invalidation in the
-freeze-period batches. The entries below remain open for one planned,
-coordinated post-freeze fix + re-verification; they were recorded during the
-freeze without touching rules digest paths or invalidating receipts.
+freeze-period batches. The entries below were recorded during the freeze without touching rules digest
+paths or invalidating receipts. At 2027-01-01 22:15 GMT+8 one coordinated
+post-freeze rules release (BD-001..BD-008) was implemented: evaluate prompts,
+`pi_repair.apply_changes` goal support, shared Skill header wrapping and cylinder
+geometry/wording. That rules-digest change intentionally invalidates existing
+verified receipts; affected topics must be re-audited individually through the
+regression queue.
 
 - Do not edit files under `tools/`, `tests/`, `.pi/skills/math-note-design`,
   `.pi/skills/math-note-repair`, `schemas/`, `scripts/*.py`, `data/taxonomy.json`,
@@ -72,6 +76,7 @@ freeze without touching rules digest paths or invalidating receipts.
   `PRI-G01-S2-C02-004`, `PRI-G02-S1-C02-001`, `PRI-G02-S1-C02-002`. Includes
   both no-effective-edit and review-unresolved cases; left blocked pending the
   coordinated post-freeze fix and re-verification.
+- **Post-freeze resolution:** `AUDIT`/`REVIEW`/`RULES` now state that `publication.json` title/status is read-only and publication/deck title casing mismatches are limitations; audits may change deck `en.title`/`zh-CN.title` only for a visible deck-title defect, not publication matching. Fixture/coverage recorded in backlog; re-verify blocked topics after regression.
 
 ## BD-002 · Gallery figure asset defect is outside editable topic paths
 
@@ -104,6 +109,7 @@ freeze without touching rules digest paths or invalidating receipts.
 - **Current disposition under freeze (released):** blocked topics include
   `PRI-G01-S1-C01-005`, `PRI-G02-S1-C04-001`, `PRI-G01-S2-C02-004`; do not edit
   rules or skill assets until the coordinated post-freeze fix.
+- **Post-freeze resolution:** `RULES`/`REVIEW`/aggregate now define a gallery-only illustration absent from all cards as optional archive enrichment: record its visible defects in limitations, not blocking card/lesson findings (card-referenced images still block).
 
 ## BD-003 · Stale historical review.md evidence blocks candidate review
 
@@ -136,6 +142,7 @@ freeze without touching rules digest paths or invalidating receipts.
 - **Current disposition under freeze (released):** `PRI-G02-S1-C02-005`,
   `PRI-G02-S1-C02-001` blocked; leave historical prose untouched and record
   other occurrences until the coordinated post-freeze fix.
+- **Post-freeze resolution:** `RULES`/`AUDIT`/`REVIEW` now explicitly treat historical `review.md` ZIP/reading-draft/PASS/NOT_RUN prose as unsupported historical claims in limitations, not current blocking evidence.
 
 ## BD-004 · Split image-pass glyph misread creates an unresolvable conflict
 
@@ -160,6 +167,7 @@ freeze without touching rules digest paths or invalidating receipts.
   re-blocked on the same conflict again at 2027-01-01 21:27 GMT+8.
 - **Current disposition under freeze (released):** topic `PRI-G02-S1-C04-002`
   blocked; leave prompt unchanged until the coordinated post-freeze fix.
+- **Post-freeze resolution:** aggregate review prompt now allows resolving a single-glyph transcription outlier against candidate text/HTML and other full-resolution records; corroborated defects still block. Repro pixel-identity check recorded above.
 
 ## BD-005 · Shared cylinder preset wording flagged as stage-inappropriate unresolved
 
@@ -189,6 +197,7 @@ freeze without touching rules digest paths or invalidating receipts.
 - **Current disposition under freeze (released):** blocked topics include
   `PRI-G01-S1-C03-003` (re-blocked on shared cylinder geometry, see BD-006);
   leave Skill and prompt unchanged until the coordinated post-freeze fix.
+- **Post-freeze resolution:** shared Skill `_cylinder` wording/aria was simplified in both mirrors (`底面是圆，图中画成椭圆` / `Bases are circles, drawn as ellipses`; equal-circle wording) and `AUDIT` treats mathematically accurate shared stage-polish wording as a limitation, not unresolved.
 
 ## BD-006 · Cylinder preset guide-stroke/label collision is outside candidate paths
 
@@ -211,4 +220,49 @@ freeze without touching rules digest paths or invalidating receipts.
 - **Current disposition under freeze (released):** `PRI-G01-S1-C03-003`
   blocked; fix generator in coordinated post-freeze change.
 
+- **Post-freeze resolution:** shared Skill `_cylinder` in both mirrors now places the bottom label at y=450 and side label guide at y=262 below the label baseline (bottom guide ends 414, clear of the 450 label); both cylinder geometry tests and mirror sync pass.
+
+## BD-007 · Audit proposed deck-level `en.goal` unsupported by apply_changes
+
+- **Observed:** 2027-01-01 21:46 GMT+8, `PRI-G02-S2-C03-003` audit proposed changes for
+  `en.1.lead`, `en.3.lead` and `en.goal` to replace “small mark” with “small division”;
+  `pi_repair.apply_changes` rejected `en.goal` as `invalid text field en.goal`, blocking the topic
+  even though `goal` is valid deck prose (schema max 120 characters).
+- **Cause:** `apply_changes` supported deck `title` (`en.title` / `zh-CN.title`) but not deck
+  `goal`; the audit prompt had no deck-goal key instruction. The error is deterministic and
+  leaves all proposed card edits unapplied.
+- **Invariant:** Every editable deck-level prose field allowed by the content schema must have a
+  validated change key, and audit prompt keys must match `apply_changes` exactly.
+- **Repro:** Read `PRI-G02-S2-C03-003` latest `AUDIT` event: `changes` includes `en.goal`; invoke
+  `pi_repair.apply_changes(decks, changes)` -> `ValueError: invalid text field en.goal`.
+- **Estimated affected topics:** observed 1; any audit repairing terminology in deck `goal`
+  (likely recurring across bilingual notes) was exposed.
+- **Post-freeze resolution:** `pi_repair.apply_changes` now accepts `en.goal`/`zh-CN.goal` (≤120
+  chars, prose markup/URL checks, all platforms of that language); `AUDIT` documents the keys;
+  `tests/test_pi_repair.py` covers valid goal edits, invalid keys and length limit.
+
+## BD-008 · Long English header series interleaves platform label across wrapped lines
+
+- **Observed:** 2027-01-01 21:52 GMT+8, `PRI-G01-S2-C05-001` review unresolved: multiple English
+  image batches report the header reads `Primary maths · Grade One · add and subtract Primary ·
+  Math notes` on line 1 with `within 100` wrapped to line 2, splitting the topic phrase around the
+  right-aligned platform label. The shared HTML `<header><span>series</span><span>level · note
+  </span></header>` uses flex `justify-content:space-between`; when the left series exceeds the
+  remaining width, it wraps while the right label stays on line 1.
+- **Cause:** Shared CSS flex header has `flex-shrink` shrink the left span to the remaining width
+  next to the nowrap platform label, producing an awkward reading order for long series strings.
+  English series strings can be up to 70 characters (observed unique series max 69).
+- **Invariant:** Header reading order must keep the series phrase contiguous; long series must not
+  interleave with the platform label or overflow the header.
+- **Repro:** Build a card with `series = "Primary maths · Grade One · add and subtract within 100"`
+  using the shared Skill build/CSS; inspect `.card header` span boxes before fix (left wraps to 2
+  lines beside right label on line 1). After fix, long series row wraps platform label to a second
+  line; >64 characters uses `series-long` 26px and fits without overflow.
+- **Estimated affected topics:** 1,571 unique `series` strings exist across notes; longest English
+  series 65–69 characters can wrap at 30px. Heuristic affected population is all topics with long
+  English series (dozens/hundreds), so regression expansion is conservative.
+- **Post-freeze resolution:** both Skill mirrors add `flex-wrap:wrap;row-gap:4px` on header and
+  `header.series-long{font-size:26px}`; `build.py` marks series longer than 64 chars with
+  `class="series-long"`. `tests/test_pi_repair.py` renders normal/long headers and asserts no
+  horizontal overflow and platform label positioned after the series block.
 

@@ -60,19 +60,32 @@ class RepairTests(unittest.TestCase):
         decks = {
             (lang, platform): {
                 "title": "Old title",
+                "goal": "Old goal",
                 "cards": [{"title": "Old", "layout": "concept"}],
             }
             for lang in runner.LANGS
             for platform in ("wechat", "douyin", "xiaohongshu")
         }
         runner.apply_changes(
-            decks, {"en.title": "Hundred chart", "zh-CN.title": "百数表"}
+            decks,
+            {
+                "en.title": "Hundred chart",
+                "zh-CN.title": "百数表",
+                "en.goal": "State the place-value rule.",
+                "zh-CN.goal": "说出数位规则。",
+            },
         )
         for (lang, _), deck in decks.items():
             self.assertEqual(deck["title"], "Hundred chart" if lang == "en" else "百数表")
-        for key in ("en.cards", "en", "en.title.bad"):
+            self.assertEqual(
+                deck["goal"],
+                "State the place-value rule." if lang == "en" else "说出数位规则。",
+            )
+        for key in ("en.cards", "en", "en.title.bad", "en.goal.bad"):
             with self.assertRaises(ValueError):
                 runner.apply_changes(decks, {key: "x"})
+        with self.assertRaises(ValueError):
+            runner.apply_changes(decks, {"en.goal": "x" * 121})
 
         from playwright.sync_api import sync_playwright
 
@@ -113,6 +126,53 @@ class RepairTests(unittest.TestCase):
                 },
             )
             browser.close()
+
+    def test_series_long_header_wraps_without_interleaving(self):
+        from playwright.sync_api import sync_playwright
+
+        sys.path.insert(
+            0,
+            str(Path(__file__).resolve().parents[1] / ".pi/skills/math-note-design/scripts"),
+        )
+        from build import build
+
+        deck = json.loads(
+            (
+                Path(__file__).resolve().parents[1]
+                / ".pi/skills/math-note-design/examples/student-feed.json"
+            ).read_text(encoding="utf-8")
+        )
+        def measure(series):
+            deck["series"] = series
+            html = build(deck)
+            with sync_playwright() as pw:
+                browser = pw.chromium.launch()
+                page = browser.new_page(viewport={"width": 1200, "height": 1500})
+                page.set_content(html, wait_until="load")
+                page.evaluate("document.fonts.ready")
+                info = page.evaluate(
+                    """() => {
+                        const h = document.querySelector('.card header');
+                        const spans = h.querySelectorAll('span');
+                        return {
+                            cls: h.className,
+                            overflow: h.scrollWidth - h.clientWidth,
+                            left: spans[0].getBoundingClientRect().toJSON(),
+                            right: spans[1].getBoundingClientRect().toJSON(),
+                        };
+                    }"""
+                )
+                browser.close()
+                return info
+
+        normal = measure("Primary maths · Grade One · add and subtract within 100")
+        self.assertEqual(normal["cls"], "")
+        self.assertLessEqual(normal["overflow"], 1)
+        self.assertGreaterEqual(normal["right"]["top"], normal["left"]["bottom"] - 1)
+        long = measure("Upper secondary supplement · Statistical inference and data modelling")
+        self.assertEqual(long["cls"], "series-long")
+        self.assertLessEqual(long["overflow"], 1)
+        self.assertGreaterEqual(long["right"]["top"], long["left"]["bottom"] - 1)
 
     def test_only_known_prose(self):
         decks = {(lang, platform): {"cards": [{"lead": "old", "formula": "<math/>"}]}

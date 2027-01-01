@@ -280,15 +280,24 @@ class SolidTests(unittest.TestCase):
         self.assertFalse([e for e in g.iter() if local(e) == 'rect'], 'cylinder has no flat rectangular side')
         self.assertFalse([e for e in g.iter() if e.get('data-vertex') is not None], 'cylinder has no countable vertices')
         labels = visible_text(zh)
-        for label in ('上底面', '下底面', '侧面', '椭圆', '投影', '曲面'):
+        for label in ('上底面', '下底面', '侧面', '椭圆', '图中画成椭圆', '曲面'):
             self.assertIn(label, labels)
         self.assertIsNone(re.search(r'\d', root(zh).get('aria-label')))
 
         en = render_figure('cylinder', 'test', 'en')
         self.assertIsNone(re.search(r'[\u3400-\u9fff]', en))
         en_labels = visible_text(en)
-        for label in ('Top base', 'Bottom base', 'Curved side', 'Ellipses', 'projections', 'not a flat rectangle', 'hidden arc'):
+        for label in ('Top base', 'Bottom base', 'Curved side', 'drawn as ellipses', 'not a flat rectangle', 'hidden arc'):
             self.assertIn(label, en_labels)
+        for svg in (zh, en):
+            g = figure_group(svg, 'cylinder')
+            texts = {e.text: e for e in g.iter() if local(e) == 'text'}
+            guides = [e.get('d', '') for e in g.iter() if local(e) == 'path' and 'guide' in (e.get('class') or '')]
+            self.assertEqual(float(texts['下底面' if svg is zh else 'Bottom base'].get('y')), 450.0)
+            self.assertEqual(float(texts['侧面' if svg is zh else 'Curved side'].get('y')), 240.0)
+            self.assertTrue(any(d.startswith('M350 414') for d in guides))
+            self.assertTrue(any(d.startswith('M740 262') for d in guides))
+            self.assertFalse(any(' 240 ' in f' {d} ' for d in guides), 'no guide may cross the side-label baseline')
 
     def test_sphere_geometry(self):
         zh = render_figure('sphere', 'test', 'zh-CN')

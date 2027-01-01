@@ -273,6 +273,21 @@ def apply_changes(decks, changes):
                     edited = True
                     deck["title"] = new
             continue
+        goal_key = re.fullmatch(r"(en|zh-CN)\.goal", key)
+        if goal_key:
+            if len(new) > 120:
+                raise ValueError(f"{key}: {len(new)} characters exceeds 120")
+            if re.search(r"</?\w+[^>]*>|https?://|[\x00-\x08]", new):
+                raise ValueError("markup or URL in prose")
+            for (lang, platform), deck in decks.items():
+                if goal_key[1] != lang:
+                    continue
+                if not isinstance(deck.get("goal"), str):
+                    raise ValueError(f"unknown field {key}")
+                if deck["goal"] != new:
+                    edited = True
+                    deck["goal"] = new
+            continue
         m = re.fullmatch(r"(en|zh-CN)\.([1-9]\d?)(?:\.([1-9]))?\.([a-z]+)", key)
         if not m:
             raise ValueError(f"invalid text field {key}")

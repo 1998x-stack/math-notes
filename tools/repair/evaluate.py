@@ -42,7 +42,14 @@ Check definitions, domains, assumptions, logical directions, lost/extraneous sol
 degeneracies, counterexamples, units and exact geometry. Independently derive examples and feedback,
 test boundaries and give reproducible exact evidence. Check language meaning, diagram labels,
 stage, platform, example, practice, next answer and leakage. Empty prerequisite list means unknown.
-A checker pass is not proof. Distinguish inconclusive results, do not invent defects. Apply the documented mobile-art-direction criteria: the central-square simulation checks only that the core title is retained within y=180..1260; headers, footers and bottom takeaways may be cropped, so do not fail solely because bottom content extends past y=1260 unless it clips, overlaps, or its text is cut off on the card. Check clipping from HTML/CSS geometry and manifests; rendered pixels belong to the separate review pass. Do not claim pixel inspection you did not perform. Use concise
+A checker pass is not proof. Distinguish inconclusive results, do not invent defects.
+publication.json is read-only and its status/title are frozen; a casing difference between
+publication.json title metadata and the sentence-case deck title is a limitation, not a
+candidate defect. Historical review.md prose (ZIP validation, reading drafts, old PASS or
+NOT_RUN claims) is not current evidence and belongs in limitations. A gallery-only
+illustration that is not referenced or displayed by any card is optional archive
+enrichment; record any defect in it in limitations rather than treating it as a blocking
+card/lesson defect. Apply the documented mobile-art-direction criteria: the central-square simulation checks only that the core title is retained within y=180..1260; headers, footers and bottom takeaways may be cropped, so do not fail solely because bottom content extends past y=1260 unless it clips, overlaps, or its text is cut off on the card. Check clipping from HTML/CSS geometry and manifests; rendered pixels belong to the separate review pass. Do not claim pixel inspection you did not perform. Use concise
 public mathematical explanations. Answer with ONE JSON object, no fences or surrounding commentary.
 """
 AUDIT = """Independently audit the original. The candidate folder is a copy. Identify any missing editions.
@@ -55,8 +62,10 @@ Report mathematical and lesson defects. The controller separately resolves histo
 against Git and appends updated bindings before review. Flag any unsupported evidence.
 Only repair proven defects. For repair supply minimal replacements in changes, keys like
 "en.2.lead", "zh-CN.3.1.text" (one-based card and optional block index), for existing text fields only.
-Deck-level title changes use exactly "en.title" or "zh-CN.title". If a replacement page uses
-figure_scene, every object id must be unique and valid for the scene validator.
+Deck-level title changes use exactly "en.title" or "zh-CN.title"; deck-level goal changes use
+exactly "en.goal" or "zh-CN.goal" (max 120 characters). Do not request publication.json edits
+or worst-case publication-title casing changes; report metadata mismatches in limitations.
+If a replacement page uses figure_scene, every object id must be unique and valid for the scene validator.
 Use pages keyed by "en.3","zh-CN.3" with complete replacement card objects only for formula,
 figure or layout issues. All three platforms get the same change. Preserve bilingual numeric and
 operator tokens, practice linkage, number of cards, layout constraints, original mathematical task.
@@ -66,11 +75,17 @@ required shared fix. Return unresolved only for an unresolved mathematical, cond
 semantics or lesson defect that cannot be minimally repaired in candidate content/pages, or for a
 proven shared-component defect outside candidate paths. Pixel rendering is verified by deterministic
 gates and the separate review pass; Git/hash resolution belongs to the controller. Put those delegated
-checks, unsupported historical review claims, and optional enrichment notes in limitations, not in
-blocking findings. Do not change publication or create missing decks. Mark unsupported or uncertain cases unresolved."""
+checks, unsupported historical review claims, publication/deck metadata casing mismatches, shared
+stage-polish wording choices that remain mathematically accurate, and optional gallery-only enrichment
+notes in limitations, not in blocking findings. Do not change publication or create missing decks.
+Mark unsupported or uncertain cases unresolved."""
 REVIEW = """You are the independent verifier. Solve again without trusting previous opinions.
 Inspect every supplied image at original and phone scales including gallery images. List concrete
 page-specific visual observations, footer accounts, label legibility, contrast, collisions and crops.
+A gallery-only illustration absent from all cards is optional archive enrichment: record its visible
+defects in limitations, but do not force unresolved solely for it; card-referenced images and all
+required lesson mathematics remain blocking. publication.json title casing/status, historical
+review.md claims, native-platform previews and missing human approval are limitations, not defects.
 Return {"verdict":"pass" or "unresolved","independent":"proof and alternative checks with values",
 "semantics":"specific comparison across all six","visual":"page-specific pixel observations",
 "strength":"evidence type and limits","limitations":"remaining uncertainty","images":N}.

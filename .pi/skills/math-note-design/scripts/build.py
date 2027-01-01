@@ -51,7 +51,8 @@ def card_html(c,n,total,d):
     tokens=THEMES[theme]; styles=';'.join(f'--{k}:{v}' for k,v in tokens.items() if k!='label')
     series=string(d['series'],'series',70); title=string(c.get('title'),'title',55)
     p=resolve(d); level=p['level']['en' if p['english'] else 'zh']; note=('Worked example' if p['content_type']=='exercise' else 'Math notes') if p['english'] else ('习题讲解' if p['content_type']=='exercise' else '数学笔记')
-    out=f'<article class="card layout-{layout}" style="{styles}" data-layout="{layout}" data-theme="{theme}" data-mode="{mode}" data-purpose="{purpose}" data-platform="{p['platform']}" data-stage="{p['stage']}" data-language="{p['language']}" data-content-type="{p['content_type']}"><header><span>{series}</span><span>{level} · {note}</span></header><div class="content">'
+    header_class=' class="series-long"' if len(d['series'].strip())>64 else ''
+    out=f'<article class="card layout-{layout}" style="{styles}" data-layout="{layout}" data-theme="{theme}" data-mode="{mode}" data-purpose="{purpose}" data-platform="{p['platform']}" data-stage="{p['stage']}" data-language="{p['language']}" data-content-type="{p['content_type']}"><header{header_class}><span>{series}</span><span>{level} · {note}</span></header><div class="content">'
     if 'eyebrow' in c: out+=f'<div class="eyebrow">{string(c["eyebrow"],"eyebrow",60)}</div>'
     out+=f'<h1>{title}</h1>'
     if 'lead' in c: out+=f'<p class="lead">{string(c["lead"],"lead",160)}</p>'

@@ -36,3 +36,5 @@ Exact normalized triples share a key. Similar wording alone does not establish e
 | SB-034 | Split image-pass glyph misread blocks otherwise pixel-identical editions | [Backlog BD-004](rule-change-backlog.md#bd-004--split-image-pass-glyph-misread-creates-an-unresolvable-conflict) |
 | SB-035 | Shared cylinder preset stage wording classified unresolved | [Backlog BD-005](rule-change-backlog.md#bd-005--shared-cylinder-preset-wording-flagged-as-stage-inappropriate-unresolved) |
 | SB-036 | Cylinder preset guide-stroke/label collision needs shared generator fix | [Backlog BD-006](rule-change-backlog.md#bd-006--cylinder-preset-guide-strokeflabel-collision-is-outside-candidate-paths) |
+| SB-037 | Audit proposed deck-level `en.goal` unsupported by apply_changes | [Backlog BD-007](rule-change-backlog.md#bd-007--audit-proposed-deck-level-engoal-unsupported-by-apply_changes), [fixture](../../tests/test_pi_repair.py) |
+| SB-038 | Long English header series interleaves platform label across wrapped lines | [Backlog BD-008](rule-change-backlog.md#bd-008--long-english-header-series-interleaves-platform-label-across-wrapped-lines), [fixture](../../tests/test_pi_repair.py) |
