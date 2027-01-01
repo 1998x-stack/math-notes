@@ -28,3 +28,12 @@ Edition: zh-CN/xiaohongshu
 - 演算　独立核验：球面上任一点到球心距离相等，各方向正投影的外轮廓都是圆；正方体从面、棱、顶点方向看，轮廓分别为正方形、长方形、六边形，均不是圆。第4页练习二选一应选皮球；第5页答案与理由需呼应“各方向轮廓是圆”。平地滚动是另一性质：球可向任意方向滚动，正方体不能平稳滚动。
 - 另一次模型复核　复核：理想球面在通常观察方向下的轮廓为圆，因此“从各方向看轮廓都是圆”成立；球面没有平面，也没有顶点或尖角，并且放在水平面上可以向不同方向滚动，卡片已把滚动限定在平地上。反例核对：正方体正视某一面时轮廓为正方形，从另外一些方向看则为六边形，因此这些轮廓都不恒为圆；练习选皮球正确。末页同时给出“球从各方向看轮廓都是圆”和“正方体有平面、尖角”，补足了原稿仅凭球无平面、无尖角来说明时不能排除其他非球曲面物体的不足。中英文结论一致，“a cube has flat faces and corners”与中文相符。没有图形参数、MathML 或单位需要核对；gallery_alt 只说明圆形轮廓和内部弧线提示弯曲表面，没有引入错误的数学断言。原稿中的条件和讲解没有遗失。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · fa17bb733e9a4f4ca1431338a9a0753c
+
+The preceding asset hashes identify historical revision `b71908d3e2165bf003865a40c828ccf482a84016`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 6c8c00313cb33f397a2fa5309c0e70ab33f85ce4417eaec9080fe0a9bd00fe24
+- HTML SHA-256: 1da85c9a1d16a70b84a3a088f101aabc8c25b21f8166a0b35663dd11ec7fa292
+- PNG manifest SHA-256: 5e1514da5415887adf195305c8f1c8ebe0b5c883b098bc8ebb14471fa1649809
