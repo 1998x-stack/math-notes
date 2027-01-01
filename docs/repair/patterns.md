@@ -138,3 +138,18 @@ nonzero exit. Empty replies now retain the tail of stderr in the event, classify
 as provider failures when the controller sees them, and are retried once within
 the same batch call. Nonempty malformed JSON remains a validation failure. The
 fixture proves one empty reply is retried and the second response is used.
+
+## SB-021 · Center-square scope · v1
+
+The mobile guidance says the y=180..1260 center-square simulation checks the core
+title position and permits header/footer cropping. The PRI-G01-S1-C03-002 audit
+extended it into a bottom safe-area gate for takeaways and returned `repair` with
+no candidate changes, causing a blocked `no edits` failure. A trial CSS change
+adding 68px bottom content padding did not constrain overflowing flex children
+(takeaway bottoms reached 1314 on dense sampled cards) and was reverted.
+
+The audit and review prompts now state the documented scope: keep the core title
+within the square, allow header/footer and bottom-takeaway cropping, and fail only
+on actual clipping, overlap or cut-off text. The audit must return `unresolved`
+with the shared fix when a defect requires a Skill/controller change; `repair`
+requires actual `changes` or `pages`.
