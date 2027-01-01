@@ -38,3 +38,12 @@ The preceding asset hashes identify historical revision `91d538a9c26f70f8558939d
 - Content SHA-256: a69ece28376682be16c595226c88cd5f120a518bb09ca53c655712284e4587de
 - HTML SHA-256: a7c6103dc0f61bcf7e402bebfbdcbf41120e0fd9a7af9df0755f7f58d3e0d43e
 - PNG manifest SHA-256: d31a22f8316b0cfa98f6e9e2143bbb21eca5355e5a84cc73befd49cc0d951c36
+
+
+## Snowball asset binding · 48d291f09ad54be9b8176337f1552149
+
+The preceding asset hashes identify historical revision `1ca8e5b5ad869dbf2b121399b7ead1b72efed263`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: a69ece28376682be16c595226c88cd5f120a518bb09ca53c655712284e4587de
+- HTML SHA-256: def28f2d7808f22a20aee309e4eea56f6b0fc58ca9db6817768b9c495ae1412d
+- PNG manifest SHA-256: d31a22f8316b0cfa98f6e9e2143bbb21eca5355e5a84cc73befd49cc0d951c36
