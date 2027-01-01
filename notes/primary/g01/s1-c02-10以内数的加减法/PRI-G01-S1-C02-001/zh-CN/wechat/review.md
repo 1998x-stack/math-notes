@@ -20,3 +20,12 @@ Edition: zh-CN/wechat
 - 演算　2+1=3：2个与1个合并，共3个；3+2=5：从3接着数2个得到4、5，或全部数共5个。例2与练习3+2均与图示一致，答案页5与第4页问题一致，无隐藏条件。
 - 另一次模型复核　逐页核对：例页为2+1=3，左手MathML有2个圆点、右手有1个圆点，合计数正确；练习PRI-G01-S1-C02-001-q1为左手3个、右手2个，MathML第一行3个圆点、第二行2个方块和1个空位，表示3与2两组，未提前给出答案；答案页3+2=5，且“从3接着数2个：4、5”推导正确。中文与英文在加数、和、等号两边相等、合并求总数及计数方法上一致，“2+1=3”“3+2=5”和单位“个/balloons”均无偷换。修订稿仅将封面原“学会2+1=3”改为“把两部分合起来，就可以写成2+1=3”，未改变原题条件。阅读稿独有讲解“2和1是加数，3是和”属于例页已有算式与概念页“加数+加数=和”的具体化，不是缺失的关键条件；结尾“可全部数，也可从一个加数接着数”与检查块一致。gallery_alt说明中的数学为两个圆点加一个方块共三个图形，符合2+1=3的计数，仅核对说明未据此确认像素或几何。未发现实质缺陷或无法确认之处。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · 5c78a8595ec94f48a2766e41dd61f45a
+
+The preceding asset hashes identify historical revision `e66a243005a2258f2318a2d739a16c539cdc9c5a`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: f01175af13640cd8d6b57f628f57b824c321b2ef4bd4438fd379aacbc497ca4a
+- HTML SHA-256: 728af20897d6044e1f75fdc13576b46503e2cbcf36bed78da11bbc2a7d409d87
+- PNG manifest SHA-256: ab9bc3018866ca770b5e8357c728fa602b7159793f05b8cbb491f8d1c65cd8fd
