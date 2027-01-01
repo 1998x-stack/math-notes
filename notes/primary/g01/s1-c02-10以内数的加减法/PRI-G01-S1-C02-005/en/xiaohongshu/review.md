@@ -20,3 +20,22 @@ Edition: en/xiaohongshu
 - 演算　独立计算：2+3−1，先算2+3=5，再算5−1=4。检查时用逆运算：4+1=5，而2+3=5，二者一致。连加2+3+1：2+3=5，5+1=6；连减5−2−1：5−2=3，3−1=2。练习5+2−3：5+2=7，7−3=4，答案页正确；练习页只提示先算5+2、再用得数减3，未直接给出4。所有结果均在10以内，减法均够减。
 - 另一次模型复核　逐式核算：例题2+3−1中，2+3=5、5−1=4；逆查4+1=5，与2+3的得数相同，成立。连加2+3+1=6；连减5−2−1=2（先5−2=3，再3−1=2），均按从左往右且无括号，结果非负且不超过10。练习5+2−3=4（先5+2=7，再7−3=4），前页未原样给出该题解答，答案位于练习后的答案页。中英文的题目、分步、结论及MathML中的数字和运算符一致；‘只有加减、无括号时从左往右’这一适用条件在总结页和阅读稿中均保留。阅读稿中的替代表述‘先有2个，再添3个，最后拿走1个，剩4个’数学正确；阅读稿沿用‘现在有4只，和结果一致’虽较卡片新增的逆查说明简略，但不与卡片矛盾，也未遗失关键推理。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · 12ad8748f1d14cb58103cadb7c5f0e94
+
+The preceding asset hashes identify historical revision `d8a0186691a89ee9ed01fffce67084dd71b2dfa2`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 29a6187dea1e96ecd0975ac64ec316462c5457657418c9305b9df4aba68e6369
+- HTML SHA-256: 6e4dbb6f1dc95f9605db37c4437035a3f306c795495ea0c3e8ce4429e3042ccf
+- PNG manifest SHA-256: e6f7f837092147b880fcb30ff9b542bf2a69f5ddeb082c07bf2af9b7d2d081cd
+
+## Snowball · PRI-G01-S1-C02-005 · 12ad8748f1d14cb58103cadb7c5f0e94
+
+An empty nest has zero birds. Two arrive and then three more, making five. One departure leaves four. An initial bird would change the answer to five. Adding twice gives 2 + 3 + 1 = 6. Subtracting twice gives (5 − 2) − 1 = 2, whereas 5 − (2 − 1) would give 4. In the practice, reversing the operations from the proposed answer gives 4 + 3 − 2 = 5, as required. Independent insertion and removal of counters agreed with the arithmetic for all 1,584 signed three-term chains whose operands and intermediate counts stay within 0 to 10.
+
+The opening question now gives the empty-nest condition in both languages. The examples and the linked practice and answer preserve every sign. The recap confines the rule to addition and subtraction without brackets and says to keep the first result.
+
+Inspected phone previews, native-scale content with blank rows collapsed and the six sets of footers. The first 1320 rows agree across platforms by language. The example shows each intermediate number, and the practice shows no final value before the next card. The revised English cover keeps 3 more together. Both final prompts fit on a single line. The gallery progresses from two counters to five and then crosses one out.
+
+Human approval remains pending.
