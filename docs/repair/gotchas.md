@@ -19,3 +19,4 @@ Exact normalized triples share a key. Similar wording alone does not establish e
 | SB-017 | Shared Skill renderer change leaves committed note.html/PNG stale | [Stale re-export](patterns.md#sb-017), [sync fixture](../../tests/test_snowball.py) |
 | SB-018 | Mobile internal headings start at y=156, above the y=180 central-square boundary | [Safe area](abstractions.md#sb-018) |
 | SB-019 | cuboid-net/cube-net visible note says flat-net faces are not seen at once | [Figure note](abstractions.md#sb-019), [shape fixture](../../.pi/skills/math-note-design/evals/test_solid_figures.py) |
+| SB-020 | Pi print exits 0 with empty output during a visual batch | [Empty reply retry](patterns.md#sb-020), [fixture](../../tests/test_snowball.py) |

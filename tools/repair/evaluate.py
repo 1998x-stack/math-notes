@@ -173,7 +173,7 @@ def invoke(area, prompt, images, journal, op, role, timeout=1500, tools=READ_ONL
         raw = log.read().decode(errors="replace")
         out.seek(0)
         reply = out.read().decode(errors="replace").strip()
-        if p.returncode:
+        if p.returncode or not reply:
             text = (raw + "\n" + reply).lower()
             kind = next(
                 (
@@ -199,9 +199,10 @@ def invoke(area, prompt, images, journal, op, role, timeout=1500, tools=READ_ONL
                     )
                     if x in text
                 ),
-                "cli",
+                "empty response" if not reply else "cli",
             )
-            raise ConnectionError(f"{role} {kind} exit {p.returncode}")
+            detail = "" if reply else (" stderr=" + raw[-300:].replace("\n", " "))
+            raise ConnectionError(f"{role} {kind} exit {p.returncode}{detail}")
     require(reply, "empty evaluator response")
     payload = re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", reply)
     response = json.loads(payload)
@@ -211,11 +212,22 @@ def invoke(area, prompt, images, journal, op, role, timeout=1500, tools=READ_ONL
     return response
 
 
+def invoke_reply(area, prompt, images, journal, op, role, timeout=1500, tools=READ_ONLY_TOOLS):
+    for attempt in range(2):
+        try:
+            return invoke(
+                area, prompt, images, journal, op, role, timeout, tools=tools
+            )
+        except ConnectionError as exc:
+            if attempt or "exit 0" not in str(exc):
+                raise
+
+
 def ask(area, prompt, images, journal, op, timeout=1500):
     role = "review" if images else "audit"
     images = list(images)
     if len(images) <= 2:
-        return invoke(
+        return invoke_reply(
             area,
             RULES + prompt,
             images,
@@ -236,7 +248,7 @@ def ask(area, prompt, images, journal, op, timeout=1500):
                 ],
             )
         )
-        result = invoke(
+        result = invoke_reply(
             area,
             BATCH + "\nAssignment: " + header,
             group,
@@ -295,7 +307,7 @@ def ask(area, prompt, images, journal, op, timeout=1500):
         "by themselves force unresolved.\n"
         + encode(observations)
     )
-    return invoke(area, RULES + aggregate, [], journal, op, role, timeout)
+    return invoke_reply(area, RULES + aggregate, [], journal, op, role, timeout)
 
 
 def fields(row, needed):

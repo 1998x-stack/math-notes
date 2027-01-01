@@ -97,6 +97,25 @@ class Recovery(unittest.TestCase):
         with patch.object(evaluate, "build", return_value="old"):
             self.assertEqual(evaluate.stale_renders(stage), [])
 
+    def test_empty_response_is_retried_once(self):
+        from unittest.mock import patch
+        from tools.repair import evaluate
+
+        calls = []
+
+        def fake(*args, **kwargs):
+            calls.append(args)
+            if len(calls) == 1:
+                raise ConnectionError("review-image empty response exit 0 stderr=")
+            return {"ok": True}
+
+        with patch.object(evaluate, "invoke", side_effect=fake):
+            self.assertEqual(
+                evaluate.invoke_reply(None, "p", [], None, "op", "review"),
+                {"ok": True},
+            )
+        self.assertEqual(len(calls), 2)
+
     def test_split_visual_batches_for_image_limit(self):
         from unittest.mock import patch
         from tools.repair import evaluate

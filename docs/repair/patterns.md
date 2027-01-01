@@ -128,3 +128,13 @@ unchanged, it records an evidence-only SB-017 finding and keeps the solution and
 publication intact. Gates and independent review run on that candidate. Content, practice
 linkage and publication stay unchanged. The fixture patches the builder to check
 stale detection; real re-exports are verified by the browser and ZIP gates.
+
+## SB-020 · Empty Pi print response · v1
+
+One visual batch of PRI-G01-S1-C01-003 returned exit code 0 with empty stdout,
+which was classified as a validation failure and blocked the topic instead of a
+transient provider failure. The gateway can drop an occasional response without a
+nonzero exit. Empty replies now retain the tail of stderr in the event, classify
+as provider failures when the controller sees them, and are retried once within
+the same batch call. Nonempty malformed JSON remains a validation failure. The
+fixture proves one empty reply is retried and the second response is used.
