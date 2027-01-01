@@ -427,8 +427,15 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
   `failure`/`BLOCKED` events; `detail` shows `kind_name: JSONDecodeError,
   reason: Expecting value: line 1 column 1`. Loop log
   `/private/tmp/snowball-loop14.log` iteration 19 shows the raw error.
-- **Estimated affected topics:** any topic whose Pi review returns empty or
-  non-JSON output; 1 observed in freeze #2. No rule change made during freeze.
+- **Additional observation (same evaluator response validation class):**
+  2027-01-02 03:27 GMT+8, `PRI-G04-S2-C04-002` blocked with raw
+  `visual batch index drift`: split review batch returned row indices not
+  matching the assigned attachment indices, and the batch validator raised
+  without retrying the batch. The malformed-response retry boundary should
+  cover batch index drift as well as JSON parse failures.
+- **Estimated affected topics:** any topic whose Pi review returns empty,
+  non-JSON, or index-drifted batch output; 2 observed in freeze #2
+  (`PRI-G03-S2-C02-001` JSONDecodeError, `PRI-G04-S2-C04-002` batch drift).
 - **Current disposition under freeze #2:** blocked/retry scheduled; record only.
 
 ## BD-014 · Audit page replacement can fail the communication takeaway/action gate
@@ -460,10 +467,15 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
 - **Additional retry observation:** after retrying old block
   `PRI-G04-S1-C02-002` under current rules, its audit changes again failed
   export with weighted text `162.1`, `165.2`, `137.2` over 135 on pages 4/5/7.
-- **Estimated affected topics:** 2 observed during freeze #2
+- **Additional observation (same audit-repair gate divergence):** 2027-01-02
+  03:27 GMT+8, `PRI-G04-S2-C03-001` blocked with raw parity mismatch JSON:
+  proposed caption tokens expected `['1','10',...]` but actual
+  `['1','=','10',...]` on cards 1 and 4; token parity rejected the audit edit
+  and surfaced the raw dict as block reason.
+- **Estimated affected topics:** 3 observed during freeze #2
   (`PRI-G03-S2-C06-003` missing takeaway/action; `PRI-G04-S1-C02-002` weighted
-  text over budget); any topic where audit `changes`/`pages` violate
-  communication.py constraints.
+  text over budget; `PRI-G04-S2-C03-001` caption token parity mismatch); any
+  topic where audit `changes`/`pages` violate deterministic validators.
 - **Current disposition under freeze #2:** topic blocked; do not modify
   evaluator/audit prompt during freeze; record and re-verify later.
 
