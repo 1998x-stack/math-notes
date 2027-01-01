@@ -1,10 +1,10 @@
 # Rule-change backlog (freeze #2 active from 2027-01-01 22:20 GMT+8)
 
 **Freeze #2 declared by monitor at 2027-01-01 22:20 GMT+8.**
-Status at 2027-01-02 03:38 GMT+8: under unchanged rules since `bb53af9ab7` and
-`06eab8d3f3`, `checkpoint.json` reports `verified=91, regression=0,
-unresolved=36, pending=1011, audited=118`; multiple consecutive batches had no
-rollback and new backlog entries BD-009..BD-019 exist. Freeze #2 remains in
+Status at 2027-01-02 04:07 GMT+8: under unchanged rules since `bb53af9ab7` and
+`06eab8d3f3`, `checkpoint.json` reports `verified=95, regression=0,
+unresolved=38, pending=1005, audited=123`; multiple consecutive batches had no
+rollback and new backlog entries BD-009..BD-020 exist. Freeze #2 remains in
 force pending monitor release; no rules-digest change has been made. Old
 blocked topics retried under current rules (`snowball retry`) raised verified
 68->78 and cleared 10 of 11 retried topics, with honest re-blocks for current
@@ -623,3 +623,35 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
   where audit rewrites a page with a `figure_scene`.
 - **Current disposition under freeze #2:** topic blocked; leave validator/prompt
   untouched during freeze.
+
+## BD-020 · Split image batch returns `conclusive:false` when attachment is not rendered, causing review unresolved
+
+- **Observed:** 2027-01-02 04:02 GMT+8, `PRI-G04-S1-C05-003` review returned
+  `unresolved` because required standalone `en/douyin/png/card-07.png` and
+  `en-douyin-0.jpg` visual passes had no rendered pixel evidence. GATES reported
+  55 images and `REVIEW-IMAGES` recorded 55 rows, but rows 6 and 7 have
+  `"conclusive": false` with observation `"Image content was not rendered into
+  this environment; the file is only referenced by path and no pixel data could
+  be inspected."`
+- **Cause:** The image-only batch validator accepts `conclusive: false` rows as
+  valid output and does not retry that batch with the images again. The
+  aggregate review receives an incomplete visual record set and must mark the
+  verdict unresolved because required pixel evidence is missing, despite the
+  candidate files/gates being complete. (Provider audit also returned
+  `empty response exit 1 ... output token limit` twice on
+  `PRI-G04-S1-C06-005` before a later retry succeeded; retry cost is high but
+  recovered.)
+- **Invariant:** An image batch row that reports the attachment was not
+  rendered is an evaluator/infrastructure failure, not a completed inspection;
+  the engine must retry that small batch (with bounded backoff) before aggregate
+  review, or classify the operation failure transiently without prescribing a
+  false topic defect.
+- **Repro:** Query latest op for `PRI-G04-S1-C05-003`; `REVIEW-IMAGES` detail
+  rows 6 (`en-douyin-0.jpg`) and 7 (`en/douyin/png/card-07.png`) have
+  `conclusive:false` and the quoted observation; `BLOCKED` reason says verdict
+  unresolved because those passes lacked rendered pixel evidence.
+- **Estimated affected topics:** 1 observed (`PRI-G04-S1-C05-003`); any topic
+  where Pi image attachment rendering transiently fails in a two-image batch
+  (gateway/image capacity). Freeze #2 prohibits changing batch retry rules now.
+- **Current disposition under freeze #2:** topic blocked/unresolved; record only.
+
