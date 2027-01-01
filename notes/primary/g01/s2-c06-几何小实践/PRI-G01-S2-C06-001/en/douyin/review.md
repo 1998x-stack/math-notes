@@ -61,3 +61,12 @@ Preserve the historical review and append verified current hashes with the prior
 Based only on the 67 supplied split image-only records: 54 full-resolution/phone-scale card PNGs, 12 preview sheets and one gallery figure. Across all six editions, card 01 shows a legible cover title, four clean outlines with correctly placed corner/center dots, and an uncollided Goal block; card 02 has the 2×2 rectangle/square/triangle/circle grid and readable Shape names block; card 03 shows the cube schematic plus red-brown traced square, with complete caption and footer; cards 04-05 show the practice grid with no names and the answer grid/names in matching positions; cards 06-07 show the rotated square and wider rhombus with four vertex dots each and clear question/answer text; cards 08-09 are text-only, legible and collision-free. Chinese full-size cards preserve the same shapes, wraps such as 圆。 and 长方/形。, and intact glyphs. Contrast is consistently strong dark green on cream, including muted captions and footer text; no card-level clipping, overlap, collision, missing glyph, or wrong counter was recorded at full or phone scale. Preview sheets en/zh × Douyin/WeChat/Xiaohongshu at 0/6 reproduce the same content at reduced scales and are treated as orientation aids only. The optional archived fig-01.png shows four unlabeled shapes in the stated left-to-right order and is not referenced by any card HTML. Footer accounts and page indices are legible and consistent on every full-resolution card record.
 
 Human visual review NOT_RUN. Publication unchanged.
+
+
+## Snowball asset binding · abd4e359e4584017bd2cef953dd23aa2
+
+The preceding asset hashes identify historical revision `626ea001d402732a7889ac63b415a8438442c57e`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 813f5fd7dcc5831d6e469971f960eb48008036d69866767fc6c47ddbf9b50c3f
+- HTML SHA-256: ad006314fdbe0dc769d954c7f10b5ec55129c6079e6b1eb9055444f6142922e1
+- PNG manifest SHA-256: d141125beb2fb388dcf769b11f5b0d67caff8077d8b3de3aec0c964f304c65c7
