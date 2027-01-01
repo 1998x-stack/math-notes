@@ -28,3 +28,12 @@ Edition: en/douyin
 - 演算　圆柱的两个底面是大小相同的圆，侧面是一个曲面。立放时轻推，底面与桌面接触，不能滚动，只会滑动或倾倒；横放时，沿与圆形底面垂直的方向轻推曲面，才会滚动。第5页练习与第6页答案的两种情况一致。
 - 另一次模型复核　已核对中英文卡片、原题、MathML、练习与答案：圆柱有2个大小相同的圆形底面和1个曲面侧面；MathML仅表示数量1，无单位。例中圆柱横放时，沿垂直于轴线的水平方向轻推曲面侧，可滚动，也可因摩擦或推力条件而滑动，并能向相反两侧滚；“可能/可以”措辞准确。练习中圆柱站立时由平圆面支承，轻推不会绕轴滚动，只可能滑动或倾倒；倒到曲面后可能再滚。下一页答案与所问条件对应，且前页未原样解答。中英文一致，原题与修订仅在底面图注的表述上不同，未改变数学条件；阅读稿无额外条件可遗失。gallery_alt 中“斜视图里圆形底面看起来像椭圆”数学上成立，但未据此确认像素或实际图形几何。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · 3df1149e783849b88769f33282ec77d1
+
+The preceding asset hashes identify historical revision `64f4f39d9f9385e1677e4902b64a2fd8cff5c354`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 054fb722030dc3e14dac8cf3210a57173035bb18a749092725cc86df7e4ebc79
+- HTML SHA-256: 07d0070548c758e7f4badc00972e3385678f0b95a76670b623b1174055c3e1ab
+- PNG manifest SHA-256: 569269d2d015f27242a79d97d04c0f3dd5984b2100992ea04585273ea60b07b1
