@@ -28,3 +28,12 @@ Edition: en/wechat
 - 演算　1元=10角，10角=10×10分=100分；5元=5×10=50角；70角=70÷10=7元。练习：60分=60÷10=6角，换回检查6×10=60分，成立。
 - 另一次模型复核　逐页核算：1元=10角、1角=10分，故1元=100分；5元=5×10=50角；70角=70÷10=7元；练习60分=60÷10=6角，回算6角=6×10=60分，均正确。中英文条件、结论和单位一致；MathML中的等式、乘除运算及数字均与正文相符；练习未在前页原样解答，且保留了“每10分一组”的关键推理，答案页可核对。修订稿与原稿对照，仅英文封面标题和引导语有措辞调整，未丢失原题条件或讲解；gallery_alt中英文均只表述“元→角→分每一步数量乘10”，数学上成立，未据此推断图形或像素。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · 89889d5ea8ca42278f18a0f9ed54d770
+
+The preceding asset hashes identify historical revision `9c8a2ae42f6482fc553a1f49fec86761c3ec1360`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: b06619697e064387c6b40793275d43c088258c09823a07e575a1693de6e84224
+- HTML SHA-256: 1665e5620b0c57742e0d1ed15f877b7c6933c3bab878cc20e5f74585d386b931
+- PNG manifest SHA-256: 8bd879a9ec5b3efbe8ec9ae6a31b743c28129397b284b1455af9bb888c5e2c52
