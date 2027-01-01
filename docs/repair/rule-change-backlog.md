@@ -1,10 +1,10 @@
 # Rule-change backlog (freeze #2 active from 2027-01-01 22:20 GMT+8)
 
 **Freeze #2 declared by monitor at 2027-01-01 22:20 GMT+8.**
-Status at 2027-01-02 01:09 GMT+8: under unchanged rules since `bb53af9ab7` and
-`06eab8d3f3`, `checkpoint.json` reports `verified=56, regression=0,
-unresolved=28, pending=1054, audited=82`; multiple consecutive batches had no
-rollback and new backlog entries BD-009..BD-014 exist. Freeze #2 remains in
+Status at 2027-01-02 01:59 GMT+8: under unchanged rules since `bb53af9ab7` and
+`06eab8d3f3`, `checkpoint.json` reports `verified=68, regression=0,
+unresolved=38, pending=1032, audited=100`; multiple consecutive batches had no
+rollback and new backlog entries BD-009..BD-016 exist. Freeze #2 remains in
 force pending monitor release; no further rules-digest change has been made. The previous freeze
 was released too early (only two batches; no three-batch no-rollback window), and
 the coordinated release `bb53af9ab7` (BD-001..BD-008) invalidated the verified
@@ -306,12 +306,16 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
   `PRI-G02-S1-C04-001` audit returned unresolved because the shared `clock-3-00`
   figure generator also emits an English SVG `<title>` and `aria-label` in
   zh-CN decks; candidate card content cannot override generated accessible text.
-  Same invariant/cause as place-value; do not split into a separate gotcha.
-- **Estimated affected topics:** 2 observed (`PRI-G01-S2-C02-002` place-value;
-  `PRI-G02-S1-C04-001` clock-3-00). Produced `note.html` scan currently finds
-  `Place value counter` in 1 topic (6 files) and `Clock`/clock-3-00 preset
-  generation in the observed second topic; extend scan post-freeze to all
-  generated figure presets for hidden English aria/title in zh-CN decks.
+  `PRI-G02-S2-C03-001` (01:47) also blocked on the shared clock preset emitting
+  the fixed English title/aria-label `"Analog clock with hour and minute
+  hands."` in zh-CN editions. Same invariant/cause as place-value; do not split
+  into a separate gotcha.
+- **Estimated affected topics:** 3 observed (`PRI-G01-S2-C02-002` place-value;
+  `PRI-G02-S1-C04-001` clock-3-00; `PRI-G02-S2-C03-001` analog clock). Produced
+  `note.html` scan currently finds `Place value counter` in 1 topic (6 files)
+  and clock preset English accessible titles in the observed topics; extend
+  scan post-freeze to all generated figure presets for hidden English
+  aria/title in zh-CN decks.
 - **Current disposition under freeze #2:** both topics blocked/unresolved;
   leave shared Skill untouched until a single post-freeze release is authorized.
 
@@ -442,8 +446,75 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
   figure and shortened lead; loop log iteration 29 shows `communication FAIL
   zh-CN xiaohongshu ['1: explicit labelled takeaway/action required']` during
   `reexport_topic` before export.
-- **Estimated affected topics:** 1 observed during freeze #2; any topic where an
-  audit page rewrite drops the explicit labelled takeaway/action.
+- **Additional observation (same audit-gate divergence):** 2027-01-02 01:23
+  GMT+8, `PRI-G04-S1-C02-002` audit proposed prose changes
+  (`en.4.2.text`, `en.4.takeaway`, `en.5.lead`, `zh-CN.4.2.text`, ...) and then
+  export failed with `communication FAIL en xiaohongshu ['4: weighted text
+  147.8 exceeds 135; split, not shrink', '5: weighted text 146.0 exceeds 135;
+  split, not shrink']`. Audit changes increased weighted text past the
+  communication budget; export refused before review.
+- **Estimated affected topics:** 2 observed during freeze #2
+  (`PRI-G03-S2-C06-003` missing takeaway/action; `PRI-G04-S1-C02-002` weighted
+  text over budget); any topic where audit `changes`/`pages` violate
+  communication.py constraints.
 - **Current disposition under freeze #2:** topic blocked; do not modify
   evaluator/audit prompt during freeze; record and re-verify later.
+
+## BD-015 · Advisory sub-8px phone-preview SVG label warnings drive review unresolved
+
+- **Observed:** 2027-01-02 01:51 GMT+8, `PRI-G04-S1-C05-003` review returned
+  unresolved while explicitly noting `"7.6px phone-scale SVG label warnings are
+  a P1 legibility limitation, although records report legibility and captions
+  duplicate the labels"` and saying no defect was invented from preview
+  scaling. `PRI-G04-S1-C06-002` (01:55) likewise blocked with sub-8px SVG label
+  warnings A–F/O plus an unresolved cover-title wrap concern. Earlier
+  `PRI-G02-S1-C04-001` also had O/P sub-8px warnings.
+- **Cause:** `png/manifest.json` reports advisory `below 8px at 360px phone
+  preview` warnings for SVG labels. The reviewer treats these P1 advisory
+  warnings as a blocking legibility limitation even when full-resolution records
+  report legibility and captions repeat the labels, so topics with small SVG
+  labels cannot reach `verified` under current review prompt despite no
+  concrete visual defect being alleged.
+- **Invariant:** Advisory manifest warnings must have an explicit blocking vs
+  non-blocking policy: a topic should block only when a label is actually
+  unreadable/clipped in full-resolution or caption evidence, not merely because
+  an automated phone-scale advisory fires; if policy is to block P1 warnings,
+  shared figure generators must eliminate them.
+- **Repro:** Inspect `png/manifest.json` warnings for any of 116 produced topics
+  containing `below 8px`/`phone preview`; latest `BLOCKED` reason for
+  `PRI-G04-S1-C05-003` and `PRI-G04-S1-C06-002`.
+- **Estimated affected topics:** 116 produced topics currently have manifests
+  mentioning sub-8px/phone-preview warnings (696 manifest files across six
+  variants).
+- **Current disposition under freeze #2:** topics blocked/unresolved; do not
+  edit reviewer prompt or shared SVG sizes during freeze.
+
+## BD-016 · Review treats English cover-title wrap/slash ambiguity as blocking unresolved
+
+- **Observed:** 2027-01-02 01:55 GMT+8, `PRI-G04-S1-C06-002` audit returned
+  `clean` (`changes:{}`, `pages:{}`), gates passed, but review returned
+  `unresolved` with `"the English title is within y=180..1260 despite its
+  mid-word wrap ... No remaining mathematical or translation uncertainty was
+  found beyond the unresolved English cover title defect"`; publication title
+  metadata (`Parallel and perpendicular lines`) differs from deck title
+  `Parallel/perpendicular` and is recorded as a limitation.
+- **Cause:** The review considers the visible English cover title
+  `Parallel/perpendicular` (mid-word/slash wrap) a blocking cover-title defect
+  even though audit and deterministic gates see no mathematical/semantic defect
+  and title geometry passes the center-square bound. There is no explicit
+  prompt rule defining whether a slash-separated title wrap or publication
+  metadata/title display difference is blocking; it is currently treated as
+  unresolved.
+- **Invariant:** Cover-title typography decisions (slash wrapping, allowed break
+  points, metadata display vs deck title) must have a clear blocking policy;
+  mathematical/translation review must not force unresolved on a formatting
+  preference when geometry/gates and content are correct, or the title text
+  must be repaired if the wrap is deemed a real defect.
+- **Repro:** Latest `AUDIT`/`GATES`/`BLOCKED` events for
+  `PRI-G04-S1-C06-002`; build/read its `en/xiaohongshu/note.html` card 1 title
+  and compare `publication.json` title vs deck title.
+- **Estimated affected topics:** observed 1 (`PRI-G04-S1-C06-002`); any topic
+  with slash-separated English deck titles or publication metadata differing
+  from deck display title, plus titles wrapped at `text-wrap:pretty`.
+- **Current disposition under freeze #2:** topic blocked/unresolved; record only.
 

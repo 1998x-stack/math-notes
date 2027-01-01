@@ -44,3 +44,5 @@ Exact normalized triples share a key. Similar wording alone does not establish e
 | SB-042 | Placeholder-only catalog topics cannot be audited without missing editions | [Backlog BD-012](rule-change-backlog.md#bd-012--catalog-topics-with-placeholder-only-workspaces-block-as-missing-editions) |
 | SB-043 | Non-JSON Pi review reply escapes as raw JSONDecodeError block | [Backlog BD-013](rule-change-backlog.md#bd-013--pi-review-returned-non-json-reply-causing-unclassified-jsondecodeerror-block) |
 | SB-044 | Audit page rewrite dropped explicit labelled takeaway/action gate | [Backlog BD-014](rule-change-backlog.md#bd-014--audit-page-replacement-can-fail-the-communication-takeawayaction-gate) |
+| SB-045 | Advisory sub-8px phone-preview SVG label warnings drive review unresolved | [Backlog BD-015](rule-change-backlog.md#bd-015--advisory-sub-8px-phone-preview-svg-label-warnings-drive-review-unresolved) |
+| SB-046 | English cover-title slash/wrap ambiguity treated as blocking unresolved | [Backlog BD-016](rule-change-backlog.md#bd-016--review-treats-english-cover-title-wrapslash-ambiguity-as-blocking-unresolved) |
