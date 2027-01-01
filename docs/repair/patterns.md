@@ -76,3 +76,11 @@ No user configuration is modified and no credential is committed. The fixture
 checks the image declaration and CLI arguments. This probe is evidence for the
 gateway as observed on 2027-01-01; re-run the synthetic probe if the provider or
 model changes. Image inspection is still not human approval.
+
+The same gateway also rejects more than two image blocks in one prompt, including
+images accumulated by repeated `read` tool calls. Audit and aggregate review passes
+therefore never open binary images with `read`; review splits attachments into
+batches of at most two fresh read-only `--no-tools` image passes, requires one
+conclusive record per global index, and only then asks a text-only pass to compose
+the unchanged review schema with the exact total image count. A batch failure
+aborts the review; no observation is synthesized by the controller.

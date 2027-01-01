@@ -79,6 +79,60 @@ class Recovery(unittest.TestCase):
         )
         self.assertEqual(p.returncode, 72)
 
+    def test_split_visual_batches_for_image_limit(self):
+        from unittest.mock import patch
+        from tools.repair import evaluate
+
+        root = self.sandbox()
+        area = root / "area"
+        area.mkdir()
+        calls = []
+        counter = {"n": 0}
+
+        def fake_invoke(
+            area_, prompt, images, journal, op, role, timeout=1500,
+            tools=evaluate.READ_ONLY_TOOLS,
+        ):
+            calls.append((role, [Path(p).name for p in images], tools, prompt))
+            if role == "review-image":
+                rows = []
+                for path in images:
+                    rows.append(
+                        dict(
+                            index=counter["n"],
+                            path=str(path),
+                            observations="saw " + Path(path).name,
+                            defects=[],
+                            conclusive=True,
+                        )
+                    )
+                    counter["n"] += 1
+                return {"images": rows}
+            return dict(
+                verdict="pass",
+                independent="fixture",
+                semantics="fixture",
+                visual="fixture",
+                strength="fixture",
+                limitations="fixture",
+                images=3,
+            )
+
+        paths = [area / name for name in ("a.png", "b.png", "c.png")]
+        with patch.object(evaluate, "invoke", side_effect=fake_invoke):
+            result = evaluate.ask(area, "VERIFY", paths, None, "op")
+        self.assertEqual(result["images"], 3)
+        self.assertEqual(
+            [(c[0], c[1], c[2]) for c in calls],
+            [
+                ("review-image", ["a.png", "b.png"], None),
+                ("review-image", ["c.png"], None),
+                ("review", [], evaluate.READ_ONLY_TOOLS),
+            ],
+        )
+        self.assertIn("saw a.png", calls[-1][3])
+        self.assertIn("set images to exactly 3", calls[-1][3])
+
     def test_pi_agent_config_enables_image_input(self):
         from tools.repair import evaluate
 
