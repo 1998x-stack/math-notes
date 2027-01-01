@@ -28,3 +28,12 @@ Edition: en/wechat
 - 演算　钟面一圈有12个大格，每个大格有5个小格，所以小格总数为12×5=60。练习图8:15中分针指向3，时针在8与9之间；两针长短可直接区分，较长者是分针且指向3，较短者是时针，与第5页答案一致。
 - 另一次模型复核　按 figure_spec 核算：相邻数字间有5个小格间隔，12×5=60；3:30 的图只用于数格，不影响该结论。q1 使用 8:15，分针应指向3，时针在8与9之间，故答案称较长的针是分针且指向3正确。练习页没有在前页原样给出该图答案；前页只给出长针是分针的一般定义，学生仍需在图中比较两根针的长短。中英文表述一致；阅读稿独有的 gallery_alt 仅说明短针为时针、长针为分针、颜色只辅助区分，数学上无冲突，也未见关键条件遗失。未发现实质缺陷。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · 8ca6d6de95354e9f96dba2b377912fb8
+
+The preceding asset hashes identify historical revision `b8d1b2aae38a20e1302cb96d05d0378a5ebfe14d`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: e0644a8f89219d436baa35bc3188a92dbde24f2a52b98532b1b243e59f963c0c
+- HTML SHA-256: d7f40e7c2b74671d7013c3f8aaa192b7253d59d7cebecfe16889a708cef3d952
+- PNG manifest SHA-256: 89684082b009fa7922dc9e71256e32b22e135e527c39d9657452590d53b55ca3
