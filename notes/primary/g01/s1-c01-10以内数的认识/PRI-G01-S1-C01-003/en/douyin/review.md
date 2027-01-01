@@ -47,3 +47,26 @@ The English answer now says four people, matching 共4人 without assuming ages.
 Inspected all six preview sheets at 180 and 360 px and the gallery. At native resolution the first 1320 rows are pixel-identical across platforms for each language. Reviewed the ten distinct card bodies at original scale with blank space collapsed, plus all 30 footer strips. Card 1 retains its title in the central square. The five circled numbers on card 2 are distinct. Card 3 now keeps 小乐 and 5 people together. Card 4 leaves room for the learner to count. Card 5 keeps the quantities and units together. Portrait text is intact and the three localized account labels and page numbers are clear.
 
 Human approval remains pending.
+
+
+## Snowball asset binding · b2ab180d2c904f4593de109d1539cb17
+
+The preceding asset hashes identify historical revision `315d4eb1a2b0827dd0c83ec3cfbe95c66a9f14af`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 565b3ff2e35bae08dec85793874dcc6b80d19dbf41af667271ff82d3fdd771e3
+- HTML SHA-256: 077c7b7fa7f9c61230ac0990dbdea1cd704bb1bf3b6053bfd557926a75598e71
+- PNG manifest SHA-256: cddc86b992ea3ad9551c4be8c54fbcb4aaa922a214d64c74209f9fd28261eade
+
+
+## Snowball · PRI-G01-S1-C01-003 · b2ab180d2c904f4593de109d1539cb17
+
+Independent derivation: card 2 has n=5 ordered items; the item ② is at left index k=2, so its right index is n−k+1=5−2+1=4. Direct enumeration gives left order ①,②,③,④,⑤ and right order ⑤,④,③,②,①, confirming 2nd from left = 4th from right. General boundary checks for 1≤k≤n≤10: k=1 maps to n, k=n maps to 1, and n=1 maps 1 to 1; reversal is an involution. Card 3 queue has five names indexed 1–5 from the front, so Hua is index 3 and total is 5. Card 4 queue has four names; index 2 from the front is Fang and total is 4. Alternative reading from the back would make the 2nd person An (Le=1, An=2), so the stated front direction is necessary; both the card and answer page specify it. Card 5 matches card 4: Fang is 2nd from the front among 4, and '2nd' is a position rather than 2 people. No equations, equality cases, or degenerate empty-row case occur; the domain is the stated finite nonempty rows of 4 or 5 items, with units 'apples' and 'people'. Each question has a unique answer, and card 4 displays no answer; card 5 immediately supplies feedback for queue-2.
+
+Replace the block text with 'Front to back: Yun, Fang, Hua, An, Le. How many? What is Hua's position from the front?' preserving all names, tokens and the original task.
+Qualify the review's pixel and fig-01 claims as historical supplied evidence for the separate visual pass; state that fig-01 is a registered gallery asset not displayed on cards, or wire it into a card only if intended and then re-export and re-bind hashes.
+If strict pictorial support is required, supply a verified five-object row figure from a tested generator (not fig-01, which shows dots) and re-render; otherwise treat the numbered tokens as an accepted schematic and do not claim apples are depicted.
+Preserve the historical review and append verified current hashes with the prior commit.
+
+Visual evidence is the 37 supplied per-image records from separate image-only passes. For all six editions, cards 01–05 are reported sharp and high-contrast on cream backgrounds with no overlaps, clipped glyphs, missing glyphs, or card-edge crops. Page-specific observations: card 01 titles and Goal/Check blocks fit cleanly at full and phone scales, with title retained near the top; card 02 shows five distinct circled numerals ①–⑤ and legible total/position labels with no count or label error; card 03 keeps the five-name queue, numbered solution, and takeaway fully visible, with English title wrapping to two lines without cutting text; card 04 has intentional blank workspace, a complete prompt with no answer leakage, and a complete Check queue takeaway; card 05 contains complete Answer, Why, and Check sections with matching four-person queue. Header labels and Chinese glyphs render correctly in every edition. Footer observations: all cards show the localized platform/account/ID strings and correct page counters; the longer Douyin/WeChat account names remain legible and uncut, and Xiaohongshu uses its distinct account and ID. All six preview sheets show the five complete cards plus reduced thumbnails with no card-text clipping or overlap; thumbnail smallness is sheet scaling. Gallery fig-01 shows a fully visible right-pointing arrow above five evenly spaced circles with digits 1–5 correctly aligned below; circle 2 is the rust ring-and-center-dot highlight, circles 1,3,4,5 are solid green, with no clipping or mislabeling and no footer text. HTML/CSS geometry is consistent with the records: the cover title lies well inside the y=180–1260 central-square simulation, and no footer or takeaway clipping is reported on the cards.
+
+Human visual review NOT_RUN. Publication unchanged.
