@@ -28,3 +28,5 @@ Exact normalized triples share a key. Similar wording alone does not establish e
 | SB-026 | Audit returned unresolved for delegated visual/hash checks and historical review claims | [Audit scope](patterns.md#sb-026) |
 | SB-027 | Mobile footer rule overrode the 32px account name with 30px | [Footer size](abstractions.md#sb-027), [fixture](../../tests/test_pi_repair.py) |
 | SB-028 | Audit could not express a deck-level title edit and blocked on `en.title` | [Deck title](patterns.md#sb-028), [fixture](../../tests/test_pi_repair.py) |
+| SB-029 | Downscaled preview sheets produced false glyph and footer defects in split review | [Sheet artifacts](patterns.md#sb-029) |
+| SB-030 | Audit did not see review-only visual observations on retry | [Review handoff](patterns.md#sb-030) |

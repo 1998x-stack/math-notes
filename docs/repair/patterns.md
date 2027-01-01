@@ -191,3 +191,24 @@ HTML title and communication checks inspect it.
 of that language so same-language parity holds. Card/block fields keep their
 existing card-numbered keys and limits. The fixture covers both languages and
 rejects unknown deck keys.
+
+## SB-029 · Preview-sheet artifacts in split review · v1
+
+PRI-G01-S1-C02-002's preview sheet was misread as containing malformed Chinese text
+(`每个方配上圆的圆`) even though the full-resolution card and content said
+`每个方配上圆的圆。` correctly, and PRI-G01-S2-C05-002 had an unreconciled sheet
+footer discrepancy. The aggregate review treated these sheet-only conflicts as
+unresolved because it could not recheck pixels itself. Preview sheets are
+controller-generated composites at reduced scale; standalone card PNGs are the
+candidate visual artifacts. Batch prompts now forbid recording defects from
+preview sheets, and the aggregate ignores sheet-only defects unless corroborated
+by a full-resolution card record or candidate HTML/CSS/gates.
+
+## SB-030 · Passing review concerns to the next audit · v1
+
+The repair loop passes prior semantics and limitations into the audit context so
+a blocked review can be repaired on retry. PRI-G01-S1-C02-002's repeated takeaway
+heading was recorded only in the review visual text, so the next audit did not
+see it. The audit context now carries prior `semantics`, `visual` and
+`limitations` observations. Audit prompts also require unique figure_scene object
+ids after a repair page rewrite failed with `duplicate id C`.
