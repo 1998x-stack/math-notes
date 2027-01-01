@@ -55,6 +55,7 @@ Report mathematical and lesson defects. The controller separately resolves histo
 against Git and appends updated bindings before review. Flag any unsupported evidence.
 Only repair proven defects. For repair supply minimal replacements in changes, keys like
 "en.2.lead", "zh-CN.3.1.text" (one-based card and optional block index), for existing text fields only.
+Deck-level title changes use exactly "en.title" or "zh-CN.title".
 Use pages keyed by "en.3","zh-CN.3" with complete replacement card objects only for formula,
 figure or layout issues. All three platforms get the same change. Preserve bilingual numeric and
 operator tokens, practice linkage, number of cards, layout constraints, original mathematical task.

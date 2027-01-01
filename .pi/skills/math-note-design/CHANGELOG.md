@@ -5,6 +5,7 @@
 - Preserve leading whitespace inside MathML mtext so numbers and units stay separated.
 - Place the sphere label below the silhouette so English and Chinese labels clear the leader.
 - Keep the mobile title safe area without losing content height and localize accurate sticks aria labels.
+- Set the documented 32px footer account name in mobile decks.
 
 # 4.0.0 — Assumption-aware relations
 

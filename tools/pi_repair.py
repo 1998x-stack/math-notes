@@ -256,8 +256,25 @@ def apply_changes(decks, changes):
         raise ValueError("no edits")
     edited = False
     for key, new in changes.items():
+        if not isinstance(new, str) or not new.strip():
+            raise ValueError(f"invalid text field {key}")
+        deck_key = re.fullmatch(r"(en|zh-CN)\.title", key)
+        if deck_key:
+            if len(new) > 100:
+                raise ValueError(f"{key}: {len(new)} characters exceeds 100")
+            if re.search(r"</?\w+[^>]*>|https?://|[\x00-\x08]", new):
+                raise ValueError("markup or URL in prose")
+            for (lang, platform), deck in decks.items():
+                if deck_key[1] != lang:
+                    continue
+                if not isinstance(deck.get("title"), str):
+                    raise ValueError(f"unknown field {key}")
+                if deck["title"] != new:
+                    edited = True
+                    deck["title"] = new
+            continue
         m = re.fullmatch(r"(en|zh-CN)\.([1-9]\d?)(?:\.([1-9]))?\.([a-z]+)", key)
-        if not m or not isinstance(new, str) or not new.strip():
+        if not m:
             raise ValueError(f"invalid text field {key}")
         limits = BLOCK_LIMITS if m[3] else CARD_LIMITS
         if m[4] not in limits:

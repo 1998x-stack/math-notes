@@ -56,6 +56,64 @@ class RepairTests(unittest.TestCase):
             self.assertGreater(widths[0], widths[1] + 2)
             browser.close()
 
+    def test_deck_title_change_and_footer_sizes(self):
+        decks = {
+            (lang, platform): {
+                "title": "Old title",
+                "cards": [{"title": "Old", "layout": "concept"}],
+            }
+            for lang in runner.LANGS
+            for platform in ("wechat", "douyin", "xiaohongshu")
+        }
+        runner.apply_changes(
+            decks, {"en.title": "Hundred chart", "zh-CN.title": "百数表"}
+        )
+        for (lang, _), deck in decks.items():
+            self.assertEqual(deck["title"], "Hundred chart" if lang == "en" else "百数表")
+        for key in ("en.cards", "en", "en.title.bad"):
+            with self.assertRaises(ValueError):
+                runner.apply_changes(decks, {key: "x"})
+
+        from playwright.sync_api import sync_playwright
+
+        sys.path.insert(
+            0,
+            str(
+                Path(__file__).resolve().parents[1]
+                / ".pi/skills/math-note-design/scripts"
+            ),
+        )
+        from build import build
+
+        deck = json.loads(
+            (
+                Path(__file__).resolve().parents[1]
+                / ".pi/skills/math-note-design/examples/student-feed.json"
+            ).read_text(encoding="utf-8")
+        )
+        html = build(deck)
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            page = browser.new_page()
+            page.set_content(html, wait_until="load")
+            sizes = page.evaluate(
+                """() => Object.fromEntries(
+                    ['.brand-name','.brand-platform','.brand-id','.page-index'].map(
+                        s => [s, getComputedStyle(document.querySelector(s)).fontSize]
+                    )
+                )"""
+            )
+            self.assertEqual(
+                sizes,
+                {
+                    ".brand-name": "32px",
+                    ".brand-platform": "30px",
+                    ".brand-id": "30px",
+                    ".page-index": "28px",
+                },
+            )
+            browser.close()
+
     def test_only_known_prose(self):
         decks = {(lang, platform): {"cards": [{"lead": "old", "formula": "<math/>"}]}
                  for lang in runner.LANGS for platform in ("wechat", "douyin", "xiaohongshu")}

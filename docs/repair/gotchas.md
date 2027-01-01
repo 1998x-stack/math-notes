@@ -26,3 +26,5 @@ Exact normalized triples share a key. Similar wording alone does not establish e
 | SB-024 | Sphere English label overlapped its leader and sphere silhouette | [Sphere label](abstractions.md#sb-024), [shape fixture](../../.pi/skills/math-note-design/evals/test_solid_figures.py) |
 | SB-025 | sticks-100 shared aria/title said "separate single sticks" in every language | [Sticks label](abstractions.md#sb-025), [fixture](../../.pi/skills/math-note-design/evals/test_production_figures.py) |
 | SB-026 | Audit returned unresolved for delegated visual/hash checks and historical review claims | [Audit scope](patterns.md#sb-026) |
+| SB-027 | Mobile footer rule overrode the 32px account name with 30px | [Footer size](abstractions.md#sb-027), [fixture](../../tests/test_pi_repair.py) |
+| SB-028 | Audit could not express a deck-level title edit and blocked on `en.title` | [Deck title](patterns.md#sb-028), [fixture](../../tests/test_pi_repair.py) |

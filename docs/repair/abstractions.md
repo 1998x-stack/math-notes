@@ -123,3 +123,17 @@ Both mirrors now emit a Chinese label chosen by value: all-bundled wording for
 100, bundle-plus-singles wording otherwise, with exact `_EN` translations.
 Production fixtures require Chinese in zh-CN and English in en, reject the
 "separate single" clause for 100, and keep it for 23/45.
+
+## SB-027 · Footer account-name size · v1
+
+The platform branding reference requires 32px account name, 30px platform and
+ID, and 28px page index. The mobile footer selector
+`.card:not([data-mode=editorial]) footer{font-size:30px...}` had higher
+specificity than the V4 `.card footer{font-size:32px}` rule, and
+`.brand-name` had no explicit size, so mobile decks inherited 30px. Audits of
+PRI-G01-S1-C01-001, C01-002, C01-003 and S2-C02-004 blocked on this shared
+defect.
+
+Both mirrors now set `.card footer .brand-name{font-size:32px}`, which wins by
+source order for the span without changing platform/ID/index sizes. The browser
+fixture builds the student-feed example and checks computed sizes 32/30/30/28.

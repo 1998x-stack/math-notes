@@ -177,3 +177,17 @@ gates and the independent review own pixel rendering; the controller owns Git
 and hash binding. Historical review claims and optional enrichment are recorded
 in limitations, not as blocking findings. `repair` still requires real candidate
 `changes` or `pages`.
+
+## SB-028 · Deck-level title repairs · v1
+
+PRI-G01-S2-C02-003's audit correctly requested sentence-case "Hundred chart" for
+the English deck title and cover, emitting `changes: {"en.title": ...}`. The
+repair gate only accepted `lang.card.field` keys and blocked with
+`invalid text field en.title`, even though build uses the deck title for the
+HTML title and communication checks inspect it.
+
+`apply_changes` now accepts exactly `en.title` or `zh-CN.title`, validates the
+100-character build limit and prose markup/URLs, and updates every platform deck
+of that language so same-language parity holds. Card/block fields keep their
+existing card-numbered keys and limits. The fixture covers both languages and
+rejects unknown deck keys.
