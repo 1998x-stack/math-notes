@@ -58,9 +58,10 @@ invalidation:
   topics whose English deck title still contains internal capitalized words, so
   the exposed population could reach ~147 topics when audits normalize titles.
 - **Current disposition under freeze:** `PRI-G01-S1-C01-001`,
-  `PRI-G01-S1-C01-004`, `PRI-G02-S1-C02-001`, `PRI-G02-S1-C02-002` remain blocked
-  (`no effective edits` or review unresolved on publication-title casing). Do not
-  edit rules or publication.json to fix them until freeze ends.
+  `PRI-G01-S1-C01-004`, `PRI-G01-S1-C02-002`, `PRI-G02-S1-C02-001`,
+  `PRI-G02-S1-C02-002` remain blocked or re-blocked on publication-title casing /
+  no effective edits. Do not edit rules or publication.json to fix them until
+  freeze ends.
 
 ## BD-002 · Gallery figure asset defect is outside editable topic paths
 
@@ -82,10 +83,10 @@ invalidation:
   `notes/primary/g01/s1-c01-10以内数的认识/PRI-G01-S1-C01-005/en/douyin/figures/fig-01.png`
   at full resolution; its `illustrations.json` alt describes five sticks branching
   into two and three, and the right label renders `Ɛ` rather than `3`.
-- **Estimated affected topics:** at least 1 observed (`PRI-G01-S1-C01-005`).
-  There are 616 topics with 3,720 gallery figure files; any legacy gallery asset
-  with a visible defect and no editable path will block the same way until the
-  disposition is fixed.
+- **Estimated affected topics:** 2 observed (`PRI-G01-S1-C01-005` fig-01
+  `Ɛ` label; `PRI-G02-S1-C04-001` fig-01 `□` vertex label). There are 616 topics
+  with 3,720 gallery figure files; any legacy gallery asset with a visible defect
+  and no editable path will block the same way until the disposition is fixed.
 - **Current disposition under freeze:** topic blocked; do not change rules or
   skill assets until freeze ends.
 
@@ -116,4 +117,55 @@ invalidation:
   or historical review wording. Not all will block, but the population is large.
 - **Current disposition under freeze:** `PRI-G02-S1-C02-005` blocked; record
   other occurrences rather than editing prompts until freeze ends.
+
+## BD-004 · Split image-pass glyph misread creates an unresolvable conflict
+
+- **Observed:** 2027-01-01 20:19 GMT+8, `PRI-G02-S1-C04-002` review unresolved:
+  two zh-CN image passes read the caption symbol as `⊥` while zh-CN WeChat and
+  both English passes read `∟`; the reviewer could not recheck pixels and blocked.
+- **Cause:** Current content and all six rebuilt PNGs use `∟`. I independently
+  re-rendered all six editions and compared pixels above the footer: douyin,
+  xiaohongshu and wechat are pixel-identical within each language, so the two
+  passes misread the same glyph. The aggregate review has no deterministic
+  pixel-crop tool or rule that lets a confirmed identical-pixel fact refute a
+  batch misread.
+- **Invariant:** A batch glyph transcription conflict must be resolved against
+  the actual full-resolution images / identical-pixel evidence rather than
+  forcing unresolved when the candidate is provably coherent.
+- **Repro:** Extract the `AUDIT`/`REVIEW-IMAGES` records for op on
+  `PRI-G02-S1-C04-002`; rebuild its card 02 from content and compare the three
+  zh-CN PNGs above the footer (diff bbox `None`). Caption is
+  `直角是90°；符号∟表示直角。`
+- **Estimated affected topics:** at least 1 observed; any unique glyph misread in
+  one of the two-image batches can trigger the same noise.
+- **Current disposition under freeze:** topic blocked; do not edit prompt until
+  freeze ends.
+
+## BD-005 · Shared cylinder preset wording flagged as stage-inappropriate unresolved
+
+- **Observed:** 2027-01-01 20:35 GMT+8, `PRI-G01-S1-C03-003` audit returned
+  `outcome: unresolved` with limitations noting the shared cylinder preset's
+  visible note/title still says `投影` / `平行全等` (projection / parallel
+  congruent), more advanced than Grade One, even though mathematically accurate
+  and caption-simplified. Audit treated the shared preset wording as unresolved
+  instead of clean/repair, blocking the topic.
+- **Cause:** The shared cylinder generator's fixed visible labels/aria wording
+  are not candidate-editable; audit classified a stage-polish note as blocking.
+  The prompt already distinguishes shared-component defects; this is a
+  disposition/value judgment that needs an explicit rule (shared stage-polish is
+  a limitation unless it causes a mathematical/lesson defect).
+- **Invariant:** Stage-appropriate wording defects in shared generated SVG
+  figures must either be repairable by topic content or recorded as a documented
+  shared limitation that does not force unresolved when the lesson mathematics
+  and captions are accurate.
+- **Repro:** Rebuild/audit `PRI-G01-S1-C03-003`; inspect cylinder SVG note/title
+  and audit outcome/limitations. Cylinder preset is used by 1 observed topic
+  here; scan all produced topics for `figure: cylinder` / cylinder scenes for the
+  full population (counted below).
+- **Estimated affected topics:** 6 produced topics reference the cylinder preset
+  (`PRI-G01-S1-C03-003` observed blocked; also `PRI-G02-S1-C05-002`,
+  `PRI-G06-S2-C03-001`, `PRI-G06-S2-C03-002`, `PRI-G06-S2-C03-005`,
+  `SUP-PRI-028`).
+- **Current disposition under freeze:** topic blocked; do not edit Skill or
+  prompt until freeze ends.
 

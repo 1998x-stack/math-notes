@@ -33,3 +33,5 @@ Exact normalized triples share a key. Similar wording alone does not establish e
 | SB-031 | Audit proposed an immutable publication.json title fix as a no-op `en.title` change | [Backlog BD-001](rule-change-backlog.md#bd-001--publication-title-metadata-cannot-be-repaired-through-the-candidate-interface) |
 | SB-032 | Gallery `figures/fig-01.png` label defect has no editable topic path | [Backlog BD-002](rule-change-backlog.md#bd-002--gallery-figure-asset-defect-is-outside-editable-topic-paths) |
 | SB-033 | Stale historical review.md claims force review unresolved | [Backlog BD-003](rule-change-backlog.md#bd-003--stale-historical-reviewmd-evidence-blocks-candidate-review) |
+| SB-034 | Split image-pass glyph misread blocks otherwise pixel-identical editions | [Backlog BD-004](rule-change-backlog.md#bd-004--split-image-pass-glyph-misread-creates-an-unresolvable-conflict) |
+| SB-035 | Shared cylinder preset stage wording classified unresolved | [Backlog BD-005](rule-change-backlog.md#bd-005--shared-cylinder-preset-wording-flagged-as-stage-inappropriate-unresolved) |
