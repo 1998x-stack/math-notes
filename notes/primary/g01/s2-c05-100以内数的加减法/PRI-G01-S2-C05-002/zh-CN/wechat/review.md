@@ -28,3 +28,24 @@ Edition: zh-CN/wechat
 - 演算　独立计算：52−27，个位2&lt;7，退1当10，12−7=5；十位5退1后为4，4−2=2，所以52−27=25。练习43−18，个位3&lt;8，退1，13−8=5；十位4−1−1=2，所以43−18=25。验算25+18=43，与被减数43相同。原有公式与答案均正确。
 - 另一次模型复核　核算例题：52=4个十和12个一，12−7=5，4−2=2，所以52−27=25。核算练习：43退位后为3个十和13个一，13−8=5；十位为4−1−1=2，所以43−18=25，加法验算25+18=43。退位只发生在个位不够减时，取个位相等（如56−23）可不退位，规则一致；两题均满足被减数不小于减数。中英文各页的数值、步骤、结论及MathML中的列位内容一致；练习43−18没有在前页原样解答，答案页保留了个位、十位退位的完整关键推理。对照原稿，改动仅是补充“和等于被减数”的验算说明，数学正确。gallery_alt中一个十换算为十个一的说明正确，未据此推断像素或几何。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · 15e018d5cd294e2ea5e056d6f40efb9e
+
+The preceding asset hashes identify historical revision `910cb28d7c88cdf06fceb155bfd6adb4ce06efbc`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: f9c37c9de5148f8a1a9e91ac3ca635c96b4829fa90e90082799b9c61b7485b0b
+- HTML SHA-256: 517b7f7486b89058d827a06ac58a9a6e8fdde92aba462792cc60d88be53095dd
+- PNG manifest SHA-256: bd7c5974f8992af2db5590f3a34a50a5be4d58c1aa929cf477c78cf4f21e5e0a
+
+
+## Snowball · PRI-G01-S2-C05-002 · 15e018d5cd294e2ea5e056d6f40efb9e
+
+Independent arithmetic: 52=5·10+2=4·10+12; since 2<7, regroup and compute 12−7=5, 4−2=2, hence 52−27=25; inverse check 25+27=52. For the practice problem, 43=4·10+3=3·10+13; since 3<8, 13−8=5 and the tens step is 4−1−1=2 (equivalently 3−1=2), hence 43−18=25; check 25+18=43. Boundary tests within the stated two-digit, minuend>=subtrahend domain: no borrowing when ones are sufficient, e.g. 47−27=20 and 56−23=33; borrowing with a zero ones digit, e.g. 30−11=19; equality 43−43=0 needs no borrowing; negative results such as 27−52=−25 are explicitly outside the stated scope. No continuous-domain, equality-case, unit, or geometric issues apply. Card 3's HTML MathML table has exactly three rows (4,12; −2,7; =2,5) with top row 4 tens+12 ones=52, so there is no extra unstruck 5,2 minuend. Gallery fig-01 shows 10 unit squares for 1 ten and 10 unit squares for 10 ones, matching one ten=ten ones.
+
+Replace card 3 formula with a three-row table containing only the regrouped minuend row: [blank,4,12] / [−,2,7] / [＝,2,5], preserving title, lead, block, cue, takeaway, layout, purpose and card count in both languages.
+Preserve the historical review and append verified current hashes with the prior commit.
+
+From the supplied per-image split-pass records (not direct pixel inspection by me): all 36 full-resolution cards are reported as sharp, unclipped, high-contrast dark-green on cream with complete headers, titles, formulas, footers, and counters. Card-by-card: 01 shows 'Ones too small?'/'个位不够减？', the borrowing rule, and a large lower blank gap (manifest maxGap 357 EN, 449 ZH) without collision or crop; 02 shows '2<7' inside the rounded panel, the 52 regrouping sentence, and 12−7=5; 03 shows 'Example: 52−27' with three aligned rows 4 12 / −2 7 / =2 5 and 52−27=25, with no extra 5,2 row; 04 shows 'Try it yourself', 43−18=?, the ones-comparison prompt, and an intentional blank workspace; 05 shows Answer 25, 13−8=5, 4−1−1=2 and the step-check sentence; 06 shows 25+18=43, the borrowing condition, and the addition check. English headers wrap 'Borrowing' onto a second line; Chinese headers stay on one line; neither case clips text. All visible footers and counters match the HTML. Six composite preview sheets show the six cards plus smaller phone-size previews with legible titles/counters/footers; downscaled sheet glyphs/edges are not treated as candidate defects. Gallery fig-01 has the vertical 10-square rod labelled 1, arrow, and 2x5 array of 10 squares labelled 10, clear and unclipped. CSS geometry is consistent: 1080x1440 card, 64/84/56px padding, overflow hidden, non-cover heading start around y≈180–222 and cover heading lower, inside the center-square y=180..1260 title check; manifests report errors=[] on all 36 pages. CSS colors on paper #F7F5E8 compute to about 9.8:1 (ink), 5.7:1 (muted), 5.3:1 (accent), and 5.6:1 (secondary), all above 4.5:1. Records 18–19 transcribe the XHS footer as '初高中文数学', but candidate note.html lines 98–99 contain exact '初高中数学' on cards 5–6 and the other XHS records read '初高中数学', so this is transcription variance, not a candidate text defect. Record 34's note about no standalone WeChat card in that batch is bookkeeping; full-resolution WeChat cards 01–06 are present in records 7–12 and the WeChat manifest.
+
+Human visual review NOT_RUN. Publication unchanged.
