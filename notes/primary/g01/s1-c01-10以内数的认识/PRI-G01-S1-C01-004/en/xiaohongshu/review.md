@@ -50,3 +50,12 @@ Preserve the historical review and append verified current hashes with the prior
 Inspected all 30 original 1080×1440 portraits, six preview sheets containing 360×480 and 180×240 versions, and the standalone 720×160 gallery image at original and reduced scales. Page 1 has a recognizable headline, fruit diagram and comparison takeaway in every edition. Pages 1–2 show three apples, two pears and exactly two vertical connectors at SVG x=250 and 435, running from y=133 to 243. The third apple at x=620 has no connector. Its localized Unmatched/未配对 label is clear. The fruit outlines, row labels and connectors remain distinguishable at phone scale. Page 2's explanation fits on one line in both languages. Page 3's three relations, commas, inequality directions and equality bars are distinct. The English explanation wraps cleanly over two lines. Page 4 has four aligned columns centred near x=353,477,602,727. Page 5 repeats four complete columns near x=405,495,585,675 and displays an unobstructed 4=4. The takeaway rules sit close to the text but no obscured characters or collisions were observed. Ink-to-paper contrast is approximately 9.83:1, muted text 5.71:1 and green accent 5.31:1. The central square y=180–1259 retains every core heading. English heading ink spans y=269–355,244–302,244–317,244–317,248–302 respectively. Chinese spans y=272–381,245–316,245–316,245–316,244–316. The simulation excludes some supplementary text as expected under the title-only criterion. All original portraits retain their instructional content, headers, footers and counters without clipping. Every page shows the correct localized platform label and account: Douyin/抖音 上海初高中数学直通车 @emptyandbetter, WeChat/微信 上海初高中数学直通车 ID: emptyandbetter, Xiaohongshu/小红书 初高中数学 ID: 575281238. Counters run 01 / 05 through 05 / 05. The gallery shows three dots centred near x=200,360,520 above two squares, two short connectors and one unmatched dot. Its six archived copies are byte-identical.
 
 Human visual review NOT_RUN. Publication unchanged.
+
+
+## Snowball asset binding · 57d96d4b66b24353a374c4439d6ddc47
+
+The preceding asset hashes identify historical revision `b83c459b7627acbdb21ab075b8ca3befefe86c89`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: d867f47b0d065e0d3758ecb7fe2963ab224f609960d7dbe1d98ff3a55a9f9694
+- HTML SHA-256: 8de39f4886040deabc77112491e5f844c5320c8981f24e4d8719ee9a9250a3ba
+- PNG manifest SHA-256: fbaefd76d0d349463f4c011fb611d623aba576a5df0e34519077d421499d45a1
