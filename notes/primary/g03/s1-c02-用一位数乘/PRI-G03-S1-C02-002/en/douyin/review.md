@@ -28,3 +28,12 @@ Edition: en/douyin
 - 演算　8×4=32（写2进3）；28×4：8×4=32写2进3，2×4+3=11，所以112；23×3：3×3=9、2×3=6，所以69；练习36×4：6×4=24写4进2，3×4+2=14，所以144，与第6页答案一致。
 - 另一次模型复核　逐页核算：8×4=32，个位写2、向十位进3，正确；28×4竖式中进位3标在十位上方，8×4=32写2进3，2×4+3=11，十位写1、百位写1，结果112正确；23×3=69，3×3=9与2×3=6均不足10，作为不进位对照成立；练习36×4未在前页解答，答案页6×4=24写4进2，3×4+2=14，十位写4、百位写1，得144，竖式进位2及数位均正确。中英文的题意、步骤、答案和结论一致，数值与MathML竖式列位相符。对照原稿，数学条件与结论未遗失或偷换；中文总结将“每一位乘完，再加上进位数”细化为先乘本位再加低位进位，并说明个位无进位可加，方法不变且更清晰；英文总结仍正确表达该规则。gallery_alt中的32=3×10+2及英文“three base-ten rods of ten squares and two single squares”数学描述一致，但未据此确认图片像素或几何。未发现需要换题、重画或补充关键推理的实质缺陷。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · dee7371b9ee94b2589a2a9661f573af6
+
+The preceding asset hashes identify historical revision `3af08940e966c09c83e7c612ac869785b4a8ca17`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 6167c8ecf70f9a1f450b55a982760a6f843d6a38ec76ba709b006cfd689edfb0
+- HTML SHA-256: fb59565a27256fa0093aa3432a70624bb072f2005a45c51cab3a40b352bc7e4e
+- PNG manifest SHA-256: 14de20befa0d4b4d8525aa269763029bb846741e442e8317b54261c3f5b2ccfe
