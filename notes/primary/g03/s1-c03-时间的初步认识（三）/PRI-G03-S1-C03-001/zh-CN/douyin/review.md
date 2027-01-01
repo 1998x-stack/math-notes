@@ -28,3 +28,12 @@ Edition: zh-CN/douyin
 - 演算　独立核验：2024÷4=506，2024不是整百年且能被4整除，所以是闰年，二月29天；2023÷4=505余3，2023不是整百年且不能被4整除，所以是平年；2000÷400=5，2000是整百年且能被400整除，所以是闰年，二月29天；练习1900÷400=4余300，且1900=400×4+300，1900是整百年但不能被400整除，所以是平年，二月28天，与答案页一致。
 - 另一次模型复核　逐卡核算：31天的月份共7个（1、3、5、7、8、10、12月），30天的月份共4个（4、6、9、11月），2月为28或29天；7×31+4×30+28=365，闰年加1天得366，均正确。判断规则与“公历/整百年先看400”的条件一致：2024不是整百年，2024÷4=506，确为闰年、2月29天；2000÷400=5，确为闰年；2023=4×505+3，不是4的倍数，为平年。练习1900首次出现于练习卡，前页未原样解答；1900=400×4+300=1900，余300，不是400的倍数，结论为平年、2月28天，正确。中英文各8张卡逐项对应，question_id与answer_to一致，术语（common/leap year、century year、大月/小月）无实质偏差；三处MathML的运算符、结构与数值均正确；中英文gallery_alt的十二个月天数说明与正文一致；阅读稿为空，无可遗失的独有数学条件；原稿的“整百年正例/2023平年、2000闰年”未被偷换，改为“一平一闰”后表述更准确。未发现需修复的实质缺陷。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · a00acc85e92b46259297e675b42ee6a2
+
+The preceding asset hashes identify historical revision `9eb6141b2570cd26a9b8eeae7c264df39c636c02`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: f9a637c0e86d836d75f4c1b742b5071b3ebcbaa986a87fd63e3e25075809c46a
+- HTML SHA-256: 2a3c517593051e8ee43320f27499ec7addf4601e66590779afb20a020765290d
+- PNG manifest SHA-256: 3658a6005a9eae37c653171a529bf2804acf776195adf4bed974038a7e78b102
