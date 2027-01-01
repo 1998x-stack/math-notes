@@ -32,6 +32,30 @@ class RepairTests(unittest.TestCase):
             self.assertFalse(any("flush against left border" in x for x in errors.get(1, [])))
             browser.close()
 
+    def test_mtext_leading_space_is_preserved(self):
+        from playwright.sync_api import sync_playwright
+
+        css = (
+            Path(__file__).resolve().parents[1]
+            / ".pi/skills/math-note-design/assets/card.css"
+        ).read_text()
+        html = (
+            "<!doctype html><meta charset='utf-8'><style>"
+            + css
+            + "</style><math id='a'><mn>7</mn><mtext> cm</mtext></math>"
+            + "<math id='b'><mn>7</mn><mtext>cm</mtext></math>"
+        )
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            page = browser.new_page()
+            page.set_content(html, wait_until="load")
+            page.evaluate("document.fonts.ready")
+            widths = page.evaluate(
+                """() => ['a','b'].map(id => document.querySelector('#'+id).getBoundingClientRect().width)"""
+            )
+            self.assertGreater(widths[0], widths[1] + 2)
+            browser.close()
+
     def test_only_known_prose(self):
         decks = {(lang, platform): {"cards": [{"lead": "old", "formula": "<math/>"}]}
                  for lang in runner.LANGS for platform in ("wechat", "douyin", "xiaohongshu")}

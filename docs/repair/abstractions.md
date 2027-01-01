@@ -79,3 +79,18 @@ in all six editions; the audit classified it P0.
 Both Skill mirrors now render `平面展开图：各面平铺在同一平面` /
 `Flat net: faces laid flat in one plane`, retaining the no-count-answer rule.
 The solid-figure fixtures require the new wording and reject the old wording.
+
+## SB-023 · MathML mtext leading spaces · v1
+
+PRI-G01-S1-C03-003 card 3 has `<mn>1</mn><mtext> curved side surface</mtext>`,
+which the committed HTML and Parity gate preserved but Chromium MathML collapsed,
+rendering `1curved side surface` in all English PNGs. Chromium measurement showed
+the mtext box width is identical with or without the leading ASCII space unless
+`white-space:pre` is set; 1,764 mtext values across 74 topics contain leading,
+trailing or repeated whitespace (max length 26, no block layout impact expected).
+
+`assets/card.css` (both mirrors) now sets `math mtext{white-space:pre}`. The
+browser fixture builds `<mn>7</mn><mtext> cm</mtext>` and asserts it is wider
+than the no-space control. This preserves the original MathML strings without
+rewriting lesson content; long mathematical prose in mtext should still be
+checked by the existing formula width and gate checks.

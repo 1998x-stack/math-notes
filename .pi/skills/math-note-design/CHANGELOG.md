@@ -2,6 +2,7 @@
 
 - Reserve the y>=180 title safe area for mobile cards without an eyebrow; clear the stray mobile takeaway left border.
 - Correct the visible flat-net note so it no longer says the laid-flat faces are not seen at once.
+- Preserve leading whitespace inside MathML mtext so numbers and units stay separated.
 
 # 4.0.0 — Assumption-aware relations
 
