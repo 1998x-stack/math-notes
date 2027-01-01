@@ -35,3 +35,4 @@ Exact normalized triples share a key. Similar wording alone does not establish e
 | SB-033 | Stale historical review.md claims force review unresolved | [Backlog BD-003](rule-change-backlog.md#bd-003--stale-historical-reviewmd-evidence-blocks-candidate-review) |
 | SB-034 | Split image-pass glyph misread blocks otherwise pixel-identical editions | [Backlog BD-004](rule-change-backlog.md#bd-004--split-image-pass-glyph-misread-creates-an-unresolvable-conflict) |
 | SB-035 | Shared cylinder preset stage wording classified unresolved | [Backlog BD-005](rule-change-backlog.md#bd-005--shared-cylinder-preset-wording-flagged-as-stage-inappropriate-unresolved) |
+| SB-036 | Cylinder preset guide-stroke/label collision needs shared generator fix | [Backlog BD-006](rule-change-backlog.md#bd-006--cylinder-preset-guide-strokeflabel-collision-is-outside-candidate-paths) |

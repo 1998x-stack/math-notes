@@ -1,8 +1,11 @@
-# Rule-change backlog (freeze active)
+# Rule-change backlog (freeze released 2027-01-01 21:45 GMT+8)
 
-Freeze declared by monitor at 2027-01-01 19:45 GMT+8. Until `checkpoint.json`
-reports `verified >= 30` and three consecutive batches show no wholesale
-invalidation:
+Freeze declared by monitor at 2027-01-01 19:45 GMT+8 and released at 2027-01-01
+21:45 GMT+8: `checkpoint.json` then reported `verified=31, regression=5,
+unresolved=16, pending=1086, audited=52` with no shared-rule invalidation in the
+freeze-period batches. The entries below remain open for one planned,
+coordinated post-freeze fix + re-verification; they were recorded during the
+freeze without touching rules digest paths or invalidating receipts.
 
 - Do not edit files under `tools/`, `tests/`, `.pi/skills/math-note-design`,
   `.pi/skills/math-note-repair`, `schemas/`, `scripts/*.py`, `data/taxonomy.json`,
@@ -54,14 +57,21 @@ invalidation:
   `More or Less?` vs `More or less?`). During the freeze batch, audits also
   changed sentence-case `en.title` on `PRI-G02-S1-C02-001` (`Introduction to
   multiplication`), `PRI-G02-S1-C02-002` (`2–6 times tables`), creating the same
-  deck/publication mismatch and review unresolved. A heuristic scan found 147
-  topics whose English deck title still contains internal capitalized words, so
-  the exposed population could reach ~147 topics when audits normalize titles.
-- **Current disposition under freeze:** `PRI-G01-S1-C01-001`,
-  `PRI-G01-S1-C01-004`, `PRI-G01-S1-C02-002`, `PRI-G02-S1-C02-001`,
-  `PRI-G02-S1-C02-002` remain blocked or re-blocked on publication-title casing /
-  no effective edits. Do not edit rules or publication.json to fix them until
-  freeze ends.
+  deck/publication mismatch and review unresolved. During the remainder of the
+  freeze the same conflict blocked `PRI-G01-S1-C05-001` (`Make Ten` vs
+  `Make ten`), `PRI-G01-S2-C02-001` (`Cross a Ten to 100` vs
+  `Cross a ten to 100`), `PRI-G01-S2-C02-003` (`Hundred Chart` vs
+  `Hundred chart`), `PRI-G01-S2-C02-004` (`Comparing Numbers` vs
+  `Comparing numbers`), and re-blocked `PRI-G01-S1-C02-002`. A heuristic scan
+  found 147 topics whose English deck title still contains internal capitalized
+  words, so the exposed population could reach ~147 topics when audits normalize
+  titles.
+- **Current disposition under freeze (released):** blocked topics:
+  `PRI-G01-S1-C01-001`, `PRI-G01-S1-C01-004`, `PRI-G01-S1-C02-002`,
+  `PRI-G01-S1-C05-001`, `PRI-G01-S2-C02-001`, `PRI-G01-S2-C02-003`,
+  `PRI-G01-S2-C02-004`, `PRI-G02-S1-C02-001`, `PRI-G02-S1-C02-002`. Includes
+  both no-effective-edit and review-unresolved cases; left blocked pending the
+  coordinated post-freeze fix and re-verification.
 
 ## BD-002 · Gallery figure asset defect is outside editable topic paths
 
@@ -83,12 +93,17 @@ invalidation:
   `notes/primary/g01/s1-c01-10以内数的认识/PRI-G01-S1-C01-005/en/douyin/figures/fig-01.png`
   at full resolution; its `illustrations.json` alt describes five sticks branching
   into two and three, and the right label renders `Ɛ` rather than `3`.
-- **Estimated affected topics:** 2 observed (`PRI-G01-S1-C01-005` fig-01
-  `Ɛ` label; `PRI-G02-S1-C04-001` fig-01 `□` vertex label). There are 616 topics
-  with 3,720 gallery figure files; any legacy gallery asset with a visible defect
-  and no editable path will block the same way until the disposition is fixed.
-- **Current disposition under freeze:** topic blocked; do not change rules or
-  skill assets until freeze ends.
+- **Estimated affected topics:** 4 observed (`PRI-G01-S1-C01-005` fig-01
+  `Ɛ` label; `PRI-G02-S1-C04-001` fig-01 `□` vertex label and cover
+  spacing/sub-8px advisories; `PRI-G01-S2-C02-004` fig-01 shows four ones for
+  45 while label says `45 > 38` and alt text claims five ones, SHA-256
+  `9d1f84e91f176abf6ae40349954661e932492f6cc7ba9de82ab6cc72af36ff27`). There
+  are 616 topics with 3,720 gallery figure files; any legacy gallery asset with
+  a visible defect and no editable path will block the same way until the
+  disposition is fixed.
+- **Current disposition under freeze (released):** blocked topics include
+  `PRI-G01-S1-C01-005`, `PRI-G02-S1-C04-001`, `PRI-G01-S2-C02-004`; do not edit
+  rules or skill assets until the coordinated post-freeze fix.
 
 ## BD-003 · Stale historical review.md evidence blocks candidate review
 
@@ -115,8 +130,12 @@ invalidation:
 - **Estimated affected topics:** 998 topics have `ZIP 校验` text and 860 mention
   `阅读稿` in `review.md` (6,426 files); 176 topics have `verify_repair_topic.py`
   or historical review wording. Not all will block, but the population is large.
-- **Current disposition under freeze:** `PRI-G02-S1-C02-005` blocked; record
-  other occurrences rather than editing prompts until freeze ends.
+  Additional observed blockers during the freeze: `PRI-G02-S1-C02-005` and
+  `PRI-G02-S1-C02-001` (review cited no supplied ZIP/independent validation
+  report and historical `review.md` claims).
+- **Current disposition under freeze (released):** `PRI-G02-S1-C02-005`,
+  `PRI-G02-S1-C02-001` blocked; leave historical prose untouched and record
+  other occurrences until the coordinated post-freeze fix.
 
 ## BD-004 · Split image-pass glyph misread creates an unresolvable conflict
 
@@ -137,9 +156,10 @@ invalidation:
   zh-CN PNGs above the footer (diff bbox `None`). Caption is
   `直角是90°；符号∟表示直角。`
 - **Estimated affected topics:** at least 1 observed; any unique glyph misread in
-  one of the two-image batches can trigger the same noise.
-- **Current disposition under freeze:** topic blocked; do not edit prompt until
-  freeze ends.
+  one of the two-image batches can trigger the same noise. `PRI-G02-S1-C04-002`
+  re-blocked on the same conflict again at 2027-01-01 21:27 GMT+8.
+- **Current disposition under freeze (released):** topic `PRI-G02-S1-C04-002`
+  blocked; leave prompt unchanged until the coordinated post-freeze fix.
 
 ## BD-005 · Shared cylinder preset wording flagged as stage-inappropriate unresolved
 
@@ -166,6 +186,29 @@ invalidation:
   (`PRI-G01-S1-C03-003` observed blocked; also `PRI-G02-S1-C05-002`,
   `PRI-G06-S2-C03-001`, `PRI-G06-S2-C03-002`, `PRI-G06-S2-C03-005`,
   `SUP-PRI-028`).
-- **Current disposition under freeze:** topic blocked; do not edit Skill or
-  prompt until freeze ends.
+- **Current disposition under freeze (released):** blocked topics include
+  `PRI-G01-S1-C03-003` (re-blocked on shared cylinder geometry, see BD-006);
+  leave Skill and prompt unchanged until the coordinated post-freeze fix.
+
+## BD-006 · Cylinder preset guide-stroke/label collision is outside candidate paths
+
+- **Observed:** 2027-01-01 21:37 GMT+8, `PRI-G01-S1-C03-003` audit returned
+  `outcome: unresolved`: the visible cylinder card 2 has a guide-stroke/label
+  collision that requires a shared Skill figure-generator change outside
+  candidate paths; it cannot be minimally repaired through candidate text fields
+  without removing/replacing the generated cylinder figure.
+- **Cause:** The shared cylinder preset draws a label over or through a guide
+  stroke; topic repair cannot edit the generated figure generator or SVG asset
+  path.
+- **Invariant:** Shared generated figures must keep labels clear of guide
+  strokes; when a shared geometry collision is found, it must be fixed once in
+  the Skill generator and all topics using it re-verified.
+- **Repro:** Rebuild `PRI-G01-S1-C03-003` and inspect card 2 cylinder figure;
+  `AUDIT`/`REVIEW-IMAGES` records describe the guide-stroke/label collision.
+- **Estimated affected topics:** 6 produced topics reference the cylinder preset
+  (`PRI-G01-S1-C03-003`, `PRI-G02-S1-C05-002`, `PRI-G06-S2-C03-001`,
+  `PRI-G06-S2-C03-002`, `PRI-G06-S2-C03-005`, `SUP-PRI-028`).
+- **Current disposition under freeze (released):** `PRI-G01-S1-C03-003`
+  blocked; fix generator in coordinated post-freeze change.
+
 
