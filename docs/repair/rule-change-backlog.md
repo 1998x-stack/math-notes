@@ -1,9 +1,9 @@
 # Rule-change backlog (freeze #2 active from 2027-01-01 22:20 GMT+8)
 
 **Freeze #2 declared by monitor at 2027-01-01 22:20 GMT+8.**
-Status at 2027-01-02 07:05 GMT+8: under unchanged rules since `bb53af9ab7` and
-`06eab8d3f3`, `checkpoint.json` reports `verified=146, regression=0,
-unresolved=51, pending=941, audited=180`; multiple consecutive batches had no
+Status at 2027-01-02 07:30 GMT+8: under unchanged rules since `bb53af9ab7` and
+`06eab8d3f3`, `checkpoint.json` reports `verified=153, regression=0,
+unresolved=54, pending=931, audited=190`; multiple consecutive batches had no
 rollback and new backlog entries BD-009..BD-021 exist. Freeze #2 remains in
 force pending monitor release; no rules-digest change has been made. Freeze #2 remains in
 force pending monitor release; no rules-digest change has been made. Old
@@ -188,8 +188,10 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
   Current aggregate prompt guidance did not fully prevent these outliers; keep
   as frozen backlog item. `PRI-G06-S1-C02-003` also blocked at 06:19 on a ZH
   Xiaohongshu card-01 PNG footer duplication report despite clean HTML footer
-  markup; reviewer could not resolve stale-render vs image-pass misread from
-  metadata alone.
+  markup; `PRI-G06-S2-C03-003` similarly blocked at 07:18 with a reported
+  duplicated Chinese account character on zh-CN Xiaohongshu card-06 PNG despite
+  correct HTML footer; reviewer could not resolve stale-render vs image-pass
+  misread from metadata alone.
 - **Current disposition under freeze (released):** topic `PRI-G02-S1-C04-002`
   blocked; leave prompt unchanged until the coordinated post-freeze fix.
 - **Post-freeze resolution:** aggregate review prompt now allows resolving a single-glyph transcription outlier against candidate text/HTML and other full-resolution records; corroborated defects still block. Repro pixel-identity check recorded above.
@@ -437,9 +439,13 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
   matching the assigned attachment indices, and the batch validator raised
   without retrying the batch. The malformed-response retry boundary should
   cover batch index drift as well as JSON parse failures.
+- **Additional observation:** 2027-01-02 07:09 GMT+8, `PRI-G06-S2-C02-001`
+  blocked with raw `JSONDecodeError Expecting value: line 1 column 1 (char 0)`
+  again after gates/split passes—same unclassified malformed-response path.
 - **Estimated affected topics:** any topic whose Pi review returns empty,
-  non-JSON, or index-drifted batch output; 2 observed in freeze #2
-  (`PRI-G03-S2-C02-001` JSONDecodeError, `PRI-G04-S2-C04-002` batch drift).
+  non-JSON, or index-drifted batch output; 3 observed in freeze #2
+  (`PRI-G03-S2-C02-001` JSONDecodeError, `PRI-G06-S2-C02-001` JSONDecodeError,
+  `PRI-G04-S2-C04-002` batch drift).
 - **Current disposition under freeze #2:** blocked/retry scheduled; record only.
 
 ## BD-014 · Audit page replacement can fail the communication takeaway/action gate
@@ -480,11 +486,15 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
   blocked with parity mismatch `{'mismatches': [{'path': '/cards/0/lead',
   'expected': [], 'actual': ['÷','2']}]}`: audit inserted extra `÷ 2` tokens
   into a lead and token parity rejected it.
-- **Estimated affected topics:** 4 observed during freeze #2
+- **Additional observation:** 2027-01-02 07:23 GMT+8, `PRI-G06-S2-C03-004`
+  export failed with `communication FAIL zh-CN xiaohongshu ['1: weighted text
+  82 exceeds 80; split, not shrink']` after audit repair.
+- **Estimated affected topics:** 5 observed during freeze #2
   (`PRI-G03-S2-C06-003` missing takeaway/action; `PRI-G04-S1-C02-002` weighted
   text over budget; `PRI-G04-S2-C03-001` caption token parity mismatch;
-  `PRI-G05-S1-C05-002` lead token parity mismatch); any topic where audit
-  `changes`/`pages` violate deterministic validators.
+  `PRI-G05-S1-C05-002` lead token parity mismatch; `PRI-G06-S2-C03-004`
+  weighted text over budget); any topic where audit `changes`/`pages` violate
+  deterministic validators.
 - **Current disposition under freeze #2:** topic blocked; do not modify
   evaluator/audit prompt during freeze; record and re-verify later.
 
