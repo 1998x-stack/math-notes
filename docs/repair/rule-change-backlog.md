@@ -49,12 +49,71 @@ invalidation:
   metadata casing mismatch in `limitations` unless it is a visible candidate
   defect. Optionally ignore no-op change keys as validation error with retry
   guidance. Re-audit affected topics after change.
-- **Estimated affected topics:** 2 topics / 6 slots currently differ between
-  `publication.json.title` and `content.json.title`:
-  `PRI-G01-S1-C01-001` (`Count Them` vs `Count them`, 3 en slots) and
-  `PRI-G01-S1-C01-004` (`More or Less?` vs `More or less?`, 3 en slots). Other
-  topics may trigger the same audit behavior if metadata casing drifts.
-- **Current disposition under freeze:** `PRI-G01-S1-C01-001` remains blocked with
-  `no effective edits`; continue processing other topics. `PRI-G01-S1-C01-004`
-  is in regression and may block on the same issue; do not edit rules to fix it
-  until freeze ends.
+- **Estimated affected topics:** at freeze time 2 topics / 6 slots already differed
+  (`PRI-G01-S1-C01-001` `Count Them` vs `Count them`; `PRI-G01-S1-C01-004`
+  `More or Less?` vs `More or less?`). During the freeze batch, audits also
+  changed sentence-case `en.title` on `PRI-G02-S1-C02-001` (`Introduction to
+  multiplication`), `PRI-G02-S1-C02-002` (`2–6 times tables`), creating the same
+  deck/publication mismatch and review unresolved. A heuristic scan found 147
+  topics whose English deck title still contains internal capitalized words, so
+  the exposed population could reach ~147 topics when audits normalize titles.
+- **Current disposition under freeze:** `PRI-G01-S1-C01-001`,
+  `PRI-G01-S1-C01-004`, `PRI-G02-S1-C02-001`, `PRI-G02-S1-C02-002` remain blocked
+  (`no effective edits` or review unresolved on publication-title casing). Do not
+  edit rules or publication.json to fix them until freeze ends.
+
+## BD-002 · Gallery figure asset defect is outside editable topic paths
+
+- **Observed:** 2027-01-01 19:50 GMT+8, `PRI-G01-S1-C01-005` review unresolved:
+  the registered gallery-only `figures/fig-01.png` has a concrete visible
+  numeric-label defect (`Ɛ` instead of `3` on the three-bar branch) in all six
+  identical copies (`illustrations.json` SHA-256 `57327b11...`). The card PNGs
+  and content are mathematically correct; the figure is not displayed on cards.
+- **Cause:** `transaction.editable` only permits `content.json`, `note.html`,
+  `review.md` and `png/*`; `figures/*.png` and `illustrations.json` cannot be
+  replaced by a topic operation. The gallery asset needs regeneration or
+  correction outside the candidate repair interface (or removal/replacement via
+  an explicitly authorized shared edit).
+- **Invariant:** A registered gallery illustration is part of the supplied
+  evidence and must not contain a visible label defect; topic operations must
+  either be able to repair such an asset or the audit/review prompt must define
+  its disposition (for example flag as unresolved shared asset issue).
+- **Repro:** Inspect
+  `notes/primary/g01/s1-c01-10以内数的认识/PRI-G01-S1-C01-005/en/douyin/figures/fig-01.png`
+  at full resolution; its `illustrations.json` alt describes five sticks branching
+  into two and three, and the right label renders `Ɛ` rather than `3`.
+- **Estimated affected topics:** at least 1 observed (`PRI-G01-S1-C01-005`).
+  There are 616 topics with 3,720 gallery figure files; any legacy gallery asset
+  with a visible defect and no editable path will block the same way until the
+  disposition is fixed.
+- **Current disposition under freeze:** topic blocked; do not change rules or
+  skill assets until freeze ends.
+
+## BD-003 · Stale historical review.md evidence blocks candidate review
+
+- **Observed:** 2027-01-01 19:59 GMT+8, `PRI-G02-S1-C02-005` review unresolved:
+  `review.md evidence is stale/inconsistent (rows=3/columns=5, cover Fig. 1,
+  ZIP/tool/audit claims), so release evidence is not clean`, alongside delegated
+  pixel/hash limitations. Audit returned repair/clean candidate changes but the
+  review verdict still treated historical review prose as blocking release
+  evidence.
+- **Cause:** The aggregate review prompt says historical external claims and
+  human approval are limitations, not candidate defects, but the reviewer still
+  treats stale claims in the committed `review.md` as a release-evidence defect.
+  The candidate repair interface only appends hash bindings and repair evidence;
+  it cannot rewrite historical claims in `review.md`.
+- **Invariant:** Current candidate verification must judge the current content,
+  HTML, PNG/manifests and supplied image records; stale historical review claims
+  are documented limitations and must not by themselves force an unresolved
+  verdict when all required mathematical, semantic, structural and rendered
+  checks pass.
+- **Repro:** Read
+  `notes/primary/g02/s1-c02-.../PRI-G02-S1-C02-005/*/*/review.md` and run the
+  normalized audit/review flow; the reviewer quotes the stale `rows=3/columns=5`
+  and `Fig. 1` claims while current content/HTML differ.
+- **Estimated affected topics:** 998 topics have `ZIP 校验` text and 860 mention
+  `阅读稿` in `review.md` (6,426 files); 176 topics have `verify_repair_topic.py`
+  or historical review wording. Not all will block, but the population is large.
+- **Current disposition under freeze:** `PRI-G02-S1-C02-005` blocked; record
+  other occurrences rather than editing prompts until freeze ends.
+
