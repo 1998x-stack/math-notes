@@ -7,6 +7,7 @@ import io
 import json
 import os
 import re
+import shutil
 import signal
 import subprocess
 import sys
@@ -70,12 +71,28 @@ PROVIDER = "iagent"
 MODEL = "iagent/standard"
 THINKING = "high"
 READ_ONLY_TOOLS = "read,grep,find,ls"
+AGENT_CONFIG = Path(__file__).with_name("pi-models.json")
 
 
-def pi_args(images):
+def pi_agent_dir(path):
+    """Isolated Pi config: the gateway model accepts images even though local metadata says text-only."""
+    folder = Path(path)
+    (folder / "models.json").write_text(AGENT_CONFIG.read_text())
+    auth = Path.home() / ".pi/agent/auth.json"
+    if auth.is_file():
+        target = folder / "auth.json"
+        shutil.copyfile(auth, target)
+        os.chmod(target, 0o600)
+    return folder
+
+
+def pi_args(images, agent):
     """Fresh read-only Pi process per audit or review; images stay explicit attachments."""
     return [
         "pi",
+        "--agent-dir",
+        str(agent),
+        "--no-approve",
         "--provider",
         PROVIDER,
         "--model",
@@ -99,11 +116,12 @@ def pi_args(images):
 
 def ask(area, prompt, images, journal, op, timeout=1500):
     role = "review" if images else "audit"
-    target = area.parent / (op + "-" + role + ".out")
-    target.unlink(missing_ok=True)
-    with tempfile.TemporaryFile() as log, tempfile.TemporaryFile() as out:
+    with tempfile.TemporaryDirectory(
+        prefix="pi-snowball-"
+    ) as agent, tempfile.TemporaryFile() as log, tempfile.TemporaryFile() as out:
+        pi_agent_dir(agent)
         p = subprocess.Popen(
-            pi_args(images) + [RULES + prompt],
+            pi_args(images, agent) + [RULES + prompt],
             cwd=area,
             stdin=subprocess.DEVNULL,
             stdout=out,

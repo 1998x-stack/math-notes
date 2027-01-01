@@ -1,0 +1,30 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "iagent": {
+      "baseUrl": "https://iagent.iauto.com/v1",
+      "api": "openai-completions",
+      "apiKey": "$IAUTO_API_KEY",
+      "authHeader": true,
+      "models": [
+        {
+          "id": "iagent/standard",
+          "name": "IAgent Standard (verified image input)",
+          "reasoning": true,
+          "input": ["text", "image"],
+          "contextWindow": 524288,
+          "maxTokens": 38400,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": null,
+            "medium": null,
+            "high": "high",
+            "xhigh": null,
+            "max": "max"
+          }
+        }
+      ]
+    }
+  }
+}

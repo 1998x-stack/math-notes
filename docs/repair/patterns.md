@@ -57,3 +57,22 @@ diagnostic with 43 images. Codex accepts multiple files per image option.
 Terminate option parsing before the stdin marker. The argument fixture checks
 this exact boundary. Keep the image-count and visual-verdict requirements.
 Recheck earlier receipts and the affected blocked review individually.
+
+## SB-013 · Image attachments on the fixed Pi model · v1
+
+The local Pi models file declares `iagent/standard` with `input: ["text"]`. Pi
+therefore strips attachment images before the provider call, and the reviewer
+honestly reported that no PNG or preview sheet could be inspected. A synthetic
+red-square and blue-circle probe returned `{"saw": false}` under the default
+configuration. The gateway itself accepts images for the same fixed model: an
+isolated `--agent-dir` whose `iagent/standard` entry declares `["text","image"]`
+reported both synthetic shapes and a two-image count correctly.
+
+`tools/repair/pi-models.json` records that verified capability. Each audit or
+review copies it into a transient agent directory, copies any local auth file
+with mode 0600 when present, and passes `--agent-dir` plus the unchanged provider,
+model, thinking level, read-only tool allowlist, JSON schema and offline flags.
+No user configuration is modified and no credential is committed. The fixture
+checks the image declaration and CLI arguments. This probe is evidence for the
+gateway as observed on 2027-01-01; re-run the synthetic probe if the provider or
+model changes. Image inspection is still not human approval.

@@ -12,3 +12,4 @@ Exact normalized triples share a key. Similar wording alone does not establish e
 | SB-003 | Later exports leave a previous review digest triple as the last recorded hashes | [Review lineage](abstractions.md), [fixture](../../tests/test_review_lineage.py) |
 | SB-011 | An interrupted review leads to another audit of the same inputs | [Proposal replay](patterns.md), [regression tests](../../tests/test_snowball.py) |
 | SB-012 | The CLI interprets the final stdin marker as another image | [Attachment boundary](patterns.md), [argument test](../../tests/test_snowball.py) |
+| SB-013 | Pi local metadata marks the fixed model text-only while its gateway accepts images | [Provider config](patterns.md#sb-013), [models config](../../tools/repair/pi-models.json) |

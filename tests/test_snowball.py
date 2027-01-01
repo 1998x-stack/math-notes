@@ -79,6 +79,17 @@ class Recovery(unittest.TestCase):
         )
         self.assertEqual(p.returncode, 72)
 
+    def test_pi_agent_config_enables_image_input(self):
+        from tools.repair import evaluate
+
+        config = json.loads(evaluate.AGENT_CONFIG.read_text())
+        model = config["providers"]["iagent"]["models"][0]
+        self.assertEqual(model["id"], "iagent/standard")
+        self.assertIn("image", model["input"])
+        with tempfile.TemporaryDirectory() as folder:
+            evaluate.pi_agent_dir(folder)
+            self.assertTrue((Path(folder) / "models.json").is_file())
+
     def test_process_death(self):
         for point in (*PHASES, "EXPORT", "COPY", "INDEX", "GIT"):
             with self.subTest(point=point):
@@ -315,13 +326,17 @@ run(root, '' if (root/'.state/snowball/backoff.json').exists() else 'GIT')
                 with self.assertRaises(ConnectionError):
                     evaluate.ask(area, "fixture", [area / "card.png"], j, op["op"])
                 cmd = start.call_args.args[0]
+                self.assertEqual(cmd[0], "pi")
+                agent = Path(cmd[cmd.index("--agent-dir") + 1])
+                self.assertTrue(agent.is_absolute())
                 self.assertEqual(
-                    cmd[:5],
-                    ["pi", "--provider", "iagent", "--model", "iagent/standard"],
+                    [cmd[cmd.index(f) + 1] for f in ("--provider", "--model")],
+                    ["iagent", "iagent/standard"],
                 )
                 self.assertIn("--thinking", cmd)
                 self.assertIn("--print", cmd)
                 self.assertIn("--offline", cmd)
+                self.assertIn("--no-approve", cmd)
                 self.assertEqual(
                     cmd[cmd.index("--tools") + 1], evaluate.READ_ONLY_TOOLS
                 )
