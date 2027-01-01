@@ -1,10 +1,10 @@
 # Rule-change backlog (freeze #2 active from 2027-01-01 22:20 GMT+8)
 
 **Freeze #2 declared by monitor at 2027-01-01 22:20 GMT+8.**
-Status at 2027-01-02 02:40 GMT+8: under unchanged rules since `bb53af9ab7` and
-`06eab8d3f3`, `checkpoint.json` reports `verified=78, regression=0,
-unresolved=29, pending=1031, audited=101`; multiple consecutive batches had no
-rollback and new backlog entries BD-009..BD-017 exist. Freeze #2 remains in
+Status at 2027-01-02 03:12 GMT+8: under unchanged rules since `bb53af9ab7` and
+`06eab8d3f3`, `checkpoint.json` reports `verified=85, regression=0,
+unresolved=31, pending=1022, audited=108`; multiple consecutive batches had no
+rollback and new backlog entries BD-009..BD-018 exist. Freeze #2 remains in
 force pending monitor release; no rules-digest change has been made. Old
 blocked topics retried under current rules (`snowball retry`) raised verified
 68->78 and cleared 10 of 11 retried topics, with honest re-blocks for current
@@ -559,4 +559,29 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
   clean. A scan of unique series strings found 1,571 across notes, including
   title-case English series variants.
 - **Current disposition under freeze #2:** blocked/unresolved; record only.
+
+## BD-018 · Shared angle/arc SVG geometry passes through label regions and sub-8px labels
+
+- **Observed:** 2027-01-02 02:52 GMT+8, `PRI-G04-S1-C06-005` audit returned
+  `repair` (proposed adding a card-1 figure and text fixes) but review returned
+  `unresolved`: `"the supplied SVG coordinates place the arcs through the label
+  regions and the manifest independently records sub-8px phone labels"`. Review
+  records confirm visible generation carried the defect; audit did not repair
+  the shared figure geometry because it is emitted by shared SVG generation.
+- **Cause:** Shared angle/arc SVG geometry places label text overlap/interference
+  with arc strokes and outputs sub-8px phone-scale labels; candidate content/page
+  edits cannot repair the shared preset coordinates. This overlaps BD-015 (SVG
+  label-size policy) but adds an explicit geometry collision (arc through label
+  region) requiring shared generator clearance.
+- **Invariant:** Generated angle/arc labels must clear all arc/segment strokes
+  and satisfy the phone-scale legibility policy in both languages; geometry and
+  label-size warnings must be fixed once in the shared generator, then affected
+  topics re-rendered/regressed.
+- **Repro:** Rebuild/audit `PRI-G04-S1-C06-005`; latest `BLOCKED` reason quotes
+  arc/label coordinate overlap and sub-8px manifest warnings; inspect its
+  card-2/shared figure SVG and manifest warnings.
+- **Estimated affected topics:** 1 observed (`PRI-G04-S1-C06-005`); all topics
+  sharing the angle/arc figure geometry are exposed (extend scan post-freeze).
+- **Current disposition under freeze #2:** blocked/unresolved; leave shared
+  generator untouched during freeze.
 
