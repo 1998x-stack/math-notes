@@ -665,3 +665,39 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
   (gateway/image capacity). Freeze #2 prohibits changing batch retry rules now.
 - **Current disposition under freeze #2:** topic blocked/unresolved; record only.
 
+## BD-021 · Repeated provider output-token truncation leaves active operation and blocks as incomplete visual batch
+
+- **Observed:** 2027-01-02 04:52-05:16 GMT+8, `PRI-G04-S1-C06-005`
+  repeatedly failed `audit` and `review-image` with `provider audit/review-image
+  empty response exit 1 stderr=Response was truncated: the model reached its
+  output token limit.` After two truncated audit attempts the audit succeeded on
+  a later retry; gates passed, then review-image truncated; a subsequent manual
+  resume ended with `ValueError: incomplete visual batch` and blocked the topic,
+  releasing the active operation. Earlier freeze loop exited 76 and left an
+  active STAGE operation with no live process until manual `snowball once`
+  recovery.
+- **Cause:** The gateway model output token limit truncates long JSON
+  responses for complex topics/images; `evaluate.invoke` classifies the empty
+  truncated stdout as provider error, retry loop can exhaust, and active
+  operation remains until a fresh `snowball once` resumes it. When a batch
+  returns fewer rows it blocks as `incomplete visual batch` rather than retrying
+  the batch with smaller scope/less verbose instruction. This is closely
+  related to BD-013/BD-020 (evaluator response validation/retry), but
+  specifically output token limit and active-operation recovery across process
+  lifetime.
+- **Invariant:** Provider output-token truncation must be retried with bounded
+  backoff and durable recovery without leaving a permanently active stale
+  operation; incomplete visual batches should be retried/truncated-output
+  classified transiently rather than blocking a valid topic indefinitely.
+- **Repro:** Current blocked record for `PRI-G04-S1-C06-005` shows `incomplete
+  visual batch`; loop log `/private/tmp/snowball-loop22.log` and
+  `/private/tmp/once-c06*.log` show repeated `provider audit/review-image empty
+  response exit 1 ... output token limit`; latest `failure` events in
+  `sb_events` record provider failures.
+- **Estimated affected topics:** 2 observed (`PRI-G03-S2-C02-001` earlier
+  BD-013/BD-020 provider output truncation family; `PRI-G04-S1-C06-005`), plus
+  any complex topic whose structured JSON observations exceed model output
+  token budget.
+- **Current disposition under freeze #2:** blocked/unresolved; no rule changes
+  made; queue recovered to active=[] and continued.
+
