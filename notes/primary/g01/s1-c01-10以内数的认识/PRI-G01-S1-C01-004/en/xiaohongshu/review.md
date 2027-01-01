@@ -59,3 +59,24 @@ The preceding asset hashes identify historical revision `b83c459b7627acbdb21ab07
 - Content SHA-256: d867f47b0d065e0d3758ecb7fe2963ab224f609960d7dbe1d98ff3a55a9f9694
 - HTML SHA-256: 8de39f4886040deabc77112491e5f844c5320c8981f24e4d8719ee9a9250a3ba
 - PNG manifest SHA-256: fbaefd76d0d349463f4c011fb611d623aba576a5df0e34519077d421499d45a1
+
+
+## Snowball asset binding · e7ee0a9c32894adca2c4ee698ec425ef
+
+The preceding asset hashes identify historical revision `d75e3582e3321201f844a599b1f172f0d684e969`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 763baac07bfeb15945bb02e8a1dfb6097d885a999917752dabc8564966a710ed
+- HTML SHA-256: d4f3f5c883911883de825cacd8c1b44e0c0c0884685f1dd4aa95fd94d7e36996
+- PNG manifest SHA-256: 6fbb26c9592b20a53329666b8e4afcabf9590828a9de95f2c739c7fbe315e611
+
+
+## Snowball · PRI-G01-S1-C01-004 · e7ee0a9c32894adca2c4ee698ec425ef
+
+For finite sets A and B of sizes a and b, pair distinct elements until one side is exhausted: m = min(a,b) pairs form, leaving L_A = a-m = max(a-b,0) and L_B = b-m = max(b-a,0). Thus a>b exactly when L_A>0 and L_B=0; a<b exactly when L_B>0 and L_A=0; and a=b exactly when both leftovers are 0. Applied: a=3,b=2 gives m=2 and leftovers (1,0), so 3>2 and 2<3; a=b=2 gives (0,0), so 2=2; practice a=b=4 gives m=4 and leftovers (0,0), so the unique sign is '=' and 4=4. Independent exhaustive check over all 121 ordered pairs a,b in {0,...,10}: 55 have a>b, 55 have a<b, 11 have a=b; boundary cases (0,0), (0,10), (10,0), (10,10) agree. No lost or extraneous solution: the cards explicitly require pairing all possible objects, the equality case is separated from the inequality-direction mnemonic, and no units apply to discrete counts. Exact geometry: apples at cx=250,435,620, cy=100, r=30; pears at cx=250,435, cy=280; connectors at x=250,435 from y=133 to y=243; the third apple at x=620 has no connector and carries the Unmatched/未配对 label. Practice and answer MathML each show four circles over four squares; practice withholds the comparison sign while the next card gives 4=4; question_id cmp-equal-4 matches answer_to cmp-equal-4.
+
+Replace the top-level English title with "More or less?" in all three English editions; keep all numbers, cards, layout and mathematical content unchanged.
+Preserve the historical review and append verified current hashes with the prior commit.
+
+From the 37 supplied image-only records (30 card PNGs, 6 preview sheets, 1 gallery image): all 30 full cards at 1080x1440 show sharp dark-green/cream type and shapes with strong contrast and no reported clipping, overlap, garbled characters, or missing footer; reduced phone/thumbnail views in the preview sheets remain legible. Pages 1-2 in every edition show three apples above two pears, exactly two vertical connectors and the third apple labelled Unmatched/未配对; page 2 body text fits without collision. Page 3 shows '3 > 2, 2 < 3, 2 = 2' clearly, with tight but unbroken comma spacing, plus readable Open/Equal/Read or Chinese equivalents. Page 4 shows four aligned circles above four aligned squares, no pre-printed sign, and clear prompt/block/takeaway text. Page 5 shows centered '4 = 4', four circles over four squares, and clear Match/Sign/Check sections. The six preview sheets (en-douyin-0, en-wechat-0, en-xiaohongshu-0, zh-CN-douyin-0, zh-CN-wechat-0, zh-CN-xiaohongshu-0) show all five cards and reduced repeats without cut-off text; sheet whitespace/gaps are composition, not card crop. Gallery fig-01 shows three circles in a row (left and middle green, right reddish-brown), two downward green arrows to two green squares, and no square under the third circle; shapes are clean and high-contrast with no text or footer. Footer accounts and sequential counters are visible and correct on every card and preview sheet. The center-square simulation checks only core-title retention; the supplied records/HTML manifest report one headline line and empty error/warning lists, and rendered-pixel inspection beyond the supplied records is not claimed.
+
+Human visual review NOT_RUN. Publication unchanged.
