@@ -47,3 +47,12 @@ Both languages retain the original tasks. The cover groups illustrate 5 + 3 only
 The previous eight-cell cover overflowed. Grouping marks into two cells preserves five distinct circles and three distinct squares at 360 px. The cover titles fit at thumbnail scale. The remaining diagrams show four and five on card 3 and six and three on card 4. The gallery also shows six and three becoming nine. Native-scale inspection found a rule touching the w in the English answer reminder. Shortening the reminder removed the contact. The second export changed only the three English answer images. The teaching regions match across platforms within each language and all 30 footer strips show the proper accounts and pagination.
 
 Human approval remains pending.
+
+
+## Snowball asset binding · be3da7aaab224c34b35b6a28a904c992
+
+The preceding asset hashes identify historical revision `aaedff2f956992abb204f9d9b53dd4ab19802140`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: ecb68e68d607159a0810728a107a59aa38171d6db76915008546606397d64a46
+- HTML SHA-256: df0a77d05a2220ff538c5078bdc16155f003ae9909470880fba75cfd497fac7f
+- PNG manifest SHA-256: 7b1f416349ec04a7b92e9220875c6a11e9c11c930f83ea1a3f44a9ec1c4e9291
