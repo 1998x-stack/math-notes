@@ -407,7 +407,7 @@ def stale_renders(stage):
     return stale
 
 
-def audit_proposal(journal, operation, area, info):
+def audit_proposal(journal, operation, area, info, pristine=None):
     """Replay a completed proposal only for this exact STAGE input.
 
     Never reuse an independent verdict. The transaction reconstructs the
@@ -419,11 +419,16 @@ def audit_proposal(journal, operation, area, info):
         operation["phase"] == "STAGE" and journal.active() == operation,
         "stale proposal request",
     )
-    require(hashes(area / "candidate") == operation["before"], "candidate not pristine")
+    require(
+        hashes(area / "candidate")
+        == (operation["before"] if pristine is None else pristine),
+        "candidate not pristine",
+    )
     binding = digest(
         {
             "operation": operation,
             "info": info,
+            "candidate": operation["before"] if pristine is None else pristine,
             "guidance": digest((area / "guidance.md").read_bytes()),
             "request": RULES + AUDIT,
         }
@@ -467,6 +472,15 @@ class Evaluator:
         j, topic = self.j, d["topic"]
         row = self.rows[topic]
         area = stage.parent
+        require(hashes(stage) == d["before"], "candidate drift before render")
+        stale = stale_renders(stage)
+        if stale:
+            with j.tx():
+                j.event("STALE-RENDER", d["op"], slots=stale)
+            reexport_topic.rebuild(stage)
+        pristine = hashes(stage)
+        if stale:
+            self.diagnostics["stale_render"] = stale
         legacy = j.db.execute(
             "SELECT state,commit_sha,reason,issues FROM topics WHERE topic=?", (topic,)
         ).fetchone()
@@ -525,7 +539,7 @@ class Evaluator:
         with j.tx():
             j.event("LOAD", d["op"], context=digest(info))
         j.snapshot()
-        a = audit_proposal(j, d, area, info)
+        a = audit_proposal(j, d, area, info, pristine)
         self.diagnostics.update(audit=a)
         require(
             a["outcome"] in ("clean", "repair")
@@ -548,7 +562,6 @@ class Evaluator:
                 not a.get("changes") and not a.get("pages") and not a["findings"],
                 "inconsistent clean audit",
             )
-            stale = stale_renders(stage)
             if stale:
                 a["lesson_outcome"] = a["outcome"]
                 a["outcome"] = "repair"
@@ -569,8 +582,6 @@ class Evaluator:
                         validator="tools/verify_repair_topic.py",
                     )
                 )
-                self.diagnostics["stale_render"] = stale
-                reexport_topic.rebuild(stage)
         result = gates(stage, row)
         for review in stage.glob("*/*/review.md"):
             slot = review.parent.relative_to(stage).as_posix()
@@ -580,7 +591,7 @@ class Evaluator:
                 archive[slot] = dict(previous=old, historical_commit=d["base"])
         rebound = bind(stage, archive, d["op"])
         if rebound:
-            a["lesson_outcome"] = a["outcome"]
+            a.setdefault("lesson_outcome", a["outcome"])
             a["outcome"] = "repair"
             a["findings"].append(
                 dict(

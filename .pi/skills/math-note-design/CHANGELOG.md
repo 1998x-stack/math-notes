@@ -1,3 +1,8 @@
+# 4.0.0 — Mobile safe area and flat-net note
+
+- Reserve the y>=180 title safe area for mobile cards without an eyebrow; clear the stray mobile takeaway left border.
+- Correct the visible flat-net note so it no longer says the laid-flat faces are not seen at once.
+
 # 4.0.0 — Assumption-aware relations
 
 - Add bounded hypothesis-aware identities, inequalities, exact counterexamples, multivariable rational/trig checks, same-source MathML and conservative semantic triage.

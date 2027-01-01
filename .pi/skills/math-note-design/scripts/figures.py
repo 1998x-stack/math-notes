@@ -340,7 +340,7 @@ def _box_net(name, uid, aria):
                  f'fill="{fills[fn]}" fill-opacity="{opacities[fn]}"/>'
                  f'<text x="{_num(x + w / 2)}" y="{_num(y + h / 2 + 12)}" text-anchor="middle" '
                  f'class="primary">{_FACE_ZH[fn]}</text></g>')
-    body += '<text x="22" y="466" class="note">平面展开图：不是同时可见的面</text>'
+    body += '<text x="22" y="466" class="note">平面展开图：各面平铺在同一平面</text>'
     root = (f'<g data-figure="{name}" data-kind="net" data-dims="{_num(W)},{_num(H)},{_num(D)}" '
             f'data-unit="{_num(s)}" data-origin-x="{_num(x0)}" data-origin-y="{_num(y0)}">{body}</g>')
     return _svg(root, aria, uid, "0 0 760 480")
@@ -411,7 +411,7 @@ _EN.update({
     '不可见面（虚线为隐藏棱）': 'Hidden faces (dashed = hidden edges)',
     '后面 · 左面 · 下面': 'Back · Left · Bottom',
     '投影长度≠实际棱长': 'Schematic: not to scale',
-    '平面展开图：不是同时可见的面': 'Flat net: not faces seen all at once',
+    '平面展开图：各面平铺在同一平面': 'Flat net: faces laid flat in one plane',
     '椭圆是圆形底面的投影': 'Ellipses are projections of circular bases',
     '侧面是曲面，不是平面': 'The side is curved, not a flat rectangle',
     '虚线：被遮挡的弧': 'Dashed: hidden arc',

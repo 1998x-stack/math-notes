@@ -121,8 +121,10 @@ Changing `assets/card.css` changes `build(content.json)` for every existing
 edition. A clean topic audit that returns no content changes would otherwise
 run gates against an old `note.html`, fail or hide stale renderings, and block
 without a repair path. The evaluator now compares every `note.html` with the
-current `build(content.json)`. When content is unchanged but any edition is
-stale, it records an evidence-only SB-017 finding and re-exports the six editions
-with the current Skill before gates and independent review. Content, practice
+current `build(content.json)` before the audit call. It re-exports stale
+editions first so the audit and independent review examine the current renderer;
+the proposal binding includes the rebuilt candidate hashes. When content is
+unchanged, it records an evidence-only SB-017 finding and keeps the solution and
+publication intact. Gates and independent review run on that candidate. Content, practice
 linkage and publication stay unchanged. The fixture patches the builder to check
 stale detection; real re-exports are verified by the browser and ZIP gates.

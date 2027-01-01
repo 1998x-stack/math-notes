@@ -227,13 +227,15 @@ class SolidTests(unittest.TestCase):
                 for face in FACE_ZH.values():
                     self.assertIn(face, labels)
                 self.assertIn('平面展开图', labels)
-                self.assertIn('不是同时可见的面', labels)
+                self.assertIn('各面平铺在同一平面', labels)
+                self.assertNotIn('不是同时可见的面', labels)
             else:
                 self.assertIsNone(re.search(r'[\u3400-\u9fff]', svg))
                 for face in ('Front', 'Back', 'Left', 'Right', 'Top', 'Bottom'):
                     self.assertIn(face, labels)
                 self.assertIn('Flat net', labels)
-                self.assertIn('not faces seen all at once', labels)
+                self.assertIn('faces laid flat in one plane', labels)
+                self.assertNotIn('not faces seen all at once', labels)
 
     def test_cube_net(self):
         self.check_net('cube-net', (1.0, 1.0, 1.0))

@@ -50,3 +50,32 @@ now rejects any element with a visible left border, non-empty text and less
 than 1px left padding. The browser fixture proves the check catches the bug and
 passes with a 24px gutter. Any shared CSS change re-renders affected editions on
 their next audited repair; `verify_repair_topic` rejects stale note.html.
+
+## SB-018 · Mobile title safe area · v1
+
+The mobile art-direction guidance simulates the platform center-square crop as
+y=180..1260 and requires the core title to remain complete. On 2027-01-01,
+909 of 1,071 produced topics had interior cards without an eyebrow. With the
+mobile `.content` padding-top of 32px beneath the 124px header, those h1 boxes
+started at y=156 and lost their top 24px in the simulated crop; eyebrow cards
+started at y=232.
+
+`assets/card.css` now adds 56px top padding for
+`.card:not([data-mode=editorial]) .content:not(:has(.eyebrow))`, preserving
+eyebrow layouts and editorial mode. A built sample of 103 topics (43 evenly
+spaced plus the 60 largest decks, 4,680 cards across both languages and all
+three platforms) had zero `pi_repair.probe` errors and minimum h1 top y=180.
+Real per-topic gates still verify each edition after re-export; shared CSS
+changes trigger re-audit rather than a blanket pass.
+
+## SB-019 · Contradictory note in the flat-net figure · v1
+
+`_box_net` rendered the visible note `平面展开图：不是同时可见的面` (English
+`Flat net: not faces seen all at once`) even though a flat net displays all six
+faces simultaneously and the caption, title and aria-label already explain that
+it is not a solid view. PRI-G01-S1-C03-001 card 3 therefore contradicted itself
+in all six editions; the audit classified it P0.
+
+Both Skill mirrors now render `平面展开图：各面平铺在同一平面` /
+`Flat net: faces laid flat in one plane`, retaining the no-count-answer rule.
+The solid-figure fixtures require the new wording and reject the old wording.
