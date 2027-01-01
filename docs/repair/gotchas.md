@@ -48,3 +48,4 @@ Exact normalized triples share a key. Similar wording alone does not establish e
 | SB-046 | English cover-title slash/wrap ambiguity treated as blocking unresolved | [Backlog BD-016](rule-change-backlog.md#bd-016--review-treats-english-cover-title-wrapslash-ambiguity-as-blocking-unresolved) |
 | SB-047 | Deck-level `series` metadata has no permitted repair key | [Backlog BD-017](rule-change-backlog.md#bd-017--deck-level-series-metadata-is-not-editable-through-candidate-keys) |
 | SB-048 | Shared angle/arc SVG geometry crosses label regions with sub-8px labels | [Backlog BD-018](rule-change-backlog.md#bd-018--shared-anglearc-svg-geometry-passes-through-label-regions-and-sub-8px-labels) |
+| SB-049 | Audit replacement page supplied invalid figure_scene object | [Backlog BD-019](rule-change-backlog.md#bd-019--audit-replacement-page-can-supply-invalid-figure_scene-object-rejected-by-scene-validator) |

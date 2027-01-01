@@ -1,10 +1,10 @@
 # Rule-change backlog (freeze #2 active from 2027-01-01 22:20 GMT+8)
 
 **Freeze #2 declared by monitor at 2027-01-01 22:20 GMT+8.**
-Status at 2027-01-02 03:12 GMT+8: under unchanged rules since `bb53af9ab7` and
-`06eab8d3f3`, `checkpoint.json` reports `verified=85, regression=0,
-unresolved=31, pending=1022, audited=108`; multiple consecutive batches had no
-rollback and new backlog entries BD-009..BD-018 exist. Freeze #2 remains in
+Status at 2027-01-02 03:38 GMT+8: under unchanged rules since `bb53af9ab7` and
+`06eab8d3f3`, `checkpoint.json` reports `verified=91, regression=0,
+unresolved=36, pending=1011, audited=118`; multiple consecutive batches had no
+rollback and new backlog entries BD-009..BD-019 exist. Freeze #2 remains in
 force pending monitor release; no rules-digest change has been made. Old
 blocked topics retried under current rules (`snowball retry`) raised verified
 68->78 and cleared 10 of 11 retried topics, with honest re-blocks for current
@@ -580,8 +580,34 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
 - **Repro:** Rebuild/audit `PRI-G04-S1-C06-005`; latest `BLOCKED` reason quotes
   arc/label coordinate overlap and sub-8px manifest warnings; inspect its
   card-2/shared figure SVG and manifest warnings.
-- **Estimated affected topics:** 1 observed (`PRI-G04-S1-C06-005`); all topics
-  sharing the angle/arc figure geometry are exposed (extend scan post-freeze).
+- **Additional observation:** 2027-01-02 03:27 GMT+8, `PRI-G04-S2-C04-001`
+  also blocked on `page-3 arc/glyph collision`, same shared angle/arc geometry
+  class.
+- **Estimated affected topics:** 2 observed (`PRI-G04-S1-C06-005`,
+  `PRI-G04-S2-C04-001`); all topics sharing the angle/arc figure geometry are
+  exposed (extend scan post-freeze).
 - **Current disposition under freeze #2:** blocked/unresolved; leave shared
   generator untouched during freeze.
 
+## BD-019 · Audit replacement page can supply invalid figure_scene object rejected by scene validator
+
+- **Observed:** 2027-01-02 03:33 GMT+8, `PRI-G04-S2-C04-004` blocked with
+  `figure_scene: invalid scene.objects item` after an audit repair supplied a
+  replacement page with a `figure_scene`; the scene validator rejected the
+  candidate before repair/commit.
+- **Cause:** Audit page construction can produce a `figure_scene` object shape
+  rejected by `figure_scene.py` validation; the error is raw and blocks the
+  topic instead of feeding validator feedback back to the audit/repair stage.
+  This is same audit-repair-vs-validator divergence class as BD-014 but for
+  scene schema rather than communication fields.
+- **Invariant:** Audit-supplied `pages`/`figure_scene` must conform to the
+  shared scene schema before candidate apply; schema errors should be retried
+  with concrete validator feedback rather than permanently blocking valid prose
+  repairs.
+- **Repro:** Loop log `/private/tmp/snowball-loop18.log` iteration 11 shows
+  `PRI-G04-S2-C04-004 ValueError figure_scene: invalid scene.objects item`;
+  latest `AUDIT` event contains proposed `pages` with the offending scene item.
+- **Estimated affected topics:** 1 observed (`PRI-G04-S2-C04-004`); any topic
+  where audit rewrites a page with a `figure_scene`.
+- **Current disposition under freeze #2:** topic blocked; leave validator/prompt
+  untouched during freeze.
