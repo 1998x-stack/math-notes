@@ -37,3 +37,24 @@ The preceding asset hashes identify historical revision `9c8a2ae42f6482fc553a1f4
 - Content SHA-256: f305bb40d513f77304841fcf066ab5c0b79786d54919196217e994020f8f0086
 - HTML SHA-256: 74fa2947a2bf4aabc80aab25cb4cd131d94573c231a4db580e473a822c0ec2e1
 - PNG manifest SHA-256: 7fec896a9562ea50f36fa89e347c0dd4620926170f794cf4f7327431b0da591b
+
+
+## Snowball asset binding · 94295838e7a94407afeaff9a502714f9
+
+The preceding asset hashes identify historical revision `c94d0875908a815105fb842ad085de00a67249bc`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: d7e53d78fe0949ebc4834009a4996d7026f2ce535e5631016e53fd391c77f99a
+- HTML SHA-256: 1df8af5e57d5a84955a459c0fc76fadb2a47dcd4b9542330eab0616a0c8dd427
+- PNG manifest SHA-256: d8b43ddf48a5ba883d2f68884eec630b554b763af05adc12bc31b7dcb19f3eca
+
+
+## Snowball · PRI-G01-S2-C04-002 · 94295838e7a94407afeaff9a502714f9
+
+Independent derivation: 1 yuan = 10 jiao and 1 jiao = 10 fen, so 1 yuan = 10×10 = 100 fen; reverse check 100÷10 = 10 jiao and 10÷10 = 1 yuan. 5 yuan = 5×10 = 50 jiao (5 groups of 10 jiao); 70 jiao = 70÷10 = 7 yuan (7 groups of 10 jiao, 7×10 = 70); 60 fen = 60÷10 = 6 jiao (6 groups of 10 fen), inverse 6×10 = 60. All examples are exact, unique, nonnegative primary-level integer amounts; no rounding, remainder, lost solution, extraneous solution, or boundary case. MathML/content tokens match exactly: 1 yuan=10 jiao and 1 jiao=10 fen; 1 yuan=10 jiao and 10 jiao=100 fen; 5 yuan=50 jiao; 70 jiao=7 yuan; 60 fen=6 jiao. Card 3's rejection of '10 fen' is correct, and figure 1→10→100 with two ×10 arrows matches. Card 6 has practice q1 with only the method hint 'groups of 10'; card 7 has answer_to q1 and gives 60 fen=6 jiao plus reverse check, so there is no answer leakage. The source row's formulas and examples 5元→50角 and 70角→7元 are preserved; 60分→6角 is a coherent added practice.
+
+Replace cards 4, 5 and 7 formulas with unit-bearing conversion equalities (5元=50角 / 5 yuan = 50 jiao; 70角=7元 / 70 jiao = 7 yuan; 60分=6角 / 60 fen = 6 jiao) and replace multiplication/division takeaways with Grade One grouping wording that preserves the same conversions and the 10-unit groups.
+Preserve the historical review and append verified current hashes with the prior commit.
+
+All 55 supplied image records were inspected at full and phone scales. en/douyin cards 01–07: 01 Converting money units/subtitle/Goal; 02 Adjacent units with two boxed equations and Notice; 03 Yuan and fen with chain and 'not 10 fen'; 04 Example: 5 yuan; 05 Example: 70 jiao; 06 Your turn with dashed separator and grouping hint; 07 Answer and check. Every footer reads 'Douyin 上海初高中数学直通车 @emptyandbetter' with counters 01/07–07/07; dark-green text on cream/pale green is high-contrast with no collisions or clipping; en-douyin-0 and en-douyin-6 are orientation sheets. en/wechat has the same page content/layout, every footer 'WeChat 上海初高中数学直通车 ID: emptyandbetter' with 01/07–07/07, no clipping/overlap; en-wechat-0 and -6 are orientation sheets. en/xiaohongshu has the same seven pages; every HTML/CSS footer is 'Xiaohongshu 初高中数学 ID: 575281238' with 01/07–07/07; one record's card-03 footer wording '初中数学' is refuted by the exact HTML footer '初高中数学' injected on every card; en-xiaohongshu-0 and -6 are orientation sheets. zh-CN/douyin cards 01–07: 进率与换算/学习目标, 相邻单位进率/观察, 元和分/观察, 例：5元换角/跟着做, 例：70角换元/跟着做, 独立试做/先自己做, 答案与检查/核对; footers '抖音 上海初高中数学直通车 @emptyandbetter' with 01/07–07/07; Chinese glyphs are crisp, card 03 has a natural line break, no collisions or crops; zh-CN-douyin-0 and -6 are orientation sheets. zh-CN/wechat has the same seven pages with footers '微信 上海初高中数学直通车 ID: emptyandbetter' and counters 01/07–07/07, strong contrast, no clipping; zh-CN-wechat-0 and -6 are orientation sheets. zh-CN/xiaohongshu has the same seven pages with footers '小红书 初高中数学 ID: 575281238' and 01/07–07/07; one card-01 record's '怎样换算？' is refuted by HTML/content '怎样换？'; zh-CN-xiaohongshu-0 and -6 are orientation sheets. Gallery fig-01 shows a fully visible 1→10→100 horizontal flow with ×10 above both arrows, dark-green labels on cream/green, no footer; it is not referenced by any card or HTML. Center-square CSS geometry gives internal h1 top ≈64+42+16+2+56 = 180 px and cover h1 below the eyebrow at ≈254 px, so core titles remain within y=180..1260; header/footer/bottom-takeaway cropping is expressly allowed and no card clipping is reported.
+
+Human visual review NOT_RUN. Publication unchanged.
