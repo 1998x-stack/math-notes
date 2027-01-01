@@ -40,3 +40,12 @@ Preserve the historical review and append verified current hashes with the prior
 Per the 67 supplied image-pass records: en/douyin cards 1-9 show the square-diagonal cover, marked right-isosceles triangle, square, short-edge parallelogram, then text-only practice/answer/recap pages; all text is dark green on cream, sharp, high-contrast, uncropped, with no collisions, and every card carries 'Douyin 上海初高中数学直通车 @emptyandbetter' plus 01–09. en/wechat cards 1-9 have the same page-specific diagrams and clean legibility, footer 'WeChat 上海初高中数学直通车 ID: emptyandbetter'; the card-9 'emplyandbetter' transcription is refuted by exact HTML 'emptyandbetter'. en/xiaohongshu cards 1-9 likewise show clean diagrams on 1-4 and legible text-only pages 5-9, footer 'Xiaohongshu 初高中数学 ID: 575281238'; the cards-8/9 '教学' transcription is refuted by HTML '初高中数学'. zh-CN/douyin, zh-CN/wechat and zh-CN/xiaohongshu cards 1-9 repeat the same clean layout with correct Chinese glyphs, high contrast, no clipping or overlap, exact platform footers and 01–09; the zh-CN/douyin card-2 'emptyyandbetter' transcription is refuted by HTML '@emptyandbetter'. Cover titles are 2 lines in English and 1 in Chinese (manifest headlinePx180 18.7/19.3), internal titles/body are legible at phone scale (phoneBodyMin 16), and manifest errors are empty; CSS padding/header/footer geometry leaves margins, so the y=180..1260 core-title simulation is satisfied without relying on cropped headers/footers. Manifest large-gap warnings on pages 2/4 (en) and 2-4 (zh-CN) correspond to intentional whitespace around centered figures, not collisions or overflow. All 12 preview sheets are consistent orientation aids; their downscaled edges/glyphs are not candidate defects. Gallery fig-01.png is an unlabeled clean two-triangles→square diagram, consistent with the alt text and not rendered as an orphan card figure.
 
 Human visual review NOT_RUN. Publication unchanged.
+
+
+## Snowball asset binding · b52635aec017442e970ef3b094a35de0
+
+The preceding asset hashes identify historical revision `23d38b1b834e1c6c9f4bb802cb76e16989ff1998`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 5e61b3a48b8a69a3d564d21934377e9831b3cc6dbcf776bab4747d41e030c830
+- HTML SHA-256: 97d68ab87ab6247556af05d742a1ebef7afb3f7b243e06d93a80f55427311eaa
+- PNG manifest SHA-256: 6f55f6700f3d5b67c34ca1fdb74a3b49284ae06a758cffabf46f585af082f0f0
