@@ -1,9 +1,9 @@
 # Rule-change backlog (freeze #2 active from 2027-01-01 22:20 GMT+8)
 
 **Freeze #2 declared by monitor at 2027-01-01 22:20 GMT+8.**
-Status at 2027-01-02 06:01 GMT+8: under unchanged rules since `bb53af9ab7` and
-`06eab8d3f3`, `checkpoint.json` reports `verified=123, regression=0,
-unresolved=45, pending=970, audited=152`; multiple consecutive batches had no
+Status at 2027-01-02 06:25 GMT+8: under unchanged rules since `bb53af9ab7` and
+`06eab8d3f3`, `checkpoint.json` reports `verified=132, regression=0,
+unresolved=47, pending=959, audited=163`; multiple consecutive batches had no
 rollback and new backlog entries BD-009..BD-021 exist. Freeze #2 remains in
 force pending monitor release; no rules-digest change has been made. Freeze #2 remains in
 force pending monitor release; no rules-digest change has been made. Old
@@ -186,7 +186,10 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
   freeze #2 at 00:00 GMT+8 (⊥ vs ∟); `PRI-G01-S2-C07-001` also blocked at
   00:03 GMT+8 on a rendered Xiaohongshu English footer transcription conflict.
   Current aggregate prompt guidance did not fully prevent these outliers; keep
-  as frozen backlog item.
+  as frozen backlog item. `PRI-G06-S1-C02-003` also blocked at 06:19 on a ZH
+  Xiaohongshu card-01 PNG footer duplication report despite clean HTML footer
+  markup; reviewer could not resolve stale-render vs image-pass misread from
+  metadata alone.
 - **Current disposition under freeze (released):** topic `PRI-G02-S1-C04-002`
   blocked; leave prompt unchanged until the coordinated post-freeze fix.
 - **Post-freeze resolution:** aggregate review prompt now allows resolving a single-glyph transcription outlier against candidate text/HTML and other full-resolution records; corroborated defects still block. Repro pixel-identity check recorded above.
