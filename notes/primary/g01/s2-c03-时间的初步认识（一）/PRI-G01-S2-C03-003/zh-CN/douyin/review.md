@@ -28,3 +28,12 @@ Edition: zh-CN/douyin
 - 演算　设时刻为 h 时半：分针指 6 表示 30 分；时针在 30 分钟内走过一个数字间隔的 30/60 = 1/2，因此位于 h 与 h+1 正中间。因为尚未到 h+1 时，所以读作 h 时半。核对：3:30 在 3 与 4 正中间，8:30 在 8 与 9 正中间；练习钟面的时针在 11 与 12 正中间，故答案为 11:30，与第 5 页一致。
 - 另一次模型复核　逐页核算：分针指6表示30分；3:30时时针位于3与4的正中间（3+30/60=3.5），8:30位于8与9正中间，11:30位于11与12正中间，均符合半时规则。中英文的例题、练习q1及答案在时刻、读法和写法上一致；练习11:30未在前页原样解答，前页例题为8:30。gallery_alt中3:30的说明与相应钟面参数一致。未发现MathML或单位错误，也无关键条件或推理遗失。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · a9010e907f17460ba336140de3b5b755
+
+The preceding asset hashes identify historical revision `e02b24b2fb6e37764ae5824cdc3805d83860403f`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: d0d26eb1029d7b11547cded537e23ea3037036db998e0c19e4aa92bd6df4e4f2
+- HTML SHA-256: b069e4d87425974d566fcad42348bbe09f61b37f9d9e34b15fb35764ad015fb9
+- PNG manifest SHA-256: 260e49b01c7daa5bc12c77a4e658e9cfc52a9f2923220023abd9595c21cb848f
