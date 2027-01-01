@@ -49,3 +49,12 @@ Preserve the historical review and append verified current hashes with the prior
 The 55 split-pass image records report sharp, high-contrast dark-green-on-cream cards with no collisions, clipping, missing glyphs or mislabeled directions. Page-specific: 01 cover shows the title, lead and compass cross with N over top, S at bottom, W left, E right, plus Remember/记口诀; 02 has the cross, caption and Remember order/记顺序; 03 has the worked example with Rule/推一推 and Follow/跟做; 04 has Practice/Hint/提示 and Try/独立做 without revealing east; 05 shows Feedback, Answer: east/答案：东, Check/检查 and See answer/看答案; 06 has the south/east-up prompt with Try it/独立试做 and intentional blank lower space; 07 gives Body-left east; map-right south/身体左东，地图右南 and Check/检查. Douyin, WeChat and Xiaohongshu footers and counters are complete and platform-correct in both languages. Gallery sheets and phone/thumbnail composites repeat the same content consistently; preview-sheet-only downscaling and edges are not candidate defects. The standalone fig-01.png is a correctly labeled N/E/S/W arrow cross.
 
 Human visual review NOT_RUN. Publication unchanged.
+
+
+## Snowball asset binding · 7805ad9683ea4c508a839c7bac68c07f
+
+The preceding asset hashes identify historical revision `f2b93da9e598180b7bfad548790561109d57ea01`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 73b58ad7382690cbab0460dcff2adc969871c924659d5ec253693713d6fff21b
+- HTML SHA-256: b9d8d882e4b61a97129a81bd22335d0d085bacbd21d4e3e8429e89288636696e
+- PNG manifest SHA-256: 8cb96435cf59f307baff8485c19566c27a71e94a7926667240118e091129b022
