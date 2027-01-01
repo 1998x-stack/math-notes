@@ -1,10 +1,10 @@
 # Rule-change backlog (freeze #2 active from 2027-01-01 22:20 GMT+8)
 
 **Freeze #2 declared by monitor at 2027-01-01 22:20 GMT+8.**
-Status at 2027-01-02 02:37 GMT+8: under unchanged rules since `bb53af9ab7` and
-`06eab8d3f3`, `checkpoint.json` reports `verified=78, regression=1,
-unresolved=28, pending=1031, audited=101`; multiple consecutive batches had no
-rollback and new backlog entries BD-009..BD-016 exist. Freeze #2 remains in
+Status at 2027-01-02 02:40 GMT+8: under unchanged rules since `bb53af9ab7` and
+`06eab8d3f3`, `checkpoint.json` reports `verified=78, regression=0,
+unresolved=29, pending=1031, audited=101`; multiple consecutive batches had no
+rollback and new backlog entries BD-009..BD-017 exist. Freeze #2 remains in
 force pending monitor release; no rules-digest change has been made. Old
 blocked topics retried under current rules (`snowball retry`) raised verified
 68->78 and cleared 10 of 11 retried topics, with honest re-blocks for current
@@ -532,4 +532,31 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
   or publication metadata differing from deck display title, plus titles wrapped
   at `text-wrap:pretty`.
 - **Current disposition under freeze #2:** topic blocked/unresolved; record only.
+
+## BD-017 · Deck-level `series` metadata is not editable through candidate keys
+
+- **Observed:** 2027-01-02 02:40 GMT+8, final remaining regression topic
+  `PRI-G03-S2-C04-002` returned `outcome: unresolved`: the English series casing
+  (`series` metadata in content.json, rendered in every card header) needs
+  correction, but candidate `changes`/`pages` keys only allow card text,
+  `en.title`/`zh-CN.title`, `en.goal`/`zh-CN.goal`, and card-only page
+  replacements; `series` cannot be changed through the permitted interface, so
+  the topic blocked.
+- **Cause:** `pi_repair.apply_changes` supports deck `title` and `goal` but not
+  deck `series` (schema field rendered by `build.py` into `<header><span>series
+  </span>...`); audit has no way to express a series edit, and card-level
+  replacement cannot change the shared header series text.
+- **Invariant:** Any deck-level visible prose field required by schema that
+  audit may need to repair must have a validated candidate change key (or audit
+  must be required to treat immutable metadata as limitation); otherwise a
+  correctable typography/casing defect forces unresolved.
+- **Repro:** Latest `AUDIT`/`BLOCKED` events for `PRI-G03-S2-C04-002`; inspect
+  English `content.json` `series` and generated card headers; compare with
+  `pi_repair.apply_changes` allowed key regex (`en.title`, `en.goal`, card
+  fields only).
+- **Estimated affected topics:** 1 observed (`PRI-G03-S2-C04-002`); any topic
+  whose deck `series` casing/wording needs repair while cards are otherwise
+  clean. A scan of unique series strings found 1,571 across notes, including
+  title-case English series variants.
+- **Current disposition under freeze #2:** blocked/unresolved; record only.
 

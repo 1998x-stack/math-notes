@@ -46,3 +46,4 @@ Exact normalized triples share a key. Similar wording alone does not establish e
 | SB-044 | Audit page rewrite dropped explicit labelled takeaway/action gate | [Backlog BD-014](rule-change-backlog.md#bd-014--audit-page-replacement-can-fail-the-communication-takeawayaction-gate) |
 | SB-045 | Advisory sub-8px phone-preview SVG label warnings drive review unresolved | [Backlog BD-015](rule-change-backlog.md#bd-015--advisory-sub-8px-phone-preview-svg-label-warnings-drive-review-unresolved) |
 | SB-046 | English cover-title slash/wrap ambiguity treated as blocking unresolved | [Backlog BD-016](rule-change-backlog.md#bd-016--review-treats-english-cover-title-wrapslash-ambiguity-as-blocking-unresolved) |
+| SB-047 | Deck-level `series` metadata has no permitted repair key | [Backlog BD-017](rule-change-backlog.md#bd-017--deck-level-series-metadata-is-not-editable-through-candidate-keys) |
