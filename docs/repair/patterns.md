@@ -84,3 +84,33 @@ batches of at most two fresh read-only `--no-tools` image passes, requires one
 conclusive record per global index, and only then asks a text-only pass to compose
 the unchanged review schema with the exact total image count. A batch failure
 aborts the review; no observation is synthesized by the controller.
+
+## SB-015 · Split image passes and evidence reconciliation · v1
+
+The first full image review of PRI-G01-S1-C01-003 used 19 image-only passes and
+one aggregate pass. The batches actually detected a real CSS defect, but the
+aggregate also blocked on wording differences (tight versus touching) and on
+optional gallery art not appearing on cards. The final verdict could not
+distinguish a reproducible defect from an independent pass phrased differently.
+
+Batch prompts now ask for structured per-attachment records, reserve `defects`
+for unambiguous visible failures (clipping, overlap, unreadable contrast, wrong
+text/footer/labels), explicitly exclude style preferences and speculative CSS
+causes, and identify preview sheets as composites. Observations are journaled in
+one `REVIEW-IMAGES` event before the aggregate call, so evidence survives a
+failed review. The aggregate reconciles records: harmless wording differences
+are not contradictions; any concrete reported defect stays unresolved unless
+candidate HTML/CSS or gate evidence refutes it. Gallery-only illustrations need
+not appear on cards. External historical claims and human approval remain honest
+limitations rather than defects of the supplied candidate.
+
+## SB-016 · Systemic commits and active operation base · v1
+
+An operation that fails with a transient provider error remains active at its
+recorded base SHA. A later systemic commit moved HEAD, so resuming correctly
+failed closed with `unexpected HEAD` and recorded a blocked attempt. The topic
+was recovered with `retry`, which created a fresh operation at the new base;
+the prior evidence stays in SQLite. Always check that no active operation exists
+before committing outside the controller, or reconcile and retry the affected
+topic after a systemic change. Never rewrite the operation base or delete the
+lock to force recovery.

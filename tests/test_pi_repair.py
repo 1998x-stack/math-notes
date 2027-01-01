@@ -14,6 +14,24 @@ from note_queue import worker
 
 
 class RepairTests(unittest.TestCase):
+    def test_probe_flags_text_flush_against_left_border(self):
+        from playwright.sync_api import sync_playwright
+
+        bad = (
+            '<article class="card" data-mode="student-feed"><div class="content">'
+            '<div class="takeaway" style="border-left:4px solid #000;padding:0">flush</div>'
+            "</div></article>"
+        )
+        good = bad.replace("padding:0", "padding:0 24px")
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            page = browser.new_page(viewport={"width": 1200, "height": 1500})
+            errors, _ = runner.probe(page, bad)
+            self.assertTrue(any("flush against left border" in x for x in errors[1]))
+            errors, _ = runner.probe(page, good)
+            self.assertFalse(any("flush against left border" in x for x in errors.get(1, [])))
+            browser.close()
+
     def test_only_known_prose(self):
         decks = {(lang, platform): {"cards": [{"lead": "old", "formula": "<math/>"}]}
                  for lang in runner.LANGS for platform in ("wechat", "douyin", "xiaohongshu")}

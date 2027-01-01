@@ -66,6 +66,10 @@ PROBE_JS = r"""() => [...document.querySelectorAll('.card')].map((card, i) => {
     if (w > 4 && h > 4) errors.push('sections overlap: ' + (sections[a].className || sections[a].tagName) + ' / ' + (sections[b].className || sections[b].tagName));
   }
   for (const fig of card.querySelectorAll('figure')) { const f = rect(fig); for (const ch of fig.children) { const q = rect(ch); if (q.left < f.left - 2 || q.right > f.right + 2) errors.push('figure child overflow: ' + ch.tagName); } }
+  for (const e of card.querySelectorAll('*')) {
+    const cs = getComputedStyle(e);
+    if (parseFloat(cs.borderLeftWidth) >= 1 && parseFloat(cs.paddingLeft) < 1 && e.textContent.trim()) errors.push('text flush against left border: ' + (e.className || e.tagName));
+  }
   for (const e of card.querySelectorAll('p, .takeaway, figcaption, h1, h2')) {
     const text = e.textContent.trim(); if (!text) continue;
     const cs = getComputedStyle(e), fg = parse(cs.color).slice(0, 3), bg = bgOf(e);

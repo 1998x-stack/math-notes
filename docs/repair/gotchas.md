@@ -13,3 +13,6 @@ Exact normalized triples share a key. Similar wording alone does not establish e
 | SB-011 | An interrupted review leads to another audit of the same inputs | [Proposal replay](patterns.md), [regression tests](../../tests/test_snowball.py) |
 | SB-012 | The CLI interprets the final stdin marker as another image | [Attachment boundary](patterns.md), [argument test](../../tests/test_snowball.py) |
 | SB-013 | Fixed Pi model image support: metadata, 2-image gateway limit and split visual passes | [Provider config](patterns.md#sb-013), [models config](../../tools/repair/pi-models.json) |
+| SB-014 | Mobile matcha/lavender takeaway keeps desktop left border after padding reset | [CSS cascade](abstractions.md#sb-014), [probe fixture](../../tests/test_pi_repair.py) |
+| SB-015 | Split image passes disagree in wording and lose attachment evidence | [Visual batches](patterns.md#sb-015), [batch fixture](../../tests/test_snowball.py) |
+| SB-016 | External systemic commit moves HEAD during an active operation | [Base discipline](patterns.md#sb-016) |

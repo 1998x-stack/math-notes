@@ -34,3 +34,19 @@ required for an evidence-only update. Repeating the transformation on identical
 assets must produce no changes. No hash claim means this check is inapplicable.
 Incomplete, ambiguous or untraceable evidence fails closed. A hash alone cannot
 establish mathematical correctness, visual acceptance or human approval.
+
+## SB-014 · Text flush against a left border · v1
+
+In PRI-G01-S1-C01-003 the mobile rule `.card:not([data-mode=editorial]) .takeaway`
+reset padding to `18px 0 0` but kept the matcha/lavender `border-left:4px`.
+Rendered English cards 2–5 and Chinese cards 3/5 had glyph pixels or antialias
+touching x=75/76 immediately next to the 4px rule (x=72..75), while desktop
+editorial cards kept 24px padding. The mobile block rule already declared
+`border-left:0`; the takeaway rule had omitted it.
+
+`assets/card.css` now resets `border-left:0` for mobile takeaways in both Skill
+mirrors, preserving the top accent rule and editorial box. `tools/pi_repair.py::PROBE_JS`
+now rejects any element with a visible left border, non-empty text and less
+than 1px left padding. The browser fixture proves the check catches the bug and
+passes with a 24px gutter. Any shared CSS change re-renders affected editions on
+their next audited repair; `verify_repair_topic` rejects stale note.html.
