@@ -47,3 +47,12 @@ The original problems are unchanged. Both languages distinguish taking nothing a
 Reviewed the six-card sequence at thumbnail and phone size, distinct native-scale content with blank rows collapsed and the six account identities. All 36 card bodies matched across platforms within language. The cover now keeps subtract and 0 together and shows five counters. Cards 2 and 3 keep five full counters. Card 4 crosses out all five. Card 5 keeps the three rows distinct. The Chinese explanation on card 6 now ends on the same line as its result. The separate gallery shows five counters on both sides of the arrow.
 
 Human approval remains pending.
+
+
+## Snowball asset binding · 4f75d4e76b394c428d260c2cdcdb38d7
+
+The preceding asset hashes identify historical revision `8f7128cd60ec411397bdb3e6257a35f7515484e2`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: a1565c883b2b5973843f5db5923367c9b3a93ee97391f83623ba376d190e73ab
+- HTML SHA-256: c0a27ccfd347f87c7ec20d95418d4c2df44832605d52fd6deb4c17737afd1b6b
+- PNG manifest SHA-256: eedbf4098ef5734f8b64e39d3637376c423bfec57ce793174fcc5d0febf40ef5
