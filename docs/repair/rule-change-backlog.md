@@ -1,9 +1,9 @@
 # Rule-change backlog (freeze #2 active from 2027-01-01 22:20 GMT+8)
 
 **Freeze #2 declared by monitor at 2027-01-01 22:20 GMT+8.**
-Status at 2027-01-02 11:11 GMT+8: under unchanged rules since `bb53af9ab7` and
-`06eab8d3f3`, `checkpoint.json` reports `verified=225, regression=0,
-unresolved=76, pending=837, audited=265`; multiple consecutive batches had no
+Status at 2027-01-02 11:22 GMT+8: under unchanged rules since `bb53af9ab7` and
+`06eab8d3f3`, `checkpoint.json` reports `verified=230, regression=0,
+unresolved=79, pending=829, audited=271`; multiple consecutive batches had no
 rollback and new backlog entries BD-009..BD-021 exist. Freeze #2 remains in
 force pending monitor release; no rules-digest change has been made. Freeze #2 remains in
 force pending monitor release; no rules-digest change has been made. Old
@@ -455,10 +455,14 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
 - **Additional observation:** 2027-01-02 09:49 GMT+8, `OLY-M07-04` blocked
   with raw `KeyError 'images'` (malformed/partial batch JSON missing required
   key) after Pi visual output; same evaluator response-validation class.
+- **Additional observation:** 2027-01-02 11:21 GMT+8, `OLY-M13-05` blocked
+  with raw `JSONDecodeError Invalid \escape: line 1 column 1292` from malformed
+  JSON escape in model response; same evaluator parsing/retry class.
 - **Estimated affected topics:** any topic whose Pi review returns empty,
-  non-JSON, missing-key, or index-drifted batch output; 4 observed in freeze #2
-  (`PRI-G03-S2-C02-001` JSONDecodeError, `PRI-G06-S2-C02-001` JSONDecodeError,
-  `PRI-G04-S2-C04-002` batch drift, `OLY-M07-04` KeyError images).
+  non-JSON, missing-key, invalid-escape, or index-drifted batch output; 5
+  observed in freeze #2 (`PRI-G03-S2-C02-001`, `PRI-G06-S2-C02-001`,
+  `OLY-M13-05` JSONDecodeError variants; `PRI-G04-S2-C04-002` batch drift;
+  `OLY-M07-04` KeyError images).
 - **Current disposition under freeze #2:** blocked/retry scheduled; record only.
 
 ## BD-014 · Audit page replacement can fail the communication takeaway/action gate
