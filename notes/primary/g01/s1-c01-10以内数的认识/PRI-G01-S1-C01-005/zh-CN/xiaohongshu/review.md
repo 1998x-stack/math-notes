@@ -47,3 +47,24 @@ The preceding asset hashes identify historical revision `1ca8e5b5ad869dbf2b12139
 - Content SHA-256: 7d8f055ddaf1a28a29d93fbdcd50ef5907d527c7cf9037479dae51a6e9d0eae0
 - HTML SHA-256: c70e2e0bdee1e52a8153a65456d955b56e7ca4c4c9aa6aa5332e93c28fece2f6
 - PNG manifest SHA-256: e8dc5a7c711a676bb97999077ce978a1d1185a89d61854e9746c128d6993a95a
+
+
+## Snowball asset binding · 6b7a591dd6a143a18438b0fbdfa95424
+
+The preceding asset hashes identify historical revision `b36d0fcdce07b79d2fc1ee435cc7e9b22c691b7c`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: a82a974c04185e62b71267ccd199bb1d7d062843949193bc5693c28f183a7d51
+- HTML SHA-256: bdecc54ec40840b391e23a56edffbdc6e3fdb8bc9ee489df52628f4db0dab26a
+- PNG manifest SHA-256: 676e9efe55a202bd73a1efb9fefc27789fc2b9ac3b710251feffc2c8a5dfa38a
+
+
+## Snowball · PRI-G01-S1-C01-005 · 6b7a591dd6a143a18438b0fbdfa95424
+
+Independent derivation: for whole W and parts A,B, W=A+B. With the explicit positive-part restriction A,B>=1 and W=5, the ordered solutions are exactly (1,4),(2,3),(3,2),(4,1); adjacent steps change (A,B) by (+1,-1), preserving A+B=5. The boundary pairs involving 0 ((0,5),(5,0)) are correctly excluded by the stated task condition. For W=6, 2+4=6. For the practice card, 7=3+x gives unique x=4, and the next card checks 3+4=7. Exact diagram counts are 5=2+3, 6=2+4, 7=3+? with four countable sticks, and 7=3+4. Alternative checks: all six editions use the same six-card sequence, same figures, same MathML for 1+4=5, 2+3=5, 3+2=5, 4+1=5, adjacent practice/answer linkage q1/answer_to, and matching English/Chinese numerals and operators. The zh-CN/xiaohongshu card 5 SVG has data-label="?" for the right part and prints 7, 3, and ? but not the numeric answer 4; the four drawn sticks are the documented input to counting for this question preset, so the batch-39 answer-leak claim is refuted by the SVG and explicit figure contract.
+
+Replace only en.1.cue 'Goal' with 'Key rule' and zh-CN.1.cue '学习目标' with '关键规则' via changes keys en.1.cue and zh-CN.1.cue across all six editions; keep title, lead, takeaway text, layout, card count, practice/answer linkage q1, platform footers and all other cards unchanged.
+Preserve the historical review and append verified current hashes with the prior commit.
+
+Full-resolution card records for all six editions show cream paper with dark-green text, clear headers, and consistent labels. EN cards 1-6: 'Parts and whole' with Key rule; Whole 5 -> Part 2 + Part 3; four equations 1+4, 2+3, 3+2, 4+1; Whole 6 -> Part 2 + Part 4; Whole 7 -> Part 3 + dashed Part ?; Whole 7 -> Part 3 + Part 4. ZH cards 1-6 mirror these with 分与合, 整体 5/6/7, 部分 2/3/4/?. All reported glyphs, diagram labels, equations, counters and platform footers are legible, high-contrast, unclipped and non-overlapping. In zh-CN/xiaohongshu card 5, the dashed 部分？ box visibly contains four bars; this matches the documented question figure and is not mislabeled as 4. Preview sheets corroborate layout and counters but were treated only as orientation aids. Gallery-only fig-01 shows five top bars branching to two green left bars labeled 2 and three rust-brown right bars labeled 3, fully visible and legible; it is not referenced by any card HTML and is optional enrichment.
+
+Human visual review NOT_RUN. Publication unchanged.
