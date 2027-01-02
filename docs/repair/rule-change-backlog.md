@@ -12,9 +12,13 @@ of 255 blocked `export failed` / `header metadata overflow` topics,
 `regression=640`. Now under **freeze #3**: until `verified >= 380` and 3
 consecutive batches without rollback, only topic content/data repairs and
 evidence documents are allowed; no further rules-digest path changes.
-Historical freeze #2 status at 2027-01-03 02:25 GMT+8: `verified=385, regression=0,
-unresolved=327, pending=426, audited=470`; multiple consecutive batches had no
-rollback and new backlog entries BD-009..BD-024 exist. Old
+Freeze #3 status at 2027-01-03 03:44 GMT+8: `verified=22, stale=376,
+regression=621, unresolved=85, pending=410, audited=478`; regression
+re-verification is recovering verified receipts under release `2a0eed1adf` with
+no rollback so far. Historical freeze #2 status at 2027-01-03 02:25 GMT+8:
+`verified=385, regression=0, unresolved=327, pending=426, audited=470`; multiple
+consecutive batches had no rollback and new backlog entries BD-009..BD-024
+exist. Old
 blocked topics retried under current rules (`snowball retry`) raised verified
 68->78 and cleared 10 of 11 retried topics, with honest re-blocks for current
 defects (e.g., card-05 practice leakage, cover-title wrap, export failures). Freeze #2 remains in
@@ -405,7 +409,9 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
   (2027-01-03 02:36 GMT+8): audit probe accepts wrapped header geometry; both
   Skill mirrors plus Playwright regression updated; 255 blocked export-failed
   topics re-queued via `snowball retry`; regression-only re-verification in
-  progress under freeze #3.
+  progress under freeze #3. Residual note: `SEN-G10-S2-C05-001` still fails
+  export on a distinct `block child overflow: P` layout gate, not header
+  metadata overflow, and remains blocked as a separate layout defect.
 
 ## BD-012 · Catalog topics with placeholder-only workspaces block as missing editions
 
