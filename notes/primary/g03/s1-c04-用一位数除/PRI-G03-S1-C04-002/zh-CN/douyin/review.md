@@ -20,3 +20,12 @@ Edition: zh-CN/douyin
 - 演算　独立计算：128÷4=32（4×32=128）；480÷4=120（4×120=480），若误写12则12×4=48≠480；408÷4=102（4×102=408）；练习560÷4=140（4×140=560）：5÷4=1余1，余下1个百与6个十合成16个十，16÷4=4，个位0÷4=0。各例与练习解均唯一。
 - 另一次模型复核　核对各页：128÷4=32（1个百不够商，合为12个十，12÷4=3，8÷4=2），前导0不写；480÷4=120（4÷4=1、8÷4=2、0÷4=0），比较页480÷4=12为错误示范，末尾占位0必须保留；408÷4=102（4÷4=1、0÷4=0、8÷4=2），商中间的0正确保留；练习560÷4按5÷4=1余1、合16个十÷4=4、0÷4=0得140，验算140×4=560，练习页未提前给出答案。中英文数值、步骤、结论与单位一致，MathML标签闭合且数字运算符匹配；适用条件“除数不能是0”在讲解中保留，商开始前省略前导0、开始后不足商1写0的边界规则未被偷换。阅读稿额外“480分成4等组，每组1个百、2个十、0个一”数学正确，核心推理在卡片正文仍可读到；gallery_alt仅作图片说明，其数学表述正确，未据此确认图形像素。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · e59a25f4a6c449e88a7000f75351b42a
+
+The preceding asset hashes identify historical revision `df849c4e308af6a6d781995cd35250b1cf435912`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: eb9c0503f2242bce82cacae3dd12d4ac7608459426903ec38b13c1928b14e12e
+- HTML SHA-256: ba2ee534a6572e5fe0e12cc9af80c0b1dd85b54d5bc19b07a7a5437cd0c3874a
+- PNG manifest SHA-256: 0ba6d787ab0e6375fd563d3e13f4db6406b1b58207afd097efe5e23a85d5da1a

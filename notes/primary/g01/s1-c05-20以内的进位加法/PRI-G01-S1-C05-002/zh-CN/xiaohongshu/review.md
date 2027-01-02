@@ -28,3 +28,21 @@ Edition: zh-CN/xiaohongshu
 - 演算　逐表核验：9+2至9+9为11至18，依次8加3至9、7加4至9、6加5至9、5加6至9、4加7至9、3加8至9、2+9=11，共36式，恰为全部和大于10的一位数加法；例8+6=(8+2)+4=10+4=14；练习7+8=(7+3)+5=10+5=15，与答案及表内7+8=15一致。
 - 另一次模型复核　逐页核算无误。第1页限定两个一位数且和大于10、排除和等于10；按第一个加数k=9,8,…,2排列时，另一加数应为11−k至9。第2—5页各表恰为：9+2至9+9得11至18，8+3至8+9得11至17，7+4至7+9得11至16，6+5至6+9得11至15，5+6至5+9得11至14，4+7至4+9得11至13，3+8至3+9得11至12，2+9得11；无遗漏、无和等于10的项，且交换次序的算式均分别保留。第6页8+6：8+(2+4)=(8+2)+4=10+4=14，与表及公式一致。第7—8页7+8=15，7+(3+5)=(7+3)+5=10+5=15，答案与凑十说明一致。中英文各页的数值、范围、例练题和结论一致；MathML中的数值、运算及表结构对应。gallery_alt中关于9加另一加数得到下排和的数学说明与9加几表一致（仅核对说明的数学）。对照原题，修订未丢失条件或结论，并在答案页补充了7+8的拆分推理，学生仍可读到关键推理；阅读稿无额外独有条件需要核对。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · 49710023ce6a49c19d8c751f543b64dd
+
+The preceding asset hashes identify historical revision `892fca0e548a0e1e6d0015d45df2aed24f0b5111`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: ff228a4c57b19d5a42f7dfb47f53cd5d833e16d62eb33cbfe310ba0bb76859bf
+- HTML SHA-256: fe4eea5ef64f8e5e3b09447ff9111e8d9ac029f6ba5514a702a3cf3e923bf99a
+- PNG manifest SHA-256: 1a39fccd2fc53a6d3a121be81d24d8276d158e14c1a1ed4c32bcbaf32516164b
+
+
+## Snowball asset binding · 7012807ac28543d986eca3a118d63190
+
+The preceding asset hashes identify historical revision `37991a222c21111782fa412e23f2b38a7657a3e3`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: ff228a4c57b19d5a42f7dfb47f53cd5d833e16d62eb33cbfe310ba0bb76859bf
+- HTML SHA-256: a8148abf5c6fe5996499cb278fb9ffa3cb5d912b5608297ccd66ca51544af225
+- PNG manifest SHA-256: 1a39fccd2fc53a6d3a121be81d24d8276d158e14c1a1ed4c32bcbaf32516164b

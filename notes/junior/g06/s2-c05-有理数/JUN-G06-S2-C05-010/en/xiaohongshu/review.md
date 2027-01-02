@@ -28,3 +28,26 @@ Edition: en/xiaohongshu
 - 演算　独立计算：(-2)^4=(-2)×(-2)×(-2)×(-2)=4×4=16；-2^4=-(2×2×2×2)=-16，二者符号相反。零次幂核对：a≠0 时 aᵐ÷aᵐ=1，而按同底数幂相除指数相减得 m−m=0，即 a⁰，故规定 a⁰=1。练习核验：(-3)³=9×(-3)=-27，(-3)²=9，所以原式=-27+9=-18，与反馈一致。
 - 另一次模型复核　逐页核算：概念页给出正整数指数 n 时 aⁿ 为 n 个 a 相乘，底数、指数和幂的术语正确；例中 (−2)⁴=(−2)(−2)(−2)(−2)=4×4=16，而 −2⁴=−(2⁴)=−16。零次幂页条件 a≠0，aᵐ÷aᵐ=1 且指数差 m−m=0；这是把同底数幂商法则延伸到零指数的动机，结论是规定 a⁰=1，并明确本课不定义 0⁰，没有把 0⁰ 当成 1。练习 (−3)³=(−3)×(−3)×(−3)=−27，(−3)²=9，故和为 −27+9=−18，反馈页答案与步骤一致；回顾页 0ⁿ=0 限于正整数 n，a¹=a，a⁰=1 限于 a≠0，正底数幂的符号及负底数奇偶性均在该范围内成立。中英文内容对应，MathML 中 (−2)⁴ 的括号属于底数、−2⁴ 的负号在幂运算之外，优先级正确；原题条件未被偷换。阅读稿正文为空，不存在遗漏的独有条件；gallery_alt 仅保留封面结论，其数学表述与正文一致，未据此确认图像。未发现需修复的实质问题。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · aead282b1a6148f9b8c7ffd327d9bf42
+
+The preceding asset hashes identify historical revision `76858ce8d88af3cf3db350181969117146f8d900`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: d1f1cab0b61ddb984594cb032054e4f8da765d6aeb5b6d32cf983c5218cdbd9c
+- HTML SHA-256: adb8295254f95bf718b7094aa663a7ded6fa788992b538419ea3ff99f12959f4
+- PNG manifest SHA-256: f0bdae9c6cf8f953386eb3cd12e60a0dba7e0b9bada8c74fc8225cc5e5811fa7
+
+
+## Snowball · JUN-G06-S2-C05-010 · aead282b1a6148f9b8c7ffd327d9bf42
+
+Independent arithmetic and domain check: (−2)⁴ = [(−2)(−2)]² = 4² = 16, while −2⁴ = −(2·2·2·2) = −16. (−3)³ = (−3)(−3)(−3) = 9·(−3) = −27, (−3)² = (−3)(−3) = 9, so (−3)³+(−3)² = −27+9 = −18. For a ≠ 0 and positive integer m, aᵐ÷aᵐ = 1 and the extended quotient rule gives aᵐ−ᵐ = a⁰; this motivates the definition a⁰ = 1, while 0⁰ is explicitly left undefined. For positive integer n: 0ⁿ = 0, a¹ = a (including a = 0), and a⁰ = 1 only when a ≠ 0. A positive base has positive integer power; a negative base has positive even power and negative odd power. Boundary checks: n = 1 returns the base, a = 0 is excluded only from the zero exponent, and n = 0 is outside the positive-integer product definition. These agree with the source row formulas (−a)²=a² and (−a)³=−a³. No equality-case or extraneous-solution issue arises; no units or geometric construction are involved. Practice has no leaked answer, and the following card supplies the linked worked feedback.
+
+Replace only en.1.cue 'Check brackets first' with 'Key rule' and zh-CN.1.cue '先看括号' with '关键规则' via changes keys en.1.cue and zh-CN.1.cue across all six editions; keep title, eyebrow, lead, takeaway text, layout, card count, platform footers and all other cards unchanged.
+Replace only en.3.cue 'Check exponent' with 'Remember' and zh-CN.3.cue '看指数' with '记住' via changes keys en.3.cue and zh-CN.3.cue across all six editions; keep title, formula (−2)⁴=16, −2⁴=−16, block headings and text, takeaway text, layout, card count, platform footers and all other cards unchanged.
+Replace only en.4.cue 'Check condition' with 'Remember' and zh-CN.4.cue '先看条件' with '记住' via changes keys en.4.cue and zh-CN.4.cue across all six editions; keep title, formula a⁰=1 with a≠0, block headings and text, takeaway text, layout, card count, platform footers and all other cards unchanged.
+Preserve the historical review and append verified current hashes with the prior commit.
+
+The 55 attached images were covered by the supplied per-image records: full-resolution cards, six 01–06 preview sheets, six 07 preview sheets, and the gallery figure. Page-specific card observations: 01 cover shows eyebrow, title, comparison subtitle and bottom key-rule panel with exact platform/account footer; 02 shows the boxed aⁿ product, Base/Exponent sections and Meaning takeaway; 03 shows the comparison formula, Inside/Outside brackets and Remember; 04 shows a⁰=1, a≠0, Condition/Reason/Remember; 05 shows the practice formula, Think first/Requirement and dashed Try independently block; 06 shows the feedback formula, Odd/Even power and Check answer; 07 shows the three case rows, Exponent 1 and Think callout. Across English and Chinese and all three platforms, records report dark navy/gray text on pale backgrounds with strong contrast, legible superscripts, minus signs, parentheses, ×, ≠ and ellipses, and no clipping, collisions, overlaps, missing glyphs or cut-off card text. Exact footer strings and counters are visible on each card; cover English title wraps to two lines while Chinese fits one, without defect. HTML/CSS geometry places headers at the top and core title blocks in the upper body, so the documented central-square crop retains core titles; cover title blocks start well above y=1260, while bottom takeaways/footers may fall outside that crop by design. The cover has a large intentional optical gap (manifest maxGap 413 en / 589 zh), recorded as a warning, not a collision or crop. Preview sheets are orientation aids; the 01–06 sheets omit card 07 and the separate 07 sheets show it. One thumbnail-scale zh-CN/wechat sheet record appeared to read '0⁰=0', but the full-resolution card-07, content.json, HTML and other records read '0ⁿ=0', so this is a downscaled-glyph misread refuted by candidate evidence. Gallery-only fig-01 shows two pale formula bars reading (−2)^4 = 16 and −(2^4) = −16, centered, high-contrast and uncropped.
+
+Human visual review NOT_RUN. Publication unchanged.

@@ -14,6 +14,192 @@ from note_queue import worker
 
 
 class RepairTests(unittest.TestCase):
+    def test_probe_flags_text_flush_against_left_border(self):
+        from playwright.sync_api import sync_playwright
+
+        bad = (
+            '<article class="card" data-mode="student-feed"><div class="content">'
+            '<div class="takeaway" style="border-left:4px solid #000;padding:0">flush</div>'
+            "</div></article>"
+        )
+        good = bad.replace("padding:0", "padding:0 24px")
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            page = browser.new_page(viewport={"width": 1200, "height": 1500})
+            errors, _ = runner.probe(page, bad)
+            self.assertTrue(any("flush against left border" in x for x in errors[1]))
+            errors, _ = runner.probe(page, good)
+            self.assertFalse(any("flush against left border" in x for x in errors.get(1, [])))
+            browser.close()
+
+    def test_mtext_leading_space_is_preserved(self):
+        from playwright.sync_api import sync_playwright
+
+        css = (
+            Path(__file__).resolve().parents[1]
+            / ".pi/skills/math-note-design/assets/card.css"
+        ).read_text()
+        html = (
+            "<!doctype html><meta charset='utf-8'><style>"
+            + css
+            + "</style><math id='a'><mn>7</mn><mtext> cm</mtext></math>"
+            + "<math id='b'><mn>7</mn><mtext>cm</mtext></math>"
+        )
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            page = browser.new_page()
+            page.set_content(html, wait_until="load")
+            page.evaluate("document.fonts.ready")
+            widths = page.evaluate(
+                """() => ['a','b'].map(id => document.querySelector('#'+id).getBoundingClientRect().width)"""
+            )
+            self.assertGreater(widths[0], widths[1] + 2)
+            browser.close()
+
+    def test_deck_title_change_and_footer_sizes(self):
+        decks = {
+            (lang, platform): {
+                "title": "Old title",
+                "goal": "Old goal",
+                "cards": [{"title": "Old", "layout": "concept"}],
+            }
+            for lang in runner.LANGS
+            for platform in ("wechat", "douyin", "xiaohongshu")
+        }
+        runner.apply_changes(
+            decks,
+            {
+                "en.title": "Hundred chart",
+                "zh-CN.title": "百数表",
+                "en.goal": "State the place-value rule.",
+                "zh-CN.goal": "说出数位规则。",
+            },
+        )
+        for (lang, _), deck in decks.items():
+            self.assertEqual(deck["title"], "Hundred chart" if lang == "en" else "百数表")
+            self.assertEqual(
+                deck["goal"],
+                "State the place-value rule." if lang == "en" else "说出数位规则。",
+            )
+        for key in ("en.cards", "en", "en.title.bad", "en.goal.bad"):
+            with self.assertRaises(ValueError):
+                runner.apply_changes(decks, {key: "x"})
+        with self.assertRaises(ValueError):
+            runner.apply_changes(decks, {"en.goal": "x" * 121})
+
+        from playwright.sync_api import sync_playwright
+
+        sys.path.insert(
+            0,
+            str(
+                Path(__file__).resolve().parents[1]
+                / ".pi/skills/math-note-design/scripts"
+            ),
+        )
+        from build import build
+
+        deck = json.loads(
+            (
+                Path(__file__).resolve().parents[1]
+                / ".pi/skills/math-note-design/examples/student-feed.json"
+            ).read_text(encoding="utf-8")
+        )
+        html = build(deck)
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            page = browser.new_page()
+            page.set_content(html, wait_until="load")
+            sizes = page.evaluate(
+                """() => Object.fromEntries(
+                    ['.brand-name','.brand-platform','.brand-id','.page-index'].map(
+                        s => [s, getComputedStyle(document.querySelector(s)).fontSize]
+                    )
+                )"""
+            )
+            self.assertEqual(
+                sizes,
+                {
+                    ".brand-name": "32px",
+                    ".brand-platform": "30px",
+                    ".brand-id": "30px",
+                    ".page-index": "28px",
+                },
+            )
+            browser.close()
+
+    def test_series_long_header_wraps_without_interleaving(self):
+        from playwright.sync_api import sync_playwright
+
+        sys.path.insert(
+            0,
+            str(Path(__file__).resolve().parents[1] / ".pi/skills/math-note-design/scripts"),
+        )
+        from build import build
+
+        deck = json.loads(
+            (
+                Path(__file__).resolve().parents[1]
+                / ".pi/skills/math-note-design/examples/student-feed.json"
+            ).read_text(encoding="utf-8")
+        )
+        def measure(series):
+            deck["series"] = series
+            html = build(deck)
+            with sync_playwright() as pw:
+                browser = pw.chromium.launch()
+                page = browser.new_page(viewport={"width": 1200, "height": 1500})
+                page.set_content(html, wait_until="load")
+                page.evaluate("document.fonts.ready")
+                info = page.evaluate(
+                    """() => {
+                        const h = document.querySelector('.card header');
+                        const spans = h.querySelectorAll('span');
+                        return {
+                            cls: h.className,
+                            overflow: h.scrollWidth - h.clientWidth,
+                            left: spans[0].getBoundingClientRect().toJSON(),
+                            right: spans[1].getBoundingClientRect().toJSON(),
+                        };
+                    }"""
+                )
+                browser.close()
+                return info
+
+        normal = measure("Primary maths · Grade One · add and subtract within 100")
+        self.assertEqual(normal["cls"], "")
+        self.assertLessEqual(normal["overflow"], 1)
+        self.assertGreaterEqual(normal["right"]["top"], normal["left"]["bottom"] - 1)
+        long = measure("Upper secondary supplement · Statistical inference and data modelling")
+        self.assertEqual(long["cls"], "series-long")
+        self.assertLessEqual(long["overflow"], 1)
+        self.assertGreaterEqual(long["right"]["top"], long["left"]["bottom"] - 1)
+
+    def test_wrapped_header_passes_audit_probe(self):
+        from playwright.sync_api import sync_playwright
+
+        root = Path(__file__).resolve().parents[1]
+        sys.path.insert(0, str(root / ".pi/skills/math-note-design/scripts"))
+        from build import build
+        from audit import AUDIT_JS
+
+        deck = json.loads(
+            (root / ".pi/skills/math-note-design/examples/student-feed.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        deck["series"] = "Primary maths · Grade One · add and subtract within 100"
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            page = browser.new_page(viewport={"width": 1200, "height": 1500})
+            page.set_content(build(deck), wait_until="load")
+            page.evaluate("document.fonts.ready")
+            rows = page.evaluate(AUDIT_JS)
+            browser.close()
+        self.assertTrue(rows)
+        self.assertFalse(
+            any("header metadata overflow" in row["errors"] for row in rows), rows
+        )
+
     def test_only_known_prose(self):
         decks = {(lang, platform): {"cards": [{"lead": "old", "formula": "<math/>"}]}
                  for lang in runner.LANGS for platform in ("wechat", "douyin", "xiaohongshu")}

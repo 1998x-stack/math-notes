@@ -28,3 +28,21 @@ Edition: en/douyin
 - 演算　3元=10角+10角+10角=30角；4角=10分+10分+10分+10分=40分。练习中，2元是2个10角，即20角；6角是6个10分，即60分。分类核验：5元纸币是纸币、元单位；1元硬币是硬币、元单位；5角硬币是硬币、角单位；1分硬币是硬币、分单位。
 - 另一次模型复核　已独立核算：1元=10角、1角=10分，故1元=100分；例3元=3×10角=30角，例4角=4×10分=40分，均有分组相加的 MathML 支撑。练习中2元=2×10角=20角、6角=6×10分=60分，答案正确；分类按两个独立维度进行：形式为纸币{5元}、硬币{1元、5角、1分}，单位为元{5元、1元}、角{5角}、分{1分}，与答案一致，且前页未原样解答该练习。面额列表覆盖题目所列1、2、5分，1、2、5角及1、2、5、10、20、50、100元，并对已不常见的1、2、5角/分注明包括历史面额。中英文在单位、换算关系、分类维度及答案上一致；改稿将原“材质/material”统一为更准确的“形式/form”，未遗失关键条件或推理。阅读稿为空；gallery_alt 的数学说明（10枚1 J=10角=1元）自洽，但仅核对说明数学，不据此确认图示像素或几何。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · 15ea871b39af43a8aaa5760366e74c6e
+
+The preceding asset hashes identify historical revision `410828a61c60ea2eb6b98fdff50871c22e4bf1c5`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 4873e40e9ed5a5ec4eef94a0fc1f96c63683130b6937db5c49c18cf50bad4be1
+- HTML SHA-256: 472aeea962a87cb4ed240767db750b3578b71fb659c5848412f3ea8ccb9ed9f0
+- PNG manifest SHA-256: f30156dd86e560d1b2eef49f2276dbdfce1b53c75277efa26da1f583ecd97760
+
+
+## Snowball asset binding · 05be7edb1b164abdaec59568bba3a5c1
+
+The preceding asset hashes identify historical revision `0084cace4fed06e4a33806a8016620ed98c6db08`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 4873e40e9ed5a5ec4eef94a0fc1f96c63683130b6937db5c49c18cf50bad4be1
+- HTML SHA-256: aa1fc14f091c0de577f743618bb4f0121b58f64f3c38d1ec0e20b9942e9b7c85
+- PNG manifest SHA-256: f30156dd86e560d1b2eef49f2276dbdfce1b53c75277efa26da1f583ecd97760

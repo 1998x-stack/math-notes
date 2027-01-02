@@ -28,3 +28,12 @@ Edition: en/wechat
 - 演算　独立计算：1/5+2/5=(1+2)/5=3/5；4/5−2/5=(4−2)/5=2/5；3/7+2/7=(3+2)/7=5/7；5/8−3/8=(5−3)/8=2/8（也可约成1/4，三年级保留2/8可以接受）。各同分母均不为零，练习答案与第2、3、7页分数图所示分子、分母一致。
 - 另一次模型复核　逐式核算：1/5+2/5=(1+2)/5=3/5；4/5−2/5=(4−2)/5=2/5；练习q1：3/7+2/7=(3+2)/7=5/7；练习q2：5/8−3/8=(5−3)/8=2/8（等价于1/4；在三年级同分母运算且未要求约分时，保留2/8不构成错误）。三处 fraction-circle 参数3/5、2/5、2/8分别与对应结果及图注一致；MathML中的mfrac、加减号、等号与问号mtext均完整。中英文均保留“同分母、分母不变、分子相加减”的核心规则，以及答案页中的“分母7保持”“5−3=2，分母仍为8”等关键推理；练习均先出题、后给答案，未在前页原样解答，也没有偷换原题条件。摘要中分母相同且非零的适用条件已写明；各减法均满足被减数分子大于减数分子，无零分母或负结果边界问题。gallery_alt所写“五等份长条：1份加2份等于3份”对应1/5+2/5=3/5，中英文数学含义一致；仅核对说明中的数学，未据此确认图像像素或几何形状。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · 5d09fc37a05f4e5f978badc2132c7b26
+
+The preceding asset hashes identify historical revision `9e7018ca9c94e4f645640e9f63898a95cc58a07f`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 56b697aa0c202c2fefc067ceeb0886b4d3d08668130d297127cf5c74d1ceefee
+- HTML SHA-256: a3ad4063b664ae0c73e80318d99af67ccf579a9dcf6b8baf3c1b3e661295ce44
+- PNG manifest SHA-256: 4e2ee3eb269f2ac768709947a2e536001f6a6298ec8279e971f3d07b320ae917

@@ -28,3 +28,25 @@ Edition: zh-CN/douyin
 - 演算　独立核算：4÷4=1；8÷4=2；4÷2=2，8÷4=2，均为2；6÷3=2；12÷4=3，3×3=9。q1 与 depth-q1 的数值、单位及答案均核对正确，题干未提前泄题。
 - 另一次模型复核　逐项核算：1块蛋糕的1/4为1/4块；4÷4=1（个），8÷4=2（个）；4个苹果的1/2为4÷2=2（个），8个苹果的1/4为8÷4=2（个）；6颗糖的1/3为6÷3=2（颗）；12颗糖分成4份取3份为12÷4=3、3×3=9（颗），均正确。中英文题意、数值、单位及MathML一致；两道练习的答案均在后页，前页未原样解答。边界上，1块蛋糕不能被4整除对应的是切分连续整体，总结页的整除条件适用于要求每份仍为完整物体的分组，不构成矛盾。gallery_alt中的4个与8个点各分4等组、取1组分别得1个与2个，其数学说明正确；未据此确认像素或几何。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · 8d8115ceeb4840b4aa20f288665da130
+
+The preceding asset hashes identify historical revision `6d42771e5abf22c9384ee4b06e34ee6350edadd0`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 7e8e7d576b96b7a3c298a70bf865185d8743f032a9950ec799c8f9071b909c5e
+- HTML SHA-256: 02b08a5ccb2837aa1af59664437aaf3eaeefbf5f2d622c28919f27365da9a2f6
+- PNG manifest SHA-256: f8632b6bfd5c25a6c9d68349e4d8c18c2a366861df7272cb57aed60cd00f63d8
+
+
+## Snowball · PRI-G03-S2-C04-001 · 8d8115ceeb4840b4aa20f288665da130
+
+Independent arithmetic: 1 cake split into 4 equal parts gives 1/4 cake; 1/4 of 4 apples is 4/4=1 apple; 1/4 of 8 apples is 8/4=2 apples, so the same fraction can represent different counts when the whole changes. Cross-check: 1/2 of 4 apples is 4/2=2, equal to 1/4 of 8 apples (8/4=2); 1/3 of 6 sweets is 6/3=2; 12 sweets in 4 equal groups give 12/4=3 per group, and 3 groups give 3*3=9, i.e. 9/12=3/4. All discrete examples are exactly divisible by their denominators; the continuous cake example does not require integer division. The circle figure geometrically uses two perpendicular diameters through the center, producing four equal quadrants, with exactly one quadrant shaded and labelled 1/4. Practice/answer linkage is exact: q1 on card 7 is answered on card 8 with 2; depth-q1 on card 9 is answered on card 10 with 9. No answer leakage: cards 7 and 9 display only the question and fractions/quantities, while 2 or 9 appears only on the immediately following answer cards. Card 11 lists three actions across two block headings: (1) Find whole/Identify the whole, (2) split equally by the denominator, and (3) Take numerator shares; 'Remember' is the takeaway cue, not a promised step. This directly refutes the batch-37 complaint that only two steps are listed.
+
+Replace only en.10.cue 'Check' with 'Method' and zh-CN.10.cue '检查' with '方法' via changes keys en.10.cue and zh-CN.10.cue across all editions; keep title, lead, formula, answer linkage depth-q1, takeaway text, layout and card count unchanged.
+Replace only en.11.cue 'Check' with 'Remember' and zh-CN.11.cue '自查' with '记住' via changes keys en.11.cue and zh-CN.11.cue across all editions; keep card title, both block titles and texts, takeaway text, layout and card count unchanged.
+Preserve the historical review and append verified current hashes with the prior commit.
+
+Per-image records cover all 79 supplied images. Across all six decks, cards 01-11 show dark-green text on cream, sharp high-contrast glyphs, complete headers/footers, counters 01/11 through 11/11, and no collisions or edge clipping. Page-specific observations: card 01 cover retains title, kicker, lead, bottom 'Find the whole/先看整体' takeaway and footer; the large middle gap is intentional whitespace, matching the manifest cover warning without clipping. Card 02 shows a stacked 1/4 and four equal quadrant circle with top-right quadrant shaded, labelled 1/4; no mislabel. Card 03 shows stacked 1/4 with Denominator/Split into 4 equal parts and Numerator/Take 1 of those parts, with 'Read it/认一认' readable above the footer. Card 04 shows 4 ÷ 4 = 1, sections 01/02, and 'Worked example/看例题'. Card 05 shows four single-dot groups and four two-dot groups, correctly totalling 4 and 8, with 'Compare wholes/对比整体'. Card 06 shows the 4-apple 1/2 and 8-apple 1/4 calculations and 4 ÷ 2 = 2 / 8 ÷ 4 = 2; the final English Xiaohongshu sentence sits close to the footer rule but does not touch or overlap it. Card 07 shows stacked 1/3, 'Try it yourself/独立试做', and large lower whitespace. Card 08 shows answer 2, displayed 6 ÷ 3 = 2, Why/Fix it/Check the answer with no overlap. Card 09 shows the 12/4/3 prompt, dashed divider and 'Try it', with lower whitespace. Card 10 shows 12 ÷ 4 = 3 and 3 × 3 = 9 in the panel plus Method. Card 11 shows all two blocks and Remember/记住 text unclipped; the visual count complaint is resolved by the three step actions named in the headings. Footers are exact per platform on all pages; the two records for zh-CN Xiaohongshu cards 09/10 that transcribe '575283238' are OCR misreads, contradicted by the candidate HTML exact 'ID: 575281238' and by the other card records. Preview sheets are orientation-only and show consistent layout; the gallery-only fig-01 shows four one-dot squares with 4÷4=1 and four two-dot squares with 8÷4=2, correctly highlighted, with no visible clipping or collision.
+
+Human visual review NOT_RUN. Publication unchanged.

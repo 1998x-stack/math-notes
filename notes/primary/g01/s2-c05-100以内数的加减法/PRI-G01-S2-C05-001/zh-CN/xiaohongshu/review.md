@@ -28,3 +28,12 @@ Edition: zh-CN/xiaohongshu
 - 演算　46+38：个位6+8=14，写4进1；十位4+3+1=8，得84。练习57+29：个位7+9=16，写6进1；十位5+2+1=8，得86。54+46=100验证十位满十向百位进1。
 - 另一次模型复核　逐页复核：第2页 38+27，个位8+7=15，写5进1；十位3+2+1=6，得65，正确。第3页46+38，个位6+8=14，写4进1；十位4+3+1=8，得84；MathML竖式中进位1置于十位列上方，加号、等号及数位对齐，结果84正确。第4页练习57+29在前页未出现原样解答，提示未泄露答案；第5页个位7+9=16，十位5+2+1=8，得86，推理与计算一致。第6页54+46：个位4+6=10向十位进1，十位5+4+1=10向百位进1，得100，符合“满十进一”及100以内的边界情形。中英文术语、结论和MathML表达一致，无单位问题。原稿例题说明仅将“6+8=14，写4进1”等改为标明个位、十位，未偷换条件或遗失关键讲解。gallery_alt中“10个一重组为1个十、数值不变”的数学表述正确，仅核对说明文字，不据此确认图像像素或几何。未发现需要换题、重画或补充关键解释的实质缺陷。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · b25a26d3a45641339f3771222396e94c
+
+The preceding asset hashes identify historical revision `6fd8ca9a179181829280ed227893c9232c550a00`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 27231bff4987d3debf313022cb6e91f06f08a6732c949cfe54630c6d38b61c13
+- HTML SHA-256: 61b3393255c8ea6b4db83ba255d1c0cf9b8243af850b8a41d4f255b6de9cfecc
+- PNG manifest SHA-256: 7738ecb1d544f04a1d6aecc65596c1d2623c35b8ca878cd8ee9a6b5c4696d84c

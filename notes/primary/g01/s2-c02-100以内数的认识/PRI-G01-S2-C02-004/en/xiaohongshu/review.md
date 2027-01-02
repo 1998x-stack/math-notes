@@ -36,3 +36,24 @@ Edition: en/xiaohongshu
 - 演算　45=4×10+5, 38=3×10+8; since 4 tens &gt; 3 tens, 45&gt;38. 56=5×10+6, 59=5×10+9; equal tens and 6&lt;9, so 56&lt;59. Practice: 63 has 6 tens and 58 has 5 tens, so 63&gt;58; 56 and 56 have identical tens and ones, so 56=56.
 - 另一次模型复核　逐项核算：45 的十位为 4、38 的十位为 3，4&gt;3，故 45&gt;38；表格列出十位与个位的顺序，正文仍明确“45 有 4 个十、38 有 3 个十”，删去“左列是十位”未造成关键推理缺失。例题 56 与 59 十位同为 5，个位 6&lt;9，故 56&lt;59。练习 63 与 58 十位 6&gt;5，故 63&gt;58；56 与 56 十位、个位均相同，故 56=56，答案与回顾一致。所有数均为 10～99 的两位数，符合封面限定；取十位相同的边界情形时规则仍成立，取个位相同的 56 与 56 时由数位全同得到等号，无边界反例。中英文规则、符号和结论对应一致；原稿关于“左列是十位”的说明在成稿中省略，但未改变数学含义或可读性；练习未在前页原样解答，总结页才给出答案。gallery_alt 中“45 有 4 个十和 5 个一，38 有 3 个十和 8 个一，因此 45 大于 38”及其英文说明在数学上正确；仅核对说明中的数学，未据此判断像素或几何。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · a6513f8c70bc471a8e7db2fcd73c3bdb
+
+The preceding asset hashes identify historical revision `e3144bc29767d7d5f95ff84bd008ddc1f7092efb`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: a89ce6cffbd13d5d02a983019fda3a15dc3f745569c8d99a91b1d57444820ef2
+- HTML SHA-256: da8c6a35149554aef3808a8b45bd76fe7cfdc2f0b96000e680d66a4851e2171f
+- PNG manifest SHA-256: 13b7e40840fe0a75b7f9472921f6c8144115d2d2941b48278db61943ec4c7344
+
+
+## Snowball · PRI-G01-S2-C02-004 · a6513f8c70bc471a8e7db2fcd73c3bdb
+
+Independent proof: write each two-digit number as N=10t+u with t in {1,...,9}, u in {0,...,9}. If t1>t2, then 10t1+u1 >= 10(t2+1) = 10t2+10 > 10t2+9 >= 10t2+u2, so the larger tens digit determines the larger number independently of the ones digits. If t1=t2, then N1-N2=u1-u2, so comparison reduces to the ones digits, and equality holds exactly when t1=t2 and u1=u2. Checks: 45>38 (4>3); 56<59 (5=5, 6<9); 63>58 (6>5); 56=56 (both digits equal). Boundaries: 10<19, 19<20, 90<91, 99>90, 99>10, 10=10 all satisfy the stated 10-99 domain; no counterexample or omitted case. Practice asks exactly 63 box 58 and 56 box 56; feedback answers both in order; no comparison signs appear on card 4. MathML matches: 45>38, 56<59, empty boxes, 63>58,56=56; the table rows 4 5 and 3 8 correctly align left tens with 4 and 3 and right ones with 5 and 8.
+
+Set en.title to 'Comparing numbers' and card titles to 'Compare numbers', 'Tens first', 'Same tens, compare ones', 'Try it: compare' and 'Answer and review' in all three English editions using changes en.title, en.1.title, en.2.title, en.3.title, en.4.title and en.5.title; rebuild English note.html from repaired content and do not edit frozen publication.json (its casing mismatch is a limitation). Preserve numbers, notation, card structure, layout and lesson content.
+Preserve the historical review and append verified current hashes with the prior commit.
+
+Split visual records report all 30 standalone cards as sharp, high-contrast dark green on cream with no collisions, clipping, or crops. EN Douyin/WeChat/Xiaohongshu card 01: header 'Primary Maths · Number Sense'/'Primary · Math notes', 'Grade One · Number Sense', title 'Compare numbers' (Douyin record notes two-line title), clean lead wrap before '99.' where recorded; card 02: 'Tens first', 45>38, Check text, aligned 4 5 over 3 8, 'Check tens'; card 03: 'Same tens, compare ones', 56<59, '01 Check', 'Then compare ones'; card 04: 'Try it: compare', 63 box 58, 56 box 56, hollow boxes, intentional blank lower area; card 05: 'Answer and review', 63>58,56=56, Review and Remember the rule. Footers and counters are intact on all five pages: Douyin 'Douyin 上海初高中数学直通车 @emptyandbetter', WeChat 'WeChat 上海初高中数学直通车 ID: emptyandbetter', Xiaohongshu 'Xiaohongshu 初高中数学 ID: 575281238', with 01/05-05/05. ZH Douyin/WeChat/Xiaohongshu similarly show 小学数学 · 数的认识/小学 · 数学笔记; pages 01-05 show 大小比较, 先比十位 with 45>38 and 4 5/3 8, 十位相同：比个位 with 56<59, 独立试做：比大小 with two empty boxes, and 答案与回顾 with 63>58,56=56 and 回顾/记住方法. Recorded Chinese wraps ('4 个十', '5 个十', '比。') remain fully visible inside the cards. ZH footers: 抖音 上海初高中数学直通车 @emptyandbetter, 微信 上海初高中数学直通车 ID: emptyandbetter, 小红书 初高中数学 ID: 575281238, with 01/05-05/05. The six preview sheets are consistent downscaled composites used only for orientation. Gallery fig-01 shows 4 green ten-rods plus 5 brown dots for 45 and 3 green ten-rods plus 8 brown dots for 38 with a '>' and labels '45'/'38'; counts and labels agree. CSS geometry (1080x1440, 72px mobile side padding, top/bottom padding 64/56px) places core cover h1 around y≈254-498 EN and y≈254-386 ZH, and internal h1 below about y≈408, all within y=180..1260; footer begins around y≈1323, so footer/bottom takeaways may fall outside a y=1260 square crop but are intact on-card with no card clipping.
+
+Human visual review NOT_RUN. Publication unchanged.

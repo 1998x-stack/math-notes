@@ -14,7 +14,6 @@ from communication import review  # noqa: E402
 from note_audit import measure, failures, inline_images  # noqa: E402
 from check_variants import check  # noqa: E402
 from build_site import read_cards  # noqa: E402
-from playwright.sync_api import sync_playwright  # noqa: E402
 
 
 def changed_paths():
@@ -40,7 +39,7 @@ def changed_paths():
     return paths
 
 
-def main(argv=None):
+def main(argv=None, *, candidate=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("topic")
     parser.add_argument("--allow-noop", action="store_true", help="accept a clean working tree (already-committed evidence)")
@@ -59,7 +58,7 @@ def main(argv=None):
         print(json.dumps({"topic": topic, "ok": False, "problems": [f"note_dir failed: {exc}"]}, ensure_ascii=False, indent=1))
         return 1
     rel = str(base.relative_to(ROOT))
-    paths = changed_paths()
+    paths = changed_paths() if candidate is None else []
     outside = [p for p in paths if not p.startswith(rel + "/")]
     # Sibling topics being repaired concurrently are fine; anything outside notes/** is not,
     # except the .state/ snapshot, and — only with --allow-catalog-paths — a catalog metadata
@@ -74,7 +73,10 @@ def main(argv=None):
     if not ours and not args.allow_noop:
         problems.append("no change under this topic")
 
+    if candidate is not None:
+        base = candidate
     decks = {}
+    from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         page = browser.new_page(viewport={"width": 1150, "height": 1500})

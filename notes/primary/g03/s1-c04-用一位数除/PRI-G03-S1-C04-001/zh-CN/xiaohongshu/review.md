@@ -36,3 +36,12 @@ Edition: zh-CN/xiaohongshu
 - 演算　独立核算：32÷4=8，商不写前导0。52÷4中，5÷4=1余1，12÷4=3，验算4×13=52。42÷4中，4÷4=1余0，2÷4商0余2，验算4×10+2=42且0≤2&lt;4，所以42÷4=10…2。因此第5页练习需要学生自己判断个位2÷4不够商1；原提示直接把这一关键判断说出来了。
 - 另一次模型复核　逐例核算：①32÷4=8，4×8=32；首位3个十不足4个十，改按32个一计算，商8写在个位，不写前导0，正确。②52÷4：5÷4=1余1，余下的1个十与2个一合为12，12÷4=3余0，所以商13；验算4×13=52，余数0&lt;4。相应长除MathML各行数值为52、减4、余1并落下2成12、减12、余0，商的1与3分别落在十位和个位，运算及数位结构正确。③练习42÷4：十位4÷4=1余0，个位2÷4不够商1，写0占位，余2，故42÷4=10…2；验算4×10+2=42，且0≤2&lt;4，正确。总结中“除数不为0、商开始后不足商1要写0、余数非负且小于除数”均成立。中英文数学内容一致；英文练习页较原稿少“2÷4 cannot give 1”这一提示，但中文原题也无此提示，且题问及随后答案页、总结页足以说明写0占位，不构成关键推理缺失。图集说明“52个点分成4等组，每组13个”数学上等于52÷4=13，正确；仅核对说明文字，不据此确认像素或几何。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · e61c4f702a8e4881852d5d3148fead46
+
+The preceding asset hashes identify historical revision `0a45aa961bfbf492369dcfdb88da964e54fb649d`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 9e4b17a6a050b83a21e87c18587ddd2e4a6ea190498a2661c3f9eb819f865d8d
+- HTML SHA-256: e2c31a9521bf3954466dcf1012d51987fc8d083afd368597672a63fffa76b72d
+- PNG manifest SHA-256: 7897237132cf544da333b9a7b0c0ed820f86e02df568e6b190f3eb7e38ce1c3d

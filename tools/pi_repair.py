@@ -66,6 +66,10 @@ PROBE_JS = r"""() => [...document.querySelectorAll('.card')].map((card, i) => {
     if (w > 4 && h > 4) errors.push('sections overlap: ' + (sections[a].className || sections[a].tagName) + ' / ' + (sections[b].className || sections[b].tagName));
   }
   for (const fig of card.querySelectorAll('figure')) { const f = rect(fig); for (const ch of fig.children) { const q = rect(ch); if (q.left < f.left - 2 || q.right > f.right + 2) errors.push('figure child overflow: ' + ch.tagName); } }
+  for (const e of card.querySelectorAll('*')) {
+    const cs = getComputedStyle(e);
+    if (parseFloat(cs.borderLeftWidth) >= 1 && parseFloat(cs.paddingLeft) < 1 && e.textContent.trim()) errors.push('text flush against left border: ' + (e.className || e.tagName));
+  }
   for (const e of card.querySelectorAll('p, .takeaway, figcaption, h1, h2')) {
     const text = e.textContent.trim(); if (!text) continue;
     const cs = getComputedStyle(e), fg = parse(cs.color).slice(0, 3), bg = bgOf(e);
@@ -252,8 +256,40 @@ def apply_changes(decks, changes):
         raise ValueError("no edits")
     edited = False
     for key, new in changes.items():
+        if not isinstance(new, str) or not new.strip():
+            raise ValueError(f"invalid text field {key}")
+        deck_key = re.fullmatch(r"(en|zh-CN)\.title", key)
+        if deck_key:
+            if len(new) > 100:
+                raise ValueError(f"{key}: {len(new)} characters exceeds 100")
+            if re.search(r"</?\w+[^>]*>|https?://|[\x00-\x08]", new):
+                raise ValueError("markup or URL in prose")
+            for (lang, platform), deck in decks.items():
+                if deck_key[1] != lang:
+                    continue
+                if not isinstance(deck.get("title"), str):
+                    raise ValueError(f"unknown field {key}")
+                if deck["title"] != new:
+                    edited = True
+                    deck["title"] = new
+            continue
+        goal_key = re.fullmatch(r"(en|zh-CN)\.goal", key)
+        if goal_key:
+            if len(new) > 120:
+                raise ValueError(f"{key}: {len(new)} characters exceeds 120")
+            if re.search(r"</?\w+[^>]*>|https?://|[\x00-\x08]", new):
+                raise ValueError("markup or URL in prose")
+            for (lang, platform), deck in decks.items():
+                if goal_key[1] != lang:
+                    continue
+                if not isinstance(deck.get("goal"), str):
+                    raise ValueError(f"unknown field {key}")
+                if deck["goal"] != new:
+                    edited = True
+                    deck["goal"] = new
+            continue
         m = re.fullmatch(r"(en|zh-CN)\.([1-9]\d?)(?:\.([1-9]))?\.([a-z]+)", key)
-        if not m or not isinstance(new, str) or not new.strip():
+        if not m:
             raise ValueError(f"invalid text field {key}")
         limits = BLOCK_LIMITS if m[3] else CARD_LIMITS
         if m[4] not in limits:
@@ -346,10 +382,31 @@ def preserve_figures(folder):
     return assets
 
 
+def dot_groups(deck: dict) -> list[tuple[int, int, tuple[int, ...]]]:
+    """Lengths of solid-dot runs in MathML mtext by card and formula (0 = main).
+
+    These marks survive translation even though surrounding prose is localized.
+    Other marks, SVG and images need separate review. Malformed XML raises.
+    """
+    import xml.etree.ElementTree as ET
+    groups = []
+    for page, card in enumerate(deck["cards"], 1):
+        sources = [card.get("formula"), *(b.get("math") for b in card.get("blocks", []))]
+        for field, source in enumerate(sources):
+            if source is not None:
+                for node in ET.fromstring(source).iter("mtext"):
+                    runs = tuple(map(len, re.findall("●+", node.text or "")))
+                    if runs:
+                        groups.append((page, field, runs))
+    return groups
+
+
 def parity(decks):
     """Enforce both Skill formula parity and repository prose-token parity."""
     check(list(decks.values()))
     pair = {lang: decks[lang, "xiaohongshu"] for lang in LANGS}
+    if dot_groups(pair["zh-CN"]) != dot_groups(pair["en"]):
+        raise ValueError("different solid-dot groups in localized MathML")
     left, right = map(structural, pair.values())
     if left != right:
         raise ValueError(str(mismatch_diagnostics(left, right)))
@@ -460,7 +517,6 @@ def filter_changes(topic, plan):
     from copy import deepcopy
     from communication import review
     from note_audit import measure, failures
-    from playwright.sync_api import sync_playwright
     source = originals(topic)
     parity(source)
     if not isinstance(plan.get("changes"), dict):
@@ -487,6 +543,7 @@ def filter_changes(topic, plan):
     if not changes:
         raise ValueError(f"no aligned edits: {rejected}")
     bad = set()
+    from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         page = browser.new_page(viewport={"width": 1150, "height": 1500})

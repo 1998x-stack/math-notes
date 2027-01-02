@@ -28,3 +28,21 @@ Edition: en/wechat
 - 演算　分针指向12表示0分，此时时针指向整数刻度，可读作整时。钟面3:00分针指12、时针指3；8:00分针指12、时针指8；练习钟面12:00两针都指12并重合，故读12时、写12:00，与答案页一致。8:00钟面只能显示8:00，不能区分上午8时与晚上8时。
 - 另一次模型复核　依据 figure_spec 核算：讲解页 hour=3、minute=0，即分针指12、时针指3，读作3时/3:00；例页 hour=8、minute=0，读作8时/8:00；练习页 hour=12、minute=0，两针同指12并重合，答案12时/12 o&#x27;clock 正确，答案卡也正确注明钟面不能区分上午/晚上或中午/午夜。中英文的读数、写法、单位及术语（分针 minute hand、时针 hour hand、整时 whole hour/o&#x27;clock）一致。练习 q1 在前页未原样解答，前页仅讲3时和8时；讲解卡保留“先确认分针指12，再读时针所指数字”的关键推理。gallery_alt 仅为“分针指12，时针指3：3:00”及其英文对应，数学说明正确。改写稿未丢失原稿条件或讲解。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · 4532270bf3a24c38ac08e09bfbcee240
+
+The preceding asset hashes identify historical revision `f95081e48d4175a418ce992af10185e93e621c9e`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 2b5313993df2dad94419465a4010dcefef321c8e35d480ee8b8a8dae8de77d4a
+- HTML SHA-256: 48ee30e7c7c1c3bcf42aed3f83b3aff6e51a210b3d98d6dc1b5b6e0f97346cfa
+- PNG manifest SHA-256: a7c952847a7607eda01b08dbf67951356a2deee285c5150ff3d73b6ac2e1d11e
+
+
+## Snowball asset binding · 40b57fc01eaa45e694c91d5f0e401c51
+
+The preceding asset hashes identify historical revision `b335fcd3f3cb7d37c4d1fb439e4f0a64972a9a5e`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 2b5313993df2dad94419465a4010dcefef321c8e35d480ee8b8a8dae8de77d4a
+- HTML SHA-256: 87d769000237bebf94a385a4c2dae9b3e8415fca030e532421a2e4883e2572a0
+- PNG manifest SHA-256: a7c952847a7607eda01b08dbf67951356a2deee285c5150ff3d73b6ac2e1d11e

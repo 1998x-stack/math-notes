@@ -28,3 +28,21 @@ Edition: en/wechat
 - 演算　独立计算：3角+5角=8角；1元2角+9角=12角+9角=21角=2元1角；1元2角−5角=12角−5角=7角，验算7角+5角=12角；练习1元5角+6角=15角+6角=21角=2元1角，与答案页一致。
 - 另一次模型复核　逐卡核算：3角+5角=8角；1元2角=12角，12角+5角=17角=1元7角；1元2角+9角中2角+9角=11角=1元1角，再加原有的1元得2元1角；1元2角−5角=12角−5角=7角，验算7角+5角=12角成立。练习题1元5角+6角：5角+6角=11角=1元1角，再加1元得2元1角，答案卡推导正确；前页例题为1元2角+9角及减法，并非该题原样解答，且练习卡仅给分步提示，关键推理仍完整可读。边界换算10角=1元及17角、11角的十进制换算一致，结果小于1元时以7角表示也正确。中英文题意、单位和MathML结构对应，中文“元、角”与英文yuan、jiao术语一致；英文标题较原稿删去Simple但未改变数学条件。阅读稿无额外独有条件或讲解可遗失；gallery_alt仅陈述“3个1角加5个1角为8角”，数学上正确，但该说明不能用于确认图像像素或几何。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · dcda40ca2c52448495cf501adc99c9bf
+
+The preceding asset hashes identify historical revision `fce54125fb78a2e509b0429a2a51b75133cfcae3`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: b16ee3f494ad35017c6bf6f1b7f1f4b082757f633a3ffdde2669d224a5bfd821
+- HTML SHA-256: a13155fd8da48f783c31e8459b9b739c5318e3875acdaf758484d409fe7ea3e5
+- PNG manifest SHA-256: 417795860d02f681f9b034fceb60b72b7ac18aa16f75a7c5cb6d59eaf5be8dd9
+
+
+## Snowball asset binding · c41970b707974951bf612bf81ce2c44b
+
+The preceding asset hashes identify historical revision `d1587b9b14202e0dc02cafc09d17852a9305b234`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: b16ee3f494ad35017c6bf6f1b7f1f4b082757f633a3ffdde2669d224a5bfd821
+- HTML SHA-256: 8ae25c8878517a8a2d06b4278a281ca00420e19be6bf0dbb1cc065c79d03eaa6
+- PNG manifest SHA-256: 417795860d02f681f9b034fceb60b72b7ac18aa16f75a7c5cb6d59eaf5be8dd9

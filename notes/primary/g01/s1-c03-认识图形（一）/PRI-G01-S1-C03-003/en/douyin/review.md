@@ -28,3 +28,33 @@ Edition: en/douyin
 - 演算　圆柱的两个底面是大小相同的圆，侧面是一个曲面。立放时轻推，底面与桌面接触，不能滚动，只会滑动或倾倒；横放时，沿与圆形底面垂直的方向轻推曲面，才会滚动。第5页练习与第6页答案的两种情况一致。
 - 另一次模型复核　已核对中英文卡片、原题、MathML、练习与答案：圆柱有2个大小相同的圆形底面和1个曲面侧面；MathML仅表示数量1，无单位。例中圆柱横放时，沿垂直于轴线的水平方向轻推曲面侧，可滚动，也可因摩擦或推力条件而滑动，并能向相反两侧滚；“可能/可以”措辞准确。练习中圆柱站立时由平圆面支承，轻推不会绕轴滚动，只可能滑动或倾倒；倒到曲面后可能再滚。下一页答案与所问条件对应，且前页未原样解答。中英文一致，原题与修订仅在底面图注的表述上不同，未改变数学条件；阅读稿无额外条件可遗失。gallery_alt 中“斜视图里圆形底面看起来像椭圆”数学上成立，但未据此确认像素或实际图形几何。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · 3df1149e783849b88769f33282ec77d1
+
+The preceding asset hashes identify historical revision `64f4f39d9f9385e1677e4902b64a2fd8cff5c354`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 054fb722030dc3e14dac8cf3210a57173035bb18a749092725cc86df7e4ebc79
+- HTML SHA-256: 07d0070548c758e7f4badc00972e3385678f0b95a76670b623b1174055c3e1ab
+- PNG manifest SHA-256: 569269d2d015f27242a79d97d04c0f3dd5984b2100992ea04585273ea60b07b1
+
+
+## Snowball asset binding · adbd17295f2c4d4498bbb408eedf52b8
+
+The preceding asset hashes identify historical revision `4f78208f95ff54ea19753f2c30b7b4dd18ea1642`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: d7fbe60a36902b43b5342dd129dc987b87ce94105d90d1a4528f452a9c4ca4b6
+- HTML SHA-256: 0a7cec90a6eaa8caf73fb1daf519731930bb0aef2b6f71b0c3b15cc632f84f01
+- PNG manifest SHA-256: c8aa71f2c1cd16b2adcbbb09c45299ce571ac0262225eca62562c7acbd56a54a
+
+
+## Snowball · PRI-G01-S1-C03-003 · adbd17295f2c4d4498bbb408eedf52b8
+
+Independent check: model the object as a right circular cylinder with radius r>0 and height h>0. Its bases are two congruent parallel disks (each area πr²), and its lateral surface is (r cosθ, r sinθ, z), 0≤θ<2π, 0≤z≤h; the lateral surface has nonzero normal curvature 1/r, so it is curved in 3D and is not a flat rectangle. This verifies exactly 2 flat circular bases + 1 curved lateral surface. Alternative contact/kinematics check: an upright cylinder contacts a plane in a disk, so a horizontal push can slide it or tip it about a rim edge but cannot sustain rolling; a side-lying cylinder contacts along one generator line, and a transverse push against its curved surface gives torque about that generator, so it may roll with sufficient friction or slide with insufficient friction; an axial push on a circular end produces no rolling motion. Boundary cases: F=0 gives no motion; upright with F above friction limit may slide, and a sufficiently large push at height may tip; side-lying transverse push with high friction may roll, while μ→0 gives sliding; side-lying axial push slides only. The claims Upright: no roll; it may slide or tip. Once on its side, it may roll, and the example It may roll or slide, are therefore correct with may/can preserving the friction and force conditions. Count/unit check: 2 bases and 1 curved surface, no units required, no equality/inequality condition or extraneous solution applies. Diagram coordinate proof: viewBox 0 0 760 480; top ellipse center (350,130), rx=150, ry=46 spans y=84..176; bottom ellipse has the same rx/ry centered (350,350). Vertical generators x=200 and x=500 run y=130..350, length 220, and meet the left/right ellipse tangency points. SVG sweep=1 rear arc M200 350 A150 46 0 0 1 500 350 traces θ=π..2π, giving y=350−46|sinθ| in [304,350], the upper/rear dashed arc; front arc M500 350 A150 46 0 0 1 200 350 traces θ=0..π, giving y in [350,396], the lower/front solid arc. Top and bottom labels match y=130<350. Label extents remain inside the viewport: EN Bottom base x≈242..458, y≤450; Curved side x≈536..740; tiny texts x≈22..444 and x≈523..740; ZH labels x≈296..404, x≈668..740, x≈22..297 and x≈540..740. The side guide at y=262 is 22px below the label baseline 240, so it does not cross glyphs; the top tiny descender at x≈411, y≈83.3 clears the ellipse outer stroke top y≈86.6 at that x. No clipping or geometric mismatch is present.
+
+Change the card 3 cue in all editions via changes: zh-CN.3.cue = '看结论', en.3.cue = 'Key point'; leave the block title, block text, formula, takeaway text, practice/answer linkage and all other cards unchanged.
+Preserve the historical review and append verified current hashes with the prior commit.
+
+All 43 supplied image records were reconciled. Full-resolution card records report sharp dark-green-on-cream text, high contrast, no overlaps, no clipping, no missing glyphs and correct counters. EN Douyin: 01 Cylinder with Look first and large breathing space; 02 Flat bases with Top base, Bottom base, Curved side and Dashed: hidden arc, all legible; 03 1 curved side surface highlight and Key point; 04 Direction/Watch/Follow along; 05 Think first/Try it yourself; 06 Rolling condition/Check; footer 'Douyin 上海初高中数学直通车 @emptyandbetter', 01/06..06/06. EN WeChat: the same six complete pages, footer 'WeChat 上海初高中数学直通车 ID: emptyandbetter'. EN Xiaohongshu: the same six complete pages, footer 'Xiaohongshu 初高中数学 ID: 575281238'. ZH Douyin: 01 圆柱/先观察; 02 平平的底面 with 上底面/下底面/侧面/虚线：被遮挡的弧 plus notes; 03 弯弯的侧面/摸侧面/看结论 with blank middle; 04 例：横着放/推的方向/看结果/跟着做; 05 判断：会滚吗？/先想一想/独立试做; 06 答案与理由/滚动条件/对照检查; footer '抖音 上海初高中数学直通车 @emptyandbetter'. ZH WeChat: the same six complete pages, footer '微信 上海初高中数学直通车 ID: emptyandbetter'. ZH Xiaohongshu: the same six complete pages, footer '小红书 初高中数学 ID: 575281238'. Preview sheets show all six cards and counters at reduced scale; one sheet's downscaled footer glyph omission is a sheet-only artifact contradicted by the full-resolution records and HTML. Gallery fig-01.png is an unlabelled upright dark-green cylinder with solid top/front arcs, dashed rear bottom arc, centered margins and no visible defect. Center-square CSS geometry puts the cover title around y≈254 and inner titles starting at y=180, all ending well before y=1260; headers/footers may fall outside that simulated crop as documented, and the full 1080×1440 records show no card clipping.
+
+Human visual review NOT_RUN. Publication unchanged.

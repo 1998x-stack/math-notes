@@ -340,7 +340,7 @@ def _box_net(name, uid, aria):
                  f'fill="{fills[fn]}" fill-opacity="{opacities[fn]}"/>'
                  f'<text x="{_num(x + w / 2)}" y="{_num(y + h / 2 + 12)}" text-anchor="middle" '
                  f'class="primary">{_FACE_ZH[fn]}</text></g>')
-    body += '<text x="22" y="466" class="note">平面展开图：不是同时可见的面</text>'
+    body += '<text x="22" y="466" class="note">平面展开图：各面平铺在同一平面</text>'
     root = (f'<g data-figure="{name}" data-kind="net" data-dims="{_num(W)},{_num(H)},{_num(D)}" '
             f'data-unit="{_num(s)}" data-origin-x="{_num(x0)}" data-origin-y="{_num(y0)}">{body}</g>')
     return _svg(root, aria, uid, "0 0 760 480")
@@ -360,11 +360,11 @@ def _cylinder(uid, aria):
              f'data-cy="{_num(bottom_y)}" data-rx="{_num(rx)}" data-ry="{_num(ry)}" '
              f'd="M{_num(cx + rx)} {_num(bottom_y)} A{_num(rx)} {_num(ry)} 0 0 1 {_num(cx - rx)} {_num(bottom_y)}"/>')
     body += f'<text x="{_num(cx)}" y="{_num(top_y + 11)}" text-anchor="middle" class="primary">上底面</text>'
-    body += f'<text x="{_num(cx)}" y="430" text-anchor="middle" class="primary">下底面</text>'
+    body += f'<text x="{_num(cx)}" y="450" text-anchor="middle" class="primary">下底面</text>'
     body += f'<path class="guide" d="M{_num(cx)} 414 V{_num(bottom_y + ry + 2)}"/>'
     body += f'<text x="740" y="240" text-anchor="end" class="primary">侧面</text>'
-    body += f'<path class="guide" d="M{_num(cx + rx + 160)} 240 H{_num(cx + rx + 18)}"/>'
-    body += '<text x="22" y="38" class="tiny">椭圆是圆形底面的投影</text>'
+    body += f'<path class="guide" d="M740 262 H{_num(cx + rx + 18)}"/>'
+    body += '<text x="22" y="38" class="tiny">底面是圆，图中画成椭圆</text>'
     body += '<text x="22" y="78" class="tiny">侧面是曲面，不是平面</text>'
     body += '<text x="740" y="466" text-anchor="end" class="tiny">虚线：被遮挡的弧</text>'
     root = (f'<g data-figure="cylinder" data-kind="solid" data-cx="{_num(cx)}" data-top-y="{_num(top_y)}" '
@@ -383,8 +383,8 @@ def _sphere(uid, aria):
             f'fill="url(#{uid}-sphere)"/>')
     body += (f'<ellipse data-helper="true" cx="{_num(cx)}" cy="{_num(cy)}" rx="{_num(r)}" ry="42" '
              f'fill="none" class="leader" opacity=".55"/>')
-    body += f'<text x="740" y="{_num(cy)}" text-anchor="end" class="primary">曲面</text>'
-    body += f'<path class="guide" d="M660 {_num(cy)} H{_num(cx + r - 20)}"/>'
+    body += f'<text x="{_num(cx)}" y="445" text-anchor="middle" class="primary">曲面</text>'
+    body += f'<path class="guide" d="M{_num(cx)} {_num(cy + r + 2)} V408"/>'
     body += '<text x="22" y="38" class="tiny">球面是曲面，不是平面圆盘</text>'
     body += '<text x="22" y="78" class="tiny">轮廓与辅助线不是棱</text>'
     root = (f'<g data-figure="sphere" data-kind="solid" data-cx="{_num(cx)}" data-cy="{_num(cy)}" '
@@ -397,7 +397,7 @@ FIGURES.update({
     'cuboid': lambda uid: _box_solid('cuboid', uid, '长方体示意图：固定斜投影；前面、上面、右面可见，后面、左面、下面被遮挡，虚线表示被遮挡的棱。投影长度不是实际棱长。'),
     'cube-net': lambda uid: _box_net('cube-net', uid, '正方体平面展开图示意：各面平铺在同一平面，并按前面、后面、左面、右面、上面、下面标注；这不是立体中同时可见的面。'),
     'cuboid-net': lambda uid: _box_net('cuboid-net', uid, '长方体平面展开图示意：各面平铺在同一平面，并按前面、后面、左面、右面、上面、下面标注；这不是立体中同时可见的面。'),
-    'cylinder': lambda uid: _cylinder(uid, '圆柱示意图：平行全等的圆形底面投影为椭圆，侧面是曲面，虚线表示被遮挡的后侧底面弧。'),
+    'cylinder': lambda uid: _cylinder(uid, '圆柱示意图：上下底面是大小相同的圆，图中画成椭圆，侧面是曲面，虚线表示被遮挡的后侧底面弧。'),
     'sphere': lambda uid: _sphere(uid, '球体示意图：圆形轮廓内局部渐变表示球面；轮廓和辅助线不是棱，球面是曲面。'),
 })
 
@@ -406,13 +406,13 @@ _EN.update({
     '长方体示意图：固定斜投影；前面、上面、右面可见，后面、左面、下面被遮挡，虚线表示被遮挡的棱。投影长度不是实际棱长。': 'Cuboid schematic: fixed oblique projection; front, top and right faces are visible; back, left and bottom are hidden; dashed lines are hidden edges. Projected lengths are not true edge lengths.',
     '正方体平面展开图示意：各面平铺在同一平面，并按前面、后面、左面、右面、上面、下面标注；这不是立体中同时可见的面。': 'Cube net schematic: faces laid flat in one plane and labelled front, back, left, right, top and bottom; these are not faces seen simultaneously on a solid.',
     '长方体平面展开图示意：各面平铺在同一平面，并按前面、后面、左面、右面、上面、下面标注；这不是立体中同时可见的面。': 'Cuboid net schematic: faces laid flat in one plane and labelled front, back, left, right, top and bottom; these are not faces seen simultaneously on a solid.',
-    '圆柱示意图：平行全等的圆形底面投影为椭圆，侧面是曲面，虚线表示被遮挡的后侧底面弧。': 'Cylinder schematic: parallel congruent circular bases project as ellipses; the side is curved; the dashed arc is the hidden rear base.',
+    '圆柱示意图：上下底面是大小相同的圆，图中画成椭圆，侧面是曲面，虚线表示被遮挡的后侧底面弧。': 'Cylinder schematic: the top and bottom bases are equal circles drawn as ellipses; the side is curved; the dashed arc is the hidden rear base.',
     '球体示意图：圆形轮廓内局部渐变表示球面；轮廓和辅助线不是棱，球面是曲面。': 'Sphere schematic: a local gradient inside a circular silhouette represents the curved surface; the silhouette and helper lines are not edges.',
     '不可见面（虚线为隐藏棱）': 'Hidden faces (dashed = hidden edges)',
     '后面 · 左面 · 下面': 'Back · Left · Bottom',
     '投影长度≠实际棱长': 'Schematic: not to scale',
-    '平面展开图：不是同时可见的面': 'Flat net: not faces seen all at once',
-    '椭圆是圆形底面的投影': 'Ellipses are projections of circular bases',
+    '平面展开图：各面平铺在同一平面': 'Flat net: faces laid flat in one plane',
+    '底面是圆，图中画成椭圆': 'Bases are circles, drawn as ellipses',
     '侧面是曲面，不是平面': 'The side is curved, not a flat rectangle',
     '虚线：被遮挡的弧': 'Dashed: hidden arc',
     '球面是曲面，不是平面圆盘': 'Sphere surface is curved, not a flat disc',
@@ -453,7 +453,8 @@ def _base_ten_sticks(uid, value):
     for i in range(ones):
         x=80+i*18
         body+=f'<line data-stick="one" x1="{x}" y1="250" x2="{x}" y2="362" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>'
-    return _svg(body,'Counting sticks grouped in bundles of ten, with separate single sticks.',uid,"0 0 760 440")
+    label = '计数小棒全部捆成十根一捆，没有单根。' if ones == 0 else '计数小棒按十根捆成几捆，另有几根单根。'
+    return _svg(body,label,uid,"0 0 760 440")
 
 
 def _place_value(uid, value):
@@ -499,3 +500,7 @@ FIGURES.update({
     'normal-symmetric':normal_symmetric,
 })
 _EN.update({'百位':'Hundreds','十位':'Tens','个位':'Ones'})
+_EN.update({
+    '计数小棒全部捆成十根一捆，没有单根。': 'Counting sticks grouped only into bundles of ten, with no single sticks.',
+    '计数小棒按十根捆成几捆，另有几根单根。': 'Counting sticks grouped in bundles of ten, with separate single sticks.',
+})

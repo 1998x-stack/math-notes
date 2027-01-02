@@ -1,3 +1,12 @@
+# 4.0.0 — Mobile safe area and flat-net note
+
+- Reserve the y>=180 title safe area for mobile cards without an eyebrow; clear the stray mobile takeaway left border.
+- Correct the visible flat-net note so it no longer says the laid-flat faces are not seen at once.
+- Preserve leading whitespace inside MathML mtext so numbers and units stay separated.
+- Place the sphere label below the silhouette so English and Chinese labels clear the leader.
+- Keep the mobile title safe area without losing content height and localize accurate sticks aria labels.
+- Set the documented 32px footer account name in mobile decks.
+
 # 4.0.0 — Assumption-aware relations
 
 - Add bounded hypothesis-aware identities, inequalities, exact counterexamples, multivariable rational/trig checks, same-source MathML and conservative semantic triage.
@@ -96,3 +105,11 @@
 
 - Integrate primary pairing/bonds and six solid/net presets; add 15 clock, base-ten, place-value, interval, trigonometry and normal-density presets.
 - Align audience hard page ceiling to schema 30; above 9 warn rather than reject. Add deterministic geometry tests.
+
+## Snowball V2 audit follow-up (post-freeze rules release)
+
+- Mobile takeaway left border removed; mobile title safe area height-preserving.
+- Shared cylinder wording simplified for primary stages; bottom/side label guides moved clear of localized labels (35px/36px text boxes).
+- Long header series (`>64` chars) marked `series-long` with flex-wrap so platform label wraps below instead of interleaving; header remains within card width.
+- Both `.pi` and `.claude` mirrors must remain byte-identical.
+- Header audit probe now accepts the documented two-line wrapped header geometry (`flex-wrap` + `series-long`) as well as side-by-side: spans must stay in bounds and either be side-by-side without horizontal overlap or on separate rows without vertical overlap; still rejects overlapping wrapped metadata.

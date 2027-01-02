@@ -28,3 +28,33 @@ Edition: zh-CN/xiaohongshu
 - 演算　独立核验：面向东时，前方为东、后方为西；左转90°指向北，右转90°指向南。因此“身体左侧是北”只在面向东时成立，必须保留“面向东”这一条件。练习题面向北，右转90°为东，所以小华右边是东。第6、7页练习中，面向南时左转90°为东；地图上方为东相当于把上北地图逆时针旋转90°，原下方（南）转到右边，所以地图右边是南。原稿方向十字的N上、E右、S下、W左也与上北地图一致。
 - 另一次模型复核　逐卡核算未发现实质缺陷。方向十字参数为 N(0,3)、E(3,0)、S(0,-3)、W(-3,0)，N、O、S 共线，W、O、E 共线，且 NS⊥WE，符合上北、右东、下南、左西，英文顺序 north, east, south, west 一致。例题：面向东时前方东、后方西、左手北、右手南；上北地图左边为西，中英文均明确区分身体朝向与地图朝向。练习 q-facing-north-right：面向北伸右手得东，答案“东/east”正确，且此前例题未原样给出该题答案。拓展题：面向南时左手指东；地图上方为东时，地图右方为南（由上方向顺时针转 90°），答案正确，且中英文一致。对照原题，修改仅补强条件与表述，如补充“小明面向东/小华面向北”、明确身体左与地图左的区别，没有遗失独有条件或关键推理；阅读稿为空，无需对照额外讲解。gallery_alt 所述 N 在上、E 在右、S 在下、W 在左与方向十字的数学参数一致；不据此确认像素或实际几何。材料不含 MathML 或带单位的数值计算。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · 35c248d05e9e4f6b804199112c7109f3
+
+The preceding asset hashes identify historical revision `6e9bd5f8fc02fdea8ad6e5f84748ec96e5e1245c`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 6a2c92d3cf6ad80a200a5f53e4b2b1a65035c4e29094947dd2f7d4747c014f9f
+- HTML SHA-256: ce0aae4bcee928f25184baa2c07d3e60158a00451e5c243ddbbb5510b2aae525
+- PNG manifest SHA-256: 55cf5805edd25e52f879992180c99d2bcbde7651d6cfe2f9b7d740ad86383984
+
+
+## Snowball · PRI-G02-S1-C05-001 · 35c248d05e9e4f6b804199112c7109f3
+
+Independent re-derivation: in a standard north-up map with page-up north and page-right east, facing east (1,0) puts left at +90° counterclockwise = north, back = west, right = south. Facing north (0,1) puts right at 90° clockwise = east, so the card 04/05 answer east is unique and correct. Facing south (0,-1) puts left = east. If east is page-up, clockwise screen order is E (top), S (right), W (bottom), N (left), so map-right = south; cards 06/07 are correct. North-up map-left = west, and card 03 explicitly states the north-up/上北 condition. Diagram coordinates are N(0,3), S(0,-3), W(-3,0), E(3,0), O(0,0), all within bounds [-4,4]^2. Equal 37.5 px/unit scaling gives SVG endpoints (380,105.5), (380,330.5), (267.5,218), (492.5,218), center (380,218), dot radius 6, and clip rectangle x=230..530, y=68..368; endpoints and labels fit without clipping. NS=(0,6), WE=(-6,0), so both have length 6 and dot product 0. No units, MathML, domain, equality, or degeneracy issues arise. question_id q-facing-north-right and depth-q1 are paired adjacently with answer_to pages, and practice cards do not reveal their answers.
+
+Replace card 1 in both languages with complete card objects adding a rendered figure_scene of the direction cross (N top, E right, S bottom, W left, NS perpendicular to WE at O) and removing the cover block so the added figure fits the cover height budget; supplied as pages en.1 and zh-CN.1 and applied to all three platforms. Preserve the cover title, eyebrow, lead, cue and takeaway.
+Preserve the historical review and append verified current hashes with the prior commit.
+
+The 55 split-pass image records report sharp, high-contrast dark-green-on-cream cards with no collisions, clipping, missing glyphs or mislabeled directions. Page-specific: 01 cover shows the title, lead and compass cross with N over top, S at bottom, W left, E right, plus Remember/记口诀; 02 has the cross, caption and Remember order/记顺序; 03 has the worked example with Rule/推一推 and Follow/跟做; 04 has Practice/Hint/提示 and Try/独立做 without revealing east; 05 shows Feedback, Answer: east/答案：东, Check/检查 and See answer/看答案; 06 has the south/east-up prompt with Try it/独立试做 and intentional blank lower space; 07 gives Body-left east; map-right south/身体左东，地图右南 and Check/检查. Douyin, WeChat and Xiaohongshu footers and counters are complete and platform-correct in both languages. Gallery sheets and phone/thumbnail composites repeat the same content consistently; preview-sheet-only downscaling and edges are not candidate defects. The standalone fig-01.png is a correctly labeled N/E/S/W arrow cross.
+
+Human visual review NOT_RUN. Publication unchanged.
+
+
+## Snowball asset binding · 7805ad9683ea4c508a839c7bac68c07f
+
+The preceding asset hashes identify historical revision `f2b93da9e598180b7bfad548790561109d57ea01`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 6a2c92d3cf6ad80a200a5f53e4b2b1a65035c4e29094947dd2f7d4747c014f9f
+- HTML SHA-256: a796a4cb5a0f51fa19350d62e75147912d25b88c59f858b0259e2fe529ec7cb5
+- PNG manifest SHA-256: 55cf5805edd25e52f879992180c99d2bcbde7651d6cfe2f9b7d740ad86383984

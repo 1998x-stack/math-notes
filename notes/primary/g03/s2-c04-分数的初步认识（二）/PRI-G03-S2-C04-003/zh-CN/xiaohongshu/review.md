@@ -34,3 +34,24 @@ Edition: zh-CN/xiaohongshu
 - 现状核对　队列仍标 blocked（英文第6页 block child overflow: P），但当前 HEAD（b2bdc6383c）已调整第6页文案，实测六版布局、通信、parity、PNG 清单与 ZIP 校验全部通过（英文第6页无溢出），build(content.json)==note.html，无 reading-edition 残留；tools/verify_repair_topic.py --allow-noop 输出 `"ok": true`，属陈旧 blocked 标签，无需改内容。
 - 演算　同分母分数加减：分母相同且为正时，等份大小不变，只把分子相加减。2/7+3/7=(2+3)/7=5/7；第3页图示7等份涂5份表示5/7正确。例1/3+2/3=(1+2)/3=3/3=1（取完全部3份）。练习1−2/5：把1写成同分母分数5/5，5/5−2/5=(5−2)/5=3/5（不能把分母相减）。第7页1/6+1/6=2/6，分子分母同除以2约分为1/3，值不变。总结：分母相同且为正，1=k/k（如3/3、5/5），分子分母相同且分母为正时分数等于1；规则与第1—8页一致，练习未在第5页前给出答案。
 - 独立复核　中英文六版结构、数值、公式与 MathML 一致；无阅读稿漂移；illustrations.json 哈希与 figures/fig-01.png 一致；不修改 publication.json（保持 reviewing）；人工视觉审查 NOT_RUN，现有 PNG 来自 Skill export.py。
+
+
+## Snowball asset binding · 6a1a61c71c004a08b56ecfa312ac54aa
+
+The preceding asset hashes identify historical revision `27195674b5726280d313be5241bdd0f6a844dd7b`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: a67dceb3bc5026d659c3c7d9d713c6b16bd4443db51463691c0b3c5f120987fa
+- HTML SHA-256: ef0e2ee587ab839cd30a7eddd31a8d176c29e21e7efb3f8ae3e85d064b174f8c
+- PNG manifest SHA-256: 18412862fe9c95fe04e6b9233ab540288350b01d1a0274f22ef7baacc1ca2a81
+
+
+## Snowball · PRI-G03-S2-C04-003 · 6a1a61c71c004a08b56ecfa312ac54aa
+
+For equal wholes and a positive denominator n, a/n and b/n share the unit 1/n, so a/n ± b/n = (a±b)/n. Exact checks: 2/7+3/7=(2+3)/7=5/7, equivalently 5/7−3/7=2/7 and 5/7=0.714285...=0.285714...+0.428571...; 1/3+2/3=3/3=1, with complement 1−1/3=2/3; 1−2/5=5/5−2/5=(5−2)/5=3/5, with inverse check 3/5+2/5=1; 1/6+1/6=2/6=(2÷2)/(6÷2)=1/3, and 1/3=2/6 because 1×2=2 and 3×2=6; 1=3/3=5/5 for positive denominators, with n/n=1 for every n>0 and n=0 excluded. The only practice item is unique: 1−2/5=3/5. A counterexample confirms the same-denominator restriction is essential: 1/2+1/3=5/6, not 2/5; subtracting denominators in 5/5−2/5 would produce denominator 0, so the warning is valid without displaying an undefined fraction. The fraction-circle has seven equal sectors and five marked sectors, matching 5/7 exactly.
+
+Replace only en.8.lead with 'When the numerator and positive denominator are equal, the fraction is 1.' via changes key en.8.lead in all three English editions; keep the formula 1=3/3=5/5, block rule, cue, takeaway, Chinese text, card count and layout unchanged.
+Preserve the historical review and append verified current hashes with the prior commit.
+
+All eight cards in each of the six editions were inspected at original and phone scales, plus the twelve preview sheets and the gallery figure. English Douyin, WeChat, and Xiaohongshu cards 01–08 show crisp dark-green-on-cream text, the correctly stacked fractions, clear 7-sector/5-shaded diagram with 5/7 label, numbered worked-example steps, practice formula 1−2/5=?, red wrong-method and green correct-method feedback, simplification formula, and recap 1=3/3=5/5; footers carry the edition-specific platform, 上海初高中数学直通车 or 初高中数学, and exact ID with counters 01/08–08/08, with no overlap, collision, clipping, or illegible labels. Chinese Douyin, WeChat, and Xiaohongshu cards 01–08 show the same mathematics and labels, with the 5/7 circle and 5/7 label, clear stacked fractions, and exact footers 抖音 @emptyandbetter, 微信 ID: emptyandbetter, and 小红书 ID: 575281238 respectively. Chinese card 1 has a large middle gap noted also by the manifest maxGap 376; the English cover and card 3 have smaller gap warnings (196/217), but these are spacing observations, not clipping or overlap. Preview sheets confirm card order, counters, and footer accounts, but their downscaled glyphs were not treated as card defects. The gallery-only fig-01 shows seven equal bar segments (2 dark green, 3 reddish-brown, 2 pale), equation 2/7+3/7=5/7, strong contrast, and no crop; it has no card header/footer because it is archive enrichment and is not referenced by any card or note.html.
+
+Human visual review NOT_RUN. Publication unchanged.

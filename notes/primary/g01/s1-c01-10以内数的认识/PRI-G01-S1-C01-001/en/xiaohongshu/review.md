@@ -28,3 +28,68 @@ Edition: en/xiaohongshu
 - 演算　4 个点若数成 1,2,3,4,5（重复数了一个点），每个点都数到过，但最后一个数是 5 而不是 4；所以只写“全部数完”不充分，必须从 1 起、每个物体只数一次且不遗漏，最后说出的数才是总数。练习页 8 个点按此规则数到 1,2,3,4,5,6,7,8，最后一个数为 8，与反馈页答案 8 一致；练习页本身未给出 8，不泄题。
 - 另一次模型复核　逐页核算：封面为2行×5列共10个点，依次标1—10，结语“一共有10个点”正确；一一对应页5个点各配1—5，方法“不重复、不遗漏”正确；方法页4个点依次对应1、2、3、4，故最后数到4即总数4；例题为2行×3列共6个点（代表6个苹果），点数1—6、总数6正确；练习页8个点且未在前页给出答案，提问“一共有几颗星”无偷换条件；反馈页给出1—8并答8颗，与8个点一致，检查条件仍为每个点只数一次、不重复不遗漏。中英文标题、点数序列、结论、适用条件（从1顺序点数、每个物体一次且全部数到、最后数为总量）一致，无单位问题。原稿方法页结论较简略，改写后补充了“每个物体只数一次、不遗漏”的条件，关键推理未遗失。阅读稿字段为空，无额外独有讲解可遗失；gallery_alt数学内容仅为十个点标1—10，与封面数量一致。未发现实质数学缺陷。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball asset binding · 01562dbef3d54b3a9fdbf3dfe3c5ab94
+
+The preceding asset hashes identify historical revision `678289d337ec130411ff9f640e1b9464a6d7a684`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 4d13770b412d645aee59ca6fa39718ca29dd73c55f65999f379d797c1f34696a
+- HTML SHA-256: c66eac9269249a43a3c4c3d09cf4e62ec5a8f88e11fa98fe19328176f457467a
+- PNG manifest SHA-256: f2c5b16749892c8912f920d009ff194da76473e6690fdb1e9a7f0c3372db3a29
+
+
+## Snowball · PRI-G01-S1-C01-001 · 01562dbef3d54b3a9fdbf3dfe3c5ab94
+
+Independent counting checks: cards use 10, 5, 4, 6, 8, and 8 objects respectively. Card 1: two rows of five satisfy 2×5=10 and the labels 1–10 form a bijection with the ten dots. Card 2: five dots and five distinct labels 1–5 satisfy both stated directions (each object gets one number; each number gets one object), excluding duplicate use of a label. Card 3: starting at 1, giving each of four objects exactly one successive label, and skipping none makes the last label 4, equal to the object count; if one dot is recounted as 5, all objects have been visited but the last number is 5≠4, confirming the once-only/no-skip condition is needed. Card 4: 2×3=6, matching sequence 1–6 and total 6. Card 5: eight dots, question asks the count without printing 8 as the answer; card 6 immediately follows with question_id='count-8' and answer_to='count-8', counts 1–8, and answers 8. Card 6's 'each object once' excludes repeats, and 'each object' covers all objects, so no lost or extraneous solutions. No domain/equality/degeneracy issue arises beyond this finite counting model; zero is not claimed. Exact HTML footers match the platform profiles, including brand-name 32px after the V4 CSS rule.
+
+Replace en.6.lead with "After counting each object once, the last number is the total." and zh-CN.6.lead with "每个物体只数一次，最后一个数就是总数。".
+Use sentence-case card titles: "Count them: how many?", "One-to-one matching", "Count to the last number", "Example: count the apples", "Try it: count the stars", "Feedback: 8 stars".
+Replace the top-level English title with "Count them" in all three English editions; keep all numbers, cards, layout and mathematical content unchanged.
+Preserve the historical review and append verified current hashes with the prior commit.
+
+Using the supplied 43-image split-pass records: EN Douyin, WeChat and Xiaohongshu cards 01–06 show cream/green high-contrast text, clean headers, legible titles/subtext, and exact dot counts 10 (2×5, labels 1–10), 5 (labels 1–5), 4→1,2,3,4, 6 (2×3), 8, and 8→8. Footers show respectively 'Douyin 上海初高中数学直通车 @emptyandbetter', 'WeChat 上海初高中数学直通车 ID: emptyandbetter', and 'Xiaohongshu 初高中数学 ID: 575281238', with counters 01/06–06/06; no collisions, clipping or missing glyphs reported. EN preview sheets repeat the cards and thumbnails consistently, with only sheet-composition white space. ZH Douyin, WeChat and Xiaohongshu show the same counts/labels and headers '小学数学 · 一年级上册'/'小学 · 数学笔记'; footers are '抖音 上海初高中数学直通车 @emptyandbetter', '微信 上海初高中数学直通车 ID: emptyandbetter', and '小红书 初高中数学 ID: 575281238'; Chinese wraps, including '体。' on card 2 and long card 3/6 takeaway lines, are reported complete and unclipped. ZH preview sheets likewise repeat all six cards consistently. Gallery fig-01 shows one row of ten dots labeled 1–10 on cream with no headings/footer and no crop. Record 35 alone alleged a duplicated '数学' in ZH Xiaohongshu card 01's footer, but this is refuted by exact candidate HTML ('小红书' + '初高中数学' + 'ID: 575281238' in three spans), CSS that only adds spacing and creates no pseudo-content, and the same card in the preview-sheet record plus cards 02–06 all showing the correct footer. Manifest status is PASS with errors=[]; the sole warning is the ZH cover 313px inter-section gap, which is spacing rather than clipping. Headlines are 1–2 lines and the core titles remain within the documented central-square criterion; any square-crop omission of footer/bottom content is allowed and no record reports actual cut-off, overlap or collision.
+
+Human visual review NOT_RUN. Publication unchanged.
+
+
+## Snowball asset binding · 28895258a9fb4373b0e55028550e6abd
+
+The preceding asset hashes identify historical revision `7bbbbe74b116f7d1483bfc9b5e5284a43747d88f`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 5b36bf8bd7687f398a16d63375aa5f96a023a229405b85353b0b4567ae23d5f7
+- HTML SHA-256: f49d0ffe653c00bd061d65411c767c9680802e531cf10f2e4d256d172d75c4cc
+- PNG manifest SHA-256: 6707350fea05642bfe43521861159a9fc9dde2f55acec904b3c75a07c49eb5c5
+
+
+## Snowball · PRI-G01-S1-C01-001 · 28895258a9fb4373b0e55028550e6abd
+
+Independent finite-counting check across all six editions: card 1 has 2 rows x 5 dots = 10 dots with labels 1-10, a bijection between the 10 dot positions and {1,...,10}; card 2 has 5 dots uniquely paired with 1-5, satisfying both directions of one-to-one matching; card 3 has 4 dots, sequence (1,2,3,4), and last number 4 = object count, with the lead requiring order starting at 1; card 4 has 2 x 3 = 6 dots, sequence 1-6, and total 6; card 5 has 8 dots and asks for the count without printing 8 as an answer (question_id 'count-8'); card 6 has 8 dots, arrow to 8, sequence 1-8, answer 8, and answer_to 'count-8' immediately after card 5. Alternative checks: repeating one dot on the 4-dot card while claiming all objects were visited would end at 5 != 4, and on the 8-dot practice card would end at 9 != 8; skipping one dot would end at 3 or 7 respectively, proving the once-only/no-skip conditions are necessary and sufficient for the stated last-number total. Distinct labels 1-5 on card 2 exclude duplicate-number pairing, and 10 is the stated upper boundary of the unit 'Numbers to 10' while zero is not claimed. No units, equalities, degenerate geometry, or lost/extraneous solutions arise in this finite counting model.
+
+Replace only en.6.cue with 'Method' and zh-CN.6.cue with '方法' via changes keys en.6.cue and zh-CN.6.cue across all editions; keep title, lead, formula, block headings and text, takeaway text, answer linkage count-8, layout and card count unchanged.
+Preserve the historical review and append verified current hashes with the prior commit.
+
+Using the supplied split-pass records, all 36 full-resolution cards report cream backgrounds, dark-green high-contrast text, sharp Chinese glyphs, and no collisions, overlaps, clipping, or garbled characters. Card 01: two rows of five dots correctly labeled 1-10 under each dot. Card 02: five dots in one row correctly labeled 1-5; Chinese concluding sentence wraps with '体。' fully visible above the footer. Card 03: four dots -> '1, 2, 3, 4' with matching total 4. Card 04: six dots in a 2x3 grid matching sequence 1-6 and total 6. Card 05: a single row of exactly 8 dots for the unanswered question, with no printed 8. Card 06: exactly 8 dots -> 8 and answer sequence 1-8. English Douyin/WeChat/Xiaohongshu footers are respectively 'Douyin 上海初高中数学直通车 @emptyandbetter', 'WeChat 上海初高中数学直通车 ID: emptyandbetter', and 'Xiaohongshu 初高中数学 ID: 575281238'; Chinese footers are '抖音 上海初高中数学直通车 @emptyandbetter', '微信 上海初高中数学直通车 ID: emptyandbetter', and '小红书 初高中数学 ID: 575281238'; all records report complete account text and 01/06-06/06 counters. Exact candidate HTML uses three separate footer spans ('小红书', '初高中数学', 'ID: 575281238') with no pseudo-content, so there is no duplicated '数学'. Preview sheets are orientation aids only; one downscaled Chinese sheet record miscounted a thumbnail as seven stars, refuted by all full-resolution card records and the eight-dot MathML/HTML. Gallery fig-01 shows one row of ten dots labeled 1-10 on cream with no headings or footer and no crop; it is not referenced by any card.
+
+Human visual review NOT_RUN. Publication unchanged.
+
+
+## Snowball asset binding · cdc3b701e8cd4ec8b732a380604ad8d6
+
+The preceding asset hashes identify historical revision `072d9f8d891180497ff375e8b9009476455e090e`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 24392f32ddc36f2f9949271420d826293572795ce0751cfeeea224f35d2b6c63
+- HTML SHA-256: 3d98167f1f700331d1572de7d9ff9c48bf1bc909d4c8b8062fa43cfe2eb96bd8
+- PNG manifest SHA-256: 379d3d7677329bd7a1828dc192856a65f1b9664fe8463fc380500e87ef61b181
+
+
+## Snowball · PRI-G01-S1-C01-001 · cdc3b701e8cd4ec8b732a380604ad8d6
+
+Finite counting checks across all six editions: card 1 has 2×5=10 distinct dots bijectively labeled 1–10; card 2 has 5 distinct dots bijectively labeled 1–5, satisfying both directions of one-to-one matching (a duplicate label would leave some label unused and violate the second direction); card 3 starts at 1 and assigns each of 4 dots one successive label without skips, giving 1,2,3,4 and last number 4=total (recounting one dot gives 5≠4; skipping one leaves a dot unlabeled and cannot reach 4); card 4 has 2×3=6 dots, sequence 1–6, total 6; card 5 has exactly 8 dots and asks for the count without printing 8, with question_id count-8; card 6 immediately follows with answer_to count-8, counts 1–8, and answers 8. Recounting one of 8 would give 9≠8; skipping one would give 7≠8 or an unlabeled dot. All counts 4,5,6,8,10 lie within the stated Numbers to 10 scope; zero is not claimed. No unit mismatch or lost/extraneous-solution case arises in this finite-counting model.
+
+Replace only en.1.cue 'Today's goal' with 'Key rule' and zh-CN.1.cue '今天目标' with '关键规则' via changes keys en.1.cue and zh-CN.1.cue across all six editions; keep title, lead, formula, takeaway text, block headings/text, layout, card count, practice/answer linkage count-8, platform footers and all other cards unchanged.
+Preserve the historical review and append verified current hashes with the prior commit.
+
+Supplied full-resolution records for all 36 cards report cream backgrounds, dark-green high-contrast text, sharp English/Chinese glyphs, and no collisions, overlaps, garbled characters, or clipping. Card 01: two rows of five dots with labels 1–10 correctly centered and matched (EN/ZH, all platforms). Card 02: pale-green panel with five dots and labels 1–5, aligned; Chinese takeaway wraps cleanly including 体。 above the footer. Card 03: four dots, arrow, and 1,2,3,4 with Total 4 / 总数 4. Card 04: six dots in 2×3 grid, Count/total 6 / 点数与总数 6. Card 05: one row of exactly 8 dots, Question / 问题 asking the count with no printed 8 answer. Card 06: eight dots, arrow, numeral 8, answer sequence 1–8 and 8 stars / 8 颗, with Check/Method blocks. Platform footers and page counters are fully legible on every full-resolution card. Preview-sheet records show consistent six-card layouts; two preview-only records miscount card 5 as 7 dots, contradicted by all full-resolution records and the eight-dot MathML/HTML, so this is a downscaled-sheet artifact. Gallery-only fig-01 shows ten dots in one row labeled 1–10, sharp and uncropped, but is not referenced by any card. Core titles remain visible and unclipped in all full-resolution records; no supplied crop measurement contradicts the documented center-square criterion, and permitted omission of footer/bottom takeaway in a square crop is not a card defect.
+
+Human visual review NOT_RUN. Publication unchanged.
