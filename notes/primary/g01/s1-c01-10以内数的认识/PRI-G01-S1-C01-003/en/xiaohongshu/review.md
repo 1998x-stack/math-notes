@@ -97,3 +97,25 @@ The preceding asset hashes identify historical revision `2b7e50a80d0a3ff2c0e74c6
 - Content SHA-256: 00d2d4387e98b9cd472f9e6604153a9852db6b3f9d272bf17ed655dcb2dc8f1c
 - HTML SHA-256: 99f6690e11c7135c48e6e92eba1c4ab38162d1ce22d5c3738351a9429396eaa5
 - PNG manifest SHA-256: ad3b45b23064d858507f79b105052cfdbb7f3ce99fb5d7d0a9fcc67c50085fcc
+
+
+## Snowball asset binding · d77d573008fd451e98981114f6674eed
+
+The preceding asset hashes identify historical revision `c2bf32abee220b530e7bf0c8f43d937bdfe947c4`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 19930ef5d71ca49e15a4dd4c916654a01c728f562d6d26d058e88accfda64c85
+- HTML SHA-256: dd4407a05f9a81451f9afb3937863c8a2194aa7f5929188659096f0d4ae64338
+- PNG manifest SHA-256: 8ca928a45c69a7502bcfec099f04271fc240d35d39a70c3bf21c85e672e23e73
+
+
+## Snowball · PRI-G01-S1-C01-003 · d77d573008fd451e98981114f6674eed
+
+Card 2: n=5 ordered tokens ①..⑤; left index k=2. Reversing orientation maps k to n+1-k, so right index 5+1-2=4; enumeration from the right gives ⑤=1, ④=2, ③=3, ②=4. Boundary checks on 1≤k≤n: k=1→n, k=n→1, and n=1→1; the map is an involution r(r(k))=k, e.g. n=4,k=2→3 and n=10,k=3→8. Empty rows and k outside 1..n are outside the stated domain; no equality or fractional-ordinal case is claimed. Card 3: the five-name list indexed from the front gives Yun=1, Fang=2, Hua=3, An=4, Le=5, so total=5 and Hua is 3rd from the front (also 3rd from the back by symmetry, but direction is explicit). Card 4: n=4 names Yun, Fang, An, Le; total=4 and 2nd from the front=Fang; from the back it would be An, so the explicit front direction matters. Card 5 immediately answers queue-2 with 1 Yun, 2 Fang, 3 An, 4 Le, 4 people and Fang 2nd, explaining that 4 is the total while 2nd is a position, not 2 people. Units apples/people are exact, answers are unique, no answer is leaked on card 4, and question_id queue-2 matches answer_to queue-2.
+
+Replace only en.1.cue 'Check' with 'Key rule' and zh-CN.1.cue '先看问法' with '关键规则' via changes keys en.1.cue and zh-CN.1.cue across all six editions; keep title, lead, takeaway text, block headings/text, layout, card count, practice/answer linkage, platform footers, and all other cards unchanged.
+Replace only en.5.cue 'Check' with 'Remember' and zh-CN.5.cue '核对' with '记住' via changes keys en.5.cue and zh-CN.5.cue across all six editions; keep the answer explanation, takeaway text, answer_to linkage, layout, card count, platform footers, and all other cards unchanged.
+Preserve the historical review and append verified current hashes with the prior commit.
+
+Based strictly on the 37 supplied per-image records. All 30 full-resolution cards report dark green/rust text on cream, sharp glyphs, strong contrast, and no overlaps, clipping, missing glyphs or mislabeling. Page 1: header, eyebrow/title/lead, Goal/目标, Key rule/关键规则 and footer are complete; the Chinese cover has a large intentional blank gap before the key rule (manifest maxGap 376; English 196), not a collision or crop. CSS geometry puts the cover title around y≈254–498px for the two-line English title and y≈254–376px for the one-line Chinese title, inside the y=180–1260 center-square simulation. Page 2: five distinct circled numerals ①–⑤, clear total/position headings and legible rust secondary heading; no broken glyphs. Page 3: English title wraps to two lines and Chinese title remains one line; the five-name queue, numbered solution and Hua-3rd result are fully visible. Page 4: intentional working space is noted in the English records and is consistent with the layout; the prompt and dashed takeaway are complete and no answer is printed. Page 5: Answer/Why/Remember (“答案”/“为什么”/“记住”) are complete with the four-person queue and Fang/小方 2nd. Footers on all 30 cards show the correct localized platform label, exact account and ID, and counters 01/05 through 05/05: Douyin/抖音 + 上海初高中数学直通车 + @emptyandbetter; WeChat/微信 + 上海初高中数学直通车 + ID: emptyandbetter; Xiaohongshu/小红书 + 初高中数学 + ID: 575281238. The longer Douyin/WeChat names are reported legible and uncut. The six preview sheets show the five cards and reduced thumbnails in order; sheet-scaling artifacts are not treated as candidate defects. Gallery fig-01 shows a fully visible right-pointing arrow above five evenly spaced circles with digits 1–5 beneath; circle 2 is the rust ring/filled-center highlight and 1,3,4,5 are solid green, with no clipping or mislabeling; it has no footer or counter and is not referenced by any note.html card.
+
+Human visual review NOT_RUN. Publication unchanged.
