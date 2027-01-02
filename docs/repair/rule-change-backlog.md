@@ -1,9 +1,9 @@
 # Rule-change backlog (freeze #2 active from 2027-01-01 22:20 GMT+8)
 
 **Freeze #2 declared by monitor at 2027-01-01 22:20 GMT+8.**
-Status at 2027-01-02 10:21 GMT+8: under unchanged rules since `bb53af9ab7` and
-`06eab8d3f3`, `checkpoint.json` reports `verified=208, regression=0,
-unresolved=66, pending=864, audited=244`; multiple consecutive batches had no
+Status at 2027-01-02 10:38 GMT+8: under unchanged rules since `bb53af9ab7` and
+`06eab8d3f3`, `checkpoint.json` reports `verified=213, regression=0,
+unresolved=68, pending=857, audited=251`; multiple consecutive batches had no
 rollback and new backlog entries BD-009..BD-021 exist. Freeze #2 remains in
 force pending monitor release; no rules-digest change has been made. Freeze #2 remains in
 force pending monitor release; no rules-digest change has been made. Old
@@ -243,9 +243,17 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
   the Skill generator and all topics using it re-verified.
 - **Repro:** Rebuild `PRI-G01-S1-C03-003` and inspect card 2 cylinder figure;
   `AUDIT`/`REVIEW-IMAGES` records describe the guide-stroke/label collision.
+- **Additional observation (same shared solid-preset hardcoded-clearance root
+  cause):** 2027-01-02 10:32 GMT+8, `OLY-M09-01` blocked with shared cube/cuboid
+  preset defects: centered front label at x=309.34,y=282.66 overlaps hidden
+  vertical edge 001-011 at x=275.66; cuboid/cube right-guide endpoint is
+  hardcoded x=655 for the two-character Chinese label, then localized wider
+  English `Right` text is painted before the guide stroke so the stroke crosses
+  the label. Both require shared preset coordinate/label-box clearance fixes.
 - **Estimated affected topics:** 6 produced topics reference the cylinder preset
   (`PRI-G01-S1-C03-003`, `PRI-G02-S1-C05-002`, `PRI-G06-S2-C03-001`,
-  `PRI-G06-S2-C03-002`, `PRI-G06-S2-C03-005`, `SUP-PRI-028`).
+  `PRI-G06-S2-C03-002`, `PRI-G06-S2-C03-005`, `SUP-PRI-028`); plus solid
+  cube/cuboid preset users such as `OLY-M09-01` (extend scan post-freeze).
 - **Current disposition under freeze (released):** `PRI-G01-S1-C03-003`
   blocked; fix generator in coordinated post-freeze change.
 
