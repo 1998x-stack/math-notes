@@ -1,9 +1,9 @@
 # Rule-change backlog (freeze #2 active from 2027-01-01 22:20 GMT+8)
 
 **Freeze #2 declared by monitor at 2027-01-01 22:20 GMT+8.**
-Status at 2027-01-02 16:59 GMT+8: under unchanged rules since `bb53af9ab7` and
-`06eab8d3f3`, `checkpoint.json` reports `verified=316, regression=0,
-unresolved=135, pending=687, audited=370`; multiple consecutive batches had no
+Status at 2027-01-02 17:07 GMT+8: under unchanged rules since `bb53af9ab7` and
+`06eab8d3f3`, `checkpoint.json` reports `verified=318, regression=0,
+unresolved=140, pending=680, audited=372`; multiple consecutive batches had no
 rollback and new backlog entries BD-009..BD-023 exist. Freeze #2 remains in
 force pending monitor release; no rules-digest change has been made. Freeze #2 remains in
 force pending monitor release; no rules-digest change has been made. Old
@@ -464,13 +464,16 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
 - **Additional observation:** 2027-01-02 16:48 GMT+8,
   `JUN-G06-S2-C05-010` blocked with raw `missing limitations` (reply omitted a
   required review key); same malformed-response validation class.
+- **Additional observation:** 2027-01-02 17:07 GMT+8,
+  `JUN-G06-S2-C07-003` repeated raw `missing limitations`; same
+  malformed-response validation class.
 - **Estimated affected topics:** any topic whose Pi review returns empty,
   non-JSON, missing-key, invalid-escape, malformed-fields, or index-drifted
-  batch output; 7 observed in freeze #2 (`PRI-G03-S2-C02-001`,
+  batch output; 8 observed in freeze #2 (`PRI-G03-S2-C02-001`,
   `PRI-G06-S2-C02-001`, `OLY-M13-05` JSONDecodeError variants;
   `PRI-G04-S2-C04-002` batch drift; `OLY-M07-04` KeyError images;
-  `JUN-G06-S1-C01-002` visual batch fields; `JUN-G06-S2-C05-010` missing
-  limitations).
+  `JUN-G06-S1-C01-002` visual batch fields; `JUN-G06-S2-C05-010` and
+  `JUN-G06-S2-C07-003` missing limitations).
 - **Current disposition under freeze #2:** blocked/retry scheduled; record only.
 
 ## BD-014 · Audit page replacement can fail the communication takeaway/action gate
