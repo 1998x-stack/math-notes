@@ -1,9 +1,9 @@
 # Rule-change backlog (freeze #2 active from 2027-01-01 22:20 GMT+8)
 
 **Freeze #2 declared by monitor at 2027-01-01 22:20 GMT+8.**
-Status at 2027-01-02 15:34 GMT+8: under unchanged rules since `bb53af9ab7` and
-`06eab8d3f3`, `checkpoint.json` reports `verified=302, regression=0,
-unresolved=105, pending=731, audited=350`; multiple consecutive batches had no
+Status at 2027-01-02 15:52 GMT+8: under unchanged rules since `bb53af9ab7` and
+`06eab8d3f3`, `checkpoint.json` reports `verified=303, regression=0,
+unresolved=110, pending=725, audited=354`; multiple consecutive batches had no
 rollback and new backlog entries BD-009..BD-022 exist. Freeze #2 remains in
 force pending monitor release; no rules-digest change has been made. Freeze #2 remains in
 force pending monitor release; no rules-digest change has been made. Old
@@ -458,11 +458,15 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
 - **Additional observation:** 2027-01-02 11:21 GMT+8, `OLY-M13-05` blocked
   with raw `JSONDecodeError Invalid \escape: line 1 column 1292` from malformed
   JSON escape in model response; same evaluator parsing/retry class.
+- **Additional observation:** 2027-01-02 15:39 GMT+8,
+  `JUN-G06-S1-C01-002` blocked with raw `visual batch fields` (malformed batch
+  JSON fields) after visual review; same evaluator response-validation class.
 - **Estimated affected topics:** any topic whose Pi review returns empty,
-  non-JSON, missing-key, invalid-escape, or index-drifted batch output; 5
-  observed in freeze #2 (`PRI-G03-S2-C02-001`, `PRI-G06-S2-C02-001`,
-  `OLY-M13-05` JSONDecodeError variants; `PRI-G04-S2-C04-002` batch drift;
-  `OLY-M07-04` KeyError images).
+  non-JSON, missing-key, invalid-escape, malformed-fields, or index-drifted
+  batch output; 6 observed in freeze #2 (`PRI-G03-S2-C02-001`,
+  `PRI-G06-S2-C02-001`, `OLY-M13-05` JSONDecodeError variants;
+  `PRI-G04-S2-C04-002` batch drift; `OLY-M07-04` KeyError images;
+  `JUN-G06-S1-C01-002` visual batch fields).
 - **Current disposition under freeze #2:** blocked/retry scheduled; record only.
 
 ## BD-014 · Audit page replacement can fail the communication takeaway/action gate
