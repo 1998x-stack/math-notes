@@ -73,3 +73,16 @@ Agent review is not human proof or platform testing. Publication review fields r
 - 演算　独立验算：20÷4×3=15，8÷4×3=6，同一分率3/4随整体量改变而得到不同部分量；练习12÷3×2=8，答案页才给出结果，未提前泄题。
 - 另一次模型复核　全稿共 5 张双语卡片，已逐项核算：20×3/4=15，且 20÷4=5、5×3=15；8×3/4=6，且 8÷4=2、2×3=6；练习 12×2/3=8，且 12÷3=4、4×2=8。公式“部分量=整体量×分率”及“分率=部分量÷整体量”相互一致，并明确排除整体量为 0 的边界情形。中英文标题、讲解、算式、答案与结论一致；MathML 标签及数值完整。练习 12×2/3 未在前页被原样解答，前页仅演算整体 20 和 8 的 3/4；答案置于练习之后的总结卡，关键推理“先分再取”仍可读。两份图集说明中的数学结论 3/4×20=15、3/4×8=6 均正确；未据此推断图形像素或几何关系。对照原题，讲解条件未遗失，仅将“被比较的整体”改为“作为参照的整体”等措辞，数学含义未变，也无新增适用条件。
 - Skill 构建、DOM 边界、PNG 清单及 ZIP 校验通过。人工视觉检查 NOT_RUN。保留 reviewing。
+
+
+## Snowball · OLY-M04-02 · 05463b6cf0a441f4b62eefbf4b954369
+
+Let W≠0 be the reference whole and f=P/W the fraction. Then P=Wf and f=P/W are equivalent; card 2 states W≠0, avoiding division by zero. Exact checks: 20×3/4=(20/4)×3=5×3=15; 8×3/4=(8/4)×3=2×3=6; 12×2/3=(12/3)×2=4×2=8. Reverse checks: 15/20=3/4, 6/8=3/4, 8/12=2/3. Alternative unit-part check: 3 of 4 equal parts of 5 gives 15, 3 of 4 equal parts of 2 gives 6, and 2 of 3 equal parts of 4 gives 8. Ratios 20:8=5:2 and 15:6=5:2 match. No extraneous or lost solutions: W=0 is excluded, all examples are positive, q1 is unique, card 4 contains no 8 or completed equals statement, and card 5 immediately gives 8.
+
+Replace only en.1.cue 'Check whole' with 'Key method' via changes key en.1.cue across all three English editions; keep zh-CN.1.cue '看整体', title, lead, block heading and text, takeaway text, layout, card count, practice linkage q1, platform footers and all other cards unchanged.
+Replace only en.3.cue 'Check result' with 'Key result' and zh-CN.3.cue '核对结果' with '结果要点' via changes keys en.3.cue and zh-CN.3.cue across all six editions; keep title, lead, formula, block heading/text, takeaway text, layout, card count, q1 linkage, platform footers and all other cards unchanged.
+Replace only en.5.cue 'Check' with 'Remember' and zh-CN.5.cue '对照答案' with '记住' via changes keys en.5.cue and zh-CN.5.cue across all six editions; keep title, lead, formula, block heading/text, takeaway text, answer_to q1, layout, card count, platform footers and all other cards unchanged.
+
+Full/phone records for all 30 cards show cream background, sharp dark-green text, clear stacked fractions, and no overlaps, clipping, mislabelling or collisions. Page-specific: card 1 has the full two-line English title or one-line Chinese title with intentional large mid-page gap and correct footer; card 2's rounded formula box fits part=whole×fraction / 部分量=整体量×分率 with clean wrapped body; card 3 shows 20×3/4=15 and both split calculations without clipping (Chinese wraps after 8÷4=2,); card 4 shows 12×2/3 inside the pale box with no answer/equals sign and a dashed practice divider; card 5 shows Answer: 8 / 答案：8, 12÷3=4,4×2=8 and a clean wrapped Remember/记住 takeaway. Preview sheets reproduce the same page order and counters and were used only for orientation. The gallery-only figure shows four 5-boxes totaling 20 and four 2-boxes totaling 8, with legible pixel numerals and continuous borders. CSS geometry places the cover core title well inside y=180..1260; headers/footers/bottom takeaways are outside that center-crop guarantee only.
+
+Human visual review NOT_RUN. Publication unchanged.
