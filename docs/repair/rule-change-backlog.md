@@ -1,9 +1,9 @@
 # Rule-change backlog (freeze #2 active from 2027-01-01 22:20 GMT+8)
 
 **Freeze #2 declared by monitor at 2027-01-01 22:20 GMT+8.**
-Status at 2027-01-02 09:57 GMT+8: under unchanged rules since `bb53af9ab7` and
-`06eab8d3f3`, `checkpoint.json` reports `verified=202, regression=0,
-unresolved=65, pending=871, audited=237`; multiple consecutive batches had no
+Status at 2027-01-02 10:21 GMT+8: under unchanged rules since `bb53af9ab7` and
+`06eab8d3f3`, `checkpoint.json` reports `verified=208, regression=0,
+unresolved=66, pending=864, audited=244`; multiple consecutive batches had no
 rollback and new backlog entries BD-009..BD-021 exist. Freeze #2 remains in
 force pending monitor release; no rules-digest change has been made. Freeze #2 remains in
 force pending monitor release; no rules-digest change has been made. Old
@@ -646,9 +646,12 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
 - **Additional observation:** 2027-01-02 04:45 GMT+8, `PRI-G05-S1-C05-003`
   blocked with the same raw `figure_scene: invalid scene.objects item` after
   audit replacement page; scene schema validation again rejected candidate.
-- **Estimated affected topics:** 2 observed (`PRI-G04-S2-C04-004`,
-  `PRI-G05-S1-C05-003`); any topic where audit rewrites a page with a
-  `figure_scene`.
+- **Additional observation:** 2027-01-02 10:02 GMT+8, `OLY-M08-03` blocked
+  with `figure_scene: scene fields` after audit scene proposal; same scene
+  schema validation class.
+- **Estimated affected topics:** 3 observed (`PRI-G04-S2-C04-004`,
+  `PRI-G05-S1-C05-003`, `OLY-M08-03`); any topic where audit rewrites a page
+  with a `figure_scene`.
 - **Current disposition under freeze #2:** topic blocked; leave validator/prompt
   untouched during freeze.
 
