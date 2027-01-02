@@ -53,3 +53,4 @@ Exact normalized triples share a key. Similar wording alone does not establish e
 | SB-051 | Provider output-token truncation leaves active op / incomplete visual batch block | [Backlog BD-021](rule-change-backlog.md#bd-021--repeated-provider-output-token-truncation-leaves-active-operation-and-blocks-as-incomplete-visual-batch) |
 | SB-052 | Shared ruler question-mode figure leaks computed answer text in note.html | [Backlog BD-022](rule-change-backlog.md#bd-022--shared-ruler-figure-question-mode-leaks-answer-text-in-notehtml) |
 | SB-053 | English figure card child overflow (svg/FIGCAPTION) blocks layout gate | [Backlog BD-023](rule-change-backlog.md#bd-023--figure-child-overflow-svgfigcaption-blocks-english-editions) |
+| SB-054 | Parenthesized MathML grouping (mrow) renders without grouping in delivered PNG | [Backlog BD-024](rule-change-backlog.md#bd-024--parenthesized-mathml-grouping-mrow-renders-without-grouping-in-png) |

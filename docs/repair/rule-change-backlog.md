@@ -1,10 +1,10 @@
 # Rule-change backlog (freeze #2 active from 2027-01-01 22:20 GMT+8)
 
 **Freeze #2 declared by monitor at 2027-01-01 22:20 GMT+8.**
-Status at 2027-01-03 02:03 GMT+8: under unchanged rules since `bb53af9ab7` and
+Status at 2027-01-03 02:08 GMT+8: under unchanged rules since `bb53af9ab7` and
 `06eab8d3f3`, `checkpoint.json` reports `verified=383, regression=0,
-unresolved=313, pending=442, audited=466`; multiple consecutive batches had no
-rollback and new backlog entries BD-009..BD-023 exist. Freeze #2 remains in
+unresolved=320, pending=435, audited=468`; multiple consecutive batches had no
+rollback and new backlog entries BD-009..BD-024 exist. Freeze #2 remains in
 force pending monitor release; no rules-digest change has been made. Freeze #2 remains in
 force pending monitor release; no rules-digest change has been made. Old
 blocked topics retried under current rules (`snowball retry`) raised verified
@@ -784,4 +784,25 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
   blocked reason in `.state/snowball/tasks/SUP-PRI-072.json`.
 - **Estimated affected topics:** at least 1 observed (`SUP-PRI-072`); any topic
   with tall/long-caption figures in English editions.
+- **Current disposition under freeze #2:** blocked/unresolved; record only.
+
+## BD-024 · Parenthesized MathML grouping (mrow) renders without grouping in PNG
+
+- **Observed:** 2027-01-03 02:07 GMT+8, `SEN-G10-S1-C02-006` review unresolved:
+  candidate `content.json` and `note.html` carry correct MathML grouping
+  `mrow(x−1)` and `mrow(x−2)`, yet supplied full-resolution PNG records omit the
+  grouping in all six editions, printing false identities on pages 4 and 6.
+  All six PNG manifests report PASS; historical review prose is not current
+  evidence.
+- **Cause:** Undetermined between stale raster export vs MathML/font rendering
+  of grouping constructs in the shared Skill/export pipeline; cannot be repaired
+  by candidate content/page edits alone.
+- **Invariant:** Delivered standalone PNGs must faithfully render the
+  parenthesized grouping present in MathML; shared exporter/font pipeline needs
+  deterministic regression coverage for grouped expressions.
+- **Repro:** `.state/snowball/tasks/SEN-G10-S1-C02-006.json` blocked reason;
+  loop log `/private/tmp/snowball-loop131.log` iteration 7.
+- **Estimated affected topics:** at least 1 observed
+  (`SEN-G10-S1-C02-006`); any topic using grouped MathML expressions rendered
+  through the shared raster export.
 - **Current disposition under freeze #2:** blocked/unresolved; record only.
