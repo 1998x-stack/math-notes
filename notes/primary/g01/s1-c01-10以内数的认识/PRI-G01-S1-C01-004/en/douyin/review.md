@@ -89,3 +89,24 @@ The preceding asset hashes identify historical revision `0b5161b8ae5d3e609b2893d
 - Content SHA-256: 561d73f127d69ebf08966a10c3de8a529a0fb44669a643c0834e5f2a52ef9e43
 - HTML SHA-256: c7e8f35d819a166de4e48f77ee767e733f2b6693a1694c56fc6651555c256403
 - PNG manifest SHA-256: f9088bb509bf25093dbf88771e8ca9678bbd127f4820d7be1ae496d9fe1a7908
+
+
+## Snowball asset binding · c29756384d254b219ddbd74ae3ff6827
+
+The preceding asset hashes identify historical revision `4881a0f1fc9fdbd0230769f75cebed7c6e8dd532`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 057ff8a52f6673e441c9b958d59321067648abb4a11c892a9c9718a4da72b402
+- HTML SHA-256: a073c89a6af83263e72ac6c21edac18800e9b66cebd728f82c6c55c0f2f4c594
+- PNG manifest SHA-256: 8892258349101c6c55683a5169f7aa96d0efcdf8740fbd21d7c97b8aeebfadcd
+
+
+## Snowball · PRI-G01-S1-C01-004 · c29756384d254b219ddbd74ae3ff6827
+
+General proof: for finite groups of sizes a and b, pairing distinct objects until one side is exhausted forms m = min(a,b) pairs, leaving L_A = a−min(a,b)=max(a−b,0) and L_B = b−min(a,b)=max(b−a,0). Hence a>b iff L_A>0,L_B=0; a<b iff L_B>0,L_A=0; a=b iff L_A=L_B=0. Fruit case (3,2): m=2, leftovers (1,0), so 3>2 and 2<3. Equality example 2=2 correct. Practice (4,4): m=4, leftovers (0,0), unique sign is '=', giving 4=4; card 4 withholds the sign and card 5 supplies it. Exhaustive count check over all 121 ordered pairs a,b in {0,...,10}: 55 greater, 55 less, 11 equal; boundary cases (0,0), (0,10), (10,0), (10,10) agree. No units apply to discrete counts; no lost or extraneous solutions; strict-inequality mnemonic is separated from the equality case. Exact SVG geometry in card SVGs: apples cx=250,435,620, cy=100, r=30; pears cx=250,435, cy=280; connectors x=250 and x=435 from y=133 to y=243; third apple x=620 has no connector and carries Unmatched/未配对 label at x=620,y=180. MathML on cards 4 and 5 each contains exactly four circle mtext cells in row 1 and four square mtext cells in row 2; card 4 has no comparison sign on the diagram. Practice/answer linkage is matching question_id=answer_to=cmp-equal-4. Alternative check: both language versions encode identical counts, relations, symbols and answer, so translation does not alter the mathematics.
+
+Replace only en.5.cue 'Check' with 'Remember' and zh-CN.5.cue '检查' with '记住' via changes keys en.5.cue and zh-CN.5.cue across all six editions; keep the takeaway, answers, formula, layout, answer_to linkage, card count and platform footers unchanged.
+Preserve the historical review and append verified current hashes with the prior commit.
+
+Visual evidence comes from the 37 supplied split image-only records, not direct binary pixel reads. All 30 full-resolution card records were conclusive with defects=[]: pages 1–2 show three green apple/circle icons, two pear/teardrop shapes, exactly two vertical pairing connectors and the third apple labelled Unmatched/未配对; labels for apples/pears, counts 3 and 2, and the 1 unmatched item are legible and consistent in all six editions. Page 3 shows '3 > 2, 2 < 3, 2 = 2' in a pale-green rounded panel with readable commas, comparison directions and equality bars, plus Open/Equal/Read or 开口/等于/跟读 sections. Page 4 shows four dark circles above four aligned dark squares, counts matching 4 and 4, no pre-printed sign, with legible prompt, Match/Sign and 先配对/写符号 blocks. Page 5 shows centered '4 = 4', four circles above four aligned squares, Match/Sign/Remember or 配对/符号/记住 sections and readable takeaway. Across all 30 cards headers, titles, body text, diagrams, footers and counters are reported sharp, high-contrast, uncropped, non-overlapping and free of garbled glyphs; footer accounts and counters match platform and 01/05–05/05. The six preview sheets (en-douyin-0, en-wechat-0, en-xiaohongshu-0, zh-CN-douyin-0, zh-CN-wechat-0, zh-CN-xiaohongshu-0) show reduced phone/thumbnail repeats consistent with the standalone cards; sheet gutters/blank cells are composite artifacts and were used for orientation only. Gallery attachment 37 (candidate/en/douyin/figures/fig-01.png) is a wide short cream illustration with three horizontally arranged circles, the first two connected by short vertical lines to two green squares below, and a third reddish-brown circle with no square or connector; no text, no footer, clean contrast, no clipping. It is optional gallery-only archive enrichment absent from all cards; its alt text matches the visible dot/square diagram, and this differs intentionally from the card inline apple/pear figure. Center-square check: manifest records all pages as one headline line with no errors/warnings, and the supplied full-card observations plus CSS geometry place every cover/internal core title well inside y=180..1260; headers/footers/bottom takeaways may fall outside that simulation band without being card defects.
+
+Human visual review NOT_RUN. Publication unchanged.
