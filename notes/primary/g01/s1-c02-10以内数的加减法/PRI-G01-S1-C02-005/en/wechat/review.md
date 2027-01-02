@@ -57,3 +57,24 @@ The preceding asset hashes identify historical revision `943ebcd02bf3765d151880d
 - Content SHA-256: 63da53ba71ded2cb9008fdc9ee1c423f33cee919befc0a1637abdee87ab43737
 - HTML SHA-256: f4c2f22e5ac8b37c0ab2d2c3246a332ce0c38907989f023a409ee04b6b195a9d
 - PNG manifest SHA-256: ccba9f0a453217c918ff10d9687bcb7c1a434adcfd3eba12f0f303ecee8d5ccb
+
+
+## Snowball asset binding · 98e9375463354432ad537727272db0e5
+
+The preceding asset hashes identify historical revision `ecd7913d902342d6d6f4e394bb6ae28e363d0677`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: dfd99f2864d18afbb069fd55c187be5e8573ef1883918d6012a2fb8b5022f749
+- HTML SHA-256: db202f967f9a4bc5676d88a315cef64e752e1ebcfe35fb6b68a44fe5f250cf03
+- PNG manifest SHA-256: 2157651fae1f7aee96964fabf452dce9e9a9620c7ed8f742154383863c271ff8
+
+
+## Snowball · PRI-G01-S1-C02-005 · 98e9375463354432ad537727272db0e5
+
+Independently solved from the empty-nest condition: 0+2+3−1 = (2+3)−1 = 5−1 = 4 birds. Reverse check: 4+1=5 and 2+3=5. Addition chain: (2+3)+1=5+1=6; alternate grouping 2+(3+1)=6. Subtraction chain: (5−2)−1=3−1=2; alternate check 5−(2+1)=2; wrong right-to-left grouping 5−(2−1)=4≠2. Practice: (5+2)−3=7−3=4; inverse check 4+3−2=5. All intermediate counts are in 0..10 (0,2,5,4,6,3,2,7,4), and every subtraction is nonnegative. Under the stated no-bracket left-to-right rule the practice has a unique result 4 with no lost or extraneous solutions. Boundary/assumption test: an initially nonempty nest with 1 bird would give 5, so the explicit empty-nest condition is necessary and is present. All language/platform variants preserve the same numbers and operators.
+
+Replace only en.5.cue 'Check' with 'Remember' and zh-CN.5.cue '对答案' with '记住' via changes keys en.5.cue and zh-CN.5.cue across all six editions; keep title, lead, formula 5+2−3=4, block headings and text, takeaway text, layout, card count, q1/answer_to linkage, platform footers and all other cards unchanged.
+Preserve the historical review and append verified current hashes with the prior commit.
+
+From the supplied per-image records: card 01 cover titles ('Add and subtract' on two lines; '连加、连减与混合' on one line), kicker, word problem, and 2+3−1 formula are sharp with no collisions; card 02 formula panel 2+3−1=4 and two explanation blocks fit cleanly; card 03 formula 2+3+1=6 and the rust-colored subtraction-chain heading are legible without overflow; card 04 uses intentional blank practice space and its formula, rust 'Try it yourself/独立试做', dashed divider, and 'No peeking yet/先别翻页' prompt do not collide; card 05 equation 5+2−3=4 and numbered Order/Then blocks fit; card 06 recap headings and wrapped lead fit, with no diagram. Across all platform editions, headers and footers remain within margins: Douyin 'Douyin 上海初高中数学直通车 @emptyandbetter', WeChat 'WeChat 上海初高中数学直通车 ID: emptyandbetter', Xiaohongshu 'Xiaohongshu 初高中数学 ID: 575281238', with counters 01/06 through 06/06. Records report strong dark-on-cream contrast, crisp glyphs, no clipping, overlap, crop, or mislabeling at inspected full/phone scales. Titles are reported uncropped in the central-square placement. Preview sheets are orientation-only. Gallery-only fig-01 shows 2 circles → 5 circles → 4 uncrossed circles, with clear arrows, contrast, and no clipping, but no card header/footer or text labels.
+
+Human visual review NOT_RUN. Publication unchanged.
