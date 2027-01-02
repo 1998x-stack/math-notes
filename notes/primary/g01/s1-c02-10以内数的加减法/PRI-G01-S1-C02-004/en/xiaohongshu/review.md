@@ -65,3 +65,28 @@ The preceding asset hashes identify historical revision `af220233784996e223569aa
 - Content SHA-256: e5f170fa6862133ec0c4ecc5e1e8a48670cc4a0563e7aa32e1bf21a94adc8f94
 - HTML SHA-256: a71ba908106856ff1f05e6795d37510973ce2d4da2f45d51c5e7ced977382cc3
 - PNG manifest SHA-256: 7046fd37eb395102d21268593dcbc482289c0fbba5666a6fc73b4df574f16c10
+
+
+## Snowball asset binding · 3aa2058e7ff44dc6baf07d3eee73615b
+
+The preceding asset hashes identify historical revision `095c7624607f81d9689031d122470402bf1b8331`. The following digests identify this edition for the current review. Publication and human approval are unchanged.
+
+- Content SHA-256: 8eb52502965cc2fd04aaa484e2e5c899c9aecb709377959aa2d7ce05a3c32ce7
+- HTML SHA-256: ce25bc5bbe4ef5a11f8ea1d38c81f8679f2e6da24d81e45a8176917f0b875267
+- PNG manifest SHA-256: 815ac84c621e4ecffe4bf4fb1326544e6cb2f9e6d635050f08278e64b51664a9
+
+
+## Snowball · PRI-G01-S1-C02-004 · 3aa2058e7ff44dc6baf07d3eee73615b
+
+Independent count-set check: for a nonnegative whole-number collection S of size 5, adding 0 is S∪∅ with |S∪∅|=5, subtracting 0 is S∖∅ with |S∖∅|=5, and removing the same collection is S∖S=∅ with |S∖S|=0. Thus a+0=a, a−0=a and a−a=0 for every a in the lesson domain 0..10; the degenerate case a=0 gives 0 for all three but is not used as a misleading example. Card-by-card values: cover 5 counters plus 0 remains 5; card 2 gives 5+0=5 and 0+5=5; card 3 gives 5−0=5; card 4 gives 5−5=0 via removing the same 5 present; card 5 asks 7+0=?, 7−0=?, 7−7=? with all operands present and unique results 7, 7, 0; card 6 answers in the same order as 7+0=7, 7−0=7, 7−7=0. There are no lost or extraneous solutions because each expression determines a unique value; all subtractions have subtrahend 0 or equal to the minuend, so no underflow/negative-result issue arises within primary counting. Counter graphics agree: five filled counters on cover and cards 2–3, five crossed counters on card 4, three separate rows on cards 5–6. No units, continuous domains, geometry, or equality conditions require further checking. Independent grep found no img/fig-01 reference in note.html and no figure field in content.json; all six illustrations.json entries point only to optional gallery asset fig-01.png (shared SHA-256 01f8c735...).
+
+Replace only en.1.cue 'See 0' with 'Key rule' and zh-CN.1.cue '先看0' with '关键规则' across all six editions; keep title, lead, formulas, five-counter display, takeaway text, block text, layout, card count, practice/answer linkage q1, platform footers and all other cards unchanged.
+Replace only en.2.cue 'See result' with 'Remember' and zh-CN.2.cue '看结果' with '记住' across all six editions; keep title, lead, formula 5+0=5, example 0+5=5, block text, takeaway text, layout, card count, practice/answer linkage q1, platform footers and all other cards unchanged.
+Replace only en.3.cue 'Check result' with 'Remember' and zh-CN.3.cue '再看结果' with '记住' across all six editions; keep title, lead, formula 5−0=5, example 5−0=5, block text, takeaway text, layout, card count, practice/answer linkage q1, platform footers and all other cards unchanged.
+Replace only en.4.cue 'See condition' with 'Remember' and zh-CN.4.cue '看条件' with '记住' across all six editions; keep title, lead, formula 5−5=0, block headings and text ('拿走5个，和盘里原有的5个同样多。'/'Take away 5, the same number as the 5 counters there.' and crossed-out counters), takeaway text, layout, card count, practice/answer linkage q1, platform footers and all other cards unchanged.
+Replace only en.6.cue 'Check reason' with 'Remember' and zh-CN.6.cue '对照理由' with '记住' across all six editions; keep title, lead, answer rows 7+0=7, 7−0=7, 7−7=0, block heading and reason text, takeaway text, layout, answer_to q1 linkage, platform footers and all other cards unchanged.
+Preserve the historical review and append verified current hashes with the prior commit.
+
+Reconciled the 43 supplied split-pass records. Full card observations: EN Douyin, EN WeChat and EN Xiaohongshu cards 01–06 all show crisp cream cards with dark-green/green/rust high-contrast text, headers left/right, exact platform footer and page counter, titles fully inside margins, no clipping, overlap or collision; cards 02–03 show five filled dots matching 5+0=5 and 5−0=5; card 04 shows five circled-X counters matching 5−5=0; card 05 shows three legible rows 7+0=?, 7−0=?, 7−7=? with a large blank lower area; card 06 shows the three answers and complete Why/Remember text; the English preview sheets en-douyin-0.jpg, en-wechat-0.jpg and en-xiaohongshu-0.jpg show all six titles, footers and counters for orientation only. ZH Douyin, ZH WeChat and ZH Xiaohongshu cards 01–06 likewise show crisp dark-green-on-cream high-contrast text, exact footers and counters, five filled circles on cards 01–03, five crossed circles on card 04, three legible question rows on card 05 and three answer rows on card 06 with complete 理由/记住 sections; no clipping, collision or garbled Chinese glyphs; card 01 has a large blank region, consistent with the manifested large-gap advisory rather than clipping; preview sheets zh-CN-douyin-0.jpg, zh-CN-wechat-0.jpg and zh-CN-xiaohongshu-0.jpg show the six-card layout only. The gallery figure fig-01.png shows five filled dots plus one hollow circle, a plus sign, an arrow and five filled dots on the right; its labels are absent and it is not used by any card. All 36 full cards are unclipped in the supplied image records; the preview sheets were treated only as review aids.
+
+Human visual review NOT_RUN. Publication unchanged.
