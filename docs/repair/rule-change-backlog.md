@@ -1,9 +1,9 @@
 # Rule-change backlog (freeze #2 active from 2027-01-01 22:20 GMT+8)
 
 **Freeze #2 declared by monitor at 2027-01-01 22:20 GMT+8.**
-Status at 2027-01-02 15:08 GMT+8: under unchanged rules since `bb53af9ab7` and
-`06eab8d3f3`, `checkpoint.json` reports `verified=294, regression=0,
-unresolved=105, pending=739, audited=343`; multiple consecutive batches had no
+Status at 2027-01-02 15:20 GMT+8: under unchanged rules since `bb53af9ab7` and
+`06eab8d3f3`, `checkpoint.json` reports `verified=298, regression=0,
+unresolved=105, pending=735, audited=346`; multiple consecutive batches had no
 rollback and new backlog entries BD-009..BD-022 exist. Freeze #2 remains in
 force pending monitor release; no rules-digest change has been made. Freeze #2 remains in
 force pending monitor release; no rules-digest change has been made. Old
