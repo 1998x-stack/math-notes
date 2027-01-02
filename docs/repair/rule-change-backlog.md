@@ -1,10 +1,10 @@
 # Rule-change backlog (freeze #2 active from 2027-01-01 22:20 GMT+8)
 
 **Freeze #2 declared by monitor at 2027-01-01 22:20 GMT+8.**
-Status at 2027-01-02 15:52 GMT+8: under unchanged rules since `bb53af9ab7` and
-`06eab8d3f3`, `checkpoint.json` reports `verified=303, regression=0,
-unresolved=110, pending=725, audited=354`; multiple consecutive batches had no
-rollback and new backlog entries BD-009..BD-022 exist. Freeze #2 remains in
+Status at 2027-01-02 16:10 GMT+8: under unchanged rules since `bb53af9ab7` and
+`06eab8d3f3`, `checkpoint.json` reports `verified=308, regression=0,
+unresolved=111, pending=719, audited=360`; multiple consecutive batches had no
+rollback and new backlog entries BD-009..BD-023 exist. Freeze #2 remains in
 force pending monitor release; no rules-digest change has been made. Freeze #2 remains in
 force pending monitor release; no rules-digest change has been made. Old
 blocked topics retried under current rules (`snowball retry`) raised verified
@@ -758,4 +758,23 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
   warnings on cards 3-5.
 - **Estimated affected topics:** at least 1 observed (`SUP-PRI-002`); any topic
   using the shared ruler question-mode preset.
+- **Current disposition under freeze #2:** blocked/unresolved; record only.
+
+## BD-023 · Figure child overflow (svg/FIGCAPTION) blocks English editions
+
+- **Observed:** 2027-01-02 16:07 GMT+8, `SUP-PRI-072` blocked with raw gate
+  dict: en/xiaohongshu, en/douyin, en/wechat layout card 2
+  `['figure child overflow: svg', 'figure child overflow: FIGCAPTION']`, while
+  zh-CN editions did not report the same layout failure. All six editions
+  had already been rebuilt.
+- **Cause:** Shared figure/card layout/CSS sizing causes figure child overflow
+  in English editions for this topic's card 2; candidate text/page edits cannot
+  change layout CSS or figure container dimensions.
+- **Invariant:** Figure children (svg + figcaption) must fit their card layout
+  at English text lengths; shared renderer/CSS or figure preset needs bounds
+  fix and regression fixture.
+- **Repro:** Loop log `/private/tmp/snowball-loop66.log` iteration 7;
+  blocked reason in `.state/snowball/tasks/SUP-PRI-072.json`.
+- **Estimated affected topics:** at least 1 observed (`SUP-PRI-072`); any topic
+  with tall/long-caption figures in English editions.
 - **Current disposition under freeze #2:** blocked/unresolved; record only.

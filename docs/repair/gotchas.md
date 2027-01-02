@@ -52,3 +52,4 @@ Exact normalized triples share a key. Similar wording alone does not establish e
 | SB-050 | Split image batch returned conclusive:false when attachment not rendered | [Backlog BD-020](rule-change-backlog.md#bd-020--split-image-batch-returns-conclusivefalse-when-attachment-is-not-rendered-causing-review-unresolved) |
 | SB-051 | Provider output-token truncation leaves active op / incomplete visual batch block | [Backlog BD-021](rule-change-backlog.md#bd-021--repeated-provider-output-token-truncation-leaves-active-operation-and-blocks-as-incomplete-visual-batch) |
 | SB-052 | Shared ruler question-mode figure leaks computed answer text in note.html | [Backlog BD-022](rule-change-backlog.md#bd-022--shared-ruler-figure-question-mode-leaks-answer-text-in-notehtml) |
+| SB-053 | English figure card child overflow (svg/FIGCAPTION) blocks layout gate | [Backlog BD-023](rule-change-backlog.md#bd-023--figure-child-overflow-svgfigcaption-blocks-english-editions) |
