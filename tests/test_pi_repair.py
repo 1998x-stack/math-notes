@@ -174,6 +174,32 @@ class RepairTests(unittest.TestCase):
         self.assertLessEqual(long["overflow"], 1)
         self.assertGreaterEqual(long["right"]["top"], long["left"]["bottom"] - 1)
 
+    def test_wrapped_header_passes_audit_probe(self):
+        from playwright.sync_api import sync_playwright
+
+        root = Path(__file__).resolve().parents[1]
+        sys.path.insert(0, str(root / ".pi/skills/math-note-design/scripts"))
+        from build import build
+        from audit import AUDIT_JS
+
+        deck = json.loads(
+            (root / ".pi/skills/math-note-design/examples/student-feed.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        deck["series"] = "Primary maths · Grade One · add and subtract within 100"
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            page = browser.new_page(viewport={"width": 1200, "height": 1500})
+            page.set_content(build(deck), wait_until="load")
+            page.evaluate("document.fonts.ready")
+            rows = page.evaluate(AUDIT_JS)
+            browser.close()
+        self.assertTrue(rows)
+        self.assertFalse(
+            any("header metadata overflow" in row["errors"] for row in rows), rows
+        )
+
     def test_only_known_prose(self):
         decks = {(lang, platform): {"cards": [{"lead": "old", "formula": "<math/>"}]}
                  for lang in runner.LANGS for platform in ("wechat", "douyin", "xiaohongshu")}

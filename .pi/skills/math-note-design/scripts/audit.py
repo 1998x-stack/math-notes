@@ -40,7 +40,8 @@ AUDIT_JS = r'''() => [...document.querySelectorAll('.card')].map((c,i)=>{
  }
  if(c.dataset.language?.startsWith('en')&&/[\u3400-\u9fff]/.test(c.querySelector('.content').textContent))errors.push('untranslated visible Chinese content');
  const he=c.querySelector('header'), hl=he.firstElementChild.getBoundingClientRect(), hr2=he.lastElementChild.getBoundingClientRect();
- if(!bounds(hl,left,right)||!bounds(hr2,left,right)||hl.right>hr2.left+1)errors.push('header metadata overflow');
+ const headerSeats=(hl.right<=hr2.left+1)||(hr2.top>=hl.bottom-1)||(hl.top>=hr2.bottom-1);
+ if(!bounds(hl,left,right)||!bounds(hr2,left,right)||!headerSeats)errors.push('header metadata overflow');
 
  const mode=c.dataset.mode||'editorial', purpose=c.dataset.purpose, h=c.querySelector('h1'),hr=h.getBoundingClientRect(),hs=getComputedStyle(h);
  const headlinePx180=+(parseFloat(hs.fontSize)/6).toFixed(1), headlineLines=+(hr.height/parseFloat(hs.lineHeight)).toFixed(1);

@@ -112,3 +112,4 @@
 - Shared cylinder wording simplified for primary stages; bottom/side label guides moved clear of localized labels (35px/36px text boxes).
 - Long header series (`>64` chars) marked `series-long` with flex-wrap so platform label wraps below instead of interleaving; header remains within card width.
 - Both `.pi` and `.claude` mirrors must remain byte-identical.
+- Header audit probe now accepts the documented two-line wrapped header geometry (`flex-wrap` + `series-long`) as well as side-by-side: spans must stay in bounds and either be side-by-side without horizontal overlap or on separate rows without vertical overlap; still rejects overlapping wrapped metadata.
