@@ -1,12 +1,20 @@
-# Rule-change backlog (freeze #2 active from 2027-01-01 22:20 GMT+8)
+# Rule-change backlog (freeze #2 released / freeze #3 active from 2027-01-03 02:36 GMT+8)
 
-**Freeze #2 declared by monitor at 2027-01-01 22:20 GMT+8.**
-Status at 2027-01-03 02:25 GMT+8: under unchanged rules since `bb53af9ab7` and
-`06eab8d3f3`, `checkpoint.json` reports `verified=385, regression=0,
+**Freeze #2 released by monitor at 2027-01-03 02:36 GMT+8; freeze #3 active.**
+Release conditions met: `verified=385` (>=30), `regression=0`, 122 consecutive
+no-rollback batches, backlog BD-001..BD-024, and no frozen-period rules edits.
+Coordinated single rules release commit `2a0eed1adf` implemented BD-011: shared
+browser audit probe now accepts wrapped two-line header geometry (`flex-wrap` +
+`series-long`) while still rejecting overlapping/out-of-bounds metadata; both
+Skill mirrors updated with Playwright regression test. Expected cost:
+`verified 385->0`, `stale=392`, `regression=385`; after batched `snowball retry`
+of 255 blocked `export failed` / `header metadata overflow` topics,
+`regression=640`. Now under **freeze #3**: until `verified >= 380` and 3
+consecutive batches without rollback, only topic content/data repairs and
+evidence documents are allowed; no further rules-digest path changes.
+Historical freeze #2 status at 2027-01-03 02:25 GMT+8: `verified=385, regression=0,
 unresolved=327, pending=426, audited=470`; multiple consecutive batches had no
-rollback and new backlog entries BD-009..BD-024 exist. Freeze #2 remains in
-force pending monitor release; no rules-digest change has been made. Freeze #2 remains in
-force pending monitor release; no rules-digest change has been made. Old
+rollback and new backlog entries BD-009..BD-024 exist. Old
 blocked topics retried under current rules (`snowball retry`) raised verified
 68->78 and cleared 10 of 11 retried topics, with honest re-blocks for current
 defects (e.g., card-05 practice leakage, cover-title wrap, export failures). Freeze #2 remains in
@@ -393,8 +401,11 @@ paths; BD-001..BD-008 were implemented at 22:15 in `bb53af9ab7` before freeze #2
   `PRI-G01-S2-C05-002`); any produced topic whose header right span wraps due
   long series (English series strings up to 69 chars; threshold/widths affect
   many) will fail the same probe until CSS/probe alignment is fixed post-freeze.
-- **Current disposition under freeze #2:** `PRI-G01-S2-C05-001` blocked; leave
-  Skill/probe unchanged during freeze #2; record and continue other topics.
+- **Current disposition:** resolved in coordinated release `2a0eed1adf`
+  (2027-01-03 02:36 GMT+8): audit probe accepts wrapped header geometry; both
+  Skill mirrors plus Playwright regression updated; 255 blocked export-failed
+  topics re-queued via `snowball retry`; regression-only re-verification in
+  progress under freeze #3.
 
 ## BD-012 · Catalog topics with placeholder-only workspaces block as missing editions
 
